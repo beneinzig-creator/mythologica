@@ -898,7 +898,7 @@ const TOKE=['sold','ein'];
 CO.N='#9fb4c8';CO.M='#a58bc4';CO.F='#d4642a';CO.H='#7f9a9a';
 Object.assign(KWT,{u:'Bloodlust.',i:'Battle-rage.',j:'Pack.',t:'Forged.'});
 Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power.',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
-const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop. At 6 Rage your Berserkers are in a Frenzy: +1/+0.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
+const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop. Healing lowers it, unless the card says it doesn\'t. Enemies have Rage too. At 6 Rage your Berserkers are in a Frenzy: +1/+0.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
 Object.assign(ARCH,{B:'Berserkers',V:'Valhalla',H:'Runes'});
 /* ---- Odin cards ---- */
 Object.assign(D,{
@@ -1047,12 +1047,13 @@ Object.assign(TS,{gung:'c',oath:'c',howl:'c',rend:'c',gald:'c',seid:'c',loki:'c'
 const LC={oath:2,ruru:3,alg:2,fehu:3,reir:2,gald:1,seid:1,ygg:2,tiwa:1,ansu:1,hagl:1};
 const lcost=c=>{const b=LC[c.id]||0;return b?Math.max(0,b-((G&&G.p&&G.p.bf.some(x=>x.id=='rser'||x.id=='bragi'))?1:0)):0};
 const TAPA={reir:{fn:s=>{s.life+=hcap(s,1);log('The Rune of Eir restores 1 life.')}},tiwa:{dmg:1},mjol:{dmg:2}};
-const hcap=(s,n)=>Math.max(0,Math.min(n,Math.floor(s.max/2)-s.life));const BPB=1,BPCAP=5;const bpOwn=id=>G.p?G.p.bf.filter(x=>x.id==id).length:0;
+/* Rage-safe heal (2026-11-28): no longer stops at half life; the amount doesn't lower Rage (allowance read by rgSync in hero_flow.js) */
+const hcap=(s,n)=>{s.rk=(s.rk||0)+n;return n};const BPB=1,BPCAP=5;const bpOwn=id=>G.p?G.p.bf.filter(x=>x.id==id).length:0;
 /* v110: the price rises by 1 per use each fight, capped at 5; the Blót Bowl takes 1 off (never below 1); The Hanged God allows 2 per turn */
 const bpc=()=>Math.max(1,Math.min(BPCAP,BPB+((G.e&&G.e.bpn)||0)+1)-bpOwn('blot'));const bpMax=()=>1+(bpOwn('hgod')?1:0);
 function bloodPrice(){const p=G.p;if(G.ch!='odin'||!['main','blockP','dmgP'].includes(G.phase))return;if((p.bp||0)>=bpMax())return msg('Blood price: at most '+bpMax()+' per turn.');const c=bpc();if(p.life<=c)return msg('You cannot spare any more life.');p.life-=c;G.e.bpn=(G.e.bpn||0)+1;p.mana+=1;p.bp=(p.bp||0)+1;log('Blood price: you pay '+c+' life for 1 mana.');bpHooks(p);chk();render()}
 function bpHooks(p){cr(p).filter(x=>x.id=='bdrunk').forEach(x=>{x.pa++;x.pd++;log('The Blood-Drunk Berserker grows: +1/+1.')});
- if(bpOwn('tithe')&&p.tth!==G.turn){p.tth=G.turn;const g=(p.fl||0)>=3?2:1;p.life=Math.min(healCapX(p),p.life+g);log('Tithe of the Slain: you gain '+g+' life back.')}}
+ if(bpOwn('tithe')&&p.tth!==G.turn){p.tth=G.turn;const g=(p.fl||0)>=3?2:1;p.rk=(p.rk||0)+g;p.life=Math.min(healCapX(p),p.life+g);log('Tithe of the Slain: you gain '+g+' life back.')}}
 const bpBtn=()=>G.ch=='odin'&&G.p?`<button class="b" data-b="bp" title="Pay ${bpc()} life to gain 1 mana (the price rises by 1 each time this fight, up to ${BPCAP}) (up to ${bpMax()} times per turn)"${(G.p.bp||0)>=bpMax()||G.p.life<=bpc()?' disabled':''}>Blood price ${bpc()}❤→◆ (${G.p.bp||0}/${bpMax()})</button>`:'';
 function upk2(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;mtUp(s,o);thUp(s,o);eliteUp(s,o);wkUp(s);
  if(n('fehu')){s.mana+=n('fehu');log('Fehu grants extra mana.')}
@@ -5867,23 +5868,33 @@ HX('wtang',{t:'Whenever you play the 2nd card of a turn, draw a card.'});
 /* Rage is the life you have lost since the start of your last turn (your turn plus their turn), counted as it happens.
    Wounded while Rage is 3+; at 6+ your Berserkers are in a Frenzy (+1/+0). Healing never lowers Rage; it fades a turn after you stop bleeding. */
 const RAGE_W=3,RAGE_F=6,RAGE_MAX=9;
-function rgSync(p){if(!p||G.ch!='odin')return;if(p.rl==null)p.rl=p.life;if(p.life<p.rl){const d=p.rl-p.life;p.lost=(p.lost||0)+d;p.prev=(p.prev||0);p.rage=Math.min(RAGE_MAX,(p.prev||0)+p.lost)}p.rl=p.life}
-function WNDX(s){if(G&&s===G.p&&G.ch=='odin'){rgSync(s);return (s.rage||0)>=RAGE_W}return s.life*2<=s.max}
-{const _s=startP;startP=function(){try{const p=G.p;if(p&&G.ch=='odin'){rgSync(p);p.prev=p.lost||0;p.lost=0;p.rage=Math.min(RAGE_MAX,p.prev)}}catch(e){}return _s.apply(this,arguments)}}
-{const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{const p=G.p;if(p){p.rage=0;p.lost=0;p.prev=0;p.rl=p.life}}catch(e){}return r}}
-{const _c=chk;chk=function(){try{rgSync(G&&G.p)}catch(e){}return _c.apply(this,arguments)}}
-{const _p=px;px=function(c){let n=_p(c);try{if(G&&G.ch=='odin'&&G.p&&G.p.bf.includes(c)&&TAG[c.id]=='B'){rgSync(G.p);if((G.p.rage||0)>=RAGE_F)n+=1}}catch(e){}return n}}
-function hxRageBar(){if(wkBar.hxRage)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='odin'){const p=G.p;rgSync(p);const r=p.rage||0;return`<span class="cn" title="Rage is the life you lost since the start of your last turn. At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0). It fades a turn after you stop bleeding.">🩸 Rage ${r}${r>=RAGE_F?' · Frenzy':r>=RAGE_W?' · Wounded':' · Wounded at '+RAGE_W}</span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
+/* both sides keep Rage (enemies use the same Wounded rule). Healing lowers Rage by default; a heal marked "doesn't lower
+   your Rage" adds an allowance first (s.rk) that the next sync spends instead of lowering Rage. */
+function rgSync(p){if(!p||p.life==null)return;if(p.rl==null)p.rl=p.life;const d=p.life-p.rl;
+ if(d<0){p.lost=(p.lost||0)-d}
+ else if(d>0){let low=d-Math.min(d,p.rk||0);const t=Math.min(p.lost||0,low);p.lost=(p.lost||0)-t;low-=t;p.prev=Math.max(0,(p.prev||0)-low)}
+ p.rk=0;p.rage=Math.min(RAGE_MAX,(p.prev||0)+(p.lost||0));p.rl=p.life}
+function WNDX(s){if(!G||!s||(s!==G.p&&s!==G.e))return s.life*2<=s.max;rgSync(s);return (s.rage||0)>=RAGE_W}
+const rgSafe=(s,n)=>{s.rk=(s.rk||0)+n;return n};
+{const _u=upkeep;upkeep=function(s,o){try{if(s&&G&&(s===G.p||s===G.e)){rgSync(s);s.prev=s.lost||0;s.lost=0;s.rage=Math.min(RAGE_MAX,s.prev)}}catch(e){}return _u.apply(this,arguments)}}
+{const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{for(const p of[G.p,G.e])if(p){p.rage=0;p.lost=0;p.prev=0;p.rk=0;p.rl=p.life}}catch(e){}return r}}
+{const _c=chk;chk=function(){try{rgSync(G&&G.p);rgSync(G&&G.e)}catch(e){}return _c.apply(this,arguments)}}
+{const _p=px;px=function(c){let n=_p(c);try{if(G&&TAG[c.id]=='B'){const s=G.p&&G.p.bf.includes(c)?G.p:G.e&&G.e.bf.includes(c)?G.e:null;if(s){rgSync(s);if((s.rage||0)>=RAGE_F)n+=1}}}catch(e){}return n}}
+function hxRageBar(){if(wkBar.hxRage)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='odin'){const p=G.p;rgSync(p);const r=p.rage||0;return`<span class="cn" title="Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0). It fades a turn after you stop bleeding.">🩸 Rage ${r}${r>=RAGE_F?' · Frenzy':r>=RAGE_W?' · Wounded':' · Wounded at '+RAGE_W}</span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
 {const _f=fight;fight=function(){try{hxRageBar()}catch(e){}return _f.apply(this,arguments)}}
-/* E: the cards around it */
+/* E: the cards around it. Rage-safe heals: the "while you are Wounded" heals keep you Wounded (and no longer stop at half life) */
+HX('ghall',{t:'Each time one of your army members dies, deal 1 damage to the opponent and gain 1 life (only while you are Wounded; this doesn\'t lower your Rage).'});
+HX('ygg',{t:'Carve 2. Your army members get +1/+2. At the start of your turn, gain 1 life (only while you are Wounded; this doesn\'t lower your Rage).'});
+HX('reir',{t:'Carve 2. Tap: gain 1 life (only while you are Wounded; this doesn\'t lower your Rage).'});
+HX('tithe',{t:'Whenever you pay Blood price, gain 1 life back (2 if 3 or more of your army members have died this fight), and this doesn\'t lower your Rage. At most once per turn.'});
 {const f0=ETB.blod;ETB.blod=s=>{s.life-=2;log('Blood-Drinker drinks deep: you lose 2 life.')};}
 HX('blod',{t:'When it enters, deal 2 damage to you.'});
 HX('skul',{c:3});HX('bodvar',{c:3});HX('ulfk',{c:3});HX('star',{c:4});HX('rend',{c:3});
 HX('mhall',{c:2,t:'Your army members with Bloodlust or Battle-rage get +1/+1. While you are Wounded, all your army members get +1/+0.',aura:x=>{try{return[G&&G.ch=='odin'&&wnd(G.p)&&!(has(x,'u')||has(x,'i'))?1:0,0]}catch(e){return[0,0]}}});
-const hxBleedBack=(s,why)=>{if(s===G.p&&wnd(s)){s.life+=2;log(why+': you gain 2 life.')}};
-HX('einw',{t:'When it dies, deal 1 damage to each opposing army member. If you are Wounded, you gain 2 life.',die:s=>hxBleedBack(s,'The Einherjar is carried to the hall')});
-HX('stdb',{t:'When it dies, your other army members get +1/+1 permanently. If you are Wounded, you gain 2 life.',die:s=>hxBleedBack(s,'The standard falls')});
-HX('huscl',{t:'When it dies, deal 3 damage to the opponent. If you are Wounded, you gain 2 life.',die:s=>hxBleedBack(s,'The Housecarl falls')});
+const hxBleedBack=(s,why)=>{if(wnd(s)){s.life+=rgSafe(s,2);log(why+': 2 life (this doesn\'t lower Rage).')}};
+HX('einw',{t:'When it dies, deal 1 damage to each opposing army member. If you are Wounded, you gain 2 life (this doesn\'t lower your Rage).',die:s=>hxBleedBack(s,'The Einherjar is carried to the hall')});
+HX('stdb',{t:'When it dies, your other army members get +1/+1 permanently. If you are Wounded, you gain 2 life (this doesn\'t lower your Rage).',die:s=>hxBleedBack(s,'The standard falls')});
+HX('huscl',{t:'When it dies, deal 3 damage to the opponent. If you are Wounded, you gain 2 life (this doesn\'t lower your Rage).',die:s=>hxBleedBack(s,'The Housecarl falls')});
 
 /* ================= DRAFT: Legendary cards a little more often ================= */
 RW.L=0.35;RW2.L=1.6;RWE.L=2.5;
