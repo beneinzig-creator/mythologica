@@ -14,7 +14,7 @@ ok('no cap for you',R(`healCapX(G.p)`)===Infinity);
 ok('opponent capped at its maximum',R(`healCapX(G.e)`)===30);
 R(`fGain(G.p,5)`);ok('fGain takes you from 20 to 25',R(`G.p.life`)===25);
 R(`fGain(G.e,5)`);ok('fGain leaves a full opponent at 30',R(`G.e.life`)===30);
-R(`G.p.life=8`);ok("Odin's half-life heal still stops at half (10)",R(`hcap(G.p,5)`)===2);
+R(`G.p.life=8`);ok("Odin's Rage-safe heal gives the full amount",R(`hcap(G.p,5)`)===5);
 ok('no heal clamp to max left for you in the code',!/Math\.min\((?:G\.)?p\.max,/.test(src));
 ok('Rest / Heal buttons no longer disabled at full life',!/\|\|p\.life>=p\.max/.test(src));
 console.log(f?'FAILED '+f:'ALL OK ('+n+' checks)');
