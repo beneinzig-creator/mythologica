@@ -4,7 +4,8 @@
 #    a) On desktop a hovered army member zooms 1.45x. Enemy cards zoomed from their top edge, so they grew DOWN over
 #       your own front row, and the zoomed card kept the mouse (it sits on top), so you couldn't reach your own card
 #       to block with it. Your own cards grew UP over the enemy row the same way. Now enemy cards grow upward (into
-#       the space by their hand) and your cards grow downward (toward your hand). While blocks and attacks are being
+#       the space by their hand). Your own cards keep growing upward from their bottom edge (growing them downward pushed
+#       the stance button under your hand, so you couldn't switch to defense form). While blocks and attacks are being
 #       set up (phases blockP / dmgP, html.fcmb) battlefield cards don't zoom at all: attackers are tapped (turned
 #       sideways), and a zoomed sideways card spills onto the other row whichever way it grows.
 #    b) The hover pop-up (#kdock) was placed "above the card first"; covering other cards cost almost nothing in the
@@ -60,7 +61,6 @@ _CSSFS = r"""
 }
 @media (hover:hover) and (min-width:561px){
  html:not(.ph) body .fld.fe .cd:hover{transform-origin:50% 100%}
- html:not(.ph) body .fld.fp .cd:hover{transform-origin:50% 0}
 }
 #kdock.kdw{width:min(640px,calc(100vw - 40px))!important;column-count:2;column-gap:20px}#kdock.kdw p{break-inside:avoid}
 html.ph #kdock.kdw{box-sizing:border-box;width:calc(100vw - 150px)!important;column-count:3;column-gap:12px;font-size:10.5px!important;line-height:1.2!important;padding:4px 8px!important;border-width:5px!important}
