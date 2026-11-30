@@ -3,13 +3,17 @@
 // Hovers every visible card (and its offering coin / stance button, if any), waits for #kdock to be placed,
 // and checks that the pop-up never overlaps the card it describes, stays on screen, and sits directly above
 // the card whenever there is room above it. Returns {n, above, fails:[...]}.
+// patch_fightspace: on the fight screen the pop-up also stays off battlefield cards. "Room above" therefore only
+// counts when the spot above is clear of other battlefield cards, and fieldHits counts pop-ups that touch a
+// battlefield card other than their own (expected 0 on desktop; phones may have no free spot for hand cards).
 window.HOVER55 = async function (opts) {
   opts = opts || {};
   const dk = document.getElementById('kdock');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const vis = r => r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
   const cards = [...document.querySelectorAll('.cd')].filter(c => !c.closest('#insp') && vis(c.getBoundingClientRect()) && getComputedStyle(c).visibility != 'hidden');
-  const out = { n: 0, above: 0, fails: [] };
+  const out = { n: 0, above: 0, fieldHits: 0, fails: [] };
+  const hit = (a, b) => Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
   const fire = el => {
     const r = el.getBoundingClientRect();
     el.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
@@ -30,7 +34,10 @@ window.HOVER55 = async function (opts) {
       out.n++;
       if (ox > 0 && oy > 0) out.fails.push(name + ': pop-up overlaps its card by ' + Math.round(ox) + 'x' + Math.round(oy));
       if (K.left < 0 || K.top < 0 || K.right > innerWidth + 0.5 || K.bottom > innerHeight + 0.5) out.fails.push(name + ': pop-up off screen');
-      const roomAbove = R.top - 10 - K.height >= 8;
+      const FR = [...document.querySelectorAll('#app .fld .cd')].filter(c => c !== cd).map(c => c.getBoundingClientRect()).filter(r => r.width);
+      if (FR.some(r => hit(K, r))) out.fieldHits++;
+      const cx = (R.left + R.right) / 2, up = { left: cx - K.width / 2, right: cx + K.width / 2, top: R.top - 10 - K.height, bottom: R.top - 10 };
+      const roomAbove = R.top - 10 - K.height >= 8 && !FR.some(r => hit(up, r));
       const isAbove = K.bottom <= R.top + 0.5 && Math.abs((K.left + K.right) / 2 - (R.left + R.right) / 2) < K.width / 2;
       if (isAbove) out.above++;
       else if (roomAbove && (R.left + R.right) / 2 - K.width / 2 >= -K.width / 2) out.fails.push(name + ': room above the card, but the pop-up is not above it');
