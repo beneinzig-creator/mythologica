@@ -15,7 +15,7 @@ const RUN=JSON.stringify({v:1,U:5,G:{ch:'ody',fi:2,phase:'map',p:{recs:[{id:'spe
 store.mythologica_run_v1=RUN;
 
 // setup + random draft
-R(`hsOpen();hsDo('h:0:ody');hsDo('h:1:odin');hsDo('mode:random')`);
+R(`hsOpen();G.hs.fmt='quick';hsDo('h:0:ody');hsDo('h:1:odin');hsDo('mode:random')`);
 ok('setup screen renders',R(`G.phase`)=='hsSetup'&&app.innerHTML.includes('Hot-seat duel'));
 R(`hsDo('start')`);
 ok('both decks drafted (15 cards each)',R(`G.hs.recs[0].length==15&&G.hs.recs[1].length==15`));
@@ -88,6 +88,7 @@ for(const a of heroes)for(const b of heroes){for(let g=0;g<3;g++){games++;
    const ph=R('G.phase');if(ph=='hsEnd')break;if(ph=='hsPass'){R(`hsDo('go')`);continue}
    if(ph=='main'){R(`G.pend=0;G.pc=0;G.hq=0;bt0('end')`);if(R('G.phase')=='hsPass')R(`hsDo('go')`)}
    else if(ph=='blockP'||ph=='dmgP')R(`bt0('res')`);
+   else if(ph=='enemy')R(`bt('qx')`);
   }
   if(R('G.phase')=='hsEnd')ends++;
  }catch(e){errs.push(a+' vs '+b+': '+e.message)}}}
