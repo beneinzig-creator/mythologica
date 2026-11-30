@@ -40,6 +40,8 @@ html.netw .ctl .b{opacity:.35;pointer-events:none}
 #netov .box{background:#0b1820f2;border:1px solid #d8b45a88;border-radius:14px;padding:20px 26px;max-width:460px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 #netov .t{font:700 22px var(--fd);color:var(--gold)}
 .hnet{margin:4px 0;text-align:center}
+#app .hsel .hbtns:has(.hnet){max-width:700px;margin-left:auto;margin-right:auto}
+html.ph #app .hsel .hbtns:has(.hnet){max-width:560px}
 html.ph .net .netcode{font-size:30px}
 html.ph .net input.netin{font-size:18px;padding:5px 10px}
 html.ph #netov .box{padding:12px 16px;gap:8px}
@@ -209,6 +211,9 @@ const NETLOCALB=new Set(['okl']);
 {const _e=endRunNow;endRunNow=function(){if(NET.on)return netLeave();return _e.apply(this,arguments)}}
 {const _u=doUndo;doUndo=function(){if(NET.on)return;return _u.apply(this,arguments)}}
 {const _si=savedInfo;savedInfo=function(){return _si.apply(this,arguments)+'<div class="hnet"><button class="b gh" data-net="open">Online duel: play a friend with a room code</button></div>'}}
+/* home screen: patch_hometidy gathers the home buttons into one row (.hbtns); put the online button in it too */
+function netHomeBtn(){try{const w=document.querySelector('#app .dft.hsel .hbtns'),b=document.querySelector('#app .dft.hsel .hnet');if(w&&b&&b.parentNode!==w)w.appendChild(b)}catch(e){}}
+try{const a=document.getElementById('app');if(a&&typeof MutationObserver!='undefined')new MutationObserver(netHomeBtn).observe(a,{childList:true,subtree:true})}catch(e){}
 function netDo(a){const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),L=NET.L;NET.err=c=='leave'?NET.err:'';
  if(c=='open')return netOpen();if(!NET.on)return;
  if(c=='leave')return netLeave();

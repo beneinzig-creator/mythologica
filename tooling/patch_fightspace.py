@@ -4,7 +4,8 @@
 #    a) On desktop a hovered army member zooms 1.45x. Enemy cards zoomed from their top edge, so they grew DOWN over
 #       your own front row, and the zoomed card kept the mouse (it sits on top), so you couldn't reach your own card
 #       to block with it. Your own cards grew UP over the enemy row the same way. Now enemy cards grow upward (into
-#       the space by their hand) and your cards grow downward (toward your hand). While blocks and attacks are being
+#       the space by their hand). Your own cards keep growing upward from their bottom edge (growing them downward pushed
+#       the stance button under your hand, so you couldn't switch to defense form). While blocks and attacks are being
 #       set up (phases blockP / dmgP, html.fcmb) battlefield cards don't zoom at all: attackers are tapped (turned
 #       sideways), and a zoomed sideways card spills onto the other row whichever way it grows.
 #    b) The hover pop-up (#kdock) was placed "above the card first"; covering other cards cost almost nothing in the
@@ -22,7 +23,8 @@
 #    your hand. Sizes: battlefield cards +10%, your hand +5%, the opponent's hand +12%. On desktop this goes through
 #    the existing size fitter (--czf / --czh), so equipment cards and patch_lanefit follow automatically; the
 #    width cap that keeps 5 army members on screen is unchanged. Phones (html.ph) get the same sizes with zoom,
-#    a smaller top padding and the board lifted 24px so the bigger rows still clear the hand.
+#    a smaller top padding and the board lifted 24px so the bigger rows still clear the hand. On phones the stance
+#    (defense form) button sits inside the bottom of the card: hanging below it, the hand covered all but 5px of it.
 
 # --- 2. size fitter: field +10%, hand +5% (the field's width cap stays as it was) ---------------------------
 _b3("R.setProperty('--czf',(b(Math.min(.145*H,.8*W/5.5)/(104*zc))*1.15).toFixed(3));R.setProperty('--czh',(b(.14*H/(104*zc))*1.25).toFixed(3))",
@@ -60,7 +62,6 @@ _CSSFS = r"""
 }
 @media (hover:hover) and (min-width:561px){
  html:not(.ph) body .fld.fe .cd:hover{transform-origin:50% 100%}
- html:not(.ph) body .fld.fp .cd:hover{transform-origin:50% 0}
 }
 #kdock.kdw{width:min(640px,calc(100vw - 40px))!important;column-count:2;column-gap:20px}#kdock.kdw p{break-inside:avoid}
 html.ph #kdock.kdw{box-sizing:border-box;width:calc(100vw - 150px)!important;column-count:3;column-gap:12px;font-size:10.5px!important;line-height:1.2!important;padding:4px 8px!important;border-width:5px!important}
@@ -71,6 +72,7 @@ html.ph .board .fld.fe,html.ph .board .fld.fp{padding-top:8px}
 html.ph .fld .lys .cd,html.ph .fld .itc>.cd{zoom:1.1}
 html.ph .hand .cd{zoom:1.05}
 html.ph .eHand .cb{zoom:1.12}
+html.ph .fld.fp .lys .cd>.sb,html.ph .fld.fp .lys .cd.tap>.sb{top:auto!important;bottom:3px!important;left:50%!important;transform:translateX(-50%)!important}
 """
 _JSFS = ("/* ===== patch_fightspace: battlefield higher, bigger cards, hover box off the battlefield ===== */\n"
          "try{const st=document.createElement('style');st.id='pfs';st.textContent=" + repr(_CSSFS) + ";document.body.appendChild(st)}catch(e){}\n")
