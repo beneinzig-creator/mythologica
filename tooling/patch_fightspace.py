@@ -23,7 +23,8 @@
 #    your hand. Sizes: battlefield cards +10%, your hand +5%, the opponent's hand +12%. On desktop this goes through
 #    the existing size fitter (--czf / --czh), so equipment cards and patch_lanefit follow automatically; the
 #    width cap that keeps 5 army members on screen is unchanged. Phones (html.ph) get the same sizes with zoom,
-#    a smaller top padding and the board lifted 24px so the bigger rows still clear the hand.
+#    a smaller top padding and the board lifted 24px so the bigger rows still clear the hand. On phones the stance
+#    (defense form) button sits inside the bottom of the card: hanging below it, the hand covered all but 5px of it.
 
 # --- 2. size fitter: field +10%, hand +5% (the field's width cap stays as it was) ---------------------------
 _b3("R.setProperty('--czf',(b(Math.min(.145*H,.8*W/5.5)/(104*zc))*1.15).toFixed(3));R.setProperty('--czh',(b(.14*H/(104*zc))*1.25).toFixed(3))",
@@ -71,6 +72,7 @@ html.ph .board .fld.fe,html.ph .board .fld.fp{padding-top:8px}
 html.ph .fld .lys .cd,html.ph .fld .itc>.cd{zoom:1.1}
 html.ph .hand .cd{zoom:1.05}
 html.ph .eHand .cb{zoom:1.12}
+html.ph .fld.fp .lys .cd>.sb,html.ph .fld.fp .lys .cd.tap>.sb{top:auto!important;bottom:3px!important;left:50%!important;transform:translateX(-50%)!important}
 """
 _JSFS = ("/* ===== patch_fightspace: battlefield higher, bigger cards, hover box off the battlefield ===== */\n"
          "try{const st=document.createElement('style');st.id='pfs';st.textContent=" + repr(_CSSFS) + ";document.body.appendChild(st)}catch(e){}\n")
