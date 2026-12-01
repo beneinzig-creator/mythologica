@@ -76,6 +76,10 @@ H.R(`(()=>{const s=NET.eng.p;const c=mk('hopl');c.sick=0;s.bf.push(c);window.T_A
 C.R(`hd('h:'+${H.R('window.T_H')})`);await settle();
 ok('guest\'s hand click is played by the host engine',H.R(`NET.eng.p.bf.some(c=>c.u==window.T_H)||NET.eng.e.bf.some(c=>c.u==window.T_H)`));
 ok('...and the guest sees it on its battlefield',C.R(`G.p.bf.some(c=>c.u==${H.R('window.T_H')})`));
+// screen-only buttons stay local: tips and closing the library are never sent to the host
+sent=0;C.R(`bt('tipok:main');bt('tipoff');bt('okl')`);await settle();
+ok('guest tip / library buttons are not sent to the host',sent==0);
+H.R(`G=netView(NET.eng,0);bt('tipok:main')`);ok('host can dismiss a tip while waiting',H.R(`(()=>{try{return JSON.parse(localStorage.getItem(TIPSEEN)||'[]').includes('main')}catch(e){return false}})()`));H.R(`netSync()`);await settle();
 // a response window across the wire: the host holds an affordable quick spell when the guest plays a card
 H.R(`NET.eng.e.hand.push(mk('gung'));NET.eng.e.mana=2;const h2=mk('thrl');NET.eng.p.hand.push(h2);window.T_H2=h2.u;netSync()`);await settle();
 C.R(`hd('h:'+${H.R('window.T_H2')})`);await settle();

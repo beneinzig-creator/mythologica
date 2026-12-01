@@ -7027,9 +7027,10 @@ function netSync(){const E=NET.eng;if(!(NET.role=='host'&&E))return;
  const a=netActor(E);if(a===0){if(G!==E){netNoFly(E);G=E;try{setChar(E.ch)}catch(e){}render()}}else{G=netView(E,0);try{setChar(G.ch)}catch(e){}render()}}
 function netSchedule(){if(NET.sched)return;NET.sched=1;Promise.resolve().then(()=>{NET.sched=0;if(netHost()&&NET.eng&&G===NET.eng)netSync()})}
 /* ---- hooks ---- */
-const NETLOCALB=new Set(['okl']);
-{const _b=bt;bt=function(b){if(netGuest()&&netInDuel()){if(NETLOCALB.has(b))return _b.apply(this,arguments);if(G.netw||G.phase=='hsEnd')return;return netSend({t:'act',k:'bt',a:String(b)})}
- if(netHost()&&netInDuel()&&!NET.remote&&NET.eng&&G!==NET.eng&&!NETLOCALB.has(b))return;return _b.apply(this,arguments)}}
+/* screen-only buttons (tips, closing the library) act locally on whichever screen pressed them; never forwarded or blocked */
+const NETLOCALB=new Set(['okl','tipoff','tiptog']),netLocalB=b=>NETLOCALB.has(b)||String(b).indexOf('tipok:')==0;
+{const _b=bt;bt=function(b){if(netGuest()&&netInDuel()){if(netLocalB(b))return _b.apply(this,arguments);if(G.netw||G.phase=='hsEnd')return;return netSend({t:'act',k:'bt',a:String(b)})}
+ if(netHost()&&netInDuel()&&!NET.remote&&NET.eng&&G!==NET.eng&&!netLocalB(b))return;return _b.apply(this,arguments)}}
 {const _h=hd;hd=function(z){if(netGuest()&&netInDuel()){if(String(z).indexOf('v:')==0)return _h.apply(this,arguments);if(G.netw)return;return netSend({t:'act',k:'hd',a:String(z)})}
  if(netHost()&&netInDuel()&&!NET.remote&&NET.eng&&G!==NET.eng&&String(z).indexOf('v:')!=0)return;return _h.apply(this,arguments)}}
 {const _p=hsPass;hsPass=function(seat,kind){if(G&&G.hs&&G.hs.online){G.hs.pass={seat,kind};G.phase='hsPass';return hsGo()}return _p.apply(this,arguments)}}
