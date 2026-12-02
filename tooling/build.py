@@ -158,6 +158,7 @@ exec(open(S+'patch_hotseat.py',encoding='utf-8').read())
 exec(open(S+'patch_hometidy.py',encoding='utf-8').read())
 exec(open(S+'patch_hotseat2.py',encoding='utf-8').read())
 exec(open(S+'patch_online.py',encoding='utf-8').read())
+exec(open(S+'patch_uiaudit.py',encoding='utf-8').read())
 head=head.replace('.pn{font-size:15px','.hub{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:280px}.hub .b{font-size:17px}.b[disabled]{opacity:.4;cursor:default;box-shadow:none}.pn{font-size:15px')
 out=head+'\n'+A+'\n'+mid+'\n'+B+'\n'+tail
 exec(open(S+'patch_draftspread.py',encoding='utf-8').read())
