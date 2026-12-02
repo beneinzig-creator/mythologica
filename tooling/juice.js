@@ -19,19 +19,7 @@ const FFH={abaddon:[44,10,.22],ahriman:[50,10,.22],ammit:[47,30,.3],anubis:[48,1
  paimon:[47,15,.22],pairikas:[44,8,.22],phaeacians:[41,10,.2],poly:[39,10,.22],redboy:[45,15,.22],robbers:[48,13,.22],scorpions:[44,13,.22],
  scylla:[28,25,.4],sekhmet:[45,10,.2],servants:[43,10,.2],set:[43,15,.22],shades:[55,9,.2],sirens:[43,11,.22],sobek:[42,12,.25],
  sons:[50,15,.22],sphinx:[57,30,.35],spider:[47,12,.22],watchers:[49,10,.2],whitebone:[46,13,.22],wildhunt:[46,15,.22],yellowwind:[47,10,.22]};
-const FFL={
- angry:['You dare?!','Insolent mortal!','That… stung.','You will pay for that!','Enough!','Grrr…!','How DARE you!','A lucky blow.'],
- rage:['I will tear you apart!','No more games!','You will BURN for this!','Now I am angry.'],
- happy:['Ha! Bleed!','Is that all, hero?','Kneel!','Delicious.','Your gods have left you.','Ha ha ha!','Fall, little hero.','Yes… YES!'],
- hurt:['No… not like this!','Impossible!','Stay back!','This cannot be!'],
- dead:['No…!','I… am undone…','This cannot be…','Remember… me…'],
- win:['Your journey ends here.','The fates are mine!','Ha ha ha ha!','Sleep now, hero.'],
- heal:['Run while you can.','Ah… better.'],
- kill:['One fewer.','Ha! Crushed!'],
- lose:['My servant!','You will regret that!'],
- hello:['So. You came.','Another fool.','Come, then.','I have waited for you.']};
-const JU={e:null,nm:'',lp:0,le:0,el:null,mood:'idle',back:null,said:0,dead:0,dying:0,rect:null,slow:0,blink:null,idle:null};
-const juPick=a=>a[Math.floor(Math.random()*a.length)];
+const JU={e:null,nm:'',lp:0,le:0,el:null,mood:'idle',back:null,dead:0,dying:0,rect:null,slow:0,blink:null,idle:null};
 const juOn=()=>typeof document!=='undefined'&&!!document.body;
 
 /* ---------- 1. combat feel ---------- */
@@ -75,18 +63,24 @@ const FFP={idle:['M10 12.5L17 12.5M23 12.5L30 12.5','M14 27Q20 28.5 26 27',0],
 const FFACE='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" class="fk"/><g class="fe"><ellipse cx="14" cy="18" rx="2.2" ry="2.9"/><ellipse cx="26" cy="18" rx="2.2" ry="2.9"/></g>'
  +'<g class="fx"><path d="M11.5 15.5l5 5M16.5 15.5l-5 5M23.5 15.5l5 5M28.5 15.5l-5 5"/></g><path class="fb" d=""/><path class="fm" d=""/>'
  +'<g class="ft"><path d="M13 21q-1.6 3 0 4.2q1.6-1.2 0-4.2z"/><path d="M27 21q-1.6 3 0 4.2q1.6-1.2 0-4.2z"/></g><path class="fs" d="M32 6q-2.4 3.6 0 5.2q2.4-1.6 0-5.2z"/></svg>';
-const FANG='<svg viewBox="0 0 24 24"><path d="M9 2v5.5L3.5 9M15 2v5.5L20.5 9M2 15h5.5L9 20.5M22 15h-5.5L15 20.5" fill="none" stroke="#e8321e" stroke-width="3" stroke-linecap="round"/></svg>';
 function ffDef(){try{if(G.boss)return BOSS[G.bi];if(G.elt)return ELITES[G.elt-1];return fo(G.rt[G.fi])}catch(e){return null}}
+// painted mood portraits: art/game/figures/moods/<id>_<mood>.webp, all five framed identically (1024 squares)
+const FMOOD=new Set('abaddon ahriman ammit anubis apophis asmodeus azazel baal babel beast beelzebub buddhapalm bulldemon cattle charybdis cicones circe erlang fafnir fenrir forge heavenlyhost hector heka hel hornkings hrungnir ironfan jormungandr jotnar legion lilith loki lotus lucifer macaque mammon mastema muspelheim nephilim norns paimon pairikas phaeacians poly redboy robbers scorpions scylla sekhmet servants set shades sirens sobek sons sphinx spider watchers whitebone wildhunt yellowwind'.split(' ').filter(Boolean));
+const FMK={idle:'neutral',angry:'angry',rage:'angry',happy:'happy',worry:'hurt',sad:'sad',dead:'sad'};
+const ffMsrc=(f,k)=>'url(art/game/figures/moods/'+f+'_'+k+'.webp)';
+function ffPaint(m){const d=JU.el,f=ffFig();if(d&&f&&FMOOD.has(f))d.querySelector('.ffp-img').style.backgroundImage=ffMsrc(f,FMK[m]||'neutral')}
 function ffFig(){return G&&G.e&&typeof FIG!='undefined'?FIG[G.e.nm]:null}
 function ffEnsure(){if(JU.el)return JU.el;const d=document.createElement('div');d.id='ffp';
- d.innerHTML='<div class="ffp-in"><div class="ffp-img"></div><i class="ffp-ic"></i><i class="ffp-tint"></i><i class="ffp-crk"></i></div><div class="ffp-emo">'+FFACE+'</div><div class="ffp-ang">'+FANG+'</div><div class="ffp-say"></div>';
+ d.innerHTML='<div class="ffp-in"><div class="ffp-img"></div><i class="ffp-ic"></i><i class="ffp-tint"></i><i class="ffp-crk"></i></div><div class="ffp-emo">'+FFACE+'</div>';
  // click the portrait to target the enemy's face, same as clicking its life
  d.addEventListener('click',()=>{const t=document.querySelector('#app [data-z="ef"]');if(t&&G&&G.mode&&G.mode.tgt=='xf')t.click()});
  JU.el=d;return d}
 function ffSetup(){const d=ffEnsure(),img=d.querySelector('.ffp-img'),ic=d.querySelector('.ffp-ic'),fig=ffFig(),inn=d.querySelector('.ffp-in');
- if(typeof gsap!='undefined'){if(JU.back){JU.back.kill();JU.back=null}if(JU.end){JU.end.kill();JU.end=null}gsap.killTweensOf([d,inn,img,d.querySelector('.ffp-say'),d.querySelector('.ffp-emo'),d.querySelector('.ffp-ang')]);gsap.set([d,inn,img],{clearProps:'all'})}
+ if(typeof gsap!='undefined'){if(JU.back){JU.back.kill();JU.back=null}if(JU.end){JU.end.kill();JU.end=null}gsap.killTweensOf([d,inn,img,d.querySelector('.ffp-emo')]);gsap.set([d,inn,img],{clearProps:'all'})}
  d.className='';d.style.cssText='';d.querySelector('.ffp-crk').style.opacity='';JU.dead=0;
- if(fig){const h=FFH[fig]||[50,15,.25],x=h[0]/100,y=h[1]/100,s=h[2],kx=1.5/s,ky=1/s;
+ if(fig&&FMOOD.has(fig)){d.classList.add('pm');img.style.backgroundImage=ffMsrc(fig,'neutral');img.style.backgroundSize='125% auto';img.style.backgroundPosition='50% 10%';ic.textContent='';
+  ['angry','happy','hurt','sad'].forEach(k=>{const i=new Image();i.src='art/game/figures/moods/'+fig+'_'+k+'.webp'})}
+ else if(fig){const h=FFH[fig]||[50,15,.25],x=h[0]/100,y=h[1]/100,s=h[2],kx=1.5/s,ky=1/s;
   img.style.backgroundImage='url(art/game/figures/'+fig+'.webp)';img.style.backgroundSize=(kx*100).toFixed(1)+'% auto';
   img.style.backgroundPosition=Math.max(0,Math.min(100,(x*kx-.5)/(kx-1)*100)).toFixed(1)+'% '+Math.max(0,Math.min(100,(y*ky-.5)/(ky-1)*100)).toFixed(1)+'%';ic.textContent=''}
  else{img.style.backgroundImage='none';const B=ffDef();ic.textContent=(B&&B.ic)||'⚔'}
@@ -94,7 +88,7 @@ function ffSetup(){const d=ffEnsure(),img=d.querySelector('.ffp-img'),ic=d.query
  if(GSOK()){gsap.set(inn,{scale:.3,opacity:0,rotation:-20});ffIdle();
   // wait out the fight intro (html.fxhold hides the board) before the portrait pops in
   const pop=()=>{if(JU.el!==d||JU.dead)return;if(document.documentElement.classList.contains('fxhold')){gsap.delayedCall(.25,pop);return}
-   gsap.to(inn,{scale:1,opacity:1,rotation:0,duration:.6,delay:.45,ease:'back.out(1.8)'});if(Math.random()<.6)gsap.delayedCall(1.8,()=>ffSay(juPick(FFL.hello)))};pop()}}
+   gsap.to(inn,{scale:1,opacity:1,rotation:0,duration:.6,delay:.45,ease:'back.out(1.8)'})};pop()}}
 function ffHp(){return G&&G.e&&G.e.max?Math.max(0,G.e.life/G.e.max):1}
 // the resting face follows the enemy's life: calm, then worried, then desperate
 function ffRest(){return ffHp()<.35?'worry':'idle'}
@@ -104,29 +98,18 @@ function ffFace(m){const d=JU.el;if(!d)return;const P=FFP[m]||FFP.idle,b=d.query
 function ffTint(){const d=JU.el;if(!d)return;const f=ffHp(),hurt=1-f;d.style.setProperty('--hurt',(hurt*.32).toFixed(3));d.classList.toggle('low',f<.35)}
 function ffMood(m,n,still){const d=JU.el;if(!d||JU.dead&&m!=='dead'&&m!=='sad')return;n=n||1;
  if(m=='angry'&&(ffHp()<.4||n>=6))m='rage';
- JU.mood=m;['idle','angry','rage','happy','worry','sad','dead'].forEach(k=>d.classList.toggle('m-'+k,k==m));ffFace(m);ffTint();
+ JU.mood=m;['idle','angry','rage','happy','worry','sad','dead'].forEach(k=>d.classList.toggle('m-'+k,k==m));ffFace(m);ffPaint(m);ffTint();
  if(JU.back){JU.back.kill();JU.back=null}
  if(still||!GSOK())return;const inn=d.querySelector('.ffp-in'),emo=d.querySelector('.ffp-emo');
  gsap.fromTo(emo,{scale:1.6,rotation:m=='angry'||m=='rage'?-12:m=='happy'?10:0},{scale:1,rotation:0,duration:.45,ease:'back.out(3)'});
  if(m=='angry'||m=='rage'){const k=m=='rage'?1.6:1;
   gsap.fromTo(inn,{scale:1+.08*k},{scale:1,duration:.5,ease:'elastic.out(1,.4)'});
   gsap.fromTo(inn,{x:0},{keyframes:{x:[-4*k,4*k,-3*k,3*k,-2,2,0]},duration:.5,ease:'none'});
-  const a=d.querySelector('.ffp-ang');gsap.fromTo(a,{scale:0,opacity:1,rotation:-30},{scale:1,rotation:0,duration:.3,ease:'back.out(3)'});gsap.to(a,{opacity:0,duration:.4,delay:.9});
-  gsap.fromTo(d,{'--flush':.55*k},{'--flush':0,duration:1.2,ease:'power2.out'});
-  if(m=='rage')ffSteam()}
+  gsap.fromTo(d,{'--flush':.55*k},{'--flush':0,duration:1.2,ease:'power2.out'});}
  if(m=='happy'){gsap.fromTo(inn,{y:0,scaleY:1},{keyframes:{y:[-9,0,-7,0,-5,0,-2,0],scaleY:[1.05,.94,1.04,.96,1.02,.98,1,1]},duration:.9,ease:'none'});
-  gsap.fromTo(d,{'--glow':.7},{'--glow':0,duration:1.4,ease:'power2.out'});ffHaha(n)}
- if(m=='sad'){gsap.to(inn,{rotation:-7,y:5,duration:.8,ease:'power2.out'});ffTears(6)}
+  gsap.fromTo(d,{'--glow':.7},{'--glow':0,duration:1.4,ease:'power2.out'})}
+ if(m=='sad'){gsap.to(inn,{rotation:-7,y:5,duration:.8,ease:'power2.out'})}
  if(m!=='dead'&&m!=='sad')JU.back=gsap.delayedCall(1.6+Math.min(1,n*.08),()=>{JU.back=null;if(!JU.dead)ffMood(ffRest(),0,1)})}
-function ffSay(t,force){const d=JU.el;if(!d||!t||!GSOK())return;const now=Date.now();if(!force&&now-JU.said<2600)return;JU.said=now;const b=d.querySelector('.ffp-say');b.textContent=t;
- gsap.killTweensOf(b);gsap.timeline().fromTo(b,{opacity:0,scale:.6,y:-6},{opacity:1,scale:1,y:0,duration:.3,ease:'back.out(2.4)'}).to(b,{opacity:0,y:-4,duration:.4,delay:1.5+t.length*.03})}
-function ffBits(cls,txt,n,dx,dy,dur){const d=JU.el;if(!d)return;const r=d.querySelector('.ffp-in').getBoundingClientRect();if(!r.width)return;const L=fxLayer();
- for(let i=0;i<n;i++){const s=document.createElement('i');s.className=cls;if(txt)s.textContent=typeof txt=='function'?txt(i):txt;L.appendChild(s);
-  const x=r.left+r.width*(.25+Math.random()*.5),y=r.top+r.height*(.25+Math.random()*.4);
-  gsap.fromTo(s,{x,y,opacity:1,scale:.6},{x:x+dx(i),y:y+dy(i),opacity:0,scale:1.1,rotation:(Math.random()-.5)*50,duration:dur,delay:i*.08,ease:'power1.out',onComplete:()=>s.remove()})}}
-const ffHaha=n=>ffBits('ffha',i=>i%2?'HA':'ha',Math.min(5,2+Math.floor((n||1)/2)),()=>40+Math.random()*50,()=>-30-Math.random()*40,1.1);
-const ffSteam=()=>ffBits('ffst','',5,()=>(Math.random()-.5)*60,()=>-50-Math.random()*30,1);
-const ffTears=n=>ffBits('fftr','',n,()=>(Math.random()-.5)*20,()=>50+Math.random()*30,1.2);
 // idle: slow breathing, a drifting gaze, and a blink on the face badge every few seconds
 function ffIdle(){const d=JU.el;if(!d||!GSOK())return;const img=d.querySelector('.ffp-img');if(JU.idle)JU.idle.kill();
  JU.idle=gsap.timeline({repeat:-1});JU.idle.to(img,{scale:1.06,duration:2.2,ease:'sine.inOut'}).to(img,{scale:1,duration:2.2,ease:'sine.inOut'});
@@ -141,11 +124,10 @@ function ffSolo(){const d=JU.el,q=d.isConnected?d.getBoundingClientRect():null,r
 function ffDie(){const d=JU.el;if(!d||JU.dead)return;JU.dead=1;if(!GSOK()){ffMood('dead',0,1);return}
  if(JU.idle)JU.idle.kill();if(JU.blink)JU.blink.kill();if(!ffSolo())return;JU.dying=1;
  const inn=d.querySelector('.ffp-in'),img=d.querySelector('.ffp-img'),W=d.offsetWidth||96;
- ffMood('sad',3);ffSay(juPick(FFL.dead),1);
+ ffMood('sad',3);
  const tl=JU.end=gsap.timeline({onComplete:()=>{d.remove();JU.dying=0}});
  tl.to(d,{left:innerWidth/2-W/2,top:innerHeight*.26-W/2,scale:1.7,duration:.7,ease:'power3.inOut'},0)
   .to(img,{filter:'grayscale(.85) brightness(.8)',duration:1.2},0)
-  .call(()=>ffTears(8),null,.9)
   .to(inn,{keyframes:{x:[-3,3,-3,3,-2,2,0]},duration:.5,ease:'none'},1.3)
   .call(()=>{ffMood('dead',0,1);d.classList.add('broke');try{SFX.play('crack')}catch(e){}},null,1.6)
   .to(d.querySelector('.ffp-crk'),{opacity:1,duration:.15},1.6)
@@ -159,8 +141,8 @@ function ffWin(){const d=JU.el;if(!d||JU.dead)return;if(!GSOK()){JU.dead=1;ffMoo
  const tl=JU.end=gsap.timeline({onComplete:()=>{d.remove();JU.dying=0}});
  tl.to(d,{left:innerWidth/2-W/2,top:innerHeight*.26-W/2,scale:1.7,duration:.6,ease:'power3.inOut'},0);
  tl.call(()=>{JU.mood='';['idle','angry','rage','worry','sad','dead'].forEach(k=>d.classList.remove('m-'+k));d.classList.add('m-happy');ffFace('happy');
-  const inn=d.querySelector('.ffp-in');gsap.fromTo(inn,{y:0},{keyframes:{y:[-10,0,-8,0,-6,0,-3,0]},duration:1,ease:'none'});gsap.fromTo(d,{'--glow':.8},{'--glow':0,duration:1.6});ffHaha(8);ffSay(juPick(FFL.win),1)},null,.5);
- tl.call(()=>ffHaha(8),null,1.2).to(d,{opacity:0,duration:.4},1.7)}
+  const inn=d.querySelector('.ffp-in');gsap.fromTo(inn,{y:0},{keyframes:{y:[-10,0,-8,0,-6,0,-3,0]},duration:1,ease:'none'});gsap.fromTo(d,{'--glow':.8},{'--glow':0,duration:1.6})},null,.5);
+ tl.to(d,{opacity:0,duration:.4},1.7)}
 function ffPlace(){const top=document.querySelector('#app .top');const R=document.documentElement;
  if(!top||JU.dead){R.classList.remove('ffon');return}
  const d=ffEnsure();if(d.parentNode!==top)top.insertBefore(d,top.firstChild);
@@ -170,17 +152,17 @@ function ffPlace(){const top=document.querySelector('#app .top');const R=documen
 // after every render: place the portrait and react to life changes
 function juPost(){if(!juOn()||!G)return;const fight=typeof anGrp=='function'&&anGrp(G.phase)=='fight',e=G.e,p=G.p;
  if(fight&&e&&(JU.e!==e||JU.nm!==e.nm)){const turn=JU.e===e;JU.e=e;JU.nm=e.nm;JU.lp=p.life;JU.le=e.life;ffPlace();ffSetup();
-  if(turn&&GSOK()){juFlash('#fff',.5,.6);juShake(10);ffSay(juPick(FFL.rage),1)}return}
+  if(turn&&GSOK()){juFlash('#fff',.5,.6);juShake(10)}return}
  if(!e||JU.e!==e){if(!fight)document.documentElement.classList.remove('ffon');return}
  const dl=p.life-JU.lp,de=e.life-JU.le;JU.lp=p.life;JU.le=e.life;
  if(fight)ffPlace();else document.documentElement.classList.remove('ffon');
  if(JU.dead)return;
  if(e.life<=0&&de<0){juHit('e',-de,1);ffDie();return}
  if(p.life<=0&&dl<0){juHit('p',-dl,1);ffWin();return}
- if(de<0){juHit('e',-de);if(dl<0)juHit('p',-dl);ffMood('angry',-de);if(ffHp()<.25&&Math.random()<.5)ffSay(juPick(FFL.hurt));else if(-de>=5||Math.random()<.45)ffSay(juPick(JU.mood=='rage'?FFL.rage:FFL.angry))}
- else if(dl<0){juHit('p',-dl);ffMood('happy',-dl);if(-dl>=4||Math.random()<.5)ffSay(juPick(FFL.happy))}
- else if(dl>0){ffMood('angry',1);if(Math.random()<.3)ffSay(juPick(FFL.angry))}
- else if(de>0){ffMood('happy',1);if(Math.random()<.4)ffSay(juPick(FFL.heal))}
+ if(de<0){juHit('e',-de);if(dl<0)juHit('p',-dl);ffMood('angry',-de)}
+ else if(dl<0){juHit('p',-dl);ffMood('happy',-dl)}
+ else if(dl>0){ffMood('angry',1)}
+ else if(de>0){ffMood('happy',1)}
  else ffTint()}
 
 if(typeof window!=='undefined'&&typeof document!=='undefined'&&typeof gsap!=='undefined'){
@@ -200,6 +182,7 @@ html{--ffs:96px}
 .ffp-in::after{content:'';position:absolute;inset:0;border-radius:50%;background:#ff3a1e;opacity:calc(var(--flush) * .45);mix-blend-mode:color;pointer-events:none}
 .ffp-crk{position:absolute;inset:0;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0L46 22 58 38 44 56 54 72 48 100M46 22L26 30M58 38L80 34M44 56L20 66M54 72L76 84' fill='none' stroke='%23140c06' stroke-width='3'/%3E%3C/svg%3E") center/100% 100%}
 #ffp.low .ffp-crk{opacity:.45}
+#ffp.pm .ffp-emo{display:none}
 .ffp-emo{position:absolute;right:-8px;bottom:-6px;width:calc(var(--ffs) * .42);height:calc(var(--ffs) * .42);filter:drop-shadow(0 2px 3px #000a)}
 .ffp-emo svg{width:100%;height:100%;overflow:visible}
 .ffp-emo .fk{fill:#ead5a4;stroke:#7a5216;stroke-width:2}
@@ -210,14 +193,7 @@ html{--ffs:96px}
 .ffp-emo .fs{fill:#9fd6ff;stroke:#2a6aa8;stroke-width:.6}
 #ffp.m-angry .fk,#ffp.m-rage .fk{fill:#f0a080}#ffp.m-rage .fk{fill:#ff7a5a}
 #ffp.m-happy .fk{fill:#f6e0a0}#ffp.m-sad .fk,#ffp.m-dead .fk{fill:#c8c8c0}
-.ffp-ang{position:absolute;right:-6px;top:-8px;width:calc(var(--ffs) * .36);height:calc(var(--ffs) * .36);opacity:0;filter:drop-shadow(0 0 4px #ff3a1e)}
-.ffp-say{position:absolute;left:4px;top:calc(100% + 10px);white-space:nowrap;padding:5px 10px;border-radius:10px;background:#f1e2bd;color:#2a1a0c;border:2px solid #7a5216;font:italic 700 14px 'Palatino Linotype',Palatino,Georgia,serif;opacity:0;pointer-events:none;box-shadow:0 3px 10px #000a;transform-origin:20px 0;z-index:3}
-.ffp-say::before{content:'';position:absolute;left:18px;top:-9px;border:8px solid transparent;border-bottom-color:#7a5216;border-top:0}
-#ffp.solo .ffp-say{left:50%;transform-origin:50% 0;translate:-50% 0;font-size:11px}
-#ffp.sm .ffp-say{font-size:11px;padding:3px 7px;top:calc(100% + 7px)}#ffp.sm .ffp-emo{right:-10px;bottom:-8px;width:24px;height:24px}#ffp.sm .ffp-ang{width:20px;height:20px}#ffp.sm .ffp-in{border-width:2px}
-.ffha{position:fixed;left:0;top:0;pointer-events:none;z-index:470;font:900 18px 'Palatino Linotype',Palatino,Georgia,serif;color:#ffd27a;text-shadow:0 2px 3px #000,0 0 8px #000}
-.ffst{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;pointer-events:none;z-index:470;background:radial-gradient(circle,#fff9 0,#fff0 70%)}
-.fftr{position:fixed;left:0;top:0;width:6px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;pointer-events:none;z-index:470;background:#7cc4ff;box-shadow:0 0 4px #7cc4ff}
+#ffp.sm .ffp-emo{right:-10px;bottom:-8px;width:24px;height:24px}#ffp.sm .ffp-in{border-width:2px}
 @media (prefers-reduced-motion: reduce){#ffp *{transition:none!important}}
 `;document.head.appendChild(st)}catch(e){}
  // bigger hits, bigger numbers; the enemy's numbers burst from its portrait
@@ -232,7 +208,7 @@ html{--ffs:96px}
  {const _i=fxImpact;fxImpact=function(r){const out=_i.apply(this,arguments);try{if(GSOK()&&r&&r.width){juSparks(fxCtr(r),7,'#ffe2a0');juShake(3,.22)}}catch(e){}return out}}
  // a dying army member jolts the table; the portrait reacts to its own and your losses
  {const _g=gyFly;gyFly=function(s,c){try{if(GSOK()&&!FXS.offering&&isC(c)&&G&&G.e&&!JU.dead&&anGrp(G.phase)=='fight'){juShake(5,.3);
-   if(s===G.e){ffMood('angry',2);if(Math.random()<.35)ffSay(juPick(FFL.lose))}else if(s===G.p){ffMood('happy',2);if(Math.random()<.35)ffSay(juPick(FFL.kill))}}}catch(e){}return _g.apply(this,arguments)}}
+   if(s===G.e){ffMood('angry',2)}else if(s===G.p){ffMood('happy',2)}}}catch(e){}return _g.apply(this,arguments)}}
  // the victory banner and the defeat tablet wait for the portrait's last moment
  // the game can announce the result a moment before juPost sees the killing blow, so a death still to come counts too.
  // Slow motion stretches the scene, so wait for it to actually finish (at most 5 seconds).
