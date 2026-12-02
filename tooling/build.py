@@ -163,6 +163,7 @@ head=head.replace('.pn{font-size:15px','.hub{display:flex;flex-direction:column;
 out=head+'\n'+A+'\n'+mid+'\n'+B+'\n'+tail
 exec(open(S+'patch_draftspread.py',encoding='utf-8').read())
 exec(open(S+'patch_idlebtn.py',encoding='utf-8').read())
+exec(open(S+'patch_climb.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]

@@ -61,7 +61,7 @@ OWNTX = {
            'learns a keyword (Flying, Ward, Charge or Ruthless).'),
  'walls': 'Ward. Attacking costs your opponent 1 mana per army member they attack with.',
  'heads': 'Ward. Each time your army members deal damage to your opponent, they must offer their weakest army member.',
- 'whirl': ("Ward. At the start of every third turn of your opponent's, they lose 2 life and all army members on both sides "
+ 'whirl': ("Ward. At the start of every fourth turn of your opponent's, they lose 2 life and all army members on both sides "
            "return to their owners' hands."),
  'ouro': ('Ward. Whenever your opponent attacks, the attacking army member with the highest cost (3 or more) that survives '
           'returns to their hand after combat.'),
