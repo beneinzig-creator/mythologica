@@ -70,7 +70,7 @@ function hxInkBar(){if(wkBar.hxInk)return;const _b=wkBar;wkBar=function(){try{if
 /* Sundered */
 {const f0=FX.dreun;FX.dreun=(s,o)=>{const n=reunite(s,1);draw(s,Math.max(1,n))};}
 HX('dreun',{c:1,t:'Reunite all your Body and Spirit pairs: each becomes its original again with +2/+2. Draw a card for each. If none Reunite, draw a card.'});
-HX('dbook',{c:2});
+/* Book of Gates cost lives in thoth_cards.js (1) */
 /* Gate of the Duat: any Body or Spirit dying deals 2 to the opponent (thDie in thoth.js) */
 /* Names */
 HX('yjudge',{c:3});

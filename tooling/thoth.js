@@ -4,8 +4,8 @@ const KWG='fwhzsrvdxbyqp';
 const GLN={f:'Flying',w:'Ward',h:'Charge',z:'Resilient',s:'Steadfast',r:'Ruthless',v:'Venomous',d:'Draining',x:'Siege',b:'Bulldoze',y:'Rally',q:'Opportunist',p:'Phalanx','+':'+1/+1'};
 const glName=g=>GLN[g]||(g&&g[0]=='n'&&D[g.slice(2)]?'the name of '+D[g.slice(2)][0]:String(g));
 /* ---------- amulets ---------- */
-const AMU={tscar:{eq:1},dheart:{eq:1,h:2},dwrap:{eq:1,k:'z'},dcart:{eq:1,p:1,h:1},dtwof:{eq:1,p:1,h:1},iword:{eq:1},iwas:{eq:1,p:1},ishen:{eq:1,h:1},
- idjed:{eq:1,h:3,k:'p'},ieye:{eq:1,p:1,h:1,k:'w'},ianx:{eq:2,p:1,h:1,k:'d'},gfeather:{eq:1,p:1,h:1},ylapis:{eq:0,p:1,h:1},yushab:{eq:0,p:1,h:1}};
+const AMU={tscar:{eq:1},dheart:{eq:0,h:2},dwrap:{eq:1,k:'z'},dcart:{eq:0,p:1,h:1},dtwof:{eq:0,p:1,h:1},iword:{eq:1},iwas:{eq:1,p:1},ishen:{eq:1,h:1},
+ idjed:{eq:1,h:3,k:'p'},ieye:{eq:1,p:1,h:1,k:'w'},ianx:{eq:2,p:1,h:1,k:'d'},gfeather:{eq:0,p:1,h:1},ylapis:{eq:0,p:1,h:1},yushab:{eq:0,p:1,h:1}};
 const amOf=c=>{const s=c&&sideOf(c);return s?s.bf.filter(a=>a.on===c.u&&AMU[a.id]):[]};
 const glyphsOn=c=>(c.gl||[]).length+amOf(c).filter(a=>a.id=='iword').reduce((n,a)=>n+(a.gl||[]).length,0);
 function amP(c){if(!isC(c))return 0;let n=0;for(const a of amOf(c)){const A=AMU[a.id];n+=A.p||0;if(a.id=='iwas')n+=glyphsOn(c);if(a.id=='dtwof'&&c.part=='ba')n+=1;if(a.id=='iword')n+=(a.gl||[]).filter(g=>g=='+').length}return n}
@@ -67,7 +67,8 @@ function thNameEv(ev,s,a,t){const o=s===G.p?G.e:G.p;if(!o)return;
  if(ev=='attach'||ev=='speak'){if(s===G.p&&typeof thInk=='function')thInk(1);
   const n1=nOn(s,'yclerk');if(n1){o.life-=n1;s.life=Math.min(s.max,s.life+n1)}}
  if(ev=='attach'){const n2=nOn(s,'yjudge');if(n2)tg(o).forEach(x=>{x.dmg+=n2});const n3=nOn(s,'yhall');if(n3)draw(s,n3)}
- if(ev=='speak'){const n4=nOn(s,'ystar');if(n4)draw(s,n4);const n5=nOn(s,'ytruth');if(n5){o.life-=2*n5;log('Ma\'at\'s Ledger: '+(o===G.p?'you lose ':'they lose ')+(2*n5)+' life.')}}
+ if(ev=='speak'){const n4=nOn(s,'ystar');if(n4)draw(s,n4)}
+ if(ev=='speak'||ev=='attach'){const n5=nOn(s,'ytruth');if(n5){o.life-=2*n5;log('Ma\'at\'s Ledger: '+(o===G.p?'you lose ':'they lose ')+(2*n5)+' life.')}}
  if(ev=='equip'&&a.id=='ylapis')draw(s,1);
  try{sweep();chk()}catch(e){}}
 /* the enemy puts its Names back on (it can't speak them) */
@@ -87,7 +88,7 @@ function reunite(s,extra){let n=0;const by={};for(const t of cr(s))if(t.src&&t.p
 const nOn=(s,id)=>s.bf.filter(x=>x.id==id).length;
 function thHook(ev,c){const p=G.p,e=G.e;if(!p||!e)return;
  if(ev=='insc'){if(nOn(p,'iseshat')&&p.ses!==G.turn){p.ses=G.turn;draw(p,1);log('Seshat records your glyph: you draw a card.')}}
- if(ev=='sunMine'){cr(p).filter(x=>x.id=='dshade').forEach(x=>{x.pa++;x.pd++});if(nOn(p,'gcanop'))p.mana+=nOn(p,'gcanop')}
+ if(ev=='sunMine'){const sh=cr(p).filter(x=>x.id=='dshade');sh.forEach(x=>{x.pa++;x.pd++});if(sh.length)draw(p,sh.length);if(nOn(p,'gcanop'))p.mana+=nOn(p,'gcanop')}
  if(ev=='sunTheirs'){if(nOn(p,'dsoul'))draw(p,nOn(p,'dsoul'));if(nOn(p,'gcanop'))p.mana+=nOn(p,'gcanop')}
 }
 /* opposing-Sunder cards (Parting, Sever, Weigher) also wound the new Spirit */

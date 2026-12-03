@@ -56,4 +56,9 @@ ok('Judge of Words: attaching a Name hits each opposing army member',(()=>{setup
 ok('Lapis Amulet and Ushabti are real amulets (equip 0, +1/+1)',R("AMU.ylapis.eq===0&&AMU.ylapis.p==1&&AMU.ylapis.h==1&&AMU.yushab.eq===0&&AMU.yushab.h==1"));
 ok('Book of Gates: extra Spirit of a Sundered foe joins your army',(()=>{setup();const t=big('e','tmedj');R("G.p.bf.push(mk('dbook'))");R(`thSunder(G.e.bf.find(x=>x.u==${t}),G.p)`);return R("cr(G.p).filter(x=>x.part=='ba').length")==1&&R("cr(G.e).filter(x=>x.part=='ba').length")==1})());
 ok('Parting of Souls: Sunder + 1 damage to the Spirit',(()=>{setup();const t=big('e','tmedj');R("G.p.hand=[mk('dpart')];G.p.mana=5");R(`cast(G.p.hand[0],G.e.bf.find(x=>x.u==${t}))`);R("try{sweep()}catch(e){}");return R("cr(G.e).filter(x=>x.part=='ba').length")==0&&R("cr(G.e).filter(x=>x.part=='ka').length")==1})());
+// 9. own-army balance pass
+ok('Spirit Keeper: your Spirits get +1/+2',(()=>{setup();const m=big('p','tmedj');R("G.p.bf.push(mk('dbal'))");R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return R("(()=>{const b=cr(G.p).find(x=>x.part=='ba');return thPx(b)==1&&thTx(b)==2})()")})());
+ok('Sheut draws when you Sunder your own',(()=>{setup();const m=big('p','tmedj');R("G.p.bf.push(mk('dshade'));G.p.hand=[]");R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return R("G.p.hand.length")==1})());
+ok("Ma'at's Ledger: attaching a Name costs the opponent 2",(()=>{setup();R("G.p.bf.push(mk('ytruth'));G.e.life=20;G.p.mana=5;(()=>{const c=mk('tmedj');c.f='w';G.p.bf.push(c);const n=makeName(G.p,c,1);thWear(n,c,G.p)})()");return R("G.e.life")<=18})());
+ok('cost pass: Book of Gates 1, Osiris 4, Akh 3, Names of the Dead 1',R("D.dbook[1]==1&&D.dosir[1]==4&&D.dakh[1]==3&&D.dren[1]==1&&AMU.dheart.eq===0"));
 console.log(f?'FAILS '+f:'ALL OK');
