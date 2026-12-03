@@ -52,10 +52,12 @@ MANUAL = {'ody': {
     # rounded ends and away from the papyrus capitals, cobras and ibis heads, so names never sit on the ornament.
     'common':    {'name': (105, 74, 818, 150),  'cost': (832, 72, 945, 165),  'type': (110, 868, 920, 934),
                   'text': (88, 962, 938, 1380), 'pt': (782, 1342, 975, 1432)},
-    'uncommon':  {'name': (110, 108, 828, 180), 'cost': (840, 100, 938, 195), 'type': (110, 870, 920, 940),
-                  'text': (100, 968, 930, 1385), 'pt': (775, 1342, 945, 1418)},
-    'rare':      {'name': (90, 62, 855, 132),   'cost': (862, 55, 960, 145),  'type': (100, 872, 930, 935),
+    # Dec 2026: the old rare frame (lapis vulture wings) became the uncommon, so it keeps the old rare boxes;
+    # the new rare is the golden night sky of Nut.
+    'uncommon':  {'name': (90, 62, 855, 132),   'cost': (862, 55, 960, 145),  'type': (100, 872, 930, 935),
                   'text': (100, 950, 925, 1365), 'pt': (758, 1315, 960, 1395)},
+    'rare':      {'name': (95, 130, 860, 200),  'cost': (878, 115, 982, 222), 'type': (95, 866, 945, 932),
+                  'text': (95, 958, 940, 1390), 'pt': (792, 1366, 966, 1456)},
     'legendary': {'name': (132, 120, 815, 188), 'cost': (828, 110, 918, 195), 'type': (130, 850, 900, 915),
                   'text': (130, 950, 895, 1335), 'pt': (775, 1290, 925, 1360)},
 }, 'act3': {
