@@ -1,13 +1,13 @@
 # v105: Thoth, the 4th hero, and the Egyptian realm.
-# Engine: thoth.js (Sunder/Body/Spirit/Name, glyphs and Erase, Reunite, amulets as equipment, Foresee/Record/Preempt).
+# Engine: thoth.js (Sunder/Body/Spirit/Name, glyphs and Erase, Reunite, amulets as equipment, Names worn like amulets; v127 replaced Foresee/Record/Preempt with the Names archetype).
 # Cards, hero and realm: thoth_cards.js. Pool uses the shared layout (24/24/24 + 8, 26/24/18/12).
 THOTH_POOL = {
  'D': {'C': 'dsk dbal dcut dpart dembal dheart dwrap dnomad', 'U': 'dreun dsever dshade dcart dtwof dweigh dkhep',
        'R': 'dakh dsplit dren dsoul dduat dmum', 'L': 'dosir dammit dbook'},
  'I': {'C': 'iink iscribe ichisel iword iglyph iwas tpen itut', 'U': 'isac iliv ierase ishen idjed ikhem iunwr',
        'R': 'iseshat ihekau ieye iobel ianx inarm', 'L': 'ithoth iweret iname'},
- 'Y': {'C': 'yibis yread yclerk ywatch ywarn ybab yledger yprep', 'U': 'ypre yrecall ysage ystar yfore ycopy ytrap',
-       'R': 'yhall ycount ykhon yvizier yechoes yjudge', 'L': 'ysenet ytruth yall'},
+ 'Y': {'C': 'yibis yclerk ywatch ybab ycopy yledger ywarn yread', 'U': 'ysage ystar yrecall ytrap yprep ysmith ylapis',
+       'R': 'yhall ykhon yvizier yechoes yjudge yushab', 'L': 'ysenet ytruth yall'},
  '-': {'C': 'gscroll gfeather', 'U': 'gpriest gnile gcanop', 'L': 'karma dint gweigh'}}
 _seen = set()
 for _a, _rar in THOTH_POOL.items():
@@ -42,22 +42,21 @@ _b3("function mtUp(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;", "function
 _b3("function upk2(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;mtUp(s,o);", "function upk2(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;mtUp(s,o);thUp(s,o);")
 _b3("function cast(c,t){const p=G.p,d=D[c.id];", "function cast(c,t){const p=G.p,d=D[c.id];sphPlay(c);")
 _b3("if('CEA'.includes(d[2])){enter(p,c);const P=PEND[c.id];",
-    "if('CEA'.includes(d[2])){enter(p,c);if(AMU[c.id]&&t&&typeof t=='object'){c.on=t.u;if(c.id=='iword')c.gl=['h']}const P=PEND[c.id];")
+    "if('CEA'.includes(d[2])){enter(p,c);if(AMU[c.id]&&t&&typeof t=='object'){c.on=t.u;if(c.id=='iword')c.gl=['h'];if(typeof thNameEv=='function')thNameEv('equip',p,c,t)}const P=PEND[c.id];")
 _b3("code=='x'||code=='xf')?(k=='e'&&isC(T)):", "code=='x'||code=='xf')?(k=='e'&&isC(T)):code=='x3'?(k=='e'&&isC(T)&&D[T.id][1]<=3):")
 _b3("G.endstep=0;clean();sweep();if(chk())return render();G.sel=[];return enemyTurn()}",
     "G.endstep=0;thEnd(G.p);sphCheck();clean();sweep();if(chk())return render();G.sel=[];if(G.p.xt){G.p.xt=0;log('Senet with the Moon: you take an extra turn.');startP();return render()}return enemyTurn()}")
 _b3("e.mana-=cost(pl);e.hand=e.hand.filter(x=>x!==pl);log(e.nm+' plays '+d[0]+'.');",
-    "e.mana-=cost(pl);e.hand=e.hand.filter(x=>x!==pl);log(e.nm+' plays '+d[0]+'.');if(typeof thEnemyPlay=='function'&&thEnemyPlay(e,pl)){sweep();if(chk())return;if(!await pause())return;continue}")
+    "e.mana-=cost(pl);e.hand=e.hand.filter(x=>x!==pl);log(e.nm+' plays '+d[0]+'.');")
 # ---- input: speak a Name, equip an amulet ----
 _b3("if(k=='h'){const c=p.hand.find(x=>x.u==u),d=D[c.id];",
-    "if(k=='spk'){const c=p.hand.find(x=>x.u==u);if(!c||!c.ren||!['main','blockP','dmgP'].includes(G.phase))return;speak(c);return render()}\nif(k=='h'){const c=p.hand.find(x=>x.u==u),d=D[c.id];")
+    "if(k=='spk'){const c=p.bf.find(x=>x.u==u);if(!c||!c.ren||!['main','blockP','dmgP'].includes(G.phase))return;if(p.spk)return msg('You can speak only one Name each turn.');speak(c);return render()}\nif(k=='h'){const c=p.hand.find(x=>x.u==u),d=D[c.id];")
 _b3("if(k=='p'){const c=sf(p);if(TAPA[c.id]){",
-    "if(k=='p'){const c=sf(p);if(c&&AMU[c.id]&&!c.on){if(G.phase!='main')return msg('Equip amulets during your main phase.');const q=AMU[c.id].eq;if(p.mana<q)return msg('Equipping '+D[c.id][0]+' costs '+q+' mana.');if(!cr(p).length)return msg('You have no army member to equip.');G.mode={tgt:'eq',am:c};return msg('Choose one of your army members to wear '+D[c.id][0]+' (◆'+q+').')}if(TAPA[c.id]){")
-_b3("if(M.tgt===3){", "if(M.tgt==='eq'){if(!t||typeof t!='object'||k!='p'||!isC(t)){G.msg='Cancelled.';return render()}p.mana-=AMU[M.am.id].eq;M.am.on=t.u;log('You equip '+D[M.am.id][0]+' to '+D[t.id][0]+'.');return render()}if(M.tgt===3){")
+    "if(k=='p'){const c=sf(p);if(c&&AMU[c.id]&&!c.on){const vb=c.ren?'attach':'equip';if(G.phase!='main')return msg(c.ren?'Attach Names during your main phase.':'Equip amulets during your main phase.');const q=eqCost(c,p);if(p.mana<q)return msg((c.ren?'Attaching ':'Equipping ')+D[c.id][0]+' costs '+q+' mana.');if(!cr(p).length)return msg('You have no army member to '+vb+' it to.');G.mode={tgt:'eq',am:c};return msg('Choose one of your army members to wear '+D[c.id][0]+' (◆'+q+').')}if(TAPA[c.id]){")
+_b3("if(M.tgt===3){", "if(M.tgt==='eq'){if(!t||typeof t!='object'||k!='p'||!isC(t)){G.msg='Cancelled.';return render()}const er=thWear(M.am,t,p);if(er)G.msg=er;return render()}if(M.tgt===3){")
 # ---- display ----
 _b3("+(c.dis&&!WDIS.includes(c.id)?' Disintegrate.':'');\nconst rr", "+(c.dis&&!WDIS.includes(c.id)?' Disintegrate.':'')+(isC(c)?glyphTxt(c):amTxt(c));\nconst rr")
-_b3("data-z=\"${z}\">${bs}${rr", "data-z=\"${z}\">${bs}${t=='h'&&c.ren?`<b class=\"ob spk\" data-z=\"spk:${c.u}\" title=\"Speak the name: gain 2 mana\">◆+2</b>`:''}${rr")
-_b3("<div class=\"cn\" style=\"margin-top:3px;opacity:.85\">◆ Mana ${e.mana}</div>", "<div class=\"cn\" style=\"margin-top:3px;opacity:.85\">◆ Mana ${e.mana}</div>${foreStrip()}")
+_b3("data-z=\"${z}\">${bs}${rr", "data-z=\"${z}\">${bs}${t=='p'&&c.ren&&!c.on&&typeof canSpeak=='function'&&canSpeak(c)?`<b class=\"ob spk\" data-z=\"spk:${c.u}\" title=\"Speak the Name: gain 2 mana (once each turn)\">◆+2</b>`:''}${rr")
 _b3("const RWORD=()=>((G&&G.ch)||'ody')=='odin'?'the Nine Worlds':((G&&G.ch)==='wukong'?'the Western Heaven':'the strait');",
     "const RWORD=()=>({odin:'the Nine Worlds',wukong:'the Western Heaven',thoth:'the Two Lands'})[(G&&G.ch)||'ody']||'the strait';")
 _b3("const SAGA=()=>((G&&G.ch)||'ody')=='odin'?'The saga of Ragnarok':((G&&G.ch)==='wukong'?'The Journey to the West':'The Odyssey');",
@@ -65,6 +64,5 @@ _b3("const SAGA=()=>((G&&G.ch)||'ody')=='odin'?'The saga of Ragnarok':((G&&G.ch)
 # realm particles: drifting sand and gold for Egypt
 _b3("  none:()=>({x:R()*W,y:R()*H,vx:-.08", "  thoth:()=>({x:-10,y:R()*H,vx:.35+R()*.6,vy:-.05+R()*.1,r:.5+R()*1.4,a:.18+R()*.35,tw:R()*6.28,c:R()<.7?'226,196,130':'255,226,160'}),\n  none:()=>({x:R()*W,y:R()*H,vx:-.08")
 THCSS = (".ob.spk{background:#2a1f08;color:#ffd98a;border-color:#e0b04a;cursor:pointer;left:auto;right:4px;top:4px}.ob.spk:hover{background:#4a3410}"
- ".fsee{color:#cfe0ff;max-width:420px;white-space:normal}"
  ".rl-thoth::before,.rl-thoth::after{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24'%3E%3Cpath d='M0 16L6 8L12 16L18 8L24 16L30 8L36 16' fill='none' stroke='%23e0b04a55' stroke-width='2.5' transform='translate(0 1.5)'/%3E%3Cpath d='M0 16L6 8L12 16L18 8L24 16L30 8L36 16' fill='none' stroke='%23000000aa' stroke-width='2.5'/%3E%3C/svg%3E\")}")
 _b3("html.gs .hdet{animation:none}\n", "html.gs .hdet{animation:none}\n" + THCSS + "\n")

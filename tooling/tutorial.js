@@ -48,10 +48,10 @@ function tutHi(s){if(s.hi)return typeof s.hi=='function'?s.hi():s.hi;
  if(s.k=='offer'){const u=bfU(s.id);return u?`.fp .ob[data-z="o:${u}"]`:''}
  if(s.k=='bp')return'[data-b="bp"]';
  if(s.k=='stance')return bfAll(s.id).filter(c=>!!c.def!=!!s.want).map(c=>`.fp .sb[data-z="s:${c.u}"]`).join(',');
- if(s.k=='speak')return'.hand .spk';
+ if(s.k=='speak')return'.fp .spk';
  if(s.k=='fin')return!G.atkd&&cr(G.p).some(canAtk)?'[data-b="atkall"],[data-b="res"]':'[data-b="end"]';
- if(s.k=='equip'){const a=G.p.bf.find(x=>x.id==s.id);return a?`.fp .cd[data-z="p:${a.u}"],.fp .cd`:''}return''}
-function tutSnap(){const p=G.p,t=G.tut;t.si=t.s;t.sn={t:G.turn,h:{},b:{},bp:p.bp||0,ren:p.hand.filter(c=>c.ren).length};p.hand.forEach(c=>{t.sn.h[c.id]=(t.sn.h[c.id]||0)+1});p.bf.forEach(c=>{t.sn.b[c.id]=(t.sn.b[c.id]||0)+1})}
+ if(s.k=='equip'){const a=G.p.bf.find(x=>tMatch(x,s.id)&&!x.on);return a?`.fp .cd[data-z="p:${a.u}"],.fp .cd`:''}return''}
+function tutSnap(){const p=G.p,t=G.tut;t.si=t.s;t.sn={t:G.turn,h:{},b:{},bp:p.bp||0,ren:p.bf.filter(c=>c.ren&&!c.on).length};p.hand.forEach(c=>{t.sn.h[c.id]=(t.sn.h[c.id]||0)+1});p.bf.forEach(c=>{t.sn.b[c.id]=(t.sn.b[c.id]||0)+1})}
 function tutIsDone(s){const p=G.p,n=G.tut.sn;if(s.done)return s.done();if(s.k=='fin')return false;
  switch(s.k){case'play':return(s.id=='@ren'?cntIn(p.hand,'@ren')<n.ren:cntIn(p.hand,s.id)<(n.h[s.id]||0))&&!G.mode&&!G.pend;
   case'atk':return!!G.atkd&&!G.cmb&&G.phase=='main';
@@ -59,8 +59,8 @@ function tutIsDone(s){const p=G.p,n=G.tut.sn;if(s.done)return s.done();if(s.k=='
   case'offer':return cntIn(p.bf,s.id)<(n.b[s.id]||0);
   case'bp':return(p.bp||0)>n.bp;
   case'stance':{const L=bfAll(s.id);return L.length>0&&L.every(c=>!!c.def==!!s.want)}
-  case'speak':return p.hand.filter(c=>c.ren).length<n.ren;
-  case'equip':return p.bf.some(x=>x.id==s.id&&x.on&&(!s.tgt||(p.bf.find(y=>y.u==x.on)||{}).id==s.tgt))}return false}
+  case'speak':return p.bf.filter(c=>c.ren&&!c.on).length<n.ren;
+  case'equip':return p.bf.some(x=>tMatch(x,s.id)&&x.on&&(!s.tgt||(p.bf.find(y=>y.u==x.on)||{}).id==s.tgt))}return false}
 /* the guide, followed exactly (tests) */
 function tutTarget(t){const e=G.e,p=G.p;if(!t)return;if(t=='ef')return hd0('ef');const [k,id]=t.split(':');const L=(k=='e'?e:p).bf.filter(x=>x.id==id);const c=L.find(x=>!x.tap)||L[0];if(c)hd0(k+':'+c.u)}
 function tutAuto(){const s=tutStep();if(!s||G.phase!='main')return;
@@ -72,8 +72,8 @@ function tutAuto(){const s=tutStep();if(!s||G.phase!='main')return;
  if(s.k=='offer')return hd0('o:'+bfU(s.id));
  if(s.k=='bp')return bt('bp');
  if(s.k=='stance'){const c=bfAll(s.id).find(x=>!!x.def!=!!s.want);if(c)hd0('s:'+c.u);return}
- if(s.k=='speak'){const c=G.p.hand.find(x=>x.ren);if(c)hd0('spk:'+c.u);return}
- if(s.k=='equip'){const a=G.p.bf.find(x=>x.id==s.id);if(a){hd0('p:'+a.u);if(G.mode)tutTarget('p:'+s.tgt)}}}
+ if(s.k=='speak'){const c=G.p.bf.find(x=>x.ren&&!x.on);if(c)hd0('spk:'+c.u);return}
+ if(s.k=='equip'){const a=G.p.bf.find(x=>tMatch(x,s.id)&&!x.on);if(a){hd0('p:'+a.u);if(G.mode)tutTarget('p:'+s.tgt)}}}
 function tutAutoBlock(){const s=tutStep();if(G.phase!='blockP')return;const used=new Set();
  ((s&&s.blk)||[]).forEach(([mine,theirs])=>{const b=G.p.bf.find(x=>x.id==mine&&!used.has(x.u)&&!x.tap);const a=G.cmb.atk.map(u=>G.e.bf.find(x=>x.u==u)).find(x=>x&&x.id==theirs&&!Object.keys(G.cmb.blk).includes(String(x.u)));if(b&&a){used.add(b.u);hd0('p:'+b.u);hd0('e:'+a.u)}});
  if(s&&s.q){const u=handU2(s.q);if(u){hd0('h:'+u);if(G.mode)tutTarget(s.qt)}}bt('res')}
@@ -241,21 +241,20 @@ const TUT=[
  S.play('wrod','Spend it on <b>Iron Rod</b> at the enemy\'s life.','ef'),
  S.atk(['wmonk','wclone'],'Attack with both, then <b>Resolve combat</b>.')]},
 /* ---------------- Thoth ---------------- */
-{id:'th1',h:'thoth',t:'Sundered',sub:'Split army members into Body and Spirit, and use their Names.',ename:'The Clay Giant',eic:'🗿',elife:4,ebg:['#1a1206','#6a5222'],
- deck:['tmedj','tmedj','tsun','iink','dcut','tmedj','tscr','tmedj'],edeck:['tgiant',...DUMMIES],
+{id:'th1',h:'thoth',t:'Sundered',sub:'Split army members into Body and Spirit.',ename:'The Clay Giant',eic:'🗿',elife:1,ebg:['#1a1206','#6a5222'],
+ deck:['tmedj','tmedj','dcut','tmedj','tsun','iink','tscr','tmedj'],edeck:['tgiant',...DUMMIES],
  steps:[
- S.info('Thoth splits army members apart. <b>Sunder</b> one and it becomes its <b>Body</b> (no power, can\'t block) and its <b>Spirit</b> (1 health), and you take its <b>Name</b>.'),
+ S.info('Thoth splits army members apart. <b>Sunder</b> one and its <b>Spirit</b> gets all its power (1 health, can\'t block), its <b>Body</b> all its health (1 power, can\'t attack). Its keywords and abilities go into its <b>Name</b>, in its owner\'s items.'),
  S.play('tmedj','Play <b>Medjay of the Temple</b>.'),
  S.play('tmedj','Play the second <b>Medjay</b>.'),
  S.end('Press <b>End turn</b>. The enemy will raise a Clay Giant to block you.'),
- S.play('tsun','Cast <b>Sunder the Soul</b> on the <b>Clay Giant</b>.','e:tgiant'),
- S.speak('You took the Giant\'s <b>Name</b>. Click the <b>◆+2</b> badge on it to <b>speak</b> the Name: +2 mana.'),
- S.play('iink','Cast <b>Ink of Seshat</b> on a Medjay: +1/+1 and Ruthless, written as glyphs.','p:tmedj'),
- S.atk(['tmedj','tmedj'],'The Giant can\'t block any more. Attack with both Medjay, then <b>Resolve combat</b>.'),
+ S.play('dcut','You can Sunder your own army members. Cast <b>Ritual Knife</b> on a Medjay: you keep its Spirit and Body, its Name goes to your items, and you draw a card.','p:tmedj'),
+ S.speak('Click the <b>◆+2</b> badge on your Name to <b>speak</b> it: +2 mana. Thoth can speak one Name each turn.'),
+ S.play('tmedj','Spend the mana: play another <b>Medjay</b>.'),
  S.end('Press <b>End turn</b>.'),
- S.play('dcut','You can Sunder your own army members too. Cast <b>Ritual Knife</b> on a Medjay: it splits, you take its Name, and you draw a card.','p:tmedj'),
- S.play('@ren','This time <b>write</b> the Name instead of speaking it: play it on your other Medjay to give it +1/+1.','p:tmedj'),
- S.atk(['tmedj'],'Attack with the Medjay, then <b>Resolve combat</b>.')]},
+ S.play('tsun','Now Sunder theirs. Cast <b>Sunder the Soul</b> on the <b>Clay Giant</b>: its Spirit (2/1) can\'t block, its Body (1/6) can\'t attack, and its Name goes to the enemy\'s items.','e:tgiant'),
+ S.play('iink','Cast <b>Ink of Seshat</b> on a Medjay: +1/+1 and Ruthless, written as glyphs.','p:tmedj'),
+ S.atk(['tmedj','tmedj'],'The Body can block only one of them. Attack with both Medjay, then <b>Resolve combat</b>.')]},
 {id:'th2',h:'thoth',t:'Scribes',sub:'Write glyphs and equip amulets.',ename:'Training Camp',eic:'🎯',elife:12,ebg:['#1a1206','#5a4a2a'],
  deck:['tmedj','iink','gfeather','tscr','iwas','tmedj','iscribe','tmedj'],edeck:DUMMIES,
  steps:[
@@ -270,19 +269,19 @@ const TUT=[
  S.play('iwas','Play the <b>Was-Sceptre</b> and put it on the Medjay: +1/+0, and +1/+0 more for each glyph on it.','p:tmedj'),
  S.info('If an amulet\'s wearer dies, the amulet stays on the battlefield: click it and another army member to move it (it costs its equip price).'),
  S.atk(['tmedj'],'Attack with the Medjay, then <b>Resolve combat</b>.')]},
-{id:'th3',h:'thoth',t:'Recorder',sub:'Foresee the enemy\'s cards and punish them.',ename:'Training Camp',eic:'🎯',elife:6,ebg:['#1a1206','#4a3a1a'],
- deck:['yfore','yibis','ywatch','tmedj','ypre','tmedj','tscr'],edeck:['tdum','tblk','tdum','tdum','tdum','tdum','tdum','tdum','tdum','tdum'],
+{id:'th3',h:'thoth',t:'Names',sub:'Wear Names like amulets.',ename:'Training Camp',eic:'🎯',elife:6,ebg:['#1a1206','#4a3a1a'],
+ deck:['tmedj','tscr','ywatch','ycopy','yclerk','tmedj','tmedj'],edeck:DUMMIES,
  steps:[
- S.info('The <b>Recorder</b> reads the future. <b>Foresee</b> marks the enemy\'s next cards (listed under their mana, 👁), and other cards punish them for playing what you saw.'),
- S.play('yfore','Play <b>Foreknowledge</b>: whenever they play a Foreseen card, they lose 2 life.'),
- S.play('yibis','Play <b>Ibis of Thoth</b>: it Foresees the top 2 cards of their deck.'),
- S.end('Press <b>End turn</b> and watch them play what you foresaw.'),
- S.play('ywatch','Play <b>Watcher at the Gate</b>: it Foresees their whole hand.'),
- S.atk(['yibis'],'Attack with the <b>Ibis</b> (Flying), then <b>Resolve combat</b>.'),
- S.end('Press <b>End turn</b>. Every card they play now costs them 2 life.'),
- S.play('ypre','Their next foreseen card is a <b>Shield Dummy</b> that would block you. Cast <b>Preempt</b>: when they play it, it fails. You draw a card.'),
- S.atk(['yibis','ywatch'],'Attack with the <b>Ibis</b> and the <b>Watcher</b>, then <b>Resolve combat</b>.'),
- S.end('Press <b>End turn</b>. Their preempted card fails, and the rest still cost them life.')]}
+ S.info('A <b>Name</b> holds an army member\'s keywords and abilities. Names cards copy them, and you can attach a Name (◆1) to another army member, like an amulet.'),
+ S.play('tmedj','Play <b>Medjay of the Temple</b>.'),
+ S.play('tscr','Play <b>Temple Scribe</b>: it writes a glyph of <b>Ward</b> onto the Medjay.','p:tmedj'),
+ S.end('Press <b>End turn</b>.'),
+ S.play('ywatch','Play <b>Watcher at the Gate</b>: it gets +2/+0 while it wears a Name or an amulet.'),
+ S.atk(['tmedj'],'Attack with the Medjay, then <b>Resolve combat</b>.'),
+ S.end('Press <b>End turn</b>.'),
+ S.play('ycopy','Cast <b>Scribe\'s Copy</b> on the Medjay: a copy of its Name (with Ward) goes to your items, and you draw a card.','p:tmedj'),
+ S.equip('@ren','ywatch','Click the <b>Name</b> in your items, then the <b>Watcher</b>, to attach it (◆1): the Watcher gains Ward and +2/+0.'),
+ S.atk(['ywatch','tmedj'],'Attack with the <b>Watcher</b> and the <b>Medjay</b>, then <b>Resolve combat</b>.')]}
 ];
 
 const JOURNEY=[
@@ -303,7 +302,7 @@ const TIPS={
  'loc:altar':'<b>Altar.</b> Duplicate a card or upgrade one (once each). Legendary cards can\'t be duplicated or upgraded here.',
  'main:odin':'<b>Your first fight.</b> You get 2 mana a turn. Press <b>Blood price</b> to pay life for 1 more (once per turn). Life you lose builds Rage; at 3 Rage you are Wounded, and many of your cards get stronger. Damage stays on army members between turns.',
  'main:wukong':'<b>Your first fight.</b> You get 2 mana a turn. Play cards of different types (Strike, Trick, Leap) one after another to raise your Momentum, which powers many of your cards. It resets every turn.',
- 'main:thoth':'<b>Your first fight.</b> You get 2 mana a turn. Sunder an army member to take its Name, then speak the Name (◆+2) for mana or write it onto an army member. Click an amulet on the battlefield to equip it.',
+ 'main:thoth':'<b>Your first fight.</b> You get 2 mana a turn. Sunder splits an army member into its Spirit (all its power) and Body (all its health); its Name goes to its owner\'s items. Click a Name or an amulet in your items to put it on an army member, or speak a spare Name (◆+2) once a turn for mana.',
  main:'<b>Your first fight.</b> You get 2 mana a turn. Offer army members (click 💀) for more. Click a card\'s form label to switch between attack and defense form. Damage stays on army members between turns.',
  kleos:'<b>Prestige.</b> Each of your surviving army members earns a permanent upgrade. Pick one for each.',
  bossp:'<b>The guardian.</b> Choose which boss to face. Each boss casts its trump on its first turn: a card that changes the rules of the fight.',
@@ -311,7 +310,7 @@ const TIPS={
 };
 /* v108: the turn-start message names the hero's own mana source (every hero can still offer) */
 const TURNM={ody:'offer army members (💀) for more.',odin:'press Blood price to pay life for 1 more, or offer army members (💀).',
- wukong:'play different card types in a row (Strike, Trick, Leap) to build Momentum.',thoth:'speak a Name (◆+2) or offer army members (💀) for more.'};
+ wukong:'play different card types in a row (Strike, Trick, Leap) to build Momentum.',thoth:'speak a spare Name (◆+2, once a turn) or offer army members (💀) for more.'};
 function turnMsg(){return'Your turn. Mana refills to 2; '+(TURNM[(G&&G.ch)||'ody']||TURNM.ody)}
 /* ---------- tutorial flow ---------- */
 function tutStart(i){const L=TUT[i];if(!L)return;const h=L.h||'ody';setChar(h);UND=null;U=0;

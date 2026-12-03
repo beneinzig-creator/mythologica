@@ -12,7 +12,7 @@ const ctx=vm.createContext({console:{log(){},warn(){},error(){}},setTimeout:()=>
  addEventListener(){},matchMedia:()=>({matches:false,addEventListener(){}}),navigator:{userAgent:''},location:{search:''},MutationObserver:function(){this.observe=()=>{}}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);
 // terms that are statuses or mechanics even when written in lower case
-const TERMS=['blind','blinded','sealed','seal','sunder','sundered','marked','mark','momentum','inscribe','inscribed','glyph','glyphs','foresee','foreseen','preempt','preempted','record','recorded',
+const TERMS=['blind','blinded','sealed','seal','sunder','sundered','marked','mark','momentum','inscribe','inscribed','glyph','glyphs','attach','attached',
  'erase','erased','reunite','reunited','akh','speak','silk','cocoon','cocooned','cursed','curse','possessed','possess','quarry','disintegrate','burn','burning','ruin','marked','fade','fading',
  'frozen','freeze','enthralled','bounce','mimic','mimicked','swine','shabti','khrafstra','locust','lie','bargain','herald','fly','name','body','spirit','wounded','carve','fallen','clock','sentinel','berserker'];
 const out=R(`(()=>{const G2=GLS(),KN=new Set(Object.values(KWT).map(x=>x.replace('.','').toLowerCase()));
