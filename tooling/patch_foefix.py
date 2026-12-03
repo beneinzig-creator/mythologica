@@ -53,16 +53,17 @@ out = rep(out, "document.body.appendChild(o);SFX.play(boss?'gong':'stamp');",
           "document.body.appendChild(o);if(fig)fxFit(o);SFX.play(boss?'gong':'stamp');")
 out = rep(out, "function fxIntro(){",
           "function fxFit(o){const go=()=>{if(!o.isConnected){removeEventListener('resize',go);return}const t=o.querySelector('.fxin-in');if(!t)return;"
+          "const dt=o.classList.contains('det');o.classList.remove('det');"
           "const vw=innerWidth,vh=innerHeight,full=Math.min(vh,vw/1.5),m=Math.max(8,vw*.015),set=(k,v)=>o.style.setProperty(k,v.toFixed(1)+'px');"
           "o.classList.remove('side');const pb=parseFloat(getComputedStyle(o).paddingBottom)||0,gap=Math.max(8,vh*.02),avail=vh-t.offsetHeight-pb-gap;"
-          "const hs=Math.max(0,Math.min(full,avail)),col=Math.min(440,Math.max(250,vw*.3)),hd=Math.max(0,Math.min(vh,(vw-col-2*m)/1.5));"
+          "const hs=Math.max(0,Math.min(full,avail)),col=Math.min(400,Math.max(240,vw*.26)),hd=Math.max(0,Math.min(vh,(vw-col-2*m)/1.5));"
           "let h,top,left;"
           "if(hd>hs*1.08&&hd>=vh*.5){o.classList.add('side');set('--fm',m);left=m;"
           # a long description gets a wider column: shrink the painting step by step until the text fits beside it
           " for(h=hd;;h*=.93){set('--tw',vw-left-h*1.5-m);if(t.offsetHeight<=vh-4||h*.93<Math.max(hs,vh*.42))break}top=(vh-h)/2;"
           " if(t.offsetHeight>vh-4){o.classList.remove('side');h=Math.min(full,Math.max(avail,vh*.6));left=(vw-h*1.5)/2;top=Math.max(0,Math.min((avail-h)/2,vh-h))}}"
           "else{h=Math.min(full,Math.max(avail,Math.min(full,vh*.6,hs>=vh*.45?hs:vh*.6)));if(hs>=vh*.45)h=hs;left=(vw-h*1.5)/2;top=Math.max(0,Math.min((avail-h)/2,vh-h))}"
-          "set('--fh',h);set('--fw',h*1.5);set('--ft',top);set('--fl',left)};"
+          "set('--fh',h);set('--fw',h*1.5);set('--ft',top);set('--fl',left);if(dt)o.classList.add('det')};"
           "go();addEventListener('resize',go)}\n"
           "function fxIntro(){")
 _CSSFF = (
@@ -88,3 +89,37 @@ out = rep(out, "#fxin.fig .fxin-ic{font-size:0;filter:none}", _CSSFF + "#fxin.fi
 #    cropped from the top too, cutting off Helios's head, Hector's crest and Circe's crown; it now keeps the top edge
 #    and crops only from the bottom, behind the text.
 out = rep(out, "var(--bart) center 35%/cover no-repeat", "var(--bart) center top/cover no-repeat")
+
+# 6. The lore goes behind a Details button (Ben, Dec 2026: "make another button on the screen that says 'details' and put
+#    the white text behind that"). The screen shows only the essentials: what kind of foe, its name, its gameplay hint
+#    and its trump card, so the painting gets the room. Details opens the whole lore, not just its first two sentences.
+out = rep(out, r"""const lore=boss&&B.lore?B.lore.split(/(?<=\.)\s+/).slice(0,2).join(' '):((B.lore?B.lore.split(/(?<=\.)\s+/).slice(0,2).join(' ')+'<span class="fxin-h">'+fxDot(B.hint)+'</span>':(B.hint||''))),tn=""",
+          r"""const lr=B.lore||'',ht=boss?'':fxDot(B.hint||''),lore=lr||ht,tn=""")
+out = rep(out, """<div class="fxin-n">${B.n}</div>${lore?`<div class="fxin-l">${lore}</div>`:''}${tn?`<div class="fxin-t"><span>Trump</span>${tn}</div>`:''}<div class="fxin-c">Click to begin</div></div>`;""",
+          """<div class="fxin-n">${B.n}</div>${ht?`<div class="fxin-h">${ht}</div>`:''}${tn?`<div class="fxin-t"><span>Trump</span>${tn}</div>`:''}${lr?`<div class="fxin-l">${lr}</div>`:''}<div class="fxin-b">${lr?'<button type="button" class="fxin-d">Details</button>':''}<div class="fxin-c">Click to begin</div></div></div>`;""")
+out = rep(out, "document.body.appendChild(o);if(fig)fxFit(o);",
+          "document.body.appendChild(o);{const db=o.querySelector('.fxin-d');if(db){db.addEventListener('click',e=>{e.stopPropagation();o.classList.add('det');db.blur()});o.addEventListener('click',e=>{if(o.classList.contains('det')){e.stopImmediatePropagation();o.classList.remove('det')}},true)}}if(fig)fxFit(o);")
+out = rep(out, "if(lore)tl.from(o.querySelector('.fxin-l'),{opacity:0,y:10,duration:.6},'-=.2');",
+          "if(ht)tl.from(o.querySelector('.fxin-h'),{opacity:0,y:10,duration:.6},'-=.2');")
+out = rep(out, "tl.from(o.querySelector('.fxin-c'),{opacity:0,duration:.5},'+=.3');",
+          "tl.from(o.querySelectorAll('.fxin-b>*'),{opacity:0,duration:.5},'+=.3');")
+_CSSDET = (
+    '#fxin .fxin-in>.fxin-h{display:block;margin:10px auto 0;max-width:34em;font-style:normal;font-size:clamp(13px,calc(1.2vh + 6px),17px);line-height:1.4;opacity:1;color:#eadcb4;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 16px #000}'
+    '#fxin .fxin-l{display:none}'
+    # Details opens the lore in a panel over the screen; a tap anywhere closes it again (and doesn't start the fight)
+    '#fxin.det .fxin-l{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;box-sizing:border-box;'
+    'width:min(600px,90vw);max-height:86vh;overflow:auto;margin:0;padding:clamp(14px,3vh,26px) clamp(16px,3vw,30px);border-radius:14px;'
+    'background:#0d0a07f2;border:1px solid #c9a24a77;box-shadow:0 0 0 100vmax #0009,0 10px 40px #000;text-align:left;'
+    'font-size:clamp(15px,calc(1.5vh + 7px),19px);line-height:1.5}'
+    '#fxin.det .fxin-l::after{content:"Tap anywhere to close";display:block;margin-top:12px;text-align:center;font:12px var(--fb);'
+    'font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#eadcb4;opacity:.6}'
+    # side by side on a short window: the trump banner scales with the window height
+    '#fxin.fig.side .fxin-t{font-size:clamp(13px,2.6vh,20px);padding:clamp(3px,.8vh,6px) clamp(10px,1.8vh,18px)}'
+    '#fxin.fig.side .fxin-t span{font-size:clamp(8px,1.4vh,11px)}'
+    '#fxin .fxin-b{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px}'
+    '#fxin .fxin-b .fxin-c{margin:0}'
+    '#fxin .fxin-d{font:600 13px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:#f0dca4;background:#0009;'
+    'border:1px solid #c9a24a99;border-radius:999px;padding:6px 16px;cursor:pointer;text-shadow:0 1px 2px #000}'
+    '#fxin .fxin-d:hover{background:#000c;border-color:#e6c06a;color:#fff3cc}'
+)
+out = rep(out, "#fxin.fig .fxin-ic{font-size:0;filter:none}", _CSSDET + "#fxin.fig .fxin-ic{font-size:0;filter:none}")
