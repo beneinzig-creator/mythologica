@@ -29,9 +29,10 @@ ok('full army: thSunder itself refuses',R("thSunder(G.e.bf[0],G.p)")==0);
 // 4. own Sunder, speak once a turn, Ink
 setup();const m=big('p','tmedj');R("G.p.hand=[mk('dcut')];G.p.mana=5;G.p.ink=0");R(`cast(G.p.hand[0],G.p.bf.find(x=>x.u==${m}))`);
 ok('Ritual Knife on your own: Name in YOUR items',R("G.p.bf.filter(x=>x.ren).length")==1);
+ok('gaining a Name writes 1 Ink',R("G.p.ink")==1);
 const nm0=R("G.p.bf.find(x=>x.ren).u");const mana0=R("G.p.mana");
 R(`speak(G.p.bf.find(x=>x.u==${nm0}))`);ok('speak from the items row: +2 mana, Name gone',R("G.p.mana")==mana0+2&&R("G.p.bf.filter(x=>x.ren).length")==0);
-ok('speaking writes 1 Ink',R("G.p.ink")==1);
+ok('speaking writes 1 more Ink',R("G.p.ink")==2);
 R("(()=>{const c=mk('tmedj');c.f='w';G.p.bf.push(c);G.p.hand=[mk('ycopy')];G.p.mana=5;cast(G.p.hand[0],c)})()");
 ok('Scribe\'s Copy copies a Name into your items',R("G.p.bf.filter(x=>x.ren).length")==1);
 ok('a second speak in the same turn is refused',R("speak(G.p.bf.find(x=>x.ren))")==0);
@@ -51,4 +52,8 @@ ok('The All-Seeing Scribe wears every unattached Name',R("G.p.bf.filter(x=>x.ren
 // 7. Names cards in the pool, Foresee gone
 ok('Names archetype: 24 cards, no Foresee left',R("CHARS.thoth.pool.filter(x=>TAG[x]=='Y').length")==24&&!/foresee\(/i.test(src)&&R("ARCH.Y")=='Names');
 ok('Judge of Words: attaching a Name hits each opposing army member',(()=>{setup();big('e','tmedj');R("G.p.bf.push(mk('yjudge'));(()=>{const c=mk('tmedj');c.f='w';G.p.bf.push(c);makeName(G.p,c,1);thWear(G.p.bf.find(x=>x.ren),c,G.p)})()");return R("G.e.bf.find(isC).dmg")==1})());
+// 8. tuning: new amulets work, Book of Gates Spirit joins YOUR army, Parting wounds the Spirit
+ok('Lapis Amulet and Ushabti are real amulets (equip 0, +1/+1)',R("AMU.ylapis.eq===0&&AMU.ylapis.p==1&&AMU.ylapis.h==1&&AMU.yushab.eq===0&&AMU.yushab.h==1"));
+ok('Book of Gates: extra Spirit of a Sundered foe joins your army',(()=>{setup();const t=big('e','tmedj');R("G.p.bf.push(mk('dbook'))");R(`thSunder(G.e.bf.find(x=>x.u==${t}),G.p)`);return R("cr(G.p).filter(x=>x.part=='ba').length")==1&&R("cr(G.e).filter(x=>x.part=='ba').length")==1})());
+ok('Parting of Souls: Sunder + 1 damage to the Spirit',(()=>{setup();const t=big('e','tmedj');R("G.p.hand=[mk('dpart')];G.p.mana=5");R(`cast(G.p.hand[0],G.e.bf.find(x=>x.u==${t}))`);R("try{sweep()}catch(e){}");return R("cr(G.e).filter(x=>x.part=='ba').length")==0&&R("cr(G.e).filter(x=>x.part=='ka').length")==1})());
 console.log(f?'FAILS '+f:'ALL OK');

@@ -4,8 +4,8 @@ const KWG='fwhzsrvdxbyqp';
 const GLN={f:'Flying',w:'Ward',h:'Charge',z:'Resilient',s:'Steadfast',r:'Ruthless',v:'Venomous',d:'Draining',x:'Siege',b:'Bulldoze',y:'Rally',q:'Opportunist',p:'Phalanx','+':'+1/+1'};
 const glName=g=>GLN[g]||(g&&g[0]=='n'&&D[g.slice(2)]?'the name of '+D[g.slice(2)][0]:String(g));
 /* ---------- amulets ---------- */
-const AMU={tscar:{eq:1},dheart:{eq:1,h:2},dwrap:{eq:1,k:'z'},dcart:{eq:2},dtwof:{eq:1,p:1,h:1},iword:{eq:1},iwas:{eq:1,p:1},ishen:{eq:1,h:1},
- idjed:{eq:1,h:3,k:'p'},ieye:{eq:1,p:1,h:1,k:'w'},ianx:{eq:2,p:1,h:1,k:'d'},gfeather:{eq:1,p:1,h:1}};
+const AMU={tscar:{eq:1},dheart:{eq:1,h:2},dwrap:{eq:1,k:'z'},dcart:{eq:1,p:1,h:1},dtwof:{eq:1,p:1,h:1},iword:{eq:1},iwas:{eq:1,p:1},ishen:{eq:1,h:1},
+ idjed:{eq:1,h:3,k:'p'},ieye:{eq:1,p:1,h:1,k:'w'},ianx:{eq:2,p:1,h:1,k:'d'},gfeather:{eq:1,p:1,h:1},ylapis:{eq:0,p:1,h:1},yushab:{eq:0,p:1,h:1}};
 const amOf=c=>{const s=c&&sideOf(c);return s?s.bf.filter(a=>a.on===c.u&&AMU[a.id]):[]};
 const glyphsOn=c=>(c.gl||[]).length+amOf(c).filter(a=>a.id=='iword').reduce((n,a)=>n+(a.gl||[]).length,0);
 function amP(c){if(!isC(c))return 0;let n=0;for(const a of amOf(c)){const A=AMU[a.id];n+=A.p||0;if(a.id=='iwas')n+=glyphsOn(c);if(a.id=='dtwof'&&c.part=='ba')n+=1;if(a.id=='iword')n+=(a.gl||[]).filter(g=>g=='+').length}return n}
@@ -36,7 +36,7 @@ function nameText(info){const P=[];if(info.keys)P.push(info.keys.split('').map(k
 function makeName(s,src,copy){const info=nameInfo(src);if(!info.keys&&!info.die.length&&!info.other)return null;
  const d=D[src.id],nm=d[0].split(',')[0],id='ren'+(++THN);
  D[id]=[(copy?'Copied Name of ':'Name of ')+nm,0,'A',0,0,'',nameText(info),'📜',d[8]];LORE[id]=copy?'A copied name':'A true name';TOKE.push(id);
- AMU[id]={eq:1,k:info.keys,nm:1};const c=mk(id);c.ren=1;c.die=info.die;c.nsid=src.id;if(!copy){c.nsrc=src.u;src.nmu=c.u}s.bf.push(c);return c}
+ AMU[id]={eq:1,k:info.keys,nm:1};const c=mk(id);c.ren=1;c.die=info.die;c.nsid=src.id;if(!copy){c.nsrc=src.u;src.nmu=c.u}s.bf.push(c);if(s===G.p&&G.ch=='thoth'&&typeof thInk=='function')thInk(1);return c}
 function makeParts(s,src,bonus){const d=D[src.id],nm=d[0].split(',')[0],col=d[8];const P=Math.max(0,src.a+src.pa),H=Math.max(1,src.d+src.pd);
  const ki='ka'+(++THN),bi='ba'+THN;D[ki]=['Body of '+nm,0,'C',1,H,'k','Body: it can\'t attack. Reunites with its Spirit.','🗿',col,1];D[bi]=['Spirit of '+nm,0,'C',P,1,'n','Spirit: it can\'t block. Reunites with its Body.','🕊️',col,1];
  LORE[ki]='The body';LORE[bi]='The spirit';TOKE.push(ki,bi);THSRC[src.u]=src;const out=[];
@@ -50,7 +50,7 @@ function thSunder(c,by){const s=sideOf(c);if(!s||!isC(c))return 0;if(c.part)retu
  if(!sunRoom(c)){if(by===G.p)G.msg=SUNFULL;return 0}
  const heart=amOf(c).some(a=>a.id=='dheart');s.bf.splice(s.bf.indexOf(c),1);if(G.cmb){G.cmb.atk=G.cmb.atk.filter(u=>u!==c.u);for(const k in G.cmb.blk)if(G.cmb.blk[k]===c.u||k==c.u)delete G.cmb.blk[k]}
  const parts=makeParts(s,c,heart?1:0);log(D[c.id][0]+' is sundered into its Body and Spirit'+(c.nmu?', and its Name goes to '+(s===G.p?'your':'their')+' items':'')+'.');
- if(by===G.p){const bk=nOn(G.p,'dbook');for(let i=0;i<bk&&cr(s).length<AM();i++){const b=parts.find(x=>x.part=='ba');if(b){const t=mk(b.id);t.src=c.u;t.part='ba';enter(s,t)}}}
+ if(by===G.p){const bk=nOn(G.p,'dbook');for(let i=0;i<bk&&cr(by).length<AM();i++){const b=parts.find(x=>x.part=='ba');if(b){const t=mk(b.id);t.part='ba';t.bk=1;if(by===s)t.src=c.u;enter(by,t)}}}
  thHook(s===G.p?'sunMine':'sunTheirs',c);amFall();return 1}
 /* ---------- wearing Names and amulets ---------- */
 const eqCost=(a,s)=>Math.max(0,((AMU[a.id]||{}).eq||0)-nOn(s,'ysmith')-(a.ren&&s.frN?1:0));
@@ -90,7 +90,9 @@ function thHook(ev,c){const p=G.p,e=G.e;if(!p||!e)return;
  if(ev=='sunMine'){cr(p).filter(x=>x.id=='dshade').forEach(x=>{x.pa++;x.pd++});if(nOn(p,'gcanop'))p.mana+=nOn(p,'gcanop')}
  if(ev=='sunTheirs'){if(nOn(p,'dsoul'))draw(p,nOn(p,'dsoul'));if(nOn(p,'gcanop'))p.mana+=nOn(p,'gcanop')}
 }
-function thDie(s,c){const p=G.p,e=G.e;if(!p)return;if(s&&s.bf&&isC(c)){const k=s.bf.filter(a=>a.id=='yushab'&&a.on===c.u).length;for(let i=0;i<k&&cr(s).length<AM();i++){enter(s,mk('shabt'));log('An Ushabti figure answers for '+D[c.id][0]+': a Shabti joins '+(s===G.p?'your':'their')+' army.')}}if(c.part&&s===p){const n=nOn(p,'dduat');if(n){e.life-=n;log('The Gate of the Duat: they take '+n+'.')}}}
+/* opposing-Sunder cards (Parting, Sever, Weigher) also wound the new Spirit */
+const kickSp=(o,src)=>{cr(o).filter(x=>x.part=='ba'&&x.src===src.u).forEach(x=>{x.dmg+=1})};
+function thDie(s,c){const p=G.p,e=G.e;if(!p)return;if(s&&s.bf&&isC(c)){const k=s.bf.filter(a=>a.id=='yushab'&&a.on===c.u).length;for(let i=0;i<k&&cr(s).length<AM();i++){enter(s,mk('shabt'));log('An Ushabti figure answers for '+D[c.id][0]+': a Shabti joins '+(s===G.p?'your':'their')+' army.')}}if(c.part){const n=nOn(p,'dduat');if(n){e.life-=2*n;log('The Gate of the Duat: they take '+2*n+'.')}}}
 function thUp(s,o){const p=G.p;if(s!==p)return;
  for(let i=0;i<nOn(p,'ykhon');i++){const t=cr(p).filter(x=>nameInfo(x).keys||nameInfo(x).die.length).sort((a,b)=>ev(b)-ev(a))[0];if(t&&makeName(p,t,1))log('Khonsu copies the Name of '+D[t.id][0]+' into your items.')}
  for(let i=0;i<nOn(p,'iobel');i++){const L=cr(p).filter(x=>roomOf(x)>0).sort((a,b)=>(a.gl||[]).length-(b.gl||[]).length);if(L[0])inscribe(L[0],'+')}

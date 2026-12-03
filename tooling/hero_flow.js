@@ -56,13 +56,13 @@ HX('myrsh',{t:'When it enters, your other Phalanx army members get +0/+2 permane
  sac:s=>{cr(s).filter(x=>has(x,'p')).forEach(x=>{x.pd+=2});log('The Myrmidon Shield-Bearer gives the Phalanx its shield.')}});
 
 /* ================= THOTH ================= */
-/* Ink: every Name you attach or speak writes 1 Ink (thNameEv in thoth.js). At 3 Ink the page is full: draw a card, the opponent loses 2 life, and the Ink clears. */
+/* Ink: every Name you gain, attach or speak writes 1 Ink (thNameEv in thoth.js). At 3 Ink the page is full: draw a card, the opponent loses 2 life, and the Ink clears. */
 function thInk(n){const p=G.p;if(!p||G.ch!='thoth'||!G.e)return;p.ink=(p.ink||0)+n;while(p.ink>=3){p.ink-=3;draw(p,1);G.e.life-=2;log('The page is full of Ink: you draw a card and they lose 2 life.')}try{chk()}catch(e){}}
 /* speaking a Name and Ledger of Deeds' free attach both last one turn */
 {const _s=startP;startP=function(){try{if(G&&G.p){G.p.spk=0;G.p.frN=0}}catch(e){}return _s.apply(this,arguments)}}
 /* the status bar is redefined by later files, so the Ink readout is attached when a fight starts */
 function hxInkBar(){if(wkBar.hxInk)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='thoth'){const n=G.p.ink||0;let pips='';for(let i=1;i<=3;i++)pips+=`<i class="${n>=i?'on':''}"></i>`;
- return`<span class="cn wkb hxi" title="Every Name you attach or speak writes 1 Ink. At 3 Ink the page is full: you draw a card, the opponent loses 2 life, and the Ink clears."><span class="wkm"><img class="tki" src="art/game/icons/thoth/foresee.png" alt="Ink" draggable="false">Ink <b>${n}</b><span class="wkp">${pips}</span></span><span class="wks"><span>At 3: draw, 2 damage</span></span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxInk=1}
+ return`<span class="cn wkb hxi" title="Every Name you gain, attach or speak writes 1 Ink. At 3 Ink the page is full: you draw a card, the opponent loses 2 life, and the Ink clears."><span class="wkm"><img class="tki" src="art/game/icons/thoth/foresee.png" alt="Ink" draggable="false">Ink <b>${n}</b><span class="wkp">${pips}</span></span><span class="wks"><span>At 3: draw, 2 damage</span></span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxInk=1}
 {const _f=fight;fight=function(){try{hxInkBar();if(G&&G.p)G.p.ink=0}catch(e){}return _f.apply(this,arguments)}}
 /* Amulets: played with no army member to wear them, they equip the next army member you play, for free */
 {const _e=enter;enter=function(s,c){const fresh=!!(c&&typeof AMU!='undefined'&&AMU[c.id]&&s&&s.bf&&!cr(s).length);const r=_e.apply(this,arguments);
@@ -71,8 +71,7 @@ function hxInkBar(){if(wkBar.hxInk)return;const _b=wkBar;wkBar=function(){try{if
 {const f0=FX.dreun;FX.dreun=(s,o)=>{const n=reunite(s,1);draw(s,Math.max(1,n))};}
 HX('dreun',{c:1,t:'Reunite all your Body and Spirit pairs: each becomes its original again with +2/+2. Draw a card for each. If none Reunite, draw a card.'});
 HX('dbook',{c:2});
-{const f0=thDie;thDie=function(s,c){try{const p=G.p,e=G.e;if(p&&c&&c.part&&s===p){const n=nOn(p,'dduat');if(n){e.life-=2*n;log('The Gate of the Duat: they take '+2*n+'.')}return}}catch(e){}return f0.apply(this,arguments)}}
-HX('dduat',{t:'Whenever one of your Bodies or Spirits dies, deal 2 damage to the opponent.'});
+/* Gate of the Duat: any Body or Spirit dying deals 2 to the opponent (thDie in thoth.js) */
 /* Names */
 HX('yjudge',{c:3});
 HX('yall',{c:4});
