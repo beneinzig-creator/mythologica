@@ -12,7 +12,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  ok('every lesson card exists',R("TUT.every(L=>[...L.deck,...L.edeck].every(id=>D[id]))"));
  ok('every step names its action',R("TUT.every(L=>L.steps.every(s=>s.k||s.done))"));
  store.myth_tut_done='[0,2,9]';ok('old numeric progress migrates to ids',R("tutDone().join()")=='ody1,ody3,journey');delete store.myth_tut_done;
- R('tutStart(0)');R("bt('tutnext');bt('tutnext')");ok('info steps advance with Next',R('G.tut.s')==2);R("bt('end')");ok('End turn is blocked while a step needs doing',R('G.phase')=='main'&&R('G.turn')==1);
+ R('tutStart(0)');R("bt('tutnext');bt('tutnext')");ok('info steps advance with Next',R('G.tut.s')==2);R("bt('end')");ok('End turn is never blocked by the guide (patch_tutsafe)',R('G.turn')>1||R('G.phase')!='main');
  for(let L=0;L<R('TUT.length');L++){const id=R(`TUT[${L}].id`);R(`tutStart(${L})`);let g=0;
   for(;;){const ph=R('G.phase');if(ph=='tutend'||++g>3000)break;if(ph=='main')R('tutAuto()');else if(ph=='blockP')R('tutAutoBlock()');else if(ph=='dmgP')R("bt('res')");await tick()}
   ok(`${id}: following the guide wins on its final step (turn ${R('G.turn')}, step ${R('G.tut.s')+1}/${R(`TUT[${L}].steps.length`)})`,R('G.phase')=='tutend'&&R('G.tut.won')==1&&R('G.turn')<=4&&R('G.tut.s')>=R(`TUT[${L}].steps.length`)-1)}
