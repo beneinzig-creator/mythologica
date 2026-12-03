@@ -16,7 +16,7 @@ _b3("/* ---------- tutorial flow ---------- */", CLOCK + "/* ---------- tutorial
 _b3("G.msg=turnMsg()+whNote();if(G.p.life<=0)chk();render()}",
     "G.msg=turnMsg()+whNote();{const n=clockTick();if(n)G.msg=CLKN()+': both sides lose '+n+' life. '+G.msg}if(G.p.life<=0||G.e.life<=0)chk();render()}")
 # badge in the enemy header
-_b3("${foreStrip()}", "${foreStrip()}${clkBadge()}")
+_b3("<div class=\"cn\" style=\"margin-top:3px;opacity:.85\">◆ Mana ${e.mana}</div>", "<div class=\"cn\" style=\"margin-top:3px;opacity:.85\">◆ Mana ${e.mana}</div>${clkBadge()}")
 # one-time run tip when the countdown first appears
 _b3(" a2:'<b>Act II.</b>", " clock:'<b>The gods grow impatient.</b> From turn '+20+', at the start of each of your turns, you and the enemy both lose life: 1 on turn 20, 2 on turn 21, and so on. If you both fall at once, you win.',\n a2:'<b>Act II.</b>")
 _b3("if(ph=='kleos')return'kleos';", "if(ph=='main'&&G.turn>=CLKW&&G.e)return'clock';if(ph=='kleos')return'kleos';")

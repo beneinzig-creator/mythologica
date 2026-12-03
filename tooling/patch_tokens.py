@@ -6,7 +6,7 @@
 #    the painted Offering badge like every other card.
 #    The fixed-id tokens (Shabti, Swine, Foretold Fate, Risen Draugr, Peach of Immortality, Weight of the Mountain) come
 #    in through art/game/cards.json like any other card (make_game_assets.py), so they need nothing here.
-# 2. Foresee markers (👁 foreseen, ⛔ preempted, ✒ recorded) and Wukong's Momentum (⛓) become small painted icons.
+# 2. Wukong's Momentum (⛓) becomes a small painted icon (the Foresee markers were retired in v127).
 #    Only the glyphs change; the Foresee line's layout is left as it is.
 _TK = {'ka': 'body', 'ba': 'spirit', 'ren': 'name', 'nm': 'nameless'}
 import json as _jtk
@@ -19,8 +19,5 @@ _b3('function artu(id){',
 _b3('function card(c,z,zi,yo){', 'function card(c,z,zi,yo){try{c&&tkArt(c.id)}catch(e){}')
 
 _TKI = lambda f, alt: f'<img class="tki" src="art/game/icons/{f}.png" alt="{alt}" title="{alt}" draggable="false">'
-_b3("(c.pre?'⛔':'')+(c.rc?'✒':'')",
-    "(c.pre?'" + _TKI('thoth/preempt', 'Preempted') + "':'')+(c.rc?'" + _TKI('thoth/record', 'Recorded') + "':'')")
-_b3('class="cn fsee" style="margin-top:3px">👁 ', 'class="cn fsee" style="margin-top:3px">' + _TKI('thoth/foresee', 'Foreseen') + ' ')
 _b3('⛓ Momentum', _TKI('wukong/momentum', 'Momentum') + ' Momentum')
 _b3('</style>', '.tki{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.12em;pointer-events:none}</style>')

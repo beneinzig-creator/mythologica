@@ -1,18 +1,18 @@
 /* ===== v105: Thoth, Scribe of the Gods — cards, hero, Egyptian realm ===== */
-Object.assign(ARCH,{D:'Sundered',I:'Scribes',Y:'Recorder'});
+Object.assign(ARCH,{D:'Sundered',I:'Scribes',Y:'Names'});
 Object.assign(D,{
 /* --- staples --- */
 tscr:['Temple Scribe',1,'C',1,2,'','When it enters, Inscribe Ward onto target army member you control.','✍️','U',1],
-tsun:['Sunder the Soul',1,'S',0,0,'','Sunder target army member: it splits into its Body (half its health, no power) and Spirit (half its power, 1 health, Flying), and you take its Name.','🪓','B'],
+tsun:['Sunder the Soul',1,'S',0,0,'','Sunder target army member: its Spirit gets all its power and its Body all its health, and its Name goes to its owner\'s items.','🪓','B'],
 tscar:['Scarab Amulet',1,'A',0,0,'','Amulet (equip ◆1). The first time the bearer would die, return it to your hand instead.','🪲','A'],
 tpen:['Reed Pen',0,'I',0,0,'','Inscribe Flying onto target army member you control.','🖋️','U'],
 tmedj:['Medjay of the Temple',1,'C',1,3,'','','🛡️','N',1],
 /* --- Sundered --- */
-dsk:['Body-Keeper',1,'C',1,3,'','Your Bodies get +2/+0.','🏺','B',1],
+dsk:['Body-Keeper',1,'C',1,3,'','Your Bodies get +1/+2.','🏺','B',1],
 dbal:['Spirit Keeper',2,'C',1,2,'f','Your Spirits get +1/+1.','🦅','B',1],
 dcut:['Ritual Knife',1,'S',0,0,'','Sunder target army member you control. Draw a card.','🔪','B'],
 dpart:['Parting of Souls',2,'S',0,0,'','Sunder target opposing army member that costs 3 or less. Draw a card.','🌗','B'],
-dembal:['Embalmer',2,'C',2,2,'','When it dies, its Body (0/2) stays in your army.','🧻','B',1],
+dembal:['Embalmer',2,'C',2,2,'','When it dies, its Body (1/2, can\'t attack) stays in your army.','🧻','B',1],
 dheart:['Heart Scarab',1,'A',0,0,'','Amulet (equip ◆1). +0/+2. When the bearer is Sundered, its Body and Spirit each get +1/+1.','💚','A'],
 dwrap:['Linen Wrappings',1,'A',0,0,'','Amulet (equip ◆1). The bearer has Resilient.','🩹','A'],
 dnomad:['Wandering Spirit',1,'C',1,1,'f','When it dies, draw a card.','🕊️','B',1],
@@ -23,9 +23,9 @@ dcart:['Cartouche Ring',2,'A',0,0,'','Amulet (equip ◆2). At the end of your tu
 dtwof:['Amulet of the Two Feathers',1,'A',0,0,'','Amulet (equip ◆1). +1/+1, or +2/+2 on a Spirit.','🪶','A'],
 dweigh:['Weigher of Souls',3,'C',2,4,'','When it enters, Sunder target opposing army member with 2 or less power.','⚖️','B',2],
 dkhep:["Khepri's Rebirth",2,'S',0,0,'','The Body and Spirit of the most expensive army member in your graveyard rise into your army.','🌅','B'],
-dakh:['Akh, the Glorified',4,'C',3,3,'','When it enters, Reunite all your Body and Spirit pairs; each gets +1/+1 more.','✨','B',2],
-dsplit:['Dismemberment',3,'S',0,0,'','Sunder each opposing army member that costs 2 or less.','🗡️','B'],
-dren:['Names of the Dead',2,'S',0,0,'','Put the Name of up to 3 army members from your graveyard into your hand.','📜','B'],
+dakh:['Akh, the Glorified',4,'C',3,3,'','When it enters, Reunite all your Body and Spirit pairs; each gets +1/+1 more. If none Reunite, it gets +2/+2.','✨','B',2],
+dsplit:['Dismemberment',3,'S',0,0,'','Sunder each opposing army member that costs 2 or less, then deal 1 damage to each opposing Spirit.','🗡️','B'],
+dren:['Names of the Dead',2,'S',0,0,'','Put the Names of up to 2 army members from your graveyard into your items.','📜','B'],
 dsoul:['Soul-Collector',2,'C',1,3,'','Whenever an opposing army member is Sundered, draw a card.','🫙','B',2],
 dduat:['Gate of the Duat',2,'E',0,0,'','Whenever one of your Bodies or Spirits dies, deal 1 damage to the opponent.','🚪','B'],
 dmum:['Mummy of the Old Kingdom',4,'C',3,6,'z','Resilient. When it dies, its Body and Spirit rise into your army.','🧟','B',3],
@@ -50,38 +50,39 @@ ikhem:['Keeper of Sacred Texts',2,'C',2,2,'','Your army members with 3 glyphs ge
 iunwr:['Unwriting',0,'S',0,0,'','Remove the newest glyph from target army member you control. If you do, gain 2 mana.','🧽','U'],
 iseshat:['Seshat, Mistress of Books',3,'C',2,4,'','The first time you Inscribe each turn, draw a card.','📚','U',2],
 ihekau:['Words of Heka',2,'S',0,0,'','Inscribe Flying, Ward and Charge onto target army member you control.','🌟','U'],
-ieye:['Eye of Horus',2,'A',0,0,'','Amulet (equip ◆1). +1/+1 and Ward. While it is worn, Foresee 1 at the start of your turn.','👁️','A'],
+ieye:['Eye of Horus',2,'A',0,0,'','Amulet (equip ◆1). +1/+1 and Ward.','👁️','A'],
 iobel:['Obelisk of Words',3,'E',0,0,'','At the start of your turn, Inscribe +1/+1 onto your army member with the fewest glyphs.','🗼','U'],
 ianx:['Ankh of Life',2,'A',0,0,'','Amulet (equip ◆2). +1/+1 and Draining.','☥','A'],
 inarm:['Palette of Narmer',3,'S',0,0,'','Inscribe +1/+1 onto each of your army members.','🎨','U'],
 ithoth:['The Book of Thoth',3,'A',0,0,'','At the start of your turn, Inscribe a random keyword onto each of your army members, and you lose 1 life.','📗','U'],
 iweret:['Weret-Hekau, Great of Magic',4,'C',3,4,'','Whenever you Inscribe a keyword onto an army member, also Inscribe +1/+1 onto it if it has room.','🐍','U',3],
-iname:['The Unspoken Name',2,'S',0,0,'','Erase target opposing army member, then put its Name into your hand.','🤐','U'],
-/* --- Recorder --- */
-yibis:['Ibis of Thoth',1,'C',1,1,'f','When it enters, Foresee 2.','🐦','U',1],
-yread:['Read the Signs',1,'S',0,0,'','Foresee 3. Draw a card.','🔮','U'],
-yclerk:['Temple Archivist',2,'C',1,3,'','Whenever they play a Foreseen card, you gain 1 life and they lose 1 life.','🗂️','U',1],
-ywatch:['Watcher at the Gate',2,'C',2,3,'','When it enters, Foresee their hand.','🧿','U',1],
-ywarn:['Forewarned',1,'I',0,0,'','Your army members get +0/+2 until end of turn. Foresee 1.','⚠️','U'],
-ybab:['Baboon of the Dawn',2,'C',2,2,'','When it enters, Foresee 2 and Record them.','🐒','U',1],
-yledger:['Ledger of Deeds',1,'S',0,0,'','Record every Foreseen card. Draw a card.','📒','U'],
-yprep:['Lay the Snare',2,'S',0,0,'','Foresee 2, then Preempt their most expensive Foreseen card.','🪤','U'],
-ypre:['Preempt',2,'I',0,0,'','Preempt their most expensive Foreseen card: when they play it, it fails. Draw a card.','⛔','U'],
-yrecall:['Recorded History',2,'S',0,0,'','Put fading copies of two random army members they have played this fight into your hand.','🏺','U'],
-ysage:['Sage of Hermopolis',3,'C',2,4,'','When it enters, Foresee 3 and Record them.','🧙','U',2],
-ystar:['Star-Reader',2,'C',1,3,'','At the start of your turn, Foresee 1.','⭐','U',1],
-yfore:['Foreknowledge',1,'E',0,0,'','Whenever they play a Foreseen card, they lose 2 life.','🗞️','U'],
-ycopy:["Scribe's Copy",1,'S',0,0,'','Put a fading copy of the last card they played into your hand (if it was not an army member, draw a card instead).','📄','U'],
-ytrap:['Ambush Foretold',2,'I',0,0,'','Tap target opposing army member. Foresee 1.','🎯','U'],
-yhall:['Hall of Records',3,'E',0,0,'','Whenever they play a Foreseen card, Record it.','🏛️','U'],
-ycount:['Countermeasure',3,'S',0,0,'','Foresee their hand, then Preempt their two most expensive Foreseen cards.','🛑','U'],
-ykhon:['Khonsu, the Moon-Traveler',3,'C',2,4,'f','At the start of your turn, Foresee 2.','🌙','U',2],
-yvizier:["Vizier's Report",2,'S',0,0,'','Foresee their hand. Draw a card for each army member in it (up to 2).','📋','U'],
-yechoes:['Echoes of the Past',3,'S',0,0,'','A fading copy of the last army member they played joins your army.','🔁','U'],
-yjudge:['Judge of Words',4,'C',3,5,'','Whenever they play a Foreseen card, deal 1 damage to each opposing army member.','🧑‍⚖️','U',3],
+iname:['The Unspoken Name',2,'S',0,0,'','Erase target opposing army member. Draw a card.','🤐','U'],
+/* --- Names (v127; replaced the Recorder/Foresee cards) --- */
+yibis:['Ibis of Thoth',1,'C',1,1,'f','When it enters, draw a card if you have an unattached Name.','🐦','U',1],
+yclerk:['Temple Archivist',2,'C',1,3,'','Whenever you attach or speak a Name, your opponent loses 1 life and you gain 1 life.','🗂️','U',1],
+ywatch:['Watcher at the Gate',2,'C',2,3,'','Gets +2/+0 while it wears a Name or an amulet.','🧿','U',1],
+ybab:['Baboon of the Dawn',2,'C',2,2,'','When it enters, copy the Name of another army member you control into your items.','🐒','U',1],
+ycopy:["Scribe's Copy",1,'S',0,0,'','Copy the Name of target army member you control into your items. Draw a card.','📄','U'],
+yledger:['Ledger of Deeds',1,'S',0,0,'','Draw a card. The next Name you attach this turn costs nothing.','📒','U'],
+ywarn:['Warding Words',1,'I',0,0,'','Target army member you control that wears a Name or an amulet gets +2/+2 until end of turn.','⚠️','U'],
+yread:['Roll of Names',1,'S',0,0,'','Draw a card. Draw another if one of your army members wears a Name.','🔮','U'],
+ysage:['Sage of Hermopolis',3,'C',2,4,'','When it enters, it wears your newest unattached Name, for free.','🧙','U',2],
+ystar:['Star-Reader',2,'C',1,3,'','Whenever you speak a Name, draw a card.','⭐','U',1],
+yrecall:['Recorded History',2,'S',0,0,'','Copy the Names of up to two army members you control into your items.','🏺','U'],
+ytrap:['Ambush at the Gate',2,'I',0,0,'','Tap target opposing army member. Draw a card if one of your army members wears a Name.','🎯','U'],
+yprep:['Words of Binding',2,'S',0,0,'','Your newest unattached Name goes onto target army member you control, for free. It gets +1/+1 permanently.','🪤','U'],
+ysmith:['Amulet-Maker',2,'C',2,2,'','Attaching your Names and equipping your amulets costs 1 less.','🔨','U',1],
+ylapis:['Lapis Amulet',1,'A',0,0,'','Amulet (equip ◆0). +0/+1. When you equip it, draw a card.','🔷','A'],
+yhall:['Hall of Records',3,'E',0,0,'','Whenever you attach a Name, draw a card.','🏛️','U'],
+ykhon:['Khonsu, the Moon-Traveler',3,'C',2,4,'f','At the start of your turn, copy the Name of your strongest army member into your items.','🌙','U',2],
+yvizier:["Vizier's Report",2,'S',0,0,'','Draw a card for each of your army members that wears a Name or an amulet (at most 3).','📋','U'],
+yechoes:['Echoes of the Past',3,'S',0,0,'','A fading copy of target army member you control joins your army.','🔁','U'],
+yjudge:['Judge of Words',4,'C',3,5,'','Whenever you attach a Name, deal 1 damage to each opposing army member.','🧑‍⚖️','U',3],
+yushab:['Ushabti Figure',2,'A',0,0,'','Amulet (equip ◆1). +1/+0. When the bearer dies, a 1/1 Shabti joins your army.','🗿','A'],
 ysenet:['Senet with the Moon',3,'S',0,0,'','Take an extra turn after this one. Disintegrate.','🎲','U'],
-ytruth:["Ma'at's Ledger",2,'E',0,0,'','At the start of your turn, Foresee 1 and Record it. Whenever they play a Recorded card, gain 1 mana.','🪶','U'],
-yall:['The All-Seeing Scribe',5,'C',4,6,'','When it enters, Foresee their hand and their next 3 cards, then Preempt the most expensive.','🔭','U',3],
+ytruth:["Ma'at's Ledger",2,'E',0,0,'','Whenever you speak a Name, your opponent loses 2 life.','🪶','U'],
+yall:['The All-Seeing Scribe',5,'C',4,6,'','It can wear any number of Names. When it enters, it wears every unattached Name you have, for free.','🔭','U',3],
+/* --- Recorder retired in v127: ypre yfore ycount (Foresee is gone) --- */
 /* --- generic --- */
 gscroll:['Scroll of Protection',1,'I',0,0,'','Target army member you control gets +2/+2 until end of turn.','🧻','N'],
 gfeather:["Feather of Ma'at",1,'A',0,0,'','Amulet (equip ◆1). +1/+1.','🪶','A'],
@@ -94,9 +95,9 @@ Object.assign(LORE,{tmedj:'Temple guard',tscr:'Temple scribe',tsun:'Ritual of pa
  dreun:'The Field of Reeds',dsever:'Ritual',dshade:'The shadow-soul',dcart:'Amulet',dtwof:'Amulet',dweigh:'Judge of the dead',dkhep:'The scarab of dawn',dakh:'The glorified soul',dsplit:'Ritual',dren:'True names',dsoul:'Soul-gatherer',dduat:'The underworld',dmum:'The ancient dead',
  dosir:'Lord of the dead',dammit:'The devourer',dbook:'Book of the underworld',iink:'Ritual',iscribe:'Temple scribe',ichisel:'Erasure',iword:'Amulet',iglyph:'Temple guard',iwas:'Amulet',ireed:'Scribe\'s tool',itut:'Teacher',isac:'Sacred writing',iliv:'Living scroll',ierase:'Erasure',ishen:'Amulet',
  idjed:'Amulet',ikhem:'Keeper of texts',iunwr:'Erasure',iseshat:'Goddess of writing',ihekau:'Words of power',ieye:'Amulet',iobel:'Monument',ianx:'Amulet',inarm:'Royal palette',ithoth:'The forbidden book',iweret:'Goddess of magic',iname:'Erasure',
- yibis:'Sacred ibis',yread:'Augury',yclerk:'Archivist',ywatch:'Gatekeeper',ywarn:'Foresight',ybab:'Sacred baboon',yledger:'Record',yprep:'Foresight',ypre:'Foresight',yrecall:'Record',ysage:'Sage',ystar:'Astronomer',yfore:'Foresight',ycopy:'Record',ytrap:'Foresight',yhall:'Archive',
- ycount:'Foresight',ykhon:'God of the moon',yvizier:'Royal vizier',yechoes:'Record',yjudge:'Judge',ysenet:'The moon\'s wager',ytruth:'The record of truth',yall:'The scribe who sees all',gscroll:'Spell',gfeather:'Amulet',gpriest:'Priest',gnile:'Blessing',gcanop:'Funerary jars',gweigh:'Judgement'});
-Object.assign(TS,{tsun:'c',tscar:'pc',tpen:'pc',dcut:'pc',dpart:'x3',dheart:'pc',dwrap:'pc',dcart:'pc',dtwof:'pc',dammit:'x',iink:'pc',ichisel:'x',iword:'pc',iwas:'pc',ireed:'pc',isac:'pc',ierase:'x',ishen:'pc',idjed:'pc',iunwr:'pc',ihekau:'pc',ieye:'pc',ianx:'pc',iname:'x',ytrap:'x',gscroll:'pc',gfeather:'pc'});
+ yibis:'Sacred ibis',yread:'Record',yclerk:'Archivist',ywatch:'Gatekeeper',ywarn:'Words of power',ybab:'Sacred baboon',yledger:'Record',ysmith:'Amulet-maker',ylapis:'Amulet',yushab:'Amulet',yprep:'Words of power',yrecall:'Record',ysage:'Sage',ystar:'Astronomer',ycopy:'Record',ytrap:'Ambush',yhall:'Archive',
+ ykhon:'God of the moon',yvizier:'Royal vizier',yechoes:'Record',yjudge:'Judge',ysenet:'The moon\'s wager',ytruth:'The record of truth',yall:'The scribe who sees all',gscroll:'Spell',gfeather:'Amulet',gpriest:'Priest',gnile:'Blessing',gcanop:'Funerary jars',gweigh:'Judgement'});
+Object.assign(TS,{tsun:'c',tscar:'pc',tpen:'pc',dcut:'pc',dpart:'x3',dheart:'pc',dwrap:'pc',dcart:'pc',dtwof:'pc',dammit:'x',iink:'pc',ichisel:'x',iword:'pc',iwas:'pc',ireed:'pc',isac:'pc',ierase:'x',ishen:'pc',idjed:'pc',iunwr:'pc',ihekau:'pc',ieye:'pc',ianx:'pc',iname:'x',ytrap:'x',ycopy:'pc',ywarn:'pc',yprep:'pc',yechoes:'pc',ylapis:'pc',yushab:'pc',gscroll:'pc',gfeather:'pc'});
 TSM.x3='Choose an opposing army member that costs 3 or less.';
 Object.assign(FX,{
  tsun:(s,o,t)=>{if(t&&typeof t=='object')thSunder(t,s)},
@@ -106,8 +107,8 @@ Object.assign(FX,{
  dreun:(s,o)=>{const n=reunite(s);if(n)draw(s,n)},
  dsever:(s,o)=>{const t=tg(o).sort((a,b)=>D[b.id][1]-D[a.id][1]||ev(b)-ev(a))[0];if(t)thSunder(t,s)},
  dkhep:(s,o)=>{const g=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).sort((a,b)=>D[b.id][1]-D[a.id][1])[0];if(g){s.gy.splice(s.gy.indexOf(g),1);makeParts(s,g,0);log('Khepri raises the Body and Spirit of '+D[g.id][0]+'.')}},
- dsplit:(s,o)=>{tg(o).filter(x=>D[x.id][1]<=2).forEach(x=>thSunder(x,s))},
- dren:(s,o)=>{s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).slice(-3).forEach(x=>s.hand.push(makeRen(x)));log('You recall the names of the dead.')},
+ dsplit:(s,o)=>{tg(o).filter(x=>D[x.id][1]<=2).forEach(x=>thSunder(x,s));tg(o).filter(x=>x.part=='ba').forEach(x=>{x.dmg+=1})},
+ dren:(s,o)=>{s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).slice(-2).forEach(x=>makeName(s,x,1));log('You recall the names of the dead.')},
  dammit:(s,o,t)=>{if(!t||typeof t!='object')return;const h=Math.max(0,th(t)-t.dmg);if(thSunder(t,s)){o.life-=h;log('Ammit devours the heart: they lose '+h+' life.')}},
  iink:(s,o,t)=>{inscribe(t,'+');inscribe(t,'r')},
  ichisel:(s,o,t)=>{if(t&&typeof t=='object'){t.f='';log(D[t.id][0]+' loses all its keywords.')}},
@@ -117,35 +118,35 @@ Object.assign(FX,{
  iunwr:(s,o,t)=>{if(!t||typeof t!='object'||!(t.gl||[]).length)return;const g=t.gl.pop();if(g=='+'){t.pa--;t.pd--}else if(g[0]=='n'){t.wr=(t.wr||[]).filter((x,i,a)=>i!==a.lastIndexOf(g.slice(2)))}else if(!(D[t.id][5]||'').includes(g)){t.f=t.f.split(g).join('')}s.mana+=2;log('You unwrite a glyph: +2 mana.')},
  ihekau:(s,o,t)=>{inscribe(t,'f');inscribe(t,'w');inscribe(t,'h')},
  inarm:(s,o)=>{cr(s).forEach(x=>inscribe(x,'+'))},
- iname:(s,o,t)=>{if(!t||typeof t!='object')return;const r=makeRen(t);if(thErase(t,s))s.hand.push(r)},
- yread:(s,o)=>{foresee(3);draw(s,1)},
- ywarn:(s,o)=>{cr(s).forEach(x=>{x.td+=2});foresee(1)},
- yledger:(s,o)=>{fsAll().forEach(c=>{c.rc=1});draw(s,1)},
- yprep:(s,o)=>{foresee(2);preempt(1)},
- ypre:(s,o)=>{preempt(1);draw(s,1)},
- yrecall:(s,o)=>{const L=(G.thPlayed||[]).filter(id=>D[id]&&D[id][2]=='C'&&!TOKE.includes(id));for(let i=0;i<2&&L.length;i++){const id=L[Math.random()*L.length|0];const c=mk(id);c.dis=1;s.hand.push(c)}},
- ycopy:(s,o)=>{const id=G.thLast;if(id&&D[id]&&D[id][2]=='C'&&!TOKE.includes(id)){const c=mk(id);c.dis=1;s.hand.push(c)}else draw(s,1)},
- ytrap:(s,o,t)=>{if(t&&typeof t=='object')t.tap=1;foresee(1)},
- ycount:(s,o)=>{foreseeHand();preempt(2)},
- yvizier:(s,o)=>{const H=foreseeHand();draw(s,Math.min(2,H.filter(isC).length))},
- yechoes:(s,o)=>{const L=(G.thPlayed||[]).filter(id=>D[id]&&D[id][2]=='C'&&!TOKE.includes(id));const id=L[L.length-1];if(id&&cr(s).length<AM()){const c=mk(id);c.dis=1;enter(s,c);log('An echo of '+D[id][0]+' joins your army.')}},
+ iname:(s,o,t)=>{if(t&&typeof t=='object')thErase(t,s);draw(s,1)},
+ yread:(s,o)=>{draw(s,1);if(cr(s).some(wearsN))draw(s,1)},
+ ywarn:(s,o,t)=>{if(t&&typeof t=='object'&&wearsAny(t)){t.ta+=2;t.td+=2}},
+ yledger:(s,o)=>{draw(s,1);s.frN=1},
+ ycopy:(s,o,t)=>{if(t&&typeof t=='object'&&isC(t)){if(makeName(s,t,1))log('You copy the Name of '+D[t.id][0]+' into your items.')}draw(s,1)},
+ yprep:(s,o,t)=>{const a=nmFree(s).slice(-1)[0];if(!t||typeof t!='object'||!isC(t))return;if(a&&!(wearsN(t)&&!t.manyN))thWear(a,t,s,1);t.pa++;t.pd++},
+ yrecall:(s,o)=>{cr(s).filter(x=>{const i=nameInfo(x);return i.keys||i.die.length}).sort((a,b)=>ev(b)-ev(a)).slice(0,2).forEach(x=>{if(makeName(s,x,1))log('You copy the Name of '+D[x.id][0]+' into your items.')})},
+ ytrap:(s,o,t)=>{if(t&&typeof t=='object')t.tap=1;if(cr(s).some(wearsN))draw(s,1)},
+ yvizier:(s,o)=>{draw(s,Math.min(3,cr(s).filter(wearsAny).length))},
+ yechoes:(s,o,t)=>{if(!t||typeof t!='object'||!isC(t)||TOKE.includes(t.id)||cr(s).length>=AM())return;const c=mk(t.id);c.dis=1;enter(s,c);log('An echo of '+D[t.id][0]+' joins your army.')},
  ysenet:(s,o)=>{s.xt=1;if(CUR)CUR.dis=1;log('You win five days from the moon: you will take an extra turn.')},
  gscroll:(s,o,t)=>{if(t&&typeof t=='object'){t.ta+=2;t.td+=2}},
  gnile:(s,o)=>{s.life=Math.min(s.max,s.life+4);draw(s,1)},
  gweigh:(s,o)=>{for(const x of [...cr(s),...cr(o)]){if(D[x.id][1]>glyphsOn(x)+amOf(x).length)x.dmg=99}log('The hearts are weighed against the feather.')}
 });
-const kaOnly=(s,src)=>{if(cr(s).length>=AM())return;const d=D[src.id],ki='ka'+(++THN);D[ki]=['Body of '+d[0].split(',')[0],0,'C',0,2,'n','Body: it cannot block.','🗿',d[8],1];LORE[ki]='The body';TOKE.push(ki);const t=mk(ki);t.part='ka';enter(s,t)};
+const kaOnly=(s,src)=>{if(cr(s).length>=AM())return;const d=D[src.id],ki='ka'+(++THN);D[ki]=['Body of '+d[0].split(',')[0],0,'C',1,2,'k','Body: it can\'t attack.','🗿',d[8],1];LORE[ki]='The body';TOKE.push(ki);const t=mk(ki);t.part='ka';enter(s,t)};
 Object.assign(ETB,{
  itut:s=>{if(cr(s).some(x=>(x.gl||[]).length))draw(s,1)},
- yibis:s=>foresee(2), ywatch:s=>foreseeHand(), ybab:s=>foresee(2,1), ysage:s=>foresee(3,1),
- dakh:s=>{const n=reunite(s,1);if(n)log('Akh glorifies '+n+' reunited soul'+(n>1?'s':'')+'.')},
+ yibis:s=>{if(nmFree(s).length)draw(s,1)},
+ ysage:s=>{const me=cr(s).filter(x=>x.id=='ysage').slice(-1)[0],a=nmFree(s).slice(-1)[0];if(me&&a)thWear(a,me,s,1)},
+ dakh:s=>{const n=reunite(s,1);if(n)log('Akh glorifies '+n+' reunited soul'+(n>1?'s':'')+'.');else{const me=cr(s).filter(x=>x.id=='dakh').slice(-1)[0];if(me){me.pa+=2;me.pd+=2}}},
  gpriest:s=>draw(s,1),
- yall:s=>{foreseeHand();foresee(3);preempt(1)}
+ yall:s=>{const me=cr(s).filter(x=>x.id=='yall').slice(-1)[0];if(!me)return;me.manyN=1;nmFree(s).forEach(a=>thWear(a,me,s,1))}
 });
 Object.assign(PEND,{
+ ybab:{who:'p',ok:T=>isC(T)&&T.id!='ybab'&&(nameInfo(T).keys||nameInfo(T).die.length),fn:T=>{if(makeName(G.p,T,1))log('The Baboon copies the Name of '+D[T.id][0]+' into your items.')},has:(s,o)=>cr(s).some(x=>x.id!='ybab'&&(nameInfo(x).keys||nameInfo(x).die.length)),m:'Baboon of the Dawn: click another of your army members to copy its Name into your items.'},
  tscr:{who:'p',ok:T=>isC(T)&&roomOf(T)>0,fn:T=>inscribe(T,'w'),has:(s,o)=>cr(s).some(x=>roomOf(x)>0),m:'Temple Scribe: click one of your army members to Inscribe Ward onto it.'},
  iscribe:{who:'p',ok:T=>isC(T)&&roomOf(T)>0,fn:T=>inscribe(T,'+'),has:(s,o)=>cr(s).some(x=>roomOf(x)>0),m:'Apprentice Scribe: click one of your army members to Inscribe +1/+1 onto it.'},
- dweigh:{who:'e',ok:T=>isC(T)&&pwr(T)<=2&&!has(T,'w'),fn:T=>thSunder(T,G.p),has:(s,o)=>cr(o).some(x=>pwr(x)<=2&&!has(x,'w')),m:'Weigher of Souls: click an opposing army member with 2 or less power to Sunder it.'}
+ dweigh:{who:'e',ok:T=>isC(T)&&pwr(T)<=2&&!has(T,'w')&&sunRoom(T),fn:T=>thSunder(T,G.p),has:(s,o)=>cr(o).length<AM()&&cr(o).some(x=>pwr(x)<=2&&!has(x,'w')),m:'Weigher of Souls: click an opposing army member with 2 or less power to Sunder it.'}
 });
 Object.assign(DEATH,{
  dembal:{p:2,fn:(s,o,c)=>kaOnly(s,c)},
@@ -153,9 +154,9 @@ Object.assign(DEATH,{
  dmum:{p:2,fn:(s,o,c)=>{const g=s.gy.indexOf(c);makeParts(s,c,0);log('The Mummy\'s Body and Spirit rise.')}}
 });
 /* auras for Body/Spirit and glyph payoffs */
-function thPx(c){const s=sideOf(c);if(!s)return 0;let n=0;if(c.part=='ka')n+=2*nOn(s,'dsk');if(c.part=='ba')n+=nOn(s,'dbal');
+function thPx(c){const s=sideOf(c);if(!s)return 0;let n=0;if(c.part=='ka')n+=nOn(s,'dsk');if(c.part=='ba')n+=nOn(s,'dbal');if(c.id=='ywatch'&&wearsAny(c))n+=2;
  if(c.id=='iliv')n+=Math.min(4,cr(s).reduce((a,x)=>a+glyphsOn(x),0));if(glyphsOn(c)>=3)n+=2*nOn(s,'ikhem');return n}
-function thTx(c){const s=sideOf(c);if(!s)return 0;let n=0;if(c.part=='ba')n+=nOn(s,'dbal');
+function thTx(c){const s=sideOf(c);if(!s)return 0;let n=0;if(c.part=='ka')n+=2*nOn(s,'dsk');if(c.part=='ba')n+=nOn(s,'dbal');
  if(c.id=='iliv')n+=Math.min(4,cr(s).reduce((a,x)=>a+glyphsOn(x),0));if(glyphsOn(c)>=3)n+=2*nOn(s,'ikhem');return n}
 
 /* ===== Egypt realm (enemies for Thoth's Act I, and for every hero in Act II) ===== */
@@ -173,7 +174,7 @@ ammt:['Devour the Unworthy',1,'E',0,0,'w','Ward. Whenever one of your army membe
 sphx:['Riddle of the Sphinx',0,'E',0,0,'w','Ward. At the start of their turn, the Sphinx names a card type. At the end of your turn, if you did not play a card of that type, you lose 2 life.','🦁','W'],
 /* boss trumps */
 apep:['The Unmaking',0,'E',0,0,'w','Ward. At the start of its turn, your strongest army member is Erased: it loses its name, keywords and abilities.','🐍','B'],
-setx:['The Dismemberment',0,'E',0,0,'w','Ward. At the start of its turn, your strongest army member that costs 2 or more is Sundered: its Body and Spirit stay with you, but its Name is lost.','🌪️','R'],
+setx:['The Dismemberment',0,'E',0,0,'w','Ward. At the start of its turn, your strongest army member that costs 2 or more is Sundered: its Body and Spirit stay with you, and its Name goes to your items.','🌪️','R'],
 sekh:['The Eye of Ra',0,'E',0,0,'w','Ward. At the start of her turn, each of her army members gets +1/+0 permanently, and her rage burns her for 1 per army member she controls.','☀️','R'],
 /* tokens and army members */
 shabt:['Shabti',0,'C',1,1,'','Token.','🗿','N',1],
@@ -226,8 +227,8 @@ function sphPlay(c){if(G&&G.riddle){const t=D[c.id][2];if((G.riddle=='C'&&t=='C'
 /* ===== the Egyptian realm: regular enemies, elites, bosses ===== */
 CHARS.thoth={n:'Thoth',ic:'📜',
  quote:'"What is written is made real, and what is erased was never so." Thoth gave the gods their words and kept the record of every soul, and whoever holds the pen holds the world.',
- play:'Take things apart and rewrite them. Sunder army members into their Body and Spirit and take their Names, Inscribe new abilities onto your own, and Foresee the enemy\'s cards to turn their plans against them. Speak a stolen Name for 2 mana when you need it. 20 life.',
- arch:[['D','Sundered'],['I','Scribes'],['Y','Recorder']],staples:['tscr','tmedj','tsun','tscar'],pool:[],
+ play:'Take things apart and rewrite them. Sunder an army member and its power and health split between its Spirit and Body, while its keywords and abilities go into its Name. Wear Names like amulets, Inscribe glyphs onto your army, and once a turn speak a spare Name for 2 mana. 20 life.',
+ arch:[['D','Sundered'],['I','Scribes'],['Y','Names']],staples:['tscr','tmedj','tsun','tscar'],pool:[],
  en:[
   {n:'The Tomb Robbers',l:15,ic:'🦹',hint:'Thieves who steal what you set down when they outnumber you',bg:['#1a1408','#a07a3a'],d:ids('grob:5,tdig:3,fence:2,mthief,torch:2,drag'),mt:'trob'},
   {n:'The Scorpions of Serket',l:21,ic:'🦂',hint:'A swarm whose smallest stingers are deadly',bg:['#1c1a08','#8a7a2a'],d:ids('sbrood:5,sstalk:3,squeen:2,sking,sting:2,curse2:2'),mt:'serk'},

@@ -15,10 +15,7 @@
 #    added a second time by the auto keyword line.
 
 # (merge with patch_tokens: the strip uses the painted Foresee icons from art/game/icons/thoth/)
-# ---- 1. foresee strip ----
-_b3("${foreStrip()}${clkBadge()}", "${clkBadge()}")
-_b3('<div class="board"><div class="fld fe">', '${foreStrip()}<div class="board"><div class="fld fe">')
-_b3("function foreStrip(){", "function foreStrip(){return foreStrip2()}\nfunction foreStrip0(){")
+# ---- 1. foresee strip: retired in v127 (Foresee is gone) ----
 # ---- 2/6. rules text: no glyph list, no doubled keywords ----
 _b3("(isC(c)&&kwTxt(c)?' '+kwTxt(c):'')", "(isC(c)?kwTx2(c,TXT[c.id]||d[6]||''):'')")
 _b3("+(isC(c)?glyphTxt(c):amTxt(c));", "+(isC(c)?'':amTxt(c));")
@@ -54,17 +51,7 @@ function amBadge(c,t){if(typeof amOf!='function')return'';const A=amOf(c);if(!A.
   return`<b class="amb${tz?' tok':''}"${tz?` data-z="${t}:${a.u}"`:''} title="${d[0]}: ${String(TXT[a.id]||d[6]).replace(/"/g,'&quot;')}">${d[7]}</b>`}).join('')}</div>`}
 function thFxp(c,L){if(!isC(c))return;const g=c.gl||[];if(g.length)L.push('<b>Glyphs</b> ('+g.length+'/3): '+g.map(glName).join(', ')+'.');
  if(typeof amOf=='function')amOf(c).forEach(a=>{const d=D[a.id];L.push('<b>Wears '+d[0]+'</b>: '+(TXT[a.id]||d[6])+((a.gl||[]).length?' Glyphs: '+a.gl.map(glName).join(', ')+'.':''))})}
-function foreStrip2(){const e=G.e;if(!e||!G.p)return'';const top=e.deck.filter(c=>c.fs).slice().reverse(),hd=e.hand.filter(c=>c.fs);if(!top.length&&!hd.length)return'';
- const f=c=>{const n=D[c.id][0];return`<span class="fsc${c.pre?' pre':''}" title="${n}${c.pre?' (Preempted: it will fail)':''}${c.rc?' (Recorded: you get a copy when they play it)':''}">${c.pre?'<img class="tki" src="art/game/icons/thoth/preempt.png" alt="Preempted" draggable="false">':''}${c.rc?'<img class="tki" src="art/game/icons/thoth/record.png" alt="Recorded" draggable="false">':''}${n}</span>`};
- return`<div class="fsee"><img class="tki fse" src="art/game/icons/thoth/foresee.png" alt="Foreseen" title="Foreseen" draggable="false">${hd.length?'<b>Hand</b>'+hd.map(f).join(''):''}${top.length?'<b>Next</b>'+top.map(f).join(''):''}</div>`}
 try{const st=document.createElement('style');st.id='pthui';st.textContent=`
-.fsee{position:absolute;grid-row:2;grid-column:1/-1;align-self:start;justify-self:center;top:6px;max-width:min(1000px,calc(100% - 200px));z-index:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 5px;pointer-events:none;font:13px/1.25 "Palatino Linotype",Palatino,Georgia,serif;color:#efe4c8;margin:0}
-.fsee b{font:700 11px/1 "Palatino Linotype",Palatino,Georgia,serif;color:#e0b04a;text-transform:uppercase;letter-spacing:.08em;margin:0 1px 0 8px}
-.fsee .fsc{background:#0d0a07d9;border:1px solid #c9a24c70;border-radius:10px;padding:1px 8px;white-space:nowrap;box-shadow:0 1px 3px #0009;pointer-events:auto}
-.fsee .fsc.pre{color:#c9bfae;text-decoration:line-through;text-decoration-color:#e05a4a}
-.fsm{font-style:normal;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:.9em;margin-right:3px}
-.fsee .fse{font-size:15px;margin-right:0;filter:drop-shadow(0 1px 2px #000)}
-@media (max-height:620px){.fsee{justify-self:start;left:92px;top:3px;max-width:calc(100% - 430px);justify-content:flex-start;font-size:10.5px;gap:2px 3px}.fsee b{font-size:9px;margin-left:4px}.fsee .fsc{padding:0 5px}.fsee .fse{font-size:12px}}
 .cd .glp{position:absolute;left:3px;top:22px;display:flex;flex-direction:column;gap:3px;z-index:3;pointer-events:auto}
 .cd .gp{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;font:700 7.5px/1 "Palatino Linotype",Palatino,Georgia,serif;font-style:normal;color:#2a1c06;
  background:radial-gradient(circle at 38% 30%,#ffe9a8,#e0b04a 55%,#9a7020);border:1px solid #3a2a0c;box-shadow:0 1px 2px #000b}

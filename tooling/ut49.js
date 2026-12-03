@@ -8,16 +8,16 @@ const setup=(ch='thoth')=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pick
 const put=(id,s='p',bf)=>R(`(()=>{const c=mk('${id}');${bf?`c.sick=0;enter(G.${s},c)`:`G.${s}.hand.push(c)`};return c.u})()`);
 const card=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
 
-// Sunder an enemy: Body and Spirit on their side, Name in our hand
-setup();const gw=put('sking','e',1);R(`cast(mk('tsun'),${card(gw)})`);
+// Sunder an enemy (v127): Spirit = all its power, can't block; Body = 1 power, all its health, can't attack; Name in THEIR items
+setup();const gw=put('sking','e',1);const kp=R(`(${card(gw)}).a`),kh=R(`(${card(gw)}).d`);R(`cast(mk('tsun'),${card(gw)})`);
 ok('Sunder: target leaves play',!R(`G.e.bf.some(x=>x.u==${gw})`));
-ok('Sunder: Body (0 power) and Spirit (flying) join their army',R(`cr(G.e).some(x=>x.part=='ka'&&pw(x)==0)&&cr(G.e).some(x=>x.part=='ba'&&has(x,'f'))`));
-ok('Sunder: Name of the Scorpion King in our hand',R(`G.p.hand.some(x=>x.ren&&D[x.id][0].includes('Scorpion King'))`));
-// Speak the name: +2 mana
-R('G.p.mana=0');R(`speak(G.p.hand.find(x=>x.ren))`);ok('Speak the name: +2 mana and the Name is gone',R('G.p.mana')==2&&!R('G.p.hand.some(x=>x.ren)'));
-// Write a name: keywords become glyphs
-setup();const t1=put('snake','e',1);const me=put('gpriest','p',1);R(`cast(mk('tsun'),${card(t1)})`);
-R(`cast(G.p.hand.find(x=>x.ren),${card(me)})`);ok('Name written: Venomous and +1/+1 as glyphs',R(`has(${card(me)},'v')`)&&R(`(${card(me)}).gl.length`)==2);
+ok('Sunder: Spirit (all power, can\'t block) and Body (all health, can\'t attack) join their army',R(`cr(G.e).some(x=>x.part=='ka'&&x.a==1&&x.d==${kh}&&has(x,'k'))&&cr(G.e).some(x=>x.part=='ba'&&x.a==${kp}&&x.d==1&&has(x,'n'))`));
+ok('Sunder: the Name of the Scorpion King goes to their items, not our hand',R(`G.e.bf.some(x=>x.ren&&D[x.id][0].includes('Scorpion King'))`)&&!R('G.p.hand.some(x=>x.ren)'));
+// Speak a Name from our items row: +2 mana
+setup();const sp1=put('snake','p',1);R(`cast(mk('dcut'),${card(sp1)})`);R('G.p.mana=0');R(`speak(G.p.bf.find(x=>x.ren))`);ok('Speak the Name: +2 mana and the Name is gone',R('G.p.mana')==2&&!R('G.p.bf.some(x=>x.ren)'));
+// Attach a Name: the wearer gains its keywords
+setup();const t1=put('snake','p',1);const me=put('gpriest','p',1);R(`cast(mk('dcut'),${card(t1)})`);R('G.p.mana=5');
+R(`hd0('p:'+G.p.bf.find(x=>x.ren).u);hd0('p:${me}')`);ok('Name attached for 1 mana: Venomous',R(`has(${card(me)},'v')`)&&R('G.p.mana')==4);
 // Glyph limit of 3
 R(`['f','w','h','z'].forEach(k=>inscribe(${card(me)},k))`);ok('Glyph limit: never more than 3',R(`(${card(me)}).gl.length`)==3);
 // Erase
@@ -34,16 +34,11 @@ const a2=put('gpriest','p',1);R(`G.p.mana=5;hd0('p:${am}');hd0('p:${a2}')`);ok('
 // Scarab
 setup();const b1=put('gpriest','p',1);R(`cast(mk('tscar'),${card(b1)})`);R(`(${card(b1)}).dmg=99;sweep();chk()`);
 ok('Scarab: bearer returns to hand instead of dying',R(`G.p.hand.some(x=>x.u==${b1})`)&&!R(`G.p.gy.some(x=>x.u==${b1})`));
-// Foresee / Record / Preempt
-setup();R(`G.e.deck.push(mk('sking'))`);R(`foresee(1,1)`);ok('Foresee marks their next card',R(`G.e.deck[G.e.deck.length-1].fs`)==1);
-R(`preempt(1)`);const pl=R(`G.e.deck[G.e.deck.length-1].u`);R(`(()=>{const c=G.e.deck.pop();G.e.hand.push(c)})()`);
-const stop=R(`thEnemyPlay(G.e,G.e.hand.find(x=>x.u==${pl}))`);ok('Preempt: the foreseen card fails',stop===true);
-ok('Record: a fading copy joins our hand',R(`G.p.hand.some(x=>x.id=='sking'&&x.dis)`));
 // Senet: extra turn
 setup();const t0=R('G.turn');R(`cast(mk('ysenet'))`);R(`bt('end')`);ok('Senet: extra turn instead of the enemy turn',R('G.phase')=='main'&&R('G.turn')==t0+1);
 // Egyptian realm trumps work against any hero
 setup('ody');R(`G.e.bf.push(mk('apep'))`);const o1=put('hopl','p',1);R('upkeep(G.e,G.p)');ok('Apophis Erases Odysseus\'s strongest army member',R(`cr(G.p)[0].id.startsWith('nm')`));
-setup('ody');R(`G.e.bf.push(mk('setx'))`);put('hopl','p',1);R('upkeep(G.e,G.p)');ok('Set Sunders it: Body and Spirit stay with Odysseus',R(`cr(G.p).filter(x=>x.part).length`)==2&&!R('G.p.hand.some(x=>x.ren)'));
+setup('ody');R(`G.e.bf.push(mk('setx'))`);put('hopl','p',1);R('upkeep(G.e,G.p)');ok('Set Sunders it: Body and Spirit stay with Odysseus, its Name goes to his items',R(`cr(G.p).filter(x=>x.part).length`)==2&&!R('G.p.hand.some(x=>x.ren)'));
 setup('odin');R(`G.e.bf.push(mk('sphx'))`);R('upkeep(G.e,G.p)');const L0=R('G.p.life');R(`bt('end')`);ok('Sphinx: unanswered riddle costs 2 life',R('G.p.life')<=L0-2||R('G.riddle')==0);
 setup('wukong');R(`G.e.bf.push(mk('trob'));enter(G.e,mk('grob'));G.p.hand.push(mk('wrod'))`);R('upkeep(G.e,G.p)');ok('Tomb Robbers steal from Wukong\'s hand when they outnumber him',R('G.p.hand.length')==0&&R('G.e.loot.length')==1);
 console.log(f?'FAILS '+f:'ALL OK');

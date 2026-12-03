@@ -50,7 +50,7 @@ function sacPlan(c){const p=G.p,alt=p.bf.some(x=>x.id=='altar')?1:0,need=cost(c)
  const P=prs(),ok=gn>=need&&S.length<=(P?3:2)&&(S.every(x=>th(x)-x.dmg<=1)||cardVal(c)>=S.reduce((n,x)=>n+val(x),0)+(P==2?0:P==1?2:4));return ok?S:null}
 function botBow(){const b=G.p.bf.find(x=>x.id=='bow'&&!x.tap);if(!b)return;const E=tg(G.e).filter(x=>th(x)-x.dmg<=1);hd('p:'+b.u);hd(E[0]?'e:'+E[0].u:'ef')}
 function botHades(){const p=G.p;for(let k=0;k<6&&G.hq;k++){if(G.hdisc){const w=p.hand.slice().sort((a,b)=>((RATE[a.id]==null?5:RATE[a.id])+(cost(a)>p.mana+3?-2:0))-((RATE[b.id]==null?5:RATE[b.id])+(cost(b)>p.mana+3?-2:0)))[0];hqd(w.u)}else if(p.hand.length<=5)bt('hqy');else bt('hqn')}}
-function castLoop(){const p=G.p;let ns=0;for(let n=0;n<40&&G.phase==='main';n++){let acted=false;botHades();if(G.ch==='thoth'&&botThoth())continue;
+function castLoop(){const p=G.p;let ns=0;for(let n=0;n<40&&G.phase==='main';n++){let acted=false;botHades();if(botThoth())continue;
  const ip=p.bf.find(x=>x.id==='iph');if(ip&&(p.hand.length<=3||p.hand.some(c=>cost(c)>p.mana))){hd('o:'+ip.u);continue}
  if(ns<2){const big=p.hand.filter(c=>cost(c)>p.mana&&plan(c)).sort((a,b)=>cost(b)-cost(a));
   for(const c of big){const S=sacPlan(c);if(S){S.forEach(x=>hd('o:'+x.u));ns+=S.length;acted=true;break}}}
@@ -276,39 +276,49 @@ function thBestOwn(M,need){const L=M.filter(x=>!need||need(x));return L.sort((a,
 function thBestFoe(E,need){E=E.filter(x=>!(typeof A3ONE!='undefined'&&A3ONE.includes(x.id)));const L=E.filter(x=>!has(x,'w')&&(!need||need(x)));return L.sort((a,b)=>val(b)-val(a))[0]}
 function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefined;
  const room=x=>roomOf(x)>0,onbf=()=>p.bf.some(x=>x.id==id);
- if(c.ren){const t=thBestOwn(M,room);return t?{t:'p:'+t.u}:null}
  if(AMU[id]){const t=thBestOwn(M,x=>!amOf(x).some(a=>a.id==id));return t?{t:'p:'+t.u}:null}
  switch(id){
  case'tpen':{const t=thBestOwn(M,x=>room(x)&&!has(x,'f'));return t?{t:'p:'+t.u}:null}
  case'iink':case'ihekau':case'isac':{const t=thBestOwn(M,room);return t?{t:'p:'+t.u}:null}
  case'ireed':{const t=thBestOwn(M,x=>room(x)&&x.sick&&!has(x,'h'))||(p.hand.length<=3?thBestOwn(M,room):null);return t?{t:'p:'+t.u}:null}
  case'gscroll':case'iunwr':return null;
- case'tsun':case'dammit':case'ierase':case'iname':{const t=thBestFoe(E,x=>val(x)>=4);return t?{t:'e:'+t.u}:null}
+ case'tsun':case'dammit':{const t=thBestFoe(E,x=>val(x)>=4&&sunRoom(x)&&(pwr(x)>=3||nameInfo(x).keys));return t?{t:'e:'+t.u}:null}
+ case'ierase':case'iname':{const t=thBestFoe(E,x=>val(x)>=4);return t?{t:'e:'+t.u}:null}
  case'ichisel':{const t=thBestFoe(E,x=>x.f.split('').some(k2=>'fwvdzrxb'.includes(k2)));return t?{t:'e:'+t.u}:null}
- case'dpart':{const t=thBestFoe(E,x=>D[x.id][1]<=3&&val(x)>=3);return t?{t:'e:'+t.u}:null}
- case'dcut':{const t=M.filter(x=>!x.part&&val(x)<=5).sort((a,b)=>val(a)-val(b))[0];return t&&M.length<4&&p.hand.length<=5?{t:'p:'+t.u}:null}
+ case'dpart':{const t=thBestFoe(E,x=>D[x.id][1]<=3&&val(x)>=3&&sunRoom(x));return t?{t:'e:'+t.u}:null}
+ case'dcut':{const t=M.filter(x=>!x.part&&val(x)<=6).sort((a,b)=>(b.a+b.pa+b.d+b.pd)-(a.a+a.pa+a.d+a.pd))[0];return t&&M.length<AM()&&p.hand.length<=5?{t:'p:'+t.u}:null}
  case'dreun':return M.some(x=>x.part=='ka'&&M.some(y=>y.part=='ba'&&y.src===x.src))?{}:null;
- case'dsever':{const t=E.filter(x=>!has(x,'w')).sort((a,b)=>D[b.id][1]-D[a.id][1]||ev(b)-ev(a))[0];return t&&D[t.id][1]>=3&&!(typeof A3ONE!='undefined'&&A3ONE.includes(t.id))?{}:null}
- case'dsplit':return E.filter(x=>!has(x,'w')&&D[x.id][1]<=2).length>=2?{}:null;
+ case'dsever':{const t=E.filter(x=>!has(x,'w')).sort((a,b)=>D[b.id][1]-D[a.id][1]||ev(b)-ev(a))[0];return t&&D[t.id][1]>=3&&E.length<AM()&&!(typeof A3ONE!='undefined'&&A3ONE.includes(t.id))?{}:null}
+ case'dsplit':return E.length<AM()&&E.filter(x=>!has(x,'w')&&D[x.id][1]<=2).length>=2?{}:null;
  case'dkhep':return p.gy.some(x=>isC(x)&&!TOKE.includes(x.id))&&M.length<=3?{}:null;
  case'dren':return p.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).length>=2?{}:null;
  case'inarm':return M.length>=2?{}:null;
  case'ytrap':{const t=thBestFoe(E,x=>!x.tap);return t&&M.some(canAtk)?{t:'e:'+t.u}:null}
- case'ycopy':case'yrecall':case'yechoes':return (G.thPlayed||[]).some(x=>D[x]&&D[x][2]=='C'&&!TOKE.includes(x))?{}:null;
+ case'ycopy':{const t=thBestOwn(M,x=>{const i=nameInfo(x);return i.keys||i.die.length});return t?{t:'p:'+t.u}:null}
+ case'yrecall':return M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length})?{}:null;
+ case'yechoes':{const t=thBestOwn(M,x=>!TOKE.includes(x.id)&&!x.part);return t&&M.length<AM()?{t:'p:'+t.u}:null}
+ case'yprep':{const t=thBestOwn(M,x=>!wearsN(x));return t&&nmFree(p).length?{t:'p:'+t.u}:null}
+ case'yvizier':return M.filter(wearsAny).length>=1?{}:null;
+ case'ywarn':return null;
  case'gnile':return p.life<=p.max-4?{}:null;
  case'gweigh':{const lose=x=>D[x.id][1]>glyphsOn(x)+amOf(x).length;const a=E.filter(lose).reduce((n,x)=>n+val(x),0),b=M.filter(lose).reduce((n,x)=>n+val(x),0);return a>=b+5?{}:null}
- case'ypre':case'ycount':case'yprep':return fsAll().length||id!='ypre'?{}:null;
- case'yread':case'yledger':case'yvizier':case'ysenet':return{};
+ case'yledger':return nmFree(p).length||M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length})?{}:null;
+ case'yread':case'ysenet':return{};
  default:return (k==='E'||k==='A')?(onbf()?null:{}):null}}
-function botThoth(){const p=G.p;if(G.phase!=='main')return false;
- for(const a of p.bf.filter(x=>AMU[x.id]&&!x.on)){const q=AMU[a.id].eq;const t=thBestOwn(cr(p),x=>!amOf(x).some(b=>b.id==a.id));if(t&&p.mana>=q&&p.mana-q>=0){hd('p:'+a.u);hd('p:'+t.u);return true}}
- const rens=p.hand.filter(x=>x.ren);if(rens.length){const want=p.hand.filter(x=>!x.ren&&cost(x)>p.mana&&cost(x)<=p.mana+2*rens.length&&plan(x));const room=cr(p).some(x=>roomOf(x)>0);
-  if(want.length||!room){hd('spk:'+rens[0].u);return true}}
+function botThoth(){const p=G.p;if(G.phase!=='main'||typeof AMU=='undefined')return false;
+ const nmW=a=>{const k=(AMU[a.id]||{}).k||'';return k.length*2+(a.die||[]).length*2};
+ const free=p.bf.filter(x=>x.ren&&!x.on);
+ if(G.ch==='thoth'&&free.length&&typeof canSpeak=='function'&&canSpeak(free[0])){
+  const want=p.hand.filter(x=>cost(x)>p.mana&&cost(x)<=p.mana+2&&plan(x));const cheap=free.slice().sort((a,b)=>nmW(a)-nmW(b))[0];
+  const noWear=!cr(p).some(x=>!wearsN(x)||x.manyN);
+  if(want.length||noWear||(nmW(cheap)<=2&&p.mana<1)){hd('spk:'+cheap.u);return true}}
+ for(const a of p.bf.filter(x=>AMU[x.id]&&!x.on)){const q=eqCost(a,p);if(p.mana<q)continue;if(a.ren&&nmW(a)==0)continue;
+  const t=a.ren?thBestOwn(cr(p),x=>!wearsN(x)||x.manyN):thBestOwn(cr(p),x=>!amOf(x).some(b=>b.id==a.id));if(t){hd('p:'+a.u);hd('p:'+t.u);return true}}
  return false}
-Object.assign(RATE,{tscr:5,tsun:7,tscar:5,tpen:4,dsk:4,dbal:4,dcut:5,dpart:6,dembal:5,dheart:5,dwrap:5,dnomad:5,dreun:6,dsever:7,dshade:5,dcart:4,dtwof:5,dweigh:6,dkhep:6,
- dakh:7,dsplit:7,dren:6,dsoul:6,dduat:5,dmum:7,dosir:8,dammit:8,dbook:6,iink:5,iscribe:5,ichisel:4,iword:5,iglyph:5,iwas:5,ireed:5,itut:5,isac:6,iliv:6,ierase:7,ishen:4,idjed:5,
- ikhem:5,iunwr:4,iseshat:7,ihekau:7,ieye:7,iobel:6,ianx:7,inarm:6,ithoth:7,iweret:8,iname:8,yibis:5,yread:5,yclerk:5,ywatch:5,ywarn:4,ybab:6,yledger:4,yprep:5,ypre:5,yrecall:5,
- ysage:6,ystar:5,yfore:6,ycopy:5,ytrap:5,yhall:6,ycount:6,ykhon:7,yvizier:6,yechoes:6,yjudge:7,ysenet:8,ytruth:7,yall:8,gscroll:3,gfeather:5,gpriest:6,gnile:5,gcanop:5,gweigh:6});
+Object.assign(RATE,{tscr:5,tsun:6,tscar:5,tpen:4,dsk:4,dbal:5,dcut:7,dpart:5,dembal:5,dheart:5,dwrap:5,dnomad:5,dreun:6,dsever:5,dshade:5,dcart:5,dtwof:5,dweigh:5,dkhep:6,
+ dakh:6,dsplit:6,dren:5,dsoul:5,dduat:5,dmum:7,dosir:8,dammit:6,dbook:6,iink:5,iscribe:5,ichisel:4,iword:5,iglyph:5,iwas:5,ireed:5,itut:5,isac:6,iliv:6,ierase:7,ishen:4,idjed:5,
+ ikhem:5,iunwr:4,iseshat:7,ihekau:7,ieye:6,iobel:6,ianx:7,inarm:6,ithoth:7,iweret:8,iname:7,yibis:5,yclerk:6,ywatch:5,ybab:6,ycopy:6,yledger:5,ywarn:3,yread:5,
+ ysage:6,ystar:6,yrecall:5,ytrap:5,yprep:6,ysmith:5,ylapis:5,yhall:6,ykhon:7,yvizier:5,yechoes:6,yjudge:7,yushab:5,ysenet:8,ytruth:7,yall:8,gscroll:3,gfeather:5,gpriest:6,gnile:5,gcanop:5,gweigh:6});
 
 /* ===== Wukong bot fixes (flow pass, Nov 2026): Breath of Transformation, Feint's discount, hair-counting Volley and Augury ===== */
 {const _pw=planWk;planWk=function(c,p,e,E,M){const id=c.id;

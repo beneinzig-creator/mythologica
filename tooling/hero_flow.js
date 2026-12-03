@@ -1,7 +1,7 @@
 /* ===== Hero flow pass (2026-11-27, Balance Audit 2) =====
    Odysseus: support and modifier cards cheaper or stronger, new abilities on cards whose ability repeated another card,
    fodder that comes from play (Camp Followers from Raiders and Phalanx), two bridge cards.
-   Thoth: Ink (a counter fed by Foresee), amulets played with no army member equip the next one for free, Sundered/Recorder fixes.
+   Thoth: Ink (a counter fed by attaching and speaking Names, v127), amulets played with no army member equip the next one for free, Sundered/Recorder fixes.
    Sun Wukong: smoother Staff cards and the two weakest defenders. Legendary cards are offered a little more often.
    Every change is stated on the card.
    Odin (2026-11-28): Rage replaces the half-life Wounded rule. Rage = life lost since the start of your last turn; Wounded at 3+, Frenzy at 6+. */
@@ -56,28 +56,26 @@ HX('myrsh',{t:'When it enters, your other Phalanx army members get +0/+2 permane
  sac:s=>{cr(s).filter(x=>has(x,'p')).forEach(x=>{x.pd+=2});log('The Myrmidon Shield-Bearer gives the Phalanx its shield.')}});
 
 /* ================= THOTH ================= */
-/* Ink: every Foresee writes 1 Ink. At 3 Ink the page is full: draw a card, the opponent loses 2 life, and the Ink clears. */
+/* Ink: every Name you attach or speak writes 1 Ink (thNameEv in thoth.js). At 3 Ink the page is full: draw a card, the opponent loses 2 life, and the Ink clears. */
 function thInk(n){const p=G.p;if(!p||G.ch!='thoth'||!G.e)return;p.ink=(p.ink||0)+n;while(p.ink>=3){p.ink-=3;draw(p,1);G.e.life-=2;log('The page is full of Ink: you draw a card and they lose 2 life.')}try{chk()}catch(e){}}
-{const f0=foresee;foresee=function(){const r=f0.apply(this,arguments);try{thInk(1)}catch(e){}return r};
- const f1=foreseeHand;foreseeHand=function(){const r=f1.apply(this,arguments);try{thInk(1)}catch(e){}return r};}
+/* speaking a Name and Ledger of Deeds' free attach both last one turn */
+{const _s=startP;startP=function(){try{if(G&&G.p){G.p.spk=0;G.p.frN=0}}catch(e){}return _s.apply(this,arguments)}}
 /* the status bar is redefined by later files, so the Ink readout is attached when a fight starts */
 function hxInkBar(){if(wkBar.hxInk)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='thoth'){const n=G.p.ink||0;let pips='';for(let i=1;i<=3;i++)pips+=`<i class="${n>=i?'on':''}"></i>`;
- return`<span class="cn wkb hxi" title="Every Foresee writes 1 Ink. At 3 Ink the page is full: you draw a card, the opponent loses 2 life, and the Ink clears."><span class="wkm"><img class="tki" src="art/game/icons/thoth/foresee.png" alt="Ink" draggable="false">Ink <b>${n}</b><span class="wkp">${pips}</span></span><span class="wks"><span>At 3: draw, 2 damage</span></span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxInk=1}
+ return`<span class="cn wkb hxi" title="Every Name you attach or speak writes 1 Ink. At 3 Ink the page is full: you draw a card, the opponent loses 2 life, and the Ink clears."><span class="wkm"><img class="tki" src="art/game/icons/thoth/foresee.png" alt="Ink" draggable="false">Ink <b>${n}</b><span class="wkp">${pips}</span></span><span class="wks"><span>At 3: draw, 2 damage</span></span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxInk=1}
 {const _f=fight;fight=function(){try{hxInkBar();if(G&&G.p)G.p.ink=0}catch(e){}return _f.apply(this,arguments)}}
 /* Amulets: played with no army member to wear them, they equip the next army member you play, for free */
 {const _e=enter;enter=function(s,c){const fresh=!!(c&&typeof AMU!='undefined'&&AMU[c.id]&&s&&s.bf&&!cr(s).length);const r=_e.apply(this,arguments);
  try{if(fresh&&!c.on)c.hxFresh=1;if(c&&isC(c)&&s&&s.bf){const a=s.bf.find(x=>x.hxFresh&&!x.on&&AMU[x.id]);if(a&&a!==c){a.on=c.u;a.hxFresh=0;log(D[a.id][0]+' goes to '+D[c.id][0]+' for free.')}}}catch(e){}return r}}
 /* Sundered */
-{const f0=FX.dreun;FX.dreun=(s,o)=>{const n=reunite(s,1);if(n)draw(s,n)};}
-HX('dreun',{c:1,t:'Reunite all your Body and Spirit pairs: each becomes its original again with +2/+2. Draw a card for each.'});
+{const f0=FX.dreun;FX.dreun=(s,o)=>{const n=reunite(s,1);draw(s,Math.max(1,n))};}
+HX('dreun',{c:1,t:'Reunite all your Body and Spirit pairs: each becomes its original again with +2/+2. Draw a card for each. If none Reunite, draw a card.'});
 HX('dbook',{c:2});
 {const f0=thDie;thDie=function(s,c){try{const p=G.p,e=G.e;if(p&&c&&c.part&&s===p){const n=nOn(p,'dduat');if(n){e.life-=2*n;log('The Gate of the Duat: they take '+2*n+'.')}return}}catch(e){}return f0.apply(this,arguments)}}
 HX('dduat',{t:'Whenever one of your Bodies or Spirits dies, deal 2 damage to the opponent.'});
-/* Recorder */
+/* Names */
 HX('yjudge',{c:3});
 HX('yall',{c:4});
-{const f0=FX.yrecall;FX.yrecall=(s,o)=>{f0(s,o);draw(s,1)};}
-HX('yrecall',{t:'Put fading copies of two random army members they have played this fight into your hand. Draw a card.'});
 /* Scribes: glyph payoffs at 1 and 3 mana */
 const hxGlyphs=s=>cr(s).reduce((n,x)=>n+((typeof glyphsOn=='function')?glyphsOn(x):0),0);
 HX('itut',{t:'When it enters, draw a card if any of your army members has a glyph. Gets +1/+0 for every 2 glyphs among your army members (at most +2).',self:c=>{const s=sideOf(c);return[s?Math.min(2,Math.floor(hxGlyphs(s)/2)):0,0]}});
