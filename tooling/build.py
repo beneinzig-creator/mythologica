@@ -78,6 +78,7 @@ exec(open(S+'patch_bal.py',encoding='utf-8').read())
 exec(open(S+'patch_pool.py',encoding='utf-8').read())
 exec(open(S+'patch_thoth.py',encoding='utf-8').read())
 exec(open(S+'patch_tut.py',encoding='utf-8').read())
+exec(open(S+'patch_tutsafe.py',encoding='utf-8').read())
 exec(open(S+'patch_names.py',encoding='utf-8').read())
 exec(open(S+'patch45.py',encoding='utf-8').read())
 exec(open(S+'patch46.py',encoding='utf-8').read())
@@ -165,6 +166,7 @@ out=head+'\n'+A+'\n'+mid+'\n'+B+'\n'+tail
 exec(open(S+'patch_draftspread.py',encoding='utf-8').read())
 exec(open(S+'patch_idlebtn.py',encoding='utf-8').read())
 exec(open(S+'patch_backs.py',encoding='utf-8').read())
+exec(open(S+'patch_tutport.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
