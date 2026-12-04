@@ -21,4 +21,5 @@ ok('Erlang: casting a spell gives his weakest army member +1/+1',R("pwr(G.e.bf.f
 // Fafnir: a full Hoard brings the Dragon
 setupE('odin',3);R(`G.e.bf=[mk('hoard')];G.e.hand=G.e.hand.filter(x=>x.id!='fafn');if(!G.e.deck.some(x=>x.id=='fafn'))G.e.deck.push(mk('fafn'));for(let i=0;i<3;i++)hoardAdd(G.e,mk('fgrd'))`);
 ok('Fáfnir: a full Hoard brings the Dragon into play and the gold is spent',R("G.e.bf.some(x=>x.id=='fafn')")&&R("G.e.bf.find(x=>x.id=='hoard').g")===0);
+ok('scaling is silent: no "Next opponent" readout on the map',!/Next opponent/.test(src));
 console.log(f?'FAILS '+f:'ALL OK');
