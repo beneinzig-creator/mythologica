@@ -36,7 +36,7 @@ const ADCAP={C:3,U:2,R:2,L:1},ADRB={C:0,U:.3,R:.6,L:.9};
 function adInfo(id){const d=D[id],c=mk(id);return{id,c,n:d[0],cost:cost(c),ty:d[2],cr:d[2]=='C',fl:d[5]||'',tx:(d[6]||'').toLowerCase(),tg:TAG[id]||'',rar:RAR[id]||'C',a:d[3]|0,d:d[4]|0,wt:(typeof WT!='undefined'&&WT[id])||''}}
 const adK=(i,s)=>s.split('').some(k=>i.fl.includes(k));
 const adPump=i=>!i.cr&&/(gets?|get) \+\d+\/\+\d+/.test(i.tx);
-const adAnswer=i=>/destroy target|damage to target (opposing )?(army member|creature)|damage to each opposing|tap (all|target) opposing|-\d\/-\d|return target opposing|return all opposing|erase target opposing|sunder target opposing|sunder the opposing|sunder each opposing/.test(i.tx);
+const adAnswer=i=>/destroy target|damage to target (opposing )?(army member|creature)|damage to each opposing|tap (all|target) opposing|-\d\/-\d|return target opposing|return all opposing|erase target opposing/.test(i.tx);
 /* themes: k, name, hero ('' = any), words, roles [label, per-15 target, test], tag (archetype letter), upgrade wishes
    (creatures / other cards: KO index numbers or ability names), curve [0-1,2,3,4+] per 15, min army members */
 const ADT=[
@@ -111,7 +111,8 @@ function adPool(h){const C=CHARS[h];return [...new Set([...C.staples,...C.pool])
 const adRole=(T,i)=>{for(let r=0;r<T.roles.length;r++){try{if(T.roles[r][2](i))return r}catch(e){}}return -1};
 /* cards that only work with a kind of army member ("Your Phalanx army members get..."): a test for that kind */
 function adNeed(i){const t=i.tx;if(/your (other )?phalanx|phalanx army members/.test(t))return x=>x.fl.includes('p');if(/your (other )?raiders|for each raider/.test(t))return x=>x.fl.includes('r');
- if(/your offering army/.test(t))return x=>x.fl.includes('o');if(/your flying army/.test(t))return x=>x.fl.includes('f');if(/bloodlust or battle-rage/.test(t))return x=>/[iu]/.test(x.fl);if(/for each rune you control/.test(t))return x=>/carve/.test(x.tx);return null}
+ if(/your offering army/.test(t))return x=>x.fl.includes('o');if(/your flying army/.test(t))return x=>x.fl.includes('f');if(/bloodlust or battle-rage/.test(t))return x=>/[iu]/.test(x.fl);if(/for each rune you control/.test(t))return x=>/carve/.test(x.tx);
+ if(/wears? a name or an amulet/.test(t))return x=>x.ty=='A';return null}
 function adPower(i,h){let p=ADRB[i.rar]||0;if(i.cr)p+=Math.min(.6,(i.a+i.d)/Math.max(1,i.cost)*.12);if(/draw/.test(i.tx))p+=.2;if(adAnswer(i))p+=.25;if(CHARS[h].staples.includes(i.id))p+=.15;return p}
 /* the plan for a typed request: hero, themes (strongest first), deck size; or an error message */
 function adPlan(q,fb){q=String(q||'').toLowerCase();const h=adHero(q,fb);
