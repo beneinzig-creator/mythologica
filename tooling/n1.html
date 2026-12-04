@@ -2485,7 +2485,7 @@ function thEnd(s){if(s!==G.p)return;let n=0;
  if(nOn(s,'dosir'))n+=reunite(s);return n}
 /* ---------- UI helpers ---------- */
 function glyphTxt(c){const g=(c.gl||[]).map(glName);const am=amOf(c).map(a=>D[a.id][0]);return(g.length?' Glyphs: '+g.join(', ')+'.':'')+(am.length?' Wears: '+am.join(', ')+'.':'')}
-function amTxt(c){if(!AMU[c.id])return'';const s=sideOf(c),b=s&&c.on&&s.bf.find(x=>x.u===c.on);return(b?' Worn by '+D[b.id][0]+'.':' Not '+(c.ren?'attached: click it to attach':'equipped: click it to equip')+' (◆'+(s?eqCost(c,s):AMU[c.id].eq)+').')+((c.gl||[]).length?' Glyphs: '+c.gl.map(glName).join(', ')+'.':'')}
+function amTxt(c){if(!AMU[c.id])return'';const s=sideOf(c),b=s&&c.on&&s.bf.find(x=>x.u===c.on);return(b?' Worn by '+D[b.id][0]+'.':'')+((c.gl||[]).length?' Glyphs: '+c.gl.map(glName).join(', ')+'.':'')}
 
 /* ===== v105: Thoth, Scribe of the Gods — cards, hero, Egyptian realm ===== */
 Object.assign(ARCH,{D:'Sundered',I:'Scribes',Y:'Names'});
