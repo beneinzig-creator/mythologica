@@ -85,6 +85,6 @@ CHARS.ody.el=[0,1];CHARS.odin.el=[2,3];
 /* --- cross-realm balance: adjustments when a realm's enemies face the other character (player:realm) --- */
 /* open tuning 2026-11-27: no hidden per-hero:realm adjustments any more (was XADJ); every hero meets the same Act II enemies */
 const XADJ={};
-SCL.push([6,0,0],[9,0,0],[11,0,0],[16,0,0]);/* climb pass 2026-12: a steady life climb; the lone +1 power on fight 4 made a cliff *//* open tuning 2026-11-27: +7 life, the average of the removed hidden XADJ table *//* Act 2 (other realm) proxy table: bot data show +1 power costs ~15 points, +3 life ~4 */
+SCL.push([-1,0,1],[3,0,1],[-2,1,1],[0,1,1]);/* climb pass 2026-12 (Ben: not just life): Act II climbs through army stats, +0/+1 then +1/+1 from fight 3, so life stays near printed *//* open tuning 2026-11-27: +7 life, the average of the removed hidden XADJ table *//* Act 2 (other realm) proxy table: bot data show +1 power costs ~15 points, +3 life ~4 */
 function realmOf(f){for(const k of Object.keys(CHARS)){const C=CHARS[k];if(C.en.includes(f)||(C.el||[]).some(i=>ELITES[i]===f))return k}return''}
 function xAdj(f){const c=(G&&G.ch)||CH,r=realmOf(f);return r&&r!==c?XADJ[c+':'+r]:0}
