@@ -18,6 +18,9 @@ const sent1=t=>(t||'').split(/(?<=[.!?])\s+/)[0]||'';
  for(const k in LB.hero){const C=CHARS[k],h=LB.hero[k];if(C&&h.quote&&h.story)C.quote=h.quote+' '+h.story}
  BOSS.forEach(b=>{if(LB.bosses[b.n])b.lore=LB.bosses[b.n]});
  ELITES.forEach(e=>{if(LB.elites[e.n])e.lore=LB.elites[e.n]});
+ /* regular foes carry their lore too, so the pre-fight screen's Details panel has the whole story */
+ for(const k in CHARS)(CHARS[k].en||[]).forEach(e=>{if(LB.foes[e.n])e.lore=LB.foes[e.n]});
+ if(typeof A3!='undefined')(A3.en||[]).forEach(e=>{if(LB.foes[e.n])e.lore=LB.foes[e.n]});
 }catch(e){}})();
 """)
 _b3("\nshowChars();\n</script>", _LORE_JS + "\nshowChars();\n</script>")
