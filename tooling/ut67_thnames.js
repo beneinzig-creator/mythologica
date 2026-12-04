@@ -61,4 +61,16 @@ ok('Spirit Keeper: your Spirits get +1/+2',(()=>{setup();const m=big('p','tmedj'
 ok('Sheut draws when you Sunder your own',(()=>{setup();const m=big('p','tmedj');R("G.p.bf.push(mk('dshade'));G.p.hand=[]");R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return R("G.p.hand.length")==1})());
 ok("Ma'at's Ledger: attaching a Name costs the opponent 2",(()=>{setup();R("G.p.bf.push(mk('ytruth'));G.e.life=20;G.p.mana=5;(()=>{const c=mk('tmedj');c.f='w';G.p.bf.push(c);const n=makeName(G.p,c,1);thWear(n,c,G.p)})()");return R("G.e.life")<=18})());
 ok('cost pass: Book of Gates 1, Osiris 4, Akh 3, Names of the Dead 1',R("D.dbook[1]==1&&D.dosir[1]==4&&D.dakh[1]==3&&D.dren[1]==1&&AMU.dheart.eq===0"));
+// 10. Names carry EVERY ability (Ben, Dec 2026)
+const wearName=(id)=>{setup();const m=big('p',id);R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);const w=big('p','tmedj');R("G.p.mana=5");R(`thWear(G.p.bf.find(x=>x.ren),G.p.bf.find(x=>x.u==${w}),G.p)`);return w};
+{const w=wearName('dsk');
+ok('Body-Keeper\'s Name: the wearer counts as a Body-Keeper (Bodies get +1/+2)',R("nOn(G.p,'dsk')")==1&&R("(()=>{const b=cr(G.p).find(x=>x.part=='ka');return thPx(b)==1&&thTx(b)==2})()"));
+ok('the Name\'s text shows the whole ability',/Your Bodies get \+1\/\+2/.test(R("D[G.p.bf.find(x=>x.ren).id][6]")));
+R(`(()=>{const c=G.p.bf.find(x=>x.u==${w});c.dmg=99;sweep();chk()})()`);
+ok('wearer dies: the borrowed ability goes with it',R("nOn(G.p,'dsk')")==0);}
+{const w=wearName('dio2');
+ok('hook abilities carry too (Diomedes\' attack trigger works from the wearer)',!!R(`(()=>{const h=foH(G.p.bf.find(x=>x.u==${w}));return h&&h.atk})()`));}
+{const w=wearName('dsk');R(`eraseCore(G.p.bf.find(x=>x.u==${w}))`);
+ok('Erase strips borrowed abilities and the worn Name',R("nOn(G.p,'dsk')")==0&&R("G.p.bf.filter(x=>x.ren).length")==0);}
+ok('a "when it enters" Name says it doesn\'t happen again',(()=>{setup();const m=big('p','ysage');R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return /doesn.t happen again/.test(R("D[G.p.bf.find(x=>x.ren).id][6]"))})());
 console.log(f?'FAILS '+f:'ALL OK');

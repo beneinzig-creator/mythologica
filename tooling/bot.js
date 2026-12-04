@@ -294,19 +294,19 @@ function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefin
  case'dren':return p.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).length>=2?{}:null;
  case'inarm':return M.length>=2?{}:null;
  case'ytrap':{const t=thBestFoe(E,x=>!x.tap);return t&&M.some(canAtk)?{t:'e:'+t.u}:null}
- case'ycopy':{const t=thBestOwn(M,x=>{const i=nameInfo(x);return i.keys||i.die.length});return t?{t:'p:'+t.u}:null}
- case'yrecall':return M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length})?{}:null;
+ case'ycopy':{const t=thBestOwn(M,x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length});return t?{t:'p:'+t.u}:null}
+ case'yrecall':return M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length})?{}:null;
  case'yechoes':{const t=thBestOwn(M,x=>!TOKE.includes(x.id)&&!x.part);return t&&M.length<AM()?{t:'p:'+t.u}:null}
  case'yprep':{const t=thBestOwn(M,x=>!wearsN(x));return t&&nmFree(p).length?{t:'p:'+t.u}:null}
  case'yvizier':return M.filter(wearsAny).length>=1?{}:null;
  case'ywarn':return null;
  case'gnile':return p.life<=p.max-4?{}:null;
  case'gweigh':{const lose=x=>D[x.id][1]>glyphsOn(x)+amOf(x).length;const a=E.filter(lose).reduce((n,x)=>n+val(x),0),b=M.filter(lose).reduce((n,x)=>n+val(x),0);return a>=b+5?{}:null}
- case'yledger':return nmFree(p).length||M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length})?{}:null;
+ case'yledger':return nmFree(p).length||M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length})?{}:null;
  case'yread':case'ysenet':return{};
  default:return (k==='E'||k==='A')?(onbf()?null:{}):null}}
 function botThoth(){const p=G.p;if(G.phase!=='main'||typeof AMU=='undefined')return false;
- const nmW=a=>{const k=(AMU[a.id]||{}).k||'';return k.length*2+(a.die||[]).length*2};
+ const nmW=a=>{const k=(AMU[a.id]||{}).k||'';return k.length*2+(a.die||[]).length*2+(a.nids||[]).length*3};
  const free=p.bf.filter(x=>x.ren&&!x.on);
  if(G.ch==='thoth'&&free.length&&typeof canSpeak=='function'&&canSpeak(free[0])){
   const want=p.hand.filter(x=>cost(x)>p.mana&&cost(x)<=p.mana+2&&plan(x));const cheap=free.slice().sort((a,b)=>nmW(a)-nmW(b))[0];

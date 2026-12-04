@@ -170,6 +170,7 @@ exec(open(S+'patch_tutport.py',encoding='utf-8').read())
 exec(open(S+'patch_thnames.py',encoding='utf-8').read())
 exec(open(S+'patch_amutext.py',encoding='utf-8').read())
 exec(open(S+'patch_foefix.py',encoding='utf-8').read())
+exec(open(S+'patch_namecarry.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
