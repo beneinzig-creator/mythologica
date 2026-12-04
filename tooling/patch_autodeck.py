@@ -4,7 +4,7 @@
 # Works offline: keyword / synonym matching from the typed text to themes, no API.
 #
 # - Hero: named in the text (Odysseus / Odin / Wukong and synonyms), otherwise the selected Sandbox tab.
-#   Thoth is being reworked, so the builder is hidden on his tab and refuses requests that name him.
+#   Thoth was added after his Names rework (Dec 2026): Sundered, Scribes (glyphs), Names, and amulets.
 # - Themes come from the real card data: archetype tags (TAG), keyword letters (D[id][5]), card text (D[id][6]),
 #   Wukong's Strike/Trick/Leap types (WT). Each theme has roles (e.g. offerings: fodder / payoffs / draw on offer)
 #   with a target count per 15 cards.
@@ -29,14 +29,14 @@ html.ph .sbx .sbxad input#sbxadq{width:min(440px,52vw)}
 _JSAD = r"""
 /* ===== patch_autodeck: "Build me a deck" from a typed description (Sandbox only, offline) ===== */
 const AD={q:'',msg:'',bad:0,prev:null,prevHero:''};
-const ADHEROES=['ody','odin','wukong'];
+const ADHEROES=['ody','odin','wukong','thoth'];
 const ADHN=[['ody',/\b(odysseus|odyss\w*|ulysses|ithaca\w*|greek|greece|\body\b)/],['odin',/\b(odin|allfather|norse|viking\w*|asgard)\b/],['wukong',/\b(wukong|wu kong|sun wukong|monkey king|great sage|chinese|china)\b/],['thoth',/\b(thoth|egypt\w*|ibis)\b/]];
 const ADCAP={C:3,U:2,R:2,L:1},ADRB={C:0,U:.3,R:.6,L:.9};
 /* card facts used by every theme test */
 function adInfo(id){const d=D[id],c=mk(id);return{id,c,n:d[0],cost:cost(c),ty:d[2],cr:d[2]=='C',fl:d[5]||'',tx:(d[6]||'').toLowerCase(),tg:TAG[id]||'',rar:RAR[id]||'C',a:d[3]|0,d:d[4]|0,wt:(typeof WT!='undefined'&&WT[id])||''}}
 const adK=(i,s)=>s.split('').some(k=>i.fl.includes(k));
 const adPump=i=>!i.cr&&/(gets?|get) \+\d+\/\+\d+/.test(i.tx);
-const adAnswer=i=>/destroy target|damage to target (opposing )?(army member|creature)|damage to each opposing|tap (all|target) opposing|-\d\/-\d|return target opposing|return all opposing/.test(i.tx);
+const adAnswer=i=>/destroy target|damage to target (opposing )?(army member|creature)|damage to each opposing|tap (all|target) opposing|-\d\/-\d|return target opposing|return all opposing|erase target opposing/.test(i.tx);
 /* themes: k, name, hero ('' = any), words, roles [label, per-15 target, test], tag (archetype letter), upgrade wishes
    (creatures / other cards: KO index numbers or ability names), curve [0-1,2,3,4+] per 15, min army members */
 const ADT=[
@@ -67,6 +67,21 @@ const ADT=[
   roles:[['combo payoffs',5,i=>/cards you have played|(2nd|3rd|6th) card|played this turn|play a card/.test(i.tx)],['free & cheap',7,i=>i.cost<=0||(i.cost<=1&&/draw|mana|costs 1 less/.test(i.tx))]],up:{'combo payoffs':[2,6,0],'free & cheap':[5,6]},cv:[9,4,2,0],minC:3},
  {k:'types',n:'Three Forms',h:'wukong',tag:'',w:/\btypes?\b|three forms|full circle|mix|variety|strike.{0,12}trick/,
   roles:[['type payoffs',3,i=>/different types|a strike, a trick and a leap/.test(i.tx)],['any-type cards',3,i=>i.wt=='any'],['type mix',6,i=>!!i.wt]],up:{'type payoffs':[2,6],'any-type cards':[2,0],'type mix':[2,0]}},
+ {k:'sund',n:'Sunder',h:'thoth',tag:'D',w:/sunder|split|\bsouls?\b|bod(y|ies)|spirits?|reunit|\bakh\b|osiris|duat|mumm|embalm|afterlife|field of reeds/,
+  roles:[['Body & Spirit payoffs',6,i=>/whenever (one of your army members|an opposing army member|you sunder)|is sundered|your bodies|your spirits|reunite|body or spirit|body and spirit|your akh/.test(i.tx)],
+         ['sunder cards',5,i=>/sunder (target|each|the)/.test(i.tx)],['sturdy bodies',2,i=>i.cr&&i.d>=3&&(!i.tg||i.tg.includes('D'))]],
+  up:{'Body & Spirit payoffs':[2,1,0,5],'sunder cards':[2,5],'sturdy bodies':[1,0]}},
+ {k:'glyph',n:'Glyph',h:'thoth',tag:'I',w:/glyph|inscri|scribe|\bink|writ|keyword|papyrus|seshat|hieroglyph|carv/,
+  roles:[['glyph payoffs',5,i=>/glyphs? (on|among)|with 3 glyphs|each glyph|first time you inscribe|whenever you inscribe|every 2 glyphs|fewest glyphs/.test(i.tx)],
+         ['inscribers',7,i=>/inscribe/.test(i.tx)]],up:{'glyph payoffs':[1,0,2],inscribers:[2,5]}},
+ {k:'name',n:'Names',h:'thoth',tag:'Y',w:/\bnames?\b|speak|attach|\bwear|ma.?at|archiv|ledger|moon|khonsu/,
+  roles:[['Name payoffs',5,i=>/attach (a|your) names?|you attach|speak a name|wears? a name|unattached name|any number of names/.test(i.tx)],
+         ['Name copiers',4,i=>/cop(y|ies) the names?|names? of .* into your items/.test(i.tx)],['Name support',3,i=>i.tg.includes('Y')]],
+  up:{'Name payoffs':[1,2,0],'Name copiers':[2,5],'Name support':[2,5,1]}},
+ {k:'amul',n:'Amulet',h:'thoth',tag:'',w:/amulet|equip|jewel|charm|trinket|talisman|scarab|ankh|feather|\brings?\b/,
+  /* amulets need cheap bodies to wear them early (sim: 40% with 7 pricey bearers, 73% with cheap ones); Body/Spirit-only amulets stay out */
+  roles:[['amulets',6,i=>i.ty=='A'&&/amulet/.test(i.tx)&&!/body or spirit|sundered/.test(i.tx)],['amulet payoffs',3,i=>/amulet/.test(i.tx)&&i.ty!='A'],['cheap bearers',5,i=>i.cr&&i.cost<=2]],
+  up:{amulets:[2],'amulet payoffs':[1,2,0,5],'cheap bearers':[1,0]},minC:8},
  /* themes for every hero */
  {k:'aggro',n:'Aggro',h:'',tag:'',w:/aggr|fast|rush|charge|attack|beat ?down|face|offen[cs]|hit hard|quick kill|kill (them|the opponent) (fast|quick)/,
   roles:[['attackers',7,i=>i.cr&&(adK(i,'hrbxiu')||(i.a>=i.d&&i.a>=2&&i.cost<=3))],['pumps',3,i=>adPump(i)&&/until end of turn/.test(i.tx)],['burn',2,i=>/damage to (the opponent|target opposing army member or the opponent)|opponent takes damage/.test(i.tx)]],
@@ -89,18 +104,20 @@ const ADT=[
 ];
 const ADEX={ody:['offerings deck that builds on offerings','aggressive raiders with charge','defensive phalanx','spells and card draw','big legendaries'],
  odin:['berserkers who get stronger when wounded','valhalla: army members that come back when they die','runes and ravens','blood price deck','big legendaries'],
- wukong:['spare hair clones','momentum staff deck','peaches and tricks','cheap combo deck with lots of cards','defensive wall of monkeys']};
+ wukong:['spare hair clones','momentum staff deck','peaches and tricks','cheap combo deck with lots of cards','defensive wall of monkeys'],
+ thoth:['sunder my own army and reunite them','glyphs: inscribe keywords onto my army','names deck that attaches and speaks Names','amulets','control deck that erases and sunders their army']};
 function adHero(q,fb){for(const [h,re] of ADHN)if(re.test(q))return h;return fb}
 function adPool(h){const C=CHARS[h];return [...new Set([...C.staples,...C.pool])].filter(id=>D[id]).map(adInfo)}
 /* role of a card inside a theme: the first role whose test passes, else -1 */
 const adRole=(T,i)=>{for(let r=0;r<T.roles.length;r++){try{if(T.roles[r][2](i))return r}catch(e){}}return -1};
 /* cards that only work with a kind of army member ("Your Phalanx army members get..."): a test for that kind */
 function adNeed(i){const t=i.tx;if(/your (other )?phalanx|phalanx army members/.test(t))return x=>x.fl.includes('p');if(/your (other )?raiders|for each raider/.test(t))return x=>x.fl.includes('r');
- if(/your offering army/.test(t))return x=>x.fl.includes('o');if(/your flying army/.test(t))return x=>x.fl.includes('f');if(/bloodlust or battle-rage/.test(t))return x=>/[iu]/.test(x.fl);if(/for each rune you control/.test(t))return x=>/carve/.test(x.tx);return null}
+ if(/your offering army/.test(t))return x=>x.fl.includes('o');if(/your flying army/.test(t))return x=>x.fl.includes('f');if(/bloodlust or battle-rage/.test(t))return x=>/[iu]/.test(x.fl);if(/for each rune you control/.test(t))return x=>/carve/.test(x.tx);
+ if(/wears? a name or an amulet/.test(t))return x=>x.ty=='A';return null}
 function adPower(i,h){let p=ADRB[i.rar]||0;if(i.cr)p+=Math.min(.6,(i.a+i.d)/Math.max(1,i.cost)*.12);if(/draw/.test(i.tx))p+=.2;if(adAnswer(i))p+=.25;if(CHARS[h].staples.includes(i.id))p+=.15;return p}
 /* the plan for a typed request: hero, themes (strongest first), deck size; or an error message */
 function adPlan(q,fb){q=String(q||'').toLowerCase();const h=adHero(q,fb);
- if(h=='thoth'||!ADHEROES.includes(h))return{err:'thoth',h};
+ if(!ADHEROES.includes(h))return{err:'hero',h};
  const sz=(q.match(/\b(\d{1,2})\s*(cards?|card deck)\b/)||[])[1];const N=Math.max(5,Math.min(40,sz?+sz:15));
  const hit=ADT.filter(T=>!T.h||T.h==h).map(T=>{const m=q.match(new RegExp(T.w.source,'g'));return{T,m:m?m.length:0,first:m?q.search(T.w):999}}).filter(x=>x.m>0)
   .sort((a,b)=>b.m-a.m||(a.T.h?0:1)-(b.T.h?0:1)||a.first-b.first);
@@ -147,7 +164,7 @@ function adSummary(R){const n=CHARS[R.h].n,T=R.themes[0].n;
 function adRun(){const q=AD.q.trim();AD.bad=0;
  if(!q){AD.bad=1;AD.msg=`Describe the deck you want first, e.g. <i>“${sbxH(ADEX[ADHEROES.includes(SBX.hero)?SBX.hero:'ody'][0])}”</i>.`;return}
  const R=adBuild(q,SBX.hero);
- if(R.err=='thoth'){AD.bad=1;AD.msg='Thoth is being reworked, so the deck builder can only make decks for Odysseus, Odin and Sun Wukong for now.';return}
+ if(R.err){AD.bad=1;AD.msg='The deck builder knows Odysseus, Odin, Sun Wukong and Thoth.';return}
  if(R.none){AD.bad=1;AD.msg=`I couldn't find a deck style in that for ${sbxH(CHARS[R.h].n)}. Try something like: ${ADEX[R.h].map(x=>'<i>“'+sbxH(x)+'”</i>').join(', ')}.`;return}
  if(SBX.hero!=R.h){SBX.hero=R.h;sbxScreen()}
  AD.prev=sbxClone(sbxDeck());AD.prevHero=R.h;SBX.decks[R.h]=R.recs;SBX.loaded='';SBX.clr=0;AD.msg=adSummary(R)}

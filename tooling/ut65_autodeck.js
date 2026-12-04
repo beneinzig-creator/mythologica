@@ -1,4 +1,4 @@
-// ut65: "Build me a deck" in the Sandbox (patch_autodeck). Hero detection, Thoth refusal, no-match message,
+// ut65: "Build me a deck" in the Sandbox (patch_autodeck). Hero detection (all four heroes), no-match message,
 // deck size / copy limits / army-member minimum, theme roles (offerings: fodder, payoffs, draw on offer),
 // upgrade points spent with legal altar upgrades, the UI bar, Undo, and that a built deck starts a fight.
 const vm=require('vm'),fs=require('fs');
@@ -16,13 +16,14 @@ R(`SBX.on=1;sbxRestore();SBX.hero='ody';SBX.pool=10`);
 ok('hero from text: Odin',R(`adPlan('a viking deck','ody').h`)=='odin');
 ok('hero from text: Wukong',R(`adPlan('Monkey King combo','ody').h`)=='wukong');
 ok('hero falls back to the selected tab',R(`adPlan('offerings','ody').h`)=='ody');
-ok('Thoth is refused by name',R(`adBuild('thoth scribes','ody').err`)=='thoth');
-ok('Thoth is refused from his tab',R(`adBuild('offerings','thoth').err`)=='thoth');
+ok('hero from text: Thoth',R(`adPlan('thoth scribes','ody').h`)=='thoth');
+ok('Thoth tab: sunder deck builds',R(`adBuild('sunder','thoth').recs.length`)==15);
 ok('nonsense finds no theme',R(`!!adBuild('something cool','ody').none`));
 ok('deck size from text',R(`adBuild('20 cards offerings deck','ody').recs.length`)==20);
 // every prompt per hero gives a legal deck
 const P={ody:['I want a deck for Odysseus that uses offerings and just builds on offerings','aggressive raiders with charge','defensive phalanx','spells','big legendaries','flying'],
  odin:['berserkers who get stronger when wounded','valhalla','runes and ravens','blood price','big legendary gods','aggro'],
+ thoth:['sunder my own army and reunite them','glyphs: inscribe keywords onto my army','names deck that attaches and speaks Names','amulets','control deck that erases and sunders their army','aggressive'],
  wukong:['spare hair clones','momentum staff','peaches and tricks','cheap combo with lots of cards','defensive','spells']};
 for(const h in P)for(const q of P[h]){
  const r=JSON.parse(R(`(()=>{const B=adBuild(${JSON.stringify(q)},'${h}');const pool=new Set(sbxPoolCards('${h}').map(c=>c.id)),cnt={};B.recs.forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1);
@@ -38,7 +39,7 @@ ok('phalanx deck has no raider-only support',R(`adBuild('defensive phalanx','ody
 ok('0 points: nothing upgraded',R(`(()=>{SBX.pool=0;const B=adBuild('offerings','ody');SBX.pool=10;return sbxSpent(B.recs)==0})()`));
 // UI
 R(`sbxScreen();render()`);ok('the bar shows on the Odysseus tab',app.innerHTML.includes('Build me a deck')&&app.innerHTML.includes('data-sx="adbuild"'));
-R(`sbxDo('hero:thoth')`);ok('the bar is disabled on the Thoth tab',app.innerHTML.includes('not available for Thoth')&&!app.innerHTML.includes('data-sx="adbuild"'));
+R(`sbxDo('hero:thoth')`);ok('the bar shows on the Thoth tab',app.innerHTML.includes('data-sx="adbuild"')&&!app.innerHTML.includes('not available'));
 R(`sbxDo('hero:ody');CHARS.ody.staples.forEach(id=>sbxDeck().push(sbxNew(id)))`);
 inp.value='odin berserkers';R(`sbxDo('adbuild')`);
 ok('Build switches to the hero named in the text',R('SBX.hero')=='odin'&&R('sbxDeck().length')==15&&app.innerHTML.includes('Berserker deck for Odin'));
