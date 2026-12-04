@@ -6,7 +6,7 @@ vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c
 // Dec 2026 climb pass (Acts I-II, regular fights and elites; bosses untouched)
 ok('Act I ramp climbs -7/-4/+1/+3 life',JSON.stringify(R('SCL.slice(0,4)'))=='[[-7,0,0],[-4,0,0],[1,0,0],[3,0,0]]');
 ok('Act II ramp climbs by life only, no +1 power cliff',JSON.stringify(R('SCL.slice(4,8)'))=='[[6,0,0],[9,0,0],[11,0,0],[16,0,0]]');
-ok('elite extra: Act I +2 life, Act II +4',JSON.stringify(R('ELX'))=='{"1":[2,0,0],"2":[4,0,0]}');
+ok('elite extra: Act I +2 life, Act II +6',JSON.stringify(R('ELX'))=='{"1":[2,0,0],"2":[6,0,0]}');
 const setupE=(ch,el)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=${el+1};G.rt[0]=${100+el};G.fi=0;fight();G.phase='main';G.p.life=20;G.p.mana=9;G.p.bf=[]`);
 setupE('ody',0);
 ok('Act I elite life = base + ramp + 2',R('G.e.max')==R('ELITES[0].l+SCL[0][0]+2'));
@@ -20,5 +20,5 @@ const w0=R("pwr(G.e.bf.find(x=>x.id=='eplum'))");R(`(()=>{const s=G.p.hand.find(
 ok('Erlang: casting a spell gives his weakest army member +1/+1',R("pwr(G.e.bf.find(x=>x.id=='eplum'))")==w0+1);
 // Fafnir: a full Hoard brings the Dragon
 setupE('odin',3);R(`G.e.bf=[mk('hoard')];G.e.hand=G.e.hand.filter(x=>x.id!='fafn');if(!G.e.deck.some(x=>x.id=='fafn'))G.e.deck.push(mk('fafn'));for(let i=0;i<3;i++)hoardAdd(G.e,mk('fgrd'))`);
-ok('Fáfnir: a full Hoard brings the Dragon into play',R("G.e.bf.some(x=>x.id=='fafn')"));
+ok('Fáfnir: a full Hoard brings the Dragon into play and the gold is spent',R("G.e.bf.some(x=>x.id=='fafn')")&&R("G.e.bf.find(x=>x.id=='hoard').g")===0);
 console.log(f?'FAILS '+f:'ALL OK');

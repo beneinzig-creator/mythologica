@@ -57,14 +57,14 @@ function foreIn(){const e=G.e;if(!e||!e.fore)return;const c=e.fore;e.fore=0;e.bf
 /* --- Fafnir --- */
 const goldN=s=>{const h=s.bf.find(x=>x.id=='hoard');return h?(h.g||0):0};
 function hoardAdd(e,pl){if(!isC(pl))return;const h=e.bf.find(x=>x.id=='hoard');if(h&&(h.g||0)<3){h.g=(h.g||0)+1;log('Gold glitters in the Hoard of Andvari ('+h.g+'/3).');if(h.g>=3)fafnirWakes(e)}}
-/* climb pass 2026-12: a full Hoard wakes the Dragon, so the fight always builds to Fáfnir */
-function fafnirWakes(e){if(e.bf.some(x=>x.id=='fafn')||cr(e).length>=AM())return;let c=e.hand.find(x=>x.id=='fafn');if(c)e.hand.splice(e.hand.indexOf(c),1);else{c=e.deck.find(x=>x.id=='fafn');if(c)e.deck.splice(e.deck.indexOf(c),1)}if(c){enter(e,c);log('The Hoard is full: Fáfnir comes to guard it.')}}
+/* climb pass 2026-12: a full Hoard wakes the Dragon (and is spent on him), so the fight always builds to Fáfnir */
+function fafnirWakes(e){if(e.bf.some(x=>x.id=='fafn')||cr(e).length>=AM())return;let c=e.hand.find(x=>x.id=='fafn');if(c)e.hand.splice(e.hand.indexOf(c),1);else{c=e.deck.find(x=>x.id=='fafn');if(c)e.deck.splice(e.deck.indexOf(c),1)}if(c){const h=e.bf.find(x=>x.id=='hoard');if(h)h.g=0;enter(e,c);log('The Hoard is full: Fáfnir comes to guard it, and the gold is spent.')}}
 /* --- upkeep hook (owner s, opponent o) --- */
 function eliteUp(s,o){const t=sacTrump(s);if(t&&(t.k||0)>0&&o){o.life-=t.k;log('Helios burns '+(o==G.p?'you':o.nm)+' for '+t.k+'.')}}
 /* --- live card text --- */
 const DYN={
  sacril:c=>'Ward. Sacred cattle are the herd of Helios. Whenever one dies (not offered by their owner), a Sacrilege counter is added. At the start of their turn, Helios burns you for 1 per counter. Offering one of your army members removes a counter. <b>Counters: '+(c.k||0)+'</b>',
- hoard:c=>'Ward. Whenever they play an army member, a Gold is added (up to 3). Fáfnir gets +1/+1 for each Gold. When the Hoard is full, Fáfnir comes to guard it from their hand or deck. <b>Gold: '+(c.g||0)+'/3</b>',
+ hoard:c=>'Ward. Whenever they play an army member, a Gold is added (up to 3). Fáfnir gets +1/+1 for each Gold. When the Hoard is full, Fáfnir comes to guard it from their hand or deck, and the gold is spent. <b>Gold: '+(c.g||0)+'/3</b>',
  fate:c=>'Ward. At the end of their turn, they foretell the most expensive card in their hand that they could play (cost 2 or more): it is shown to you, set aside face up, and played free at the start of their next turn, before anything else.',
  foretold:c=>{if(!c.fc)return'';const d=D[c.fc.id],t=DYN[c.fc.id]?DYN[c.fc.id](c.fc):(TXT[c.fc.id]||d[6]||'');return'<b>'+d[0]+'</b> (cost '+d[1]+')'+(d[2]=='C'?' '+c.fc.a+'/'+c.fc.d:'')+'. '+t+' Played free at the start of their next turn, before anything else.'}
 };
