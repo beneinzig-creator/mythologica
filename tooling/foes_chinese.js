@@ -101,14 +101,15 @@ DK('The Yellow Wind Ridge',{d:'ybat:4,ytig:4,ydef:3,ygen,ygale:2',hint:'Everythi
 /* ---------- Erlang Shen: THE PREDATOR ANSWER. Every army member you play is answered by its predator ---------- */
 function fPredator(s,o,x){const er=s.bf.find(y=>y.id=='eerl');const t=er||fLow(cr(s));if(!t)return;const want=pw(x)+1;if(pw(t)<want)t.pa+=want-pw(t);t.pred=1;
  if(er)x.f.split('').forEach(k=>{if('fwhrvdbsxyq'.includes(k))fKey(t,k)});if(t.id=='eplum')fKey(t,'f');log(fNm(t)+' becomes the predator of '+fNm(x)+' (power '+pw(t)+').')}
-F('eye',{t:'Ward. Change for change: whenever you play an army member, one of their army members becomes its predator: its power becomes that army member\'s power + 1.',oppEnter:(s,o,c,x)=>fPredator(s,o,x)});
+F('eye',{t:'Ward. Change for change: whenever you play an army member, one of their army members becomes its predator: its power becomes that army member\'s power + 1. Whenever you cast a spell or instant, their weakest army member gets +1/+1 permanently.',oppEnter:(s,o,c,x)=>fPredator(s,o,x),
+ oppCast:(s,o)=>{const t=cr(s).sort((a,b)=>pw(a)-pw(b))[0];if(t){t.pa++;t.pd++;log('The Third Eye sees through the trick: '+fNm(t)+' gets +1/+1.')}}});
 F('eplum',{c:2,a:2,h:3,f:'',tag:'erl',t:'A falcon on the wrist: when it becomes a predator, it also gains Flying.'});
 F('ehnd',{c:2,a:3,h:3,f:'q',tag:'erl',t:'Opportunist. It bites the leg: after it blocks an army member, that army member can\'t run: it doesn\'t untap on your next turn.',
  blk:(s,o,c)=>{const cm=G.cmbLast;if(!cm)return;for(const[a,b]of Object.entries(cm.blk||{}))if(b==c.u){const A=o.bf.find(x=>x.u==a);if(A){fTap(A,1);log('The Howling Celestial Hound bites '+fNm(A)+'\'s leg.')}}}});
 F('eerl',{c:4,a:4,h:5,f:'z',tag:'erl',t:'Resilient. While he lives, Erlang himself answers every change: he becomes the predator, and also takes the keywords of what he hunts.'});
 F('esw',{c:3,t:'The three-pointed, two-edged blade: deal damage to target army member equal to the power of their strongest predator.',
  ai:(s,o)=>{const m=Math.max(0,...cr(s).filter(x=>x.pred).map(pw));return m>=3?fAiKill(o,m,3):null},fx:(s,o,t)=>{if(t)t.dmg+=Math.max(0,...cr(s).filter(x=>x.pred).map(pw))}});
-DK('Erlang Shen, the Three-Eyed',{d:'eplum:5,ehnd:4,eerl:2,esw:3',hint:'Every army member you play is answered by its predator, one power stronger'});
+DK('Erlang Shen, the Three-Eyed',{d:'eplum:5,ehnd:4,eerl:2,esw:3',hint:'Every army member you play is answered by its predator, one power stronger, and every spell makes his weakest grow'});
 
 /* ---------- Princess Iron Fan: BLOWN AWAY BY WEIGHT. Light things blow a little way; heavy ones 84,000 li ---------- */
 function fBlow(o,t,why){if(!t||!o.bf.includes(t)||has(t,'w'))return;o.bf.splice(o.bf.indexOf(t),1);Object.assign(t,{dmg:0,tap:0,def:0,att:0,sw:0,pa:0,pd:0,ta:0,td:0,vn:0,rs:0,forced:0});
@@ -116,7 +117,7 @@ function fBlow(o,t,why){if(!t||!o.bf.includes(t)||has(t,'w'))return;o.bf.splice(
 F('ifan',{t:'Ward. Every other turn (on their first, third, fifth…), the fan blows away your most expensive army member that costs 4 or more, 84,000 li away: three cards down in your deck.',
  up:(s,o)=>{s.waves=(s.waves||0)+1;if(s.waves%2==0)return;const min=s.bf.some(x=>x.id=='imaid')?3:4;const t=cr(o).filter(x=>D[x.id][1]>=min&&!has(x,'w')).sort((a,b)=>D[b.id][1]-D[a.id][1]||ev(b)-ev(a))[0];if(t)fBlow(o,t)}});
 F('iwnd',{c:1,a:2,h:1,f:'f',tag:'fan',t:'Flying. A breath of the fan: when it dies, your newest army member is blown away if it costs 2 or less.',die:(s,o)=>{const t=fNewest(o);if(t&&D[t.id][1]<=2)fBlow(o,t,'A last gust blows ')}});
-F('imaid',{c:2,a:2,h:3,f:'',tag:'fan',t:'She guards the fan\'s case: while she lives, the fan also blows away army members that cost 2.'});
+F('imaid',{c:2,a:2,h:3,f:'',tag:'fan',t:'She guards the fan\'s case: while she lives, the fan also blows away army members that cost 3.'});
 F('iguard',{c:3,a:3,h:4,f:'p',tag:'fan',t:'Phalanx. The false fan: while it lives, army members the fan blows away cost 1 more to play again.'});
 F('iprin',{c:4,a:4,h:5,f:'z',tag:'fan',t:'Resilient. One wave sends a man 84,000 li: when it enters, she blows away your two most expensive army members that cost 3 or more.',
  etb:(s,o)=>{cr(o).filter(x=>D[x.id][1]>=3).sort((a,b)=>D[b.id][1]-D[a.id][1]).slice(0,2).forEach(x=>fBlow(o,x,'Princess Iron Fan blows '))}});

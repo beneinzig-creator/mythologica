@@ -1,5 +1,5 @@
 /* visible enemy ramp: one shared table for every hero (Act I fights 1-4), no hidden per-hero or per-enemy corrections */
-SCL[0]=[-4,0,0];SCL[1]=[-2,0,0];SCL[2]=[1,0,0];SCL[3]=[3,0,0];
+SCL[0]=[-4,0,0];SCL[1]=[-2,0,0];SCL[2]=[1,0,0];SCL[3]=[3,0,0];/* climb pass 2026-12: fights 1-2 eased (Ben: not too far below printed life) so Act I climbs ~80/76/72/68 */
 CFA.ody={};CFA.odin={};CFA.wukong={};CFAE.ody={};CFAE.odin={};CFAE.wukong={};
 /* elite and boss life */
 {const E=n=>ELITES.find(x=>x.n.startsWith(n)),B=n=>BOSS.find(x=>x.n.startsWith(n));
