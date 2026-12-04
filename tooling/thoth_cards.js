@@ -124,7 +124,7 @@ Object.assign(FX,{
  yledger:(s,o)=>{draw(s,1);s.frN=1},
  ycopy:(s,o,t)=>{if(t&&typeof t=='object'&&isC(t)){if(makeName(s,t,1))log('You copy the Name of '+D[t.id][0]+' into your items.')}draw(s,1)},
  yprep:(s,o,t)=>{const a=nmFree(s).slice(-1)[0];if(!t||typeof t!='object'||!isC(t))return;if(a&&!(wearsN(t)&&!t.manyN))thWear(a,t,s,1);t.pa++;t.pd++},
- yrecall:(s,o)=>{cr(s).filter(x=>{const i=nameInfo(x);return i.keys||i.die.length}).sort((a,b)=>ev(b)-ev(a)).slice(0,2).forEach(x=>{if(makeName(s,x,1))log('You copy the Name of '+D[x.id][0]+' into your items.')})},
+ yrecall:(s,o)=>{cr(s).filter(x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length}).sort((a,b)=>ev(b)-ev(a)).slice(0,2).forEach(x=>{if(makeName(s,x,1))log('You copy the Name of '+D[x.id][0]+' into your items.')})},
  ytrap:(s,o,t)=>{if(t&&typeof t=='object')t.tap=1;draw(s,1)},
  yvizier:(s,o)=>{draw(s,Math.min(3,cr(s).filter(wearsAny).length))},
  yechoes:(s,o,t)=>{if(!t||typeof t!='object'||!isC(t)||TOKE.includes(t.id)||cr(s).length>=AM())return;const c=mk(t.id);c.dis=1;enter(s,c);log('An echo of '+D[t.id][0]+' joins your army.')},
@@ -144,7 +144,7 @@ Object.assign(ETB,{
  yall:s=>{const me=cr(s).filter(x=>x.id=='yall').slice(-1)[0];if(!me)return;me.manyN=1;nmFree(s).forEach(a=>thWear(a,me,s,1))}
 });
 Object.assign(PEND,{
- ybab:{who:'p',ok:T=>isC(T)&&T.id!='ybab'&&(nameInfo(T).keys||nameInfo(T).die.length),fn:T=>{if(makeName(G.p,T,1))log('The Baboon copies the Name of '+D[T.id][0]+' into your items.')},has:(s,o)=>cr(s).some(x=>x.id!='ybab'&&(nameInfo(x).keys||nameInfo(x).die.length)),m:'Baboon of the Dawn: click another of your army members to copy its Name into your items.'},
+ ybab:{who:'p',ok:T=>isC(T)&&T.id!='ybab'&&(nameInfo(T).keys||nameInfo(T).die.length||nameInfo(T).ab.length),fn:T=>{if(makeName(G.p,T,1))log('The Baboon copies the Name of '+D[T.id][0]+' into your items.')},has:(s,o)=>cr(s).some(x=>x.id!='ybab'&&(nameInfo(x).keys||nameInfo(x).die.length||nameInfo(x).ab.length)),m:'Baboon of the Dawn: click another of your army members to copy its Name into your items.'},
  tscr:{who:'p',ok:T=>isC(T)&&roomOf(T)>0,fn:T=>inscribe(T,'w'),has:(s,o)=>cr(s).some(x=>roomOf(x)>0),m:'Temple Scribe: click one of your army members to Inscribe Ward onto it.'},
  iscribe:{who:'p',ok:T=>isC(T)&&roomOf(T)>0,fn:T=>inscribe(T,'+'),has:(s,o)=>cr(s).some(x=>roomOf(x)>0),m:'Apprentice Scribe: click one of your army members to Inscribe +1/+1 onto it.'},
  dweigh:{who:'e',ok:T=>isC(T)&&pwr(T)<=2&&!has(T,'w')&&sunRoom(T),fn:T=>{if(thSunder(T,G.p))kickSp(G.e,T)},has:(s,o)=>cr(o).length<AM()&&cr(o).some(x=>pwr(x)<=2&&!has(x,'w')),m:'Weigher of Souls: click an opposing army member with 2 or less power to Sunder it.'}
