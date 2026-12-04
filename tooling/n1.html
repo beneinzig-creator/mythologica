@@ -7195,8 +7195,9 @@ const ADT=[
          ['Name copiers',4,i=>/cop(y|ies) the names?|names? of .* into your items/.test(i.tx)],['Name support',3,i=>i.tg.includes('Y')]],
   up:{'Name payoffs':[1,2,0],'Name copiers':[2,5],'Name support':[2,5,1]}},
  {k:'amul',n:'Amulet',h:'thoth',tag:'',w:/amulet|equip|jewel|charm|trinket|talisman|scarab|ankh|feather|\brings?\b/,
-  roles:[['amulets',7,i=>i.ty=='A'&&/amulet/.test(i.tx)],['amulet payoffs',4,i=>/amulet/.test(i.tx)&&i.ty!='A'],['bearers',2,i=>i.cr&&i.d>=3]],
-  up:{amulets:[2],'amulet payoffs':[1,2,0,5],bearers:[1,0]}},
+  /* amulets need cheap bodies to wear them early (sim: 40% with 7 pricey bearers, 73% with cheap ones); Body/Spirit-only amulets stay out */
+  roles:[['amulets',6,i=>i.ty=='A'&&/amulet/.test(i.tx)&&!/body or spirit|sundered/.test(i.tx)],['amulet payoffs',3,i=>/amulet/.test(i.tx)&&i.ty!='A'],['cheap bearers',5,i=>i.cr&&i.cost<=2]],
+  up:{amulets:[2],'amulet payoffs':[1,2,0,5],'cheap bearers':[1,0]},minC:8},
  /* themes for every hero */
  {k:'aggro',n:'Aggro',h:'',tag:'',w:/aggr|fast|rush|charge|attack|beat ?down|face|offen[cs]|hit hard|quick kill|kill (them|the opponent) (fast|quick)/,
   roles:[['attackers',7,i=>i.cr&&(adK(i,'hrbxiu')||(i.a>=i.d&&i.a>=2&&i.cost<=3))],['pumps',3,i=>adPump(i)&&/until end of turn/.test(i.tx)],['burn',2,i=>/damage to (the opponent|target opposing army member or the opponent)|opponent takes damage/.test(i.tx)]],
