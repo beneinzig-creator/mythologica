@@ -16,7 +16,7 @@ Each file calls `LB.realm(key, {...})` with these sections:
 - **`hero`**: `quote` plus `story`, a 3-sentence backstory. Together they replace `CHARS[key].quote` on the character-select screen. `CHARS[key].play`, the how-to-play blurb, is gameplay text and stays in the game code.
 - **`cards`**: card id → one lore line. It appears **only while a card is inspected** (hold on it), under the card. The short phrase on the card's type line is the separate `LORE` table in the game code, kept short so the cards stay uncluttered.
 - **`dyn`** (Egyptian only): lines for cards made during a fight: Body, Spirit, Name and Nameless.
-- **`foes`**: regular enemy name → 2–3 sentences. The map tooltip shows the first sentence. The full text is meant for the future pre-fight screen with each enemy's big art.
+- **`foes`**: regular enemy name → 4–5 sentences: the myth first, then a closing line that ties it to how the fight works. The map tooltip shows the first sentence, so it should stand on its own. `patch_lore.py` copies the text onto the foe as `lore`, which the pre-fight screen's Details panel shows in full.
 - **`elites`**: elite name → 3 sentences. The elite intro card shows the first two, then the mechanical hint.
 - **`bosses`**: boss name → exactly 5 sentences (`ut41` checks this). They hint at the boss's strategy and its weakness. Leave a boss out to keep the text already in the game; only Thoth's bosses are overridden so far.
 
