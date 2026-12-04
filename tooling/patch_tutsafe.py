@@ -43,8 +43,8 @@ _b3("/* ---------- screens ---------- */",
     " case'offer':return onBf(s.id);\n"
     " case'stance':return bfAll(s.id).some(c=>!!c.def!=!!s.want&&tutCanStance(c));\n"
     " case'bp':return G.ch=='odin'&&(p.bp||0)<bpMax()&&p.life>bpc();\n"
-    " case'speak':return p.hand.some(c=>c.ren);\n"
-    " case'equip':return onBf(s.id)}return true}\n"
+    " case'speak':return p.bf.some(c=>canSpeak(c));\n"
+    " case'equip':return p.bf.some(x=>tMatch(x,s.id)&&!x.on)&&bfAll(s.tgt).some(isC)}return true}\n"
     # the hint, adjusted to what is possible now
     "function tutMsg(s){const p=G.p;let m=s.m;if(G.phase!='main'||s.next)return m;\n"
     " if(s.k=='atk'&&!s.ids.some(id=>bfAll(id).some(canAtk))&&cr(p).some(canAtk))m='Attack with the army members that are ready: click them, press <b>Attack</b>, then <b>Resolve combat</b>.';\n"
@@ -60,7 +60,9 @@ _b3("/* ---------- screens ---------- */",
     " W('ody3','In defense form the Spearman hits',()=>eGy('tbrute')&&onBf('spear'));\n"
     " W('ody3','Quick spells like Testudo',()=>!eBf('tbrute'));\n"
     " W('odin2','The Housecarl fell',()=>inGy('huscl')&&eGy('tspear'));\n"
-    " W('odin2','The Thegn died',()=>inGy('thegn'))})();\n"
+    " W('odin2','The Thegn died',()=>inGy('thegn'));\n"
+    " W('th1','Your Medjay is back as an',()=>cr(G.p).some(c=>c.akh&&!D[c.id][0].startsWith('Nameless')));\n"
+    " W('th1','Your Medjay came back',()=>cr(G.p).some(c=>c.akh&&D[c.id][0].startsWith('Nameless')))})();\n"
     "/* ---------- screens ---------- */")
 
 # guide panel: adapted hint, a note when the guide skipped ahead, Skip step and Play freely
@@ -92,8 +94,8 @@ _b3("function tutMsg(s){const p=G.p;let m=s.m;if(G.phase!='main'||s.next)return 
     " if(s.k=='fin'&&!(!G.atkd&&cr(p).some(canAtk))&&tutFlip())return'Finish the fight: switch an army member to <b>attack form</b> (click its form label), then attack.';\n"
     " if(s.k=='fin'&&!(!G.atkd&&cr(p).some(canAtk)))return tutPlayable()?'Finish the fight: play cards from your hand to build your army or hit the enemy, then attack. Press <b>End turn</b> when you are done.':'Nothing more to do this turn: press <b>End turn</b>.';\n")
 # the guide followed exactly (tests) does the same as the adapted hints
-_b3(" if(s.k=='atk'){const used=new Set();G.sel=[];s.ids.forEach(id=>{const c=G.p.bf.find(x=>x.id==id&&!used.has(x.u)&&canAtk(x));if(c){used.add(c.u);G.sel.push(c.u)}});bt('atk');",
-    " if(s.k=='atk'){const used=new Set();G.sel=[];s.ids.forEach(id=>{const c=G.p.bf.find(x=>x.id==id&&!used.has(x.u)&&canAtk(x));if(c){used.add(c.u);G.sel.push(c.u)}});if(!G.sel.length)G.sel=cr(G.p).filter(canAtk).map(c=>c.u);bt('atk');")
+_b3(" if(s.k=='atk'){const used=new Set();G.sel=[];s.ids.forEach(id=>{const c=G.p.bf.find(x=>tMatch(x,id)&&!used.has(x.u)&&canAtk(x));if(c){used.add(c.u);G.sel.push(c.u)}});bt('atk');",
+    " if(s.k=='atk'){const used=new Set();G.sel=[];s.ids.forEach(id=>{const c=G.p.bf.find(x=>tMatch(x,id)&&!used.has(x.u)&&canAtk(x));if(c){used.add(c.u);G.sel.push(c.u)}});if(!G.sel.length)G.sel=cr(G.p).filter(canAtk).map(c=>c.u);bt('atk');")
 _b3(" if(s.k=='fin'){if(!G.atkd&&cr(G.p).some(canAtk)){bt('atkall');if(G.phase=='dmgP')bt('res')}else bt('end');return}",
     " if(s.k=='fin'){if(!G.atkd&&cr(G.p).some(canAtk)){bt('atkall');if(G.phase=='dmgP')bt('res');return}const d=tutFlip();if(d&&G.tut.ff!==G.turn){G.tut.ff=G.turn;hd0('s:'+d.u);return}"
     "if(G.tut.fp!==G.turn){for(const c of tutPlayables()){hd0('h:'+c.u);for(const t of ['ef',...G.e.bf.map(x=>'e:'+x.u),...G.p.bf.map(x=>'p:'+x.u)]){if(!(G.mode||G.pend))break;hd0(t)}"
@@ -102,5 +104,5 @@ _b3(" if(s.k=='fin'){if(!G.atkd&&cr(G.p).some(canAtk)){bt('atkall');if(G.phase==
 _b3("const c=L.find(x=>!x.tap)||L[0];if(c)hd0(k+':'+c.u)}",
     "const c=L.find(x=>!x.tap)||L[0];if(c)hd0(k+':'+c.u);if(G.mode||G.pend)for(const x of [...(k=='e'?e:p).bf,...(k=='e'?p:e).bf]){if(!(G.mode||G.pend))break;hd0((x.u&&p.bf.includes(x)?'p:':'e:')+x.u)}if(G.mode||G.pend)hd0('ef');if(G.mode||G.pend){G.mode=null;G.pend=null}}")
 _b3(" if(s.k=='play'){const c=p.hand.find(x=>tMatch(x,s.id));if(c&&cost(c)>p.mana)",
-    " if(s.k=='play'&&s.tgt&&s.tgt.includes(':')){const [k,id]=s.tgt.split(':');if(!(k=='e'?G.e:p).bf.some(x=>x.id==id))m+=' <i>'+D[id][0]+' isn\\'t on the battlefield, so pick another target.</i>'}\n"
+    " if(s.k=='play'&&s.tgt&&s.tgt.includes(':')){const [k,id]=s.tgt.split(':');const nm={'@akh':'An Akh','@ba':'A Spirit','@ka':'A Body','@ren':'A Name'}[id]||(D[id]?'The '+D[id][0]:'That target');if(!(k=='e'?G.e:p).bf.some(x=>tMatch(x,id)))m+=' <i>'+nm+' isn\\'t on the battlefield, so pick another target.</i>'}\n"
     " if(s.k=='play'){const c=p.hand.find(x=>tMatch(x,s.id));if(c&&cost(c)>p.mana)")
