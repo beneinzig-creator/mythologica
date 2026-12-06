@@ -92,6 +92,7 @@ fightAs('ody','r:ody:2',0);R(`endRunNow()`);ok('"Leave fight" in the menu return
 ok('the menu reads "Leave fight" in a Sandbox fight',(fightAs('ody','r:ody:2',0),R('sbxMenuTx(0)'))=='Leave fight');
 {const F=R(`sbxFoe('e:odin:3')`);fightAs('wukong','e:odin:3',3);ok('Act II elite at fight 4 gets the same scaling as a run (life + slot + elite extra)',R('G.a2')&&R('G.e.max')==F.f.l+R('SCL[7][0]+ELX[2][0]'));
  ok('  and its army members get the +1/+2',R(`(()=>{const L=G.e.deck.concat(G.e.hand).filter(isC);return L.length>0&&L.every(c=>{const m=mk(c.id);return c.a==m.a+SCL[7][1]+ELX[2][1]&&c.d==m.d+SCL[7][2]+ELX[2][2]})})()`));}
+{const F=R(`sbxFoes().find(x=>x.realm=='a3'&&x.t=='Elite')`);fightAs('odin',F.k,3);ok('Act III elite at fight 4 gets the Act III ramp + elite extra',R('G.a3')==1&&R('G.e.max')==F.f.l+R('SCL[11][0]+ELX[3][0]'));}
 ok('regular strength follows the chosen fight number',(fightAs('ody','r:ody:3',3),R('G.fi'))==3&&R('G.rt[3]')==3);
 R(`persist();clearSave()`);
 ok('the normal run save is untouched',store.mythologica_run_v1===RUN);
