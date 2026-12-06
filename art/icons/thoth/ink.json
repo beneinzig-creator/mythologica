@@ -1,0 +1,7 @@
+{
+ "id": "ink",
+ "model": "gpt-image-2.5-sunburst",
+ "quality": "high",
+ "prompt": "A single small game icon, painted in a rustic 1990s hand-painted trading-card style (gouache and ink, muted antique colours, matte, slightly worn), with a bold, simple silhouette that still reads at 16 pixels. Centred with generous empty margin, on a fully transparent background. No text, no letters, no numbers, no border, no badge or circle behind it, no drop shadow.\n\nSubject: Ink: a single fat glossy drop of black ink, with a small bright highlight, just landed on a small torn scrap of pale papyrus with a few gold reed-fibre lines. Ancient Egyptian style, colourful.",
+ "size": "1024x1024"
+}
