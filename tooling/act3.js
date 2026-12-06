@@ -203,7 +203,7 @@ const A3HG={};/* extra life for the Beast only (Thoth's Sunder halves it) */
 TIPS.a3='<b>Act III.</b> Every hero ends here, in the War in Heaven. At 4 victory points two generals of the rebellion answer: beat one, and the Last Battle against the Beast of the Sea follows. Act III bosses change form at half life.';
 JOURNEY.splice(JOURNEY.length-1,0,{t:'Act III',m:'Beat the Act II guardian and every hero enters the same last realm: the War in Heaven. Defeat one of the rebellion\'s generals, then the Beast of the Sea at Armageddon, to win the run.'});
 const A3INTRO='Act III: the sky splits. Above the last realm of men, Heaven and the Abyss are at war, and the war has reached the earth. A voice like many waters calls you to stand with the host.';
-SCL.push([7,1,0],[9,1,0],[11,1,1],[13,1,1]);
+SCL.push([1,1,1],[-1,1,2],[-1,1,2],[3,1,2]);/* Act III curve 2026-12 (Ben: not just life): +1/+1 then +1/+2 on army members, life near printed; target 60/56/52/48 */
 RLMC.heaven=['#0c0a14','#4a3a20'];
 /* --- generals' phases and the Beast's wound --- */
 function a3Phase(){if(!G||!G.boss||!G.e||G.phase=='victory')return;const f=BOSS[G.bi];if(!f||!f.a3)return;const e=G.e,p=G.p;

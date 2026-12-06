@@ -490,7 +490,7 @@ function pendOpts(P,c){return(P.who=='e'?G.e:G.p).bf.filter(T=>P.ok(T,c)&&(P.who
 const pendOk=(P,T,k)=>typeof T=='object'&&P.ok(T,G.pc)&&(P.who=='e'?k=='e'&&!has(T,'w'):k=='p');
 function upkeep(s,o){upk2(s,o);if(s.bf.some(x=>isId(x,'hearth'))&&cr(s).some(c=>c.dmg>0)){{const hm=1+Math.max(...s.bf.filter(x=>isId(x,'hearth')).map(x=>(x.rec&&x.rec.m)||0));cr(s).forEach(c=>heal(c,hm))}log('Hearth of Ithaca mends '+(s==G.p?'your':'its')+' army.')}
 if(s.bf.some(x=>isId(x,'censer'))){const t=best(tg(o).filter(c=>!c.tap));if(t){t.tap=1;log('Poppy smoke lulls '+D[t.id][0]+' to sleep.')}}}
-function fight(){instCap();const f=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:EN[G.rt[G.fi]],p=G.p;G.e=side(f.d,f.l);G.e.nm=f.n;scaleEnemy(G.e,G.boss?f.sc:G.fi+(G.a3?8:G.a2?4:0));if(G.boss&&G.a2&&!G.a3)scaleEnemy(G.e,[4,1,0]);if(G.boss&&G.a3)scaleEnemy(G.e,A3BS);if(G.elt&&!G.boss&&!G.a3)scaleEnemy(G.e,ELX[G.a2?2:1]);if(!G.boss){const xa=xAdj(f);if(xa)scaleEnemy(G.e,xa);if(f.sb&&G.fi>=4)scaleEnemy(G.e,f.sb);const ca=G.a2?0:((G.elt?CFAE:CFA)[G.ch]||{})[G.fi];if(ca)scaleEnemy(G.e,ca)}p.deck=sh(p.recs.map(r=>mk(r.id,r)));p.gy=[];p.hand=[];p.bf=[];p.fl=0;p.bp=0;p.et=0;p.sp=0;G.turn=0;G.hq=0;G.hdisc=0;G.ft=G.fte=0;G.deal69=1;try{draw(p,4);startHand(f)}finally{G.deal69=0}G.cmb=0;G.sel=[];G.mode=0;G.blk=0;G.lib=0;G.pend=0;G.pc=0;G.endstep=0;log(G.boss?'Guardian: '+f.n:'Fight '+(G.fi+1)+' of '+FLOORS+': '+f.n);startP()}
+function fight(){instCap();const f=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:EN[G.rt[G.fi]],p=G.p;G.e=side(f.d,f.l);G.e.nm=f.n;scaleEnemy(G.e,G.boss?f.sc:G.fi+(G.a3?8:G.a2?4:0));if(G.boss&&G.a2&&!G.a3)scaleEnemy(G.e,[4,1,0]);if(G.boss&&G.a3)scaleEnemy(G.e,A3BS);if(G.elt&&!G.boss)scaleEnemy(G.e,ELX[G.a3?3:G.a2?2:1]);if(!G.boss){const xa=xAdj(f);if(xa)scaleEnemy(G.e,xa);if(f.sb&&G.fi>=4)scaleEnemy(G.e,f.sb);const ca=G.a2?0:((G.elt?CFAE:CFA)[G.ch]||{})[G.fi];if(ca)scaleEnemy(G.e,ca)}p.deck=sh(p.recs.map(r=>mk(r.id,r)));p.gy=[];p.hand=[];p.bf=[];p.fl=0;p.bp=0;p.et=0;p.sp=0;G.turn=0;G.hq=0;G.hdisc=0;G.ft=G.fte=0;G.deal69=1;try{draw(p,4);startHand(f)}finally{G.deal69=0}G.cmb=0;G.sel=[];G.mode=0;G.blk=0;G.lib=0;G.pend=0;G.pc=0;G.endstep=0;log(G.boss?'Guardian: '+f.n:'Fight '+(G.fi+1)+' of '+FLOORS+': '+f.n);startP()}
 function startP(){const p=G.p;G.turn++;whStep();p.mana=2+(p.bf.some(x=>isId(x,'karma'))?p.mana:0);p.bp=0;G.endstep=0;
 for(const c of p.bf.slice()){if(c.frz)c.frz--;else c.tap=0;c.sick=0;c.att=0;c.sw=0;if(isId(c,'horse')&&++c.t>=2){p.bf.splice(p.bf.indexOf(c),1);bury(p,c);const room=Math.max(0,AM()-cr(p).length);for(let i=0;i<Math.min(3,room);i++)enter(p,mk('sold'));log(room<3?'The Trojan Horse opens, but the army is nearly full ('+room+' Soldier'+(room==1?'':'s')+').':'The Trojan Horse opens: three Soldiers!')}}
 upkeep(p,G.e);draw(p,1+wkDraw());G.atkd=0;G.tg={};G.cur=0;G.phase='main';G.mode=0;G.blk=0;G.sel=p.bf.filter(c=>c.forced&&canAtk(c)).map(c=>c.u);G.msg=turnMsg()+whNote();{const n=clockTick();if(n)G.msg=CLKN()+': both sides lose '+n+' life. '+G.msg}if(G.p.life<=0||G.e.life<=0)chk();render()}
@@ -3503,7 +3503,7 @@ const A3HG={};/* extra life for the Beast only (Thoth's Sunder halves it) */
 TIPS.a3='<b>Act III.</b> Every hero ends here, in the War in Heaven. At 4 victory points two generals of the rebellion answer: beat one, and the Last Battle against the Beast of the Sea follows. Act III bosses change form at half life.';
 JOURNEY.splice(JOURNEY.length-1,0,{t:'Act III',m:'Beat the Act II guardian and every hero enters the same last realm: the War in Heaven. Defeat one of the rebellion\'s generals, then the Beast of the Sea at Armageddon, to win the run.'});
 const A3INTRO='Act III: the sky splits. Above the last realm of men, Heaven and the Abyss are at war, and the war has reached the earth. A voice like many waters calls you to stand with the host.';
-SCL.push([7,1,0],[9,1,0],[11,1,1],[13,1,1]);
+SCL.push([1,1,1],[-1,1,2],[-1,1,2],[3,1,2]);/* Act III curve 2026-12 (Ben: not just life): +1/+1 then +1/+2 on army members, life near printed; target 60/56/52/48 */
 RLMC.heaven=['#0c0a14','#4a3a20'];
 /* --- generals' phases and the Beast's wound --- */
 function a3Phase(){if(!G||!G.boss||!G.e||G.phase=='victory')return;const f=BOSS[G.bi];if(!f||!f.a3)return;const e=G.e,p=G.p;
@@ -7306,6 +7306,6 @@ showChars();
 const SUNT={tsun:1,dcut:1,dpart:1,dammit:1},SUNA={dsever:1,dsplit:1};
 
 /* ===== climb pass: elite extra (patch_eliteclimb) ===== */
-const ELX={1:[2,0,0],2:[1,0,1]};
+const ELX={1:[2,0,0],2:[1,0,1],3:[2,0,1]};
 
 </script>
