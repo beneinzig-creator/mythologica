@@ -7346,5 +7346,5 @@ if(typeof GLX!='undefined')GLX.push([/\brunes?\b/i,'Rune','a card with Carve. It
 /* ===== patch_offercoins: numbered Offering coins ===== */
 const OBCS={odin:'odin/',wukong:'wukong/',thoth:'thoth/'};
 function OBC(v){if(!(v>=0&&v<=6&&v%1==0))return OBI+v;let h='';try{h=OBCS[document.documentElement.dataset.hero]||''}catch(e){}return`<img class="obn" src="art/game/icons/${h}offering_${v}.png" alt="${v}" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))">`}
-try{const st=document.createElement('style');st.id='poffc';st.textContent='.cd.af .ar>.ob:has(.obn){background:none!important}.cd.af .ar>.ob .obn{display:block;width:100%;height:100%;pointer-events:none}.ob .obn{width:1.6em;height:1.6em}';document.head.appendChild(st)}catch(e){}
+try{const st=document.createElement('style');st.id='poffc';st.textContent='.cd.af .ar>.ob:has(.obn){background:none!important}.cd.af .ar>.ob .obn{display:block;width:100%;height:100%;pointer-events:none}.ob .obn{width:1.6em;height:1.6em}@media (max-height:520px){.cd.af .ar>.ob:has(.obn){width:29%}}';document.head.appendChild(st)}catch(e){}
 </script>
