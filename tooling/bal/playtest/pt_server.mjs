@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-const [ROOT, OUT, PORT0] = process.argv.slice(2);
+const [ROOT, OUT] = process.argv.slice(2, 4).map(p => path.resolve(p)), PORT0 = process.argv[4];
 const PORT = +(PORT0 || 8787), DBG = 9411 + (PORT - 8787);
 fs.mkdirSync(OUT, { recursive: true });
 const LOG = path.join(OUT, 'actions.jsonl'), NOTES = path.join(OUT, 'notes.md');
@@ -123,7 +123,14 @@ http.createServer(async (req, res) => {
     } else if (req.url == '/shot') {
       const r = await cdp('Page.captureScreenshot', { format: 'png' }); const f = path.join(OUT, 'shot_' + n + '.png');
       fs.writeFileSync(f, Buffer.from(r.result.data, 'base64')); body = f;
-    } else body = 'endpoints: /state /do/N /note(POST) /shot';
+    } else if (req.url.startsWith('/sandbox')) {
+      // operator only: /sandbox?hero=odin&deck=<deck request>&foe=<opponent name>&fi=<fight 0-3>&pool=<upgrade points>
+      const u = new URL(req.url, 'http://x'), q = { hero: u.searchParams.get('hero') || 'odin', deck: u.searchParams.get('deck') || '', foe: u.searchParams.get('foe') || '', fi: +(u.searchParams.get('fi') || 0), pool: u.searchParams.get('pool') || 'auto' };
+      body = await ev(`(()=>{const q=${JSON.stringify(q)};SBX.on=1;try{sbxRestore()}catch(e){}SBX.hero=q.hero;const F=sbxFoes().find(x=>x.f.n==q.foe);if(!F)return 'ERROR no opponent named '+q.foe;const act=F.realm=='a3'?3:F.realm==q.hero?1:2,slot=(F.t=='Regular'||F.t=='Elite')?q.fi:4;SBX.pool=q.pool=='auto'?(act-1)*10+2*(slot+1):+q.pool;const b=adBuild(q.deck||q.hero,q.hero);if(!b||!b.recs||!b.recs.length)return 'ERROR deck: '+JSON.stringify(b).slice(0,300);SBX.decks[q.hero]=b.recs;SBX.foe=F.k;SBX.fi=q.fi;if(!sbxStartFight())return 'ERROR could not start';render();return 'SANDBOX: '+CHARS[q.hero].n+' vs '+F.f.n+' ('+F.t+', Act '+act+', '+(slot<4?'fight '+(q.fi+1):'guardian')+', '+SBX.pool+' action points in the deck)\\nDECK ('+b.recs.length+'): '+b.recs.map(r=>D[r.id][0]+(r.k?' (upgraded)':'')).join(', ')})()`);
+      await settle(); fs.appendFileSync(NOTES, body + '\n\n');
+    } else if (req.url == '/foes') {
+      body = await ev(`sbxFoes().map(x=>x.t+' | '+x.realm+' | '+x.f.n).join('\\n')`);
+    } else body = 'endpoints: /state /do/N /note(POST) /shot  (operator: /sandbox?hero=&deck=&foe=&fi=&pool=  /foes)';
     res.end(body + '\n');
   } catch (e) { res.end('HARNESS ERROR: ' + e.message + '\n') }
 }).listen(PORT, '127.0.0.1', () => console.log('ready on', PORT));
