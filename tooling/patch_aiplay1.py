@@ -33,9 +33,9 @@ _oc("if(c.td>0){const rem=th(c)-c.dmg;c.ta=c.td=0;if(rem>0)c.dmg=Math.max(0,th(c
 # --- Cobweb: the old "your strongest attacker doesn't untap" hook outlived its text (silk replaced it) ---
 _oc("function webHook(c){if(!c||c.side!='p'||!G.e.bf.some(x=>isId(x,'cweb')))return;", "function webHook(c){return;if(!c||c.side!='p'||!G.e.bf.some(x=>isId(x,'cweb')))return;")
 
-# --- Shift-click inspects a card (Ben, 2026-12-07): it stays open until the next click or Escape, and the click does nothing else ---
+# --- Shift-click inspects a card (Ben, 2026-12-07): it stays open while Shift is held and closes when Shift is released; Shift-clicking another card switches to it ---
 _oc("addEventListener('pointerdown',e=>{if(e.button>0)return;const c=find(e.target);if(!c)return;",
-    "let stk=false;const kill1=()=>{const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),350)};addEventListener('keydown',e=>{if(e.key=='Escape'&&stk){stk=false;hide();shown=false}},true);addEventListener('pointerdown',e=>{if(stk){stk=false;hide();shown=false;kill1();e.stopPropagation();e.preventDefault();return}if(e.button>0)return;const c=find(e.target);if(!c)return;if(e.shiftKey){clearTimeout(tm);tm=0;show(c);stk=true;kill1();e.stopPropagation();e.preventDefault();return}")
+    "let stk=false;const kill1=()=>{const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),350)};const unstk=()=>{if(stk){stk=false;hide();shown=false}};addEventListener('keyup',e=>{if(e.key=='Shift')unstk()},true);addEventListener('keydown',e=>{if(e.key=='Escape')unstk()},true);addEventListener('blur',unstk);addEventListener('pointerdown',e=>{if(stk&&!e.shiftKey){unstk();kill1();e.stopPropagation();e.preventDefault();return}if(e.button>0)return;const c=find(e.target);if(!c){if(stk){kill1();e.stopPropagation();e.preventDefault()}return}if(e.shiftKey){clearTimeout(tm);tm=0;show(c);stk=true;kill1();e.stopPropagation();e.preventDefault();return}")
 _oc("const end=()=>{const was=shown;hide();shown=false;", "const end=()=>{if(stk)return;const was=shown;hide();shown=false;")
 
 # --- prestige screen: winners are awake ---
@@ -82,9 +82,9 @@ if(typeof rgSync=='function'){const _r=rgSync;rgSync=function(p){const b=p&&p.ra
 /* Rage-safe heals: bigger heals that don't lower Rage */
 if(D.eir){DEATH.eir={p:1,fn:s=>{s.life+=hcap(s,4)}};D.eir[6]='When it dies, gain 4 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.eir)TXT.eir=D.eir[6]}
 if(D.skal){ETB.skal=s=>{s.life+=hcap(s,3)};D.skal[6]='When it enters, gain 3 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.skal)TXT.skal=D.skal[6]}
-/* Opponents that stalled holding 3-cost cards with 2 mana (sims: 13-27% of their turns): their 3-drops cost 2, a point smaller.
+/* Opponents that stalled holding 3-cost cards with 2 mana (sims: 13-27% of their turns): their 3-drops cost 2 and lose 2 points of stats (softened after the first sims made Odysseus's Act I too hard).
    Ben, 2026-12-07: fix the opponents' builds, not the core rules. Data: tooling/bal/enemy_tuning.md */
-[['brute',2,3,4],['cave',2,3,4],['bcap',2,3,4],['setst',2,2,3],['lamp',2,2,3],['apcoil',2,2,4],['skinw',2,3,3],['phguard',2,2,3],['siren',2,3,3]].forEach(([id,c,a,h])=>{if(D[id]){D[id][1]=c;D[id][3]=a;D[id][4]=h}});
+[['brute',2,2,4],['cave',2,2,4],['bcap',2,3,3],['setst',2,2,2],['lamp',2,2,2],['apcoil',2,2,3],['skinw',2,3,3],['phguard',2,1,3],['siren',2,3,2]].forEach(([id,c,a,h])=>{if(D[id]){D[id][1]=c;D[id][3]=a;D[id][4]=h}});
 /* Rune, defined in the hover */
 if(typeof GLX!='undefined')GLX.push([/\brunes?\b/i,'Rune','a card with Carve. It can be an item, a modifier or a spell. "Runes you control" counts your items and modifiers with Carve on the battlefield.']);
 """ + out[i:]
