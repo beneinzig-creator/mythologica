@@ -14,7 +14,7 @@ for(const [ch,realm] of [['ody','odin'],['ody','wukong'],['odin','ody'],['odin',
  ok(ch+': fresh web, fi 0, boss cleared',R('G.fi==0&&!G.boss&&G.pos==0&&G.web.nodes.length>=20'));
  ok(ch+': elite nodes use the '+realm+' elites',R(`G.web.nodes.filter(n=>n.el).length==CHARS['${realm}'].el.length&&G.web.nodes.filter(n=>n.el).every(n=>CHARS['${realm}'].el.includes(n.o-100))`));
  R(`var nb=G.web.nodes[0].adj.map(i=>G.web.nodes[i]).find(n=>n.t=='fight'&&!n.el);goNode(nb.id)`);
- ok(ch+': fight starts, scaled by act 2 table',R('G.phase')=='main'&&R(`G.e.max`)==R(`fo(nb.o).l`)+R('sclOf(4)[0]')+(R(`xAdj(fo(nb.o))`)?R(`xAdj(fo(nb.o))[0]`):0));
+ ok(ch+': fight starts, scaled by act 2 table',R('G.phase')=='main'&&R(`G.e.max`)==Math.max(12,R(`fo(nb.o).l`)+R('sclOf(4)[0]')+(R(`xAdj(fo(nb.o))`)?R(`xAdj(fo(nb.o))[0]`):0)));
  R(`G.e.life=0;chk()`);ok(ch+': win -> kleos',R('G.phase')=='kleos');
  R(`persist();G.phase='map'`);
  // save/load round trip

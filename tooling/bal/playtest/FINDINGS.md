@@ -6,6 +6,37 @@ Every finding from the AI playtesters, with its status. Add new findings at the 
 - **Open:** needs Ben's decision or more work.
 - **Harness:** the playtester's view was wrong, not the game.
 
+## Batch 1: four Odin players, 2026-12-06
+Raw notes: `runs/odin2–5/notes.md` (not committed).
+- **P2, Berserker rush:** lost Act I fight 1 (Fenrir's Brood).
+- **P3, Valhalla:** won fight 1, then lost to the Jotnar (they were at 2 life).
+- **P4, Runes and Blood price:** won all of Act I and the boss, plus Act II fight 1, then lost to the elite Cattle of the Sun.
+- **P5, careful new player:** won all of Act I and the boss, plus 3 Act II fights, then lost to the elite Iron Fan (she was at 1 life).
+
+| # | Finding | Seen by | Status |
+|---|---|---|---|
+| B1 | Offering doesn't trigger "when it dies" (Housecarl, Shield-Maiden, Fallen Jarl, Einherjar), yet Valhalla cards count offered units as died. | P2–P5 | **Fixed** (PR "AI playtest batch 1"): Ben ruled offering counts as dying, for every card. Cards that already said "dies or is offered" trigger once; Sacred Cattle keep their printed exception. Test: ut70. |
+| B2 | Rimewall says winter "at most 2", but a Rime-Witch death logs "winter eases (0 of 3)". | P3, P4 | **Fixed:** the log now says "of 2". |
+| B3 | Act I fight 1 Fenrir's Brood has 2 life (printed 6, minus 4 ramp). | P2 | **Fixed:** opponents start at 6 life or more in Act I (Ben, 2026-12-07) and 12 or more in Acts II–III, after all scaling. P2 lost because the Brood walled up in defense form and Housecarl's death damage didn't fire on an offer (now it does). |
+| B4 | Act II normal fights trivial (8/15/9 life, dead by turn 2–3), then the map leaves only elites for the 4th win. | P5 | **Partly fixed:** the 12-life floor lifts the weakest Act II opponents (8 and 9 life). Passive AI is the other cause; see `bal/enemy_tuning.md`. Ben: being forced into an elite is fine. |
+| B5 | Enemy AI passive: Loki's Court and Polyphemus "hold position" 3+ turns with full hands; Muspelheim's Charge units rarely attack; Hrungnir never appears and just defends after deck-out. | P4, P5 | **Fixed (builds, not rules):** Ben ruled out changing enemy mana (2026-12-07). Sims showed the AI rarely leaves an affordable card unplayed; it's either out of room in its army or stuck holding only 3-cost cards. The 3-drops of the nine stalling opponents now cost 2 and are a point smaller (Cyclops Brute, Cave Dweller, Buffalo Captain, Storm of the Desert, Lampetia, Chaos Coil, Skin-Changer, Scherian Guard, Siren of Anthemoessa). See `bal/enemy_tuning.md`. |
+| B6 | Rage decays or resets (8→0, 3→0) with no log line; healing knocks you out of Wounded; Blood price climbs too fast to use after turn 3. | P2–P5 | **Partly fixed:** the log now says when Rage fades and when healing lowers it. Eir the Healer (4) and Skaldic Bard (3) now heal without lowering Rage. The Blood price curve is still open. |
+| B7 | Offer mana isn't shown on the button (Thrall +2, Fallen Jarl +3). | P2, P4 | **Fixed:** the button already showed 💀N; it now shows the total (altar included) as a plain number, with the altar's +1, and its tooltip and hover say offering counts as dying. Not checked visually. |
+| B8 | Cattle of the Sun: three flyers behind 0/8 cows nearly hard-counter decks without flyers; shrunken flyers get offered for mana; the sacrilege rule never comes up. | P4 | **Open (balance).** |
+| B9 | Jotnar: Resilient Hill Giants plus stacking Rime-Witch −1/−0 wall a wide army; 6 life hides the difficulty. | P3 | **Open (balance).** |
+| B10 | Valhalla too weak to build around (payoffs mostly "gain 2 life", few offered in drafts). Rush has no way through a wide wall. | P2, P3 | **Open (design).** |
+| B11 | Iron Fan "on their first, third, fifth… turn" didn't match turn numbers, and blew away 3-cost units. | P5 | **Fixed (text):** "On her first turn with the fan in play, and every other turn after that… highest printed cost, if that is 4 or more". |
+| B12 | Whetstone "deal 4" killed an undamaged 8/5. | P4, P5 | **Fixed:** enemy spells never actually grew, so "(more in later fights)" is gone from all 14 cards. The printed number is the real one. |
+| B13 | Blood Oath's +3/+3 wearing off seemed to heal damage (3/1 → 3/4). | P4 | **Fixed, real bug:** when a temporary health boost ended, the game kept the unit's remaining health instead of its damage, so damage taken before the boost was healed. Now damage stays, and ending the boost still can't kill. Test: ut70. |
+| B14 | Cobweb keeps an attacker tapped, but the trump text doesn't say so. | P5 | **Fixed, real bug:** Cobweb's old rule ("your strongest attacker doesn't untap") was still running after the silk rework replaced its text. The leftover is removed, so Cobweb does what it says. ut44 updated. |
+| B15 | Combat line showed one blocker, but two Wind Spirits died. | P5 | **Harness, fixed:** the COMBAT line now lists the second blocker too. |
+| B16 | Rune labels mixed: Ansuz is "rune" in hand but "Modifier" at the altar; Tiwaz is an "item"; Hagalaz is a spell. Confusing with Bragi's "each Rune you control". | P4 | **Fixed:** Rune is now defined in the hover (a card with Carve; "Runes you control" counts your items and modifiers with Carve). |
+| B17 | Crafting table says "draft or remove a card" but allowed two actions. | P4 | **Not a bug:** the crafting table gives 2 action points, 1 per draft or removal. |
+| B18 | Rules never stated: one combat per turn, only flyers block flyers, tapped enemies can't block, nothing happens at deck-out, life carries over and heals between fights, campfire vanishes after using the crafting table. | P3, P5 | **Partly fixed:** the battle lesson now teaches one combat per turn, flyers, and tapped enemies (can't block, can be targeted). Deck-out, life carry-over and the campfire are still open (#4). |
+| B19 | Small text: "Asleep Sleipnir" on the prestige screen; Act I win screen "Ragnarök draws near · in 4 turns"; unfought closed elites marked "[done]"; Resilient shown as 3/0; boss choice screen has no one-line mechanic; "Opportunist" undefined. | P4, P5 | **Partly fixed:** "Asleep" no longer shows on the prestige screen; the clock badge is hidden on end screens; the boss choice screen shows each guardian's trump rule. "[done]" on closed elites and "3/0" were harness labels. Opportunist is already in the hover. |
+| B20 | Positive: Blood price → Wounded → Battle-rage, Brynhild + Blood Oath, Tithe of the Slain, Seidr Hex. | P4, P5 | Keep. |
+| H | Harness: tip popups swallow the first click on the intro; tip text and intro DETAILS cut off; a phase string read "[object Object]"; once lost a unit's actions after a stance click. | all | **Harness, fixed:** tip popups show their text and are listed first ("TIP POPUP (close it first)"); intro details show up to 1,500 characters; the mode shows a name, not [object Object]; map nodes say [won] or [closed] instead of [done]. Not reproduced: a unit's actions vanishing after a stance click during the enemy's attack. |
+
 ## Pilot 1: Odin, 2026-12-06 (won Act I fights 1–4; interrupted at the Act I boss)
 Raw notes: `pilot1_odin_notes.md`.
 

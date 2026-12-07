@@ -61,14 +61,14 @@ PT.desc=c=>{try{const d=D[c.id];const inHand=typeof cost=='function'&&G.p&&G.p.h
 PT.acts=()=>{const out=[],seen=new Set();for(const el of document.querySelectorAll(PT.sel)){if(!PT.vis(el))continue;
  let inner=false;const own=el.matches('button,[data-b],[data-z],[data-v],[data-k],[data-d]');for(const o of seen)if(o.contains(el)&&o!==el&&!own)inner=true;if(inner)continue;seen.add(el);
  let lab='';const z=el.dataset&&el.dataset.z;if(z){const c=PT.cardOf(z);const k=z.split(':')[0];const where={o:'OFFER this army member (sacrifice it for mana)',s:'switch this army member\'s stance (attack/defense form)',h:'your hand',p:'your army',e:'enemy army',ef:'enemy (the opponent itself)',pf:'you (yourself)',d:'draft offer',lib:'your library',gye:'enemy discard pile',gyp:'your discard pile'}[k]||k;const face=PT.clean(el.innerText);const inFight=G.p&&G.phase&&!['draft','map','char'].includes(G.phase)&&k!='d';const ds=c&&(inFight?D[c.id][0]:PT.desc(c));lab=(ds?ds:face.slice(0,80)||z)+'  <'+where+'>'}
- else if(el.dataset&&el.dataset.b&&/^go\d+$/.test(el.dataset.b)){const id=+el.dataset.b.slice(2);const N=G.web.nodes[id];const tp=el.querySelector('.tipx');let t=tp?tp.cloneNode(true):null;if(t){t.querySelectorAll('.flore').forEach(x=>x.remove());t.querySelectorAll('br').forEach(x=>x.replaceWith(' — '))}const here=G.web.nodes[G.pos];lab='MAP NODE '+id+': '+(N.t=='fight'?'FIGHT':N.t)+(N.el?' (ELITE)':'')+(N.cleared||N.done?' [done]':'')+(here&&here.adj.includes(id)?' [next to you]':' [not adjacent]')+' — '+PT.clean(t?t.textContent:'')}
- else if(el.id=='fxin')lab='INTRO SCREEN (click anywhere to start the fight): '+PT.clean(el.innerText).slice(0,300);
+ else if(el.dataset&&el.dataset.b&&/^go\d+$/.test(el.dataset.b)){const id=+el.dataset.b.slice(2);const N=G.web.nodes[id];const tp=el.querySelector('.tipx');let t=tp?tp.cloneNode(true):null;if(t){t.querySelectorAll('.flore').forEach(x=>x.remove());t.querySelectorAll('br').forEach(x=>x.replaceWith(' — '))}const here=G.web.nodes[G.pos];lab='MAP NODE '+id+': '+(N.t=='fight'?'FIGHT':N.t)+(N.el?' (ELITE)':'')+(N.cleared?' [won]':N.done?' [closed]':'')+(here&&here.adj.includes(id)?' [next to you]':' [not adjacent]')+' — '+PT.clean(t?t.textContent:'')}
+ else if(el.id=='fxin')lab='INTRO SCREEN (click anywhere to start the fight): '+PT.clean(el.innerText).slice(0,1500);
  else lab=PT.clean(el.innerText||el.title||el.getAttribute('aria-label')||el.dataset.b||el.className).slice(0,140);
- if(!lab)continue;try{if(+getComputedStyle(el).opacity<0.6)lab+='  (looks grayed out)'}catch(e){}out.push({el,lab})}PT.cur=out;return out.map((o,i)=>i+': '+o.lab).join('\n')};
+ if(el.closest&&el.closest('#tutc'))lab='TIP POPUP (close it first): '+lab;if(!lab)continue;try{if(+getComputedStyle(el).opacity<0.6)lab+='  (looks grayed out)'}catch(e){}out.push({el,lab})}out.sort((x,y)=>(/^TIP POPUP/.test(y.lab)?1:0)-(/^TIP POPUP/.test(x.lab)?1:0));PT.cur=out;return out.map((o,i)=>i+': '+o.lab).join('\n')};
 PT.state=()=>{const L=[];const g=typeof G!='undefined'?G:null;
  if(!g||!g.p||!g.phase||['char','map','draft','loc','hub','remove','kleos','victory','lost','otg','bossp','a3front','nextf'].includes(g.phase)){
   L.push('SCREEN TEXT:\n'+PT.clean(document.getElementById('app')?.innerText||'').slice(0,2500))}
- else{const p=g.p,e=g.e;L.push('FIGHT vs '+(e&&e.nm)+' — turn '+g.turn+', phase '+g.phase+(g.mode?' (mode '+g.mode+')':''));
+ else{const p=g.p,e=g.e;L.push('FIGHT vs '+(e&&e.nm)+' — turn '+g.turn+', phase '+g.phase+(g.mode?' (mode '+(typeof g.mode=='object'?(g.mode.k||g.mode.id||'targeting'):g.mode)+')':''));
   if(g.msg)L.push('Message: '+PT.clean(String(g.msg).replace(/<[^>]+>/g,'')));
   L.push('YOU: life '+p.life+'/'+p.max+', mana '+p.mana+(p.mx?'/'+p.mx:'')+', hand '+p.hand.length+', deck '+p.deck.length+', discard '+(p.gy||[]).length+(p.bp?', blood price '+p.bp:''));
   const hud=[...document.querySelectorAll('.me .wkb, #wkhud .wkb, .wkb')].find(PT.vis);if(hud){const h=hud.cloneNode(true);h.querySelectorAll('style,script').forEach(x=>x.remove());L.push('Hero meter: '+PT.clean(h.textContent).slice(0,240))}
@@ -76,10 +76,10 @@ PT.state=()=>{const L=[];const g=typeof G!='undefined'?G:null;
   L.push('Enemy army:\n'+(e.bf.map(c=>'  - '+PT.desc(c)).join('\n')||'  (none)'));
   L.push('Your army/items:\n'+(p.bf.map(c=>'  - '+PT.desc(c)).join('\n')||'  (none)'));
   L.push('Your hand:\n'+(p.hand.map(c=>'  - '+PT.desc(c)).join('\n')||'  (empty)'));
-  if(g.cmb&&g.cmb.atk){const nm=u=>{const c=[...p.bf,...e.bf].find(x=>x.u==u);return c?D[c.id][0]:'?'};const B=g.cmb.blk||{};L.push('COMBAT: attackers '+g.cmb.atk.map(nm).join(', ')+(Object.keys(B).length?' | blocks: '+Object.entries(B).map(([a,b])=>[].concat(b).map(nm).join(' + ')+' blocks '+nm(a)).join('; '):' | no blocks set'))}
+  if(g.cmb&&g.cmb.atk){const nm=u=>{const c=[...p.bf,...e.bf].find(x=>x.u==u);return c?D[c.id][0]:'?'};const B=g.cmb.blk||{},X=g.cmb.bx||{};L.push('COMBAT: attackers '+g.cmb.atk.map(nm).join(', ')+(Object.keys(B).length?' | blocks: '+Object.entries(B).map(([a,b])=>[].concat(b,X[a]?[].concat(X[a]):[]).map(nm).join(' + ')+' blocks '+nm(a)).join('; '):' | no blocks set'))}
   if(g.sel&&g.sel.length)L.push('Selected attackers: '+g.sel.map(u=>{const c=p.bf.find(x=>x.u==u);return c?D[c.id][0]:u}).join(', '));
   const lg=(g.log||[]).slice(-8).map(x=>PT.clean(String(x).replace(/<[^>]+>/g,'')));if(lg.length)L.push('Recent log:\n  '+lg.join('\n  '))}
- const ov=[...document.querySelectorAll('.ov,.cfm,#mnuo,.tip,.tipbox')].filter(PT.vis).map(o=>PT.clean(o.innerText)).filter(Boolean);
+ const ov=[...document.querySelectorAll('.ov,.cfm,#mnuo,.tip,.tipbox,#tutc')].filter(PT.vis).map(o=>PT.clean(o.innerText)).filter(Boolean);
  if(ov.length)L.push('POPUP: '+ov.join(' | ').slice(0,1200));
  L.push('\nACTIONS (call /do/N):\n'+PT.acts());PT.shown=PT.cur;return L.join('\n')};
 PT.click=i=>{const o=PT.shown&&PT.shown[i];if(!o)return 'ERROR: no action '+i+' on the last screen you read';if(!o.el.isConnected||!PT.vis(o.el))return 'ERROR: action '+i+' ('+o.lab+') is no longer on screen; read the new state and choose again';o.el.scrollIntoView&&o.el.scrollIntoView({block:'center'});
