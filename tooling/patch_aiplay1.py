@@ -1,7 +1,7 @@
 # patch_aiplay1 (AI playtest batch 1, 2026-12-06; Ben's calls the same day)
 # - Offering counts as dying, for every hero and opponent.
 # - The Offer button shows the mana you actually get (altar included) as "+N".
-# - No opponent starts a fight below 8 life (Act I) or 12 life (Acts II and III). Fenrir's Brood had 2.
+# - No opponent starts a fight below 6 life (Act I) or 12 life (Acts II and III). Fenrir's Brood had 2.
 # - Enemy spells never actually grew in later fights, so "(more in later fights)" is removed: the printed number is the real one.
 # - The battle lesson (Army and battle) now covers one combat per turn, flyers, and tapped enemies.
 # - Text fixes: winter counter, Iron Fan, Rune defined, "Asleep" on the prestige screen, the clock on end screens,
@@ -9,10 +9,10 @@
 # - Eir the Healer and Skaldic Bard heal without lowering Rage.
 
 # --- life floor, after every other adjustment (ramp, elite extra, per-foe and per-hero tweaks) ---
-_oc("if(ca)scaleEnemy(G.e,ca)}p.deck=sh(", "if(ca)scaleEnemy(G.e,ca);const lf=(G.a2||G.a3)?12:8;if(G.e.life<lf){G.e.max+=lf-G.e.life;G.e.life=lf}}p.deck=sh(")
+_oc("if(ca)scaleEnemy(G.e,ca)}p.deck=sh(", "if(ca)scaleEnemy(G.e,ca);const lf=(G.a2||G.a3)?12:6;if(G.e.life<lf){G.e.max+=lf-G.e.life;G.e.life=lf}}p.deck=sh(")
 
 # --- Offer button and hover show the real amount ---
-_oc("""title="Offer for ${sv(c)} mana">${ARTF[c.id]?OBI:'💀'}${sv(c)}</b>""", """title="Offer for ${ofv(c)} mana (offering counts as dying)">${ARTF[c.id]?OBI:'💀'}+${ofv(c)}</b>""")
+_oc("""title="Offer for ${sv(c)} mana">${ARTF[c.id]?OBI:'💀'}${sv(c)}</b>""", """title="Offer for ${ofv(c)} mana">${ARTF[c.id]?OBI:'💀'}${ofv(c)}</b>""")
 _oc("L.push('Offering it gives '+sv(c)+' mana.');", "L.push('Offering it gives '+ofv(c)+' mana. Offering counts as dying.');")
 
 # --- enemy spells: the number on the card is the real one ---
@@ -26,6 +26,17 @@ _oc("t:'Ward. Every other turn (on their first, third, fifth…), the fan blows 
     "t:'Ward. On her first turn with the fan in play, and every other turn after that, it blows away your army member with the highest printed cost, if that is 4 or more: 84,000 li away, three cards down in your deck.',")
 _oc('"ifan": "Ward. On your first, third, fifth… turn, the fan blows away your opponent\'s most expensive army member that costs 4 or more: three cards down in their deck."',
     '"ifan": "Ward. On her first turn with the fan in play, and every other turn after that, it blows away your army member with the highest printed cost, if that is 4 or more: three cards down in your deck."')
+
+# --- temporary health (Blood Oath etc.) wearing off keeps earlier damage instead of healing it; it still can't kill ---
+_oc("if(c.td>0){const rem=th(c)-c.dmg;c.ta=c.td=0;if(rem>0)c.dmg=Math.max(0,th(c)-rem)}", "if(c.td>0){const rem=th(c)-c.dmg;c.ta=c.td=0;if(rem>0)c.dmg=Math.max(0,Math.min(c.dmg,th(c)-1))}")
+
+# --- Cobweb: the old "your strongest attacker doesn't untap" hook outlived its text (silk replaced it) ---
+_oc("function webHook(c){if(!c||c.side!='p'||!G.e.bf.some(x=>isId(x,'cweb')))return;", "function webHook(c){return;if(!c||c.side!='p'||!G.e.bf.some(x=>isId(x,'cweb')))return;")
+
+# --- Shift-click inspects a card (Ben, 2026-12-07): it stays open until the next click or Escape, and the click does nothing else ---
+_oc("addEventListener('pointerdown',e=>{if(e.button>0)return;const c=find(e.target);if(!c)return;",
+    "let stk=false;const kill1=()=>{const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),350)};addEventListener('keydown',e=>{if(e.key=='Escape'&&stk){stk=false;hide();shown=false}},true);addEventListener('pointerdown',e=>{if(stk){stk=false;hide();shown=false;kill1();e.stopPropagation();e.preventDefault();return}if(e.button>0)return;const c=find(e.target);if(!c)return;if(e.shiftKey){clearTimeout(tm);tm=0;show(c);stk=true;kill1();e.stopPropagation();e.preventDefault();return}")
+_oc("const end=()=>{const was=shown;hide();shown=false;", "const end=()=>{if(stk)return;const was=shown;hide();shown=false;")
 
 # --- prestige screen: winners are awake ---
 _oc("G.phase='kleos';G.msg='Victory! Surviving", "cr(G.p).forEach(c=>{c.tap=0;c.frz=0});G.phase='kleos';G.msg='Victory! Surviving")
@@ -71,6 +82,9 @@ if(typeof rgSync=='function'){const _r=rgSync;rgSync=function(p){const b=p&&p.ra
 /* Rage-safe heals: bigger heals that don't lower Rage */
 if(D.eir){DEATH.eir={p:1,fn:s=>{s.life+=hcap(s,4)}};D.eir[6]='When it dies, gain 4 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.eir)TXT.eir=D.eir[6]}
 if(D.skal){ETB.skal=s=>{s.life+=hcap(s,3)};D.skal[6]='When it enters, gain 3 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.skal)TXT.skal=D.skal[6]}
+/* Opponents that stalled holding 3-cost cards with 2 mana (sims: 13-27% of their turns): their 3-drops cost 2, a point smaller.
+   Ben, 2026-12-07: fix the opponents' builds, not the core rules. Data: tooling/bal/enemy_tuning.md */
+[['brute',2,3,4],['cave',2,3,4],['bcap',2,3,4],['setst',2,2,3],['lamp',2,2,3],['apcoil',2,2,4],['skinw',2,3,3],['phguard',2,2,3],['siren',2,3,3]].forEach(([id,c,a,h])=>{if(D[id]){D[id][1]=c;D[id][3]=a;D[id][4]=h}});
 /* Rune, defined in the hover */
 if(typeof GLX!='undefined')GLX.push([/\brunes?\b/i,'Rune','a card with Carve. It can be an item, a modifier or a spell. "Runes you control" counts your items and modifiers with Carve on the battlefield.']);
 """ + out[i:]

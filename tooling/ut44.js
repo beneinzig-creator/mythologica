@@ -82,7 +82,7 @@ setup(2);R(`G.e.bf.push(mk('decree'));var hh=mk('wmonk'),h2=mk('wmonk');G.p.hand
 R(`cast(hh)`);ok('second creature normal after first',R(`cost(h2)==D.wmonk[1]`));
 // cobweb
 setup(0);R(`G.e.bf.push(mk('cweb'));var a1=mk('wpig'),a2=mk('wmonk');enter(G.p,a1);enter(G.p,a2);a1.sick=0;a2.sick=0;G.sel=[a1.u,a2.u];G.tg={};bt('atk');if(G.phase==='dmgP')bt('res')`);
-ok('cobweb freezes strongest attacker',R(`a1.frz==1&&a1.tap==1&&a2.frz==0`));
+ok('cobweb no longer freezes attackers (silk replaced that rule; ut70)',R(`a1.frz!=1&&a2.frz==0`));
 // samadhi fire
 setup(3);R(`G.e.bf.push(mk('sfire'));var at=mk('rimp');enter(G.e,at);var bk=mk('wpig');enter(G.p,bk);var cmb={side:'e',atk:[at.u],blk:{},tg:{}};cmb.blk[at.u]=bk.u;G.cmb=cmb;sFire(cmb)`);ok('samadhi fire: blocker takes 1',R('bk.dmg')==1);
 // army

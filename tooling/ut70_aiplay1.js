@@ -5,7 +5,7 @@ src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=m
 const ctx=vm.createContext({window:{},console:{log(){},warn(){}},setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;G.rt[0]=EN.findIndex(e=>e.n=="Fenrir's Brood");fight();G.phase='main'`);
-ok("Fenrir's Brood starts Act I fight 1 at 8 life, not 2",R('G.e.life')==8&&R('G.e.max')==8);
+ok("Fenrir's Brood starts Act I fight 1 at 6 life, not 2",R('G.e.life')==6&&R('G.e.max')==6);
 R(`G.p.bf=[];var hc=mk('huscl');G.p.bf.push(hc);var L0=G.e.life;offer(G.p,hc)`);
 ok('offering Housecarl triggers its death damage (3)',R('G.e.life')==R('L0')-3);
 R(`G.p.bf=[];var ei=mk('eir');G.p.bf.push(ei);G.p.life=10;G.p.rl=10;offer(G.p,ei)`);
@@ -25,4 +25,11 @@ ok('battle lesson: tapped enemies can\'t block and can be targeted',/can\\'t blo
 ok('battle lesson: flyers',/only be blocked by other flyers/.test(L));
 ok('winter log says of 2',!/of 3\)/.test(R(`FOE.rimew.die.toString()`)));
 R(`G.a2=1;G.fi=0;G.elt=0;G.rt[0]=0;fight()`);ok('Act II opponents start at 12 life or more',R('G.e.life')>=12);
+R(`G.a2=0;G.fi=0;G.phase='main';var fy=mk('fylg');G.p.bf=[fy];fy.dmg=th(fy)-1;FX.oath(G.p,G.e,fy);clean()`);
+ok('Blood Oath wearing off keeps earlier damage (no free heal)',R('th(fy)-fy.dmg')==1);
+R(`var fz=mk('fylg');G.p.bf=[fz];FX.oath(G.p,G.e,fz);fz.dmg=th(fz)-1;clean()`);
+ok('damage taken while boosted still cannot kill when the boost ends',R('th(fz)-fz.dmg')==1&&R('fz.dmg')<R('th(fz)'));
+R(`G.e.bf.push(mk('cweb'));var at=mk('skul');at.tap=1;G.p.bf=[at];webHook({side:'p',atk:[at.u]})`);
+ok('Cobweb no longer binds your strongest attacker (not in its text)',!R('at.frz'));
+ok('stalling opponents\' 3-drops now cost 2',['brute','cave','bcap','setst','lamp','apcoil','skinw','phguard','siren'].every(i=>R(`D.${i}[1]`)==2));
 console.log(f?'FAILED '+f:'ALL OK');
