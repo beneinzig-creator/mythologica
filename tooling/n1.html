@@ -901,7 +901,7 @@ const TOKE=['sold','ein'];
 CO.N='#9fb4c8';CO.M='#a58bc4';CO.F='#d4642a';CO.H='#7f9a9a';
 Object.assign(KWT,{u:'Bloodlust.',i:'Battle-rage.',j:'Pack.',t:'Forged.'});
 Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power.',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
-const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop. Healing lowers it, unless the card says it doesn\'t. Enemies have Rage too. At 6 Rage your Berserkers are in a Frenzy: +1/+0.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
+const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage (shown next to your life) goes up by 1 for each life you lose, up to 9, and drops by 3 at the end of each of your turns. Healing lowers it, unless the card says it doesn\'t. Enemies have Rage too. At 6 Rage your Berserkers are in a Frenzy: +1/+0.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
 Object.assign(ARCH,{B:'Berserkers',V:'Valhalla',H:'Runes'});
 /* ---- Odin cards ---- */
 Object.assign(D,{
@@ -5963,13 +5963,13 @@ function rgSync(p){if(!p||p.life==null)return;if(p.rl==null)p.rl=p.life;const d=
  p.rk=0;p.rage=Math.min(RAGE_MAX,(p.prev||0)+(p.lost||0));p.rl=p.life}
 function WNDX(s){if(!G||!s||(s!==G.p&&s!==G.e))return s.life*2<=s.max;rgSync(s);return (s.rage||0)>=RAGE_W}
 const rgSafe=(s,n)=>{s.rk=(s.rk||0)+n;return n};
-{const _u=upkeep;upkeep=function(s,o){try{if(s&&G&&(s===G.p||s===G.e)){rgSync(s);s.prev=s.lost||0;s.lost=0;s.rage=Math.min(RAGE_MAX,s.prev)}}catch(e){}return _u.apply(this,arguments)}}
+{const _u=upkeep;upkeep=function(s,o){try{if(s&&G&&(s===G.p||s===G.e)){rgSync(s);s.prev=Math.min(RAGE_MAX,(s.prev||0)+(s.lost||0));s.lost=0;s.rage=s.prev;if(o&&(o===G.p||o===G.e)){rgSync(o);o.prev=Math.max(0,Math.min(RAGE_MAX,(o.prev||0)+(o.lost||0))-RAGE_DECAY);o.lost=0;o.rage=o.prev}}}catch(e){}return _u.apply(this,arguments)}}
 {const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{for(const p of[G.p,G.e])if(p){p.rage=0;p.lost=0;p.prev=0;p.rk=0;p.rl=p.life}}catch(e){}return r}}
 {const _c=chk;chk=function(){try{rgSync(G&&G.p);rgSync(G&&G.e)}catch(e){}return _c.apply(this,arguments)}}
 {const _p=px;px=function(c){let n=_p(c);try{if(G&&TAG[c.id]=='B'){const s=G.p&&G.p.bf.includes(c)?G.p:G.e&&G.e.bf.includes(c)?G.e:null;if(s){rgSync(s);if((s.rage||0)>=RAGE_F)n+=1}}}catch(e){}return n}}
 function hxRageBar(){if(wkBar.hxRage)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='odin'){const p=G.p;rgSync(p);const r=p.rage||0;let pips='';for(let i=1;i<=RAGE_F;i++)pips+=`<i class="${r>=i?'on':''}${i==RAGE_W||i==RAGE_F?' mk':''}"></i>`;
  const st=r>=RAGE_F?'<b class="hxl">Frenzy: Berserkers +1/+0</b><b class="hxs">Frenzy +1/+0</b>':r>=RAGE_W?'Wounded':'Wounded at '+RAGE_W;
- return`<span class="cn wkb hxr${r>=RAGE_F?' fz':r>=RAGE_W?' wd':''}" title="Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0). It fades a turn after you stop bleeding."><span class="wkm"><img class="tki" src="art/game/icons/odin/blood.png" alt="Rage" draggable="false">Rage <b>${r}</b><span class="wkp">${pips}</span></span><span class="wks"><span>${st}</span>${r<RAGE_F?`<span>Frenzy at ${RAGE_F}</span>`:''}</span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
+ return`<span class="cn wkb hxr${r>=RAGE_F?' fz':r>=RAGE_W?' wd':''}" title="Rage goes up by 1 for each life you lose (up to 9) and drops by 3 at the end of each of your turns. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0)."><span class="wkm"><img class="tki" src="art/game/icons/odin/blood.png" alt="Rage" draggable="false">Rage <b>${r}</b><span class="wkp">${pips}</span></span><span class="wks"><span>${st}</span>${r<RAGE_F?`<span>Frenzy at ${RAGE_F}</span>`:''}</span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
 {const _f=fight;fight=function(){try{hxRageBar()}catch(e){}return _f.apply(this,arguments)}}
 /* E: the cards around it. Rage-safe heals: the "while you are Wounded" heals keep you Wounded (and no longer stop at half life) */
 HX('ghall',{t:'Each time one of your army members dies, deal 1 damage to the opponent and gain 1 life (only while you are Wounded; this doesn\'t lower your Rage).'});
@@ -7335,9 +7335,9 @@ const OFFD=['argus','cass','thanat','tbull','mino','sphinx','cerb','augur','cow'
 /* Rage: say when it drops (Odin only) */
 if(typeof rgSync=='function'){const _r=rgSync;rgSync=function(p){const b=p&&p.rage,healed=p&&p.rl!=null&&p.life>p.rl;const r=_r.apply(this,arguments);
   try{if(p&&G&&p===G.p&&G.ch=='odin'&&healed&&b!=null&&p.rage<b)log('Healing lowers your Rage to '+p.rage+'.')}catch(e){}return r}}
-{const _u=upkeep;upkeep=function(s,o){let b=null;try{if(s&&G&&s===G.p&&G.ch=='odin'&&typeof rgSync=='function'){rgSync(s);b=s.rage||0}}catch(e){}
+{const _u=upkeep;upkeep=function(s,o){let b=null;try{if(s&&G&&s===G.e&&G.p&&G.ch=='odin'&&typeof rgSync=='function'){rgSync(G.p);b=G.p.rage||0}}catch(e){}
   const r=_u.apply(this,arguments);
-  try{if(b!=null){rgSync(s);const a=s.rage||0;if(a<b)log('Your Rage fades to '+a+': life you lost before your last turn no longer counts.')}}catch(e){}return r}}
+  try{if(b!=null){rgSync(G.p);const a=G.p.rage||0;if(a<b)log('Your Rage fades to '+a+' (it drops by 3 each turn).')}}catch(e){}return r}}
 /* Rage-safe heals: bigger heals that don't lower Rage */
 if(D.eir){DEATH.eir={p:1,fn:s=>{s.life+=hcap(s,4)}};D.eir[6]='When it dies, gain 4 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.eir)TXT.eir=D.eir[6]}
 if(D.skal){ETB.skal=s=>{s.life+=hcap(s,3)};D.skal[6]='When it enters, gain 3 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.skal)TXT.skal=D.skal[6]}
@@ -7352,4 +7352,6 @@ if(typeof GLX!='undefined')GLX.push([/\brunes?\b/i,'Rune','a card with Carve. It
 const OBCS={odin:'odin/',wukong:'wukong/',thoth:'thoth/'};
 function OBC(v){if(!(v>=0&&v<=6&&v%1==0))return OBI+v;let h='';try{h=OBCS[document.documentElement.dataset.hero]||''}catch(e){}return`<img class="obn" src="art/game/icons/${h}offering_${v}.png" alt="${v}" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))">`}
 try{const st=document.createElement('style');st.id='poffc';st.textContent='.cd.af .ar>.ob:has(.obn){background:none!important}.cd.af .ar>.ob .obn{display:block;width:100%;height:100%;pointer-events:none}.ob .obn{width:1.6em;height:1.6em}@media (max-height:520px){.cd.af .ar>.ob:has(.obn){width:29%}}';document.head.appendChild(st)}catch(e){}
+var RAGE_DECAY=3;
+
 </script>
