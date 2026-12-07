@@ -64,7 +64,8 @@ Instead of full runs, each batch puts four AI players against the same opponent 
   | 8793 | Sun Wukong | staff and momentum |
   | 8794 | Thoth | scribes and names |
 
-- The fight number sets the scaling, as in a run (0–3; elites use it too, guardians ignore it).
+- The fight number sets the scaling, as in a run (0–3; elites use it too, guardians ignore it). **Baseline is fight 3** (index 2, the default; Ben, 2026-12-07).
+- To run several batches at once, give each its own ports: `PORT0=8795 ./sbx_batch.sh "The Jotnar"` uses 8795–8798. Stop it with `PORT0=8795 ./sbx_batch.sh stop`.
 - **Action points in each deck match the fight** (Ben, 2026-12-07): 2 per fight slot (fight 1 = 2, fight 3 = 6, guardian = 10), plus 10 for each earlier act. The same opponent can be Act I for its own hero and Act II for the others, so each player gets its own amount. Pass a number as the third argument to override it.
 - `./sbx_batch.sh stop` stops all four. `curl localhost:8791/foes` lists every opponent name.
 - Notes go to `runs/sbx/<opponent>/<hero>/notes.md`. Each player's deck is written at the top.

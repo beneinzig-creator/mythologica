@@ -6,6 +6,31 @@ Every finding from the AI playtesters, with its status. Add new findings at the 
 - **Open:** needs Ben's decision or more work.
 - **Harness:** the playtester's view was wrong, not the game.
 
+## Sandbox batch 1: Odin's opponents at fight 3, 2026-12-07
+Four players per opponent (Odysseus, Odin, Wukong, Thoth; Sandbox decks with fight-3 action points), 2 fights each. Raw notes: `runs/sbx/<opponent>/<hero>/notes.md` (not committed). A usage-limit pause killed the servers mid-batch; 8 players resumed on fresh fights.
+
+| Opponent | Odysseus | Odin | Wukong | Thoth | Total |
+|---|---|---|---|---|---|
+| The Jotnar | 0–1, 1 stall | 1–1 | 2–0 | 0–2 | 3–4, 1 stall |
+| Fenrir's Brood | 0–1, 1 stall | 1–1 | 1–1 | 1–1 | 3–4, 1 stall |
+| Loki's Court | 1–1 | 2–0 | 2–0 | 2–0 | 7–1 |
+
+| # | Finding | Seen by | Status |
+|---|---|---|---|
+| S1 | Fenrir, the Unbound costs 5 but the enemy has 2 mana, so he almost never comes out, yet the Brood's hint says "Fenrir breaks free on their sixth turn". | 3 of 4 (Fenrir) | **Open (tuning):** confirmed in code. The card only "can't attack before your sixth turn"; nothing puts him in play. |
+| S2 | Fenrir's Brood snowballs: wolves reach 5–7 power by turn 4 and 10–11 by turn 14 (The Pack Grows + pup-death +1/+0 + Grey Wolf pups). The AI holds, then alpha-strikes with no warning. | 4 of 4 | **Open (tuning).** |
+| S3 | The Pack Grows text ("every second turn of yours, starting with the first") is confusing, and the growth isn't logged. | 3 of 4 | **Open (text).** |
+| S4 | Loki's Court is still passive after the re-cost: holds 3–6 cards, "holds position", rarely attacks (only the Raven does). Too easy for 3 of 4 decks. | 4 of 4 | **Open (tuning):** the B5 re-cost wasn't enough for this one. |
+| S5 | Loki's Toll looked inconsistent. It only taxes spells (not units or items), which players didn't realise, and the hand cost display flickers as runes come and go. | 3 of 4 | **Open (check display).** |
+| S6 | Sly Imp swaps undo buffs and kill units mid-combat with no before/after shown. Fun identity, poor readability. | 3 of 4 | **Open (readability).** |
+| S7 | The Jotnar swing by deck: burst (Wukong) wins easily and never sees winter matter; board decks (Thoth, Odysseus) never damage it. Rime-Witches flood (3–4 by turn 5) and only die if blocked. Ice Spear snipes the best buffed unit every time. | 4 of 4 | **Open (tuning).** |
+| S8 | Rimewall: no visible winter counter; "Your Hill Giants and Ice Spears grow" reads as the player's units; timing ("every second turn") unclear. | 3 of 4 | **Open (text).** |
+| S9 | Inscribe (Words of Heka, Sacred Text, Ink of Seshat) sometimes did nothing with no log line; glyphs not always shown on cards. | Thoth ×2 | **Open (check):** may be the glyph cap with no feedback. |
+| S10 | Damage stays on units across turns; players expected it to clear. | 3 | **Open (teach):** by design (heals and Hearth mend it), but never stated. |
+| S11 | Offer mana per card isn't previewed in text (Sacred Ox +4, Spearman +1). | 2 | **Harness:** the game button shows it (B7); the text harness doesn't. |
+| S12 | Not bugs: Staff-Bearer at 1 mana and Obelisk at 2 were Sandbox upgrades ("costs 1 less"); Monkey Sentry "cannot attack yet" vs text needs a check. | — | Sentry **Open (check).** |
+| H2 | Harness: action numbers shift after every click (misclicks into End turn/Menu); the post-fight screen dumps the whole deck builder; a mid-fight server death loses the fight. | most | **Open (harness).** |
+
 ## Batch 1: four Odin players, 2026-12-06
 Raw notes: `runs/odin2–5/notes.md` (not committed).
 - **P2, Berserker rush:** lost Act I fight 1 (Fenrir's Brood).
