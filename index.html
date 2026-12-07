@@ -2154,6 +2154,9 @@ function fxLost(){if(document.getElementById('fxlost'))return;try{SFX.play('dirg
    PSPEC gives each one up to three layers. Kinds: mote, ember, spark, snow, ash, petal, leaf, feather,
    rain, sand, spray, bubble, firefly, gold, wisp, smoke, mist, thread, and flash (lightning).
    Colours are "r,g,b" strings. n = particles per million screen pixels. */
+const PLN=['Off','Low','Normal','High'],PLM=[0,.3,1,2];let PLVv=null;
+function PLI(){let v=2;try{v=parseInt(lsGet('myth_ptc','2'),10)}catch(e){}return v>=0&&v<=3?v:2}
+function PLV(){if(PLVv==null)PLVv=PLM[PLI()];return PLVv}
 const PSPEC=(()=>{
  const W='255,255,255',GOLD=['255,214,120','255,236,170','240,190,80'],EMB=['255,190,90','255,140,60','255,220,140'];
  const FIRE=['255,170,70','255,110,40','255,210,120'],PINK=['255,190,210','255,214,228','250,160,190'],ASH=['150,140,135','110,104,100','185,178,170'];
@@ -2322,8 +2325,8 @@ const PTC2=(()=>{let cv,cx,parts=[],key=null,spec=null,raf=0,W=0,H=0,last=0,flas
   p.a0=p.a;p.age=0;
   if(init){if(['mist'].includes(k))p.x=R()*W;else if(['snow','ash','petal','feather','rain','thread','ember','spray','bubble','wisp','smoke','spark'].includes(k))p.y=R()*H;else if(k=='leaf'||k=='sand'){if(p.vx>2)p.x=R()*W;else p.y=R()*H}}
   return p}
- function seed(){parts=[];nextFlash=performance.now()+rr(4000,9000);if(!spec)return;const area=W*H/1e6;
-  for(const L of spec){if(L.k=='flash')continue;const n=Math.min(170,Math.max(1,Math.round(L.n*area*2.5)));for(let i=0;i<n;i++)parts.push(make(L,true))}}
+ function seed(){parts=[];nextFlash=performance.now()+rr(4000,9000);if(cv)cv.style.display=PLV()?'':'none';if(!spec||!PLV())return;const area=W*H/1e6;
+  for(const L of spec){if(L.k=='flash')continue;const n=Math.min(170*Math.max(1,PLV()),Math.max(1,Math.round(L.n*area*2.5*PLV())));for(let i=0;i<n;i++)parts.push(make(L,true))}}
  function size(){if(!cv)return;W=cv.width=innerWidth;H=cv.height=innerHeight}
  function out(p){const m=p.r*2+40;return p.y<-m-20||p.y>H+m||p.x<-m-320||p.x>W+m+20}
  function draw(p,al){const c='rgba('+p.c+',';cx.fillStyle=c+al.toFixed(3)+')';
@@ -2356,12 +2359,13 @@ const PTC2=(()=>{let cv,cx,parts=[],key=null,spec=null,raf=0,W=0,H=0,last=0,flas
    else if(out(p)){parts[i]=make(p.L);continue}
    if(al>.004)draw(p,al)}
   const fl=spec&&spec.find(L=>L.k=='flash');
-  if(fl&&t>nextFlash){flash=1;nextFlash=t+rr(5000,12000)}
+  if(fl&&PLV()&&t>nextFlash){flash=1;nextFlash=t+rr(5000,12000)}
   if(flash>0){cx.fillStyle='rgba('+fl.c[0]+','+(flash*.22).toFixed(3)+')';cx.fillRect(0,0,W,H);flash-=.06*dt}}
  function set(k){if(typeof document==='undefined'||RMO())return;
   if(!cv){cv=document.createElement('canvas');cv.id='fxp';document.body.insertBefore(cv,document.body.firstChild);cx=cv.getContext('2d');addEventListener('resize',()=>{size();seed()});size()}
-  if(k===key)return;key=k;spec=PSPEC[k]||PSPEC[String(k).split('/')[0]]||PSPEC.home;seed();if(!raf)raf=requestAnimationFrame(step);cv.dataset.scene=k}
- return{set,get key(){return key}}})();
+  if(k===key)return;key=k;spec=PSPEC[k]||PSPEC[String(k).split('/')[0]]||PSPEC.home;seed();if(!raf&&PLV())raf=requestAnimationFrame(step);cv.dataset.scene=k}
+ function redo(){if(!cv)return;seed();if(!PLV()){cx.clearRect(0,0,W,H);flash=0;if(raf)cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(step)}
+ return{set,redo,get key(){return key},get count(){return parts.length},get running(){return !!raf}}})();
 
 function fxPost(){if(!GSOK())return;PTC2.set(fxScene());SFX.btn();fxTableLight();fxRestoreLight();
  const ph=G.phase,grp=anGrp(ph);
@@ -6012,7 +6016,7 @@ RW.L=0.35;RW2.L=1.6;RWE.L=2.5;
 
 /* ===== patch_settings: settings button + panel ===== */
 function SVOL(){const v=parseFloat(lsGet('myth_vol','100'));return isFinite(v)?Math.max(0,Math.min(100,v))/100:1}
-const SETKEEP=['myth_mute','myth_vol','myth_rmo','myth_tips'];
+const SETKEEP=['myth_mute','myth_vol','myth_rmo','myth_tips','myth_ptc'];
 function setRmo(){try{document.documentElement.classList.toggle('rmo',lsGet('myth_rmo','0')=='1')}catch(e){}}
 try{const mm=window.matchMedia&&window.matchMedia.bind(window);if(mm)window.matchMedia=q=>{if(lsGet('myth_rmo','0')=='1'&&/prefers-reduced-motion:\s*reduce/.test(q))return{matches:true,media:q,onchange:null,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){},dispatchEvent(){return false}};return mm(q)}}catch(e){}
 try{const an=Element.prototype.animate;if(an)Element.prototype.animate=function(k,o){if(document.documentElement.classList.contains('rmo'))o=typeof o=='number'?1:Object.assign({},o||{},{duration:1,delay:0,endDelay:0,iterations:1});return an.call(this,k,o)}}catch(e){}
@@ -6025,14 +6029,15 @@ function setPanel(view){let o=document.getElementById('seto');if(!o){o=document.
    if(k=='reset')return setPanel('reset');
    if(k=='back')return setPanel();
    if(k=='doreset'){try{const ks=[];for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n&&/^myth/.test(n)&&!SETKEEP.includes(n))ks.push(n)}ks.forEach(n=>localStorage.removeItem(n))}catch(x){}location.reload();return}});
-  o.addEventListener('input',e=>{if(e.target.id=='setvol'){lsSet('myth_vol',e.target.value);try{SFX.vol()}catch(x){}const l=document.getElementById('setvl');if(l)l.textContent=e.target.value}});
+  o.addEventListener('input',e=>{if(e.target.id=='setptc'){lsSet('myth_ptc',e.target.value);PLVv=null;try{PTC2.redo()}catch(x){}const l=document.getElementById('setpl');if(l)l.textContent=PLN[+e.target.value]||'';e.target.setAttribute('aria-valuetext',PLN[+e.target.value]||'');return}if(e.target.id=='setvol'){lsSet('myth_vol',e.target.value);try{SFX.vol()}catch(x){}const l=document.getElementById('setvl');if(l)l.textContent=e.target.value}});
   o.addEventListener('change',e=>{if(e.target.id=='setvol'){try{if(!SFX.muted)SFX.play('click')}catch(x){}}})}
- const home=!G||!G.phase||G.phase=='char',muted=(()=>{try{return SFX.muted}catch(e){return false}})(),rmo=lsGet('myth_rmo','0')=='1',v=Math.round(SVOL()*100);
- o.innerHTML=view=='reset'?`<div class="box"><div class="t">Reset progress?</div><div>This clears your saved run, the lessons you have finished and which tips you have seen, on this device. Your sound and animation settings stay. This cannot be undone.</div><button class="b warn" data-s="doreset">Yes, reset progress</button><button class="b g" data-s="back">Cancel</button></div>`
+ const home=!G||!G.phase||G.phase=='char',muted=(()=>{try{return SFX.muted}catch(e){return false}})(),rmo=lsGet('myth_rmo','0')=='1',v=Math.round(SVOL()*100),pl=PLI();
+ o.innerHTML=view=='reset'?`<div class="box"><div class="t">Reset progress?</div><div>This clears your saved run, the lessons you have finished and which tips you have seen, on this device. Your settings stay. This cannot be undone.</div><button class="b warn" data-s="doreset">Yes, reset progress</button><button class="b g" data-s="back">Cancel</button></div>`
  :`<div class="box"><div class="t">Settings</div>
   <div class="srow"><span>Sound</span><button class="b sm" data-s="snd" aria-pressed="${!muted}">${muted?'Off':'On'}</button></div>
   <label class="srow" for="setvol"><span>Volume <b id="setvl">${v}</b></span><input type="range" id="setvol" min="0" max="100" step="5" value="${v}"${muted?' disabled':''}></label>
   <div class="srow"><span>Animations</span><button class="b sm" data-s="rmo" aria-pressed="${!rmo}">${rmo?'Reduced':'Full'}</button></div>
+  <label class="srow" for="setptc"${rmo?' title="Particles are off while animations are reduced"':''}><span>Particles <b id="setpl">${rmo?'Off':PLN[pl]}</b></span><input type="range" id="setptc" min="0" max="3" step="1" value="${pl}" aria-valuetext="${PLN[pl]}"${rmo?' disabled':''}></label>
   <div class="acts">${home?'<button class="b" data-s="how">How to play</button><button class="b g" data-s="reset">Reset progress</button>':''}<button class="b g" data-s="close">Close</button></div></div>`;
  o.classList.add('on')}
 function setClose(){const o=document.getElementById('seto');if(o)o.classList.remove('on')}

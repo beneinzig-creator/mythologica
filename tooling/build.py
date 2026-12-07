@@ -176,6 +176,7 @@ exec(open(S+'patch_playtest1.py',encoding='utf-8').read())
 exec(open(S+'patch_namecarry.py',encoding='utf-8').read())
 exec(open(S+'patch_aiplay1.py',encoding='utf-8').read())
 exec(open(S+'patch_offercoins.py',encoding='utf-8').read())
+exec(open(S+'patch_particles.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
