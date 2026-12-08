@@ -6,6 +6,30 @@ Every finding from the AI playtesters, with its status. Add new findings at the 
 - **Open:** needs Ben's decision or more work.
 - **Harness:** the playtester's view was wrong, not the game.
 
+## Sandbox batch 2: Dwarven Forge, Muspelheim, Hel's Legion at fight 3, 2026-12-07
+Same setup as batch 1 (four heroes, 2 fights each). Raw notes: `runs/sbx/<opponent>/<hero>/notes.md`.
+
+| Opponent | Odysseus | Odin | Wukong | Thoth | Total |
+|---|---|---|---|---|---|
+| The Dwarven Forge | 0–2 | 2–0 | 2–0 | 0–1, 1 unfinished (losing) | 4–3 |
+| Muspelheim | 1–1 | 1–1 | 2–0 | 1–1 | 5–3 |
+| Hel's Legion | 0–1, 1 stall | 2–0 | 2–0 | 0–2 | 4–3 |
+
+**Pattern across both batches (6 opponents):** Odin and Wukong won 19 of 22 fights; Odysseus (phalanx) and Thoth (scribes) won 6 of 22. The slow decks run out of cards by turns 7–9, can't close, and lose to the AI's hold-then-alpha-strike. This may be as much the Sandbox-built decks as the opponents.
+
+| # | Finding | Seen by | Status |
+|---|---|---|---|
+| S13 | Hel's Legion's life went above its max (31/12, 25/12, 16/12) from Draining. Enemy healing is meant to cap at max (`healCapX`), so Draining likely bypasses it. | Odysseus, Thoth, Odin | **Open (likely bug).** |
+| S14 | Grasp of the Grave ("destroy an army member that has damage on it") plus damage that stays makes any block a free kill. | Odysseus, Thoth | **Open (tuning).** |
+| S15 | Hel's Legion: the Naglfar nail count only shows in the log, reached 3–7 of 8, never paid off. Corpse-Cold's "your army members" reads as the player's. Mostly the enemy's own deaths add nails. | 4 of 4 | **Open (text/readability).** |
+| S16 | Dwarven Forge's theme is missing for fast decks: the AI played no items, so Forge-Fire, Crossbowman and Smith never fired; intro says "arms their whole army" but the trump buffs only the strongest. Against slow decks the Smith/Anvil/Forge-Fire stack reaches 7–8 power. | 4 of 4 | **Open (tuning + text).** |
+| S17 | Muspelheim's Scorched Earth reads "they lose 1 life" (meaning the player), can't be removed (Ward), and costs 8–10 life in long fights. The intro's "burn themselves and the bridge" never shows. Flame Raider (2 mana 4/3 Charge) is the main threat. | 4 of 4 | **Open (text + tuning).** |
+| S18 | Trump runes have Ward but Ward isn't explained where players look; "Opening trump Ward. Whenever you play…" runs the keyword into the rule text. | 4 | **Open (text).** |
+| S19 | The Dwarven Forge and Hel's Legion held 3–6 cards and "held position" against Odin and Wukong. Same hoarding as Loki's Court (S4). | 4 | **Open (AI, see enemy_tuning).** |
+| S20 | Gatekeeper of Mycenae can only defend, but its card text doesn't say so ("Sentinels can only defend" only appears when you try). | Odysseus ×2 | **Open (text).** |
+| S21 | Range blocking flyers and stance changing toughness (Ember Sprite 2/3 → 2/1) were unexplained. Blood price button shows a number but not the life it costs. | 3 | **Open (teach).** |
+| — | Not bugs: "as fight 1234 of 4" is the fight picker's four buttons flattened by the text harness; Blood price rising 2→3→4 is by design. | — | **Harness / by design.** |
+
 ## Sandbox batch 1: Odin's opponents at fight 3, 2026-12-07
 Four players per opponent (Odysseus, Odin, Wukong, Thoth; Sandbox decks with fight-3 action points), 2 fights each. Raw notes: `runs/sbx/<opponent>/<hero>/notes.md` (not committed). A usage-limit pause killed the servers mid-batch; 8 players resumed on fresh fights.
 
