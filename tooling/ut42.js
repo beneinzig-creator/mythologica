@@ -15,7 +15,7 @@ ok('lotus haze: first enters tapped, second not',R('a.tap==1&&b.tap==0'));
 R(`G.turn++;var c=mk('hird');enter(G.p,c)`);ok('next turn first tapped again',R('c.tap==1'));
 // Loki toll
 setup('odin',5);R(`G.e.bf.push(mk('ltax'));var sp=mk('hurl');G.p.hand=[sp,mk('hurl')];`);
-ok('first spell costs +1',R(`cost(G.p.hand[0])==D.hurl[1]+1`));
+ok('Loki\'s Toll no longer taxes spells (rework 2026-12-08)',R(`cost(G.p.hand[0])==D.hurl[1]`));
 R(`G.p.hand=[];`);
 // The blood pit
 setup('ody',3);R(`G.e.bf.push(mk('hdead'));G.e.blood=0;var x=mk('hird');enter(G.p,x);x.dmg=9;sweep();`);
@@ -25,9 +25,9 @@ R(`var shd=mk('mourner');enter(G.e,shd)`);ok('a Shade drinks and speaks (+1/+1, 
 setup('odin',4);R(`G.e.bf.push(mk('corp'));G.e.nails=7;var z=mk('draug');enter(G.e,z);var zz=mk('hgrd');enter(G.e,zz);z.dmg=9;sweep()`);
 ok('Naglfar sails at 8 of their own dead',R('G.e.sailed')==1&&R("pwr(G.e.bf.find(x=>x.id=='hgrd'))")==4);
 // Scorched
-setup('odin',3);R(`G.e.bf.push(mk('bland'));var L0=G.p.life;upkeep(G.p,G.e)`);ok('scorched earth -1',R('G.p.life')==R('L0')-1);
+setup('odin',3);R(`G.e.bf.push(mk('bland'));var L0=G.p.life;var sk=mk('skul');G.p.bf.push(sk);upkeep(G.p,G.e)`);ok('scorched earth: 1 damage to each of your army members, no life loss',R('G.p.life')==R('L0')&&R('sk.dmg')==1);
 // Pack grows
-setup('odin',0);R(`G.e.bf.push(mk('pgrow'));var w1=mk('pup'),w2=mk('fenr');G.e.bf.push(w1,w2);upkeep(G.e,G.p)`);ok('pack grows weakest',R('w1.pa==1&&w1.pd==1'));
+setup('odin',0);R(`G.e.bf.push(mk('pgrow'));var n0=cr(G.e).length;upkeep(G.e,G.p)`);ok('the pack grows: a Wolf Pup joins (rework 2026-12-08)',R('cr(G.e).length')==R('n0')+1);
 // Forge fire
 setup('odin',2);R(`G.e.bf.push(mk('ffire'));var d1=mk('dmin');G.e.bf.push(d1);ffGrow(G.e,mk('anvl'));ffGrow(G.e,mk('dmin'))`);ok('forge fire +1/+1 on item only',R('d1.pa==1&&d1.pd==1'));
 // Rimewall
