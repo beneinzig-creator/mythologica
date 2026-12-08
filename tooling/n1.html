@@ -2041,7 +2041,7 @@ const SFX=(()=>{let ctx=null,master=null,noiseBuf=null;
   const unlock=()=>{init();if(ctx&&ctx.state!=='running')ctx.resume()};
   ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.b,.wn.go,.wn.walk,.htile');if(t)play('click')},true)}
- return{play,btn,setMuted,get muted(){return muted},vol(){if(master)master.gain.value=muted?0:.55*SVOL()}}})();
+ return{play,btn,setMuted,get muted(){return muted},get ctx(){return init()},get out(){return master},vol(){if(master)master.gain.value=muted?0:.55*SVOL()}}})();
 
 /* ===== v102: atmosphere + game-feel effects (visual/audio only, never game state) ===== */
 const FXS={offering:0,lunging:0,ph:null,field:null,rv:null,lastMx:null,realm:null};
@@ -6585,6 +6585,8 @@ if(typeof document!='undefined'&&typeof document.addEventListener=='function'){
  document.addEventListener('change',ev=>{if(!SBX.on||!ev.target||ev.target.id!='sbxpts')return;const n=Math.max(0,Math.min(999,parseInt(ev.target.value,10)||0));SBX.pool=n;sbxStore();render()},true);
  document.addEventListener('keydown',ev=>{if(!SBX.on||ev.key!='Enter'||!ev.target)return;const id=ev.target.id;if(id=='sbxren'&&SBX.ren){ev.preventDefault();sbxDo('renok:'+SBX.ren)}else if(id=='sbxnm'){ev.preventDefault();sbxDo(SBX.loaded?'savecur':'savenew')}else if(id=='sbxpts'){ev.target.blur()}},true)}
 try{const st=document.createElement('style');st.id='psbx';st.textContent=SBXCSS;document.body.appendChild(st)}catch(e){}
+/* ===== recorded sound list (patch_sound) ===== */
+const AUDF={"foe/cattle/angry-1":0.44,"foe/cattle/angry-2":0.3,"foe/cattle/big-1":0.81,"foe/cattle/dead-1":0.93,"foe/cattle/happy-1":0.75,"foe/cattle/happy-2":1.1,"foe/cattle/idle-1":0.28,"foe/cattle/idle-2":0.35,"foe/cattle/rage-1":0.34,"foe/cattle/rule-1":0.34,"foe/cattle/rule-2":0.43,"foe/cattle/sad-1":0.37,"foe/cattle/sting-1":0.48,"foe/cattle/win-1":0.92,"foe/cattle/win-2":0.49,"foe/cattle/worry-1":0.96,"foe/cicones/angry-1":0.42,"foe/cicones/angry-2":0.4,"foe/cicones/big-1":0.32,"foe/cicones/dead-1":0.33,"foe/cicones/happy-1":0.61,"foe/cicones/happy-2":1.91,"foe/cicones/idle-1":0.64,"foe/cicones/idle-2":0.84,"foe/cicones/rage-1":0.56,"foe/cicones/rule-1":0.43,"foe/cicones/rule-2":0.4,"foe/cicones/sad-1":0.43,"foe/cicones/sting-1":0.65,"foe/cicones/win-1":0.51,"foe/cicones/win-2":0.5,"foe/cicones/worry-1":0.51,"foe/circe/angry-1":0.69,"foe/circe/angry-2":1.03,"foe/circe/big-1":0.31,"foe/circe/dead-1":2.08,"foe/circe/happy-1":0.37,"foe/circe/happy-2":0.46,"foe/circe/idle-1":1.75,"foe/circe/idle-2":1.16,"foe/circe/rage-1":0.5,"foe/circe/rule-1":2.06,"foe/circe/rule-2":2.07,"foe/circe/sad-1":0.61,"foe/circe/sting-1":0.51,"foe/circe/win-1":0.41,"foe/circe/win-2":0.36,"foe/circe/worry-1":2.17,"foe/lotus/angry-1":0.53,"foe/lotus/angry-2":0.32,"foe/lotus/big-1":4.0,"foe/lotus/dead-1":2.85,"foe/lotus/happy-1":2.8,"foe/lotus/happy-2":2.38,"foe/lotus/idle-1":4.0,"foe/lotus/idle-2":3.48,"foe/lotus/rage-1":0.96,"foe/lotus/rule-1":0.81,"foe/lotus/rule-2":1.13,"foe/lotus/sad-1":0.68,"foe/lotus/sting-1":0.63,"foe/lotus/win-1":0.6,"foe/lotus/win-2":1.42,"foe/lotus/worry-1":1.51,"foe/phaeacians/angry-1":0.39,"foe/phaeacians/angry-2":0.62,"foe/phaeacians/big-1":0.8,"foe/phaeacians/dead-1":0.43,"foe/phaeacians/happy-1":0.56,"foe/phaeacians/happy-2":0.56,"foe/phaeacians/idle-1":0.76,"foe/phaeacians/idle-2":1.61,"foe/phaeacians/rage-1":0.69,"foe/phaeacians/rule-1":2.26,"foe/phaeacians/rule-2":0.81,"foe/phaeacians/sad-1":0.47,"foe/phaeacians/sting-1":0.74,"foe/phaeacians/win-1":0.38,"foe/phaeacians/win-2":0.74,"foe/phaeacians/worry-1":0.45,"foe/poly/angry-1":0.27,"foe/poly/angry-2":0.27,"foe/poly/big-1":0.81,"foe/poly/dead-1":0.7,"foe/poly/happy-1":0.27,"foe/poly/happy-2":0.49,"foe/poly/idle-1":0.78,"foe/poly/idle-2":0.95,"foe/poly/rage-1":0.39,"foe/poly/rule-1":0.9,"foe/poly/rule-2":1.7,"foe/poly/sad-1":0.3,"foe/poly/sting-1":0.5,"foe/poly/win-1":0.29,"foe/poly/win-2":0.28,"foe/poly/worry-1":0.28,"foe/shades/angry-1":0.34,"foe/shades/angry-2":0.38,"foe/shades/big-1":0.34,"foe/shades/dead-1":1.87,"foe/shades/happy-1":1.4,"foe/shades/happy-2":1.31,"foe/shades/idle-1":0.68,"foe/shades/idle-2":0.99,"foe/shades/rage-1":0.44,"foe/shades/rule-1":0.97,"foe/shades/rule-2":0.75,"foe/shades/sad-1":0.63,"foe/shades/sting-1":0.47,"foe/shades/win-1":0.75,"foe/shades/win-2":2.02,"foe/shades/worry-1":0.74,"foe/sirens/angry-1":0.4,"foe/sirens/angry-2":0.47,"foe/sirens/big-1":0.62,"foe/sirens/dead-1":0.65,"foe/sirens/happy-1":0.74,"foe/sirens/happy-2":0.96,"foe/sirens/idle-1":1.23,"foe/sirens/idle-2":0.92,"foe/sirens/rage-1":0.38,"foe/sirens/rule-1":1.29,"foe/sirens/rule-2":2.55,"foe/sirens/sad-1":2.8,"foe/sirens/sting-1":0.55,"foe/sirens/win-1":0.4,"foe/sirens/win-2":0.35,"foe/sirens/worry-1":1.06,"hero/ody/attack-1":0.25,"hero/ody/attack-2":0.35,"hero/ody/hit-1":0.44,"hero/ody/hit-2":0.39,"hero/ody/legend-1":0.62,"hero/ody/legend-2":2.7,"hero/ody/phalanx-1":0.45,"hero/ody/phalanx-2":0.64,"hero/ody/spell-1":1.3,"hero/ody/spell-2":1.94,"hero/ody/summon-1":1.0,"hero/ody/summon-2":0.56,"hero/ody/turn-1":0.51,"hero/ody/turn-2":0.56,"music/foe-cattle-1":0.43,"music/foe-cattle-b-1":0.47,"music/foe-cicones-1":0.38,"music/foe-cicones-b-1":0.48,"music/foe-circe-1":0.44,"music/foe-circe-b-1":1.61,"music/foe-lotus-1":0.43,"music/foe-lotus-b-1":0.54,"music/foe-phaeacians-1":0.47,"music/foe-phaeacians-b-1":0.69,"music/foe-poly-1":0.44,"music/foe-poly-b-1":0.33,"music/foe-shades-1":0.69,"music/foe-shades-b-1":2.59,"music/foe-sirens-1":0.56,"music/foe-sirens-b-1":0.6,"music/greek-fight-1":0.43,"music/greek-lost-1":0.68,"music/greek-map-1":0.45,"music/greek-won-1":0.7,"sfx/attack-1":0.21,"sfx/attack-2":0.72,"sfx/card-1":0.68,"sfx/card-2":0.81,"sfx/cards-1":2.11,"sfx/cards-2":1.81,"sfx/chime-1":0.92,"sfx/chime-2":0.79,"sfx/click-1":0.51,"sfx/click-2":1.46,"sfx/coin-1":0.82,"sfx/coin-2":4.0,"sfx/die-1":1.44,"sfx/die-2":3.53,"sfx/draw-1":0.75,"sfx/draw-2":1.15,"sfx/hit-1":0.33,"sfx/hit-2":0.31,"sfx/hurt-1":0.68,"sfx/hurt-2":0.27,"sfx/reveal-1":2.37,"sfx/reveal-2":0.49,"sfx/smoke-1":1.67,"sfx/smoke-2":0.78,"sfx/summon-1":0.76,"sfx/summon-2":1.2};
 /* ===== combat feel + opponent portrait (juice.js) ===== */
 /* ===== v130 (patch_juice): combat feel + the opponent portrait =====
    Visual only: nothing here reads into or changes game state.
@@ -7305,6 +7307,122 @@ if(typeof document!='undefined'&&typeof document.addEventListener=='function'){
  document.addEventListener('input',ev=>{if(SBX.on&&ev.target&&ev.target.id=='sbxadq')AD.q=ev.target.value},true);
  document.addEventListener('keydown',ev=>{if(SBX.on&&ev.key=='Enter'&&ev.target&&ev.target.id=='sbxadq'){ev.preventDefault();ev.stopPropagation();sbxDo('adbuild')}},true)}
 try{const st=document.createElement('style');st.id='pad';st.textContent=ADCSS;document.body.appendChild(st)}catch(e){}
+/* ===== patch_sound: recorded sound effects and music (audio.js) =====
+   Files live in audio/ (made with ElevenLabs from tooling/sound/cues.json; see the Mythologica sound bible).
+   AUDF lists every file and its loudness gain (written by patch_sound.py from audio/levels.json).
+   - Each event looks for, in order: the hero's own version (hero/<ch>/<evt>), then the shared one (sfx/<evt>).
+     If no recorded file has loaded yet, today's generated sound (SFX) plays instead, so nothing is ever late.
+   - Opponents: foe/<fig id>/<slot>: sting (intro), idle/angry/rage/happy/worry/sad/dead (the portrait moods
+     in juice.js), rule (its central rule, matched from the fight log) and big (its turning point).
+   - Music: music/<realm>-<screen>, crossfaded when the screen changes; plays through SFX's master, so the
+     sound button and Volume setting apply. Inactive without Web Audio (node tests and sims). */
+const AUD=(()=>{
+ const ok=()=>typeof window!=='undefined'&&typeof fetch=='function'&&typeof SFX!='undefined';
+ const F=typeof AUDF!='undefined'?AUDF:{};                  // 'foe/poly/angry-1' -> gain
+ const RLMK={ody:'greek',odin:'norse',thoth:'egypt',wukong:'china',act3:'heaven'};
+ const buf={},off={},tl={},want=new Set();let moodSnd=null,moodAt=0,moodLast='';let gloatAt=0,mus=null,musName='',musBus=null,last={},lastMood=0,restMood='';
+ const ctx=()=>{try{return SFX.ctx}catch(e){return null}};
+ const vars=base=>Object.keys(F).filter(k=>k.slice(0,k.lastIndexOf('-'))===base);
+ function load(name){if(buf[name]||!ok())return;const c=ctx();if(!c)return;buf[name]='loading';
+  fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{buf[name]=b;off[name]=onset(b);if(name.startsWith('music/'))tl[name]=tail(b)}).catch(()=>{buf[name]='fail'})}
+ function onset(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
+  const th=pk*.08;for(let i=0;i<d.length;i++)if(Math.abs(d[i])>th)return Math.max(0,i/b.sampleRate-.008);return 0}
+ function tail(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
+  const th=pk*.02;for(let i=d.length-1;i>0;i--)if(Math.abs(d[i])>th)return i/b.sampleRate;return b.duration}
+ function preload(bases){bases.forEach(b=>vars(b).forEach(load))}
+ // pick a loaded variant at random, never the same one twice in a row
+ function pick(base){const v=vars(base).filter(n=>buf[n]&&typeof buf[n]=='object');if(!v.length)return null;
+  let n=v[Math.floor(Math.random()*v.length)];if(v.length>1&&n===last[base])n=v[(v.indexOf(n)+1)%v.length];last[base]=n;return n}
+ function fire(name,{vol=1,rate=1,dest=null,loop=false}={}){const c=ctx();if(!c||SFX.muted||c.state!=='running')return null;
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=buf[name];s.loop=loop;s.playbackRate.value=rate;g.gain.value=(F[name]||1)*vol;
+  s.connect(g);g.connect(dest||SFX.out);s.start(0,loop?0:(off[name]||0));return {s,g}}
+ // play one event; returns true when a recorded file played
+ function play(bases,o){for(const b of bases){const n=pick(b);if(n){return fire(n,Object.assign({rate:.97+Math.random()*.06},o))||true}}return false}
+ const grp={};
+ function many(kind,one,o){const g=grp[kind]||(grp[kind]={n:0,t:null});g.n++;if(g.t)return true;
+  g.t=setTimeout(()=>{const n=g.n;g.n=0;g.t=null;if(n>1&&play(['sfx/cards'],o))return;play(one,o)},60);return true}
+ const hero=()=>{try{return G&&G.ch||'ody'}catch(e){return 'ody'}};
+ const foe=()=>{try{return typeof ffFig=='function'?ffFig():null}catch(e){return null}};
+ const ev=(e,mine)=>(mine?['hero/'+hero()+'/'+e]:[]).concat(['sfx/'+e]);
+ /* ---------- music ---------- */
+ function screen(){if(!G||!G.phase)return '';const p=G.phase;
+  if(['main','enemy','nextf'].includes(p)||G.e&&G.turn&&p!='map'&&p!='victory'&&p!='lost'&&p!='kleos')return 'fight';
+  if(p=='map'||p=='loc'||p=='remove'||p=='draft')return 'map';return ''}
+ let musN=0;
+ function next(name,first){if(name!==musName)return;const c=ctx();if(!c)return;
+  const b=vars(name+'-b')[0],useB=!first&&b&&buf[b]&&typeof buf[b]=='object'&&(++musN%3===0);
+  const n=useB?b:vars(name)[0];if(!n||!buf[n]||typeof buf[n]!='object')return;
+  const v=useB?.6:1;mus=fire(n,{dest:musBus,vol:v});if(!mus)return;mus.base=(F[n]||1)*v;
+  // no overlapping tunes: the old piece fades out over its last 2.5 s, and the next one fades in only as it goes quiet
+  const t=c.currentTime,FO=2.5,FI=1.5,len=(tl[n]||buf[n].duration)-(off[n]||0);mus.g.gain.setValueAtTime(0,t);mus.g.gain.linearRampToValueAtTime(mus.base,t+(first?1.5:FI));
+  const me=mus;me.tm=setTimeout(()=>{if(mus!==me)return;const t2=c.currentTime;me.g.gain.cancelScheduledValues(t2);me.g.gain.setValueAtTime(me.g.gain.value,t2);me.g.gain.linearRampToValueAtTime(0,t2+FO);
+   setTimeout(()=>{try{me.s.stop()}catch(e){}},FO*1000+300);me.tm=setTimeout(()=>{if(mus===me)next(name,false)},(FO-.4)*1000)},Math.max(2,len-FO)*1000)}
+ function music(name){if(name===musName)return;const c=ctx();if(!c)return;
+  if(!musBus){musBus=c.createGain();musBus.gain.value=.5;musBus.connect(SFX.out)}
+  const t=c.currentTime;if(mus){const o=mus;mus=null;clearTimeout(o.tm);o.g.gain.setTargetAtTime(0,t,.5);setTimeout(()=>{try{o.s.stop()}catch(e){}},3000)}
+  musName=name;if(!name)return;const n=vars(name)[0];if(!n)return;
+  if(!buf[n]||buf[n]==='loading'){load(n);vars(name+'-b').forEach(load);musName='';return}if(buf[n]==='fail')return;
+  musN=0;next(name,true)}
+ function tick(){if(!ok())return;try{
+  const r=RLMK[typeof RLM=='function'?RLM():hero()]||'',s=screen(),boss=G&&G.boss;
+  {const f=foe();music(s=='fight'&&f&&vars('music/foe-'+f).length?'music/foe-'+f:r&&s?'music/'+r+'-'+(s=='fight'&&G.elt&&vars('music/'+r+'-elite').length?'elite':s):'')}
+  // a fight's sounds load while the player is still on the map
+  if(G&&G.ch)preload(['summon','attack','hit','spell','turn','phalanx','legend'].map(e=>'hero/'+G.ch+'/'+e));
+  const f=foe();if(f)preload(['music/foe-'+f,'music/foe-'+f+'-b','sfx/card','sfx/cards','sfx/reveal']),f&&preload(['sting','idle','angry','rage','happy','worry','sad','dead','rule','big','win'].map(k=>'foe/'+f+'/'+k));
+  if(G&&G.rt&&typeof EN!='undefined'&&typeof FIG!='undefined'){const nx=EN[G.rt[G.fi]];const id=nx&&FIG[nx.n];if(id)preload(['sting','idle','angry','happy','dead'].map(k=>'foe/'+id+'/'+k).concat(['music/foe-'+id]))}
+  if(G&&G.log&&G.log.push===Array.prototype.push){const L=G.log;L.push=function(m){try{rule(m)}catch(e){}return Array.prototype.push.apply(this,arguments)}}
+ }catch(e){}}
+ /* ---------- opponents ---------- */
+ const RULES={lotus:[[/falls asleep|sleeps\./,'rule'],[/forget the way home/,'big']],poly:[[/The boulder holds/,'rule']],sirens:[[/is drawn by the song/,'rule'],[/sail past unmoved/,'big']],shades:[[/feed the Shades/,'rule'],[/drinks from the pit and speaks/,'big']],phaeacians:[[/The games: they win/,'rule'],[/the Phaeacians honour you/,'big']],cicones:[[/The Cicones burn/,'rule'],[/Dawn: the inland Cicones/,'big']],circe:[[/Circe's cup turns/,'rule'],[/Circe's glance stills/,'big']],cattle:[[/Helios burns you/,'big'],[/Helios burns/,'rule']]};
+ function rule(m){const f=foe();if(!f||!RULES[f])return;for(const [re,k] of RULES[f])if(re.test(m)){play(['foe/'+f+'/'+k]);return}}
+ function mood(m,still){const f=foe();if(!f)return;const now=Date.now();
+  if(still){if(m==='worry'){if(restMood==='worry')return;restMood='worry'}else{if(m==='idle')restMood='idle';if(m!=='dead')return}}
+  if(m===moodLast&&now-moodAt<700&&m!=='dead')return;moodLast=m;moodAt=now;if(m==='dead')AUD.crumble=now;
+  if(moodSnd&&moodSnd.g){const c=ctx();try{moodSnd.g.gain.setTargetAtTime(0,c.currentTime,.03);const o=moodSnd.s;setTimeout(()=>{try{o.stop()}catch(e){}},200)}catch(e){}}
+  const r=play(['foe/'+f+'/'+m].concat(m==='rage'?['foe/'+f+'/angry']:[]),{vol:.9});moodSnd=r&&r.g?r:null}
+ /* ---------- hooks into the game's existing sound calls ---------- */
+ const side=()=>{try{return G&&G.cmb?G.cmb.side:null}catch(e){return null}};
+ let stungAt=0;
+ function route(n){const mine=side()==='p',f=foe();
+  switch(n){
+   case 'slide':return many('draw',['sfx/draw'],{vol:.8});
+   case 'thud':return true;                                    // played from enter() with the right side
+   case 'swing':if(side()==='e'&&f&&G.e.bf.some(x=>x.id==f&&G.cmb.atk.includes(x.u)))play(['foe/'+f+'/big']);
+    return play(ev('attack',mine));
+   case 'hit':return play(ev('hit',mine));
+   case 'hurt':return play(['sfx/hurt'],{vol:.9});
+   case 'crack':if(Date.now()-(AUD.crumble||0)<400)return true;return many('die',['sfx/die']);
+   case 'stamp':case 'gong':if(Date.now()-stungAt<4000)return true;if(f&&play(['foe/'+f+'/sting'])){stungAt=Date.now();
+     return true}return false;
+   case 'smoke':return play(['sfx/smoke'],{vol:.7});
+   case 'chime':if(G&&G.rv)return play(['sfx/reveal']);return true;   // your own casts already have the hero's spell sound
+   case 'coin':return play(['sfx/coin'],{vol:.8});
+   case 'click':return play(['sfx/click'],{vol:.7});
+   case 'gloat':music('');gloatAt=Date.now();return f?play(['foe/'+f+'/win']):false;
+   case 'dirge':{const r=RLMK[typeof RLM=='function'?RLM():hero()];music('');const ago=Date.now()-gloatAt,w=ago<10000||(f&&play(['foe/'+f+'/win']));
+    setTimeout(()=>r&&play(['music/'+r+'-lost']),w?Math.max(0,1600-(ago<10000?ago:0)):0);return true}
+   case 'win':{const r=RLMK[typeof RLM=='function'?RLM():hero()];return r?play(['music/'+r+'-won']):false}
+  }return false}
+ return {route,many,mood,tick,play,ev,preload,load,buf,get musName(){return musName}}})();
+/* SFX.play goes through the recorded files first */
+{const _p=SFX.play;SFX.play=function(n){try{if(AUD.route(n))return}catch(e){}return _p.apply(this,arguments)}}
+/* the opponent's portrait mood (juice.js) */
+if(typeof ffMood=='function'){const _m=ffMood;ffMood=function(m,n,still){const r=_m.apply(this,arguments);try{if(JU.el)AUD.mood(JU.mood||m,still)}catch(e){}return r}}
+/* you lose: the portrait flies to the centre and grins at 0.5 s (juice.js ffWin) */
+if(typeof ffWin=='function'){const _w=ffWin;ffWin=function(){const was=JU.dead;const r=_w.apply(this,arguments);try{if(!was&&JU.dead)setTimeout(()=>AUD.route('gloat'),JU.dying?450:0)}catch(e){}return r}}
+/* an army member enters: the hero's own landing sound for yours, the shared one for theirs; Legendary gets the golden glisten */
+if(typeof enter=='function'){const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(typeof GSOK=='function'&&GSOK()&&G&&G.turn&&G.e){const mine=s===G.p;
+  setTimeout(()=>{AUD.many(mine?'summonP':'summonE',mine?['hero/'+G.ch+'/summon','sfx/card']:['sfx/card','sfx/summon'])},350);
+  if(mine&&typeof RAR!='undefined'&&RAR[c.id]=='L')AUD.play(['hero/'+G.ch+'/legend'])}}catch(e){}return r}}
+/* a spell is cast */
+if(typeof cast=='function'){const _c=cast;cast=function(c){const r=_c.apply(this,arguments);try{if(typeof GSOK=='function'&&GSOK()){AUD.play(AUD.ev('spell',true));
+  if(typeof RAR!='undefined'&&RAR[c.id]=='L')AUD.play(['hero/'+G.ch+'/legend'])}}catch(e){}return r}}
+/* your turn starts */
+if(typeof startP=='function'){const _s=startP;startP=function(){const r=_s.apply(this,arguments);try{if(typeof GSOK=='function'&&GSOK())setTimeout(()=>AUD.play(AUD.ev('turn',true),{vol:.8}),150)}catch(e){}return r}}
+/* Odysseus's Phalanx: shields lock when a Phalanx army member of yours takes defense form */
+if(typeof stance=='function'){const _t=stance;stance=function(s,c){const r=_t.apply(this,arguments);try{if(!r&&s===G.p&&c&&c.def&&has(c,'p')&&typeof GSOK=='function'&&GSOK())AUD.play(['hero/'+G.ch+'/phalanx'])}catch(e){}return r}}
+try{if(typeof setInterval=='function'&&typeof window!='undefined')setInterval(AUD.tick,400)}catch(e){}
+
 /* ===== patch_backs: per-hero and per-opponent card backs, loading screen ===== */
 const ENBX=new Set(['abaddon', 'ahriman', 'ammit', 'anubis', 'apophis', 'asmodeus', 'azazel', 'baal', 'babel', 'beast', 'beelzebub', 'buddhapalm', 'bulldemon', 'cattle', 'charybdis', 'cicones', 'circe', 'erlang', 'fafnir', 'fenrir', 'forge', 'heavenlyhost', 'hector', 'heka', 'hel', 'hornkings', 'hrungnir', 'ironfan', 'jormungandr', 'jotnar', 'legion', 'lilith', 'loki', 'lotus', 'lucifer', 'macaque', 'mammon', 'mastema', 'muspelheim', 'nephilim', 'norns', 'paimon', 'pairikas', 'phaeacians', 'polyphemus', 'redboy', 'robbers', 'scorpions', 'scylla', 'sekhmet', 'servants', 'set', 'shades', 'sirens', 'sobek', 'sons', 'sphinx', 'spider', 'watchers', 'whitebone', 'wildhunt', 'yellowwind']);
 function ENB(){try{if(document.documentElement.classList.contains('hson'))return'';const o=G&&G.e&&SCN[G.e.nm];return o&&ENBX.has(o.id)?' style="--eb:url(art/game/back/en/'+o.id+'.jpg)"':''}catch(e){return''}}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mythologica sound board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a listening session, warm and plain; Ben picks by ear.
+   IDEA: a Greek vase frieze: black-figure in light (clay ground, black ink), red-figure in dark.
+   PICTURE: the board itself, each moment a band of the frieze with its play buttons.
+   COLOUR and TYPE: clay #d9824a, ink #1b120c, bone #f4e3c8; Marcellus titles, Alegreya Sans body.
+   LAYOUT: title, meander, then the frieze rows; music as two wide bands at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#d9824a,#17100b);--ink:light-dark(#1b120c,#e7935a);--soft:light-dark(#3b2414,#c98a5e);--panel:light-dark(#e49a64,#21160f);--line:light-dark(#1b120c,#e7935a);--btn:light-dark(#1b120c,#e7935a);--btnink:light-dark(#f4e3c8,#17100b);--pick:light-dark(#f4e3c8,#3a2416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Marcellus,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 clamp(24px,3vw,30px)/1.1 Marcellus,Georgia,serif;margin:0 0 6px}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.meander{height:22px;margin:22px 0 6px;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 2h44M0 20h44M4 20V6h18v10h-9v-6h4' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 2h44M0 20h44M4 20V6h18v10h-9v-6h4' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x}
+.rows{border-top:2.4px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:10px 24px;align-items:center;padding:16px 0;border-bottom:1.2px solid var(--line)}
+.row b{font:400 21px/1.2 Marcellus,Georgia,serif;display:block}
+.row small{color:var(--soft);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:0;border:1.6px solid var(--btn);border-radius:999px;overflow:hidden}
+.opt button{font:500 15px/1 'Alegreya Sans',sans-serif;min-height:44px;padding:0 16px;border:0;cursor:pointer;background:var(--btn);color:var(--btnink);display:inline-flex;align-items:center;gap:8px}
+.opt button:disabled{background:transparent;color:var(--soft);cursor:default;opacity:.7}
+.opt button.playing{filter:brightness(1.35)}
+.opt label{display:inline-flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;font-size:14px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--btn);margin:0}
+.opt:has(input:checked){background:var(--pick)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--btnink);outline-offset:2px}
+.tri{width:0;height:0;border-left:9px solid currentColor;border-block:6px solid transparent}
+.music{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.track{background:var(--panel);border:1.6px solid var(--line);border-radius:6px;padding:16px 18px}
+.track b{font:400 21px/1.2 Marcellus,Georgia,serif}
+.track p{margin:4px 0 12px;color:var(--soft);font-size:15px}
+audio{width:100%}
+.none{color:var(--soft);font-size:15px;font-style:italic}
+.picks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.picks button{font:700 16px/1 'Alegreya Sans',sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);cursor:pointer}
+#pk{font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:24px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.opt button.playing{filter:none}}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Mythologica sound board</h1>
+<p class="lead">Ten combat moments. Play today's sound next to two new versions, then tick the one you like for each moment. Send the picks back with the button at the bottom, or just tell me in chat.</p>
+<div class="meander" aria-hidden="true"></div>
+<div class="rows" id="rows"></div>
+<div class="picks"><button id="cp">Copy my picks</button><span id="pk" aria-live="polite"></span></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="meander" aria-hidden="true"></div>
+<h2>Greek realm music, first sketches</h2>
+<p class="lead">One minute each. The finished tracks will loop for two to three minutes.</p>
+<div class="music" id="music"></div>
+<p class="note">New versions made with ElevenLabs from a written description. "Today" is the game's current sound, which the browser builds from beeps and hiss. New effects are set to the same loudness so they are easy to compare; final volumes get balanced in the game.</p>
+</div></section>
+<script>
+{
+const M=[
+ ['draw','Draw a card','Soft card flick',null],
+ ['summon','Army member enters the field','Weighty landing thud','thud'],
+ ['spell','Cast a trick or spell','Magic whoosh with a shimmer',null],
+ ['attack','Attack (army member lunges)','Weapon swing whoosh','swing'],
+ ['hit','Hit an army member','Impact, weapon on armour','hit'],
+ ['hurt','You lose life','Deep painful thump','hurt'],
+ ['block','Blocked (no damage)','Shield clang',null],
+ ['die','Army member dies','Crack and crumble','crack'],
+ ['heal','Heal','Warm soft swell',null],
+ ['turn','Your turn starts','Short bell or drum hit',null]];
+const MU=[['greek-map','Greek map','Lyre, aulos pipes, frame drum, sea wind. Calm travel, bright but uneasy.'],
+ ['greek-fight','Greek fight','Driving frame drums, urgent lyre, aulos melody. Tense and rhythmic.']];
+/* today's game sounds, copied from tooling/sfx.js */
+let ctx=null,master=null,nb=null;
+function init(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();master=ctx.createGain();master.gain.value=.55;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+ nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function env(g,t,a,p,dec){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
+function tone(f,{type='sine',t=0,a=.005,dec=.3,vol=.3,f2=null}={}){const n=ctx.currentTime+t,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+a+dec);env(g,n,a,vol,dec);o.connect(g);g.connect(master);o.start(n);o.stop(n+a+dec+.05)}
+function noise({t=0,a=.005,dec=.2,vol=.3,type='lowpass',f=800,f2=null,q=1}={}){const n=ctx.currentTime+t,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;fl.type=type;fl.frequency.setValueAtTime(f,n);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+a+dec);fl.Q.value=q;env(g,n,a,vol,dec);s.connect(fl);fl.connect(g);g.connect(master);s.start(n,Math.random());s.stop(n+a+dec+.05)}
+const P={thud(){noise({f:260,dec:.18,vol:.5});tone(90,{f2:45,dec:.22,vol:.45})},
+ swing(){noise({type:'bandpass',f:600,f2:2400,a:.02,dec:.16,vol:.16,q:1.2})},
+ hit(){noise({f:1400,f2:200,dec:.25,vol:.55});tone(120,{type:'triangle',f2:50,dec:.25,vol:.4})},
+ hurt(){tone(160,{type:'sawtooth',f2:70,dec:.35,vol:.18});noise({f:500,dec:.3,vol:.25})},
+ crack(){noise({type:'highpass',f:2500,dec:.08,vol:.5});noise({t:.03,f:900,f2:200,dec:.35,vol:.4});tone(70,{t:.02,f2:40,dec:.3,vol:.3})}};
+let cur=null;
+function playSynth(n){try{init();if(!ctx)return;if(ctx.state!=='running')ctx.resume();P[n]()}catch(e){}}
+function playFile(src,btn){try{if(cur){cur.pause();cur.currentTime=0}const a=new Audio(src);cur=a;btn.classList.add('playing');a.onended=a.onpause=()=>btn.classList.remove('playing');a.play().catch(()=>btn.classList.remove('playing'))}catch(e){}}
+const tri='<span class="tri" aria-hidden="true"></span>';
+const opt=(id,k,label,enabled)=>`<span class="opt"><button data-id="${id}" data-k="${k}"${enabled?'':' disabled'}>${tri}${label}</button><label><input type="radio" name="p-${id}" value="${k}"${enabled?'':' disabled'}> pick</label></span>`;
+document.getElementById('rows').innerHTML=M.map(([id,name,want,today])=>`<div class="row"><div><b>${name}</b><small>Wanted: ${want.toLowerCase()}</small></div><div class="opts">${opt(id,'today',today?'Today':'Today: no sound',!!today)}${opt(id,'1','New A',false)}${opt(id,'2','New B',false)}</div></div>`).join('');
+document.getElementById('music').innerHTML=MU.map(([id,name,desc])=>`<div class="track" data-m="${id}"><b>${name}</b><p>${desc}</p><span class="none">Not made yet</span></div>`).join('');
+/* enable each new version once its file loads */
+document.querySelectorAll('button[data-k="1"],button[data-k="2"]').forEach(b=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>{b.disabled=false;b.nextElementSibling.querySelector('input').disabled=false};a.src=`board/${b.dataset.id}-${b.dataset.k}.wav`;
+ a.onerror=()=>{b.lastChild.textContent=(b.dataset.k=='1'?'New A':'New B')+': coming'}});
+document.querySelectorAll('.track').forEach(t=>{const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.onloadedmetadata=()=>{t.querySelector('.none')?.remove();t.appendChild(a)};a.src=`board/${t.dataset.m}-1.mp3`});
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.k=='today'){const s=M.find(m=>m[0]==b.dataset.id)[3];if(s)playSynth(s)}else playFile(`board/${b.dataset.id}-${b.dataset.k}.wav`,b)});
+function picks(){return M.map(([id,name])=>{const c=document.querySelector(`input[name="p-${id}"]:checked`);return `${name}: ${c?(c.value=='today'?'Today':c.value=='1'?'New A':'New B'):'no pick'}`}).join('\n')}
+document.getElementById('cp').addEventListener('click',async()=>{const t=document.getElementById('pk');try{await navigator.clipboard.writeText(picks());t.textContent='Copied. Paste it in chat.'}catch(e){t.textContent=picks().replace(/\n/g,' · ')}});
+}
+</script>
+</body></html>
