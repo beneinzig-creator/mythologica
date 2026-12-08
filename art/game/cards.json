@@ -2621,7 +2621,9 @@
 "dbomb": "oc",
 "dhelm": "ocs",
 "dmjol": "ocs",
-"dkeg": "ocs"
+"dkeg": "ocs",
+"maul": "ocs",
+"fgnt": "ou"
 },
 "hero": {
 "odin": {
@@ -3308,6 +3310,8 @@
 "dbomb": "A dwarf bomber charges out of the forge glow, a fizzing iron bomb in his arms and more strapped across his chest.",
 "dhelm": "A gold-chased dwarven war helm, engraved with runes, cooling on a black anvil.",
 "dmjol": "Mj\u00f6lnir fresh from the anvil: a great square hammer with a handle too short, already crackling with lightning.",
-"dkeg": "A rune-stamped oak keg bursts open, and sealed dwarven fire jets out of it."
+"dkeg": "A rune-stamped oak keg bursts open, and sealed dwarven fire jets out of it.",
+"maul": "One of Fenrir's brood comes out of the storm and drives a warrior and his shield into the frozen ground.",
+"fgnt": "A frost giant of Jotunheim, born of Ymir's sweat, batters down a fortress gate with an ice-crusted ram."
 }
 }
