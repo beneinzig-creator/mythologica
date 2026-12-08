@@ -2615,7 +2615,9 @@
 "ywatch": "tc",
 "ywind": "wls",
 "zerk": "u",
-"zeus": "rs"
+"zeus": "rs",
+"avlch": "ocs",
+"lwager": "ocs"
 },
 "hero": {
 "odin": {
@@ -3296,6 +3298,8 @@
 "ywatch": "A watcher at the gate: a stern gatekeeper demon of the underworld with a knife in each hand and the head of a ram, sitting before a closed door in the Duat.",
 "ywind": "The yellow wind: a whole landscape swallowed by a churning yellow sandstorm, a pagoda and pines just visible through it.",
 "zerk": "A frenzied warrior possessed by Ares, eyes wild, mouth open in a war cry, charging, while the war god's red shadow looms behind him in the smoke.",
-"zeus": "A white marble altar of Zeus on a mountain-top at night, offering smoke rising from it, a crackling bolt of lightning striking down onto the altar from a storm-black sky."
+"zeus": "A white marble altar of Zeus on a mountain-top at night, offering smoke rising from it, a crackling bolt of lightning striking down onto the altar from a storm-black sky.",
+"avlch": "An avalanche: the long winter breaking. A mountainside of snow and glacier ice thunders down on a runestone and a few spearmen at its foot.",
+"lwager": "Loki's wager: Loki bet his head with a dwarf smith and lost, but kept it on a technicality: the dwarf had won the head, not the neck."
 }
 }
