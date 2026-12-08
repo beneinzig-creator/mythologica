@@ -35,5 +35,15 @@ Started 2026-12-06 from the AI playtests and bot sims. Add to it as new data com
 | Act III elites | Thoth wins 25%. | curve sims |
 | Bosses | See the boss pass (memory: boss-curve-pass-2026-12). | |
 
+## 2b. Sandbox batches 1–2 (fight 3, 4 heroes; details in `playtest/FINDINGS.md` S1–S8)
+| Opponent | Record | Needs |
+|---|---|---|
+| Fenrir's Brood | 3–4, 1 stall | Fenrir (5 mana) never arrives despite the hint; pack snowballs to 10+ power; AI holds then alpha-strikes. |
+| The Jotnar | 3–4, 1 stall | Swingy by deck: burst wins, board decks never damage it. Rime-Witch flood; Ice Spear; no winter counter. |
+| The Dwarven Forge | 4–3 | Item theme never shows (AI plays no items); Smith/Anvil/Forge-Fire stack too high in long fights; hoards vs fast decks. |
+| Muspelheim | 5–3 | Scorched Earth unanswerable and its text is confusing; Flame Raider (2-mana 4/3 Charge) strong; self-burn theme missing. |
+| Hel's Legion | 4–3 | Draining heals past max life (likely bug); Grasp of the Grave + lasting damage; nail payoff never lands. |
+| Loki's Court | 7–1 | Still passive after the re-cost (hoards cards, rarely attacks); needs pressure or a finisher. |
+
 ## 3. Low printed life (the new floor lifts these)
 Floors: 6 life in Act I, 12 in Acts II and III. Printed life: Fenrir's Brood 6, the Jotnar 8, the Cicones 9, the Heavenly Host 9, Polyphemus 11, the Spider Cave 11, Lilith 7 (Act III elite).
