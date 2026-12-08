@@ -9,7 +9,7 @@ let counters: [(String, Int, (CGFloat, CGFloat, CGFloat))] = [   // name, highes
     ("winter", 3, (0.94, 0.92, 0.86)), ("nails", 8, (0.94, 0.92, 0.86)), ("venom", 5, (1.0, 0.95, 0.74)),
     ("guilt", 2, (0.96, 0.86, 0.60)), ("rage", 4, (0.96, 0.86, 0.60)), ("blood", 4, (0.97, 0.95, 0.89)),
     ("dawn", 6, (0.97, 0.95, 0.89)), ("tower", 9, (0.90, 0.72, 0.66)), ("ledger", 9, (0.90, 0.72, 0.66)),
-    ("heralds", 9, (0.90, 0.72, 0.66)), ("river", 9, (1.0, 0.95, 0.74)), ("souls", 9, (1.0, 0.95, 0.74))]
+    ("heralds", 9, (0.90, 0.72, 0.66)), ("river", 9, (1.0, 0.95, 0.74)), ("souls", 9, (1.0, 0.95, 0.74)), ("pups", 2, (0.94, 0.92, 0.86))]
 func load(_ p: String) -> CGImage {
     let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: p) as CFURL, nil)!
     return CGImageSourceCreateImageAtIndex(src, 0, nil)!

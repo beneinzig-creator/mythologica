@@ -6,9 +6,10 @@
 # dawn come) means no coin. A value with no coin image falls back to the plain number on a dark disc.
 out = out[:out.rindex("</script>")] + r"""
 /* ===== patch_trumpcounters: a counter coin on every trump with a live count ===== */
-const TRCN={rwall:'winter',corp:'nails',serk:'venom',bone:'guilt',bfury:'rage',xbab:'tower',hdead:'blood',xmast:'ledger',xpaim:'heralds',sobk:'river',anub:'souls',hitr:'dawn'};
+const TRCN={rwall:'winter',corp:'nails',serk:'venom',bone:'guilt',bfury:'rage',xbab:'tower',hdead:'blood',xmast:'ledger',xpaim:'heralds',sobk:'river',anub:'souls',hitr:'dawn',pgrow:'pups'};
 function trCount(c){try{if(typeof TRC=='undefined'||!TRCN[c.id]||!TRC[c.id]||!G)return null;const s=sideOf(c)||(G.e&&G.e.bf&&G.e.bf.includes(c)?G.e:null);if(!s)return null;
- const t=TRC[c.id](s,oppOf(s));if(!t)return null;const n=(t.match(/\d+/g)||[]).map(Number);if(!n.length)return null;
+ const t=TRC[c.id](s,oppOf(s));if(!t)return null;
+ if(c.id=='pgrow')return{k:'pups',v:/next turn/.test(t)?1:2,m:0,t};const n=(t.match(/\d+/g)||[]).map(Number);if(!n.length)return null;
  if(c.id=='hitr')return{k:'dawn',v:Math.max(0,n[0]-(n[1]||0)),m:0,t:t+' Turns until dawn: '+Math.max(0,n[0]-(n[1]||0))+'.'};
  const m=/(\d+) of (\d+)/.exec(t);return{k:TRCN[c.id],v:m?+m[1]:n[0],m:m?+m[2]:0,t}}catch(e){return null}}
 {const _cd=card;card=function(c){let h=_cd.apply(this,arguments);try{if(c&&TRCN[c.id]){const x=trCount(c);if(x){const i=h.indexOf('<div class="ar');const j=i<0?-1:h.indexOf('>',i);
