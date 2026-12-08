@@ -1,0 +1,98 @@
+{
+ "out": "board",
+ "note": "Batch 1 sound board: 10 combat moments x 2 versions, plus Greek map and fight music samples.",
+ "items": [
+  {
+   "id": "draw",
+   "kind": "sfx",
+   "seconds": 0.6,
+   "variants": 2,
+   "influence": 0.6,
+   "prompt": "A single playing card flicked off the top of a deck, soft crisp paper flick, close and dry, no reverb"
+  },
+  {
+   "id": "summon",
+   "kind": "sfx",
+   "seconds": 1.0,
+   "variants": 2,
+   "influence": 0.5,
+   "prompt": "A heavy armoured warrior lands on stone ground, weighty thud with a small clink of bronze armour and dust"
+  },
+  {
+   "id": "spell",
+   "kind": "sfx",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.5,
+   "prompt": "Ancient magic spell cast, a quick airy whoosh rising into a bright glittering shimmer, fantasy game sound effect"
+  },
+  {
+   "id": "attack",
+   "kind": "sfx",
+   "seconds": 0.6,
+   "variants": 2,
+   "influence": 0.6,
+   "prompt": "Fast sword swing whoosh through the air, single swipe, sharp and short"
+  },
+  {
+   "id": "hit",
+   "kind": "sfx",
+   "seconds": 0.7,
+   "variants": 2,
+   "influence": 0.6,
+   "prompt": "Bronze sword striking a bronze shield and armour, hard metallic impact with a short ring, punchy game hit"
+  },
+  {
+   "id": "hurt",
+   "kind": "sfx",
+   "seconds": 1.0,
+   "variants": 2,
+   "influence": 0.5,
+   "prompt": "Deep painful body blow, low heavy thump with a muffled grunt of pain, cinematic impact"
+  },
+  {
+   "id": "block",
+   "kind": "sfx",
+   "seconds": 0.8,
+   "variants": 2,
+   "influence": 0.6,
+   "prompt": "A blow glances off a raised round bronze shield, loud shield clang with a short metallic ring, no damage"
+  },
+  {
+   "id": "die",
+   "kind": "sfx",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.5,
+   "prompt": "A clay and stone statue warrior cracks and crumbles to rubble, sharp crack then falling pebbles and dust"
+  },
+  {
+   "id": "heal",
+   "kind": "sfx",
+   "seconds": 1.5,
+   "variants": 2,
+   "influence": 0.5,
+   "prompt": "Gentle warm healing magic, soft rising swell of light chimes and a warm glow, calm and soothing, fantasy game"
+  },
+  {
+   "id": "turn",
+   "kind": "sfx",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.75,
+   "prompt": "Loud close-up hit on a large deep frame drum, one strong boom, followed by a bright bronze bell ding ringing out. Clear, punchy, game UI cue"
+  },
+  {
+   "id": "greek-map",
+   "kind": "music",
+   "seconds": 60,
+   "prompt": "Instrumental ancient Greek travel music for a fantasy game map screen. Solo lyre melody over soft aulos pipe drones and a light frame drum, distant sea wind. Calm, bright but uneasy, sense of a long voyage at sea. Loopable, no vocals, no modern instruments."
+  },
+  {
+   "id": "greek-fight",
+   "kind": "music",
+   "seconds": 60,
+   "prompt": "Instrumental ancient Greek battle music for a card game fight. Driving frame drums and hand percussion in a steady rhythm, urgent lyre ostinato, aulos pipe melody, low bronze hits. Tense and rhythmic, heroic but dangerous. Loopable, no vocals, no modern instruments, no electric guitars."
+  }
+ ]
+}

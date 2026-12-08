@@ -1,0 +1,952 @@
+{
+ "music/greek-map-1.mp3": {
+  "prompt": "Instrumental music for a dark, hand-painted mythology card game. Map screen music for travelling between islands. Inspired by Odysseus's ten years at sea: open water, strange islands, the long way home. Played by a small live ensemble of lyre and kithara, aulos (buzzy double reed pipes), frame drum, small bronze cymbals and a low drone in a real room: warm, slightly rough, human. Built on the Dorian and Phrygian modes over a drone. Solo lyre over an aulos drone, soft frame drum, distant sea wind and waves. Calm, bright but uneasy, free and unhurried. A wandering lyre melody, a darker middle as land comes into view, then back to open sea. No sung words, no modern drum kit, no synths, no electric guitar, no trailer booms or risers. Ends where it began so it loops cleanly.",
+  "seconds": 150,
+  "kind": "music"
+ },
+ "music/greek-fight-1.mp3": {
+  "prompt": "Instrumental music for a dark, hand-painted mythology card game. Battle music for a card game fight. Inspired by Odysseus's crew fighting on a beach beside their black ships. Played by a small live ensemble of lyre and kithara, aulos (buzzy double reed pipes), frame drum, small bronze cymbals and a low drone in a real room: warm, slightly rough, human. Built on the Dorian and Phrygian modes over a drone. Frame drums driving in an uneven 7/8 dance rhythm, an urgent lyre ostinato, an aulos melody, small bronze cymbal hits. Tense, heroic but dangerous, about 120 beats a minute. A steady build, a short drums-only break, then the melody returns. No sung words, no modern drum kit, no synths, no electric guitar, no trailer booms or risers. Ends where it began so it loops cleanly.",
+  "seconds": 150,
+  "kind": "music"
+ },
+ "music/greek-won-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for winning a fight in a mythology card game. Played on lyre and kithara, aulos (buzzy double reed pipes), frame drum, small bronze cymbals and a low drone. A short cry of relief after winning a fight: the lyre plays four rising notes over one frame drum hit, then rings out brightly. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "foe/lotus/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre and kithara, aulos (buzzy double reed pipes), frame drum, small bronze cymbals and a low drone. The drowsy island of the Lotus-Eaters: a slow, sleepy lyre phrase that sags downward in pitch over a hazy aulos drone, like falling asleep. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4.5,
+  "kind": "music"
+ },
+ "foe/lotus/idle-1.mp3": {
+  "prompt": "Soft contented sighs and slow sleepy breathing that a crowd of drowsy lotus-eating islanders lying in tall plants would make when calm and dozing, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/lotus/idle-2.mp3": {
+  "prompt": "Soft contented sighs and slow sleepy breathing that a crowd of drowsy lotus-eating islanders lying in tall plants would make when calm and dozing, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/lotus/angry-1.mp3": {
+  "prompt": "Groggy, irritated human grunts and a sleepy grumbling 'hmph' through the nose that drowsy lotus-eating islanders would make when annoyed at being woken, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/lotus/angry-2.mp3": {
+  "prompt": "Groggy, irritated human grunts and a sleepy grumbling 'hmph' through the nose that drowsy lotus-eating islanders would make when annoyed at being woken, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/lotus/rage-1.mp3": {
+  "prompt": "Loud, cranky human groans of being rudely woken, and bare feet stamping on soft sand that a crowd of drowsy lotus-eating islanders would make when furious, shaken fully awake, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/happy-1.mp3": {
+  "prompt": "Lazy, contented low hums and a soft, dreamy giggle-like breath that drowsy lotus-eating islanders would make when pleased and blissful, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/happy-2.mp3": {
+  "prompt": "Lazy, contented low hums and a soft, dreamy giggle-like breath that drowsy lotus-eating islanders would make when pleased and blissful, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/worry-1.mp3": {
+  "prompt": "Uneasy murmuring sighs and restless rustling that drowsy lotus-eating islanders would make when worried and restless, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/sad-1.mp3": {
+  "prompt": "Soft, sleepy whimpering sighs that fade away that drowsy lotus-eating islanders would make when sad and defeated, about 1 second. Only the natural sounds of the creature or the things around it. No words, no speech, no singing of lyrics, no modern monster-movie roar, no music, no electronic sounds.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/lotus/dead-1.mp3": {
+  "prompt": "Bodies slumping softly into sand among lotus plants, a last long sleepy exhale, heavy blossoms rustling and falling still. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/lotus/rule-1.mp3": {
+  "prompt": "A soldier falling asleep: a long drowsy yawn-like exhale and a soft thud of a body and bronze armour settling into sand. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/rule-2.mp3": {
+  "prompt": "A soldier falling asleep: a long drowsy yawn-like exhale and a soft thud of a body and bronze armour settling into sand. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/lotus/big-1.mp3": {
+  "prompt": "Memory fading away: a soft, slow sigh of wind through tall lotus plants with a faint glassy shimmer dissolving into silence. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/poly/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre and kithara, aulos (buzzy double reed pipes), frame drum, small bronze cymbals and a low drone. The cave of the Cyclops: one huge frame drum hit, a boulder grinding, then a heavy, slow, lumbering motif on low aulos and drum in a cave echo. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4.5,
+  "kind": "music"
+ },
+ "foe/poly/idle-1.mp3": {
+  "prompt": "Slow, heavy, rumbling breathing echoing in the cave that a giant one-eyed cyclops in a rock cave would make when calm and watchful, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.5,
+  "kind": "sfx"
+ },
+ "foe/poly/idle-2.mp3": {
+  "prompt": "Slow, heavy, rumbling breathing echoing in the cave that a giant one-eyed cyclops in a rock cave would make when calm and watchful, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.5,
+  "kind": "sfx"
+ },
+ "foe/poly/angry-1.mp3": {
+  "prompt": "A deep, annoyed giant's grunt and a huff of breath that a giant one-eyed cyclops would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/poly/angry-2.mp3": {
+  "prompt": "A deep, annoyed giant's grunt and a huff of breath that a giant one-eyed cyclops would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/poly/rage-1.mp3": {
+  "prompt": "A furious, wordless bellow that shakes the cave, pebbles falling that a giant one-eyed cyclops in a rock cave would make when in a towering rage, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/poly/happy-1.mp3": {
+  "prompt": "Deep, booming, rumbling grunts like a giant's chuckle that a giant one-eyed cyclops would make when gleeful after crushing a sailor, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/poly/happy-2.mp3": {
+  "prompt": "Deep, booming, rumbling grunts like a giant's chuckle that a giant one-eyed cyclops would make when gleeful after crushing a sailor, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/poly/worry-1.mp3": {
+  "prompt": "An uneasy low groan and nervous heavy breathing that a giant one-eyed cyclops would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/poly/sad-1.mp3": {
+  "prompt": "A huge, pained, wordless moan that a giant one-eyed cyclops would make when hurt and losing, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/poly/dead-1.mp3": {
+  "prompt": "A blinded giant's last wordless roar fading into a huge body crashing onto a rock floor, the cave shaking. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/poly/rule-1.mp3": {
+  "prompt": "A colossal boulder grinding against a cave mouth and settling with a deep thud, blocking the way. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/poly/rule-2.mp3": {
+  "prompt": "A colossal boulder grinding against a cave mouth and settling with a deep thud, blocking the way. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/poly/big-1.mp3": {
+  "prompt": "A colossal boulder rolled aside from a cave mouth, stone scraping on stone, sheep bleating as the giant steps out. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "hero/ody/summon-1.mp3": {
+  "prompt": "One single playing card snapped down onto a felt table, together with one firm leather sandal stamp on packed earth. One event, no rustling, no shuffling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "hero/ody/summon-2.mp3": {
+  "prompt": "One single playing card snapped down onto a felt table, together with one firm leather sandal stamp on packed earth. One event, no rustling, no shuffling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "hero/ody/summon-3.mp3": {
+  "prompt": "A bronze-armoured Greek soldier landing on limestone, a weighty footfall with the clank of a round bronze shield rim. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "hero/ody/attack-1.mp3": {
+  "prompt": "A long wooden spear shaft swung fast through the air: one sharp, deep woody whoosh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "hero/ody/attack-2.mp3": {
+  "prompt": "A long wooden spear shaft swung fast through the air: one sharp, deep woody whoosh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "hero/ody/hit-1.mp3": {
+  "prompt": "A wooden spear butt thudding hard into an ox-hide covered wooden shield: punchy, deep, woody, no ring. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "hero/ody/hit-2.mp3": {
+  "prompt": "A wooden spear butt thudding hard into an ox-hide covered wooden shield: punchy, deep, woody, no ring. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "hero/ody/hit-3.mp3": {
+  "prompt": "A bronze spear point striking a bronze shield, hard metallic impact with a short ring. Made with bronze, ox-hide, oak wood, limestone, rope. Sound effect for a dark mythology card game: real acoustic sources only, one close dry event, starts instantly, clean ending. No music, no speech, no electronic or cartoon sounds.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "hero/ody/spell-1.mp3": {
+  "prompt": "A clever trick: a quick flutter of a card fanned between fingers, then a soft breathy swirl of air. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.9,
+  "kind": "sfx"
+ },
+ "hero/ody/spell-2.mp3": {
+  "prompt": "A clever trick: a quick flutter of a card fanned between fingers, then a soft breathy swirl of air. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.9,
+  "kind": "sfx"
+ },
+ "hero/ody/turn-1.mp3": {
+  "prompt": "Two firm knocks of knuckles on a thick oak table, clear, warm and close, like a player saying 'my turn'. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "hero/ody/phalanx-1.mp3": {
+  "prompt": "Three heavy ox-hide and wood shields pressed edge to edge in a row: three quick, deep, woody knocks, tight and dry. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.9,
+  "kind": "sfx"
+ },
+ "hero/ody/legend-1.mp3": {
+  "prompt": "A slow warm upward strum across all the gut strings of a wooden lyre, swelling and glowing, then a soft low wooden knock. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "sfx/draw-1.mp3": {
+  "prompt": "A single playing card flicked off the top of a deck and slid across felt: a crisp paper snap and a soft swish. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/draw-2.mp3": {
+  "prompt": "A single playing card flicked off the top of a deck and slid across felt: a crisp paper snap and a soft swish. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/summon-1.mp3": {
+  "prompt": "A thick playing card slapped face down onto a felt-covered wooden table: one firm, soft, low thump with a papery edge. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "sfx/summon-2.mp3": {
+  "prompt": "A thick playing card slapped face down onto a felt-covered wooden table: one firm, soft, low thump with a papery edge. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "sfx/attack-1.mp3": {
+  "prompt": "A fast whoosh of a heavy cloth cloak swung through the air, airy and quick. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/attack-2.mp3": {
+  "prompt": "A fast whoosh of a heavy cloth cloak swung through the air, airy and quick. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/hit-1.mp3": {
+  "prompt": "A punchy soft impact, a fist striking a stuffed leather bag: deep, short and meaty. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/hit-2.mp3": {
+  "prompt": "A punchy soft impact, a fist striking a stuffed leather bag: deep, short and meaty. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/hurt-1.mp3": {
+  "prompt": "A deep heavy body blow, a padded wooden mallet striking a thick leather sack: low, round, rumbling thump. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "sfx/hurt-2.mp3": {
+  "prompt": "A deep heavy body blow, a padded wooden mallet striking a thick leather sack: low, round, rumbling thump. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "sfx/die-1.mp3": {
+  "prompt": "A thick card being torn in half, then crumpling paper and a faint puff of dust. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "sfx/die-2.mp3": {
+  "prompt": "A thick card being torn in half, then crumpling paper and a faint puff of dust. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "sfx/smoke-1.mp3": {
+  "prompt": "A clear soft puff of breath blown through lips, then a short dusty whisper. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "sfx/smoke-2.mp3": {
+  "prompt": "A clear soft puff of breath blown through lips, then a short dusty whisper. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.7,
+  "kind": "sfx"
+ },
+ "sfx/chime-1.mp3": {
+  "prompt": "A warm soft upward pluck of a single gut string, gentle and round, quickly fading. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "sfx/chime-2.mp3": {
+  "prompt": "A warm soft upward pluck of a single gut string, gentle and round, quickly fading. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "sfx/coin-1.mp3": {
+  "prompt": "A small clay token placed onto a wooden board: a crisp light wooden tick. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/coin-2.mp3": {
+  "prompt": "A small clay token placed onto a wooden board: a crisp light wooden tick. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/click-1.mp3": {
+  "prompt": "A tiny crisp tap of a fingertip on thick card stock. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/click-2.mp3": {
+  "prompt": "A tiny crisp tap of a fingertip on thick card stock. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "hero/ody/turn-2.mp3": {
+  "prompt": "Two firm knocks of knuckles on a thick oak table, clear, warm and close, like a player saying 'my turn'. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.6,
+  "kind": "sfx"
+ },
+ "hero/ody/phalanx-2.mp3": {
+  "prompt": "Three heavy ox-hide and wood shields pressed edge to edge in a row: three quick, deep, woody knocks, tight and dry. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.9,
+  "kind": "sfx"
+ },
+ "hero/ody/legend-2.mp3": {
+  "prompt": "A slow warm upward strum across all the gut strings of a wooden lyre, swelling and glowing, then a soft low wooden knock. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "music/foe-lotus-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Lotus-Eaters, dreamy islanders who make sailors forget home. Lead instrument: a solo wooden flute, soft and breathy, playing a slow, catchy, sleepy lullaby melody that drifts downward, like eyes slowly closing, repeated with small variations. Accompanied only by a gently plucked lyre and a quiet low hum of a drone. Hazy, sweet, drowsy and slightly unsettling, in a slow lilting 3/4. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-lotus-2.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Lotus-Eaters, dreamy islanders who make sailors forget home. Lead instrument: a solo wooden flute, soft and breathy, playing a slow, catchy, sleepy lullaby melody that drifts downward, like eyes slowly closing, repeated with small variations. Accompanied only by a gently plucked lyre and a quiet low hum of a drone. Hazy, sweet, drowsy and slightly unsettling, in a slow lilting 3/4. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-poly-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Polyphemus, the giant one-eyed Cyclops in his cave. Lead instrument: deep hand drums and a big frame drum, played by hand, playing a heavy, slow, stomping groove, like a giant's footsteps, with a simple memorable rhythm pattern. Accompanied only by a low droning reed pipe holding two dark notes, and a few hollow wooden knocks echoing in a cave. Lumbering, primitive, menacing but not loud, mostly rhythm with very little melody. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-poly-2.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Polyphemus, the giant one-eyed Cyclops in his cave. Lead instrument: deep hand drums and a big frame drum, played by hand, playing a heavy, slow, stomping groove, like a giant's footsteps, with a simple memorable rhythm pattern. Accompanied only by a low droning reed pipe holding two dark notes, and a few hollow wooden knocks echoing in a cave. Lumbering, primitive, menacing but not loud, mostly rhythm with very little melody. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/greek-lost-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for losing a fight in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. A short sad falling phrase on a solo wooden flute over one soft low drone note, fading away. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "foe/lotus/win-1.mp3": {
+  "prompt": "A lazy, drowsy, giggling laugh, slow and contented that a crowd of blissed-out lotus-eating islanders would make when they have won and lulled the sailors to sleep forever, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/lotus/win-2.mp3": {
+  "prompt": "A lazy, drowsy, giggling laugh, slow and contented that a crowd of blissed-out lotus-eating islanders would make when they have won and lulled the sailors to sleep forever, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/poly/win-1.mp3": {
+  "prompt": "A giant one-eyed Cyclops: a huge, deep, triumphant bellowing roar, then a booming chuckle echoing in a stone cave. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/poly/win-2.mp3": {
+  "prompt": "A giant one-eyed Cyclops: a huge, deep, triumphant bellowing roar, then a booming chuckle echoing in a stone cave. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/sirens/idle-1.mp3": {
+  "prompt": "A soft, wordless, beautiful female humming, distant over waves that the Sirens, bird-women on a sea rock would make when calm and luring, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/sirens/idle-2.mp3": {
+  "prompt": "A soft, wordless, beautiful female humming, distant over waves that the Sirens, bird-women on a sea rock would make when calm and luring, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/sirens/angry-1.mp3": {
+  "prompt": "A sharp, wordless female hiss and a shrill bird-like cry that the Sirens, bird-women on a sea rock would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/sirens/angry-2.mp3": {
+  "prompt": "A sharp, wordless female hiss and a shrill bird-like cry that the Sirens, bird-women on a sea rock would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/sirens/rage-1.mp3": {
+  "prompt": "A piercing, sour, wordless female shriek mixed with harsh seabird screeches that the Sirens, bird-women on a sea rock would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/happy-1.mp3": {
+  "prompt": "A sweet, wordless rising female 'ooh' of delight, like a lure that the Sirens, bird-women on a sea rock would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/happy-2.mp3": {
+  "prompt": "A sweet, wordless rising female 'ooh' of delight, like a lure that the Sirens, bird-women on a sea rock would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/worry-1.mp3": {
+  "prompt": "A wavering, uneasy wordless female hum that goes off-key that the Sirens, bird-women on a sea rock would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/sad-1.mp3": {
+  "prompt": "A falling, sorrowful wordless female sigh fading into the waves that the Sirens, bird-women on a sea rock would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/sirens/dead-1.mp3": {
+  "prompt": "A beautiful wordless female voice cut off mid-note, then a splash as bodies fall into the sea. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/sirens/rule-1.mp3": {
+  "prompt": "A soft wordless female voice swelling louder and closer, luring a sailor. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/rule-2.mp3": {
+  "prompt": "A soft wordless female voice swelling louder and closer, luring a sailor. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/big-1.mp3": {
+  "prompt": "A wordless female song stopping abruptly with a sharp gasp, then only waves. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/sirens/win-1.mp3": {
+  "prompt": "A cold, wordless, triumphant female laugh over crashing waves that the Sirens would make when they have won and drowned the sailors, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/sirens/win-2.mp3": {
+  "prompt": "A cold, wordless, triumphant female laugh over crashing waves that the Sirens would make when they have won and drowned the sailors, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/sirens/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. The Sirens: three rising harp notes that pull you in, then one sweet, wordless held female note over the sea. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "foe/shades/idle-1.mp3": {
+  "prompt": "Many faint, hollow, breathy ghostly whispers with no words that the shades of the dead in Hades, a crowd of ghosts would make when drifting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/shades/idle-2.mp3": {
+  "prompt": "Many faint, hollow, breathy ghostly whispers with no words that the shades of the dead in Hades, a crowd of ghosts would make when drifting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/shades/angry-1.mp3": {
+  "prompt": "A hollow, cold, ghostly moan rising sharply, with no words that the shades of the dead in Hades, a crowd of ghosts would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/shades/angry-2.mp3": {
+  "prompt": "A hollow, cold, ghostly moan rising sharply, with no words that the shades of the dead in Hades, a crowd of ghosts would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/shades/rage-1.mp3": {
+  "prompt": "A rushing wail of many ghostly voices with no words, like cold wind in a cave that the shades of the dead in Hades, a crowd of ghosts would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/shades/happy-1.mp3": {
+  "prompt": "A hollow, echoing ghostly chuckle, soft and breathy, no words that the shades of the dead in Hades, a crowd of ghosts would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/shades/happy-2.mp3": {
+  "prompt": "A hollow, echoing ghostly chuckle, soft and breathy, no words that the shades of the dead in Hades, a crowd of ghosts would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/shades/worry-1.mp3": {
+  "prompt": "Anxious, overlapping ghostly murmurs with no words, quickening that the shades of the dead in Hades, a crowd of ghosts would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/shades/sad-1.mp3": {
+  "prompt": "A long, hollow ghostly sigh fading into echo, no words that the shades of the dead in Hades, a crowd of ghosts would make when sad and fading, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/shades/dead-1.mp3": {
+  "prompt": "Ghostly whispers sucked away into silence, a last cold breath echoing in a cave. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/shades/rule-1.mp3": {
+  "prompt": "A single heavy drip into a pool of thick liquid, then a slow wet slurp. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/shades/rule-2.mp3": {
+  "prompt": "A single heavy drip into a pool of thick liquid, then a slow wet slurp. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/shades/big-1.mp3": {
+  "prompt": "Faint whispers swelling into a cold, hollow, wordless ghostly chorus echoing in a cave. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.8,
+  "kind": "sfx"
+ },
+ "foe/shades/win-1.mp3": {
+  "prompt": "A hollow, echoing, wordless ghostly laugh of many voices that the shades of the dead would make when they have won and dragged the living down, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/shades/win-2.mp3": {
+  "prompt": "A hollow, echoing, wordless ghostly laugh of many voices that the shades of the dead would make when they have won and dragged the living down, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, metal.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/shades/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. The Shades of Hades: one cold, breathy low aulos note in a cave echo, a slow falling phrase, then silence. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "sfx/card-1.mp3": {
+  "prompt": "One single playing card placed down firmly on a felt table: one crisp, clean, soft snap, only one card. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/card-2.mp3": {
+  "prompt": "One single playing card placed down firmly on a felt table: one crisp, clean, soft snap, only one card. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.5,
+  "kind": "sfx"
+ },
+ "sfx/cards-1.mp3": {
+  "prompt": "A quick riffle of a small stack of playing cards, a short shuffle. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "sfx/cards-2.mp3": {
+  "prompt": "A quick riffle of a small stack of playing cards, a short shuffle. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "music/foe-sirens-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Sirens, bird-women singing on a rock in the sea. Lead instrument: a solo harp, playing a beautiful, catchy, slowly rising melody that keeps circling back, alluring and a little sinister. Accompanied only by soft sea-wave-like brushed frame drum and a quiet low drone. Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-sirens-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Sirens, bird-women singing on a rock in the sea: a quieter companion piece for the background. Lead instrument: a solo harp, playing a sparser, slower variation of the same melody, mostly long held notes and silence. Accompanied only by only a soft drone. Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath, even calmer and more distant. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "music/foe-shades-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Shades of the dead in Hades. Lead instrument: a breathy, low wooden aulos pipe, playing a slow, haunting, simple melody of a few notes with long pauses, cold and memorable. Accompanied only by a very quiet low drone and a slow, faint heartbeat-like frame drum. Bleak, hollow, still, the dark underworld, very sparse. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-shades-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Shades of the dead in Hades: a quieter companion piece for the background. Lead instrument: a breathy, low wooden aulos pipe, playing a sparser, slower variation of the same melody, mostly long held notes and silence. Accompanied only by only a soft drone. Bleak, hollow, still, the dark underworld, very sparse, even calmer and more distant. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "sfx/reveal-1.mp3": {
+  "prompt": "An opponent dramatically flips one card face up and slaps it onto a felt table: a quick airy swish, a crisp card snap and a deep soft thump, with a low warm breath of air after. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "sfx/reveal-2.mp3": {
+  "prompt": "An opponent dramatically flips one card face up and slaps it onto a felt table: a quick airy swish, a crisp card snap and a deep soft thump, with a low warm breath of air after. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/idle-1.mp3": {
+  "prompt": "A relaxed, friendly crowd murmur and a soft amused male hum, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when calm and welcoming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/idle-2.mp3": {
+  "prompt": "A relaxed, friendly crowd murmur and a soft amused male hum, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when calm and welcoming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/angry-1.mp3": {
+  "prompt": "A sharp, offended male scoff, a disapproving tut and grumble, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when annoyed, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/angry-2.mp3": {
+  "prompt": "A sharp, offended male scoff, a disapproving tut and grumble, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when annoyed, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/rage-1.mp3": {
+  "prompt": "An indignant crowd booing and jeering, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/happy-1.mp3": {
+  "prompt": "A warm, hearty male laugh and a few people clapping that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/happy-2.mp3": {
+  "prompt": "A warm, hearty male laugh and a few people clapping that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/worry-1.mp3": {
+  "prompt": "An uneasy crowd murmur and a nervous male throat-clear, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/sad-1.mp3": {
+  "prompt": "A disappointed crowd groan fading out, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/win-1.mp3": {
+  "prompt": "A cheering crowd and applause with a proud, jolly male laugh, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when they have won the games, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/win-2.mp3": {
+  "prompt": "A cheering crowd and applause with a proud, jolly male laugh, no words that the Phaeacians, a cheerful, civilized seafaring people who love games and feasts would make when they have won the games, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/dead-1.mp3": {
+  "prompt": "A crowd gasping in dismay, then a wooden oar dropping on a deck and soft waves. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/rule-1.mp3": {
+  "prompt": "A short burst of crowd cheering and clapping, as at a sports contest. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/rule-2.mp3": {
+  "prompt": "A short burst of crowd cheering and clapping, as at a sports contest. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/big-1.mp3": {
+  "prompt": "A crowd politely applauding a guest, then a small wrapped gift set down on a wooden table. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/phaeacians/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. The Phaeacians: a bright, welcoming lyre flourish and a festive double-pipe phrase, like a feast beginning by the sea. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "foe/cicones/idle-1.mp3": {
+  "prompt": "A low, watchful warrior grunt and a slow breath, no words that the Cicones, fierce Thracian warriors defending their town would make when calm and watchful, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cicones/idle-2.mp3": {
+  "prompt": "A low, watchful warrior grunt and a slow breath, no words that the Cicones, fierce Thracian warriors defending their town would make when calm and watchful, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cicones/angry-1.mp3": {
+  "prompt": "A gruff, aggressive male snarl and growl, no words that the Cicones, fierce Thracian warriors defending their town would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/cicones/angry-2.mp3": {
+  "prompt": "A gruff, aggressive male snarl and growl, no words that the Cicones, fierce Thracian warriors defending their town would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/cicones/rage-1.mp3": {
+  "prompt": "A full-throated male battle yell, raw and furious, no words that the Cicones, fierce Thracian warriors defending their town would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/happy-1.mp3": {
+  "prompt": "A rough, satisfied male chuckle, no words that the Cicones, fierce Thracian warriors defending their town would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/happy-2.mp3": {
+  "prompt": "A rough, satisfied male chuckle, no words that the Cicones, fierce Thracian warriors defending their town would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/worry-1.mp3": {
+  "prompt": "A clearly audible, tense male grunt followed by two quick, nervous breaths, close to the microphone, no words that the Cicones, fierce Thracian warriors defending their town would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/sad-1.mp3": {
+  "prompt": "A heavy, defeated male groan, no words that the Cicones, fierce Thracian warriors defending their town would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cicones/win-1.mp3": {
+  "prompt": "A group of warriors roaring in triumph, with a hearty male laugh, no words that the Cicones, fierce Thracian warriors defending their town would make when they have won and driven off the invaders, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/cicones/win-2.mp3": {
+  "prompt": "A group of warriors roaring in triumph, with a hearty male laugh, no words that the Cicones, fierce Thracian warriors defending their town would make when they have won and driven off the invaders, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/cicones/dead-1.mp3": {
+  "prompt": "A warrior's last grunt and a body falling onto sand, then a wooden shield dropping. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/cicones/rule-1.mp3": {
+  "prompt": "A loud, sudden whoosh of fire bursting up through a pile of dry straw and grain, then roaring crackling flames. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/rule-2.mp3": {
+  "prompt": "A loud, sudden whoosh of fire bursting up through a pile of dry straw and grain, then roaring crackling flames. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cicones/big-1.mp3": {
+  "prompt": "A deep animal-horn war call at dawn, then many distant men shouting as they charge downhill. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/cicones/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. The Cicones: a pounding war drum and a deep horn call, aggressive and urgent. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-phaeacians-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Phaeacians, a joyful seafaring people holding athletic games and feasts. Lead instrument: a bright plucked lyre, playing a cheerful, bouncy, very catchy dance tune with a clear hook that repeats. Accompanied only by light hand claps and a playful double-pipe answering the lyre. Festive, sunny, sporty and friendly, a lively Greek folk dance, upbeat tempo. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-phaeacians-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Phaeacians: a quieter companion piece for the background. Lead instrument: a bright plucked lyre, playing a relaxed, slower variation of the same dance tune. Accompanied only by only soft hand claps. Sunny, warm and friendly, like an evening feast by the sea, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "music/foe-cicones-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Cicones, fierce Thracian warriors charging down at dawn. Lead instrument: pounding frame drums and a big low tom drum, playing a driving, aggressive rhythm with a short, fierce, memorable horn-like motif played on a low reed pipe. Accompanied only by stamping feet and a gritty low reed pipe. Martial, urgent, wild and relentless, fast tempo. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-cicones-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Cicones: a quieter companion piece for the background. Lead instrument: low frame drums, playing a sparse, tense, slower version of the same rhythm and motif. Accompanied only by only a distant low reed pipe. Tense, brooding, like warriors gathering in the hills before dawn. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "foe/circe/idle-1.mp3": {
+  "prompt": "A soft, amused female hum, low and sultry, no words that Circe, a beautiful, sly enchantress on her island would make when calm and scheming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/circe/idle-2.mp3": {
+  "prompt": "A soft, amused female hum, low and sultry, no words that Circe, a beautiful, sly enchantress on her island would make when calm and scheming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/circe/angry-1.mp3": {
+  "prompt": "A sharp, cold female hiss of displeasure, no words that Circe, a beautiful, sly enchantress on her island would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/circe/angry-2.mp3": {
+  "prompt": "A sharp, cold female hiss of displeasure, no words that Circe, a beautiful, sly enchantress on her island would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/circe/rage-1.mp3": {
+  "prompt": "A furious, venomous female snarl rising into a shriek, no words that Circe, a beautiful, sly enchantress on her island would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/circe/happy-1.mp3": {
+  "prompt": "A light, wicked, delighted female giggle, no words that Circe, a beautiful, sly enchantress on her island would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/circe/happy-2.mp3": {
+  "prompt": "A light, wicked, delighted female giggle, no words that Circe, a beautiful, sly enchantress on her island would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/circe/worry-1.mp3": {
+  "prompt": "A tense, uncertain female intake of breath and a doubtful hum, no words that Circe, a beautiful, sly enchantress on her island would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/circe/sad-1.mp3": {
+  "prompt": "A long, defeated female sigh, no words that Circe, a beautiful, sly enchantress on her island would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/circe/win-1.mp3": {
+  "prompt": "A rich, mocking, triumphant female laugh, with pigs grunting in the background that Circe, a beautiful, sly enchantress on her island would make when she has won and turned the men into swine, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/circe/win-2.mp3": {
+  "prompt": "A rich, mocking, triumphant female laugh, with pigs grunting in the background that Circe, a beautiful, sly enchantress on her island would make when she has won and turned the men into swine, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/circe/dead-1.mp3": {
+  "prompt": "A clay cup shattering on stone floor, a magical shimmer fading out, and a woman's last gasp. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/circe/rule-1.mp3": {
+  "prompt": "A soft magical shimmer like a breath of wind, then a pig grunting and oinking. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/circe/rule-2.mp3": {
+  "prompt": "A soft magical shimmer like a breath of wind, then a pig grunting and oinking. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/circe/big-1.mp3": {
+  "prompt": "A quiet magical whoosh and a sudden frozen silence, like time stopping. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/circe/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. Circe: a sly, seductive lyre phrase that bends out of tune, with a soft breathy female hum. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "foe/cattle/idle-1.mp3": {
+  "prompt": "A calm, low cow moo and a soft snort, no human voices that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when calm, grazing, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cattle/idle-2.mp3": {
+  "prompt": "A calm, low cow moo and a soft snort, no human voices that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when calm, grazing, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cattle/angry-1.mp3": {
+  "prompt": "A loud, aggressive bull snort and bellow that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/cattle/angry-2.mp3": {
+  "prompt": "A loud, aggressive bull snort and bellow that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/cattle/rage-1.mp3": {
+  "prompt": "A huge, furious bull roar with stamping hooves that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/happy-1.mp3": {
+  "prompt": "A contented, gentle cow moo and a pleased snort that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/happy-2.mp3": {
+  "prompt": "A contented, gentle cow moo and a pleased snort that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/worry-1.mp3": {
+  "prompt": "Nervous, restless cattle lowing and shuffling hooves that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/sad-1.mp3": {
+  "prompt": "A long, mournful, falling cow moo that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/cattle/win-1.mp3": {
+  "prompt": "A mighty, triumphant bull bellow, and a warm, deep rumble like the sun blazing that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when the sacred herd has won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/cattle/win-2.mp3": {
+  "prompt": "A mighty, triumphant bull bellow, and a warm, deep rumble like the sun blazing that the sacred cattle of the Sun god Helios, a herd of great golden cows and bulls would make when the sacred herd has won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/cattle/dead-1.mp3": {
+  "prompt": "A great bull collapsing onto earth with a heavy thud and a last low moan. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/cattle/rule-1.mp3": {
+  "prompt": "A sudden blast of scorching heat, a whoosh of fire and a sizzle. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/rule-2.mp3": {
+  "prompt": "A sudden blast of scorching heat, a whoosh of fire and a sizzle. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/cattle/big-1.mp3": {
+  "prompt": "A deep, angry roar of blazing fire from the sky, like the sun striking down. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/cattle/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. The Cattle of the Sun: a warm, bright, sacred rising phrase on reed pipes, like the sun cresting the hills, with a low cow horn. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-circe-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Circe, the enchantress who turns men into swine. Lead instrument: a plucked lyre with a slightly sinister, bending tone, playing a seductive, catchy, winding minor-key melody with a clear hook, playful and dangerous. Accompanied only by a soft breathy wordless female hum and light finger cymbal-free hand percussion. Seductive, mysterious, witchy and playful, medium slow tempo, a spell being woven. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-circe-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Circe: a quieter companion piece for the background. Lead instrument: a plucked lyre, playing a slower, softer variation of the same winding melody, still a clear tune. Accompanied only by only a faint breathy hum. Mysterious and hushed, like a quiet spell in a candle-lit hall. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "music/foe-cattle-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the sacred Cattle of the Sun god Helios, on a golden sunlit island. Lead instrument: a warm double reed pipe, playing a bright, majestic, catchy pastoral melody with a clear hook, sunlit but with a hint of warning. Accompanied only by a steady, heavy hoof-like frame drum and a warm low horn. Pastoral, sacred, golden and proud, steady medium tempo, a sense of a god watching. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-cattle-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Cattle of the Sun: a quieter companion piece for the background. Lead instrument: a warm double reed pipe, playing a gentler, slower variation of the same pastoral melody. Accompanied only by only a soft low horn. Calm, warm, a hot still afternoon in the sacred pasture. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
+  "seconds": 75,
+  "kind": "music"
+ }
+}

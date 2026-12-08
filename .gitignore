@@ -18,3 +18,10 @@ tooling/bal/bank_*.jsonl
 tooling/bal/bank3*.jsonl
 tooling/bal/bank3_log.txt
 tooling/bal/*.part
+
+# Sound board review files (generated, not shipped)
+tooling/sound/board/
+tooling/sound/rec/prof*/
+tooling/sound/rec/take*/
+tooling/sound/rec/*.log
+tooling/sound/board-embedded.html
