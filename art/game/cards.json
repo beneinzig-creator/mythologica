@@ -2615,7 +2615,13 @@
 "ywatch": "tc",
 "ywind": "wls",
 "zerk": "u",
-"zeus": "rs"
+"zeus": "rs",
+"avlch": "ocs",
+"lwager": "ocs",
+"dbomb": "oc",
+"dhelm": "ocs",
+"dmjol": "ocs",
+"dkeg": "ocs"
 },
 "hero": {
 "odin": {
@@ -3296,6 +3302,12 @@
 "ywatch": "A watcher at the gate: a stern gatekeeper demon of the underworld with a knife in each hand and the head of a ram, sitting before a closed door in the Duat.",
 "ywind": "The yellow wind: a whole landscape swallowed by a churning yellow sandstorm, a pagoda and pines just visible through it.",
 "zerk": "A frenzied warrior possessed by Ares, eyes wild, mouth open in a war cry, charging, while the war god's red shadow looms behind him in the smoke.",
-"zeus": "A white marble altar of Zeus on a mountain-top at night, offering smoke rising from it, a crackling bolt of lightning striking down onto the altar from a storm-black sky."
+"zeus": "A white marble altar of Zeus on a mountain-top at night, offering smoke rising from it, a crackling bolt of lightning striking down onto the altar from a storm-black sky.",
+"avlch": "An avalanche: the long winter breaking. A mountainside of snow and glacier ice thunders down on a runestone and a few spearmen at its foot.",
+"lwager": "Loki's wager: Loki bet his head with a dwarf smith and lost, but kept it on a technicality: the dwarf had won the head, not the neck.",
+"dbomb": "A dwarf bomber charges out of the forge glow, a fizzing iron bomb in his arms and more strapped across his chest.",
+"dhelm": "A gold-chased dwarven war helm, engraved with runes, cooling on a black anvil.",
+"dmjol": "Mj\u00f6lnir fresh from the anvil: a great square hammer with a handle too short, already crackling with lightning.",
+"dkeg": "A rune-stamped oak keg bursts open, and sealed dwarven fire jets out of it."
 }
 }
