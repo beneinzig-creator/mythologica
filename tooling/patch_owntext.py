@@ -28,9 +28,9 @@ OWNTX = {
  'bland': "Ward. At the start of each of your opponent's turns, they lose 1 life.",
  'corp': "Ward. At the start of each of your opponent's turns, each of their army members that has damage on it takes 1 more damage.",
  'ltax': 'Ward. The first spell your opponent casts each turn costs 1 more.',
- 'cup': ("Ward. At the start of your turn, if your opponent has no Swine, their strongest untapped army member that costs 3 or more "
+ 'cup': ("Ward. At the start of your turn, if your opponent has no Swine, their strongest untapped army member that costs 2 or more "
          "(not a token) is turned into a Swine (1/1). When the Swine dies, is offered or leaves play, the original returns to "
-         "its owner's hand and costs 1 less to play."),
+         "its owner's hand."),
  'gourd': 'Ward. The first spell your opponent casts each turn that targets one of your army members is swallowed: it does nothing.',
  'decree': 'Ward. The first army member that costs 2 or less your opponent plays each turn costs 1 more.',
  'sfire': 'Ward. Army members that block your army members take 1 damage first.',

@@ -1,0 +1,8 @@
+{
+ "id": "coin_blank",
+ "model": "gpt-image-2.5-sunburst",
+ "quality": "high",
+ "size": "1024x1024",
+ "edit_of": "art/icons/thoth/coin.png",
+ "prompt": "Repaint this exact coin, same metal, colour, wear, rim, lighting and hand-painted trading-card style, seen straight-on on a fully transparent background. Its face is now a smooth, flat, EMPTY field of worn metal across the whole centre, ready for a large number to be struck into it later. Remove the round hole, the skull and the painted wings: the disc is now solid gold, with no hole; a thin band of red and blue painted rays may stay right against the rim. No skull, no picture, no text, no letters, no numbers in the centre. Keep the coin perfectly round and filling the frame."
+}

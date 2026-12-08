@@ -6,7 +6,8 @@ vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c
 // Dec 2026 climb pass (Acts I-II, regular fights and elites; bosses untouched)
 ok('Act I ramp climbs -4/-2/+1/+3 life',JSON.stringify(R('SCL.slice(0,4)'))=='[[-4,0,0],[-2,0,0],[1,0,0],[3,0,0]]');
 ok('Act II ramp climbs through army stats, life near printed',JSON.stringify(R('SCL.slice(4,8)'))=='[[-1,0,1],[3,0,1],[-2,1,1],[0,1,1]]');
-ok('elite extra: Act I +2 life, Act II +1 life and +0/+1',JSON.stringify(R('ELX'))=='{"1":[2,0,0],"2":[1,0,1]}');
+ok('elite extra: Act I +2 life, Act II +1 life and +0/+1, Act III +2 life and +0/+1',JSON.stringify(R('ELX'))=='{"1":[2,0,0],"2":[1,0,1],"3":[2,0,1]}');
+ok('Act III ramp climbs through army stats, life near printed',JSON.stringify(R('SCL.slice(8,12)'))=='[[1,1,1],[-1,1,2],[-1,1,2],[3,1,2]]');
 const setupE=(ch,el)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=${el+1};G.rt[0]=${100+el};G.fi=0;fight();G.phase='main';G.p.life=20;G.p.mana=9;G.p.bf=[]`);
 setupE('ody',0);
 ok('Act I elite life = base + ramp + 2',R('G.e.max')==R('ELITES[0].l+SCL[0][0]+2'));
