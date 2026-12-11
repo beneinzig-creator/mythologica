@@ -17,7 +17,7 @@ R(`var a0=fz.pa;upkeep(G.e,G.p)`);ok('Fenrir no longer grows every turn',R('fz.p
 go('The Jotnar');
 R(`G.e.bf.push(mk('rwall'));G.e.winter=0;G.e.wt=0;for(let i=0;i<8;i++)fRun('up',G.e,G.p)`);
 ok('winter goes to 3 at most',R('G.e.winter')==3);
-ok('Rimewall text trimmed',R('D.rwall[6]')=='Ward. At the start of every other turn of yours, the winter deepens (at most 3).');
+ok('Rimewall deepens every turn (Ben, 2026-12-11)',R('D.rwall[6]')=='Ward. At the start of each of your turns, the winter deepens (at most 3).');
 ok('no "Giant." on Jotnar cards',['ithrl','rimew','hgnt'].every(i=>!/Giant\./.test(R(`D.${i}[6]`))));
 ok('Hill Giant 2/4 at winter 0',R(`(()=>{G.e.winter=0;const h=mk('hgnt');G.e.bf.push(h);return pw(h)+'/'+th(h)})()`)=='2/4');
 R(`var at=mk('skul');G.p.bf.push(at);var th1=mk('ithrl');G.e.bf.push(th1);G.cmbLast={blk:{[at.u]:th1.u}};FOE.ithrl.blk(G.e,G.p,th1)`);
