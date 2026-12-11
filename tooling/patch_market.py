@@ -6,13 +6,13 @@
 #   per market, then it closes. Walking away is free (the market closes too, like the other rest stops).
 # - Each market shows 3 deals, drawn from the realm's mix (Mímir wants blood, the Night Market wants cards...):
 #     swap    give up 1 card              -> choose 1 of 3 cards (Common/Uncommon, Rare now and then)
-#     two     give up 2 cards             -> choose 1 of 3 Uncommon/Rare cards
+#     two     give up 2 cards             -> choose 1 of 3 Uncommon/Rare cards (half Rares)
 #     blood   pay 4 life                  -> upgrade any card (not Legendary)
-#     vital   pay 5 life and 3 max life   -> choose 1 of 3 Rare cards
-#     legend  (only 1 market in 8)  pay 8 life and 8 max life AND give up 2 Uncommon-or-better cards -> one named
+#     vital   pay 2 max life for good     -> choose 1 of 3 Rare cards
+#     legend  (only 1 market in 8)  pay 6 max life for good AND give up 2 Uncommon-or-better cards -> one named
 #             Legendary, shown up front. Ben's rule: Legendaries must be a hard decision, never easy.
-#   Healing has no cap (patch_overheal), so max life alone costs almost nothing: every max-life price also takes the
-#   same current life. Realm prices: Norse life prices -1, Act III life prices +1.
+#   Max life is a real, permanent cost: outside fights your life can't be healed above it (instCap). A deal never
+#   takes max life below 10. Realm prices: Norse life prices -1; Act III every life and max-life price +1.
 # - The cards on offer are hidden until you pay (like the crafting table's draft); the Legendary is shown.
 # - Sims can turn markets off with MKTN=0 and read every deal from G.mkLog.
 
@@ -35,24 +35,24 @@ const MKR={
  odin:{nm:"Mímir's Well",line:"Mímir's head keeps the well of wisdom. Odin paid him an eye for one drink. He takes blood more gladly than cards.",w:{swap:2,two:2,blood:4,vital:3},lm:-1,pay:'blood price'},
  wukong:{nm:'Night Market',line:'Lanterns sway over a ghost market on the road west. The fox-spirit stallkeepers love to haggle over cards.',w:{swap:4,two:3,blood:2,vital:1},lm:0,pay:'haggle'},
  thoth:{nm:'Bazaar of the Nile',line:"A scribe weighs every trade on the scales of Ma'at: your heart against a feather.",w:{swap:3,two:2,blood:3,vital:2},lm:0,pay:'weighing'},
- act3:{nm:'Merchants of Tyre',line:'The traders of Tyre still deal in the shadow of the war in heaven. Their prices have grown with their pride.',w:{swap:2,two:3,blood:2,vital:3},lm:1,pay:'price'}};
-const MKW={swap:{C:5,U:4,R:.7,L:0},two:{C:0,U:5,R:2.2,L:0},vital:{C:0,U:0,R:1,L:0}};
+ act3:{nm:'Merchants of Tyre',line:'The traders of Tyre still deal in the shadow of the war in heaven. Their prices have grown with their pride.',w:{swap:2,two:3,blood:2,vital:3},lm:1,mm:1,pay:'price'}};
+const MKW={swap:{C:5,U:4,R:.7,L:0},two:{C:0,U:3,R:3,L:0},vital:{C:0,U:0,R:1,L:0}};
 function mkInfo(){return MKR[mkRlm()]||MKR.ody}
 function mkDeals(nd){if(nd.deals)return nd.deals;const R=mkInfo(),w=Object.assign({},R.w),ks=[];
  while(ks.length<3){const tot=Object.values(w).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const k in w){r-=w[k];if(r<0||k==Object.keys(w).slice(-1)[0]){ks.push(k);delete w[k];break}}}
- const lm=R.lm||0,D2=ks.map(k=>k=='swap'?{k,give:1}:k=='two'?{k,give:2}:k=='blood'?{k,life:4+lm}:{k,life:5+lm,maxl:3});
- const L=POOL.filter(x=>RAR[x]=='L');if(L.length&&Math.random()<MKL)D2[2]={k:'legend',life:8+lm,maxl:8,give:2,leg:L[Math.random()*L.length|0]};
+ const lm=R.lm||0,mm=R.mm||0,D2=ks.map(k=>k=='swap'?{k,give:1}:k=='two'?{k,give:2}:k=='blood'?{k,life:4+lm}:{k,maxl:2+mm});
+ const L=POOL.filter(x=>RAR[x]=='L');if(L.length&&Math.random()<MKL)D2[2]={k:'legend',maxl:6+mm,give:2,leg:L[Math.random()*L.length|0]};
  return nd.deals=D2}
 function mkGood(r){return ['U','R','L'].includes(RAR[r.id])}
-function mkWhy(d){const p=G.p;if(G.act<1)return 'You need 1 action point.';if(d.life&&p.life<=d.life)return 'You need more than '+d.life+' life.';if(d.maxl&&p.max-d.maxl<8)return 'Your max life is too low.';
+function mkWhy(d){const p=G.p;if(G.act<1)return 'You need 1 action point.';if(d.life&&p.life<=d.life)return 'You need more than '+d.life+' life.';if(d.maxl&&p.max-d.maxl<10)return 'Your max life is too low.';
  if(d.give){const ok=d.k=='legend'?p.recs.filter(mkGood).length:p.recs.length;if(ok<d.give)return d.k=='legend'?'You need 2 Uncommon or better cards to give.':'Not enough cards.';if(p.recs.length-d.give+1<6)return 'Your library is too small.'}return ''}
 const MKT={swap:'Swap',two:'Two for one',blood:'Blood for craft',vital:'Strength for power',legend:'A Legendary price'};
-function mkPrice(d){const a=[];if(d.life)a.push('pay '+d.life+' life');if(d.maxl)a.push(d.maxl+' max life');if(d.give)a.push('give up '+d.give+(d.k=='legend'?' Uncommon-or-better':'')+' card'+(d.give>1?'s':'')+' from your deck');const s=a.join(d.k=='legend'?', ':' and ');return s[0].toUpperCase()+s.slice(1)}
+function mkPrice(d){const a=[];if(d.life)a.push('pay '+d.life+' life');if(d.maxl)a.push((a.length?'':'pay ')+d.maxl+' max life for good');if(d.give)a.push('give up '+d.give+(d.k=='legend'?' Uncommon-or-better':'')+' card'+(d.give>1?'s':'')+' from your deck');const s=a.join(d.k=='legend'?', ':' and ');return s[0].toUpperCase()+s.slice(1)}
 function mkGet(d){return d.k=='swap'?'Choose 1 of 3 cards (mostly Common and Uncommon)':d.k=='two'?'Choose 1 of 3 Uncommon or Rare cards':d.k=='blood'?'Upgrade any card (not Legendary)':d.k=='vital'?'Choose 1 of 3 Rare cards':'This Legendary card: '+D[d.leg][0]}
 function mkOffers(W){const rest=POOL.filter(x=>!STAPLES.includes(x)&&W[RAR[x]]>0),off=[];
  while(off.length<3&&rest.length){const tot=rest.reduce((n,x)=>n+W[RAR[x]],0);let r=Math.random()*tot,j=rest.length-1;for(let i=0;i<rest.length;i++){r-=W[RAR[rest[i]]];if(r<0){j=i;break}}off.push(rest.splice(j,1)[0])}return off}
 function mkNode(){return G.web.nodes[G.pos]}
-function mkPay(d){const p=G.p;G.act--;if(d.life)p.life-=d.life;if(d.maxl){p.max-=d.maxl}
+function mkPay(d){const p=G.p;G.act--;if(d.life)p.life-=d.life;if(d.maxl){p.max-=d.maxl;if(p.life>p.max)p.life=p.max}
  if(G.mk&&G.mk.gave&&G.mk.gave.length){const gv=G.mk.gave.slice().sort((a,b)=>b-a);G.mk.lost=gv.map(i=>p.recs[i].id);gv.forEach(i=>p.recs.splice(i,1))}
  const nd=mkNode();nd.used=nd.used||{};nd.used.t=1;(G.mkLog=G.mkLog||[]).push({k:d.k,act:G.a3?3:G.a2?2:1,leg:d.leg||0,lost:(G.mk&&G.mk.lost)||[]})}
 function mkDone(msg){G.mk=0;G.phase='loc';G.lib=0;G.hubMsg=msg||'The trade is done.';render()}

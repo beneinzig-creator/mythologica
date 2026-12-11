@@ -38,17 +38,17 @@ at([{k:'blood',life:4},{k:'swap',give:1},{k:'two',give:2}],20,0);R(`bt('mkd0')`)
 at([{k:'two',give:2},{k:'swap',give:1},{k:'blood',life:4}]);R(`L0=G.p.recs.length;bt('mkd0');bt('mkg0');bt('mkg1');bt('mkc')`);
 ok('two: 2 cards gone, offers are Uncommon/Rare',R('G.p.recs.length')==R('L0')-2&&R("G.mk.off.every(x=>['U','R'].includes(RAR[x]))"));R(`bt('mkp0')`);
 // vital
-at([{k:'vital',life:5,maxl:3},{k:'swap',give:1},{k:'blood',life:4}]);R(`bt('mkd0')`);
-ok('vital: 5 life, 3 max life, 3 Rares',R('G.p.life')==15&&R('G.p.max')==17&&R("G.mk.off.length==3&&G.mk.off.every(x=>RAR[x]=='R')"));R(`bt('mkp0')`);
+at([{k:'vital',maxl:2},{k:'swap',give:1},{k:'blood',life:4}]);R(`bt('mkd0')`);
+ok('vital: 2 max life (life follows), 3 Rares',R('G.p.life')==18&&R('G.p.max')==18&&R("G.mk.off.length==3&&G.mk.off.every(x=>RAR[x]=='R')"));R(`bt('mkp0')`);
 // legend
 R(`LG=POOL.filter(x=>RAR[x]=='L')[0]`);
-at([{k:'legend',life:8,maxl:8,give:2,leg:R('LG')},{k:'swap',give:1},{k:'blood',life:4}]);
+at([{k:'legend',maxl:6,give:2,leg:R('LG')},{k:'swap',give:1},{k:'blood',life:4}]);
 R(`G.p.recs=G.p.recs.filter(r=>!mkGood(r));while(G.p.recs.length<10)G.p.recs.push({id:STAPLES[0],a:0,d:0,c:0,s:0,k:0,fl:0})`);ok('legend needs 2 Uncommon-or-better cards',R('mkWhy(mkDeals(mkNode())[0])').includes('Uncommon'));
 R(`G.p.recs.push({id:POOL.find(x=>RAR[x]=='R'),a:0,d:0,c:0,s:0,k:0,fl:0},{id:POOL.find(x=>RAR[x]=='U'),a:0,d:0,c:0,s:0,k:0,fl:0});render();L0=G.p.recs.length;bt('mkd0')`);
 const com=R("G.p.recs.findIndex(r=>RAR[r.id]=='C')");R(`bt('mkg${com}')`);ok('legend refuses a Common',R('G.mk.gave.length')==0);
 R(`G.p.recs.forEach((r,i)=>{if(mkGood(r)&&G.mk.gave.length<2)bt('mkg'+i)});bt('mkc')`);
-ok('legend: 8 life, 8 max life, 2 cards, Legendary added',R('G.p.life')==12&&R('G.p.max')==12&&R('G.p.recs.length')==R('L0')-1&&R('G.p.recs.some(r=>r.id==LG)')&&R('G.mkLog.at(-1).k')=='legend');
-at([{k:'legend',life:8,maxl:8,give:2,leg:R('LG')},{k:'swap',give:1},{k:'blood',life:4}],20);R('G.p.max=15');ok('legend refused when max life would drop below 8',R('mkWhy(mkDeals(mkNode())[0])').includes('max life'));
+ok('legend: 6 max life, 2 cards, Legendary added',R('G.p.life')==14&&R('G.p.max')==14&&R('G.p.recs.length')==R('L0')-1&&R('G.p.recs.some(r=>r.id==LG)')&&R('G.mkLog.at(-1).k')=='legend');
+at([{k:'legend',maxl:6,give:2,leg:R('LG')},{k:'swap',give:1},{k:'blood',life:4}],20);R('G.p.max=15');ok('legend refused when max life would drop below 10',R('mkWhy(mkDeals(mkNode())[0])').includes('max life'));
 // realm prices + tooltip + node state helpers
 R(`setChar('ody');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);a2Realm=()=>'odin';G.p.life=9;G.fi=4;G.boss=1;G.phase='victory';startAct2()`);
 ok('Norse market: life prices 1 lower',R(`(()=>{const nd={};for(let i=0;i<50;i++){delete nd.deals;const d=mkDeals(nd).find(x=>x.k=='blood');if(d)return d.life}return 3})()`)==3);

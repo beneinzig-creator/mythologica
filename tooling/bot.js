@@ -334,7 +334,8 @@ Object.assign(WKP,{wbreath:7,waugury:4.5});
 function botMkVal(id){return RATE[id]==null?5:RATE[id]}
 function botMkPick(d){const p=G.p,ix=p.recs.map((r,i)=>i).filter(i=>d.k!='legend'||mkGood(p.recs[i])).sort((a,b)=>recVal(p.recs[a])-recVal(p.recs[b]));return ix.slice(0,d.give)}
 function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),weak=p.recs.map(r=>recVal(r)).sort((a,b)=>a-b);
- const want=d=>d.k=='legend'?p.life-d.life>=12:d.k=='vital'?p.life-d.life>=14:d.k=='two'?p.recs.length>=12&&weak[1]<=5:d.k=='swap'?weak[0]<=4.5:d.k=='blood'?p.life-d.life>=14:false;
+ let want=d=>d.k=='legend'?p.max-d.maxl>=14:d.k=='vital'?p.max-d.maxl>=16:d.k=='two'?p.recs.length>=12&&weak[1]<=4:d.k=='swap'?weak[0]<=4.5:d.k=='blood'?p.life-d.life>=Math.min(14,p.max-2):false;
+ if(typeof BOTMK!='undefined'){const w0=want;want=d=>d.k==BOTMK&&w0(d)}
  const order=['legend','vital','two','swap','blood'],d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k))[0];
  if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));if(G.phase!='mkt')return bt('hdone');
  if(G.mk.step=='give'){botMkPick(d).forEach(i=>bt('mkg'+i));bt('mkc')}
