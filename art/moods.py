@@ -36,7 +36,7 @@ FFH = {
     'ammit': (47, 30, .3), 'anubis': (48, 19, .25), 'baal': (44, 12, .22), 'babel': (41, 22, .22), 'beast': (52, 20, .35),
     'buddhapalm': (58, 13, .25), 'cattle': (52, 18, .25), 'charybdis': (50, 52, .5), 'cicones': (48, 18, .22),
     'fenrir': (45, 15, .3), 'forge': (47, 12, .22), 'heavenlyhost': (48, 22, .22), 'heka': (46, 12, .22),
-    'hel': (42, 8, .22), 'hornkings': (50, 14, .32), 'jotnar': (50, 9, .25), 'legion': (43, 9, .22), 'loki': (42, 13, .22),
+    'hel': (50, 10, .22), 'hornkings': (50, 14, .32), 'jotnar': (50, 9, .25), 'legion': (43, 9, .22), 'loki': (42, 13, .22),
     'lotus': (41, 12, .25), 'mammon': (47, 15, .3), 'mastema': (50, 7, .2), 'muspelheim': (50, 8, .22),
     'nephilim': (47, 10, .22), 'norns': (55, 13, .22), 'paimon': (47, 15, .22), 'pairikas': (44, 8, .22),
     'phaeacians': (41, 10, .2), 'robbers': (48, 13, .22), 'scorpions': (44, 13, .22), 'scylla': (28, 25, .4),
