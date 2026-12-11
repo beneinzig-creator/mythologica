@@ -2669,7 +2669,10 @@
 "fgnt": "ou",
 "naglf": "ols",
 "hel": "ou",
-"garm": "oc"
+"garm": "oc",
+"wtithe": "ocs",
+"stoke": "ocs",
+"spark": "ocs"
 },
 "hero": {
 "odin": {
@@ -3361,6 +3364,9 @@
 "fgnt": "A frost giant of Jotunheim, born of Ymir's sweat, batters down a fortress gate with an ice-crusted ram.",
 "naglf": "Naglfar, the ship of the dead, built from the uncut fingernails of the dead, rises on the flood of Ragnar\u00f6k with Hel's host along its rails.",
 "hel": "Hel, queen of the dead and Loki's daughter, on her throne of bones in Eljudnir: half a living woman, half a blue-black corpse.",
-"garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnar\u00f6k."
+"garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnar\u00f6k.",
+"wtithe": "The frost giants gather up the long winter's frost like a hoard of silver, and the ice grows thin wherever they take it.",
+"stoke": "Fire giants shovel the ashes and broken arms of the fallen into Muspelheim's furnace: every life that burns out feeds the next flame.",
+"spark": "Sparks stream out of Muspelheim across the black void of Ginnungagap; where one lands, the fire giants find a way through."
 }
 }
