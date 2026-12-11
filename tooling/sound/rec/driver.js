@@ -4,10 +4,15 @@ window.DRV=async function(opps){
  const log=m=>{(window.DLOG=window.DLOG||[]).push(((Date.now()-DSTART)/1000).toFixed(1)+' '+m)};
  window.DSTART=Date.now();
  for(const opp of opps){
+  if(typeof opp=='string'){const N=G.web.nodes,adj=N[G.pos].adj;const i=adj.find(j=>N[j].t!='start')??adj[0];N[i].t=opp;N[i].cleared=0;try{render()}catch(e){}
+   await W(1500);log('visit '+opp);bt('go'+i);await W(opp=="craft"?16000:9000);log('leave '+opp+' phase '+G.phase);try{bt('hdone')}catch(e){}let g=0;while(G.phase!=='map'&&g++<20){try{if(G.phase=='draft')botDraft();else bt('hdone')}catch(e){}await W(400)}continue}
+  if(opp>=200){if(G.phase=='lost'||G.phase=='victory'){try{newRun()}catch(e){}let n=0;while(G.phase=='draft'&&n++<40)botDraft()}
+   if(G.p)G.p.life=20;G.fi=FLOORS;G.bs=[0,1,2];G.phase='bossp';render();log('boss pick '+BOSS[opp-200].n);await W(3500);bossPick(opp-200)}
+  else{
   const N=G.web.nodes,adj=N[G.pos].adj;let i=adj.find(j=>N[j].t=='fight'&&!N[j].cleared);if(i==null)i=adj[0];
   const el=opp>=100?opp-99:0;N[i].t='fight';N[i].o=el?0:opp;N[i].el=el;N[i].cleared=0;try{render()}catch(e){}
   if(opp!==opps[0]&&G.p&&G.p.life<20)G.p.life=20;  // showcase: start each fight fresh
-  await W(1200);log('go '+i+' vs '+fo(opp).n);bt('go'+i);
+  await W(1200);log('go '+i+' vs '+fo(opp).n);bt('go'+i);}
   let guard=0,lastTurn=-1;
   for(;;){if(++guard>2000){log('guard');break}
    const ph=G.phase;

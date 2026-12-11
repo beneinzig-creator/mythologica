@@ -6,7 +6,9 @@
   "sting": "Short musical sting, 3 to 5 seconds, for {moment} in a mythology card game. Played on {instruments}. {idea}. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.{avoid}",
   "music": "Instrumental music for a dark, hand-painted mythology card game. {screen}. Inspired by {inspiration}. Played by a small live ensemble of {instruments} in a real room: warm, slightly rough, human. Built on {mode}. {feel}. {shape}. No sung words, no modern drum kit, no synths, no electric guitar, no trailer booms or risers. Ends where it began so it loops cleanly.{avoid}",
   "card": "{sound}. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only ({cardmat}). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.{avoid}",
-  "foemusic": "Instrumental loop for one opponent in a hand-painted mythology card game. {screen}. Lead instrument: {lead}, playing {melody}. Accompanied only by {backing}. {feel}. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.{avoid}"
+  "foemusic": "Instrumental loop for one opponent in a hand-painted mythology card game. {screen}. Lead instrument: {lead}, playing {melody}. Accompanied only by {backing}. {feel}. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.{avoid}",
+  "bossmusic": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. {screen}. The story: {story} Full cinematic ensemble: {ensemble}. Main theme: {melody}. {feel}. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.{avoid}",
+  "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}"
  },
  "realms": {
   "greek": {
@@ -1245,6 +1247,424 @@
    "melody": "a gentler, slower variation of the same pastoral melody",
    "backing": "only a soft low horn",
    "feel": "Calm, warm, a hot still afternoon in the sacred pasture"
+  },
+  {
+   "path": "foe/hector/idle",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A clearly audible, deep, confident male \"hmm\" and a strong steady exhale, close to the microphone, no words",
+   "mood": "calm and resolute",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/angry",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A sharp, forceful male grunt of effort and anger, no words",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/rage",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A powerful, full-throated male war cry, no words",
+   "mood": "furious",
+   "seconds": 1.3,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/happy",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A short, proud, deep male laugh, no words",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/worry",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A clearly audible, tense male grunt and a sharp worried intake of breath, close to the microphone, no words",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/sad",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A heavy, weary, noble male sigh, no words",
+   "mood": "sad and defeated",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/win",
+   "who": "Hector, the great Trojan prince and warrior, a proud, noble man",
+   "noises": "A triumphant male shout and the roar of a cheering army, no words",
+   "mood": "he has won and Troy stands",
+   "seconds": 2.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words",
+   "template": "mood"
+  },
+  {
+   "path": "foe/hector/dead",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A heavy body falling in dust, a shield dropping, and a distant crowd wailing in grief"
+  },
+  {
+   "path": "foe/hector/rule",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "Massive wooden city gates slamming shut with a deep thud and a heavy bolt dropping into place"
+  },
+  {
+   "path": "foe/hector/big",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Galloping horse hooves and a chariot rushing past on hard earth, with a warrior's shout"
+  },
+  {
+   "path": "foe/hector/sting",
+   "template": "sting",
+   "realm": "greek",
+   "seconds": 5,
+   "moment": "the moment a boss is revealed",
+   "idea": "Hector, Tamer of Horses: a bold, heroic horn call over pounding war drums, a proud noble motif, then a held brass-like chord"
+  },
+  {
+   "path": "foe/scylla/idle",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "Low, wet animal growls and soft yelping whines from several throats, echoing in a sea cave",
+   "mood": "calm, waiting",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/angry",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "Several snarling, snapping animal jaws and sharp hound-like yelps",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/rage",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "A chaotic chorus of shrieking, yelping, snarling heads, echoing in a cave",
+   "mood": "furious",
+   "seconds": 1.3,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/happy",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "Excited, wet, hungry yelps and yips from several heads, like puppies over food",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/worry",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "Uneasy, whining animal whimpers from several throats",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/sad",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "A fading chorus of whimpering yelps sinking into the echo of a cave",
+   "mood": "sad and defeated",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/win",
+   "who": "Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound",
+   "noises": "A triumphant chorus of howling, yelping heads echoing off sea cliffs over crashing waves",
+   "mood": "she has won and devoured the sailors",
+   "seconds": 2.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices",
+   "template": "mood"
+  },
+  {
+   "path": "foe/scylla/dead",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Several monster heads shrieking and falling silent one by one, then rocks tumbling into the sea"
+  },
+  {
+   "path": "foe/scylla/rule",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A sudden wet snap of huge jaws and a sailor being yanked away with a whoosh"
+  },
+  {
+   "path": "foe/scylla/big",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Six monstrous heads lunging out of a cave at once, a rush of snarling and snapping"
+  },
+  {
+   "path": "foe/scylla/sting",
+   "template": "sting",
+   "realm": "greek",
+   "seconds": 5,
+   "moment": "the moment a boss is revealed",
+   "idea": "Scylla: low, menacing pounding drums and a dissonant low reed blast echoing off cliffs, then a shrill rising scream-like pipe"
+  },
+  {
+   "path": "foe/charybdis/idle",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A deep, slow, rumbling whirl of churning water, like a vast drain breathing",
+   "mood": "calm, slowly churning",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/angry",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A sudden violent surge of churning water and a deep watery roar",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/rage",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A thunderous roaring whirlpool, crashing water spinning faster and faster",
+   "mood": "furious",
+   "seconds": 1.3,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/happy",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A deep, satisfied gurgle and gulp of water swallowed down",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/worry",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "Uneasy, irregular sloshing and bubbling water",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/sad",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A long draining gurgle of water slowing to a stop",
+   "mood": "sad and defeated",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/win",
+   "who": "Charybdis, a monstrous whirlpool that swallows the sea",
+   "noises": "A colossal roar of the sea being swallowed, ending in a deep, satisfied gulp and a rumbling burp of water",
+   "mood": "she has swallowed the ship",
+   "seconds": 2.2,
+   "variants": 2,
+   "avoid": "metal, clanking, ringing, words, human voices, animals",
+   "template": "mood"
+  },
+  {
+   "path": "foe/charybdis/dead",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A great whirlpool slowing and falling still, the roar fading into calm lapping waves"
+  },
+  {
+   "path": "foe/charybdis/rule",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.2,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A deep gulp of water swallowing something whole, then a wet splash as it is spat back out"
+  },
+  {
+   "path": "foe/charybdis/big",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A massive whirlpool churning violently, a deep roaring rush of spinning water and wood creaking"
+  },
+  {
+   "path": "foe/charybdis/sting",
+   "template": "sting",
+   "realm": "greek",
+   "seconds": 5,
+   "moment": "the moment a boss is revealed",
+   "idea": "Charybdis: a deep, swelling rumble of low drums and a slowly spiralling low pipe motif, like being pulled down, then a crash"
+  },
+  {
+   "path": "music/foe-hector",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 120,
+   "variants": 1,
+   "screen": "Boss battle music against Hector, Tamer of Horses, prince of Troy, before the great walls of Ilium",
+   "story": "Hector is the noble last defender of Troy, a hero fighting for his family and city on the plain below its towering walls; tragic, proud and unbreakable.",
+   "ensemble": "a brass-like horn section, pounding war drums and frame drums, lyres, aulos pipes, low strings and a wordless male choir",
+   "melody": "a noble, heroic, tragic theme in a minor mode, first stated by the horns, answered by the choir, with a galloping rhythm like chariot horses",
+   "feel": "Epic, heroic, tragic and grand, like the climax of the Iliad, steady driving tempo"
+  },
+  {
+   "path": "music/foe-hector-b",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Boss battle music against Hector, Tamer of Horses, prince of Troy, before the great walls of Ilium: a quieter, tense companion piece for the background",
+   "story": "Hector is the noble last defender of Troy, a hero fighting for his family and city on the plain below its towering walls; tragic, proud and unbreakable.",
+   "ensemble": "a brass-like horn section, pounding war drums and frame drums, lyres, aulos pipes, low strings and a wordless male choir",
+   "melody": "the same noble theme played softly and slowly on a solo horn and lyre over low strings, mournful",
+   "feel": "Tense and tragic, like the night before the final duel, calmer and quieter"
+  },
+  {
+   "path": "music/foe-scylla",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 120,
+   "variants": 1,
+   "screen": "Boss battle music against Scylla, the six-headed monster in a cave above a narrow sea strait",
+   "story": "Scylla waits high in her cliff cave and snatches a sailor with each of her six heads as ships pass; she cannot be fought, only survived.",
+   "ensemble": "pounding low drums and frame drums, harsh low reed pipes, dark low strings, sharp string stabs and a wordless choir",
+   "melody": "a menacing, relentless monster theme with a stabbing six-note motif that strikes again and again like the heads lunging",
+   "feel": "Epic, terrifying and urgent, a monster attack, driving fast tempo with crashing waves of sound"
+  },
+  {
+   "path": "music/foe-scylla-b",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Boss battle music against Scylla, the six-headed monster in a cave above a narrow sea strait: a quieter, tense companion piece for the background",
+   "story": "Scylla waits high in her cliff cave and snatches a sailor with each of her six heads as ships pass; she cannot be fought, only survived.",
+   "ensemble": "pounding low drums and frame drums, harsh low reed pipes, dark low strings, sharp string stabs and a wordless choir",
+   "melody": "the same six-note motif played quietly and slowly on low strings and a distant pipe, creeping and suspenseful",
+   "feel": "Suspenseful and dark, sailing silently past the cave, quieter and slower"
+  },
+  {
+   "path": "music/foe-charybdis",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 120,
+   "variants": 1,
+   "screen": "Boss battle music against Charybdis, the vast whirlpool beneath a fig tree that swallows the sea three times a day",
+   "story": "Charybdis drinks down the sea and everything on it, then spews it back; ships spiral down into her depths and not even Poseidon can save them.",
+   "ensemble": "an ocean drum with rolling pebbles like surf, deep water-drum and frame-drum hits, flowing harp glissandi like rushing water, water-phone-like bowed shimmers, swirling strings, low horns and a deep wordless choir; real sounds of churning, gurgling and roaring water woven into the music",
+   "melody": "a powerful, swirling minor-key theme that spirals round and round and pulls ever downward, with rising and crashing swells like waves and a sucking, draining pull before each surge",
+   "feel": "Epic, oceanic and overwhelming, unmistakably the sea itself: you can hear the water rush, swirl and swallow; hypnotic momentum building in waves"
+  },
+  {
+   "path": "music/foe-charybdis-b",
+   "template": "bossmusic",
+   "realm": "greek",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Boss battle music against Charybdis, the vast whirlpool beneath a fig tree that swallows the sea three times a day: a quieter, tense companion piece for the background",
+   "story": "Charybdis drinks down the sea and everything on it, then spews it back; ships spiral down into her depths and not even Poseidon can save them.",
+   "ensemble": "an ocean drum with soft rolling surf, gentle harp ripples like water, low strings and a distant deep choir, with quiet sounds of lapping and swirling water",
+   "melody": "the same spiralling theme played softly and slowly, rising and falling like a slow tide",
+   "feel": "Ominous and hypnotic, the calm swirling sea before she drinks, quieter and slower, still clearly watery"
+  },
+  {
+   "path": "music/greek-camp",
+   "template": "amb",
+   "seconds": 22,
+   "variants": 1,
+   "loop": true,
+   "influence": 0.5,
+   "avoid": "metal, ringing",
+   "sound": "A cosy campfire on a beach at night: warm crackling and popping fire, soft sea waves far away, and a few slow, quiet, gentle notes plucked on a lyre now and then"
+  },
+  {
+   "path": "music/greek-craft",
+   "template": "amb",
+   "seconds": 22,
+   "variants": 1,
+   "loop": true,
+   "influence": 0.5,
+   "avoid": "loud clangs, sharp ringing, shrill or harsh sounds, music",
+   "sound": "A calm, cosy smithy: a soft, warm furnace fire roaring low and crackling, and every few seconds a hammer gently tapping a nail into wood with a soft, muted knock, unhurried",
+   "note": "take 2, softened with ffmpeg (lowpass 6.5k, compressor, limiter)"
+  },
+  {
+   "path": "music/greek-altar",
+   "template": "amb",
+   "seconds": 22,
+   "variants": 1,
+   "loop": true,
+   "influence": 0.5,
+   "avoid": "bells, chimes, drums",
+   "sound": "A sacred open-air temple altar at dusk: a small offering fire softly crackling, a warm breeze through olive trees, and a soft distant wordless choir hum like a prayer"
   }
  ]
 }

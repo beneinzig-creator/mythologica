@@ -948,5 +948,290 @@
   "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Cattle of the Sun: a quieter companion piece for the background. Lead instrument: a warm double reed pipe, playing a gentler, slower variation of the same pastoral melody. Accompanied only by only a soft low horn. Calm, warm, a hot still afternoon in the sacred pasture. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.",
   "seconds": 75,
   "kind": "music"
+ },
+ "foe/hector/idle-1.mp3": {
+  "prompt": "A clearly audible, deep, confident male \"hmm\" and a strong steady exhale, close to the microphone, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when calm and resolute, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/hector/idle-2.mp3": {
+  "prompt": "A clearly audible, deep, confident male \"hmm\" and a strong steady exhale, close to the microphone, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when calm and resolute, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/hector/angry-1.mp3": {
+  "prompt": "A sharp, forceful male grunt of effort and anger, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/hector/angry-2.mp3": {
+  "prompt": "A sharp, forceful male grunt of effort and anger, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/hector/rage-1.mp3": {
+  "prompt": "A powerful, full-throated male war cry, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.3,
+  "kind": "sfx"
+ },
+ "foe/hector/happy-1.mp3": {
+  "prompt": "A short, proud, deep male laugh, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hector/happy-2.mp3": {
+  "prompt": "A short, proud, deep male laugh, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hector/worry-1.mp3": {
+  "prompt": "A clearly audible, tense male grunt and a sharp worried intake of breath, close to the microphone, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hector/sad-1.mp3": {
+  "prompt": "A heavy, weary, noble male sigh, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/hector/win-1.mp3": {
+  "prompt": "A triumphant male shout and the roar of a cheering army, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when he has won and Troy stands, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/hector/win-2.mp3": {
+  "prompt": "A triumphant male shout and the roar of a cheering army, no words that Hector, the great Trojan prince and warrior, a proud, noble man would make when he has won and Troy stands, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/hector/dead-1.mp3": {
+  "prompt": "A heavy body falling in dust, a shield dropping, and a distant crowd wailing in grief. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/hector/rule-1.mp3": {
+  "prompt": "Massive wooden city gates slamming shut with a deep thud and a heavy bolt dropping into place. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hector/rule-2.mp3": {
+  "prompt": "Massive wooden city gates slamming shut with a deep thud and a heavy bolt dropping into place. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hector/big-1.mp3": {
+  "prompt": "Galloping horse hooves and a chariot rushing past on hard earth, with a warrior's shout. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/hector/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment a boss is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. Hector, Tamer of Horses: a bold, heroic horn call over pounding war drums, a proud noble motif, then a held brass-like chord. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 5,
+  "kind": "music"
+ },
+ "foe/scylla/idle-1.mp3": {
+  "prompt": "Low, wet animal growls and soft yelping whines from several throats, echoing in a sea cave that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when calm, waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/scylla/idle-2.mp3": {
+  "prompt": "Low, wet animal growls and soft yelping whines from several throats, echoing in a sea cave that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when calm, waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/scylla/angry-1.mp3": {
+  "prompt": "Several snarling, snapping animal jaws and sharp hound-like yelps that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/scylla/angry-2.mp3": {
+  "prompt": "Several snarling, snapping animal jaws and sharp hound-like yelps that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/scylla/rage-1.mp3": {
+  "prompt": "A chaotic chorus of shrieking, yelping, snarling heads, echoing in a cave that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.3,
+  "kind": "sfx"
+ },
+ "foe/scylla/happy-1.mp3": {
+  "prompt": "Excited, wet, hungry yelps and yips from several heads, like puppies over food that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/happy-2.mp3": {
+  "prompt": "Excited, wet, hungry yelps and yips from several heads, like puppies over food that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/worry-1.mp3": {
+  "prompt": "Uneasy, whining animal whimpers from several throats that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/sad-1.mp3": {
+  "prompt": "A fading chorus of whimpering yelps sinking into the echo of a cave that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/scylla/win-1.mp3": {
+  "prompt": "A triumphant chorus of howling, yelping heads echoing off sea cliffs over crashing waves that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when she has won and devoured the sailors, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/win-2.mp3": {
+  "prompt": "A triumphant chorus of howling, yelping heads echoing off sea cliffs over crashing waves that Scylla, a six-headed sea monster in a cliff cave whose voice is like the yelping of a young hound would make when she has won and devoured the sailors, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/dead-1.mp3": {
+  "prompt": "Several monster heads shrieking and falling silent one by one, then rocks tumbling into the sea. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/scylla/rule-1.mp3": {
+  "prompt": "A sudden wet snap of huge jaws and a sailor being yanked away with a whoosh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/rule-2.mp3": {
+  "prompt": "A sudden wet snap of huge jaws and a sailor being yanked away with a whoosh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/scylla/big-1.mp3": {
+  "prompt": "Six monstrous heads lunging out of a cave at once, a rush of snarling and snapping. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/scylla/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment a boss is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. Scylla: low, menacing pounding drums and a dissonant low reed blast echoing off cliffs, then a shrill rising scream-like pipe. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 5,
+  "kind": "music"
+ },
+ "foe/charybdis/idle-1.mp3": {
+  "prompt": "A deep, slow, rumbling whirl of churning water, like a vast drain breathing that Charybdis, a monstrous whirlpool that swallows the sea would make when calm, slowly churning, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/charybdis/idle-2.mp3": {
+  "prompt": "A deep, slow, rumbling whirl of churning water, like a vast drain breathing that Charybdis, a monstrous whirlpool that swallows the sea would make when calm, slowly churning, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/charybdis/angry-1.mp3": {
+  "prompt": "A sudden violent surge of churning water and a deep watery roar that Charybdis, a monstrous whirlpool that swallows the sea would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/charybdis/angry-2.mp3": {
+  "prompt": "A sudden violent surge of churning water and a deep watery roar that Charybdis, a monstrous whirlpool that swallows the sea would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/charybdis/rage-1.mp3": {
+  "prompt": "A thunderous roaring whirlpool, crashing water spinning faster and faster that Charybdis, a monstrous whirlpool that swallows the sea would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.3,
+  "kind": "sfx"
+ },
+ "foe/charybdis/happy-1.mp3": {
+  "prompt": "A deep, satisfied gurgle and gulp of water swallowed down that Charybdis, a monstrous whirlpool that swallows the sea would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/happy-2.mp3": {
+  "prompt": "A deep, satisfied gurgle and gulp of water swallowed down that Charybdis, a monstrous whirlpool that swallows the sea would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/worry-1.mp3": {
+  "prompt": "Uneasy, irregular sloshing and bubbling water that Charybdis, a monstrous whirlpool that swallows the sea would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/sad-1.mp3": {
+  "prompt": "A long draining gurgle of water slowing to a stop that Charybdis, a monstrous whirlpool that swallows the sea would make when sad and defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/charybdis/win-1.mp3": {
+  "prompt": "A colossal roar of the sea being swallowed, ending in a deep, satisfied gulp and a rumbling burp of water that Charybdis, a monstrous whirlpool that swallows the sea would make when she has swallowed the ship, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/win-2.mp3": {
+  "prompt": "A colossal roar of the sea being swallowed, ending in a deep, satisfied gulp and a rumbling burp of water that Charybdis, a monstrous whirlpool that swallows the sea would make when she has swallowed the ship, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: metal, clanking, ringing, words, human voices, animals.",
+  "seconds": 2.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/dead-1.mp3": {
+  "prompt": "A great whirlpool slowing and falling still, the roar fading into calm lapping waves. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/charybdis/rule-1.mp3": {
+  "prompt": "A deep gulp of water swallowing something whole, then a wet splash as it is spat back out. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/rule-2.mp3": {
+  "prompt": "A deep gulp of water swallowing something whole, then a wet splash as it is spat back out. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/charybdis/big-1.mp3": {
+  "prompt": "A massive whirlpool churning violently, a deep roaring rush of spinning water and wood creaking. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, felt, wood, leather, cloth, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/charybdis/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment a boss is revealed in a mythology card game. Played on lyre, aulos pipes, frame drum and a low drone. Charybdis: a deep, swelling rumble of low drums and a slowly spiralling low pipe motif, like being pulled down, then a crash. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 5,
+  "kind": "music"
+ },
+ "music/foe-hector-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Hector, Tamer of Horses, prince of Troy, before the great walls of Ilium. The story: Hector is the noble last defender of Troy, a hero fighting for his family and city on the plain below its towering walls; tragic, proud and unbreakable. Full cinematic ensemble: a brass-like horn section, pounding war drums and frame drums, lyres, aulos pipes, low strings and a wordless male choir. Main theme: a noble, heroic, tragic theme in a minor mode, first stated by the horns, answered by the choir, with a galloping rhythm like chariot horses. Epic, heroic, tragic and grand, like the climax of the Iliad, steady driving tempo. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 120,
+  "kind": "music"
+ },
+ "music/foe-hector-b-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Hector, Tamer of Horses, prince of Troy, before the great walls of Ilium: a quieter, tense companion piece for the background. The story: Hector is the noble last defender of Troy, a hero fighting for his family and city on the plain below its towering walls; tragic, proud and unbreakable. Full cinematic ensemble: a brass-like horn section, pounding war drums and frame drums, lyres, aulos pipes, low strings and a wordless male choir. Main theme: the same noble theme played softly and slowly on a solo horn and lyre over low strings, mournful. Tense and tragic, like the night before the final duel, calmer and quieter. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-scylla-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Scylla, the six-headed monster in a cave above a narrow sea strait. The story: Scylla waits high in her cliff cave and snatches a sailor with each of her six heads as ships pass; she cannot be fought, only survived. Full cinematic ensemble: pounding low drums and frame drums, harsh low reed pipes, dark low strings, sharp string stabs and a wordless choir. Main theme: a menacing, relentless monster theme with a stabbing six-note motif that strikes again and again like the heads lunging. Epic, terrifying and urgent, a monster attack, driving fast tempo with crashing waves of sound. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 120,
+  "kind": "music"
+ },
+ "music/foe-scylla-b-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Scylla, the six-headed monster in a cave above a narrow sea strait: a quieter, tense companion piece for the background. The story: Scylla waits high in her cliff cave and snatches a sailor with each of her six heads as ships pass; she cannot be fought, only survived. Full cinematic ensemble: pounding low drums and frame drums, harsh low reed pipes, dark low strings, sharp string stabs and a wordless choir. Main theme: the same six-note motif played quietly and slowly on low strings and a distant pipe, creeping and suspenseful. Suspenseful and dark, sailing silently past the cave, quieter and slower. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-charybdis-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Charybdis, the vast whirlpool beneath a fig tree that swallows the sea three times a day. The story: Charybdis drinks down the sea and everything on it, then spews it back; ships spiral down into her depths and not even Poseidon can save them. Full cinematic ensemble: an ocean drum with rolling pebbles like surf, deep water-drum and frame-drum hits, flowing harp glissandi like rushing water, water-phone-like bowed shimmers, swirling strings, low horns and a deep wordless choir; real sounds of churning, gurgling and roaring water woven into the music. Main theme: a powerful, swirling minor-key theme that spirals round and round and pulls ever downward, with rising and crashing swells like waves and a sucking, draining pull before each surge. Epic, oceanic and overwhelming, unmistakably the sea itself: you can hear the water rush, swirl and swallow; hypnotic momentum building in waves. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 120,
+  "kind": "music"
+ },
+ "music/foe-charybdis-b-1.mp3": {
+  "prompt": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. Boss battle music against Charybdis, the vast whirlpool beneath a fig tree that swallows the sea three times a day: a quieter, tense companion piece for the background. The story: Charybdis drinks down the sea and everything on it, then spews it back; ships spiral down into her depths and not even Poseidon can save them. Full cinematic ensemble: an ocean drum with soft rolling surf, gentle harp ripples like water, low strings and a distant deep choir, with quiet sounds of lapping and swirling water. Main theme: the same spiralling theme played softly and slowly, rising and falling like a slow tide. Ominous and hypnotic, the calm swirling sea before she drinks, quieter and slower, still clearly watery. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/greek-camp-1.mp3": {
+  "prompt": "A cosy campfire on a beach at night: warm crackling and popping fire, soft sea waves far away, and a few slow, quiet, gentle notes plucked on a lyre now and then. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds. Avoid: metal, ringing.",
+  "seconds": 22,
+  "kind": "sfx"
+ },
+ "music/greek-craft-1.mp3": {
+  "prompt": "A calm, cosy smithy: a soft, warm furnace fire roaring low and crackling, and every few seconds a hammer gently tapping a nail into wood with a soft, muted knock, unhurried. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds. Avoid: loud clangs, sharp ringing, shrill or harsh sounds, music.",
+  "seconds": 22,
+  "kind": "sfx"
+ },
+ "music/greek-altar-1.mp3": {
+  "prompt": "A sacred open-air temple altar at dusk: a small offering fire softly crackling, a warm breeze through olive trees, and a soft distant wordless choir hum like a prayer. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds. Avoid: bells, chimes, drums.",
+  "seconds": 22,
+  "kind": "sfx"
  }
 }
