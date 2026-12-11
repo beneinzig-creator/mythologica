@@ -1839,6 +1839,49 @@
 76.37,
 4.56
 ]
+},
+"hc": {
+"art": [
+10.45,
+12.5,
+79.2,
+42.58
+],
+"costc": [
+89.06,
+8.5,
+8.84
+],
+"name": [
+8.59,
+5.99,
+73.44,
+4.95
+],
+"cost": [
+83.2,
+5.14,
+11.23,
+7.16
+],
+"type": [
+8.59,
+56.77,
+83.01,
+4.56
+],
+"text": [
+9.28,
+62.63,
+81.74,
+24.74
+],
+"pt": [
+76.37,
+87.96,
+18.07,
+5.27
+]
 }
 },
 "cards": {
@@ -2623,7 +2666,10 @@
 "dmjol": "ocs",
 "dkeg": "ocs",
 "maul": "ocs",
-"fgnt": "ou"
+"fgnt": "ou",
+"naglf": "ols",
+"hel": "ou",
+"garm": "oc"
 },
 "hero": {
 "odin": {
@@ -3312,6 +3358,9 @@
 "dmjol": "Mj\u00f6lnir fresh from the anvil: a great square hammer with a handle too short, already crackling with lightning.",
 "dkeg": "A rune-stamped oak keg bursts open, and sealed dwarven fire jets out of it.",
 "maul": "One of Fenrir's brood comes out of the storm and drives a warrior and his shield into the frozen ground.",
-"fgnt": "A frost giant of Jotunheim, born of Ymir's sweat, batters down a fortress gate with an ice-crusted ram."
+"fgnt": "A frost giant of Jotunheim, born of Ymir's sweat, batters down a fortress gate with an ice-crusted ram.",
+"naglf": "Naglfar, the ship of the dead, built from the uncut fingernails of the dead, rises on the flood of Ragnar\u00f6k with Hel's host along its rails.",
+"hel": "Hel, queen of the dead and Loki's daughter, on her throne of bones in Eljudnir: half a living woman, half a blue-black corpse.",
+"garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnar\u00f6k."
 }
 }
