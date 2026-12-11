@@ -7749,6 +7749,8 @@ DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:3',
 
 /* Ben, 2026-12-11: Ember Sprites offer for 2; the winter deepens every turn; the Forge runs three Iron Golems */
 D.ember[9]=2;
+/* Ben, 2026-12-11: Surtr costs 3 so Muspelheim's payoff lands before its fire burns out */
+D.surtr[1]=3;if(FOE.surtr)FOE.surtr.c=3;
 D.rwall[6]='Ward. At the start of each of your turns, the winter deepens (at most 3).';
 F('rwall',{t:D.rwall[6],up:s=>fD3(s,1)});
 DK('The Dwarven Forge',{d:'dmin:2,dsmith:2,dbomb:2,brokk,golem:3,dshld:2,dhelm:2,dmjol,dkeg,drpn',hint:'They forge armor for one champion and carry fire-kegs; Iron Golems feed the forge when offered, and every item they play makes their strongest stronger'});
