@@ -4,7 +4,7 @@ src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=m
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const setup=(ch,i)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.rt[0]=${i};G.fi=0;fight();G.phase='main';G.p.life=20;G.p.mana=9;G.p.bf=[]`);
-for(const [ch,names] of [['ody','lhz canto mouth hdead blackship hitr'],['odin','pgrow rwall ffire bland corp ltax']]){names.split(' ').forEach((t,i)=>{
+for(const [ch,names] of [['ody','lhz canto mouth hdead blackship hitr'],['odin','pgrow rwall ffire bland naglf ltax']]){names.split(' ').forEach((t,i)=>{
  setup(ch,i);
  ok(ch+' '+t+' in enemy hand, not on field, hand=4',R(`G.e.hand.some(c=>c.id=='${t}')&&!G.e.bf.some(c=>c.id=='${t}')&&G.e.hand.length==4`));
  ok(ch+' '+t+' not duplicated in deck',R(`G.e.deck.every(c=>c.id!='${t}')`));
@@ -22,8 +22,7 @@ setup('ody',3);R(`G.e.bf.push(mk('hdead'));G.e.blood=0;var x=mk('hird');enter(G.
 ok('blood pit: a death fills a drop',R('G.e.blood')==1);
 R(`var shd=mk('mourner');enter(G.e,shd)`);ok('a Shade drinks and speaks (+1/+1, unblockable Mourner)',R('G.e.blood')==0&&R('shd.spoke==1&&shd.ub==1&&pwr(shd)==4'));
 // Naglfar
-setup('odin',4);R(`G.e.bf.push(mk('corp'));G.e.nails=7;var z=mk('draug');enter(G.e,z);var zz=mk('hgrd');enter(G.e,zz);z.dmg=9;sweep()`);
-ok('Naglfar sails at 8 of their own dead',R('G.e.sailed')==1&&R("pwr(G.e.bf.find(x=>x.id=='hgrd'))")==4);
+/* Naglfar (Corpse-Cold) replaced by the Ship of the Dead: see ut73_hellegion.js */
 // Scorched
 setup('odin',3);R(`G.e.bf.push(mk('bland'));var L0=G.p.life;var sk=mk('skul');G.p.bf.push(sk);upkeep(G.p,G.e)`);ok('scorched earth: 1 damage to each of your army members, no life loss',R('G.p.life')==R('L0')&&R('sk.dmg')==1);
 // Pack grows

@@ -182,6 +182,8 @@ exec(open(S+'patch_ragedecay.py',encoding='utf-8').read())
 exec(open(S+'patch_foerework.py',encoding='utf-8').read())
 exec(open(S+'patch_prefightfull.py',encoding='utf-8').read())
 exec(open(S+'patch_trumpcounters.py',encoding='utf-8').read())
+exec(open(S+'patch_hellegion.py',encoding='utf-8').read())
+exec(open(S+'patch_aipilot.py',encoding='utf-8').read())
 exec(open(S+'patch_forgeitems.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
