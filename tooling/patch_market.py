@@ -1,0 +1,108 @@
+# patch_market: the barter market, a new map spot (Ben, Dec 2026). There is no gold in the game, so the merchant
+# trades life or cards.
+# - genWeb adds 1 market to every act map (a 2nd one about a third of the time). It is placed in a free spot on the
+#   map (never closer than 84 to another spot) and linked to its 2 nearest spots without crossing an existing route.
+# - Visiting is free; making a deal costs 1 action point, like a campfire or altar, on top of the deal's price. One deal
+#   per market, then it closes. Walking away is free (the market closes too, like the other rest stops).
+# - Each market shows 3 deals, drawn from the realm's mix (Mímir wants blood, the Night Market wants cards...):
+#     swap    give up 1 card              -> choose 1 of 3 cards (Common/Uncommon, Rare now and then)
+#     two     give up 2 cards             -> choose 1 of 3 Uncommon/Rare cards
+#     blood   pay 4 life                  -> upgrade any card (not Legendary)
+#     vital   pay 5 life and 3 max life   -> choose 1 of 3 Rare cards
+#     legend  (only 1 market in 8)  pay 8 life and 8 max life AND give up 2 Uncommon-or-better cards -> one named
+#             Legendary, shown up front. Ben's rule: Legendaries must be a hard decision, never easy.
+#   Healing has no cap (patch_overheal), so max life alone costs almost nothing: every max-life price also takes the
+#   same current life. Realm prices: Norse life prices -1, Act III life prices +1.
+# - The cards on offer are hidden until you pay (like the crafting table's draft); the Legendary is shown.
+# - Sims can turn markets off with MKTN=0 and read every deal from G.mkLog.
+
+_JSMKT = r"""
+/* ===== patch_market: barter market ===== */
+LOCN.market=['⚖️','Market'];try{SAFE.push('mkt')}catch(e){}
+var MKTN=1,MKT2=.35,MKL=.125;
+function mktAdd(W){try{if(!W||!W.nodes||!MKTN)return W;const N=W.nodes,E=W.edges,want=Math.random()<MKT2?2:1;
+ const ccw=(a,b,c)=>(c.y-a.y)*(b.x-a.x)-(b.y-a.y)*(c.x-a.x),cross=(p,q,r,s)=>p!==r&&p!==s&&q!==r&&q!==s&&ccw(p,q,r)*ccw(p,q,s)<0&&ccw(r,s,p)*ccw(r,s,q)<0;
+ for(let m=0;m<want;m++)for(let t=0;t<500;t++){const a=Math.random()*6.2832,rr=140+Math.random()*200,x=500+Math.cos(a)*rr*1.3,y=360+Math.sin(a)*rr*.95;
+  if(x<70||x>930||y<55||y>665||N.some(n=>Math.hypot(n.x-x,n.y-y)<84))continue;
+  const me={id:N.length,t:'market',x,y,adj:[],used:{}},near=N.filter(n=>n.t!='start').map(n=>[Math.hypot(n.x-x,n.y-y),n]).sort((p,q)=>p[0]-q[0]).slice(0,5),link=[];
+  for(const [dd,n] of near){if(link.length>=2||dd>230)break;if(n.t=='market')continue;if(E.some(([c,e])=>cross(me,n,N[c],N[e])))continue;link.push(n)}
+  if(link.length<2)continue;N.push(me);link.forEach(n=>{me.adj.push(n.id);n.adj.push(me.id);E.push([me.id,n.id])});break}
+ }catch(e){}return W}
+{const g0=genWeb;genWeb=function(){return mktAdd(g0.apply(this,arguments))}}
+function mkRlm(){try{return RLM()}catch(e){return 'ody'}}
+const MKR={
+ ody:{nm:'Phoenician Trader',line:"A Phoenician ship's master has spread his wares on the beach. He takes no coin, only offerings: a card from your deck, or your own strength.",w:{swap:3,two:3,blood:2,vital:2},lm:0,pay:'offering'},
+ odin:{nm:"Mímir's Well",line:"Mímir's head keeps the well of wisdom. Odin paid him an eye for one drink. He takes blood more gladly than cards.",w:{swap:2,two:2,blood:4,vital:3},lm:-1,pay:'blood price'},
+ wukong:{nm:'Night Market',line:'Lanterns sway over a ghost market on the road west. The fox-spirit stallkeepers love to haggle over cards.',w:{swap:4,two:3,blood:2,vital:1},lm:0,pay:'haggle'},
+ thoth:{nm:'Bazaar of the Nile',line:"A scribe weighs every trade on the scales of Ma'at: your heart against a feather.",w:{swap:3,two:2,blood:3,vital:2},lm:0,pay:'weighing'},
+ act3:{nm:'Merchants of Tyre',line:'The traders of Tyre still deal in the shadow of the war in heaven. Their prices have grown with their pride.',w:{swap:2,two:3,blood:2,vital:3},lm:1,pay:'price'}};
+const MKW={swap:{C:5,U:4,R:.7,L:0},two:{C:0,U:5,R:2.2,L:0},vital:{C:0,U:0,R:1,L:0}};
+function mkInfo(){return MKR[mkRlm()]||MKR.ody}
+function mkDeals(nd){if(nd.deals)return nd.deals;const R=mkInfo(),w=Object.assign({},R.w),ks=[];
+ while(ks.length<3){const tot=Object.values(w).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const k in w){r-=w[k];if(r<0||k==Object.keys(w).slice(-1)[0]){ks.push(k);delete w[k];break}}}
+ const lm=R.lm||0,D2=ks.map(k=>k=='swap'?{k,give:1}:k=='two'?{k,give:2}:k=='blood'?{k,life:4+lm}:{k,life:5+lm,maxl:3});
+ const L=POOL.filter(x=>RAR[x]=='L');if(L.length&&Math.random()<MKL)D2[2]={k:'legend',life:8+lm,maxl:8,give:2,leg:L[Math.random()*L.length|0]};
+ return nd.deals=D2}
+function mkGood(r){return ['U','R','L'].includes(RAR[r.id])}
+function mkWhy(d){const p=G.p;if(G.act<1)return 'You need 1 action point.';if(d.life&&p.life<=d.life)return 'You need more than '+d.life+' life.';if(d.maxl&&p.max-d.maxl<8)return 'Your max life is too low.';
+ if(d.give){const ok=d.k=='legend'?p.recs.filter(mkGood).length:p.recs.length;if(ok<d.give)return d.k=='legend'?'You need 2 Uncommon or better cards to give.':'Not enough cards.';if(p.recs.length-d.give+1<6)return 'Your library is too small.'}return ''}
+const MKT={swap:'Swap',two:'Two for one',blood:'Blood for craft',vital:'Strength for power',legend:'A Legendary price'};
+function mkPrice(d){const a=[];if(d.life)a.push('pay '+d.life+' life');if(d.maxl)a.push(d.maxl+' max life');if(d.give)a.push('give up '+d.give+(d.k=='legend'?' Uncommon-or-better':'')+' card'+(d.give>1?'s':'')+' from your deck');const s=a.join(d.k=='legend'?', ':' and ');return s[0].toUpperCase()+s.slice(1)}
+function mkGet(d){return d.k=='swap'?'Choose 1 of 3 cards (mostly Common and Uncommon)':d.k=='two'?'Choose 1 of 3 Uncommon or Rare cards':d.k=='blood'?'Upgrade any card (not Legendary)':d.k=='vital'?'Choose 1 of 3 Rare cards':'This Legendary card: '+D[d.leg][0]}
+function mkOffers(W){const rest=POOL.filter(x=>!STAPLES.includes(x)&&W[RAR[x]]>0),off=[];
+ while(off.length<3&&rest.length){const tot=rest.reduce((n,x)=>n+W[RAR[x]],0);let r=Math.random()*tot,j=rest.length-1;for(let i=0;i<rest.length;i++){r-=W[RAR[rest[i]]];if(r<0){j=i;break}}off.push(rest.splice(j,1)[0])}return off}
+function mkNode(){return G.web.nodes[G.pos]}
+function mkPay(d){const p=G.p;G.act--;if(d.life)p.life-=d.life;if(d.maxl){p.max-=d.maxl}
+ if(G.mk&&G.mk.gave&&G.mk.gave.length){const gv=G.mk.gave.slice().sort((a,b)=>b-a);G.mk.lost=gv.map(i=>p.recs[i].id);gv.forEach(i=>p.recs.splice(i,1))}
+ const nd=mkNode();nd.used=nd.used||{};nd.used.t=1;(G.mkLog=G.mkLog||[]).push({k:d.k,act:G.a3?3:G.a2?2:1,leg:d.leg||0,lost:(G.mk&&G.mk.lost)||[]})}
+function mkDone(msg){G.mk=0;G.phase='loc';G.lib=0;G.hubMsg=msg||'The trade is done.';render()}
+const nrMk=id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0});
+function mkStart(i){const nd=mkNode(),d=mkDeals(nd)[i];if(!d||(nd.used&&nd.used.t)||mkWhy(d))return render();
+ G.mk={i,step:d.give?'give':d.k=='blood'?'upg':'pick',gave:[],rm:-1,uo:0,off:[]};
+ if(d.k=='vital'){mkPay(d);G.mk.off=mkOffers(MKW.vital)}
+ G.phase='mkt';G.lib=0;G.hubMsg='';render()}
+function mkBt(b){const nd=mkNode(),M=G.mk,d=M&&mkDeals(nd)[M.i],p=G.p;if(!M||!d)return;
+ if(b=='mkb'){if(M.step=='pick')return;if(M.step=='upg'&&M.rm>=0){M.rm=-1;M.uo=0;return render()}G.mk=0;G.phase='loc';return render()}
+ if(b.startsWith('mkg')&&M.step=='give'){const i=+b.slice(3),r=p.recs[i];if(!r)return;const j=M.gave.indexOf(i);if(j>=0)M.gave.splice(j,1);else{if(d.k=='legend'&&!mkGood(r))return;if(M.gave.length>=d.give)M.gave.shift();M.gave.push(i)}return render()}
+ if(b=='mkc'&&M.step=='give'){if(M.gave.length!=d.give)return;mkPay(d);if(d.k=='legend'){p.recs.push(nrMk(d.leg));return mkDone('The trade is done: '+D[d.leg][0]+' joins your deck.')}M.step='pick';M.off=mkOffers(MKW[d.k]);return render()}
+ if(b.startsWith('mkp')&&M.step=='pick'){const id=M.off[+b.slice(3)];if(!id)return;p.recs.push(nrMk(id));return mkDone('The trade is done: '+D[id][0]+' joins your deck.')}
+ if(b.startsWith('mkr')&&M.step=='upg'){const i=+b.slice(3),r=p.recs[i];if(!r||RAR[r.id]=='L')return;const o=sh(upgOpts(r)).slice(0,2);if(!o.length){G.hubMsg='That card has no available upgrade.';return render()}M.rm=i;M.uo=o;G.hubMsg='';return render()}
+ if(b.startsWith('mku')&&M.step=='upg'&&M.rm>=0){const o=M.uo[+b.slice(3)];if(o==null)return;const r=p.recs[M.rm],nm=D[r.id][0];mkPay(d);KO[o][1](r);r.k++;return mkDone('The trade is done: '+nm+' is upgraded.')}}
+function renderMktLoc(){const p=G.p,n=G.act,nd=mkNode(),u=nd.used||(nd.used={}),R=mkInfo(),ds=mkDeals(nd);
+ const deal=(d,i)=>{const why=u.t?'':mkWhy(d);return `<div class="mkdeal${d.k=='legend'?' leg':''}"><div class="mkk">${MKT[d.k]}</div><div class="mkp"><span>You pay</span>${mkPrice(d)}, plus 1 action point.</div><div class="mkg"><span>You get</span>${mkGet(d)}</div>${d.k=='legend'?`<div class="mkleg">${card(mk(d.leg),'v:0')}</div>`:''}<button class="b" data-b="mkd${i}"${u.t||why?' disabled':''}>${u.t?'Market closed':'Trade'}</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`};
+ document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market"><div class="ovt locttl" style="font-size:28px">⚖️ ${R.nm}</div><div class="dsub mkline">${R.line}</div><div class="dsub">⚡ ${n} action point${n==1?'':'s'} · 🏆 ${G.fi}/${FLOORS} · ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="mkdeals">${ds.map(deal).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Walk away'} (this market closes)</button></div><div class="dsub">${G.hubMsg||(n<1&&!u.t?'You have no action points. Defeat enemies to earn more.':'Pick one deal, or walk away.')}</div></div>`}
+function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=mkDeals(nd)[M.i];let h='',ttl='',btn='';
+ const L=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c));
+ if(M.step=='give'){ttl=`Give up ${d.give} card${d.give>1?'s':''}${d.k=='legend'?' (Uncommon or better)':''}`;h=L.map(x=>{const bad=d.k=='legend'&&!mkGood(x.r);return `<div class="rmw mkw${M.gave.includes(x.i)?' on':''}" data-b="mkg${x.i}"${bad?' style="opacity:.35"':''}>${card(x.c,'v:'+x.i)}</div>`}).join('');
+  btn=`<button class="b" data-b="mkc"${M.gave.length==d.give?'':' disabled'}>Confirm trade (${M.gave.length}/${d.give})</button><button class="b" data-b="mkb">Back</button>`}
+ else if(M.step=='pick'){ttl='Choose one card';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mkp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else{const X=M.rm>=0?L.find(x=>x.i==M.rm):0;if(X){ttl='Upgrade '+D[X.r.id][0];h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+'<button class="b" data-b="mkb">Back</button>'}
+  else{ttl='Upgrade one card';h=L.map(x=>`<div class="rmw mkw" data-b="mkr${x.i}"${RAR[x.r.id]=='L'?' style="opacity:.35"':''}>${card(x.c,'v:'+x.i)}</div>`).join('');btn='<button class="b" data-b="mkb">Back</button>'}}
+ document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${M.step=='pick'?'The trade is paid. Take one card.':mkPrice(d)+', plus 1 action point.'} ${btn}<br>${G.hubMsg||''}</div></div></div>`}
+{const _r=renderLoc;renderLoc=function(){try{if(G&&G.web&&mkNode().t=='market')return renderMktLoc()}catch(e){}return _r.apply(this,arguments)}}
+{const _r=render0;render0=function(){if(G&&G.phase=='mkt'&&G.mk)return renderMkt();return _r.apply(this,arguments)}}
+{const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web){if(b.startsWith('mkd')&&G.phase=='loc')return mkStart(+b.slice(3));if(/^mk[bgcpru]/.test(b)&&G.phase=='mkt')return mkBt(b)}return _b.apply(this,arguments)}}
+{const _t=nodeTip;nodeTip=function(n){if(n&&n.t=='market'){const R=mkInfo();return `<b>${R.nm}</b><br>A barter market. Spend 1 action point and pay life or cards for one of 3 deals: new cards, an upgrade, now and then a Rare.${n.done?'<br><i>This market has closed.</i>':''}`}return _t.apply(this,arguments)}}
+try{const st=document.createElement('style');st.id='pmkt';st.textContent=`
+.loc-market .mkline{max-width:640px;font-style:italic;opacity:.9}
+.mkdeals{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:960px}
+.mkdeal{width:270px;display:flex;flex-direction:column;gap:7px;padding:12px 14px;color:#2a1d0c;text-align:left;font-family:var(--fb);font-size:14.5px;line-height:1.3;
+ background:radial-gradient(ellipse at 50% 35%,#efe2c0,#d6c193 75%,#bfa46d);border:3px solid #5e4520;border-radius:8px;box-shadow:0 8px 20px #000a,inset 0 0 0 1px #f6ecd2aa}
+.mkdeal .mkk{font-family:var(--fd);font-weight:700;font-size:18px;color:#4a2410;letter-spacing:.04em;text-align:center;border-bottom:1px solid #6b4a1f66;padding-bottom:4px}
+.mkdeal span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#7a4a1c;font-weight:700}
+.mkdeal .b{margin-top:auto}
+.mkdeal .mkwhy{font-size:12px;color:#8a2a12;text-align:center}
+.mkdeal.leg{border-color:#b8860b;box-shadow:0 0 0 2px #e8b92388,0 0 22px #e8b92366,0 8px 20px #000a;background:radial-gradient(ellipse at 50% 35%,#f6e7b8,#dcc078 75%,#b8954a)}
+.mkdeal .mkleg{display:flex;justify-content:center;zoom:.85}
+.mkw{cursor:pointer;border-radius:10px}
+.mkw.on{outline:4px solid #e0b04a;outline-offset:3px;box-shadow:0 0 18px #e0b04a}
+html.ph .mkdeals{gap:6px;flex-wrap:nowrap;width:96%;max-width:none}
+html.ph .mkdeal{flex:1 1 0;width:auto;min-width:0;font-size:11px;padding:5px 7px;gap:3px}
+html.ph .loc-market .locttl{font-size:20px!important}
+html.ph .loc-market .hub .b{font-size:12px}
+html.ph .mkdeal .mkk{font-size:13px}
+html.ph .loc-market .mkline{display:none}
+html.ph .mkdeal .mkleg{display:none}
+`;document.body.appendChild(st)}catch(e){}
+"""
+out = out[:out.rindex("</script>")] + _JSMKT + "\n</script>" + out[out.rindex("</script>")+9:]

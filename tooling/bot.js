@@ -329,3 +329,17 @@ Object.assign(RATE,{tscr:5,tsun:6,tscar:5,tpen:4,dsk:4,dbal:5,dcut:7,dpart:5,dem
  return _pw.apply(this,arguments)}}
 {const _oh=orderHand;orderHand=function(p){const h=_oh(p);if(G.ch!=='wukong')return h;if(p.fcp>=0&&(p.cp||0)===p.fcp){return h.slice().sort((a,b)=>cost(b)-cost(a))}return h}}
 Object.assign(WKP,{wbreath:7,waugury:4.5});
+
+/* ===== market bot (patch_market): a greedy but sensible trader, used by the sims ===== */
+function botMkVal(id){return RATE[id]==null?5:RATE[id]}
+function botMkPick(d){const p=G.p,ix=p.recs.map((r,i)=>i).filter(i=>d.k!='legend'||mkGood(p.recs[i])).sort((a,b)=>recVal(p.recs[a])-recVal(p.recs[b]));return ix.slice(0,d.give)}
+function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),weak=p.recs.map(r=>recVal(r)).sort((a,b)=>a-b);
+ const want=d=>d.k=='legend'?p.life-d.life>=12:d.k=='vital'?p.life-d.life>=14:d.k=='two'?p.recs.length>=12&&weak[1]<=5:d.k=='swap'?weak[0]<=4.5:d.k=='blood'?p.life-d.life>=14:false;
+ const order=['legend','vital','two','swap','blood'],d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k))[0];
+ if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));if(G.phase!='mkt')return bt('hdone');
+ if(G.mk.step=='give'){botMkPick(d).forEach(i=>bt('mkg'+i));bt('mkc')}
+ if(G.phase=='mkt'&&G.mk.step=='pick'){const j=G.mk.off.map((id,j)=>j).sort((a,b)=>botMkVal(G.mk.off[b])-botMkVal(G.mk.off[a]))[0];bt('mkp'+j)}
+ if(G.phase=='mkt'&&G.mk.step=='upg'){const idx=p.recs.map((r,i)=>i).sort((a,b)=>recVal(p.recs[b])-recVal(p.recs[a]));for(const i of idx){if(RAR[p.recs[i].id]=='L')continue;bt('mkr'+i);if(G.mk&&G.mk.rm>=0){const c=mk(p.recs[i].id,p.recs[i]),o=koBest(c,G.mk.uo);bt('mku'+G.mk.uo.indexOf(o));break}}}
+ if(G.phase=='mkt'){G.mk=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
+{const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];if(nd&&nd.t=='market')return botMarket();return _bl.apply(this,arguments)}}
+{const _bs=botScore;botScore=function(n){if(n.t=='market')return !n.done&&G.act>=1&&typeof MKTN!='undefined'&&MKTN?9:0;return _bs.apply(this,arguments)}}
