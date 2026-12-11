@@ -42,11 +42,9 @@ function nagAI(s){if(s!==G.e)return;let loops=0;
   break}}
 F('naglf',{t:D.naglf[6],allyDie:(s,o,c,x)=>nagAdd(s,x),oppDie:(s,o,c,x)=>{if(G.offd===x)return;nagAdd(s,x)},up:(s,o)=>{try{nagAI(s)}catch(e){}}});
 TRC.naglf=s=>'Corpses: '+Math.min(s.corpses||0,nagMax)+' of '+nagMax+'.';
-try{TRCN.naglf='nails'}catch(e){}
 for(const k in CHARS)for(const e of CHARS[k].en||[])if(e.n=="Hel's Legion"){e.mt='naglf';e.l=15}
 /* a Risen army member that dies goes back to its owner's graveyard */
 {const _d=egDie;egDie=function(s,c){_d.apply(this,arguments);try{if(c&&c.risen){delete c.risen;const ow=c.rOwn;delete c.rOwn;if(ow&&ow!==s){const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);ow.gy.push(c)}}}}catch(e){}}}
-try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='prisen';st.textContent='.cd.risen .ar{filter:grayscale(.55) hue-rotate(180deg) saturate(.8) brightness(.8)}.cd.risen{box-shadow:0 0 10px 2px rgba(120,170,210,.55)}.cd.risen .ar::after{content:"Risen";position:absolute;left:4%;top:4%;padding:1px 5px;font-size:.62em;background:rgba(20,30,40,.85);color:#bfe0f0;border-radius:3px;letter-spacing:.05em;z-index:7}';document.head.appendChild(st)}}catch(e){}
 /* the cards */
 F('draug',{c:1,a:1,h:3,f:'',tag:'hel',t:'When it dies, a Draugr goes into your hand.',die:s=>{s.hand.push(mk('draug'));log('The Draugr crawls back from its barrow.')}});
 D.wight[1]=1;D.wight[3]=1;D.wight[4]=2;D.wight[5]='';D.wight[6]='';D.wight[9]=3;F('wight',{c:1,a:1,h:2,f:'',tag:'hel',t:'',ai:s=>fRoom(s)?{s:8}:null});

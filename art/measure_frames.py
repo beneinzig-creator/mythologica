@@ -15,7 +15,7 @@ Uses only Python and macOS `sips`.
 import argparse, json, os, struct, subprocess, sys, tempfile
 
 ART = os.path.dirname(os.path.abspath(__file__))
-HERO_DIR = {'ody': 'odysseus', 'odin': 'odin', 'wukong': 'wukong', 'thoth': 'thoth', 'act3': 'act3', 'tsoul': 'tsoul'}
+HERO_DIR = {'ody': 'odysseus', 'odin': 'odin', 'wukong': 'wukong', 'thoth': 'thoth', 'act3': 'act3', 'tsoul': 'tsoul', 'hrisen': 'hrisen'}
 
 # x0, y0, x1, y1 in pixels on the 1024x1536 frame
 MANUAL = {'ody': {
@@ -80,6 +80,10 @@ MANUAL = {'ody': {
                   'text': (90, 955, 934, 1410), 'pt': (775, 1360, 970, 1448)},
     'rare':      {'name': (132, 104, 792, 186), 'cost': (800, 92, 915, 195), 'type': (108, 840, 922, 910),
                   'text': (120, 925, 903, 1368), 'pt': (742, 1322, 925, 1395)},
+}, 'hrisen': {
+    # Hel's Risen frame (Dec 2026): any army member raised by Naglfar, whatever hero or foe it came from. Read by eye.
+    'common':    {'name': (88, 92, 840, 168),   'cost': (852, 79, 967, 189), 'type': (88, 872, 938, 942),
+                  'text': (95, 962, 932, 1342), 'pt': (782, 1351, 967, 1432)},
 }}
 
 
