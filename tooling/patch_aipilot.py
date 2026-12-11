@@ -98,7 +98,7 @@ out = out[:i] + "\n" + _JSAP + out[i:]
 
 _JSAP2 = r"""
 /* Ben, 2026-12-11: Ember Sprites offer for 2; the winter deepens every turn; the Forge runs three Iron Golems */
-D.ember[9]=2;
+D.ember[9]=2;D.fraid[9]=2;D.lava[9]=2;/* Ben, 2026-12-11: Flame Raiders and Lava Hounds offer for 2 too */
 /* Ben, 2026-12-11: Surtr costs 3 so Muspelheim's payoff lands before its fire burns out */
 D.surtr[1]=3;if(FOE.surtr)FOE.surtr.c=3;
 D.rwall[6]='Ward. At the start of each of your turns, the winter deepens (at most 3).';
