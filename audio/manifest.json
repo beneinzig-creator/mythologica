@@ -1233,5 +1233,20 @@
   "prompt": "A sacred open-air temple altar at dusk: a small offering fire softly crackling, a warm breeze through olive trees, and a soft distant wordless choir hum like a prayer. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds. Avoid: bells, chimes, drums.",
   "seconds": 22,
   "kind": "sfx"
+ },
+ "music/greek-victory-1.mp3": {
+  "prompt": "Triumphant victory fanfare, about 14 seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour. Instruments: two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Avoid: sad or minor-key endings, fading away, modern orchestral trailer sounds.",
+  "seconds": 14,
+  "kind": "music"
+ },
+ "music/greek-victory-2.mp3": {
+  "prompt": "Triumphant victory fanfare, about 14 seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour. Instruments: two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Avoid: sad or minor-key endings, fading away, modern orchestral trailer sounds.",
+  "seconds": 14,
+  "kind": "music"
+ },
+ "music/greek-victory-3.mp3": {
+  "prompt": "Triumphant victory fanfare, about 14 seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour. Instruments: two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Avoid: sad or minor-key endings, fading away, modern orchestral trailer sounds.",
+  "seconds": 14,
+  "kind": "music"
  }
 }
