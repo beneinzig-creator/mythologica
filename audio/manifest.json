@@ -1248,5 +1248,185 @@
   "prompt": "Triumphant victory fanfare, about 14 seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour. Instruments: two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Avoid: sad or minor-key endings, fading away, modern orchestral trailer sounds.",
   "seconds": 14,
   "kind": "music"
+ },
+ "foe/fenrir/idle-1.mp3": {
+  "prompt": "A low, steady wolf growl and heavy panting that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when watching and waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/fenrir/idle-2.mp3": {
+  "prompt": "A low, steady wolf growl and heavy panting that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when watching and waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/fenrir/angry-1.mp3": {
+  "prompt": "A sharp wolf snarl with bared teeth that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/fenrir/angry-2.mp3": {
+  "prompt": "A sharp wolf snarl with bared teeth that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/fenrir/rage-1.mp3": {
+  "prompt": "Several wolves snarling and snapping their jaws at once that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/fenrir/happy-1.mp3": {
+  "prompt": "Excited wolf yips and a short eager howl that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/fenrir/happy-2.mp3": {
+  "prompt": "Excited wolf yips and a short eager howl that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/fenrir/worry-1.mp3": {
+  "prompt": "An uneasy wolf whine and a low nervous growl that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/fenrir/sad-1.mp3": {
+  "prompt": "A wounded wolf whimpering, fading out that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when beaten, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/fenrir/win-1.mp3": {
+  "prompt": "A whole wolf pack howling together in triumph that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when they have won the hunt, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/fenrir/win-2.mp3": {
+  "prompt": "A whole wolf pack howling together in triumph that the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood would make when they have won the hunt, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/fenrir/dead-1.mp3": {
+  "prompt": "A wolf's last yelp, then a heavy body falling into deep snow. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/fenrir/rule-1.mp3": {
+  "prompt": "A lone wolf howl rising in a cold forest, answered by another. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/fenrir/rule-2.mp3": {
+  "prompt": "A lone wolf howl rising in a cold forest, answered by another. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/fenrir/big-1.mp3": {
+  "prompt": "A heavy chain snapping apart, then a giant wolf's deep, thunderous snarl. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/fenrir/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. Fenrir's Brood: a hard frame drum hit, a fierce low tagelharpa phrase like a wolf closing in, and a distant howl-like bone flute note. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-fenrir-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest. Lead instrument: a gritty bowed tagelharpa (Nordic bowed lyre), playing a tense, prowling, catchy minor-key hunting melody with a clear hook that repeats. Accompanied only by a deep frame drum beating like running paws and a low throat-sung drone. Wild, hungry and relentless, like being stalked through a moonlit pine forest, medium tempo, driving pulse. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-fenrir-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood: a quieter companion piece for the background. Lead instrument: a soft bowed tagelharpa, playing a slower, quieter variation of the same prowling hunting melody. Accompanied only by only a soft, distant frame drum. Cold and watchful, wolves circling just out of sight, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "foe/jotnar/idle-1.mp3": {
+  "prompt": "A slow, deep, rumbling giant's breath, like wind in a mountain cave that the Jotnar, enormous ancient frost giants of endless winter would make when calm and patient, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/jotnar/idle-2.mp3": {
+  "prompt": "A slow, deep, rumbling giant's breath, like wind in a mountain cave that the Jotnar, enormous ancient frost giants of endless winter would make when calm and patient, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/jotnar/angry-1.mp3": {
+  "prompt": "A deep, booming giant's grunt of annoyance that the Jotnar, enormous ancient frost giants of endless winter would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/jotnar/angry-2.mp3": {
+  "prompt": "A deep, booming giant's grunt of annoyance that the Jotnar, enormous ancient frost giants of endless winter would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/jotnar/rage-1.mp3": {
+  "prompt": "A huge, furious giant's bellow echoing off ice that the Jotnar, enormous ancient frost giants of endless winter would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/jotnar/happy-1.mp3": {
+  "prompt": "A slow, deep, rumbling giant's laugh that the Jotnar, enormous ancient frost giants of endless winter would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/jotnar/happy-2.mp3": {
+  "prompt": "A slow, deep, rumbling giant's laugh that the Jotnar, enormous ancient frost giants of endless winter would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/jotnar/worry-1.mp3": {
+  "prompt": "A low, uneasy giant's hum and a heavy shifting of weight that the Jotnar, enormous ancient frost giants of endless winter would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/jotnar/sad-1.mp3": {
+  "prompt": "A long, deep giant's groan sinking away that the Jotnar, enormous ancient frost giants of endless winter would make when beaten, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/jotnar/win-1.mp3": {
+  "prompt": "A booming, triumphant giant's laugh over a howling winter wind that the Jotnar, enormous ancient frost giants of endless winter would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/jotnar/win-2.mp3": {
+  "prompt": "A booming, triumphant giant's laugh over a howling winter wind that the Jotnar, enormous ancient frost giants of endless winter would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/jotnar/dead-1.mp3": {
+  "prompt": "A huge block of ice cracking and crumbling into snow. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/jotnar/rule-1.mp3": {
+  "prompt": "A bitter winter wind gusting and snow swirling, with ice creaking. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.8,
+  "kind": "sfx"
+ },
+ "foe/jotnar/rule-2.mp3": {
+  "prompt": "A bitter winter wind gusting and snow swirling, with ice creaking. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.8,
+  "kind": "sfx"
+ },
+ "foe/jotnar/big-1.mp3": {
+  "prompt": "A great howling blizzard sweeping in, a deep rumble of frozen ground. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/jotnar/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. The Jotnar: one huge, slow drum hit like a giant's footstep, a long deep lur horn call, and a cold, airy bone flute over howling wind. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-jotnar-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Jotnar, enormous frost giants bringing an endless winter across frozen mountains. Lead instrument: a deep, slow wooden lur horn, playing a heavy, slow, majestic minor-key giant's theme with a clear, memorable hook that repeats. Accompanied only by slow, heavy frame drum beats like a giant's footsteps and a cold, breathy bone flute. Huge, cold, ancient and menacing, glacial slow tempo, wide and icy. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-jotnar-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Jotnar: a quieter companion piece for the background. Lead instrument: a breathy bone flute, playing a quiet, slow variation of the same giant's theme. Accompanied only by only a very soft, distant drum and wind. A frozen wasteland at dusk, still and cold, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "seconds": 75,
+  "kind": "music"
  }
 }

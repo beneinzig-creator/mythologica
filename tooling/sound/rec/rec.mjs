@@ -4,7 +4,7 @@ const D=new URL('.',import.meta.url).pathname;
 const OUT=D+'take/';fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'f',{recursive:true});
 const b=await launch({url:'file:///Users/beneinzig/Desktop/Mythologica-sound/index.html',prof:D+'prof',extra:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-gpu-rasterization']});
 await b.ev('(0,eval)('+JSON.stringify(fs.readFileSync('/Users/beneinzig/Desktop/Mythologica-sound/tooling/bot.js','utf8'))+');(0,eval)('+JSON.stringify(fs.readFileSync(D+'driver.js','utf8'))+');1');
-console.log(await b.ev(`(setChar('ody'),newRun(),(()=>{let n=0;while(G.phase=='draft'&&n++<40)botDraft();SFX.setMuted(false);try{localStorage.setItem('myth_vol','80');SFX.vol()}catch(e){}return G.phase})())`));
+console.log(await b.ev(`(setChar('${process.env.HERO||'ody'}'),newRun(),(()=>{let n=0;while(G.phase=='draft'&&n++<40)botDraft();SFX.setMuted(false);try{localStorage.setItem('myth_vol','80');SFX.vol()}catch(e){}return G.phase})())`));
 await new Promise(r=>setTimeout(r,2500));
 // audio tap
 await b.ev(`(()=>{const c=SFX.ctx;const d=c.createMediaStreamDestination();SFX.out.connect(d);window.ACH=[];const r=new MediaRecorder(d.stream,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:128000});r.ondataavailable=e=>{if(e.data.size)ACH.push(e.data)};window.AREC=r;r.start(1000);window.ASTART=Date.now()/1000;return 1})()`);

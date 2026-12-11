@@ -17,6 +17,12 @@
    "mode": "the Dorian and Phrygian modes over a drone",
    "materials": "bronze, ox-hide, oak wood, limestone, rope",
    "cardmat": "card stock, felt, wood, leather, cloth, breath, earth"
+  },
+  "norse": {
+   "instruments": "tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn",
+   "mode": "a dark Aeolian mode over a low drone",
+   "materials": "iron, pine wood, leather, bone, stone, snow, wool",
+   "cardmat": "card stock, leather, wool, pine wood, snow, breath, earth"
   }
  },
  "items": [
@@ -1677,6 +1683,268 @@
    "instruments_f": "two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash",
    "idea": "Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour.",
    "avoid": "sad or minor-key endings, fading away, modern orchestral trailer sounds"
+  },
+  {
+   "path": "foe/fenrir/idle",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A low, steady wolf growl and heavy panting",
+   "mood": "watching and waiting",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/angry",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A sharp wolf snarl with bared teeth",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/rage",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "Several wolves snarling and snapping their jaws at once",
+   "mood": "furious",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/happy",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "Excited wolf yips and a short eager howl",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/worry",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "An uneasy wolf whine and a low nervous growl",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/sad",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A wounded wolf whimpering, fading out",
+   "mood": "beaten",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/win",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A whole wolf pack howling together in triumph",
+   "mood": "they have won the hunt",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A wolf's last yelp, then a heavy body falling into deep snow"
+  },
+  {
+   "path": "foe/fenrir/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A lone wolf howl rising in a cold forest, answered by another"
+  },
+  {
+   "path": "foe/fenrir/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A heavy chain snapping apart, then a giant wolf's deep, thunderous snarl"
+  },
+  {
+   "path": "foe/fenrir/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Fenrir's Brood: a hard frame drum hit, a fierce low tagelharpa phrase like a wolf closing in, and a distant howl-like bone flute note"
+  },
+  {
+   "path": "music/foe-fenrir",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest",
+   "lead": "a gritty bowed tagelharpa (Nordic bowed lyre)",
+   "melody": "a tense, prowling, catchy minor-key hunting melody with a clear hook that repeats",
+   "backing": "a deep frame drum beating like running paws and a low throat-sung drone",
+   "feel": "Wild, hungry and relentless, like being stalked through a moonlit pine forest, medium tempo, driving pulse",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "music/foe-fenrir-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against Fenrir's Brood: a quieter companion piece for the background",
+   "lead": "a soft bowed tagelharpa",
+   "melody": "a slower, quieter variation of the same prowling hunting melody",
+   "backing": "only a soft, distant frame drum",
+   "feel": "Cold and watchful, wolves circling just out of sight, calmer",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "foe/jotnar/idle",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A slow, deep, rumbling giant's breath, like wind in a mountain cave",
+   "mood": "calm and patient",
+   "seconds": 1.6,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/angry",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A deep, booming giant's grunt of annoyance",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/rage",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A huge, furious giant's bellow echoing off ice",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/happy",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A slow, deep, rumbling giant's laugh",
+   "mood": "pleased",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/worry",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A low, uneasy giant's hum and a heavy shifting of weight",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/sad",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A long, deep giant's groan sinking away",
+   "mood": "beaten",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/win",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A booming, triumphant giant's laugh over a howling winter wind",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge block of ice cracking and crumbling into snow"
+  },
+  {
+   "path": "foe/jotnar/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.8,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A bitter winter wind gusting and snow swirling, with ice creaking"
+  },
+  {
+   "path": "foe/jotnar/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A great howling blizzard sweeping in, a deep rumble of frozen ground"
+  },
+  {
+   "path": "foe/jotnar/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Jotnar: one huge, slow drum hit like a giant's footstep, a long deep lur horn call, and a cold, airy bone flute over howling wind"
+  },
+  {
+   "path": "music/foe-jotnar",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against the Jotnar, enormous frost giants bringing an endless winter across frozen mountains",
+   "lead": "a deep, slow wooden lur horn",
+   "melody": "a heavy, slow, majestic minor-key giant's theme with a clear, memorable hook that repeats",
+   "backing": "slow, heavy frame drum beats like a giant's footsteps and a cold, breathy bone flute",
+   "feel": "Huge, cold, ancient and menacing, glacial slow tempo, wide and icy",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "music/foe-jotnar-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against the Jotnar: a quieter companion piece for the background",
+   "lead": "a breathy bone flute",
+   "melody": "a quiet, slow variation of the same giant's theme",
+   "backing": "only a very soft, distant drum and wind",
+   "feel": "A frozen wasteland at dusk, still and cold, calmer",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
   }
  ]
 }
