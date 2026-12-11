@@ -7737,7 +7737,7 @@ LORE.stoke='In Muspelheim nothing is wasted: every life that burns out feeds the
 F('stoke',{c:0,t:D.stoke[6],
  ai:(s,o,c)=>{const n=stkN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
  fx:(s,o)=>{const n=stkN(s);s.mana+=n;s.stk0=mDeaths;log(s.nm+' stokes the fires: +'+n+' mana.')}});
-DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:3',hint:'Their fire burns itself out, and every death stokes it higher; your army smoulders too: outlast them'});
+DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,spark:2,mspear,stoke:3',hint:'Their fire burns itself out, and every death stokes it higher; your army smoulders too: outlast them'});
 {const f=FOE.mspear;if(f)f.ai=(s,o)=>fAiKill(o,3,1.5)}
 /* Searing Bolt: whenever it kills something of theirs and doesn't cost more than it gains */
 {const f=FOE.fbolt;if(f)f.ai=(s,o)=>{let v=0,k=0;for(const x of cr(o)){if(fHp(x)<=1){v+=ev(x)+2;k++}else v+=.5}for(const x of cr(s))v-=fHp(x)<=1?(x.id=='ember'?0:ev(x)*.6):(has(x,'u')&&!x.dmg?-1:.3);return k&&v>=1?{s:v+3}:null}}
@@ -7748,7 +7748,13 @@ DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:3',
 
 
 /* Ben, 2026-12-11: Ember Sprites offer for 2; the winter deepens every turn; the Forge runs three Iron Golems */
-D.ember[9]=2;D.fraid[9]=2;D.lava[9]=2;/* Ben, 2026-12-11: Flame Raiders and Lava Hounds offer for 2 too */
+D.ember[9]=2;D.fraid[9]=2;D.lava[9]=2;
+/* Ben, 2026-12-11: Muspelheim's own fire died too fast. Sturdier bodies, and Searing Bolt (which burned its own army)
+   is replaced by cheap card draw */
+D.fraid[4]=3;if(FOE.fraid)FOE.fraid.h=3;D.lava[4]=4;if(FOE.lava)FOE.lava.h=4;D.mgnt[4]=5;if(FOE.mgnt)FOE.mgnt.h=5;
+D.spark=['Sparks of Muspelheim',1,'S',0,0,'','Draw two cards.','✨','R'];
+LORE.spark='Sparks fly from Muspelheim on every wind; where one lands, the fire giants find a way through.';
+F('spark',{c:1,t:D.spark[6],ai:(s,o,c)=>s.deck.length?{s:s.hand.length<=2?20:8}:null,fx:(s,o)=>{draw(s,2);log(s.nm+' draws two cards.')}});/* Ben, 2026-12-11: Flame Raiders and Lava Hounds offer for 2 too */
 /* Ben, 2026-12-11: Surtr costs 3 so Muspelheim's payoff lands before its fire burns out */
 D.surtr[1]=3;if(FOE.surtr)FOE.surtr.c=3;
 D.rwall[6]='Ward. At the start of each of your turns, the winter deepens (at most 3).';
