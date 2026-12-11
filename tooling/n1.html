@@ -7673,34 +7673,40 @@ DK("Hel's Legion",{d:'draug:3,wight:6,garm:2,nidh,hel,hgrasp:2',hint:'Every deat
 function aiTr(e){try{for(const x of e.bf)if(AIDK[x.id])return x.id}catch(x){}return null}
 const AIDK={
  /* Fenrir's Brood: win by freeing Fenrir, or Hati and Skoll together. Pups and Grey Wolves are fodder. */
- pgrow:{d:1.8,k:.3,l:.4,fod:['pup','wolf'],
+ pgrow:{agg:0,d:1,k:1,l:1,/* sweep: the pack is hardest when it attacks carefully and lets the offerings do the work */fod:['pup','wolf'],
   want:e=>{const w=['fenr'];if(e.bf.some(x=>x.id=='hati')||e.hand.some(x=>x.id=='hati'))w.push('skoll','hati');else w.push('hati','skoll');return w},
   always:e=>{/* Fenrir grows with every offering: once he's out, the pups feed him */
    if(!e.bf.some(x=>x.id=='fenr'))return 0;const p=cr(e).find(x=>x.id=='pup');if(p&&(e._fo||0)<3){e._fo=(e._fo||0)+1;offer(e,p);return 1}return 0}},
  /* the Jotnar: deepen the winter, land the Frost and Hill Giants, cash the winter for mana */
- rwall:{d:1.5,k:.4,l:.8,fod:['ithrl'],want:e=>['fgnt','hgnt']},
+ rwall:{d:1.5,k:.4,l:.8,fod:['ithrl'],want:e=>['rimew','fgnt','hgnt']},
  /* Loki's Court: get Loki out to steal their best */
- ltax:{d:1.5,k:.4,l:.7,fod:['imp','skinw','lrav'],want:e=>['lokis']},
+ ltax:{d:1.5,k:.4,l:.7,keep:9,fod:['imp','skinw','lrav'],/* sweep: offering freely to reach Loki beats hoarding; only a Skin-Changer with a big copy (9+) stays */want:e=>['lokis']},
  /* the Dwarven Forge: Draupnir and Brokkr for tempo, then the champion; Miners and Bombers are happy to go */
- ffire:{d:1.5,k:.4,l:.8,fod:['dmin','dbomb'],want:e=>['drpn','brokk','golem']},
+ ffire:{d:1.5,k:.4,l:.8,keep:7,fod:['dmin','dbomb','golem'],want:e=>['drpn','brokk','dmjol']},
  /* Muspelheim: race. Ember Sprites burn the player when they go; Surtr and the Giants are the payoff */
  bland:{d:2,k:.2,l:.4,b:S=>S.filter(x=>x.id=='ember'||(has(x,'u')&&fHp(x)<=1)).length*2,/* Embers and burning-out units lose nothing by swinging */fod:['ember','lava','fraid'],want:e=>['surtr','mgnt'],
   always:e=>{/* a Burnout unit that can't attack and will burn out tonight is free mana */
    const b=cr(e).find(x=>x.id!='surtr'&&has(x,'u')&&fHp(x)<=1&&(x.tap||x.frz));if(b){offer(e,b);return 1}return 0}},
  /* Hel's Legion: its own engine lives in nagAI (patch_hellegion); here it just fights hard */
- naglf:{d:1.6,k:.4,l:.4,fod:[],want:e=>[]}};
+ naglf:{d:2.2,k:.15,l:.35,/* sweep: the Legion is hardest all-in: every trade is a corpse */fod:[],want:e=>[]}};
+/* keep value: a unit is spare (fine to offer) if it's weak, or nearly dead anyway; a strong body stays unless it's at
+   1-2 health (Ben: a Golem grown to 5/8 or a Skin-Changer with a great copy shouldn't be offered) */
+const aiSpare=(C,x)=>fHp(x)<=2||pw(x)+fHp(x)<=(C.keep||6);
+/* salvage: any of our army members at 1 health is worth more as mana, if that mana buys a play right now */
+function aiSalvage(e,C){const L=cr(e).filter(x=>fHp(x)<=1&&!x.risen&&!(C.nosalv||[]).includes(x.id)).sort((a,b)=>ev(a)-ev(b));
+ for(const x of L){const after=e.mana+sv(x);if(e.hand.some(c=>cost(c)>e.mana&&cost(c)<=after&&(D[c.id][2]!='C'||cr(e).length<=AM())&&(()=>{try{const P=planScore(c);return P&&P.s>0}catch(z){return false}})())){offer(e,x);return 1}}return 0}
 const AIB0=S=>0,AIDEF={agg:0,d:1,k:1,l:1,b:AIB0};
 function aiSty(e){try{if(!e||e!==G.e||G.boss)return AIDEF;const t=aiTr(e);if(!t)return AIDEF;
  /* low on life: play it safe */
  if(e.life<=5)return{agg:0,d:1.2,k:1,l:1,b:AIB0};
- const c=AIDK[t];return{agg:1,d:c.d,k:c.k,l:c.l,b:c.b||AIB0}}catch(x){}return AIDEF}
+ const c=AIDK[t];return{agg:c.agg??1,d:c.d,k:c.k,l:c.l,b:c.b||AIB0}}catch(x){}return AIDEF}
 function aiRush(e){const t=aiTr(e);if(!t||G.boss||e!==G.e)return 0;const C=AIDK[t];
  if(e._rt!==G.turn){e._rt=G.turn;e._ro=0;e._fo=0}
- if(C.always&&C.always(e))return 1;
+ if(C.always&&C.always(e))return 1;if(aiSalvage(e,C))return 1;
  for(const id of C.want(e)){const c=e.hand.find(x=>x.id==id);if(!c)continue;
   const need=cost(c)-e.mana;if(need<=0)return 0;
   const isCr=D[id][2]=='C';
-  const fod=cr(e).filter(x=>C.fod.includes(x.id)&&!x.risen).sort((a,b)=>C.fod.indexOf(a.id)-C.fod.indexOf(b.id)||ev(a)-ev(b));
+  const fod=cr(e).filter(x=>C.fod.includes(x.id)&&!x.risen&&aiSpare(C,x)).sort((a,b)=>(fHp(a)<=2?0:1)-(fHp(b)<=2?0:1)||C.fod.indexOf(a.id)-C.fod.indexOf(b.id)||ev(a)-ev(b));
   const S=[];let g=0;for(const f of fod){if(g>=need)break;S.push(f);g+=sv(f)}
   if(g<need||e._ro+S.length>4)continue;
   if(isCr&&cr(e).length-S.length>=AM())continue;
@@ -7731,7 +7737,7 @@ LORE.stoke='In Muspelheim nothing is wasted: every life that burns out feeds the
 F('stoke',{c:0,t:D.stoke[6],
  ai:(s,o,c)=>{const n=stkN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
  fx:(s,o)=>{const n=stkN(s);s.mana+=n;s.stk0=mDeaths;log(s.nm+' stokes the fires: +'+n+' mana.')}});
-DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:2',hint:'Their fire burns itself out, and every death stokes it higher; your army smoulders too: outlast them'});
+DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:3',hint:'Their fire burns itself out, and every death stokes it higher; your army smoulders too: outlast them'});
 {const f=FOE.mspear;if(f)f.ai=(s,o)=>fAiKill(o,3,1.5)}
 /* Searing Bolt: whenever it kills something of theirs and doesn't cost more than it gains */
 {const f=FOE.fbolt;if(f)f.ai=(s,o)=>{let v=0,k=0;for(const x of cr(o)){if(fHp(x)<=1){v+=ev(x)+2;k++}else v+=.5}for(const x of cr(s))v-=fHp(x)<=1?(x.id=='ember'?0:ev(x)*.6):(has(x,'u')&&!x.dmg?-1:.3);return k&&v>=1?{s:v+3}:null}}
@@ -7739,6 +7745,13 @@ DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:2',
 /* Hel's Legion: Draugr come last (they keep coming back); Garm and the Wights go first */
 {const f=FOE.draug;if(f)f.ai=s=>!fRoom(s)?null:s.hand.some(x=>x.id!='draug'&&D[x.id][2]=='C'&&cost(x)<=s.mana)?{s:2}:{s:6}}
 {const f=FOE.garm;if(f)f.ai=s=>fRoom(s)?{s:12}:null}
+
+
+/* Ben, 2026-12-11: Ember Sprites offer for 2; the winter deepens every turn; the Forge runs three Iron Golems */
+D.ember[9]=2;
+D.rwall[6]='Ward. At the start of each of your turns, the winter deepens (at most 3).';
+F('rwall',{t:D.rwall[6],up:s=>fD3(s,1)});
+DK('The Dwarven Forge',{d:'dmin:2,dsmith:2,dbomb:2,brokk,golem:3,dshld:2,dhelm:2,dmjol,dkeg,drpn',hint:'They forge armor for one champion and carry fire-kegs; Iron Golems feed the forge when offered, and every item they play makes their strongest stronger'});
 
 
 try{(function(){const dk=(typeof DECKS!='undefined'&&DECKS['The Dwarven Forge'])||null;
