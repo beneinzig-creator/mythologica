@@ -561,14 +561,14 @@ const mkT=S=>{const tgm={},pool=S.slice().sort((x,y)=>cdmg(y)-cdmg(x));for(const
 let bestS=null,bs=-1e9;const n=free.length;
 for(let m=0;m<(1<<n);m++){const S=[...must,...free.filter((_,i)=>m>>i&1)];if(!S.length&&must.length)continue;if(S.length>1&&duelOn())continue;
 for(const tgm of S.length?[{},mkT(S)]:[{}]){const r=S.length?combatEval(S,Bp,p.life,tgm):{dmg:0,gain:0,loss:0};
-let sc;if(r.dmg>=p.life)sc=5000;else{const w=FUT?3:p.life<=8?2:1.2,ret=FUT?0:(()=>{const c=counter(S);return c>=e.life?1000:c*(e.life<=12?1.2:.6)*aiSty(e).k})();const _y=aiSty(e);sc=w*r.dmg+r.gain-(FUT?.5:1)*r.loss*_y.l-ret+(S.length?.01:0)+_y.b(S)}
+let sc;if(r.dmg>=p.life)sc=5000;else{const w=FUT?3:p.life<=8?2:1.2,_y=aiSty(e),ret=FUT?0:(()=>{const c=counter(S);return c>=e.life?1000:c*(e.life<=12?1.2:.6)*_y.k})();sc=w*r.dmg*_y.d+r.gain-(FUT?.5:1)*r.loss*_y.l-ret+(S.length?.01:0)+_y.b(S)}
 if(sc>bs){bs=sc;bestS={S,tgm}}}}
 return bestS}
 async function enemyTurn(){const e=G.e,p=G.p,g=G;G.phase='enemy';e.mana=(G.boss&&BOSS[G.bi].mp||2)+hdb(e);G.sel=[];G.mode=0;
 for(const c of e.bf){if(c.frz)c.frz--;else c.tap=0;c.sick=0;c.att=0;c.sw=0}upkeep(e,p);sweep();markQ();circeStart();try{bossStart()}catch(e2){}draw(e,1);foreIn();try{thEnemyWear(e,1)}catch(e2){}G.msg=e.nm+' takes its turn…';
 G.qp=0;G.qk=0;G.qrs=0;G.eForce=0;const PT=e.bf.some(x=>isId(x,'fate'))?5000:3000;const pause=async()=>{render();let r=PT;while(r>0){await wait(100);if(g!=G)return false;if(G.phase!='enemy')return false;if(G.qp)continue;if(G.qrs){G.qrs=0;r=PT;continue}r-=100}return g==G&&G.phase=='enemy'};if(!await pause())return;
-let ns=0;const lethalNow=()=>{const r=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));return r.length>0&&combatEval(r,B,p.life,{}).dmg>=p.life};for(let i=0;i<14;i++){if(lethalNow())break;const opts=e.hand.map(c=>({c,pl:planScore(c)})).filter(x=>x.pl&&x.pl.s>0),aff=opts.filter(x=>cost(x.c)<=e.mana).sort((a,b)=>(b.c.fcome?1:0)-(a.c.fcome?1:0)||b.pl.s-a.pl.s||cost(b.c)-cost(a.c)),top=(G.eForce&&aff.find(x=>x.c===G.eForce))||aff[0];
-{let s=0;if(ns<(fenOff()?4:2))for(const x of opts.filter(x=>cost(x.c)>e.mana&&(!top||x.pl.s>=top.pl.s+3&&cost(x.c)>=3)).sort((a,b)=>b.pl.s-a.pl.s)){const c=x.c,tgtOk=D[c.id][2]!='C'||cr(e).length<=AM();
+let ns=0;const lethalNow=()=>{const r=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));return r.length>0&&combatEval(r,B,p.life,{}).dmg>=p.life};for(let i=0;i<14;i++){if(lethalNow())break;try{if(aiRush(e)){if(!await pause())return;continue}}catch(x){}const opts=e.hand.map(c=>({c,pl:planScore(c)})).filter(x=>x.pl&&x.pl.s>0),aff=opts.filter(x=>cost(x.c)<=e.mana).sort((a,b)=>(b.c.fcome?1:0)-(a.c.fcome?1:0)||b.pl.s-a.pl.s||cost(b.c)-cost(a.c)),top=(G.eForce&&aff.find(x=>x.c===G.eForce))||aff[0];
+{let s=0;if(!aiTr(e)&&ns<(fenOff()?4:2))for(const x of opts.filter(x=>cost(x.c)>e.mana&&(!top||x.pl.s>=top.pl.s+3&&cost(x.c)>=3)).sort((a,b)=>b.pl.s-a.pl.s)){const c=x.c,tgtOk=D[c.id][2]!='C'||cr(e).length<=AM();
 const alt=e.bf.some(y=>isId(y,'altar'))?1:0,need=cost(c)-e.mana,val=y=>ev(y),S=[];let gn=0;for(const y of cr(e).sort((a,b)=>val(a)-val(b))){if(gn>=need)break;S.push(y);gn+=sv(y)+alt}
 const ok=fenOk(c)?(tgtOk&&gn>=need&&S.length<=(c.id=='fenr'?4:2)&&S.every(y=>c.id=='fenr'?(FOE[y.id]&&FOE[y.id].tag=='wolf'&&y.id!='fenr'):y.id=='pup')):tgtOk&&gn>=need&&S.length<=2&&(D[c.id][2]!='C'||cr(e).length-S.length<AM())&&(S.every(y=>y.dmg>0&&th(y)-y.dmg<=1)||x.pl.s>=S.reduce((n,y)=>n+val(y),0)+4);
 if(ok){S.forEach(y=>{offer(e,y);ns++});G.eForce=c;s=1;break}}
@@ -581,7 +581,7 @@ try{if(thEnemyWear(e,0)){render()}}catch(e2){}
 const Bp0=cr(p).filter(b=>!b.tap&&!has(b,'n')),r0=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),LETHAL=r0.length&&combatEval(r0,Bp0,p.life,{}).dmg>=p.life;
 const pA=cr(p).filter(c=>!has(c,'k')&&pw(c)>0&&!(c.tap&&c.frz)),myA=Math.max(0,...cr(p).filter(x=>!x.def).map(x=>pwr(x)));
 const FUT0=!LETHAL&&combatEval(pA,cr(e).filter(b=>!b.tap&&!has(b,'n')),e.life,{}).dmg>=e.life;
-for(const c of cr(e)){const want=has(c,'k')?1:has(c,'n')?0:(pA.length&&pw(c)>0&&!pA.some(a=>canBlock(c,a)))?0:(LETHAL||FUT0)&&pw(c)>0?0:(isId(c,'poly')||c.forced)?0:pw(c)==0?1:th(c)-c.dmg<=1?1:(e.life<=6&&myA>0&&th(c)-c.dmg<=myA)?1:0;
+for(const c of cr(e)){const want=has(c,'k')?1:has(c,'n')?0:(pA.length&&pw(c)>0&&!pA.some(a=>canBlock(c,a)))?0:(LETHAL||FUT0)&&pw(c)>0?0:(isId(c,'poly')||c.forced)?0:pw(c)==0?1:(th(c)-c.dmg<=1&&!aiSty(e).agg)?1:(e.life<=6&&myA>0&&th(c)-c.dmg<=myA)?1:0;
 if(!!c.def!=!!want&&!c.sw&&!(want&&c.att)){if(!stance(e,c)){log(e.nm+' sets '+D[c.id][0]+' to '+(c.def?'defense.':'attack.'));if(!await pause())return}}}
 let plan=attackPlan(e,p);{const all=cr(e).filter(canAtk).filter(c=>pwr(c)>0).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));if(all.length&&combatEval(all,B,p.life,{}).dmg>=p.life&&(!plan||combatEval(plan.S,B,p.life,{}).dmg<p.life))plan={S:all,tgm:{}}}if(!plan||!plan.S.length){log(e.nm+' holds position.');return endE()}
 G.cmb=launch(e,plan.S,plan.tgm);G.phase='blockP';G.blk=0;G.msg='They attack! Click your army member, then the attacker to block (two blockers can gang up on one attacker). Quick spells and offerings work now. A dashed red outline marks a targeted army member.';chk();render()}
@@ -7668,20 +7668,73 @@ F('garm',{c:2,a:3,h:3,f:'',tag:'hel',t:D.garm[6]});
 DK("Hel's Legion",{d:'draug:3,wight:6,garm:2,nidh,hel,hgrasp:2',hint:'Every death is a corpse for Naglfar; at three, the ship of the dead raises the strongest of the fallen for Hel'});
 
 
-/* ===== patch_aipilot (2026-12-10): attack styles and deck-specific play for the reworked Odin opponents ===== */
-const AISTY={
- bland:{k:.25,l:1,b:S=>S.filter(x=>['fraid','lava','mgnt'].includes(x.id)).length*1.2},   /* Muspelheim: race; Burnout units lose health anyway */
- pgrow:{k:.5,l:1,b:S=>0},                                                                     /* Fenrir's Brood: the pack hunts */
- naglf:{k:.6,l:.6,b:S=>0},                                                                    /* Hel's Legion: every trade is a corpse */
- ffire:{k:.7,l:1,b:S=>0},                                                                     /* the Dwarven Forge: the champion swings */
- rwall:{k:.8,l:1,b:S=>0}};
-const AIDEF={k:1,l:1,b:S=>0};
-function aiSty(e){try{if(!e||e!==G.e||G.boss)return AIDEF;for(const x of e.bf){const s=AISTY[x.id];if(s){if(x.id=='pgrow'&&e.bf.some(y=>y.id=='fenr'&&y.free6))return{k:.3,l:1,b:S=>0};return s}}}catch(x){}return AIDEF}
-/* Fenrir's Brood: once Fenrir is loose, the pack goes all in */
-/* Loki's Court: Loki is worth offering for, so the AI cashes Imps and Skin-Changers to reach him */
-{const f=FOE.lokis;if(f){const a0=f.ai;f.ai=(s,o,c)=>{if(cost(c)>s.mana)return fRoom(s)&&cr(o).length?{s:25}:null;return a0?a0(s,o,c):{s:30}}}}
-/* Muspelheim: Searing Bolt whenever it kills something of theirs and doesn't cost more than it gains */
-{const f=FOE.fbolt;if(f)f.ai=(s,o)=>{let v=0,k=0;for(const x of cr(o)){if(fHp(x)<=1){v+=ev(x)+2;k++}else v+=.5}for(const x of cr(s))v-=fHp(x)<=1?ev(x)+1:(has(x,'u')&&!x.dmg?-1:.3);return k&&v>=1.5?{s:v+2}:null}}
+/* ===== patch_aipilot: how the reworked Odin opponents play ===== */
+function aiTr(e){try{for(const x of e.bf)if(AIDK[x.id])return x.id}catch(x){}return null}
+const AIDK={
+ /* Fenrir's Brood: win by freeing Fenrir, or Hati and Skoll together. Pups and Grey Wolves are fodder. */
+ pgrow:{d:1.8,k:.3,l:.4,fod:['pup','wolf'],
+  want:e=>{const w=['fenr'];if(e.bf.some(x=>x.id=='hati')||e.hand.some(x=>x.id=='hati'))w.push('skoll','hati');else w.push('hati','skoll');return w},
+  always:e=>{/* Fenrir grows with every offering: once he's out, the pups feed him */
+   if(!e.bf.some(x=>x.id=='fenr'))return 0;const p=cr(e).find(x=>x.id=='pup');if(p&&(e._fo||0)<3){e._fo=(e._fo||0)+1;offer(e,p);return 1}return 0}},
+ /* the Jotnar: deepen the winter, land the Frost and Hill Giants, cash the winter for mana */
+ rwall:{d:1.5,k:.4,l:.8,fod:['ithrl'],want:e=>['fgnt','hgnt']},
+ /* Loki's Court: get Loki out to steal their best */
+ ltax:{d:1.5,k:.4,l:.7,fod:['imp','skinw','lrav'],want:e=>['lokis']},
+ /* the Dwarven Forge: Draupnir and Brokkr for tempo, then the champion; Miners and Bombers are happy to go */
+ ffire:{d:1.5,k:.4,l:.8,fod:['dmin','dbomb'],want:e=>['drpn','brokk','golem']},
+ /* Muspelheim: race. Ember Sprites burn the player when they go; Surtr and the Giants are the payoff */
+ bland:{d:2,k:.2,l:.4,b:S=>S.filter(x=>x.id=='ember'||(has(x,'u')&&fHp(x)<=1)).length*2,/* Embers and burning-out units lose nothing by swinging */fod:['ember','lava','fraid'],want:e=>['surtr','mgnt'],
+  always:e=>{/* a Burnout unit that can't attack and will burn out tonight is free mana */
+   const b=cr(e).find(x=>x.id!='surtr'&&has(x,'u')&&fHp(x)<=1&&(x.tap||x.frz));if(b){offer(e,b);return 1}return 0}},
+ /* Hel's Legion: its own engine lives in nagAI (patch_hellegion); here it just fights hard */
+ naglf:{d:1.6,k:.4,l:.4,fod:[],want:e=>[]}};
+const AIB0=S=>0,AIDEF={agg:0,d:1,k:1,l:1,b:AIB0};
+function aiSty(e){try{if(!e||e!==G.e||G.boss)return AIDEF;const t=aiTr(e);if(!t)return AIDEF;
+ /* low on life: play it safe */
+ if(e.life<=5)return{agg:0,d:1.2,k:1,l:1,b:AIB0};
+ const c=AIDK[t];return{agg:1,d:c.d,k:c.k,l:c.l,b:c.b||AIB0}}catch(x){}return AIDEF}
+function aiRush(e){const t=aiTr(e);if(!t||G.boss||e!==G.e)return 0;const C=AIDK[t];
+ if(e._rt!==G.turn){e._rt=G.turn;e._ro=0;e._fo=0}
+ if(C.always&&C.always(e))return 1;
+ for(const id of C.want(e)){const c=e.hand.find(x=>x.id==id);if(!c)continue;
+  const need=cost(c)-e.mana;if(need<=0)return 0;
+  const isCr=D[id][2]=='C';
+  const fod=cr(e).filter(x=>C.fod.includes(x.id)&&!x.risen).sort((a,b)=>C.fod.indexOf(a.id)-C.fod.indexOf(b.id)||ev(a)-ev(b));
+  const S=[];let g=0;for(const f of fod){if(g>=need)break;S.push(f);g+=sv(f)}
+  if(g<need||e._ro+S.length>4)continue;
+  if(isCr&&cr(e).length-S.length>=AM())continue;
+  S.forEach(f=>{offer(e,f);e._ro++});G.eForce=c;return 1}
+ return 0}
+/* win-condition cards beat ordinary plays when affordable */
+{const _p=planScore;planScore=function(c){let r=_p.apply(this,arguments);try{const e=G.e,t=aiTr(e);if(t&&!G.boss&&e.hand.includes(c)&&AIDK[t].want(e).includes(c.id)){const room=D[c.id][2]!='C'||cr(e).length<AM();if(room)r=Object.assign({},r||{},{s:Math.max(r&&r.s||0,40)})}}catch(x){}return r}}
+
+/* --- the Jotnar's mana engine (Ben, 2026-12-11): cash the winter in --- */
+D.wtithe=["Winter's Tithe",0,'S',0,0,'','Gain 1 mana for each winter, then the winter eases by 1.','❄️','J'];
+LORE.wtithe='The jötnar take their due from the long winter: every frozen field is theirs to spend.';
+const aiBuys=(s,c,after)=>s.hand.some(x=>x!==c&&cost(x)>s.mana&&cost(x)<=after&&(()=>{try{const P=planScore(x);return P&&P.s>0}catch(e){return false}})());
+F('wtithe',{c:0,t:D.wtithe[6],
+ ai:(s,o,c)=>{const w=fW3(s);if(!w)return null;return aiBuys(s,c,s.mana+w)?{s:30+w}:null},
+ fx:(s,o)=>{const w=fW3(s);if(!w)return;s.mana+=w;log(s.nm+' takes the winter\'s tithe: +'+w+' mana.');fE3(s,1)}});
+DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:2,icesp:1,avlch:2,wtithe:2',hint:'The winter deepens every other turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
+/* Jotnar spells: take a good chance */
+{const f=FOE.icesp;if(f)f.ai=(s,o)=>fAiKill(o,2+fW3(s),1.5)}
+{const f=FOE.avlch;if(f)f.ai=(s,o)=>fW3(s)>=2?fAiKill(o,fW3(s),1):null}
+
+/* --- Muspelheim's mana engine (Ben, 2026-12-11): every death stokes the fire --- */
+let mDeaths=0;
+{const _d=egDie;egDie=function(){mDeaths++;return _d.apply(this,arguments)}}
+{const _x=endE;endE=function(){try{if(G.e)G.e.stk0=mDeaths}catch(x){}return _x.apply(this,arguments)}}
+const stkN=s=>Math.max(0,mDeaths-(s.stk0==null?mDeaths:s.stk0));
+D.stoke=['Stoke the Fires',0,'S',0,0,'','Gain 1 mana for each army member that died since your last turn ended (either side).','🔥','R'];
+LORE.stoke='In Muspelheim nothing is wasted: every life that burns out feeds the flame that comes after.';
+F('stoke',{c:0,t:D.stoke[6],
+ ai:(s,o,c)=>{const n=stkN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=stkN(s);s.mana+=n;s.stk0=mDeaths;log(s.nm+' stokes the fires: +'+n+' mana.')}});
+DK('Muspelheim',{d:'ember:3,fraid:3,lava:2,mgnt:2,surtr,fbolt:2,mspear,stoke:2',hint:'Their fire burns itself out, and every death stokes it higher; your army smoulders too: outlast them'});
+{const f=FOE.mspear;if(f)f.ai=(s,o)=>fAiKill(o,3,1.5)}
+/* Searing Bolt: whenever it kills something of theirs and doesn't cost more than it gains */
+{const f=FOE.fbolt;if(f)f.ai=(s,o)=>{let v=0,k=0;for(const x of cr(o)){if(fHp(x)<=1){v+=ev(x)+2;k++}else v+=.5}for(const x of cr(s))v-=fHp(x)<=1?(x.id=='ember'?0:ev(x)*.6):(has(x,'u')&&!x.dmg?-1:.3);return k&&v>=1?{s:v+3}:null}}
+
 /* Hel's Legion: Draugr come last (they keep coming back); Garm and the Wights go first */
 {const f=FOE.draug;if(f)f.ai=s=>!fRoom(s)?null:s.hand.some(x=>x.id!='draug'&&D[x.id][2]=='C'&&cost(x)<=s.mana)?{s:2}:{s:6}}
 {const f=FOE.garm;if(f)f.ai=s=>fRoom(s)?{s:12}:null}
