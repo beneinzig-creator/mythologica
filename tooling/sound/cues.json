@@ -8,7 +8,8 @@
   "card": "{sound}. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only ({cardmat}). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.{avoid}",
   "foemusic": "Instrumental loop for one opponent in a hand-painted mythology card game. {screen}. Lead instrument: {lead}, playing {melody}. Accompanied only by {backing}. {feel}. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.{avoid}",
   "bossmusic": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. {screen}. The story: {story} Full cinematic ensemble: {ensemble}. Main theme: {melody}. {feel}. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.{avoid}",
-  "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}"
+  "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}",
+  "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}"
  },
  "realms": {
   "greek": {
@@ -1665,6 +1666,17 @@
    "influence": 0.5,
    "avoid": "bells, chimes, drums",
    "sound": "A sacred open-air temple altar at dusk: a small offering fire softly crackling, a warm breeze through olive trees, and a soft distant wordless choir hum like a prayer"
+  },
+  {
+   "path": "music/greek-victory",
+   "template": "fanfare",
+   "realm": "greek",
+   "seconds": 14,
+   "variants": 3,
+   "moment": "beating the act's final boss",
+   "instruments_f": "two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash",
+   "idea": "Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour.",
+   "avoid": "sad or minor-key endings, fading away, modern orchestral trailer sounds"
   }
  ]
 }

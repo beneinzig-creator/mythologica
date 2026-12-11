@@ -65,6 +65,7 @@ const AUD=(()=>{
   const f=foe();if(f)preload(['music/foe-'+f,'music/foe-'+f+'-b','sfx/card','sfx/cards','sfx/reveal']),f&&preload(['sting','idle','angry','rage','happy','worry','sad','dead','rule','big','win'].map(k=>'foe/'+f+'/'+k));
   if(G&&G.rt&&typeof EN!='undefined'&&typeof FIG!='undefined'){const nx=EN[G.rt[G.fi]];const id=nx&&FIG[nx.n];if(id)preload(['sting','idle','angry','happy','dead'].map(k=>'foe/'+id+'/'+k).concat(['music/foe-'+id]))}
   if(G&&G.phase=='bossp'&&G.bs&&typeof BOSS!='undefined'&&typeof FIG!='undefined')G.bs.forEach(i=>{const id=BOSS[i]&&FIG[BOSS[i].n];if(id)preload(['foe/'+id+'/sting','foe/'+id+'/idle','music/foe-'+id])});
+  if(G&&G.boss&&G.e){const r=RLMK[typeof RLM=='function'?RLM():hero()];if(r)preload(['music/'+r+'-victory'])}   // the act-victory fanfare is ready before the boss falls
   if(G&&G.phase=='map'&&typeof BOSS!='undefined'&&typeof FIG!='undefined'&&typeof FLOORS!='undefined'&&G.fi>=FLOORS-1&&G.ch&&CHARS[G.ch]&&CHARS[G.ch].bo)CHARS[G.ch].bo.forEach(i=>{const id=BOSS[i]&&FIG[BOSS[i].n];if(id)preload(['sting','idle','music/foe-'+id].map(k=>k.startsWith('music')?k:'foe/'+id+'/'+k))})
   if(G&&G.log&&G.log.push===Array.prototype.push){const L=G.log;L.push=function(m){try{rule(m)}catch(e){}return Array.prototype.push.apply(this,arguments)}}
  }catch(e){}}
@@ -97,6 +98,7 @@ const AUD=(()=>{
    case 'gloat':music('');gloatAt=Date.now();return f?play(['foe/'+f+'/win']):false;
    case 'dirge':{const r=RLMK[typeof RLM=='function'?RLM():hero()];music('');const ago=Date.now()-gloatAt,w=ago<10000||(f&&play(['foe/'+f+'/win']));
     setTimeout(()=>r&&play(['music/'+r+'-lost']),w?Math.max(0,1600-(ago<10000?ago:0)):0);return true}
+   case 'fanfare':{const r=RLMK[typeof RLM=='function'?RLM():hero()];music('');return r?play(['music/'+r+'-victory'],{rate:1}):false}
    case 'win':{const r=RLMK[typeof RLM=='function'?RLM():hero()];return r?play(['music/'+r+'-won']):false}
   }return false}
  return {route,many,mood,tick,play,ev,preload,load,buf,get musName(){return musName}}})();

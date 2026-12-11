@@ -3,7 +3,7 @@ window.DRV=async function(opps){
  const W=ms=>new Promise(r=>setTimeout(r,ms));
  const log=m=>{(window.DLOG=window.DLOG||[]).push(((Date.now()-DSTART)/1000).toFixed(1)+' '+m)};
  window.DSTART=Date.now();
- for(const opp of opps){
+ for(let opp of opps){const win=opp>=300&&opp<400,lose=opp>=400;if(win)opp-=100;if(lose)opp-=200;  // 300+: that boss fight, but the hero wins it; 400+: the hero falls (to hear the act-victory fanfare / the loss sting)
   if(typeof opp=='string'){const N=G.web.nodes,adj=N[G.pos].adj;const i=adj.find(j=>N[j].t!='start')??adj[0];N[i].t=opp;N[i].cleared=0;try{render()}catch(e){}
    await W(1500);log('visit '+opp);bt('go'+i);await W(opp=="craft"?16000:9000);log('leave '+opp+' phase '+G.phase);try{bt('hdone')}catch(e){}let g=0;while(G.phase!=='map'&&g++<20){try{if(G.phase=='draft')botDraft();else bt('hdone')}catch(e){}await W(400)}continue}
   if(opp>=200){if(G.phase=='lost'||G.phase=='victory'){try{newRun()}catch(e){}let n=0;while(G.phase=='draft'&&n++<40)botDraft()}
@@ -21,7 +21,9 @@ window.DRV=async function(opps){
    if(ph=='map'&&guard>20){log('back on map');break}
    if(G.rv){await W(1300);if(G.rv){log('ok reveal');bt('ok')}continue}
    {const nb=document.querySelector('[data-b="next"]');if(nb&&ph!=='main'){await W(700);if(document.querySelector('[data-b="next"]')){log('next');bt('next')}continue}}
-   if(ph=='kleos'||ph=='victory'||ph=='lost'){log('end '+ph);break}
+   if(ph=='kleos'||ph=='victory'||ph=='lost'){log('end '+ph);if(win||lose)await W(14000);break}
+   if(lose&&ph=='main'&&G.turn>=3&&!G.cmb&&!G.rv){log('hero falls');G.p.life=0;chk();render();await W(300);continue}
+   if(win&&ph=='main'&&G.turn>=3&&!G.cmb&&!G.rv){log('boss falls');G.e.life=0;chk();render();await W(300);continue}
    if(ph=='main'&&G.turn&&G.turn!==lastTurn&&!G.cmb){lastTurn=G.turn;log('turn '+G.turn+' life '+G.p.life+'/'+G.e.life);await myTurn();continue}
    if(ph=='blockP'){await W(600);try{botBlock()}catch(e){log('block err '+e.message)}await W(300);continue}
    if(ph=='main'&&G.turn===lastTurn&&!G.cmb){await W(400);if(G.phase=='main'&&G.turn===lastTurn&&!G.cmb){try{bt('end')}catch(e){}}}
