@@ -35,7 +35,16 @@ const AIDK={
   always:e=>{/* a Burnout unit that can't attack and will burn out tonight is free mana */
    const b=cr(e).find(x=>x.id!='surtr'&&has(x,'u')&&fHp(x)<=1&&(x.tap||x.frz));if(b){offer(e,b);return 1}return 0}},
  /* Hel's Legion: its own engine lives in nagAI (patch_hellegion); here it just fights hard */
- naglf:{d:2.2,k:.15,l:.35,/* sweep: the Legion is hardest all-in: every trade is a corpse */fod:[],want:e=>[]}};
+ naglf:{d:2.2,k:.15,l:.35,/* sweep: the Legion is hardest all-in: every trade is a corpse */fod:[],want:e=>[]},
+ /* the Lotus-Eaters: put the player's army to sleep, then walk past it. Drowsy Titan drains for every sleeper.
+    sweep: posture doesn't matter; offering units to reach the Titan shrinks an army that's already too small, so it offers nothing */
+ lhz:{d:2,k:.3,l:.6,fod:[],want:e=>['titan','reaper']},
+ /* the Sirens: race in the air; Dirge of the Deep finishes; auras only once the flock is up.
+    sweep: posture doesn't matter, and offering Scouts/Eels made it easier (+8 pts), so it offers nothing */
+ canto:{d:2,k:.2,l:.5,fod:[],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
+  const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
+ /* Polyphemus (sweep: all three postures within noise, 35-37%; kept as written): land the Cyclops himself and the Elder; Sheep (life when they die) and spent Scouts/Brutes are fodder */
+ mouth:{d:1.5,k:.4,l:.8,fod:['sheep','cscout','brute','cave'],want:e=>['poly','elder']}};
 /* keep value: a unit is spare (fine to offer) if it's weak, or nearly dead anyway; a strong body stays unless it's at
    1-2 health (Ben: a Golem grown to 5/8 or a Skin-Changer with a great copy shouldn't be offered) */
 const aiSpare=(C,x)=>fHp(x)<=2||pw(x)+fHp(x)<=(C.keep||6);

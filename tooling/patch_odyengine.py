@@ -1,0 +1,56 @@
+# patch_odyengine (Ben, 2026-12-12): Odysseus's Act I opponents stalled at 2 mana a turn. Each gets a mana engine
+# that pays off its own plan, plus obvious stat fixes. Polyphemus is untouched (on target; its Sheep are its engine).
+_JSOE = r"""
+/* ---- The Lotus-Eaters: sleep is the engine. Islanders and Dart-Throwers put something to sleep when they enter,
+   then offer for 2 */
+D.lharv=['Lotus Harvest',0,'S',0,0,'','Gain 1 mana for each tapped opposing army member (at most 3).','🪷','G'];
+LORE.lharv='The lotus is gathered while the sailors dream. Every sleeper is one more pair of hands that will never row again.';
+const oeTapN=o=>Math.min(3,cr(o).filter(x=>x.tap).length);
+F('lharv',{c:0,t:D.lharv[6],
+ ai:(s,o,c)=>{const n=oeTapN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeTapN(o);s.mana+=n;log(s.nm+' harvest the lotus: +'+n+' mana.')}});
+D.isl[9]=2;D.lbow[9]=2;D.titan[1]=3;D.reaper[1]=2;
+DK('The Lotus-Eaters',{l:16,d:'isl:2,lot:2,priest,reaper:2,titan,sip,dream,censer,garden,fog,lbow:2,nshade,lharv:2'});
+
+/* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
+D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
+LORE.wreck='Every ship that answers the song ends on the rocks of Anthemoessa, and the Sirens keep what washes ashore.';
+const oeAttN=o=>Math.min(3,cr(o).filter(x=>x.att).length);
+F('wreck',{c:0,t:D.wreck[6],
+ ai:(s,o,c)=>{const n=oeAttN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeAttN(o);s.mana+=n;log(s.nm+' salvage the wrecks: +'+n+' mana.')}});
+D.scout[9]=2;D.siren[4]=3;D.song[4]=3;D.dirge[1]=4;D.scout[3]=2;D.lure[1]=2;
+DK('The Sirens',{d:'scout:3,song:3,siren:3,eel,lyre,skies,shoal,melody,lure,dirge,wreck:2'});
+
+/* ---- The Phaeacians: the fleet pays for itself. Harder-hitting oarsmen, a cheaper King */
+D.feast=["Alcinous's Feast",0,'S',0,0,'','Gain 1 mana for each Fleet army member you have (at most 3).','🍇','W'];
+LORE.feast='In the hall of Alcinous the feast never ends; the Phaeacians row hard and are paid in wine and song.';
+const oeFleetN=s=>Math.min(3,cr(s).filter(x=>has(x,'l')).length);
+F('feast',{c:0,t:D.feast[6],
+ ai:(s,o,c)=>{const n=oeFleetN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeFleetN(s);s.mana+=n;log(s.nm+' feast in the hall of Alcinous: +'+n+' mana.')}});
+D.oarsman[9]=2;D.navig[3]=2;D.phguard[3]=2;D.alcinous[1]=4;
+DK('The Phaeacians',{d:'oarsman:2,navig:3,phguard:3,nausi,alcinous,sails,gift,trident,feast:2'});
+
+/* ---- The Shades of Hades: the Hungry Dead is already an engine; the payoffs were too dear and the Shades too frail */
+D.tiresias[1]=3;D.libation[1]=3;D.shade1[9]=2;
+/* round 2: the Shades died the turn they landed (2 health), so nothing ever attacked */
+D.mourner[4]=3;D.shade1[3]=2;D.warden[1]=2;
+/* round 3: Restless Shades kept coming back into a full hand; one fewer, one more Warden */
+DK('The Shades of Hades',{l:15,d:'shade1:4,mourner:4,warden:4,tiresias,libation,pit'});
+
+/* ---- The Cicones: a rush that ran out of time. More life, Raiders offer for 2 */
+D.mraid[9]=2;D.chief[1]=3;D.mpill[1]=2;
+DK('The Cicones',{l:12});
+
+/* AI: simple entries (Ben: the decks will change, don't over-tune) */
+Object.assign(AIDK,{
+ lhz:{d:2,k:.3,l:.6,fod:['isl','lbow'],want:e=>['titan','reaper','dream']},
+ canto:{d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
+  const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
+ blackship:{d:1.5,k:.4,l:.8,fod:['oarsman'],want:e=>['alcinous']},
+ hdead:{d:2.2,k:.15,l:.35,fod:['shade1'],want:e=>['tiresias','libation']},
+ hitr:{d:2.2,k:.15,l:.35,fod:['mraid'],want:e=>['chief','mpill','burn']}});
+"""
+i = out.rindex("\n</script>")
+out = out[:i] + "\n" + _JSOE + out[i:]

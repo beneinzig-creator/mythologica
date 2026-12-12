@@ -2672,7 +2672,10 @@
 "garm": "oc",
 "wtithe": "ocs",
 "stoke": "ocs",
-"spark": "ocs"
+"spark": "ocs",
+"lharv": "cs",
+"wreck": "cs",
+"feast": "cs"
 },
 "hero": {
 "odin": {
@@ -3367,6 +3370,9 @@
 "garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnar\u00f6k.",
 "wtithe": "The frost giants gather up the long winter's frost like a hoard of silver, and the ice grows thin wherever they take it.",
 "stoke": "Fire giants shovel the ashes and broken arms of the fallen into Muspelheim's furnace: every life that burns out feeds the next flame.",
-"spark": "Sparks stream out of Muspelheim across the black void of Ginnungagap; where one lands, the fire giants find a way through."
+"spark": "Sparks stream out of Muspelheim across the black void of Ginnungagap; where one lands, the fire giants find a way through.",
+"lharv": "The lotus is gathered while the sailors dream: Lotus-Eaters filling their baskets with pale blossoms among Odysseus's sleeping crew in the misty fields.",
+"wreck": "Ships that answer the song end on the rocks of Anthemoessa; the Sirens perch on the wreck and keep what washes ashore.",
+"feast": "In the hall of Alcinous the feast never ends: Phaeacian oarsmen paid in wine, grapes and song."
 }
 }

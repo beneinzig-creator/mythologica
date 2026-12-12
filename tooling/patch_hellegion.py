@@ -46,14 +46,14 @@ for(const k in CHARS)for(const e of CHARS[k].en||[])if(e.n=="Hel's Legion"){e.mt
 /* a Risen army member that dies goes back to its owner's graveyard */
 {const _d=egDie;egDie=function(s,c){_d.apply(this,arguments);try{if(c&&c.risen){delete c.risen;const ow=c.rOwn;delete c.rOwn;if(ow&&ow!==s){const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);ow.gy.push(c)}}}}catch(e){}}}
 /* the cards */
-F('draug',{c:1,a:1,h:3,f:'',tag:'hel',t:'When it dies, a Draugr goes into your hand.',die:s=>{s.hand.push(mk('draug'));log('The Draugr crawls back from its barrow.')}});
+F('draug',{c:1,a:2,h:3,f:'',tag:'hel',t:'When it dies, a Draugr goes into your hand.',die:s=>{s.hand.push(mk('draug'));log('The Draugr crawls back from its barrow.')}});
 D.wight[1]=1;D.wight[3]=1;D.wight[4]=2;D.wight[5]='';D.wight[6]='';D.wight[9]=3;F('wight',{c:1,a:1,h:2,f:'',tag:'hel',t:'',ai:s=>fRoom(s)?{s:8}:null});
 F('hgrasp',{c:2,t:D.hgrasp[6],ai:(s,o)=>{const T=fTop(cr(o).filter(x=>x.dmg>0&&!has(x,'w')));return T?{s:4+ev(T),t:T}:null},fx:(s,o,t)=>{if(t&&t.dmg>0){fDestroy(t);log('The grave takes '+fNm(t)+'.')}}});
 LORE.wight='Barrow-wights sleep on their grave-gold. Dig one up and the gold comes with it.';
 F('nidh',{c:4,a:4,h:5,f:'f',tag:'hel',t:'Whenever a corpse is added to Naglfar, it gets +1/+1 permanently.'});
-D.hel=['Hel, Queen of the Dead',4,'C',3,5,'','Army members you offer count as corpses.','👑','H',3];
+D.hel=['Hel, Queen of the Dead',4,'C',4,5,'','Army members you offer count as corpses.','👑','H',3];
 LORE.hel='Loki\'s daughter, half a living woman and half blue-black like a corpse. Odin gave her everyone who does not die in battle.';
-F('hel',{c:4,a:3,h:5,f:'',tag:'hel',t:D.hel[6],ai:s=>fRoom(s)?{s:45}:null});
+F('hel',{c:4,a:4,h:5,f:'',tag:'hel',t:D.hel[6],ai:s=>fRoom(s)?{s:45}:null});
 D.garm=['Garm, Hound of Hel',2,'C',3,3,'','When it fights an army member, both die.','🐕','H',1];
 LORE.garm='Garm bays before the cave at Hel\'s gate. On the last day he breaks his chain, and he and Tyr kill each other.';
 F('garm',{c:2,a:3,h:3,f:'',tag:'hel',t:D.garm[6]});
