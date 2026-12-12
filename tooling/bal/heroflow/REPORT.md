@@ -24,7 +24,13 @@ Specific causes:
 ### Odin
 - **Blood price is a flat 2 life** (Blót Bowl makes it 1). It was 2, 3, 4, 5. Still once a turn (twice with the Hanged God).
 - **Mead of Kvasir** (it used to reset the price, which no longer rises): *"Draw a card. You can pay Blood price one more time this turn."*
-- *(Round 2, Ben: no Frenzy Bulldoze; it was too odd. Frenzy stays +1/+0 for Berserkers.)*
+- *(Round 2, Ben: no Frenzy Bulldoze; it was too odd.)*
+- **Frenzy** (round 3). It was only +1/+0 for Berserkers and Odin reached it on about 8% of turns.
+  - It is now the top step of **Battle-rage**: +2 power while Wounded, +3 in a Frenzy (6+ Rage).
+  - Three cards ask for it:
+    - **Egil the Mad:** "While you are in a Frenzy (6+ Rage), it gets +2/+2."
+    - **Ulf, the Berserk King:** "While you are in a Frenzy, your other army members with Battle-rage get +1/+1."
+    - **Berserkergang:** "+3/+0 (+5/+0 if you are Wounded, +7/+0 in a Frenzy)."
 - **Cheaper cards**
   - **Down 1:** Wolf-Coat Warrior 2, Hamramr 2, Berserkergang 2, Roar of the Wolf-Coats 2, Skull-Splitter 2, Hel's Embrace 2, Yggdrasil 3, Hrafnagud 3, Gunnar 3, Host of Valhalla 3, Feast of Heroes 3, Mjolnir 3, Sleipnir 3, Herald of the Allfather 4, Last Stand 1, Marshal the Dead 1.
   - **Raven Banner** 4→3.
@@ -97,6 +103,11 @@ Options, roughly smallest to biggest:
 2. **Phalanx attacks from defense form.** Attacking doesn't drop the form; it keeps its +2 power. It becomes a slow, unstoppable wall that walks forward.
 3. **Blocks hurt.** "When a Phalanx member blocks, the attacker's owner loses 1 life." This punishes the enemy for attacking and gives the Phalanx reach without attacking.
 4. **Fewer Phalanx auras.** Cut 2–3 of the overlapping +1/+1 auras (Aspis Wall, Phalanx Doctrine, Rampart, Drill, Bastion). Add one Phalanx card that wins games, e.g. "Leonidas: at the end of your turn, if you didn't attack, deal 1 damage to the opponent for each Phalanx member in defense form."
+
+## Odin's weakest family: Runes
+- In both the before and after sims, decks heavy in Runes and Ravens (4+ cards) win 4–6 points less than Odin's average. Valhalla and Berserker decks are at or above average.
+- The weakest individual cards are Mimir's Well, Uruz, Othala, Ansuz, Algiz, Yggdrasil, Tiwaz, Blót Bowl, Rune-Carver, Rune of Eir, the Völva and Raven Banner.
+- Likely cause: most Runes cost life (Carve) on top of mana and give small, slow returns, so they compete with Blood price for the same life.
 
 ## Also found
 - Enemy win rates will shift. Odin now beats most Act I opponents at 50–65%. If you want the old difficulty, the enemy curve (SCL) is the place to tune, not hero nerfs. I haven't touched it.

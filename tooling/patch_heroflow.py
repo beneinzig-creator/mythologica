@@ -34,6 +34,12 @@ HX('rend',{c:2});HX('hela',{c:2});HX('rfly',{c:3});
 HX('ygg',{c:3});HX('hrav',{c:3});HX('odn',{c:4});HX('gunn',{c:3});HX('host',{c:3});HX('vfea',{c:3});HX('mjol',{c:3});HX('slei',{c:3});
 /* iteration 2: Odin's most-drafted 2-cost commons cost 1, with a little less health (decks were 25% 1-drops vs Wukong's 58% 0-1) */
 HX('shmd',{c:1,h:2});HX('muni',{c:1,h:1});HX('skal',{c:1,h:2});
+/* Frenzy (Ben, Dec 12): the top step of Battle-rage (+3 instead of +2, in hero_flow.js), plus three cards that ask for it */
+const hfFrz=s=>{if(!s||!G)return false;rgSync(s);return (s.rage||0)>=RAGE_F};
+HX('egil',{t:'While you are in a Frenzy (6+ Rage), it gets +2/+2.',self:c=>hfFrz(sideOf(c))?[2,2]:[0,0]});
+HX('ulfk',{t:'While you are in a Frenzy (6+ Rage), your other army members with Battle-rage get +1/+1.',aura:(c,x)=>hfFrz(sideOf(x))&&has(c,'i')?[1,1]:[0,0]});
+FX.rage=s=>{const n=(hfFrz(s)?7:wnd(s)?5:3)+mg();cr(s).forEach(c=>{c.ta+=n})};
+HX('rage',{t:'Your army members get +3/+0 until end of turn (+5/+0 if you are Wounded, +7/+0 in a Frenzy).'});
 /* new: Gates of Valhalla, mana from the fallen on your own turn (rewards attacking into blockers) */
 hfNew('vgate',['Gates of Valhalla',1,'E',0,0,'','Each time one of your army members dies on your turn, gain 1 mana (at most 2 a turn).','🚪','W'],{lore:'The doors stand open',tag:'V',r:'U',hero:'odin'});
 {const _d=onDie;onDie=function(s,c){const r=_d.apply(this,arguments);try{if(s===G.p&&G.hfMine&&s.bf.some(x=>isId(x,'vgate'))){if(s.vgt!==G.turn){s.vgt=G.turn;s.vgn=0}const n=Math.min(2-s.vgn,s.bf.filter(x=>isId(x,'vgate')).length);if(n>0){s.vgn+=n;s.mana+=n;log('The Gates of Valhalla open: +'+n+' mana.')}}}catch(e){}return r}}

@@ -58,4 +58,13 @@ R("G.atkd=1");el=R('G.e.life');R("thEnd(G.p)");ok('…nothing if you attacked',e
 setup('ody');put('doct','p',1);const ds1=put('hopl','p',1),ds2=put('sailor','p',1);
 ok('Phalanx Doctrine: Phalanx members have Steadfast',R(`has(${card(ds1)},'s')`)&&!R(`has(${card(ds2)},'s')`));
 R(`(${card(ds1)}).def=1`);ok('…and no defense-form stat bonus beyond Phalanx\'s own',R(`pwr(${card(ds1)})`)==R(`pw(${card(ds1)})`)+2&&R(`th(${card(ds1)})`)==R(`D.hopl[4]`)+2);
+// Frenzy: top step of Battle-rage, plus Egil / Ulf / Berserkergang
+setup('odin');const fb=put('wulf','p',1),fh=put('hamr','p',1),fe=put('egil','p',1);R("G.p.life=30;G.p.max=30;rgSync(G.p)");
+const frb0=R(`pwr(${card(fb)})`),frh0=R(`pwr(${card(fh)})`),fre0=[R(`pwr(${card(fe)})`),R(`th(${card(fe)})`)];
+R("G.p.life-=3;rgSync(G.p)");ok('Wounded: Battle-rage +2',R(`pwr(${card(fb)})`)==frb0+2);
+R("G.p.life-=3;rgSync(G.p)");ok('Frenzy: Battle-rage +3',R(`pwr(${card(fb)})`)==frb0+3);
+ok('Frenzy: no bonus without Battle-rage (Hamramr gets only its Wounded +2)',R(`pwr(${card(fh)})`)==frh0+2);
+ok('Egil in a Frenzy: +3 Battle-rage and +2/+2',R(`pwr(${card(fe)})`)==fre0[0]+5&&R(`th(${card(fe)})`)==fre0[1]+2);
+const fu=put('ulfk','p',1);ok('Ulf in a Frenzy: other Battle-rage members +1/+1',R(`pwr(${card(fb)})`)==frb0+4&&R(`pwr(${card(fh)})`)==frh0+2);
+const frt0=R(`(${card(fh)}).ta||0`);const bg=put('rage');R(`cast(${card(bg)})`);ok('Berserkergang in a Frenzy: +7/+0',R(`(${card(fh)}).ta`)-frt0==7);
 console.log(f?'FAILED '+f:'ALL OK');process.exitCode=f?1:0;
