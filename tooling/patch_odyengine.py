@@ -21,6 +21,8 @@ D.dream[1]=3;D.priest[9]=2;
 D.garden[6]='Your Opportunist army members get +1/+1.';
 /* Ben: bring back one cheap tapping spell: Hypnotic Sip at 1 mana (a Priest makes room; the third one sat in hand) */
 D.sip[1]=1;
+/* Ben: plain wording, no "falls asleep" */
+D.priest[6]="Opportunist. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.";
 DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:2,sip:2,reaper:2,titan:2,dream:2,garden,lharv:3'});
 
 /* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
