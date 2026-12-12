@@ -159,7 +159,7 @@ const TUT=[
  S.atk(['fjrd','hird'],'Attack with the <b>Fjord Raider</b> and the <b>Hirdman</b> (+1/+1 while you are Wounded), then <b>Resolve combat</b>.'),
  S.end('Press <b>End turn</b>.'),
  S.bp('Your Rage dropped to 1. Pay <b>Blood price</b>: Rage 3, and you are <b>Wounded</b> again.'),
- S.atk(['fjrd','hird','bsrk'],'Attack with all three, then <b>Resolve combat</b>. At 6 Rage your Berserkers would also get a <b>Frenzy</b>: +1/+0 and Bulldoze.')]},
+ S.atk(['fjrd','hird','bsrk'],'Attack with all three, then <b>Resolve combat</b>. At 6 Rage your Berserkers would also be in a <b>Frenzy</b>: +1/+0.')]},
 {id:'odin2',h:'odin',t:'Valhalla',sub:'Army members that pay off when they die.',ename:'Straw Spearmen',eic:'🗡️',elife:10,ebg:['#0a1622','#3a5a6a'],
  deck:['huscl','thegn','einw','hguard','hird','thrl','hird'],edeck:['tspear','tspear','tspear',...DUMMIES],
  steps:[
