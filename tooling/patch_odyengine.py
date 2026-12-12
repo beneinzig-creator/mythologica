@@ -67,12 +67,15 @@ DK('The Cicones',{l:12});
 /* AI: simple entries (Ben: the decks will change, don't over-tune) */
 Object.assign(AIDK,{
  /* Islanders and Dart-Throwers have done their job once they've entered: offer them to reach anything bigger */
- lhz:{d:2,k:.3,l:.6,fod:['isl','lbow'],want:e=>['titan','dream','reaper','lot','garden']},
+ /* sweep (Dec 12): postures all within noise (27-33%); all-in kept */
+ lhz:{agg:1,d:2.2,k:.15,l:.35,fod:['isl','lbow'],want:e=>['titan','dream','reaper','lot','garden']},
  canto:{d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
   const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
  blackship:{d:1.5,k:.4,l:.8,fod:['oarsman'],want:e=>['alcinous']},
  hdead:{d:2.2,k:.15,l:.35,fod:['shade1'],want:e=>['tiresias','libation']},
  hitr:{d:2.2,k:.15,l:.35,fod:['mraid'],want:e=>['chief','mpill','burn']}});
+/* Hypnotic Sip (Lotus-Eaters): tap their best untapped unit; worth more with a Titan out (it drains for sleepers) */
+{const _p=planScore;planScore=function(c){const r=_p.apply(this,arguments);try{const e=G.e,p=G.p;if(c.id=='sip'&&e.hand.includes(c)&&e.bf.some(x=>x.id=='lhz')){const T=cr(p).filter(x=>!x.tap).sort((a,b)=>ev(b)-ev(a))[0];if(T){const ti=e.bf.some(x=>x.id=='titan');return{s:Math.max(r&&r.s||0,5+ev(T)*.5+(ti?4:0)+cr(e).filter(canAtk).length),t:T}}}}catch(x){}return r}}
 """
 i = out.rindex("\n</script>")
 out = out[:i] + "\n" + _JSOE + out[i:]
