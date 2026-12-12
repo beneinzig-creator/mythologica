@@ -1,5 +1,6 @@
 # patch_odyengine (Ben, 2026-12-12): Odysseus's Act I opponents stalled at 2 mana a turn. Each gets a mana engine
 # that pays off its own plan, plus obvious stat fixes. Polyphemus is untouched (on target; its Sheep are its engine).
+_oc("garden:n=>`Drowsy +${1+n}/+${1+n}`","garden:n=>`Opportunist +${1+n}/+${1+n}`")
 _JSOE = r"""
 /* ---- The Lotus-Eaters: sleep is the engine. Islanders and Dart-Throwers put something to sleep when they enter,
    then offer for 2 */
@@ -10,7 +11,15 @@ F('lharv',{c:0,t:D.lharv[6],
  ai:(s,o,c)=>{const n=oeTapN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
  fx:(s,o)=>{const n=oeTapN(o);s.mana+=n;log(s.nm+' harvest the lotus: +'+n+' mana.')}});
 D.isl[9]=2;D.lbow[9]=2;D.titan[1]=3;D.reaper[1]=2;
-DK('The Lotus-Eaters',{l:16,d:'isl:2,lot:2,priest,reaper:2,titan,sip,dream,censer,garden,fog,lbow:2,nshade,lharv:2'});
+/* Ben, 2026-12-12: condense. Many cards did the same thing, so one card per job:
+   - Poppy Priest is the one "put their strongest to sleep" card (Hypnotic Sip, Poppy Censer and Poppy Dart-Thrower cut)
+   - Dreamless Sleep is the one "tap their whole army" card, at Narcotic Fog's old cost (Narcotic Fog cut)
+   - Nightshade Draught cut: it doesn't fit the deck
+   - Drowsy Titan, the win condition, gets a second copy; Lotus Harvest a third */
+D.dream[1]=3;D.priest[9]=2;
+/* Ben: "Drowsy" isn't a real concept; the Garden buffs Opportunist units (all of theirs) */
+D.garden[6]='Your Opportunist army members get +1/+1.';
+DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:3,reaper:2,titan:2,dream:2,garden,lharv:3'});
 
 /* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
 D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
@@ -45,7 +54,7 @@ DK('The Cicones',{l:12});
 
 /* AI: simple entries (Ben: the decks will change, don't over-tune) */
 Object.assign(AIDK,{
- lhz:{d:2,k:.3,l:.6,fod:['isl','lbow'],want:e=>['titan','reaper','dream']},
+ lhz:{d:2,k:.3,l:.6,fod:['isl','priest'],want:e=>['titan','reaper','dream']},
  canto:{d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
   const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
  blackship:{d:1.5,k:.4,l:.8,fod:['oarsman'],want:e=>['alcinous']},

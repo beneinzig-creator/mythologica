@@ -24,7 +24,7 @@ titan|Ruthless. Opportunist. It skips its next untap after attacking. At the end
 sip|Tap target opposing army member; it doesn't untap next turn.
 dream|Tap all opposing army members. They don't untap next turn.
 censer|At the start of your turn, tap your opponent's strongest untapped army member.
-garden|Your Drowsy army members get +1/+1.
+garden|Your Opportunist army members get +1/+1.
 fog|Tap all untapped opposing army members.
 breeze|Gain 3 life.
 lbow|Range. When it enters, your opponent's strongest untapped army member falls asleep (tapped; it doesn't untap next turn).
