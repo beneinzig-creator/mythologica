@@ -28,12 +28,11 @@ const t2=put('snake','p',1);R(`cast(mk('dcut'),${card(t2)})`);ok('a Name (from S
 setup('odin');R("G.p.life=30;G.p.max=30;G.p.mana=0");
 const pays=[];for(let i=0;i<4;i++){R("G.p.bp=0;G.p.life=30");R("bloodPrice()");pays.push(30-R('G.p.life'))}
 ok('Blood price is a flat 2: '+pays.join(','),pays.join()=='2,2,2,2');
-ok('cheaper curve: Bear-Shirt 1, Wolf-Coat 2, Raven Banner 2, Herald 4',R("[D.bsrk[1],D.wulf[1],D.rfly[1],D.odn[1]].join()")=='1,2,2,4');
-// Frenzy gives Berserkers Bulldoze
+ok('curve: Bear-Shirt 2, Wolf-Coat 2, Raven Banner 3, Herald 4, Housecarl 3',R("[D.bsrk[1],D.wulf[1],D.rfly[1],D.odn[1],D.huscl[1]].join()")=='2,2,3,4,3');
+// Frenzy does not give Bulldoze (Ben: too odd)
 setup('odin');const bz=put('wulf','p',1);const ho=put('hird','p',1);R("G.p.life=30;G.p.max=30;rgSync(G.p)");
 ok('no Bulldoze at Rage 0',!R(`has(${card(bz)},'b')`));
-R("G.p.life-=6;rgSync(G.p)");ok('Frenzy (Rage 6): the Berserker has Bulldoze',R(`has(${card(bz)},'b')`));
-ok('…but not a non-Berserker',!R(`has(${card(ho)},'b')`));
+R("G.p.life-=6;rgSync(G.p)");ok('Frenzy (Rage 6): still no Bulldoze',!R(`has(${card(bz)},'b')`));
 // Gates of Valhalla
 setup('odin');R("G.hfMine=1");put('vgate','p',1);const d1=put('hird','p',1),d2=put('hird','p',1),d3=put('hird','p',1);R("G.p.mana=0");
 R(`[${d1},${d2},${d3}].forEach(u=>{const c=G.p.bf.find(x=>x.u==u);c.dmg=9});sweep()`);
@@ -50,4 +49,13 @@ ok('…non-Phalanx untouched',!R(`has(${card(ra)},'b')`));
 R("G.turn++");ok('…and the Bulldoze ends with the turn',!R(`has(${card(ph)},'b')`));
 setup('ody');const ac=put('acol');R(`cast(${card(ac)})`);ok('Temple Acolyte brings a Camp Follower',R("G.p.hand.some(x=>x.id=='camp')")&&R("G.p.bf.some(x=>x.id=='acol')"));
 ok('the new Odysseus cards are in his pool',R("['push','acol'].every(x=>CHARS.ody.pool.includes(x))"));
+// Aspis Wall: life loss at end of turn if you didn't attack
+setup('ody');put('wall','p',1);const aw1=put("hopl","p",1),aw2=put("gate","p",1),aw3=put("hopl","p",1);R(`(${card(aw1)}).def=1;(${card(aw2)}).def=1`);
+const hp0=R(`pwr(${card(aw1)})`);ok("Aspis Wall gives no stats now",hp0==R(`pw(${card(aw1)})`)+2);
+R("G.atkd=0");let el=R('G.e.life');R("thEnd(G.p)");ok('Aspis Wall: no attack, 2 Phalanx in defense form: they lose 2',el-R('G.e.life')==2);
+R("G.atkd=1");el=R('G.e.life');R("thEnd(G.p)");ok('…nothing if you attacked',el-R('G.e.life')==0);
+// Phalanx Doctrine: Steadfast for Phalanx only
+setup('ody');put('doct','p',1);const ds1=put('hopl','p',1),ds2=put('sailor','p',1);
+ok('Phalanx Doctrine: Phalanx members have Steadfast',R(`has(${card(ds1)},'s')`)&&!R(`has(${card(ds2)},'s')`));
+R(`(${card(ds1)}).def=1`);ok('…and no defense-form stat bonus beyond Phalanx\'s own',R(`pwr(${card(ds1)})`)==R(`pw(${card(ds1)})`)+2&&R(`th(${card(ds1)})`)==R(`D.hopl[4]`)+2);
 console.log(f?'FAILED '+f:'ALL OK');process.exitCode=f?1:0;

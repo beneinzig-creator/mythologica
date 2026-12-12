@@ -24,11 +24,17 @@ Specific causes:
 ### Odin
 - **Blood price is a flat 2 life** (Blót Bowl makes it 1). It was 2, 3, 4, 5. Still once a turn (twice with the Hanged God).
 - **Mead of Kvasir** (it used to reset the price, which no longer rises): *"Draw a card. You can pay Blood price one more time this turn."*
-- **Frenzy (6+ Rage) also gives Berserkers Bulldoze.** The Rage bar text says so. A bleeding Odin now breaks walls.
+- *(Round 2, Ben: no Frenzy Bulldoze; it was too odd. Frenzy stays +1/+0 for Berserkers.)*
 - **Cheaper cards**
   - **Down 1:** Wolf-Coat Warrior 2, Hamramr 2, Berserkergang 2, Roar of the Wolf-Coats 2, Skull-Splitter 2, Hel's Embrace 2, Yggdrasil 3, Hrafnagud 3, Gunnar 3, Host of Valhalla 3, Feast of Heroes 3, Mjolnir 3, Sleipnir 3, Herald of the Allfather 4, Last Stand 1, Marshal the Dead 1.
-  - **Bigger cuts:** Raven Banner 4→2. Bear-Shirt Berserker 1 mana 2/1. Housecarl 2 mana 2/2.
-  - **1 mana with a little less health:** Shield-Maiden 1/2, Standard-Bearer 1/1, Skald of the Fallen 1/1, Muninn 1/1, Skaldic Bard 1/2.
+  - **Raven Banner** 4→3.
+  - **1 mana with a little less health:** Shield-Maiden 1/2, Muninn 1/1, Skaldic Bard 1/2.
+  - *Round 2 (Ben: Odin's costs should sit slightly above Odysseus's because Blood price is a built-in engine). Undone:*
+    - Bear-Shirt Berserker is back to 2 mana 2/2.
+    - Housecarl is back to 3 mana 3/3.
+    - Standard-Bearer and Skald of the Fallen are back to 2.
+    - Raven Banner went to 3 instead of 2.
+    - Odin's decks now average 2.07 mana a card, against 1.86 for Odysseus.
 - **New card: Gates of Valhalla** (1, modifier, Valhalla, uncommon). *"Each time one of your army members dies on your turn, gain 1 mana (at most 2 a turn)."* It pays you for attacking into blockers.
 
 ### Odysseus
@@ -36,6 +42,10 @@ Specific causes:
 - **Cheaper cards**
   - **Down 1:** Phalanx Drill, Close Ranks, Testudo, Rallying Cry, Muse's Inspiration, Funeral Games (all now 1). Bastion of Sparta, Marathon Veteran, Taphian Pikeman, Venomous Reaver, Trojan Sapper, Temple Plunder, Pegasus, Nike (all now 2).
   - **1 mana with a little less:** Argive Peltast 1/2, Delphic Augur 1/2, Pythia 0/2, Telemachus 1/1, Athena's Owl 1/1.
+- **Phalanx: fewer plain auras, more defense-into-offense** (round 2, Ben's picks 1 and 4)
+  - **Aspis Wall** (2, modifier), was "Phalanx +1/+1": *"At the end of your turn, if you didn't attack, the opponent loses 1 life for each of your Phalanx army members in defense form."* Its stronger-effect upgrade adds 1 life per member.
+  - **Phalanx Doctrine** (1, modifier), was "defense form +1/+1": *"Your Phalanx army members have Steadfast (they don't tap when they attack)."* Steadfast is an existing keyword.
+  - A Phalanx deck can now win on its own: it walls up and drains with the Aspis Wall, attacks without dropping its guard with the Doctrine, and finishes with Shield-Push.
 - **New card: Shield-Push** (2, spell, Phalanx, uncommon). *"Your Phalanx army members leave defense form and get +3/+0 and Bulldoze until end of turn."* The Phalanx's way to win a standoff.
 - **New card: Temple Acolyte** (1, 1/2, Offering, common). *"When it enters, a Camp Follower joins your hand."* Two offerings for one card.
 
@@ -49,7 +59,21 @@ Specific causes:
 - The lesson's enemy life went 20 → 22 to match the new damage path.
 - ut50, ut43 and the ut66 tutorial-safety fuzz all pass.
 
-## Results (sim bot, 600 Act I–II fights per hero after; baseline 800 Odin / 1000 Odysseus)
+## Round 2 results (after Ben's notes: no Frenzy Bulldoze, Odin slightly pricier, Phalanx reworks; 600 fights each)
+
+| per turn | Odin before | Odin round 1 | **Odin round 2** | Odysseus before | **Odysseus round 2** |
+|---|---|---|---|---|---|
+| cards played | 1.10 | 1.33 | **1.21** | 1.20 | **1.26** |
+| damage to the enemy | 0.77 | 1.13 | **1.05** | 1.00 | **1.13** |
+| turns with army but no attack | 58% | 48% | **52%** | 59% | **55%** |
+| fight length (turns) | 9.1 | 7.6 | **8.3** | 8.5 | **8.2** |
+
+- Odin keeps most of round 1's gains: +36% damage a turn and +10% cards a turn over before. He gave some back for the higher costs, as intended.
+- Odysseus is up a little on every flow measure.
+- The sim bot doesn't know to hold back for the Aspis Wall, so the Phalanx rework is undersold here.
+- Win rates (Odin ~56%, Odysseus ~49%) are noted but not the target. Most opponents haven't been reworked yet.
+
+## Round 1 results (sim bot, 600 Act I–II fights per hero after; baseline 800 Odin / 1000 Odysseus)
 
 | | Odin before | Odin after | Odysseus before | Odysseus after |
 |---|---|---|---|---|
@@ -66,7 +90,7 @@ For reference, on the same build Wukong wins 81% / 68% and Thoth 50% / 38% (unch
 - **Odysseus barely moved on flow.** His cheap cards help, but his deck still waits on the Phalanx. In his act sims he gained about 8 points of win rate, mostly from the Raider and Offering lines.
 - **Sim caveat:** the bot only offers or pays Blood price to afford one specific card. It used Blood price 0.33 times a turn and offered 0.27 times a turn, so it underuses both heroes' engines. A real player will flow better than these numbers, especially Odysseus.
 
-## Open: the Phalanx needs a decision from you
+## Phalanx options (decided round 2: 1 and 4; 2 and 3 rejected as one-off rules)
 
 Options, roughly smallest to biggest:
 1. **Leave it.** Shield-Push is in the pool. Play it and see.
