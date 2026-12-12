@@ -2675,7 +2675,11 @@
 "spark": "ocs",
 "lharv": "cs",
 "wreck": "cs",
-"feast": "cs"
+"feast": "cs",
+"tgold": "tcs",
+"vgate": "ous",
+"push": "us",
+"acol": "c"
 },
 "hero": {
 "odin": {
