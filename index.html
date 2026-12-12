@@ -7644,14 +7644,14 @@ for(const k in CHARS)for(const e of CHARS[k].en||[])if(e.n=="Hel's Legion"){e.mt
 /* a Risen army member that dies goes back to its owner's graveyard */
 {const _d=egDie;egDie=function(s,c){_d.apply(this,arguments);try{if(c&&c.risen){delete c.risen;const ow=c.rOwn;delete c.rOwn;if(ow&&ow!==s){const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);ow.gy.push(c)}}}}catch(e){}}}
 /* the cards */
-F('draug',{c:1,a:1,h:3,f:'',tag:'hel',t:'When it dies, a Draugr goes into your hand.',die:s=>{s.hand.push(mk('draug'));log('The Draugr crawls back from its barrow.')}});
+F('draug',{c:1,a:2,h:3,f:'',tag:'hel',t:'When it dies, a Draugr goes into your hand.',die:s=>{s.hand.push(mk('draug'));log('The Draugr crawls back from its barrow.')}});
 D.wight[1]=1;D.wight[3]=1;D.wight[4]=2;D.wight[5]='';D.wight[6]='';D.wight[9]=3;F('wight',{c:1,a:1,h:2,f:'',tag:'hel',t:'',ai:s=>fRoom(s)?{s:8}:null});
 F('hgrasp',{c:2,t:D.hgrasp[6],ai:(s,o)=>{const T=fTop(cr(o).filter(x=>x.dmg>0&&!has(x,'w')));return T?{s:4+ev(T),t:T}:null},fx:(s,o,t)=>{if(t&&t.dmg>0){fDestroy(t);log('The grave takes '+fNm(t)+'.')}}});
 LORE.wight='Barrow-wights sleep on their grave-gold. Dig one up and the gold comes with it.';
 F('nidh',{c:4,a:4,h:5,f:'f',tag:'hel',t:'Whenever a corpse is added to Naglfar, it gets +1/+1 permanently.'});
-D.hel=['Hel, Queen of the Dead',4,'C',3,5,'','Army members you offer count as corpses.','👑','H',3];
+D.hel=['Hel, Queen of the Dead',4,'C',4,5,'','Army members you offer count as corpses.','👑','H',3];
 LORE.hel='Loki\'s daughter, half a living woman and half blue-black like a corpse. Odin gave her everyone who does not die in battle.';
-F('hel',{c:4,a:3,h:5,f:'',tag:'hel',t:D.hel[6],ai:s=>fRoom(s)?{s:45}:null});
+F('hel',{c:4,a:4,h:5,f:'',tag:'hel',t:D.hel[6],ai:s=>fRoom(s)?{s:45}:null});
 D.garm=['Garm, Hound of Hel',2,'C',3,3,'','When it fights an army member, both die.','🐕','H',1];
 LORE.garm='Garm bays before the cave at Hel\'s gate. On the last day he breaks his chain, and he and Tyr kill each other.';
 F('garm',{c:2,a:3,h:3,f:'',tag:'hel',t:D.garm[6]});
@@ -7689,7 +7689,16 @@ const AIDK={
   always:e=>{/* a Burnout unit that can't attack and will burn out tonight is free mana */
    const b=cr(e).find(x=>x.id!='surtr'&&has(x,'u')&&fHp(x)<=1&&(x.tap||x.frz));if(b){offer(e,b);return 1}return 0}},
  /* Hel's Legion: its own engine lives in nagAI (patch_hellegion); here it just fights hard */
- naglf:{d:2.2,k:.15,l:.35,/* sweep: the Legion is hardest all-in: every trade is a corpse */fod:[],want:e=>[]}};
+ naglf:{d:2.2,k:.15,l:.35,/* sweep: the Legion is hardest all-in: every trade is a corpse */fod:[],want:e=>[]},
+ /* the Lotus-Eaters: put the player's army to sleep, then walk past it. Drowsy Titan drains for every sleeper.
+    sweep: posture doesn't matter; offering units to reach the Titan shrinks an army that's already too small, so it offers nothing */
+ lhz:{d:2,k:.3,l:.6,fod:[],want:e=>['titan','reaper']},
+ /* the Sirens: race in the air; Dirge of the Deep finishes; auras only once the flock is up.
+    sweep: posture doesn't matter, and offering Scouts/Eels made it easier (+8 pts), so it offers nothing */
+ canto:{d:2,k:.2,l:.5,fod:[],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
+  const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
+ /* Polyphemus (sweep: all three postures within noise, 35-37%; kept as written): land the Cyclops himself and the Elder; Sheep (life when they die) and spent Scouts/Brutes are fodder */
+ mouth:{d:1.5,k:.4,l:.8,fod:['sheep','cscout','brute','cave'],want:e=>['poly','elder']}};
 /* keep value: a unit is spare (fine to offer) if it's weak, or nearly dead anyway; a strong body stays unless it's at
    1-2 health (Ben: a Golem grown to 5/8 or a Skin-Changer with a great copy shouldn't be offered) */
 const aiSpare=(C,x)=>fHp(x)<=2||pw(x)+fHp(x)<=(C.keep||6);
@@ -7761,6 +7770,58 @@ D.surtr[1]=3;if(FOE.surtr)FOE.surtr.c=3;
 D.rwall[6]='Ward. At the start of each of your turns, the winter deepens (at most 3).';
 F('rwall',{t:D.rwall[6],up:s=>fD3(s,1)});
 DK('The Dwarven Forge',{d:'dmin:2,dsmith:2,dbomb:2,brokk,golem:3,dshld:2,dhelm:2,dmjol,dkeg,drpn',hint:'They forge armor for one champion and carry fire-kegs; Iron Golems feed the forge when offered, and every item they play makes their strongest stronger'});
+
+
+/* ---- The Lotus-Eaters: sleep is the engine. Islanders and Dart-Throwers put something to sleep when they enter,
+   then offer for 2 */
+D.lharv=['Lotus Harvest',0,'S',0,0,'','Gain 1 mana for each tapped opposing army member (at most 3).','🪷','G'];
+LORE.lharv='The lotus is gathered while the sailors dream. Every sleeper is one more pair of hands that will never row again.';
+const oeTapN=o=>Math.min(3,cr(o).filter(x=>x.tap).length);
+F('lharv',{c:0,t:D.lharv[6],
+ ai:(s,o,c)=>{const n=oeTapN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeTapN(o);s.mana+=n;log(s.nm+' harvest the lotus: +'+n+' mana.')}});
+D.isl[9]=2;D.lbow[9]=2;D.titan[1]=3;D.reaper[1]=2;
+DK('The Lotus-Eaters',{l:16,d:'isl:2,lot:2,priest,reaper:2,titan,sip,dream,censer,garden,fog,lbow:2,nshade,lharv:2'});
+
+/* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
+D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
+LORE.wreck='Every ship that answers the song ends on the rocks of Anthemoessa, and the Sirens keep what washes ashore.';
+const oeAttN=o=>Math.min(3,cr(o).filter(x=>x.att).length);
+F('wreck',{c:0,t:D.wreck[6],
+ ai:(s,o,c)=>{const n=oeAttN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeAttN(o);s.mana+=n;log(s.nm+' salvage the wrecks: +'+n+' mana.')}});
+D.scout[9]=2;D.siren[4]=3;D.song[4]=3;D.dirge[1]=4;D.scout[3]=2;D.lure[1]=2;
+DK('The Sirens',{d:'scout:3,song:3,siren:3,eel,lyre,skies,shoal,melody,lure,dirge,wreck:2'});
+
+/* ---- The Phaeacians: the fleet pays for itself. Harder-hitting oarsmen, a cheaper King */
+D.feast=["Alcinous's Feast",0,'S',0,0,'','Gain 1 mana for each Fleet army member you have (at most 3).','🍇','W'];
+LORE.feast='In the hall of Alcinous the feast never ends; the Phaeacians row hard and are paid in wine and song.';
+const oeFleetN=s=>Math.min(3,cr(s).filter(x=>has(x,'l')).length);
+F('feast',{c:0,t:D.feast[6],
+ ai:(s,o,c)=>{const n=oeFleetN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
+ fx:(s,o)=>{const n=oeFleetN(s);s.mana+=n;log(s.nm+' feast in the hall of Alcinous: +'+n+' mana.')}});
+D.oarsman[9]=2;D.navig[3]=2;D.phguard[3]=2;D.alcinous[1]=4;
+DK('The Phaeacians',{d:'oarsman:2,navig:3,phguard:3,nausi,alcinous,sails,gift,trident,feast:2'});
+
+/* ---- The Shades of Hades: the Hungry Dead is already an engine; the payoffs were too dear and the Shades too frail */
+D.tiresias[1]=3;D.libation[1]=3;D.shade1[9]=2;
+/* round 2: the Shades died the turn they landed (2 health), so nothing ever attacked */
+D.mourner[4]=3;D.shade1[3]=2;D.warden[1]=2;
+/* round 3: Restless Shades kept coming back into a full hand; one fewer, one more Warden */
+DK('The Shades of Hades',{l:15,d:'shade1:4,mourner:4,warden:4,tiresias,libation,pit'});
+
+/* ---- The Cicones: a rush that ran out of time. More life, Raiders offer for 2 */
+D.mraid[9]=2;D.chief[1]=3;D.mpill[1]=2;
+DK('The Cicones',{l:12});
+
+/* AI: simple entries (Ben: the decks will change, don't over-tune) */
+Object.assign(AIDK,{
+ lhz:{d:2,k:.3,l:.6,fod:['isl','lbow'],want:e=>['titan','reaper','dream']},
+ canto:{d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
+  const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
+ blackship:{d:1.5,k:.4,l:.8,fod:['oarsman'],want:e=>['alcinous']},
+ hdead:{d:2.2,k:.15,l:.35,fod:['shade1'],want:e=>['tiresias','libation']},
+ hitr:{d:2.2,k:.15,l:.35,fod:['mraid'],want:e=>['chief','mpill','burn']}});
 
 
 try{(function(){const dk=(typeof DECKS!='undefined'&&DECKS['The Dwarven Forge'])||null;
