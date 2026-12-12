@@ -5,7 +5,7 @@ _JSOE = r"""
 /* ---- The Lotus-Eaters: sleep is the engine. Islanders and Dart-Throwers put something to sleep when they enter,
    then offer for 2 */
 D.lharv=['Lotus Harvest',0,'S',0,0,'','Gain 1 mana for each tapped opposing army member (at most 3).','🪷','G'];
-LORE.lharv='The lotus is gathered while the sailors dream. Every sleeper is one more pair of hands that will never row again.';
+LORE.lharv='Spell';
 const oeTapN=o=>Math.min(3,cr(o).filter(x=>x.tap).length);
 F('lharv',{c:0,t:D.lharv[6],
  ai:(s,o,c)=>{const n=oeTapN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
@@ -21,13 +21,18 @@ D.dream[1]=3;D.priest[9]=2;
 D.garden[6]='Your Opportunist army members get +1/+1.';
 /* Ben: bring back one cheap tapping spell: Hypnotic Sip at 1 mana (a Priest makes room; the third one sat in hand) */
 D.sip[1]=1;
+/* Ben: no "asleep" in the rules text; say what happens (tapped, doesn't untap) */
+D.titan[6]="Ruthless. Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 2).";if(FOE.titan)FOE.titan.t=D.titan[6];
+D.isl[6]="Opportunist. When it enters, your opponent's weakest untapped army member is tapped and doesn't untap next turn.";if(FOE.isl)FOE.isl.t=D.isl[6];
+/* the subtitle slot (LORE) says what kind of card it is */
+Object.assign(LORE,{wtithe:'Spell',stoke:'Spell',spark:'Spell'});
 /* Ben: plain wording, no "falls asleep" */
 D.priest[6]="Opportunist. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.";
 DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:2,sip:2,reaper:2,titan:2,dream:2,garden,lharv:3'});
 
 /* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
 D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
-LORE.wreck='Every ship that answers the song ends on the rocks of Anthemoessa, and the Sirens keep what washes ashore.';
+LORE.wreck='Spell';
 const oeAttN=o=>Math.min(3,cr(o).filter(x=>x.att).length);
 F('wreck',{c:0,t:D.wreck[6],
  ai:(s,o,c)=>{const n=oeAttN(o);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},
@@ -37,7 +42,7 @@ DK('The Sirens',{d:'scout:3,song:3,siren:3,eel,lyre,skies,shoal,melody,lure,dirg
 
 /* ---- The Phaeacians: the fleet pays for itself. Harder-hitting oarsmen, a cheaper King */
 D.feast=["Alcinous's Feast",0,'S',0,0,'','Gain 1 mana for each Fleet army member you have (at most 3).','🍇','W'];
-LORE.feast='In the hall of Alcinous the feast never ends; the Phaeacians row hard and are paid in wine and song.';
+LORE.feast='Spell';
 const oeFleetN=s=>Math.min(3,cr(s).filter(x=>has(x,'l')).length);
 F('feast',{c:0,t:D.feast[6],
  ai:(s,o,c)=>{const n=oeFleetN(s);if(!n)return null;return aiBuys(s,c,s.mana+n)?{s:30+n}:null},

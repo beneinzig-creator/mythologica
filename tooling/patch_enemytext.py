@@ -16,11 +16,11 @@ def _t(block):
 
 # ---------------- Odysseus's road ----------------
 _t(r"""
-isl|Opportunist. When it enters, your opponent's weakest untapped army member falls asleep (tapped; it doesn't untap next turn).
+isl|Opportunist. When it enters, your opponent's weakest untapped army member is tapped and doesn't untap next turn.
 lot|Ruthless. Opportunist. When it deals combat damage to your opponent, a random card from their hand is shuffled back into their deck.
 priest|Opportunist. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.
 reaper|Siege. Opportunist. An army member it deals combat damage to doesn't untap next turn.
-titan|Ruthless. Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their army members asleep (tapped without having attacked; at most 2).
+titan|Ruthless. Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 2).
 sip|Tap target opposing army member; it doesn't untap next turn.
 dream|Tap all opposing army members. They don't untap next turn.
 censer|At the start of your turn, tap your opponent's strongest untapped army member.
