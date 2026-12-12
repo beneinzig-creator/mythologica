@@ -1330,12 +1330,12 @@
   "kind": "music"
  },
  "music/foe-fenrir-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest. Lead instrument: a gritty bowed tagelharpa (Nordic bowed lyre), playing a tense, prowling, catchy minor-key hunting melody with a clear hook that repeats. Accompanied only by a deep frame drum beating like running paws and a low throat-sung drone. Wild, hungry and relentless, like being stalked through a moonlit pine forest, medium tempo, driving pulse. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest. Lead instrument: a haunting, singing bowed tagelharpa (Nordic bowed lyre), playing a strong, memorable minor-key wolf melody that is clearly the main focus from the very first second, a long, howling, singable tune with a clear hook that repeats. Accompanied only by a soft, low drone and an occasional light hand-drum tap, kept far in the background. Wild, eerie and hungry, like wolves on a moonlit snowy night, medium tempo; the melody leads all the way through, never only drums or percussion. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: drum solos, percussion-only sections, metal guitars, cinematic choirs, epic trailer drums.",
   "seconds": 90,
   "kind": "music"
  },
  "music/foe-fenrir-b-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood: a quieter companion piece for the background. Lead instrument: a soft bowed tagelharpa, playing a slower, quieter variation of the same prowling hunting melody. Accompanied only by only a soft, distant frame drum. Cold and watchful, wolves circling just out of sight, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Fenrir's Brood: a quieter companion piece for the background. Lead instrument: a soft, singing bowed tagelharpa, playing a slower, quieter variation of the same howling wolf melody, clearly heard throughout. Accompanied only by only a faint low drone, no drums. Cold and watchful, wolves circling just out of sight, calmer; melody all the way through. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: drums, percussion-only sections, metal guitars, cinematic choirs.",
   "seconds": 75,
   "kind": "music"
  },
@@ -1426,6 +1426,96 @@
  },
  "music/foe-jotnar-b-1.mp3": {
   "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Jotnar: a quieter companion piece for the background. Lead instrument: a breathy bone flute, playing a quiet, slow variation of the same giant's theme. Accompanied only by only a very soft, distant drum and wind. A frozen wasteland at dusk, still and cold, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "foe/forge/idle-1.mp3": {
+  "prompt": "A gruff, contented dwarf hum and a slow pull on the bellows that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when busy at work, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/idle-2.mp3": {
+  "prompt": "A gruff, contented dwarf hum and a slow pull on the bellows that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when busy at work, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/angry-1.mp3": {
+  "prompt": "A gruff, gravelly dwarf grunt and growl of annoyance, no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/forge/angry-2.mp3": {
+  "prompt": "A gruff, gravelly dwarf grunt and growl of annoyance, no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/forge/rage-1.mp3": {
+  "prompt": "Several gruff dwarves bellowing a furious battle roar, no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/forge/happy-1.mp3": {
+  "prompt": "A hearty, deep, rumbling dwarf belly laugh that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/forge/happy-2.mp3": {
+  "prompt": "A hearty, deep, rumbling dwarf belly laugh that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/forge/worry-1.mp3": {
+  "prompt": "A worried, gruff dwarf mutter and a nervous 'hmm', no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/forge/sad-1.mp3": {
+  "prompt": "A heavy, gruff dwarf sigh and groan that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when beaten, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/win-1.mp3": {
+  "prompt": "Gruff dwarves cheering and laughing heartily, tankards thumping on a wooden table, no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/forge/win-2.mp3": {
+  "prompt": "Gruff dwarves cheering and laughing heartily, tankards thumping on a wooden table, no words that the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/forge/dead-1.mp3": {
+  "prompt": "A stocky body falling on a stone floor and a dropped hammer thudding beside it. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/rule-1.mp3": {
+  "prompt": "A furnace fire whooshing up from a bellows, then two warm, muffled hammer strikes on hot iron. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: shrill ringing, harsh clangs.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/rule-2.mp3": {
+  "prompt": "A furnace fire whooshing up from a bellows, then two warm, muffled hammer strikes on hot iron. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: shrill ringing, harsh clangs.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/forge/big-1.mp3": {
+  "prompt": "A small powder keg bursting with a deep, muffled boom and crackling fire. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: shrill sounds, gunshots.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/forge/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. The Dwarven Forge: a deep drum hit like a hammer on an anvil, a proud low horn motif, a warm furnace roar. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums. Avoid: shrill, harsh metal.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-forge-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge, proud dwarf smiths hammering out treasures for the gods in a glowing forge under the mountain. Lead instrument: a warm, low bowed tagelharpa (Nordic bowed lyre), playing a sturdy, proud, catchy minor-key work-song melody with a clear hook that repeats, like a dwarven marching tune. Accompanied only by a soft, steady muffled hammer-like drum on every beat and a deep hummed male drone. Stout, determined and warm, the glow of a forge under the mountain, steady mid tempo; the melody leads throughout. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metallic clanging, harsh ringing, metal guitars, cinematic choirs.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-forge-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge: a quieter companion piece for the background. Lead instrument: a soft bowed tagelharpa, playing a slower, quieter variation of the same dwarven work-song melody. Accompanied only by only a faint, soft drum and a low hum. A quiet forge late at night, embers glowing, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metallic clanging, harsh ringing, metal guitars.",
   "seconds": 75,
   "kind": "music"
  }

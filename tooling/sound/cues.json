@@ -1796,11 +1796,11 @@
    "seconds": 90,
    "variants": 1,
    "screen": "Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest",
-   "lead": "a gritty bowed tagelharpa (Nordic bowed lyre)",
-   "melody": "a tense, prowling, catchy minor-key hunting melody with a clear hook that repeats",
-   "backing": "a deep frame drum beating like running paws and a low throat-sung drone",
-   "feel": "Wild, hungry and relentless, like being stalked through a moonlit pine forest, medium tempo, driving pulse",
-   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+   "lead": "a haunting, singing bowed tagelharpa (Nordic bowed lyre)",
+   "melody": "a strong, memorable minor-key wolf melody that is clearly the main focus from the very first second, a long, howling, singable tune with a clear hook that repeats",
+   "backing": "a soft, low drone and an occasional light hand-drum tap, kept far in the background",
+   "feel": "Wild, eerie and hungry, like wolves on a moonlit snowy night, medium tempo; the melody leads all the way through, never only drums or percussion",
+   "avoid": "drum solos, percussion-only sections, metal guitars, cinematic choirs, epic trailer drums"
   },
   {
    "path": "music/foe-fenrir-b",
@@ -1809,11 +1809,11 @@
    "seconds": 75,
    "variants": 1,
    "screen": "Fight music against Fenrir's Brood: a quieter companion piece for the background",
-   "lead": "a soft bowed tagelharpa",
-   "melody": "a slower, quieter variation of the same prowling hunting melody",
-   "backing": "only a soft, distant frame drum",
-   "feel": "Cold and watchful, wolves circling just out of sight, calmer",
-   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+   "lead": "a soft, singing bowed tagelharpa",
+   "melody": "a slower, quieter variation of the same howling wolf melody, clearly heard throughout",
+   "backing": "only a faint low drone, no drums",
+   "feel": "Cold and watchful, wolves circling just out of sight, calmer; melody all the way through",
+   "avoid": "drums, percussion-only sections, metal guitars, cinematic choirs"
   },
   {
    "path": "foe/jotnar/idle",
@@ -1945,6 +1945,140 @@
    "backing": "only a very soft, distant drum and wind",
    "feel": "A frozen wasteland at dusk, still and cold, calmer",
    "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "foe/forge/idle",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A gruff, contented dwarf hum and a slow pull on the bellows",
+   "mood": "busy at work",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/angry",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A gruff, gravelly dwarf grunt and growl of annoyance, no words",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/rage",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "Several gruff dwarves bellowing a furious battle roar, no words",
+   "mood": "furious",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/happy",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A hearty, deep, rumbling dwarf belly laugh",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/worry",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A worried, gruff dwarf mutter and a nervous 'hmm', no words",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/sad",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A heavy, gruff dwarf sigh and groan",
+   "mood": "beaten",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/win",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "Gruff dwarves cheering and laughing heartily, tankards thumping on a wooden table, no words",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A stocky body falling on a stone floor and a dropped hammer thudding beside it"
+  },
+  {
+   "path": "foe/forge/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A furnace fire whooshing up from a bellows, then two warm, muffled hammer strikes on hot iron",
+   "avoid": "shrill ringing, harsh clangs"
+  },
+  {
+   "path": "foe/forge/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A small powder keg bursting with a deep, muffled boom and crackling fire",
+   "avoid": "shrill sounds, gunshots"
+  },
+  {
+   "path": "foe/forge/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Dwarven Forge: a deep drum hit like a hammer on an anvil, a proud low horn motif, a warm furnace roar",
+   "avoid": "shrill, harsh metal"
+  },
+  {
+   "path": "music/foe-forge",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against the Dwarven Forge, proud dwarf smiths hammering out treasures for the gods in a glowing forge under the mountain",
+   "lead": "a warm, low bowed tagelharpa (Nordic bowed lyre)",
+   "melody": "a sturdy, proud, catchy minor-key work-song melody with a clear hook that repeats, like a dwarven marching tune",
+   "backing": "a soft, steady muffled hammer-like drum on every beat and a deep hummed male drone",
+   "feel": "Stout, determined and warm, the glow of a forge under the mountain, steady mid tempo; the melody leads throughout",
+   "avoid": "metallic clanging, harsh ringing, metal guitars, cinematic choirs"
+  },
+  {
+   "path": "music/foe-forge-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against the Dwarven Forge: a quieter companion piece for the background",
+   "lead": "a soft bowed tagelharpa",
+   "melody": "a slower, quieter variation of the same dwarven work-song melody",
+   "backing": "only a faint, soft drum and a low hum",
+   "feel": "A quiet forge late at night, embers glowing, calmer",
+   "avoid": "metallic clanging, harsh ringing, metal guitars"
   }
  ]
 }
