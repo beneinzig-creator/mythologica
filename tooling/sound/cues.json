@@ -9,7 +9,8 @@
   "foemusic": "Instrumental loop for one opponent in a hand-painted mythology card game. {screen}. Lead instrument: {lead}, playing {melody}. Accompanied only by {backing}. {feel}. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.{avoid}",
   "bossmusic": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. {screen}. The story: {story} Full cinematic ensemble: {ensemble}. Main theme: {melody}. {feel}. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.{avoid}",
   "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}",
-  "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}"
+  "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
+  "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}"
  },
  "realms": {
   "greek": {
@@ -2056,29 +2057,162 @@
   },
   {
    "path": "music/foe-forge",
-   "template": "foemusic",
+   "template": "foesong",
    "realm": "norse",
    "seconds": 90,
    "variants": 1,
    "screen": "Fight music against the Dwarven Forge, proud dwarf smiths hammering out treasures for the gods in a glowing forge under the mountain",
-   "lead": "a warm, low bowed tagelharpa (Nordic bowed lyre)",
-   "melody": "a sturdy, proud, catchy minor-key work-song melody with a clear hook that repeats, like a dwarven marching tune",
-   "backing": "a soft, steady muffled hammer-like drum on every beat and a deep hummed male drone",
-   "feel": "Stout, determined and warm, the glow of a forge under the mountain, steady mid tempo; the melody leads throughout",
-   "avoid": "metallic clanging, harsh ringing, metal guitars, cinematic choirs"
+   "melody": "a big, catchy, stomping minor-key dwarven mining and forging song with a clear chorus hook that repeats",
+   "feel": "Proud, stubborn, rowdy and full of life, dwarves singing as they forge deep under the mountain, steady marching mid tempo, the singing is loud and up front the whole way through",
+   "avoid": "shrill ringing metal, thin or quiet vocals, female voices, operatic choir, real words",
+   "voices": "a gang of deep, gruff, bearded dwarf smiths chanting a hearty work song together in low unison and rough harmony, on wordless syllables like 'hey', 'ho', 'hum' and 'dum'",
+   "backing": "hammers striking anvils in rhythm on the beat (warm and muffled, not shrill), heavy boots stomping, tankards thumping on wood and a low bowed tagelharpa"
   },
   {
    "path": "music/foe-forge-b",
-   "template": "foemusic",
+   "template": "foesong",
    "realm": "norse",
    "seconds": 75,
    "variants": 1,
    "screen": "Fight music against the Dwarven Forge: a quieter companion piece for the background",
-   "lead": "a soft bowed tagelharpa",
-   "melody": "a slower, quieter variation of the same dwarven work-song melody",
-   "backing": "only a faint, soft drum and a low hum",
-   "feel": "A quiet forge late at night, embers glowing, calmer",
-   "avoid": "metallic clanging, harsh ringing, metal guitars"
+   "melody": "a slower, quieter version of the same dwarven forging song",
+   "feel": "Late night in the forge, tired dwarves humming over glowing embers, calmer, the voices still clearly up front",
+   "avoid": "shrill ringing metal, female voices, operatic choir, real words",
+   "voices": "a few deep, gruff dwarf voices humming and softly chanting together on wordless syllables like 'hum' and 'ho'",
+   "backing": "a slow, soft hammer on an anvil (muffled) and a crackling forge fire"
+  },
+  {
+   "path": "foe/muspelheim/idle",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A low, steady roar of a big fire breathing, with crackling",
+   "mood": "burning, waiting",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/angry",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A sudden angry flare of fire with a deep, harsh giant's hiss",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/rage",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A furious fire giant's roar inside a huge whoosh of flame",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal, movie monster"
+  },
+  {
+   "path": "foe/muspelheim/happy",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A deep, crackling, gloating fire giant's chuckle over roaring flames",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/worry",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A fire sputtering and hissing unsteadily, with a low uneasy rumble",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/sad",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A big fire dying down to hissing embers, with a deep fading groan",
+   "mood": "burning out",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/win",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A towering firestorm roaring up, with a booming fire giant's laugh",
+   "mood": "they have burned everything",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Flames snuffed out with a hiss of steam and a puff of falling ash"
+  },
+  {
+   "path": "foe/muspelheim/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A loud, sudden whoosh of fire bursting into flame, then close, loud crackling"
+  },
+  {
+   "path": "foe/muspelheim/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.8,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge flaming sword sweeping down with a deep roaring whoosh of fire and a heavy impact",
+   "avoid": "shrill ringing, metal clang"
+  },
+  {
+   "path": "foe/muspelheim/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Muspelheim: a deep drum hit with a roar of flame, a fierce, rising horn call and fire crackling around it",
+   "avoid": "shrill sounds"
+  },
+  {
+   "path": "music/foe-muspelheim",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against Muspelheim, fire giants of the burning world led by Surtr with his flaming sword",
+   "lead": "a fierce, fast bowed tagelharpa (Nordic bowed lyre)",
+   "melody": "a fiery, urgent, catchy minor-key melody that flickers and leaps like flames, with a clear hook that repeats",
+   "backing": "a fast, driving frame drum and a deep, growling throat-sung drone",
+   "feel": "Hot, frantic and dangerous, like a race against a spreading fire, fast tempo; the melody leads all the way through",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums, percussion-only sections"
+  },
+  {
+   "path": "music/foe-muspelheim-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against Muspelheim: a quieter companion piece for the background",
+   "lead": "a low bowed tagelharpa",
+   "melody": "a slower, smouldering variation of the same fiery melody",
+   "backing": "only a soft drum and the crackle of a fire",
+   "feel": "Embers and heat haze, smouldering and tense, calmer; melody all the way through",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
   }
  ]
 }

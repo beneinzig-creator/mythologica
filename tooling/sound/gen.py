@@ -53,7 +53,7 @@ def compose(spec, it):
     f.update(it)
     f['avoid'] = (' Avoid: ' + it['avoid'] + '.') if it.get('avoid') else ''
     prompt = spec['style'][it['template']].format_map(f)
-    kind = 'music' if it['template'] in ('music', 'sting', 'foemusic', 'bossmusic', 'fanfare') else 'sfx'
+    kind = 'music' if it['template'] in ('music', 'sting', 'foemusic', 'bossmusic', 'fanfare', 'foesong') else 'sfx'
     return dict(it, id=it['path'], kind=kind, prompt=prompt)
 
 

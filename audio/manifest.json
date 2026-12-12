@@ -1510,12 +1510,102 @@
   "kind": "music"
  },
  "music/foe-forge-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge, proud dwarf smiths hammering out treasures for the gods in a glowing forge under the mountain. Lead instrument: a warm, low bowed tagelharpa (Nordic bowed lyre), playing a sturdy, proud, catchy minor-key work-song melody with a clear hook that repeats, like a dwarven marching tune. Accompanied only by a soft, steady muffled hammer-like drum on every beat and a deep hummed male drone. Stout, determined and warm, the glow of a forge under the mountain, steady mid tempo; the melody leads throughout. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metallic clanging, harsh ringing, metal guitars, cinematic choirs.",
+  "prompt": "Looping fight music for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge, proud dwarf smiths hammering out treasures for the gods in a glowing forge under the mountain. The heart of it: a gang of deep, gruff, bearded dwarf smiths chanting a hearty work song together in low unison and rough harmony, on wordless syllables like 'hey', 'ho', 'hum' and 'dum', singing a big, catchy, stomping minor-key dwarven mining and forging song with a clear chorus hook that repeats. Backed by hammers striking anvils in rhythm on the beat (warm and muffled, not shrill), heavy boots stomping, tankards thumping on wood and a low bowed tagelharpa. Proud, stubborn, rowdy and full of life, dwarves singing as they forge deep under the mountain, steady marching mid tempo, the singing is loud and up front the whole way through. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly. Avoid: shrill ringing metal, thin or quiet vocals, female voices, operatic choir, real words.",
   "seconds": 90,
   "kind": "music"
  },
  "music/foe-forge-b-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge: a quieter companion piece for the background. Lead instrument: a soft bowed tagelharpa, playing a slower, quieter variation of the same dwarven work-song melody. Accompanied only by only a faint, soft drum and a low hum. A quiet forge late at night, embers glowing, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metallic clanging, harsh ringing, metal guitars.",
+  "prompt": "Looping fight music for one opponent in a hand-painted mythology card game. Fight music against the Dwarven Forge: a quieter companion piece for the background. The heart of it: a few deep, gruff dwarf voices humming and softly chanting together on wordless syllables like 'hum' and 'ho', singing a slower, quieter version of the same dwarven forging song. Backed by a slow, soft hammer on an anvil (muffled) and a crackling forge fire. Late night in the forge, tired dwarves humming over glowing embers, calmer, the voices still clearly up front. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly. Avoid: shrill ringing metal, female voices, operatic choir, real words.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "foe/muspelheim/idle-1.mp3": {
+  "prompt": "A low, steady roar of a big fire breathing, with crackling that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when burning, waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/idle-2.mp3": {
+  "prompt": "A low, steady roar of a big fire breathing, with crackling that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when burning, waiting, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/angry-1.mp3": {
+  "prompt": "A sudden angry flare of fire with a deep, harsh giant's hiss that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/angry-2.mp3": {
+  "prompt": "A sudden angry flare of fire with a deep, harsh giant's hiss that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/rage-1.mp3": {
+  "prompt": "A furious fire giant's roar inside a huge whoosh of flame that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal, movie monster.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/happy-1.mp3": {
+  "prompt": "A deep, crackling, gloating fire giant's chuckle over roaring flames that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/happy-2.mp3": {
+  "prompt": "A deep, crackling, gloating fire giant's chuckle over roaring flames that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/worry-1.mp3": {
+  "prompt": "A fire sputtering and hissing unsteadily, with a low uneasy rumble that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/sad-1.mp3": {
+  "prompt": "A big fire dying down to hissing embers, with a deep fading groan that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when burning out, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/win-1.mp3": {
+  "prompt": "A towering firestorm roaring up, with a booming fire giant's laugh that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when they have burned everything, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/win-2.mp3": {
+  "prompt": "A towering firestorm roaring up, with a booming fire giant's laugh that the sons of Muspel, fire giants and living flame from the burning world of Muspelheim would make when they have burned everything, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/dead-1.mp3": {
+  "prompt": "Flames snuffed out with a hiss of steam and a puff of falling ash. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/rule-1.mp3": {
+  "prompt": "A loud, sudden whoosh of fire bursting into flame, then close, loud crackling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/rule-2.mp3": {
+  "prompt": "A loud, sudden whoosh of fire bursting into flame, then close, loud crackling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/big-1.mp3": {
+  "prompt": "A huge flaming sword sweeping down with a deep roaring whoosh of fire and a heavy impact. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: shrill ringing, metal clang.",
+  "seconds": 1.8,
+  "kind": "sfx"
+ },
+ "foe/muspelheim/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. Muspelheim: a deep drum hit with a roar of flame, a fierce, rising horn call and fire crackling around it. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums. Avoid: shrill sounds.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-muspelheim-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Muspelheim, fire giants of the burning world led by Surtr with his flaming sword. Lead instrument: a fierce, fast bowed tagelharpa (Nordic bowed lyre), playing a fiery, urgent, catchy minor-key melody that flickers and leaps like flames, with a clear hook that repeats. Accompanied only by a fast, driving frame drum and a deep, growling throat-sung drone. Hot, frantic and dangerous, like a race against a spreading fire, fast tempo; the melody leads all the way through. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums, percussion-only sections.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-muspelheim-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Muspelheim: a quieter companion piece for the background. Lead instrument: a low bowed tagelharpa, playing a slower, smouldering variation of the same fiery melody. Accompanied only by only a soft drum and the crackle of a fire. Embers and heat haze, smouldering and tense, calmer; melody all the way through. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
   "seconds": 75,
   "kind": "music"
  }
