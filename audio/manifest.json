@@ -1600,12 +1600,97 @@
   "kind": "music"
  },
  "music/foe-muspelheim-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Muspelheim, fire giants of the burning world led by Surtr with his flaming sword. Lead instrument: a fierce, fast bowed tagelharpa (Nordic bowed lyre), playing a fiery, urgent, catchy minor-key melody that flickers and leaps like flames, with a clear hook that repeats. Accompanied only by a fast, driving frame drum and a deep, growling throat-sung drone. Hot, frantic and dangerous, like a race against a spreading fire, fast tempo; the melody leads all the way through. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums, percussion-only sections.",
+  "prompt": "Looping fight music for one opponent in a hand-painted mythology card game. Fight music against Muspelheim, the volcanic world of fire, where Surtr and his fire giants march out of erupting mountains with a flaming sword. Heavy, crunchy, distorted electric guitar riffs that rumble like a volcano, a deep rumbling bass, huge pounding tribal war drums like an eruption, and a fierce bowed tagelharpa (Nordic bowed lyre) on top for a Viking feel. Main melody: a hot, menacing, catchy minor-key guitar riff with a clear hook that repeats, heavy and molten. Volcanic, scorching and dangerous, like lava pouring down a mountain, heavy mid-to-fast tempo, Nordic folk metal with real power. Ends where it began so it loops cleanly. No sung words, no synths. Avoid: thin or quiet guitars, cheesy rock solos, vocals, choir.",
   "seconds": 90,
   "kind": "music"
  },
  "music/foe-muspelheim-b-1.mp3": {
-  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Muspelheim: a quieter companion piece for the background. Lead instrument: a low bowed tagelharpa, playing a slower, smouldering variation of the same fiery melody. Accompanied only by only a soft drum and the crackle of a fire. Embers and heat haze, smouldering and tense, calmer; melody all the way through. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: metal guitars, cinematic choirs, epic trailer drums.",
+  "prompt": "Looping fight music for one opponent in a hand-painted mythology card game. Fight music against Muspelheim: a quieter companion piece for the background. A slow, smouldering clean-to-crunchy electric guitar, a low rumbling bass like magma underground, and soft, distant tribal drums. Main melody: a slower, darker variation of the same volcanic riff. Lava glowing beneath cracked rock, heat haze and rumbling, calmer but still heavy. Ends where it began so it loops cleanly. No sung words, no synths. Avoid: cheesy rock solos, vocals, choir.",
+  "seconds": 75,
+  "kind": "music"
+ },
+ "foe/hel/idle-1.mp3": {
+  "prompt": "A slow, cold, rattling undead breath and a faint dry moan that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when waiting in the cold dark, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/hel/angry-1.mp3": {
+  "prompt": "A harsh, hollow undead hiss and a rasping growl that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/hel/angry-2.mp3": {
+  "prompt": "A harsh, hollow undead hiss and a rasping growl that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/hel/rage-1.mp3": {
+  "prompt": "Several draugr letting out a furious, hollow, rasping shriek together that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/hel/happy-1.mp3": {
+  "prompt": "A dry, rattling, raspy undead chuckle that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hel/happy-2.mp3": {
+  "prompt": "A dry, rattling, raspy undead chuckle that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when pleased, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hel/worry-1.mp3": {
+  "prompt": "An uneasy, wavering undead moan and bones shifting that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/hel/sad-1.mp3": {
+  "prompt": "A long, fading undead wail sinking into silence that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/hel/win-1.mp3": {
+  "prompt": "A host of the dead moaning and wailing in cold triumph over a howling grave wind that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/hel/win-2.mp3": {
+  "prompt": "A host of the dead moaning and wailing in cold triumph over a howling grave wind that Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/hel/dead-1.mp3": {
+  "prompt": "Dry old bones collapsing into a heap of earth with a final breath. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/hel/rule-1.mp3": {
+  "prompt": "A heavy body dragged over wooden planks, then a thick nail driven into a ship's hull with a dull wooden thud. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/hel/rule-2.mp3": {
+  "prompt": "A heavy body dragged over wooden planks, then a thick nail driven into a ship's hull with a dull wooden thud. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/hel/big-1.mp3": {
+  "prompt": "A huge old ship creaking as it lands on a shore, then earth splitting and a dead warrior rising with a cold gasp. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/hel/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. Hel's Legion: one cold, hollow drum hit, a slow, dark tagelharpa phrase and a ghostly wordless moan rising out of the grave. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-hel-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Hel's Legion, the cold undead host of Hel, rising from their barrows to build the ship of the dead, Naglfar. Lead instrument: a cold, mournful bowed tagelharpa (Nordic bowed lyre), chosen for its ghostly, scraping horsehair tone, playing a haunting, sorrowful, catchy minor-key funeral melody with a clear hook that repeats, like a lament sung over a barrow. Accompanied only by a hurdy-gurdy holding a low, eerie, buzzing drone like a cold wind through a grave, and a breathy bone flute answering the lyre now and then like a ghost's sigh. Cold, dark, ghostly and creeping, a foggy barrow field at night, slow tempo; the melody leads all the way through; no drums at all. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: drums, percussion, metal guitars, cinematic choirs, epic trailer sounds.",
+  "seconds": 90,
+  "kind": "music"
+ },
+ "music/foe-hel-b-1.mp3": {
+  "prompt": "Instrumental loop for one opponent in a hand-painted mythology card game. Fight music against Hel's Legion: a quieter companion piece for the background. Lead instrument: a soft, breathy bone flute, playing a slow, quiet, sorrowful variation of the same funeral melody. Accompanied only by only the low, quiet hurdy-gurdy drone. Mist over the graves, still and cold, calmer. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly. Avoid: drums, percussion, metal guitars, cinematic choirs.",
   "seconds": 75,
   "kind": "music"
  }

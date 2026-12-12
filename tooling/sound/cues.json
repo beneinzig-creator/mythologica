@@ -10,7 +10,8 @@
   "bossmusic": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. {screen}. The story: {story} Full cinematic ensemble: {ensemble}. Main theme: {melody}. {feel}. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.{avoid}",
   "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}",
   "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
-  "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}"
+  "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
+  "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}"
  },
  "realms": {
   "greek": {
@@ -2190,29 +2191,160 @@
   },
   {
    "path": "music/foe-muspelheim",
-   "template": "foemusic",
+   "template": "foeheavy",
    "realm": "norse",
    "seconds": 90,
    "variants": 1,
-   "screen": "Fight music against Muspelheim, fire giants of the burning world led by Surtr with his flaming sword",
-   "lead": "a fierce, fast bowed tagelharpa (Nordic bowed lyre)",
-   "melody": "a fiery, urgent, catchy minor-key melody that flickers and leaps like flames, with a clear hook that repeats",
-   "backing": "a fast, driving frame drum and a deep, growling throat-sung drone",
-   "feel": "Hot, frantic and dangerous, like a race against a spreading fire, fast tempo; the melody leads all the way through",
-   "avoid": "metal guitars, cinematic choirs, epic trailer drums, percussion-only sections"
+   "screen": "Fight music against Muspelheim, the volcanic world of fire, where Surtr and his fire giants march out of erupting mountains with a flaming sword",
+   "melody": "a hot, menacing, catchy minor-key guitar riff with a clear hook that repeats, heavy and molten",
+   "feel": "Volcanic, scorching and dangerous, like lava pouring down a mountain, heavy mid-to-fast tempo, Nordic folk metal with real power",
+   "sound": "Heavy, crunchy, distorted electric guitar riffs that rumble like a volcano, a deep rumbling bass, huge pounding tribal war drums like an eruption, and a fierce bowed tagelharpa (Nordic bowed lyre) on top for a Viking feel",
+   "avoid": "thin or quiet guitars, cheesy rock solos, vocals, choir"
   },
   {
    "path": "music/foe-muspelheim-b",
-   "template": "foemusic",
+   "template": "foeheavy",
    "realm": "norse",
    "seconds": 75,
    "variants": 1,
    "screen": "Fight music against Muspelheim: a quieter companion piece for the background",
-   "lead": "a low bowed tagelharpa",
-   "melody": "a slower, smouldering variation of the same fiery melody",
-   "backing": "only a soft drum and the crackle of a fire",
-   "feel": "Embers and heat haze, smouldering and tense, calmer; melody all the way through",
-   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+   "melody": "a slower, darker variation of the same volcanic riff",
+   "feel": "Lava glowing beneath cracked rock, heat haze and rumbling, calmer but still heavy",
+   "avoid": "cheesy rock solos, vocals, choir",
+   "sound": "A slow, smouldering clean-to-crunchy electric guitar, a low rumbling bass like magma underground, and soft, distant tribal drums"
+  },
+  {
+   "path": "foe/hel/idle",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A slow, cold, rattling undead breath and a faint dry moan",
+   "mood": "waiting in the cold dark",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster",
+   "note": "take 1 was near-silent; take 2 kept as idle-1"
+  },
+  {
+   "path": "foe/hel/angry",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A harsh, hollow undead hiss and a rasping growl",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/rage",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "Several draugr letting out a furious, hollow, rasping shriek together",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/happy",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A dry, rattling, raspy undead chuckle",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/worry",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "An uneasy, wavering undead moan and bones shifting",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/sad",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A long, fading undead wail sinking into silence",
+   "mood": "defeated",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/win",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A host of the dead moaning and wailing in cold triumph over a howling grave wind",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Dry old bones collapsing into a heap of earth with a final breath"
+  },
+  {
+   "path": "foe/hel/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A heavy body dragged over wooden planks, then a thick nail driven into a ship's hull with a dull wooden thud",
+   "avoid": "metallic ringing"
+  },
+  {
+   "path": "foe/hel/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge old ship creaking as it lands on a shore, then earth splitting and a dead warrior rising with a cold gasp"
+  },
+  {
+   "path": "foe/hel/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Hel's Legion: one cold, hollow drum hit, a slow, dark tagelharpa phrase and a ghostly wordless moan rising out of the grave"
+  },
+  {
+   "path": "music/foe-hel",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against Hel's Legion, the cold undead host of Hel, rising from their barrows to build the ship of the dead, Naglfar",
+   "lead": "a cold, mournful bowed tagelharpa (Nordic bowed lyre), chosen for its ghostly, scraping horsehair tone",
+   "melody": "a haunting, sorrowful, catchy minor-key funeral melody with a clear hook that repeats, like a lament sung over a barrow",
+   "backing": "a hurdy-gurdy holding a low, eerie, buzzing drone like a cold wind through a grave, and a breathy bone flute answering the lyre now and then like a ghost's sigh",
+   "feel": "Cold, dark, ghostly and creeping, a foggy barrow field at night, slow tempo; the melody leads all the way through; no drums at all",
+   "avoid": "drums, percussion, metal guitars, cinematic choirs, epic trailer sounds"
+  },
+  {
+   "path": "music/foe-hel-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against Hel's Legion: a quieter companion piece for the background",
+   "lead": "a soft, breathy bone flute",
+   "melody": "a slow, quiet, sorrowful variation of the same funeral melody",
+   "backing": "only the low, quiet hurdy-gurdy drone",
+   "feel": "Mist over the graves, still and cold, calmer",
+   "avoid": "drums, percussion, metal guitars, cinematic choirs"
   }
  ]
 }
