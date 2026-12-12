@@ -22,13 +22,16 @@ D.garden[6]='Your Opportunist army members get +1/+1.';
 /* Ben: bring back one cheap tapping spell: Hypnotic Sip at 1 mana (a Priest makes room; the third one sat in hand) */
 D.sip[1]=1;
 /* Ben: no "asleep" in the rules text; say what happens (tapped, doesn't untap) */
-D.titan[6]="Ruthless. Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 2).";if(FOE.titan)FOE.titan.t=D.titan[6];
+/* Ben: Titan loses Ruthless and drains for up to 3 */
+D.titan[5]='q';D.titan[6]="Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 3).";if(FOE.titan){FOE.titan.t=D.titan[6];FOE.titan.oend=(s,o)=>{const n=Math.min(3,fSleepers(o).length);if(n)fHurt(o,n,'Your sleeping crew forget the way home. ')}}
+/* Ben: bring back a Range unit: Poppy Dart-Thrower replaces Poppy Priest */
+D.lbow[6]="Range. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.";if(FOE.lbow)FOE.lbow.t=D.lbow[6];
 D.isl[6]="Opportunist. When it enters, your opponent's weakest untapped army member is tapped and doesn't untap next turn.";if(FOE.isl)FOE.isl.t=D.isl[6];
 /* the subtitle slot (LORE) says what kind of card it is */
 Object.assign(LORE,{wtithe:'Spell',stoke:'Spell',spark:'Spell'});
 /* Ben: plain wording, no "falls asleep" */
 D.priest[6]="Opportunist. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.";
-DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:2,sip:2,reaper:2,titan:2,dream:2,garden,lharv:3'});
+DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,lbow:2,sip:2,reaper:2,titan:2,dream:2,garden,lharv:3'});
 
 /* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
 D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
@@ -63,7 +66,7 @@ DK('The Cicones',{l:12});
 
 /* AI: simple entries (Ben: the decks will change, don't over-tune) */
 Object.assign(AIDK,{
- lhz:{d:2,k:.3,l:.6,fod:['isl','priest'],want:e=>['titan','reaper','dream']},
+ lhz:{d:2,k:.3,l:.6,fod:['isl','lbow'],want:e=>['titan','reaper','dream']},
  canto:{d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),d=F.reduce((n,x)=>n+pwr(x),0);
   const w=[];if(d>=G.p.life||d>=6)w.push('dirge');if(F.length>=2)w.push('lyre','skies');return w}},
  blackship:{d:1.5,k:.4,l:.8,fod:['oarsman'],want:e=>['alcinous']},

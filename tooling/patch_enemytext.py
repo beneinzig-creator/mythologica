@@ -20,14 +20,14 @@ isl|Opportunist. When it enters, your opponent's weakest untapped army member is
 lot|Ruthless. Opportunist. When it deals combat damage to your opponent, a random card from their hand is shuffled back into their deck.
 priest|Opportunist. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.
 reaper|Siege. Opportunist. An army member it deals combat damage to doesn't untap next turn.
-titan|Ruthless. Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 2).
+titan|Opportunist. It skips its next untap after attacking. At the end of your opponent's turn, they lose 1 life for each of their tapped army members that didn't attack (at most 3).
 sip|Tap target opposing army member; it doesn't untap next turn.
 dream|Tap all opposing army members. They don't untap next turn.
 censer|At the start of your turn, tap your opponent's strongest untapped army member.
 garden|Your Opportunist army members get +1/+1.
 fog|Tap all untapped opposing army members.
 breeze|Gain 3 life.
-lbow|Range. When it enters, your opponent's strongest untapped army member falls asleep (tapped; it doesn't untap next turn).
+lbow|Range. When it enters, your opponent's strongest untapped army member is tapped and doesn't untap next turn.
 nshade|Deal 4 damage to target army member (more in later fights).
 lhz|Ward. The first army member your opponent plays each turn enters tapped.
 scout|Flying. When it enters, your opponent's weakest army member must attack on their next turn.
