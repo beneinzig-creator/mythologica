@@ -9,7 +9,9 @@
   "foemusic": "Instrumental loop for one opponent in a hand-painted mythology card game. {screen}. Lead instrument: {lead}, playing {melody}. Accompanied only by {backing}. {feel}. Sparse, intimate, a small trio at most, plenty of space; calm enough to play cards over. No orchestra, no strings section, no choir, no big drums, no build-ups, no synths. Ends where it began so it loops cleanly.{avoid}",
   "bossmusic": "Epic boss battle music for a hand-painted mythology card game set in ancient Greece. {screen}. The story: {story} Full cinematic ensemble: {ensemble}. Main theme: {melody}. {feel}. Big, dramatic and heroic boss-fight music with a strong, memorable theme that builds and drives, yet steady enough to play cards over. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Ends where it began so it loops cleanly.{avoid}",
   "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}",
-  "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}"
+  "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in ancient Greece. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
+  "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
+  "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}"
  },
  "realms": {
   "greek": {
@@ -17,6 +19,12 @@
    "mode": "the Dorian and Phrygian modes over a drone",
    "materials": "bronze, ox-hide, oak wood, limestone, rope",
    "cardmat": "card stock, felt, wood, leather, cloth, breath, earth"
+  },
+  "norse": {
+   "instruments": "tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn",
+   "mode": "a dark Aeolian mode over a low drone",
+   "materials": "iron, pine wood, leather, bone, stone, snow, wool",
+   "cardmat": "card stock, leather, wool, pine wood, snow, breath, earth"
   }
  },
  "items": [
@@ -32,13 +40,97 @@
   },
   {
    "path": "music/greek-fight",
-   "template": "music",
-   "realm": "greek",
+   "template": "plan",
+   "variants": 1,
    "seconds": 150,
-   "screen": "Battle music for a card game fight",
-   "inspiration": "Odysseus's crew fighting on a beach beside their black ships",
-   "feel": "Frame drums driving in an uneven 7/8 dance rhythm, an urgent lyre ostinato, an aulos melody, small bronze cymbal hits. Tense, heroic but dangerous, about 120 beats a minute",
-   "shape": "A steady build, a short drums-only break, then the melody returns"
+   "key": "D minor",
+   "plan": {
+    "positive_global_styles": [
+     "ancient Greek battle music, small live ensemble, instrumental",
+     "key of D minor (harmonic minor: the V chord is A major with C# as leading tone)",
+     "7/8 time, 120 BPM, steady tempo throughout",
+     "lead: a fierce aulos (double reed pipe) playing a clear, singable, memorable melody",
+     "supporting: a plucked lyre playing a driving ostinato on chord tones",
+     "supporting: frame drums in the 7/8 dance rhythm, under the melody",
+     "supporting: small bronze cymbal hits only at phrase ends",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "tense, heroic but dangerous, Odysseus's crew fighting by their black ships"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums louder than the melody",
+     "percussion-only sections",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme",
+      "positive_local_styles": [
+       "main theme stated by a fierce aulos (double reed pipe)",
+       "Chords: Dm | Bb | Gm | A (half cadence on A, the melody waits on the leading tone C#)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 27000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme answer",
+      "positive_local_styles": [
+       "theme repeats and resolves: Dm | Bb | Gm A7 | Dm",
+       "perfect authentic cadence A7 to Dm: melody C# resolves up to D, a clear feeling of arriving home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 27000,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast",
+      "positive_local_styles": [
+       "the lyre takes the melody in the relative major F, the aulos answers",
+       "Chords: F | C | Bb | A, ending on a half cadence that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 33000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme return",
+      "positive_local_styles": [
+       "main theme returns, fuller: Dm | Bb | Gm | A, then Dm | Bb | Gm A7 | Dm",
+       "clear perfect authentic cadence at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 33000,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "closing phrase: Gm | A7 | Dm, a strong final perfect cadence",
+       "melody ends on the tonic D; ends on a long, sustained Dm chord ringing out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Dm"
+      ],
+      "duration_ms": 30000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "D minor, 7/8 120 BPM, a fierce aulos (double reed pipe); Dm | Bb | Gm | A -> Dm | Bb | Gm A7 | Dm; coda Gm | A7 | Dm, ends on Dm"
   },
   {
    "path": "music/greek-won",
@@ -385,15 +477,98 @@
   },
   {
    "path": "music/foe-poly",
-   "template": "foemusic",
-   "realm": "greek",
-   "seconds": 90,
+   "template": "plan",
    "variants": 1,
-   "screen": "Fight music against Polyphemus, the giant one-eyed Cyclops in his cave",
-   "lead": "deep hand drums and a big frame drum, played by hand",
-   "melody": "a heavy, slow, stomping groove, like a giant's footsteps, with a simple memorable rhythm pattern",
-   "backing": "a low droning reed pipe holding two dark notes, and a few hollow wooden knocks echoing in a cave",
-   "feel": "Lumbering, primitive, menacing but not loud, mostly rhythm with very little melody"
+   "seconds": 90,
+   "key": "C minor",
+   "plan": {
+    "positive_global_styles": [
+     "heavy, lumbering ancient Greek folk, instrumental",
+     "key of C minor (harmonic minor: the V chord is G major with B as leading tone)",
+     "4/4 time, 70 BPM, steady tempo throughout",
+     "lead: a low, rough double reed pipe (aulos) playing a heavy, slow, stomping giant's tune playing a clear, singable, memorable melody",
+     "supporting: a low bowed lyre doubling the bass line",
+     "supporting: a deep frame drum only on beats 1 and 3 like a giant's footsteps, quieter than the melody",
+     "supporting: a few hollow wooden knocks echoing in a cave",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "lumbering, primitive and menacing, a one-eyed giant in his cave"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums louder than the melody",
+     "percussion-only sections",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme",
+      "positive_local_styles": [
+       "main theme stated by a low, rough double reed pipe (aulos) playing a heavy, slow, stomping giant's tune",
+       "Chords: Cm | Ab | Fm | G (half cadence on G, the melody waits on the leading tone B)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Theme answer",
+      "positive_local_styles": [
+       "theme repeats and resolves: Cm | Ab | Fm G7 | Cm",
+       "perfect authentic cadence G7 to Cm: melody B resolves up to C, a clear feeling of arriving home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast",
+      "positive_local_styles": [
+       "the bowed lyre takes a slow, menacing line in the relative major E flat",
+       "Chords: Eb | Bb | Ab | G, ending on a half cadence that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Theme return",
+      "positive_local_styles": [
+       "main theme returns, fuller: Cm | Ab | Fm | G, then Cm | Ab | Fm G7 | Cm",
+       "clear perfect authentic cadence at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "closing phrase: Fm | G7 | Cm, a strong final perfect cadence",
+       "melody ends on the tonic C; ends on a long, sustained Cm chord ringing out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Cm"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "C minor, 4/4 70 BPM, a low, rough double reed pipe (aulos) playing a heavy, slow, stomping giant's tune; Cm | Ab | Fm | G -> Cm | Ab | Fm G7 | Cm; coda Fm | G7 | Cm, ends on Cm",
+   "note": "planned C minor; the take that passed came out in G (ends on G, its own tonic); kept"
   },
   {
    "path": "music/greek-lost",
@@ -660,7 +835,8 @@
    "lead": "a solo harp",
    "melody": "a beautiful, catchy, slowly rising melody that keeps circling back, alluring and a little sinister",
    "backing": "soft sea-wave-like brushed frame drum and a quiet low drone",
-   "feel": "Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath"
+   "feel": "Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-sirens-b",
@@ -672,7 +848,8 @@
    "lead": "a solo harp",
    "melody": "a sparser, slower variation of the same melody, mostly long held notes and silence",
    "backing": "only a soft drone",
-   "feel": "Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath, even calmer and more distant"
+   "feel": "Enchanting, hypnotic, gently swaying in 6/8, beauty with danger underneath, even calmer and more distant",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-shades",
@@ -684,19 +861,89 @@
    "lead": "a warm, breathy low wooden aulos pipe",
    "melody": "a real, singable, haunting tune: a clear melodic phrase of eight to twelve notes that rises and falls like a lament, repeated and developed, with a memorable hook, never a drone",
    "backing": "a softly plucked lyre playing gentle arpeggios under the tune, and a slow quiet frame drum; no drone",
-   "feel": "Melancholy, beautiful and eerie, a sad folk lament from the underworld in a minor mode, clearly melodic and catchy, steady slow pulse"
+   "feel": "Melancholy, beautiful and eerie, a sad folk lament from the underworld in a minor mode, clearly melodic and catchy, steady slow pulse",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-shades-b",
-   "template": "foemusic",
-   "realm": "greek",
-   "seconds": 75,
+   "template": "plan",
    "variants": 1,
-   "screen": "Fight music against the Shades of the dead in Hades: a quieter companion piece for the background",
-   "lead": "a warm, breathy low wooden aulos pipe",
-   "melody": "a gentler variation of the same lament tune, still clearly melodic, with space between phrases",
-   "backing": "only a softly plucked lyre; no drone",
-   "feel": "Melancholy, beautiful and eerie, a quiet minor-mode lament from the underworld, calmer and more distant, but still a tune"
+   "seconds": 75,
+   "key": "A minor",
+   "plan": {
+    "positive_global_styles": [
+     "quiet ancient Greek lament, instrumental",
+     "key of A minor (harmonic minor: the V chord is E major with Ab as leading tone)",
+     "3/4 time, 63 BPM, steady tempo throughout",
+     "lead: a soft, breathy low aulos pipe playing a clear, singable, memorable melody",
+     "supporting: a softly plucked lyre arpeggiating each chord",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "calm, distant, sad and beautiful"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a soft, breathy low aulos pipe plays the main theme softly",
+       "Chords: Am | F | Dm | E (half cadence on E, the melody waits on the leading tone Ab)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Am | F | Dm E7 | Am",
+       "perfect authentic cadence E7 to Am, melody Ab resolving up to A"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "the lyre plays a gentle line in C major",
+       "Chords: C | G | F | E (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16500,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Dm | E7 | Am",
+       "melody ends on A; ends on a long sustained Am chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Am"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "A minor, 3/4 63 BPM, a soft, breathy low aulos pipe; Am | F | Dm | E -> Am | F | Dm E7 | Am; coda Dm | E7 | Am, ends on Am"
   },
   {
    "path": "music/foe-lotus-b",
@@ -713,16 +960,86 @@
   },
   {
    "path": "music/foe-poly-b",
-   "template": "foemusic",
-   "realm": "greek",
-   "seconds": 90,
+   "template": "plan",
    "variants": 1,
-   "screen": "Fight music against Polyphemus, the giant one-eyed Cyclops in his cave",
-   "lead": "deep hand drums and a big frame drum, played by hand",
-   "melody": "a heavy, slow, stomping groove, like a giant's footsteps, with a simple memorable rhythm pattern",
-   "backing": "a low droning reed pipe holding two dark notes, and a few hollow wooden knocks echoing in a cave",
-   "feel": "Lumbering, primitive, menacing but not loud, mostly rhythm with very little melody",
-   "note": "second take of the main piece, used as the quieter background piece"
+   "seconds": 90,
+   "key": "C minor",
+   "plan": {
+    "positive_global_styles": [
+     "quiet, heavy ancient Greek folk, instrumental",
+     "key of C minor (harmonic minor: the V chord is G major with B as leading tone)",
+     "4/4 time, 60 BPM, steady tempo throughout",
+     "lead: a low, breathy aulos pipe playing a clear, singable, memorable melody",
+     "supporting: a low bowed lyre bass line",
+     "supporting: distant hollow wooden knocks in a cave",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "the giant sleeping in his dark cave, calm but menacing"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a low, breathy aulos pipe plays the main theme softly",
+       "Chords: Cm | Ab | Fm | G (half cadence on G, the melody waits on the leading tone B)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 24300,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Cm | Ab | Fm G7 | Cm",
+       "perfect authentic cadence G7 to Cm, melody B resolving up to C"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 24300,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "the bowed lyre plays a slow line in E flat major",
+       "Chords: Eb | Bb | Ab | G (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Fm | G7 | Cm",
+       "melody ends on C; ends on a long sustained Cm chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Cm"
+      ],
+      "duration_ms": 21600,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "C minor, 4/4 60 BPM, a low, breathy aulos pipe; Cm | Ab | Fm | G -> Cm | Ab | Fm G7 | Cm; coda Fm | G7 | Cm, ends on Cm",
+   "note": "planned C minor; the take that passed came out in G (ends on G, its own tonic); kept"
   },
   {
    "path": "sfx/reveal",
@@ -953,7 +1270,8 @@
    "lead": "a bright plucked lyre",
    "melody": "a cheerful, bouncy, very catchy dance tune with a clear hook that repeats",
    "backing": "light hand claps and a playful double-pipe answering the lyre",
-   "feel": "Festive, sunny, sporty and friendly, a lively Greek folk dance, upbeat tempo"
+   "feel": "Festive, sunny, sporty and friendly, a lively Greek folk dance, upbeat tempo",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-phaeacians-b",
@@ -965,31 +1283,184 @@
    "lead": "a bright plucked lyre",
    "melody": "a relaxed, slower variation of the same dance tune",
    "backing": "only soft hand claps",
-   "feel": "Sunny, warm and friendly, like an evening feast by the sea, calmer"
+   "feel": "Sunny, warm and friendly, like an evening feast by the sea, calmer",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-cicones",
-   "template": "foemusic",
-   "realm": "greek",
-   "seconds": 90,
+   "template": "plan",
    "variants": 1,
-   "screen": "Fight music against the Cicones, fierce Thracian warriors charging down at dawn",
-   "lead": "pounding frame drums and a big low tom drum",
-   "melody": "a driving, aggressive rhythm with a short, fierce, memorable horn-like motif played on a low reed pipe",
-   "backing": "stamping feet and a gritty low reed pipe",
-   "feel": "Martial, urgent, wild and relentless, fast tempo"
+   "seconds": 90,
+   "key": "E minor",
+   "plan": {
+    "positive_global_styles": [
+     "martial ancient Thracian war music, instrumental",
+     "key of E minor (harmonic minor: the V chord is B major with D# as leading tone)",
+     "4/4 time, 132 BPM, steady tempo throughout",
+     "lead: a fierce, gritty low reed pipe (zurna-like aulos) playing a short, aggressive, memorable war motif playing a clear, singable, memorable melody",
+     "supporting: a second reed pipe answering in fourths",
+     "supporting: pounding frame drums and stamping feet under the melody, never louder than it",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "wild, urgent and relentless, warriors charging at dawn"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums louder than the melody",
+     "percussion-only sections",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme",
+      "positive_local_styles": [
+       "main theme stated by a fierce, gritty low reed pipe (zurna-like aulos) playing a short, aggressive, memorable war motif",
+       "Chords: Em | C | Am | B (half cadence on B, the melody waits on the leading tone D#)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Theme answer",
+      "positive_local_styles": [
+       "theme repeats and resolves: Em | C | Am B7 | Em",
+       "perfect authentic cadence B7 to Em: melody D# resolves up to E, a clear feeling of arriving home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast",
+      "positive_local_styles": [
+       "the pipes move to the relative major G, a war cry",
+       "Chords: G | D | C | B, ending on a half cadence that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Theme return",
+      "positive_local_styles": [
+       "main theme returns, fuller: Em | C | Am | B, then Em | C | Am B7 | Em",
+       "clear perfect authentic cadence at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "closing phrase: Am | B7 | Em, a strong final perfect cadence",
+       "melody ends on the tonic E; ends on a long, sustained Em chord ringing out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Em"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "E minor, 4/4 132 BPM, a fierce, gritty low reed pipe (zurna-like aulos) playing a short, aggressive, memorable war motif; Em | C | Am | B -> Em | C | Am B7 | Em; coda Am | B7 | Em, ends on Em"
   },
   {
    "path": "music/foe-cicones-b",
-   "template": "foemusic",
-   "realm": "greek",
-   "seconds": 75,
+   "template": "plan",
    "variants": 1,
-   "screen": "Fight music against the Cicones: a quieter companion piece for the background",
-   "lead": "low frame drums",
-   "melody": "a sparse, tense, slower version of the same rhythm and motif",
-   "backing": "only a distant low reed pipe",
-   "feel": "Tense, brooding, like warriors gathering in the hills before dawn"
+   "seconds": 75,
+   "key": "E minor",
+   "plan": {
+    "positive_global_styles": [
+     "tense ancient Thracian music, instrumental",
+     "key of E minor (harmonic minor: the V chord is B major with D# as leading tone)",
+     "4/4 time, 88 BPM, steady tempo throughout",
+     "lead: a low reed pipe playing the war motif slowly playing a clear, singable, memorable melody",
+     "supporting: soft, distant frame drum on beat 1",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "tense and brooding, warriors gathering in the hills before dawn"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "modern drum kit",
+     "orchestral strings section",
+     "drums louder than the melody",
+     "percussion-only sections",
+     "vocals"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a low reed pipe playing the war motif slowly plays the main theme softly",
+       "Chords: Em | C | Am | B (half cadence on B, the melody waits on the leading tone D#)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Em | C | Am B7 | Em",
+       "perfect authentic cadence B7 to Em, melody D# resolving up to E"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "a brooding line in G major",
+       "Chords: G | D | C | B (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16500,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Am | B7 | Em",
+       "melody ends on E; ends on a long sustained Em chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Em"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "E minor, 4/4 88 BPM, a low reed pipe playing the war motif slowly; Em | C | Am | B -> Em | C | Am B7 | Em; coda Am | B7 | Em, ends on Em",
+   "note": "plan take ended in B; endfix.py cut it at its last V-I cadence (keycheck: ends on B)"
   },
   {
    "path": "foe/circe/idle",
@@ -1223,7 +1694,8 @@
    "lead": "a plucked lyre",
    "melody": "a slower, softer variation of the same winding melody, still a clear tune",
    "backing": "only a faint breathy hum",
-   "feel": "Mysterious and hushed, like a quiet spell in a candle-lit hall"
+   "feel": "Mysterious and hushed, like a quiet spell in a candle-lit hall",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-cattle",
@@ -1235,7 +1707,8 @@
    "lead": "a warm double reed pipe",
    "melody": "a bright, majestic, catchy pastoral melody with a clear hook, sunlit but with a hint of warning",
    "backing": "a steady, heavy hoof-like frame drum and a warm low horn",
-   "feel": "Pastoral, sacred, golden and proud, steady medium tempo, a sense of a god watching"
+   "feel": "Pastoral, sacred, golden and proud, steady medium tempo, a sense of a god watching",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-cattle-b",
@@ -1574,7 +2047,8 @@
    "story": "Hector is the noble last defender of Troy, a hero fighting for his family and city on the plain below its towering walls; tragic, proud and unbreakable.",
    "ensemble": "a brass-like horn section, pounding war drums and frame drums, lyres, aulos pipes, low strings and a wordless male choir",
    "melody": "a noble, heroic, tragic theme in a minor mode, first stated by the horns, answered by the choir, with a galloping rhythm like chariot horses",
-   "feel": "Epic, heroic, tragic and grand, like the climax of the Iliad, steady driving tempo"
+   "feel": "Epic, heroic, tragic and grand, like the climax of the Iliad, steady driving tempo",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-hector-b",
@@ -1610,7 +2084,8 @@
    "story": "Scylla waits high in her cliff cave and snatches a sailor with each of her six heads as ships pass; she cannot be fought, only survived.",
    "ensemble": "pounding low drums and frame drums, harsh low reed pipes, dark low strings, sharp string stabs and a wordless choir",
    "melody": "the same six-note motif played quietly and slowly on low strings and a distant pipe, creeping and suspenseful",
-   "feel": "Suspenseful and dark, sailing silently past the cave, quieter and slower"
+   "feel": "Suspenseful and dark, sailing silently past the cave, quieter and slower",
+   "note": "Ending trimmed by endfix.py to its last authentic cadence on the tonic (keycheck pass, Dec 12 2026)."
   },
   {
    "path": "music/foe-charybdis",
@@ -1672,11 +2147,1284 @@
    "template": "fanfare",
    "realm": "greek",
    "seconds": 14,
-   "variants": 3,
+   "variants": 1,
    "moment": "beating the act's final boss",
    "instruments_f": "two bronze salpinx war trumpets, a choir of wordless male voices, bright lyres, aulos pipes, large frame drums and a bronze cymbal crash",
    "idea": "Odysseus has fought past monsters and gods and the way home is open: the sound of a hero's homecoming, like a crowd cheering in a sunlit Greek harbour.",
-   "avoid": "sad or minor-key endings, fading away, modern orchestral trailer sounds"
+   "avoid": "sad or minor-key endings, fading away, modern orchestral trailer sounds",
+   "note": "keycheck: only take 3 ended on its tonic (G minor); kept as -1"
+  },
+  {
+   "path": "foe/fenrir/idle",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A low, steady wolf growl and heavy panting",
+   "mood": "watching and waiting",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/angry",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A sharp wolf snarl with bared teeth",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/rage",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "Several wolves snarling and snapping their jaws at once",
+   "mood": "furious",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/happy",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "Excited wolf yips and a short eager howl",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/worry",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "An uneasy wolf whine and a low nervous growl",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/sad",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A wounded wolf whimpering, fading out",
+   "mood": "beaten",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/win",
+   "template": "mood",
+   "who": "the Brood of Fenrir, a pack of huge, savage grey wolves from the Iron Wood",
+   "noises": "A whole wolf pack howling together in triumph",
+   "mood": "they have won the hunt",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/fenrir/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A wolf's last yelp, then a heavy body falling into deep snow"
+  },
+  {
+   "path": "foe/fenrir/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A lone wolf howl rising in a cold forest, answered by another"
+  },
+  {
+   "path": "foe/fenrir/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A heavy chain snapping apart, then a giant wolf's deep, thunderous snarl"
+  },
+  {
+   "path": "foe/fenrir/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Fenrir's Brood: a hard frame drum hit, a fierce low tagelharpa phrase like a wolf closing in, and a distant howl-like bone flute note"
+  },
+  {
+   "path": "music/foe-fenrir",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 90,
+   "variants": 1,
+   "screen": "Fight music against Fenrir's Brood, a growing pack of giant wolves hunting in a dark, snowy Norse forest",
+   "lead": "a haunting, singing bowed tagelharpa (Nordic bowed lyre)",
+   "melody": "a strong, memorable minor-key wolf melody that is clearly the main focus from the very first second, a long, howling, singable tune with a clear hook that repeats",
+   "backing": "a soft, low drone and an occasional light hand-drum tap, kept far in the background",
+   "feel": "Wild, eerie and hungry, like wolves on a moonlit snowy night, medium tempo; the melody leads all the way through, never only drums or percussion",
+   "avoid": "drum solos, percussion-only sections, metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "music/foe-fenrir-b",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 75,
+   "key": "D minor",
+   "plan": {
+    "positive_global_styles": [
+     "dark Nordic folk, instrumental",
+     "key of D minor (harmonic minor: the V chord is A major with C# as leading tone)",
+     "4/4 time, 84 BPM, steady tempo throughout",
+     "lead: a soft, singing bowed tagelharpa (Nordic bowed lyre) playing a clear, singable, memorable melody",
+     "supporting: a faint low drone on D and A",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "cold and watchful, calm"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "choir",
+     "electric guitar",
+     "orchestral strings section",
+     "drums",
+     "percussion"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a soft, singing bowed tagelharpa (Nordic bowed lyre) plays the main theme softly",
+       "Chords: Dm | Bb | Gm | A (half cadence on A, the melody waits on the leading tone C#)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Dm | Bb | Gm A7 | Dm",
+       "perfect authentic cadence A7 to Dm, melody C# resolving up to D"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "the melody moves to the relative major F, wolves circling",
+       "Chords: F | C | Bb | A (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16500,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Gm | A7 | Dm",
+       "melody ends on D; ends on a long sustained Dm chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Dm"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "D minor, 4/4 84 BPM, a soft, singing bowed tagelharpa (Nordic bowed lyre); Dm | Bb | Gm | A -> Dm | Bb | Gm A7 | Dm; coda Gm | A7 | Dm, ends on Dm"
+  },
+  {
+   "path": "foe/jotnar/idle",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A slow, deep, rumbling giant's breath, like wind in a mountain cave",
+   "mood": "calm and patient",
+   "seconds": 1.6,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/angry",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A deep, booming giant's grunt of annoyance",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/rage",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A huge, furious giant's bellow echoing off ice",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/happy",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A slow, deep, rumbling giant's laugh",
+   "mood": "pleased",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/worry",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A low, uneasy giant's hum and a heavy shifting of weight",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/sad",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A long, deep giant's groan sinking away",
+   "mood": "beaten",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/win",
+   "template": "mood",
+   "who": "the Jotnar, enormous ancient frost giants of endless winter",
+   "noises": "A booming, triumphant giant's laugh over a howling winter wind",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/jotnar/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge block of ice cracking and crumbling into snow"
+  },
+  {
+   "path": "foe/jotnar/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.8,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A bitter winter wind gusting and snow swirling, with ice creaking"
+  },
+  {
+   "path": "foe/jotnar/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A great howling blizzard sweeping in, a deep rumble of frozen ground"
+  },
+  {
+   "path": "foe/jotnar/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Jotnar: one huge, slow drum hit like a giant's footstep, a long deep lur horn call, and a cold, airy bone flute over howling wind"
+  },
+  {
+   "path": "music/foe-jotnar",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 90,
+   "key": "C minor",
+   "plan": {
+    "positive_global_styles": [
+     "slow, majestic Nordic folk, instrumental",
+     "key of C minor (harmonic minor: the V chord is G major with B as leading tone)",
+     "4/4 time, 66 BPM, steady tempo throughout",
+     "lead: a deep wooden lur horn (long Viking horn) playing a clear, singable, memorable melody",
+     "supporting: a cold, breathy bone flute answering the horn",
+     "supporting: a low bowed tagelharpa holding the bass line",
+     "supporting: slow, soft frame drum only on the first beat of each bar, like a giant step",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "huge, cold, ancient and menacing, glacial"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "choir",
+     "electric guitar",
+     "orchestral strings section",
+     "drums louder than the melody",
+     "percussion-only sections"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme",
+      "positive_local_styles": [
+       "main theme stated by a deep wooden lur horn (long Viking horn)",
+       "Chords: Cm | Ab | Fm | G (half cadence on G, the melody waits on the leading tone B)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Theme answer",
+      "positive_local_styles": [
+       "theme repeats and resolves: Cm | Ab | Fm G7 | Cm",
+       "perfect authentic cadence G7 to Cm: melody B resolves up to C, a clear feeling of arriving home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast",
+      "positive_local_styles": [
+       "the bone flute takes the melody over the lur, icy and wide, in the relative major E flat",
+       "Chords: Eb | Bb | Ab | G, ending on a half cadence that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Theme return",
+      "positive_local_styles": [
+       "main theme returns, fuller: Cm | Ab | Fm | G, then Cm | Ab | Fm G7 | Cm",
+       "clear perfect authentic cadence at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "closing phrase: Fm | G7 | Cm, a strong final perfect cadence",
+       "melody ends on the tonic C; ends on a long, sustained Cm chord ringing out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Cm"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "C minor, 4/4 66 BPM, a deep wooden lur horn (long Viking horn); Cm | Ab | Fm | G -> Cm | Ab | Fm G7 | Cm; coda Fm | G7 | Cm, ends on Cm"
+  },
+  {
+   "path": "music/foe-jotnar-b",
+   "template": "foemusic",
+   "realm": "norse",
+   "seconds": 75,
+   "variants": 1,
+   "screen": "Fight music against the Jotnar: a quieter companion piece for the background",
+   "lead": "a breathy bone flute",
+   "melody": "a quiet, slow variation of the same giant's theme",
+   "backing": "only a very soft, distant drum and wind",
+   "feel": "A frozen wasteland at dusk, still and cold, calmer",
+   "avoid": "metal guitars, cinematic choirs, epic trailer drums"
+  },
+  {
+   "path": "foe/forge/idle",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A gruff, contented dwarf hum and a slow pull on the bellows",
+   "mood": "busy at work",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/angry",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A gruff, gravelly dwarf grunt and growl of annoyance, no words",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/rage",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "Several gruff dwarves bellowing a furious battle roar, no words",
+   "mood": "furious",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/happy",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A hearty, deep, rumbling dwarf belly laugh",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/worry",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A worried, gruff dwarf mutter and a nervous 'hmm', no words",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/sad",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "A heavy, gruff dwarf sigh and groan",
+   "mood": "beaten",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/win",
+   "template": "mood",
+   "who": "the Dwarven Forge, stout, proud dwarf smiths who forge treasures for the gods under the mountains",
+   "noises": "Gruff dwarves cheering and laughing heartily, tankards thumping on a wooden table, no words",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking"
+  },
+  {
+   "path": "foe/forge/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A stocky body falling on a stone floor and a dropped hammer thudding beside it"
+  },
+  {
+   "path": "foe/forge/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A furnace fire whooshing up from a bellows, then two warm, muffled hammer strikes on hot iron",
+   "avoid": "shrill ringing, harsh clangs"
+  },
+  {
+   "path": "foe/forge/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A small powder keg bursting with a deep, muffled boom and crackling fire",
+   "avoid": "shrill sounds, gunshots"
+  },
+  {
+   "path": "foe/forge/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Dwarven Forge: a deep drum hit like a hammer on an anvil, a proud low horn motif, a warm furnace roar",
+   "avoid": "shrill, harsh metal"
+  },
+  {
+   "path": "music/foe-forge",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 90,
+   "key": "A minor",
+   "plan": {
+    "positive_global_styles": [
+     "rowdy Nordic dwarven work song, sung by a gang of deep male voices on wordless syllables (hey, ho, hum, dum)",
+     "key of A minor (harmonic minor: the V chord is E major with Ab as leading tone)",
+     "4/4 time, 104 BPM, steady tempo throughout",
+     "lead: a gang of deep, gruff dwarf voices singing the tune together in unison and rough harmony playing a clear, singable, memorable melody",
+     "supporting: a low bowed tagelharpa doubling the bass line",
+     "supporting: muffled hammer strikes on an anvil on beats 2 and 4, warm, not shrill",
+     "supporting: tankards thumping on a wooden table at the end of each phrase",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "proud, stubborn, hearty and full of life, the singing loud and up front the whole way through"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "shrill ringing metal",
+     "female voices",
+     "operatic choir",
+     "electric guitar"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme",
+      "positive_local_styles": [
+       "main theme stated by a gang of deep, gruff dwarf voices singing the tune together in unison and rough harmony",
+       "Chords: Am | F | Dm | E (half cadence on E, the melody waits on the leading tone Ab)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Theme answer",
+      "positive_local_styles": [
+       "theme repeats and resolves: Am | F | Dm E7 | Am",
+       "perfect authentic cadence E7 to Am: melody Ab resolves up to A, a clear feeling of arriving home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16200,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast",
+      "positive_local_styles": [
+       "a call-and-response middle: one dwarf sings a line, the gang answers, in the relative major C",
+       "Chords: C | G | F | E, ending on a half cadence that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Theme return",
+      "positive_local_styles": [
+       "main theme returns, fuller: Am | F | Dm | E, then Am | F | Dm E7 | Am",
+       "clear perfect authentic cadence at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 19800,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "closing phrase: Dm | E7 | Am, a strong final perfect cadence",
+       "melody ends on the tonic A; ends on a long, sustained Am chord ringing out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Am"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "A minor, 4/4 104 BPM, a gang of deep, gruff dwarf voices singing the tune together in unison and rough harmony; Am | F | Dm | E -> Am | F | Dm E7 | Am; coda Dm | E7 | Am, ends on Am"
+  },
+  {
+   "path": "music/foe-forge-b",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 75,
+   "key": "A minor",
+   "plan": {
+    "positive_global_styles": [
+     "quiet Nordic dwarven work song, hummed by a few deep male voices on wordless syllables",
+     "key of A minor (harmonic minor: the V chord is E major with Ab as leading tone)",
+     "4/4 time, 84 BPM, steady tempo throughout",
+     "lead: a few deep, gruff dwarf voices humming the tune together playing a clear, singable, memorable melody",
+     "supporting: a soft bowed tagelharpa bass line",
+     "supporting: a crackling forge fire",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "late night in the forge, tired and warm, calm"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "shrill ringing metal",
+     "female voices",
+     "operatic choir"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a few deep, gruff dwarf voices humming the tune together plays the main theme softly",
+       "Chords: Am | F | Dm | E (half cadence on E, the melody waits on the leading tone Ab)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Am | F | Dm E7 | Am",
+       "perfect authentic cadence E7 to Am, melody Ab resolving up to A"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "one dwarf hums a gentle line in the relative major C, the others answer",
+       "Chords: C | G | F | E (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16500,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Dm | E7 | Am",
+       "melody ends on A; ends on a long sustained Am chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Am"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "A minor, 4/4 84 BPM, a few deep, gruff dwarf voices humming the tune together; Am | F | Dm | E -> Am | F | Dm E7 | Am; coda Dm | E7 | Am, ends on Am"
+  },
+  {
+   "path": "foe/muspelheim/idle",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A low, steady roar of a big fire breathing, with crackling",
+   "mood": "burning, waiting",
+   "seconds": 1.4,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/angry",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A sudden angry flare of fire with a deep, harsh giant's hiss",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/rage",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A furious fire giant's roar inside a huge whoosh of flame",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal, movie monster"
+  },
+  {
+   "path": "foe/muspelheim/happy",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A deep, crackling, gloating fire giant's chuckle over roaring flames",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/worry",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A fire sputtering and hissing unsteadily, with a low uneasy rumble",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/sad",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A big fire dying down to hissing embers, with a deep fading groan",
+   "mood": "burning out",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/win",
+   "template": "mood",
+   "who": "the sons of Muspel, fire giants and living flame from the burning world of Muspelheim",
+   "noises": "A towering firestorm roaring up, with a booming fire giant's laugh",
+   "mood": "they have burned everything",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal"
+  },
+  {
+   "path": "foe/muspelheim/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Flames snuffed out with a hiss of steam and a puff of falling ash"
+  },
+  {
+   "path": "foe/muspelheim/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A loud, sudden whoosh of fire bursting into flame, then close, loud crackling"
+  },
+  {
+   "path": "foe/muspelheim/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.8,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge flaming sword sweeping down with a deep roaring whoosh of fire and a heavy impact",
+   "avoid": "shrill ringing, metal clang"
+  },
+  {
+   "path": "foe/muspelheim/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Muspelheim: a deep drum hit with a roar of flame, a fierce, rising horn call and fire crackling around it",
+   "avoid": "shrill sounds"
+  },
+  {
+   "path": "music/foe-muspelheim",
+   "variants": 1,
+   "template": "plan",
+   "seconds": 89.8,
+   "plan": {
+    "positive_global_styles": [
+     "heavy Nordic folk metal, instrumental",
+     "key of E minor using harmonic minor: the V chord is B major with D sharp leading tone",
+     "4/4 time, 132 BPM, steady tempo throughout",
+     "lead: heavy distorted electric guitar playing a clear, catchy, memorable riff melody",
+     "bowed tagelharpa (Nordic bowed lyre) doubling and answering the guitar melody",
+     "deep bass guitar locked to the root notes",
+     "drums support the riff at moderate volume, never take over",
+     "functional tonal harmony with clear 4 and 8 bar phrases and strong cadences",
+     "volcanic, molten, hot and menacing but musically satisfying"
+    ],
+    "negative_global_styles": [
+     "vocals",
+     "singing",
+     "lyrics",
+     "synthesizer",
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "key changes away from the home key",
+     "drum solo",
+     "drums louder than the guitars",
+     "choir",
+     "cheesy guitar solo",
+     "shredding"
+    ],
+    "sections": [
+     {
+      "section_name": "Riff intro",
+      "positive_local_styles": [
+       "Main guitar riff stated, palm-muted and heavy",
+       "Chords: Em | C | D | B (half cadence on B major)",
+       "riff melody built from the E minor scale, ends on D sharp leaning into E"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 14500,
+      "lines": []
+     },
+     {
+      "section_name": "Riff answer",
+      "positive_local_styles": [
+       "Riff repeats and resolves",
+       "Chords: Em | C | D B7 | Em",
+       "perfect authentic cadence B7 to E minor, a strong sense of landing home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 14500,
+      "lines": []
+     },
+     {
+      "section_name": "Melody section",
+      "positive_local_styles": [
+       "tagelharpa plays a soaring melody over the guitars",
+       "Chords: Am | Em | C | B, then Am | Em | B7 | Em",
+       "melody resolves D sharp to E at the cadence"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 21800,
+      "lines": []
+     },
+     {
+      "section_name": "Bridge",
+      "positive_local_styles": [
+       "lift to the relative major: G | D | C | B (half cadence on B major)",
+       "guitars chug, building tension to return home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 14500,
+      "lines": []
+     },
+     {
+      "section_name": "Riff return",
+      "positive_local_styles": [
+       "Main riff returns full power: Em | C | D B7 | Em perfect cadence"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 14500,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "Closing: Am | B7 | Em, strong final perfect cadence V7 to i",
+       "ends on one big held E minor power chord that rings out, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than E minor"
+      ],
+      "duration_ms": 10000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "E minor folk metal, 4/4 132 BPM, distorted guitar riff lead with tagelharpa; i-VI-VII-V half cadences answered by V7-i; ends on held Em"
+  },
+  {
+   "path": "music/foe-muspelheim-b",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 75,
+   "key": "E minor",
+   "plan": {
+    "positive_global_styles": [
+     "slow, smouldering Nordic folk metal, instrumental",
+     "key of E minor (harmonic minor: the V chord is B major with D# as leading tone)",
+     "4/4 time, 66 BPM, steady tempo throughout",
+     "lead: a crunchy, slow electric guitar playing a clear, singable, memorable melody",
+     "supporting: a deep bass guitar rumbling on the root notes like magma",
+     "supporting: a bowed tagelharpa answering the guitar",
+     "supporting: very soft drums only on the downbeat",
+     "functional tonal harmony: clear 4- and 8-bar phrases, strong cadences, melody phrases end on chord tones",
+     "lava glowing under cracked rock, heavy but calm"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "choir",
+     "vocals",
+     "cheesy guitar solo",
+     "shredding",
+     "drums louder than the melody",
+     "percussion-only sections"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "a crunchy, slow electric guitar plays the main theme softly",
+       "Chords: Em | C | Am | B (half cadence on B, the melody waits on the leading tone D#)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "theme answers and resolves: Em | C | Am B7 | Em",
+       "perfect authentic cadence B7 to Em, melody D# resolving up to E"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20250,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "the guitar moves to the relative major G, rumbling low",
+       "Chords: G | D | C | B (half cadence)"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16500,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "final cadence: Am | B7 | Em",
+       "melody ends on E; ends on a long sustained Em chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Em"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "E minor, 4/4 66 BPM, a crunchy, slow electric guitar; Em | C | Am | B -> Em | C | Am B7 | Em; coda Am | B7 | Em, ends on Em"
+  },
+  {
+   "path": "foe/hel/idle",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A slow, cold, rattling undead breath and a faint dry moan",
+   "mood": "waiting in the cold dark",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster",
+   "note": "take 1 was near-silent; take 2 kept as idle-1"
+  },
+  {
+   "path": "foe/hel/angry",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A harsh, hollow undead hiss and a rasping growl",
+   "mood": "angry",
+   "seconds": 1.0,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/rage",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "Several draugr letting out a furious, hollow, rasping shriek together",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/happy",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A dry, rattling, raspy undead chuckle",
+   "mood": "pleased",
+   "seconds": 1.2,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/worry",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "An uneasy, wavering undead moan and bones shifting",
+   "mood": "worried",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/sad",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A long, fading undead wail sinking into silence",
+   "mood": "defeated",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/win",
+   "template": "mood",
+   "who": "Hel's Legion, the restless undead of Norse myth: draugr risen from their barrows, cold grey corpses, and Hel's hound Garm",
+   "noises": "A host of the dead moaning and wailing in cold triumph over a howling grave wind",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 2,
+   "avoid": "words, speech, music, metal clanking, movie monster"
+  },
+  {
+   "path": "foe/hel/dead",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Dry old bones collapsing into a heap of earth with a final breath"
+  },
+  {
+   "path": "foe/hel/rule",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 1.6,
+   "variants": 2,
+   "influence": 0.5,
+   "sound": "A heavy body dragged over wooden planks, then a thick nail driven into a ship's hull with a dull wooden thud",
+   "avoid": "metallic ringing"
+  },
+  {
+   "path": "foe/hel/big",
+   "template": "card",
+   "realm": "norse",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A huge old ship creaking as it lands on a shore, then earth splitting and a dead warrior rising with a cold gasp"
+  },
+  {
+   "path": "foe/hel/sting",
+   "template": "sting",
+   "realm": "norse",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "Hel's Legion: one cold, hollow drum hit, a slow, dark tagelharpa phrase and a ghostly wordless moan rising out of the grave"
+  },
+  {
+   "path": "music/foe-hel",
+   "variants": 1,
+   "template": "plan",
+   "seconds": 90.0,
+   "plan": {
+    "positive_global_styles": [
+     "dark Nordic folk lament, instrumental",
+     "key of D minor using harmonic minor: the V chord is A major with C sharp leading tone",
+     "3/4 time, 72 BPM, steady tempo throughout",
+     "lead: bowed tagelharpa (Nordic bowed lyre) playing a clear, singable, memorable melody",
+     "hurdy-gurdy drone on D and A under everything",
+     "bone flute countermelody answering the lead",
+     "functional tonal harmony with clear phrases of 4 and 8 bars and strong cadences",
+     "melody built from the D minor scale, phrases end on chord tones",
+     "cold, mournful, ghostly, but musically satisfying"
+    ],
+    "negative_global_styles": [
+     "vocals",
+     "singing",
+     "lyrics",
+     "synthesizer",
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "key changes away from the home key",
+     "drums",
+     "percussion",
+     "electric guitar",
+     "choir",
+     "orchestral strings"
+    ],
+    "sections": [
+     {
+      "section_name": "Theme A",
+      "positive_local_styles": [
+       "Main theme stated by the tagelharpa",
+       "Chords: Dm | Bb | Gm | A (4 bars), ending on a half cadence on A major",
+       "melody rises D-F-A then falls, ending on E over the A chord, creating expectation"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme A answer",
+      "positive_local_styles": [
+       "Theme repeats and now resolves",
+       "Chords: Dm | Bb | Gm A7 | Dm",
+       "perfect authentic cadence: A7 to D minor, melody resolves C sharp up to D, a clear feeling of arrival home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 16000,
+      "lines": []
+     },
+     {
+      "section_name": "Contrast B",
+      "positive_local_styles": [
+       "Bone flute takes the melody, tagelharpa accompanies softly",
+       "moves to the relative major: F | C | Bb | C, then Gm | A (half cadence on A major)",
+       "a warmer, sadder middle section that leads back to the theme"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme A return",
+      "positive_local_styles": [
+       "Main theme returns on tagelharpa with the bone flute in harmony a third above",
+       "Chords: Dm | Bb | Gm | A, then Dm | Bb | Gm A7 | Dm",
+       "clear perfect authentic cadence into D minor at the end"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20000,
+      "lines": []
+     },
+     {
+      "section_name": "Final cadence",
+      "positive_local_styles": [
+       "Closing phrase: Gm | A7 | Dm, a strong final perfect cadence V7 to i",
+       "melody ends on the tonic D",
+       "ends on a long, sustained D minor chord with the drone, ringing out naturally, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than D minor"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "D minor lament, 3/4 72 BPM, tagelharpa lead, hurdy-gurdy drone, bone flute; i-VI-iv-V half cadences answered by V7-i perfect cadences; ends on sustained Dm"
+  },
+  {
+   "path": "music/foe-hel-b",
+   "variants": 1,
+   "template": "plan",
+   "seconds": 75.0,
+   "plan": {
+    "positive_global_styles": [
+     "dark Nordic folk lament, instrumental",
+     "key of D minor using harmonic minor: the V chord is A major with C sharp leading tone",
+     "3/4 time, 72 BPM, steady tempo throughout",
+     "lead: bowed tagelharpa (Nordic bowed lyre) playing a clear, singable, memorable melody",
+     "hurdy-gurdy drone on D and A under everything",
+     "bone flute countermelody answering the lead",
+     "functional tonal harmony with clear phrases of 4 and 8 bars and strong cadences",
+     "melody built from the D minor scale, phrases end on chord tones",
+     "cold, mournful, ghostly, but musically satisfying"
+    ],
+    "negative_global_styles": [
+     "vocals",
+     "singing",
+     "lyrics",
+     "synthesizer",
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "key changes away from the home key",
+     "drums",
+     "percussion",
+     "electric guitar",
+     "choir",
+     "orchestral strings"
+    ],
+    "sections": [
+     {
+      "section_name": "Quiet theme",
+      "positive_local_styles": [
+       "Bone flute plays the main theme softly over the hurdy-gurdy drone",
+       "Chords: Dm | Bb | Gm | A, half cadence on A major"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20000,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet answer",
+      "positive_local_styles": [
+       "Theme answers and resolves: Dm | Bb | Gm A7 | Dm",
+       "perfect authentic cadence, melody C sharp resolving to D"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 20000,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet middle",
+      "positive_local_styles": [
+       "tagelharpa plays a gentle line in F major: F | C | Bb | A, half cadence on A major"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 17000,
+      "lines": []
+     },
+     {
+      "section_name": "Quiet close",
+      "positive_local_styles": [
+       "Gm | A7 | Dm final perfect cadence",
+       "ends on a long sustained D minor chord, melody on D, stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "ending on any chord other than D minor"
+      ],
+      "duration_ms": 18000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "quiet D minor lament on bone flute over drone; same cadences; ends on Dm"
   }
  ]
 }

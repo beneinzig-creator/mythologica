@@ -70,7 +70,7 @@ const AUD=(()=>{
   if(G&&G.log&&G.log.push===Array.prototype.push){const L=G.log;L.push=function(m){try{rule(m)}catch(e){}return Array.prototype.push.apply(this,arguments)}}
  }catch(e){}}
  /* ---------- opponents ---------- */
- const RULES={lotus:[[/falls asleep|sleeps\./,'rule'],[/forget the way home/,'big']],poly:[[/The boulder holds/,'rule']],sirens:[[/is drawn by the song/,'rule'],[/sail past unmoved/,'big']],shades:[[/feed the Shades/,'rule'],[/drinks from the pit and speaks/,'big']],phaeacians:[[/The games: they win/,'rule'],[/the Phaeacians honour you/,'big']],cicones:[[/The Cicones burn/,'rule'],[/Dawn: the inland Cicones/,'big']],hector:[[/The Walls of Troy: you pay/,'rule']],scylla:[[/The Six Heads drag/,'rule']],charybdis:[[/The Whirlpool churns/,'big']],circe:[[/Circe's cup turns/,'rule'],[/Circe's glance stills/,'big']],cattle:[[/Helios burns you/,'big'],[/Helios burns/,'rule']]};
+ const RULES={hel:[[/Naglfar lands|Naglfar sails/,'big'],[/A corpse comes aboard Naglfar|crawls back from its barrow/,'rule']],muspelheim:[[/Surtr\'s sword falls|Surtr's sword falls/,'big'],[/The Flame Raider burns|Searing Bolt/,'rule']],forge:[[/Dwarf Bomber explodes|Fire-Keg bursts/,'big'],[/The Forge-Fire flares/,'rule']],fenrir:[[/Gleipnir snaps/,'big'],[/The pack howls/,'rule']],jotnar:[[/Fimbulwinter deepens/,'big'],[/Rime-sorcery/,'rule']],lotus:[[/falls asleep|sleeps\./,'rule'],[/forget the way home/,'big']],poly:[[/The boulder holds/,'rule']],sirens:[[/is drawn by the song/,'rule'],[/sail past unmoved/,'big']],shades:[[/feed the Shades/,'rule'],[/drinks from the pit and speaks/,'big']],phaeacians:[[/The games: they win/,'rule'],[/the Phaeacians honour you/,'big']],cicones:[[/The Cicones burn/,'rule'],[/Dawn: the inland Cicones/,'big']],hector:[[/The Walls of Troy: you pay/,'rule']],scylla:[[/The Six Heads drag/,'rule']],charybdis:[[/The Whirlpool churns/,'big']],circe:[[/Circe's cup turns/,'rule'],[/Circe's glance stills/,'big']],cattle:[[/Helios burns you/,'big'],[/Helios burns/,'rule']]};
  function rule(m){const f=foe();if(!f||!RULES[f])return;for(const [re,k] of RULES[f])if(re.test(m)){play(['foe/'+f+'/'+k]);return}}
  function mood(m,still){const f=foe();if(!f)return;const now=Date.now();
   if(still){if(m==='worry'){if(restMood==='worry')return;restMood='worry'}else{if(m==='idle')restMood='idle';if(m!=='dead')return}}
@@ -84,7 +84,7 @@ const AUD=(()=>{
   switch(n){
    case 'slide':return many('draw',['sfx/draw'],{vol:.8});
    case 'thud':return true;                                    // played from enter() with the right side
-   case 'swing':{const core={scylla:['scyl','big'],charybdis:['chary','rule']}[f]||[f,'big'];if(side()==='e'&&f&&G.e.bf.some(x=>x.id==core[0]&&G.cmb.atk.includes(x.u)))play(['foe/'+f+'/'+core[1]])}
+   case 'swing':{const core={scylla:['scyl','big'],charybdis:['chary','rule'],fenrir:['fenr','rage']}[f]||[f,'big'];if(side()==='e'&&f&&G.e.bf.some(x=>x.id==core[0]&&G.cmb.atk.includes(x.u)))play(['foe/'+f+'/'+core[1]])}
     return play(ev('attack',mine));
    case 'hit':return play(ev('hit',mine));
    case 'hurt':return play(['sfx/hurt'],{vol:.9});
