@@ -187,6 +187,7 @@ exec(open(S+'patch_aipilot.py',encoding='utf-8').read())
 exec(open(S+'patch_odyengine.py',encoding='utf-8').read())
 exec(open(S+'patch_forgeitems.py',encoding='utf-8').read())
 exec(open(S+'patch_risenframe.py',encoding='utf-8').read())
+exec(open(S+'patch_bosspsplit.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
