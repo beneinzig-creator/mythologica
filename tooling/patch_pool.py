@@ -70,11 +70,11 @@ Object.assign(D,{
  bdrunk:['Blood-Drunk Berserker',2,'C',2,2,'','Whenever you pay Blood price, it gets +1/+1 for the rest of the fight.','🩸','R',1],
  hoff:['Hanged Man\'s Offering',1,'I',0,0,'','Your army members get +1/+0 until end of turn (+2/+0 if you paid Blood price this turn).','🪢','R'],
  tithe:['Tithe of the Slain',2,'E',0,0,'','Whenever you pay Blood price, gain 1 life back (2 if 3 or more of your army members have died this fight). At most once per turn.','⚱️','W'],
- kvas:['Mead of Kvasir',1,'S',0,0,'','Your Blood price drops back to its starting cost for this fight. Draw a card.','🍯','A']});
+ kvas:['Mead of Kvasir',1,'S',0,0,'','Draw a card. You can pay Blood price one more time this turn.','🍯','A']});
 Object.assign(LORE,{blot:'Sacrificial bowl',hgod:'Nine nights on the World-Tree',bdrunk:'Drunk on his own blood',hoff:'A gift to the gallows-lord',tithe:'The Valkyries take their share',kvas:'The wisest of beings, brewed into mead'});
 LC.blot=1;LC.hgod=2;
 FX.hoff=s=>{const n=((s.bp||0)>0?2:1)+mg();cr(s).forEach(c=>{c.ta+=n});log('Hanged Man\'s Offering: your army gets +'+n+'/+0.')};
-FX.kvas=(s,o)=>{if(G.e)G.e.bpn=0;draw(s,1);log('Mead of Kvasir: your Blood price returns to its starting cost.')};
+FX.kvas=(s,o)=>{s.kvt=G.turn;draw(s,1);log('Mead of Kvasir: you can pay Blood price one more time this turn.')};
 Object.assign(ETB,{
  myrsh:s=>{const L=cr(s),me=L[L.length-1];L.filter(x=>x!==me&&has(x,'p')).forEach(x=>{x.pd+=2});log('The Myrmidon locks shields: your Phalanx gets +0/+2.')},
  freyja:s=>{let n=0;for(let i=0;i<2;i++){const g=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).sort((a,b)=>D[b.id][1]-D[a.id][1]);if(!g.length)break;const x=g[0];s.gy.splice(s.gy.indexOf(x),1);x.sick=1;s.hand.push(x);n++}if(n)log('Freyja claims her share of the slain: '+n+' return to your hand.')},

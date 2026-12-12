@@ -20,7 +20,7 @@ function inscribe(c,k){if(!c||!isC(c))return 0;const w=amOf(c).find(a=>a.id=='iw
  const s=sideOf(c);if(s===G.p)thHook('insc',c);return 1}
 const roomOf=c=>c?3-((c.gl||[]).length):0;
 /* ---------- Sunder, Body and Spirit, Name (v127 rework) ----------
-   Sunder splits an army member evenly: its Spirit gets all its power (1 health, can't block), its Body all its health
+   Sunder splits an army member evenly: its Spirit gets all its power (1 health, Flying, can't block), its Body all its health
    (1 power, can't attack). The halves have no keywords or abilities: those go into its Name, an item that lands in its
    OWNER's items row. A Name is worn like an amulet (attach ◆1): the wearer gains its keywords and "when it dies"
    abilities. If the wearer leaves the battlefield, the Name is lost. Nobody takes the opponent's Name.
@@ -39,7 +39,7 @@ function makeName(s,src,copy){const info=nameInfo(src);if(!info.keys&&!info.die.
  D[id]=[(copy?'Copied Name of ':'Name of ')+nm,0,'A',0,0,'',nameText(info),'📜',d[8]];LORE[id]=copy?'A copied name':'A true name';TOKE.push(id);
  AMU[id]={eq:1,k:info.keys,nm:1};const c=mk(id);c.ren=1;c.die=info.die;c.nids=info.ab;c.nsid=src.id;if(!copy){c.nsrc=src.u;src.nmu=c.u}s.bf.push(c);if(s===G.p&&G.ch=='thoth'&&typeof thInk=='function')thInk(1);return c}
 function makeParts(s,src,bonus){const d=D[src.id],nm=d[0].split(',')[0],col=d[8];const P=Math.max(0,src.a+src.pa),H=Math.max(1,src.d+src.pd);
- const ki='ka'+(++THN),bi='ba'+THN;D[ki]=['Body of '+nm,0,'C',1,H,'k','Body: it can\'t attack. Reunites with its Spirit.','🗿',col,1];D[bi]=['Spirit of '+nm,0,'C',P,1,'n','Spirit: it can\'t block. Reunites with its Body.','🕊️',col,1];
+ const ki='ka'+(++THN),bi='ba'+THN;D[ki]=['Body of '+nm,0,'C',1,H,'k','Body: it can\'t attack. Reunites with its Spirit.','🗿',col,1];D[bi]=['Spirit of '+nm,0,'C',P,1,'fn','Flying. Spirit: it can\'t block. Reunites with its Body.','🕊️',col,1];
  LORE[ki]='The body';LORE[bi]='The spirit';TOKE.push(ki,bi);THSRC[src.u]=src;const out=[];
  for(const id of [bi,ki]){if(cr(s).length>=AM())break;const t=mk(id);t.src=src.u;t.part=id[0]=='k'?'ka':'ba';if(bonus){t.pa+=bonus;t.pd+=bonus}enter(s,t);out.push(t)}
  makeName(s,src,0);return out}

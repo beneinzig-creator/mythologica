@@ -98,7 +98,7 @@ HX('wtang',{t:'Whenever you play the 2nd card of a turn, draw a card.'});
 
 /* ================= ODIN: RAGE ================= */
 /* Rage is the life you have lost since the start of your last turn (your turn plus their turn), counted as it happens.
-   Wounded while Rage is 3+; at 6+ your Berserkers are in a Frenzy (+1/+0). Healing never lowers Rage; it fades a turn after you stop bleeding. */
+   Wounded while Rage is 3+; at 6+ your Berserkers are in a Frenzy (+1/+0 and Bulldoze). Healing never lowers Rage; it fades a turn after you stop bleeding. */
 const RAGE_W=3,RAGE_F=6,RAGE_MAX=9;
 /* both sides keep Rage (enemies use the same Wounded rule). Healing lowers Rage by default; a heal marked "doesn't lower
    your Rage" adds an allowance first (s.rk) that the next sync spends instead of lowering Rage. */
@@ -113,8 +113,8 @@ const rgSafe=(s,n)=>{s.rk=(s.rk||0)+n;return n};
 {const _c=chk;chk=function(){try{rgSync(G&&G.p);rgSync(G&&G.e)}catch(e){}return _c.apply(this,arguments)}}
 {const _p=px;px=function(c){let n=_p(c);try{if(G&&TAG[c.id]=='B'){const s=G.p&&G.p.bf.includes(c)?G.p:G.e&&G.e.bf.includes(c)?G.e:null;if(s){rgSync(s);if((s.rage||0)>=RAGE_F)n+=1}}}catch(e){}return n}}
 function hxRageBar(){if(wkBar.hxRage)return;const _b=wkBar;wkBar=function(){try{if(G&&G.p&&G.ch=='odin'){const p=G.p;rgSync(p);const r=p.rage||0;let pips='';for(let i=1;i<=RAGE_F;i++)pips+=`<i class="${r>=i?'on':''}${i==RAGE_W||i==RAGE_F?' mk':''}"></i>`;
- const st=r>=RAGE_F?'<b class="hxl">Frenzy: Berserkers +1/+0</b><b class="hxs">Frenzy +1/+0</b>':r>=RAGE_W?'Wounded':'Wounded at '+RAGE_W;
- return`<span class="cn wkb hxr${r>=RAGE_F?' fz':r>=RAGE_W?' wd':''}" title="Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0). It fades a turn after you stop bleeding."><span class="wkm"><img class="tki" src="art/game/icons/odin/blood.png" alt="Rage" draggable="false">Rage <b>${r}</b><span class="wkp">${pips}</span></span><span class="wks"><span>${st}</span>${r<RAGE_F?`<span>Frenzy at ${RAGE_F}</span>`:''}</span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
+ const st=r>=RAGE_F?'<b class="hxl">Frenzy: Berserkers +1/+0, Bulldoze</b><b class="hxs">Frenzy +1/+0</b>':r>=RAGE_W?'Wounded':'Wounded at '+RAGE_W;
+ return`<span class="cn wkb hxr${r>=RAGE_F?' fz':r>=RAGE_W?' wd':''}" title="Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0 and Bulldoze). It fades a turn after you stop bleeding."><span class="wkm"><img class="tki" src="art/game/icons/odin/blood.png" alt="Rage" draggable="false">Rage <b>${r}</b><span class="wkp">${pips}</span></span><span class="wks"><span>${st}</span>${r<RAGE_F?`<span>Frenzy at ${RAGE_F}</span>`:''}</span></span>`}}catch(e){}return _b.apply(this,arguments)};wkBar.hxRage=1}
 {const _f=fight;fight=function(){try{hxRageBar()}catch(e){}return _f.apply(this,arguments)}}
 /* E: the cards around it. Rage-safe heals: the "while you are Wounded" heals keep you Wounded (and no longer stop at half life) */
 HX('ghall',{t:'Each time one of your army members dies, deal 1 damage to the opponent and gain 1 life (only while you are Wounded; this doesn\'t lower your Rage).'});

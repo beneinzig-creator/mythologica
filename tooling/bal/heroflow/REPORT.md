@@ -1,0 +1,86 @@
+# Hero flow pass — Odin, Odysseus (and a light Thoth touch)
+Dec 12 2026 · branch `feat/hero-flow` · code in `tooling/patch_heroflow.py` (plus small edits in `odin.js`, `hero_flow.js`, `patch_pool.py`, `tutorial.js`, `thoth.js`)
+
+## What was holding them back
+
+Everyone gets **2 mana a turn, flat**. Wukong flows because his deck is built for that: 58% of his drafted cards cost 0–1. Odin's and Odysseus's decks were only 22–27% 1-drops and half 2-drops, so most turns were "play one card and pass". The sim bot showed this plainly:
+
+| per player turn (Acts I–II, sim bot) | Wukong | Thoth | Odysseus (before) | Odin (before) |
+|---|---|---|---|---|
+| cards played | 2.39 | 2.51 | 1.20 | 1.10 |
+| damage to the enemy | 2.09 | 0.93 | 1.00 | 0.77 |
+| turns with an army but no attack | 48% | 53% | 59% | 58% |
+| average fight length (turns) | 6 | 10 | 8.5 | 9.3 |
+
+Specific causes:
+- **Odin's Blood price rose every use** (2, 3, 4, 5 life). After turn 3 it was too dear, so his late game dropped to 0.9 cards a turn with ~5 cards stuck in hand.
+- **Odin had no way through a wall of blockers** apart from fliers and Roar of the Wolf-Coats, so he sat in stalls.
+- **Expensive Odin cards** (4–5 mana: Raven Banner, Herald of the Allfather, Yggdrasil, Host of Valhalla…) were drawn and never cast. Combat tricks were almost never cast (Berserkergang 5%).
+- **Odysseus's starting trick, Aegis Blessing,** was cast 13% of the time it was drawn.
+- **Phalanx is the stall archetype.** In both the before and after sims, the Phalanx cards are at the bottom of Odysseus's list (Leonidas, Myrmidon Shield-Bearer, Pikeman, Testudo, Shield of Achilles, Drill, Close Ranks). Defense form is great when the enemy attacks, but enemies stop attacking into it and nothing breaks the standoff.
+
+## What changed
+
+### Odin
+- **Blood price is a flat 2 life** (Blót Bowl makes it 1). It was 2, 3, 4, 5. Still once a turn (twice with the Hanged God).
+- **Mead of Kvasir** (it used to reset the price, which no longer rises): *"Draw a card. You can pay Blood price one more time this turn."*
+- **Frenzy (6+ Rage) also gives Berserkers Bulldoze.** The Rage bar text says so. A bleeding Odin now breaks walls.
+- **Cheaper cards**
+  - **Down 1:** Wolf-Coat Warrior 2, Hamramr 2, Berserkergang 2, Roar of the Wolf-Coats 2, Skull-Splitter 2, Hel's Embrace 2, Yggdrasil 3, Hrafnagud 3, Gunnar 3, Host of Valhalla 3, Feast of Heroes 3, Mjolnir 3, Sleipnir 3, Herald of the Allfather 4, Last Stand 1, Marshal the Dead 1.
+  - **Bigger cuts:** Raven Banner 4→2. Bear-Shirt Berserker 1 mana 2/1. Housecarl 2 mana 2/2.
+  - **1 mana with a little less health:** Shield-Maiden 1/2, Standard-Bearer 1/1, Skald of the Fallen 1/1, Muninn 1/1, Skaldic Bard 1/2.
+- **New card: Gates of Valhalla** (1, modifier, Valhalla, uncommon). *"Each time one of your army members dies on your turn, gain 1 mana (at most 2 a turn)."* It pays you for attacking into blockers.
+
+### Odysseus
+- **Aegis Blessing** (starting card) now costs 1 and draws a card.
+- **Cheaper cards**
+  - **Down 1:** Phalanx Drill, Close Ranks, Testudo, Rallying Cry, Muse's Inspiration, Funeral Games (all now 1). Bastion of Sparta, Marathon Veteran, Taphian Pikeman, Venomous Reaver, Trojan Sapper, Temple Plunder, Pegasus, Nike (all now 2).
+  - **1 mana with a little less:** Argive Peltast 1/2, Delphic Augur 1/2, Pythia 0/2, Telemachus 1/1, Athena's Owl 1/1.
+- **New card: Shield-Push** (2, spell, Phalanx, uncommon). *"Your Phalanx army members leave defense form and get +3/+0 and Bulldoze until end of turn."* The Phalanx's way to win a standoff.
+- **New card: Temple Acolyte** (1, 1/2, Offering, common). *"When it enters, a Camp Follower joins your hand."* Two offerings for one card.
+
+### Thoth (light, as asked)
+- **Spirits fly again** (Flying, can't block). Sundering an enemy gives them a flier too.
+- **New starting card: House of Gold** (1, modifier). *"Items you play from your hand can be equipped for free."* It replaces Medjay of the Temple in the starting deck; the Medjay can still be drafted. The free equip only applies to items played from hand, not to Names from Sunder, and only once per item.
+
+### Tutorial
+- The Odin lesson (odin1) was rewritten for the flat price. Turn 2 now gets Wounded through Blood Oath's Carve 2.
+- Rage drops by 3 each turn, so a 2-life payment alone no longer makes you Wounded.
+- The lesson's enemy life went 20 → 22 to match the new damage path.
+- ut50, ut43 and the ut66 tutorial-safety fuzz all pass.
+
+## Results (sim bot, 600 Act I–II fights per hero after; baseline 800 Odin / 1000 Odysseus)
+
+| | Odin before | Odin after | Odysseus before | Odysseus after |
+|---|---|---|---|---|
+| cards per turn | 1.10 | **1.33** | 1.20 | 1.23 |
+| damage to enemy per turn | 0.77 | **1.13** | 1.00 | 1.08 |
+| turns with army but no attack | 58% | **48%** | 59% | 57% |
+| fight length (turns) | 9.1 | **7.6** | 8.5 | 8.5 |
+| 1-drops in decks | 22% | 39% | 25% | 39% |
+| win rate Act I / Act II | ~36% / ~39% | **56% / 58%** | 45% / 42% | 54% / 50% |
+
+For reference, on the same build Wukong wins 81% / 68% and Thoth 50% / 38% (unchanged within noise).
+
+- **Odin is fixed for flow and got much stronger.** He went from the weakest hero to second, still well below Wukong. If that's too much, the knobs are: Frenzy Bulldoze back off, or Herald/Raven Banner/Housecarl back up one.
+- **Odysseus barely moved on flow.** His cheap cards help, but his deck still waits on the Phalanx. In his act sims he gained about 8 points of win rate, mostly from the Raider and Offering lines.
+- **Sim caveat:** the bot only offers or pays Blood price to afford one specific card. It used Blood price 0.33 times a turn and offered 0.27 times a turn, so it underuses both heroes' engines. A real player will flow better than these numbers, especially Odysseus.
+
+## Open: the Phalanx needs a decision from you
+
+Options, roughly smallest to biggest:
+1. **Leave it.** Shield-Push is in the pool. Play it and see.
+2. **Phalanx attacks from defense form.** Attacking doesn't drop the form; it keeps its +2 power. It becomes a slow, unstoppable wall that walks forward.
+3. **Blocks hurt.** "When a Phalanx member blocks, the attacker's owner loses 1 life." This punishes the enemy for attacking and gives the Phalanx reach without attacking.
+4. **Fewer Phalanx auras.** Cut 2–3 of the overlapping +1/+1 auras (Aspis Wall, Phalanx Doctrine, Rampart, Drill, Bastion). Add one Phalanx card that wins games, e.g. "Leonidas: at the end of your turn, if you didn't attack, deal 1 damage to the opponent for each Phalanx member in defense form."
+
+## Also found
+- Enemy win rates will shift. Odin now beats most Act I opponents at 50–65%. If you want the old difficulty, the enemy curve (SCL) is the place to tune, not hero nerfs. I haven't touched it.
+- Combat tricks are rarely cast by the bot (it only casts them inside combat when they swing a trade). That's partly a bot limit, so I didn't redesign the tricks.
+- New cards need art: House of Gold, Gates of Valhalla, Shield-Push, Temple Acolyte. Captions are in `art/game/cards.json`.
+
+## Reproduce
+- Sims:
+  - `scratchpad/fr/flow/run2.py <build> <tag> odin:6,ody:6` runs `bal/audit_2026-11/audit.js` with BOT=2, STOPACT=2 and the flow trace in `flow/patch.js`.
+  - `an.py <tag> <heroes> -c` summarises.
+- Tests: `ut74_heroflow.js` (new), plus the updated `ut52.js` (flat price, Kvasir) and `ut67_thnames.js` (Flying Spirit).

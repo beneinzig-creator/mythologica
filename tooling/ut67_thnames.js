@@ -10,8 +10,8 @@ const big=(side,id)=>R(`(()=>{const c=mk('${id}');c.a=5;c.d=5;c.f='fr';c.sick=0;
 // 1. even split
 setup();const u=big('e','tmedj');R(`thSunder(G.e.bf.find(x=>x.u==${u}),G.p)`);
 const sp=R("JSON.stringify(G.e.bf.filter(isC).map(x=>[x.part,x.a+x.pa,x.d+x.pd,x.f]))");
-ok('Sunder splits evenly: Spirit 5/1 can\'t block, Body 1/5 can\'t attack '+sp,sp==JSON.stringify([['ba',5,1,'n'],['ka',1,5,'k']]));
-ok('the halves have no keywords',!R("G.e.bf.filter(isC).some(x=>/[fr]/.test(x.f))"));
+ok('Sunder splits evenly: Spirit 5/1 Flying, can\'t block; Body 1/5 can\'t attack '+sp,sp==JSON.stringify([['ba',5,1,'fn'],['ka',1,5,'k']]));
+ok('the halves keep none of the original keywords (the Spirit only flies)',!R("G.e.bf.filter(isC).some(x=>/r/.test(x.f)||(x.part!='ba'&&/f/.test(x.f)))"));
 ok('the Name goes to the OWNER\'s items, not to the player',R("G.e.bf.filter(x=>x.ren).length")==1&&R("G.p.bf.filter(x=>x.ren).length+G.p.hand.filter(x=>x.ren).length")==0);
 ok('the Name carries Flying and Ruthless',R("AMU[G.e.bf.find(x=>x.ren).id].k")=='fr');
 // 2. enemy attaches it (1 mana), wearer gains the keywords; wearer dies -> Name lost

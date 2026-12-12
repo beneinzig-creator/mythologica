@@ -7,8 +7,8 @@ _oc("rgSync(s);s.prev=s.lost||0;s.lost=0;s.rage=Math.min(RAGE_MAX,s.prev)",
     "rgSync(s);s.prev=Math.min(RAGE_MAX,(s.prev||0)+(s.lost||0));s.lost=0;s.rage=s.prev;if(o&&(o===G.p||o===G.e)){rgSync(o);o.prev=Math.max(0,Math.min(RAGE_MAX,(o.prev||0)+(o.lost||0))-RAGE_DECAY);o.lost=0;o.rage=o.prev}")
 _oc("Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop.",
     "Rage (shown next to your life) goes up by 1 for each life you lose, up to 9, and drops by 3 at the end of each of your turns.")
-_oc("title=\"Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0). It fades a turn after you stop bleeding.\"",
-    "title=\"Rage goes up by 1 for each life you lose (up to 9) and drops by 3 at the end of each of your turns. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0).\"")
+_oc("title=\"Rage is the life you lost since the start of your last turn. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0 and Bulldoze). It fades a turn after you stop bleeding.\"",
+    "title=\"Rage goes up by 1 for each life you lose (up to 9) and drops by 3 at the end of each of your turns. Healing lowers it (unless the card says it doesn't). At ${RAGE_W} you are Wounded; at ${RAGE_F} your Berserkers are in a Frenzy (+1/+0 and Bulldoze).\"")
 _oc("log('Your Rage fades to '+a+': life you lost before your last turn no longer counts.')",
     "log('Your Rage fades to '+a+' (it drops by 3 each turn).')")
 # the "Rage fades" log line follows the drop to the opponent's turn start
