@@ -19,7 +19,9 @@ D.isl[9]=2;D.lbow[9]=2;D.titan[1]=3;D.reaper[1]=2;
 D.dream[1]=3;D.priest[9]=2;
 /* Ben: "Drowsy" isn't a real concept; the Garden buffs Opportunist units (all of theirs) */
 D.garden[6]='Your Opportunist army members get +1/+1.';
-DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:3,reaper:2,titan:2,dream:2,garden,lharv:3'});
+/* Ben: bring back one cheap tapping spell: Hypnotic Sip at 1 mana (a Priest makes room; the third one sat in hand) */
+D.sip[1]=1;
+DK('The Lotus-Eaters',{l:16,d:'isl:3,lot:2,priest:2,sip:2,reaper:2,titan:2,dream:2,garden,lharv:3'});
 
 /* ---- The Sirens: lure them in, then cash in. Scouts force an attack and offer for 2; the Siren gets sturdier */
 D.wreck=['Shipwreck Salvage',0,'S',0,0,'','Gain 1 mana for each opposing army member that attacked on their last turn (at most 3).','⚓','U'];
