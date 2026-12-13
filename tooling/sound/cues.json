@@ -2406,17 +2406,15 @@
    "key": "D minor",
    "plan": {
     "positive_global_styles": [
-     "dark Nordic folk metal hunting music, instrumental with wordless female kulning calls",
+     "dark Nordic folk metal hunting music with only three elements: a wordless female kulning voice, electric guitar and war drums",
      "key of D minor; the V chord is A major with C# as the leading tone",
      "6/8 time, 140 BPM, steady tempo throughout",
-     "lead: a nyckelharpa (Swedish keyed fiddle) with a buzzy, wild tone, playing a fierce, catchy hunting melody",
-     "also: kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, as a recurring hook",
-     "also: a low bowed tagelharpa riff",
-     "also: big war drums in a galloping 6/8 rhythm like running wolves",
-     "also: a low distorted electric guitar doubling the riff only in the climax",
+     "lead: kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, singing a wild, catchy hunting melody",
+     "also: one electric guitar playing a low riff: clean and palm-muted at first, more distorted as the energy rises",
+     "also: war drums in a galloping 6/8 rhythm like running wolves",
      "functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones",
      "exciting, characterful and cinematic, every instrument clearly audible, never generic",
-     "wild, hungry and thrilling, a wolf pack chasing prey through a moonlit snowy forest"
+     "wild, hungry and thrilling, a wolf pack chasing prey through a moonlit snowy forest; sparse and focused, three parts only"
     ],
     "negative_global_styles": [
      "atonal",
@@ -2428,16 +2426,24 @@
      "synthesizer",
      "lyrics",
      "English words",
+     "bagpipes",
+     "nyckelharpa",
+     "fiddle",
+     "violin",
+     "tagelharpa",
+     "flute",
      "choir",
+     "second voice",
      "synthesizer",
      "cheesy guitar solo",
-     "English lyrics"
+     "English lyrics",
+     "full band"
     ],
     "sections": [
      {
       "section_name": "Intro",
       "positive_local_styles": [
-       "a lone distant kulning call like a wolf howl, then the tagelharpa riff starts",
+       "a lone kulning howl call, then the guitar riff comes in quietly, clean and palm-muted",
        "over Dm, quiet, setting the scene"
       ],
       "negative_local_styles": [],
@@ -2447,7 +2453,7 @@
      {
       "section_name": "Theme and first cadence",
       "positive_local_styles": [
-       "main theme on a nyckelharpa (Swedish keyed fiddle) with a buzzy, wild tone, playing a fierce, catchy hunting melody: Dm | Bb | Gm | A (half cadence on A), then Dm | Bb | Gm A7 | Dm",
+       "main theme on kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, singing a wild, catchy hunting melody: Dm | Bb | Gm | A (half cadence on A), then Dm | Bb | Gm A7 | Dm",
        "full perfect cadence A7 to Dm by the end of this section: the melody's C# resolves up to D, a clear arrival home"
       ],
       "negative_local_styles": [],
@@ -2457,9 +2463,9 @@
      {
       "section_name": "Build",
       "positive_local_styles": [
-       "war drums gallop faster and louder, the nyckelharpa and tagelharpa trade the melody, a second kulning voice answers",
+       "the same three parts get bigger: the guitar gets more distorted and heavier, the drums go from toms to the full gallop, the kulning climbs higher",
        "Chords: F | C | Bb | A, repeated, ending on A for tension",
-       "energy and volume rise steadily, layers keep entering"
+       "energy and volume rise steadily; no new instruments enter, the same parts play harder, higher and denser"
       ],
       "negative_local_styles": [],
       "duration_ms": 30000,
@@ -2468,7 +2474,7 @@
      {
       "section_name": "Climax",
       "positive_local_styles": [
-       "the low distorted guitar doubles the riff, drums pound, kulning soars over the full band, the pack in full chase",
+       "peak with still only the same three parts: fully distorted guitar riff, pounding galloping drums, the kulning voice soaring high like a howl",
        "theme at full power: Dm | Bb | Gm | A, then Dm | Bb | Gm A7 | Dm",
        "the loudest, most intense part of the track"
       ],
@@ -2479,7 +2485,7 @@
      {
       "section_name": "Release and final cadence",
       "positive_local_styles": [
-       "the band drops out, one nyckelharpa and a distant howl-like kulning",
+       "drops back to the kulning voice and soft clean guitar",
        "drops back to quiet; final cadence Gm | A7 | Dm",
        "ends on a sustained Dm chord, then stops cleanly"
       ],

@@ -195,7 +195,7 @@ def plan_build(s):
         sec('Intro', 8000, [s['intro'], f"over {C['i']}, quiet, setting the scene"]),
         sec('Theme and first cadence', 27000, [f"main theme on {s['lead']}: {th} (half cadence on {V}), then {an}",
              f"full perfect cadence {V7} to {home} by the end of this section: the melody's {lt} resolves up to {key}, a clear arrival home"]),
-        sec('Build', 30000, [s['build'], f"Chords: {bu}, repeated, ending on {V} for tension", 'energy and volume rise steadily, layers keep entering']),
+        sec('Build', 30000, [s['build'], f"Chords: {bu}, repeated, ending on {V} for tension", 'energy and volume rise steadily' + ('; no new instruments enter, the same parts play harder, higher and denser' if s.get('sparse') else ', layers keep entering')]),
         sec('Climax', 25000, [s['climax'], f"theme at full power: {th}, then {an}", 'the loudest, most intense part of the track']),
         sec('Release and final cadence', 10000, [s['release'], f"drops back to quiet; final cadence {cd}", f"ends on a sustained {home} chord, then stops cleanly"], end_neg),
     ]
@@ -204,12 +204,13 @@ def plan_build(s):
 
 
 BUILD = {
- 'music/foe-fenrir': dict(key='D', minor=1, meter='6/8', bpm=140, genre='dark Nordic folk metal hunting music, instrumental with wordless female kulning calls',
-    lead='a nyckelharpa (Swedish keyed fiddle) with a buzzy, wild tone, playing a fierce, catchy hunting melody',
-    support=['kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, as a recurring hook', 'a low bowed tagelharpa riff', 'big war drums in a galloping 6/8 rhythm like running wolves', 'a low distorted electric guitar doubling the riff only in the climax'],
-    intro='a lone distant kulning call like a wolf howl, then the tagelharpa riff starts', build='war drums gallop faster and louder, the nyckelharpa and tagelharpa trade the melody, a second kulning voice answers',
-    climax='the low distorted guitar doubles the riff, drums pound, kulning soars over the full band, the pack in full chase', release='the band drops out, one nyckelharpa and a distant howl-like kulning',
-    mood='wild, hungry and thrilling, a wolf pack chasing prey through a moonlit snowy forest', neg=['choir', 'synthesizer', 'cheesy guitar solo', 'English lyrics']),
+ 'music/foe-fenrir': dict(key='D', minor=1, meter='6/8', bpm=140, genre='dark Nordic folk metal hunting music with only three elements: a wordless female kulning voice, electric guitar and war drums',
+    lead='kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, singing a wild, catchy hunting melody',
+    support=['one electric guitar playing a low riff: clean and palm-muted at first, more distorted as the energy rises', 'war drums in a galloping 6/8 rhythm like running wolves'],
+    intro='a lone kulning howl call, then the guitar riff comes in quietly, clean and palm-muted', build='the same three parts get bigger: the guitar gets more distorted and heavier, the drums go from toms to the full gallop, the kulning climbs higher',
+    climax='peak with still only the same three parts: fully distorted guitar riff, pounding galloping drums, the kulning voice soaring high like a howl', release='drops back to the kulning voice and soft clean guitar',
+    mood='wild, hungry and thrilling, a wolf pack chasing prey through a moonlit snowy forest; sparse and focused, three parts only',
+    sparse=1, neg=['bagpipes', 'nyckelharpa', 'fiddle', 'violin', 'tagelharpa', 'flute', 'choir', 'second voice', 'synthesizer', 'cheesy guitar solo', 'English lyrics', 'full band']),
  'music/foe-forge': dict(key='A', minor=1, meter='4/4', bpm=104, genre='rowdy Nordic dwarven work song sung by a gang of deep male voices on wordless syllables (hey, ho, hum, dum), with a huge drum',
     lead='a gang of deep, gruff dwarf voices singing a big, catchy chorus together in unison and rough harmony',
     support=['a huge, deep barrel drum booming on beats 1 and 3 like the forge\'s heartbeat, felt in the chest', 'warm, muffled hammer-on-anvil strikes on the offbeats', 'a low bowed tagelharpa bass line', 'tankards thumping on a table at phrase ends'],
