@@ -140,6 +140,34 @@ Odin, 6 runs × 20 fights, BOT=2:
 - **Berserkers:** average. The weak cards are Blood-Drinker and Mead-Hall Fury. Combat tricks are still rarely cast (Berserkergang 17%, Hanged Man's Offering 36%), which is partly the sim bot.
 - **Tests:** `ut75_runes.js` (new, 53 checks). `ut48`, `ut52` and `ut70` were updated for the new cards.
 
+## Rounds 5–9 (Dec 13): weak-card tune and Legendaries
+Full per-card write-up (every card for Odin, Odysseus and Thoth): https://claude.ai/artifact/RQuXM12VMR1ayQ73kaWw9U
+
+- **Round 5 (tune):** reworked the weakest Odin cards from round 4.
+  - Othala, Yggdrasil, Bragi, Naudiz (now also triggers the moment you become Wounded) and Rune-Carver.
+  - Ansuz, Hagalaz, Mimir's Well, Algiz, Raidho, Blót Bowl, Mead-Hall Fury and Blood Rite.
+  - Brynhild, Herald, Baldr and Blood-Drinker. Gebo is unchanged (Ben).
+- **Bot:** now pays Blood price for its payoffs, to get Wounded before Battle-rage attacks, and before Hanged Man's Offering. This happens only while it stays at 12+ life. It still pays only 0.37 times a turn, so Blood price payoffs remain hard to judge.
+- **Draft fixes:**
+  - `hfSup` wiped the rarity of cards it touched twice, so draft weights became NaN and every pick offered the same three cards. Fixed, and covered by a test.
+  - `rate2.json` rated Thor 1.1, so the bot never drafted him. Sims now use a corrected copy.
+- **Legendaries:** forced test, one copy added to a starting deck, about 960 Act I fights each. Each result is compared with four ordinary reference cards per hero.
+  - Round 6: 20 of 32 were at or below average. Most 4-mana Legendaries had already moved to 3 mana in round 5.
+  - Rounds 7–9 buffed 18 of them, and each now tests above its reference average. Bragi was kept because its draw lift is +6.7.
+  - Possibly too strong now: Brynhild +13, Thermopylae +12, Baldr +10, All-Seeing Scribe +9.
+
+| Round | Changes |
+|---|---|
+| 7 | Yggdrasil 2, Othala 1, Baldr 3, Starkad 6/5, Bödvar 5/5, Thor deals 4, Trojan Horse 2, Thermopylae 2, Achilles 6/5, Charge of the Amazons draws, All-Seeing Scribe draws, Weret-Hekau Inscribes on entering, Senet 1, Unspoken Name 1, Osiris 3, Weighing 3, Book of Gates draws, Divine Karma 1 |
+| 8 | Bödvar Resilient, Thermopylae draws 2, Othala draws on entering, Book of Gates draws 2 |
+| 9 | Thermopylae brings two Greek Soldiers, All-Seeing Scribe 2-mana 4/5 |
+
+- **Every card:** the same fights give each card's lift: win rate when drawn minus win rate when it stayed in the deck, compared within fights of the same length. Script: `scratchpad/allcards.py`.
+  - Bodies win and gear loses. The bottom of each list is Raider/Phalanx gear and Odin's Runes that add no board, plus Thoth's starters (Sunder the Soul, Scarab Amulet, House of Gold).
+  - The bot rarely casts combat tricks and never casts Shield-Push.
+- **Odin flow (N6 vs N4):** cards/turn 1.18 (was 1.24), face damage/turn 1.28 (was 1.19), no attack with a board 46% (unchanged), Act I win 59%.
+- **Reproduce:** `bal/audit_2026-11/forced.py <build> <outdir> 6 32 "odin:-,odin:thor,..." --env "BOT=2;RATE2FILE=rate2_hf.json" --tag F6 -j 12`.
+
 ## Reproduce
 - Sims:
   - `scratchpad/fr/flow/run2.py <build> <tag> odin:6,ody:6` runs `bal/audit_2026-11/audit.js` with BOT=2, STOPACT=2 and the flow trace in `flow/patch.js`.

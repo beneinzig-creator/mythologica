@@ -225,6 +225,18 @@ HX('ysenet',{c:1});HX('iname',{c:1});HX('dosir',{c:3});HX('gweigh',{c:3});
 HX('dbook',{t:'When it enters, draw a card. Whenever you Sunder an army member, an extra Spirit of it joins your army.'});
 /* neutral */
 HX('karma',{c:1});
+/* round 8: the five still at average after the round 7 retest */
+HX('bodvar',{f:'z'});
+{const f0=ETB.thermo;ETB.thermo=(s,o)=>{if(f0)f0(s,o);draw(s,1)};}
+HX('thermo',{t:'Your Phalanx army members get +2/+2. In defense form they get +2/+2 more and have Resilient. When it enters, draw 2 cards.'});
+{const f0=ETB.othala;ETB.othala=(s,o)=>{if(f0)f0(s,o);draw(s,1)};}
+HX('othala',{t:'When it enters, draw a card. At the start of your turn, draw a card. At the end of your turn, return the most expensive army member in your graveyard to your hand.'});
+{const f0=ETB.dbook;ETB.dbook=(s,o)=>{f0(s,o);draw(s,1)};}
+HX('dbook',{t:'When it enters, draw 2 cards. Whenever you Sunder an army member, an extra Spirit of it joins your army.'});
+/* round 9: Thermopylae and the All-Seeing Scribe still sat at average */
+HX('yall',{c:2,a:4,h:5});
+HX('thermo',{t:'Your Phalanx army members get +2/+2. In defense form they get +2/+2 more and have Resilient. When it enters, two Greek Soldiers (2/3) join your army and you draw 2 cards.',
+ etb:s=>{draw(s,1);const room=Math.max(0,AM()-cr(s).length);for(let i=0;i<Math.min(2,room);i++)enter(s,mk('sold'));log('The Spartans hold the pass: Greek Soldiers join your army.')}});
 
 /* ===== patch_heroflow: Odysseus ===== */
 /* the starting trick never got cast (13%): cheaper, and it replaces itself */
