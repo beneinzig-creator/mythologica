@@ -206,6 +206,25 @@ HX('dammit',{t:'Destroy target opposing army member. The opponent loses life equ
 /* neutral Legendaries (every hero) */
 HX('dint',{c:1});
 HX('karma',{c:2,t:'Leftover mana carries over to your next turn. When it enters, draw a card.'});ETB.karma=s=>draw(s,1);
+/* ===== Legendaries round 7 (forced test F6: each one that came in at or under its hero's average reference card gets a buff) ===== */
+/* Odin */
+HX('ygg',{c:2});HX('othala',{c:1});HX('bald',{c:3});HX('star',{a:6});HX('bodvar',{a:5});
+PEND.thor.fn=T=>{T.dmg+=4};PEND.thor.m="Thor: click an opposing army member to deal 4 damage to it.";
+HX('thor',{t:'When it enters, deal 4 damage to target opposing army member.'});
+/* Odysseus */
+HX('horse',{c:2});HX('thermo',{c:2});HX('achil',{a:6});
+{const f0=FX.horde;FX.horde=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
+HX('horde',{t:'Your army members get +3/+0 until end of turn (+4/+0 for Raiders). Draw a card.'});
+/* Thoth */
+{const f0=ETB.yall;ETB.yall=(s,o)=>{draw(s,1);f0(s,o)};}
+HX('yall',{t:'It can wear any number of Names. When it enters, draw a card, then it wears every unattached Name you have, for free.'});
+ETB.iweret=s=>{cr(s).filter(x=>x.id!='iweret').forEach(x=>{const ks='fwhzrd'.split('').filter(k=>!x.f.includes(k));if(ks.length)inscribe(x,ks[Math.random()*ks.length|0])})};
+HX('iweret',{t:'When it enters, Inscribe a random keyword onto each of your other army members. Whenever you Inscribe a keyword onto an army member, also Inscribe +1/+1 onto it if it has room.'});
+HX('ysenet',{c:1});HX('iname',{c:1});HX('dosir',{c:3});HX('gweigh',{c:3});
+{const f0=ETB.dbook;ETB.dbook=(s,o)=>{if(f0)f0(s,o);draw(s,1)};}
+HX('dbook',{t:'When it enters, draw a card. Whenever you Sunder an army member, an extra Spirit of it joins your army.'});
+/* neutral */
+HX('karma',{c:1});
 
 /* ===== patch_heroflow: Odysseus ===== */
 /* the starting trick never got cast (13%): cheaper, and it replaces itself */

@@ -60,7 +60,7 @@ ok('Parting of Souls: Sunder + 1 damage to the Spirit',(()=>{setup();const t=big
 ok('Spirit Keeper: your Spirits get +1/+2',(()=>{setup();const m=big('p','tmedj');R("G.p.bf.push(mk('dbal'))");R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return R("(()=>{const b=cr(G.p).find(x=>x.part=='ba');return thPx(b)==1&&thTx(b)==2})()")})());
 ok('Sheut draws when you Sunder your own',(()=>{setup();const m=big('p','tmedj');R("G.p.bf.push(mk('dshade'));G.p.hand=[]");R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);return R("G.p.hand.length")==1})());
 ok("Ma'at's Ledger: attaching a Name costs the opponent 2",(()=>{setup();R("G.p.bf.push(mk('ytruth'));G.e.life=20;G.p.mana=5;(()=>{const c=mk('tmedj');c.f='w';G.p.bf.push(c);const n=makeName(G.p,c,1);thWear(n,c,G.p)})()");return R("G.e.life")<=18})());
-ok('cost pass: Book of Gates 1, Osiris 4, Akh 3, Names of the Dead 1',R("D.dbook[1]==1&&D.dosir[1]==4&&D.dakh[1]==3&&D.dren[1]==1&&AMU.dheart.eq===0"));
+ok('cost pass: Book of Gates 1, Osiris 3, Akh 3, Names of the Dead 1',R("D.dbook[1]==1&&D.dosir[1]==3&&D.dakh[1]==3&&D.dren[1]==1&&AMU.dheart.eq===0"));
 // 10. Names carry EVERY ability (Ben, Dec 2026)
 const wearName=(id)=>{setup();const m=big('p',id);R(`thSunder(G.p.bf.find(x=>x.u==${m}),G.p)`);const w=big('p','tmedj');R("G.p.mana=5");R(`thWear(G.p.bf.find(x=>x.ren),G.p.bf.find(x=>x.u==${w}),G.p)`);return w};
 {const w=wearName('dsk');

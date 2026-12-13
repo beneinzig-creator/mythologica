@@ -100,13 +100,18 @@ setup();put('rgebo','p',1);deck(['hird','hird']);const gf=put('thrl','p',1);R(`o
 setup();put('mhall','p',1);const mh=put('thrl','p',1);ok('Mead-Hall Fury: +1/+0 to everyone',R(`pwr(${C(mh)})`)==R('D.thrl[3]')+1);
 ok('stat buffs: Brynhild 4/5, Herald 4/5, Baldr Resilient, Blood-Drinker Draining',R(`D.brynh[3]==4&&D.brynh[4]==5&&D.odn[3]==4&&D.bald[5].includes('z')&&D.blod[5].includes('d')`));
 // Legendaries round: the 4-mana Legendaries that fell short cost 3
-ok('Legendary costs: Herald, Thor, Freyja, Starkad, Brynhild, Hades, Penthesilea, Achilles, Leonidas, Thermopylae, Ajax, All-Seeing Scribe, Weret-Hekau cost 3',R(`['odn','thor','freyja','star','brynh','hades','pent','achil','leon','thermo','ajax','yall','iweret'].every(x=>D[x][1]==3)`));
+ok('Legendary costs: Herald, Thor, Freyja, Starkad, Brynhild, Hades, Penthesilea, Achilles, Leonidas, Ajax, All-Seeing Scribe, Weret-Hekau cost 3',R(`['odn','thor','freyja','star','brynh','hades','pent','achil','leon','ajax','yall','iweret'].every(x=>D[x][1]==3)`));
 ok('Yggdrasil: no Carve, +1/+1 with no Runes',(()=>{setup();put('ygg','p',1);const y=put('thrl','p',1);return !R('LC.ygg')&&R(`pwr(${C(y)})`)==R('D.thrl[3]')+1})());
 setup();put('othala','p',1);deck(['hird']);R(`upkeep(G.p,G.e)`);ok('Othala: draws at the start of your turn',R('G.p.hand.length')==1);
 setup();R(`G.ch='thoth'`);const dj=put('odn','e',1);R(`G.p.mana=9;FX.dammit(G.p,G.e,${C(dj)});sweep()`);ok('Devouring Jaws: destroys outright, no Spirit left, opponent loses its health',R(`cr(G.e).length`)==0&&R('G.e.life')==25);
 setup();const hz=put('horse','p',1);R(`G.turn++;startP()`);ok('Trojan Horse: soldiers arrive next turn',R(`cr(G.p).length`)>=3);
-setup();const k0=R('G.p.hand.length');deck(['hird']);play('karma');ok('Divine Karma: costs 2 and draws',R('D.karma[1]')==2&&R('G.p.hand.length')==k0+1);
+setup();const k0=R('G.p.hand.length');deck(['hird']);play('karma');ok('Divine Karma: costs 1 and draws',R('D.karma[1]')==1&&R('G.p.hand.length')==k0+1);
 ok('Divine Intervention costs 1',R('D.dint[1]')==1);
 
 ok('no Carve on Algiz, Raidho, Blot Bowl',R(`!LC.alg&&!LC.rraid&&!LC.blot`));
 console.log(f?f+' FAILED':'all ok');process.exit(f?1:0);
+/* Legendaries round 7 */
+ok('round 7 costs: Yggdrasil 2, Othala 1, Baldr 3, Trojan Horse 2, Thermopylae 2, Senet 1, Unspoken Name 1, Osiris 3, Weighing 3',R(`D.ygg[1]==2&&D.othala[1]==1&&D.bald[1]==3&&D.horse[1]==2&&D.thermo[1]==2&&D.ysenet[1]==1&&D.iname[1]==1&&D.dosir[1]==3&&D.gweigh[1]==3`));
+ok('round 7 stats: Starkad 6/5, Achilles 6/5, Bödvar 5/5',R(`D.star[3]==6&&D.achil[3]==6&&D.bodvar[3]==5&&D.bodvar[4]==5`));
+ok('Thor deals 4',R(`(()=>{const T={dmg:0};PEND.thor.fn(T);return T.dmg==4&&/4 damage/.test(D.thor[6])})()`));
+ok('new draws are written on the cards',R(`/Draw a card/.test(D.horde[6])&&/draw a card/.test(D.yall[6])&&/draw a card/.test(D.dbook[6])&&/When it enters, Inscribe/.test(D.iweret[6])`));
