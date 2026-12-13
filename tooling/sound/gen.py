@@ -34,6 +34,9 @@ def post(path, body, k):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
+                cost = {h: v for h, v in r.headers.items() if 'cost' in h.lower() or 'character' in h.lower() or 'credit' in h.lower()}
+                if cost:
+                    print('  cost:', cost, flush=True)
                 return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors='replace')[:400]

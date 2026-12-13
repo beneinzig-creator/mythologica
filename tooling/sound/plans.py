@@ -171,5 +171,106 @@ def main():
     json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
 
 
+
+# ---------- Dec 13 2026: Ben-approved redo plans: early cadence, build, climax, release ----------
+def plan_build(s):
+    """Intro 0-8s, theme with a full cadence by ~0:35, build to ~1:05, climax to ~1:30, release and final cadence."""
+    key, minor = s['key'], s['minor']
+    C, lt = chords(key, minor)
+    home = C['i']
+    V = s.get('V', C['V']); V7 = s.get('V7', C['V7'])
+    th = s.get('theme', f"{C['i']} | {C['VI']} | {C['iv']} | {V}")
+    an = s.get('answer', f"{C['i']} | {C['VI']} | {C['iv']} {V7} | {C['i']}")
+    bu = s.get('buildprog', f"{C['III']} | {C['VII']} | {C['VI']} | {V}")
+    cd = f"{C['iv']} | {V7} | {C['i']}"
+    kname = s.get('keyname', f"{key} minor")
+    glob = [s['genre'], f"key of {kname}; the V chord is {V} major with {lt} as the leading tone",
+            f"{s['meter']} time, {s['bpm']} BPM, steady tempo throughout",
+            f"lead: {s['lead']}", *[f"also: {x}" for x in s['support']],
+            'functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones',
+            'exciting, characterful and cinematic, every instrument clearly audible, never generic', s['mood']]
+    neg = BASE_NEG + s.get('neg', [])
+    end_neg = ['fade-out', 'new material', f'ending on any chord other than {home}']
+    secs = [
+        sec('Intro', 8000, [s['intro'], f"over {C['i']}, quiet, setting the scene"]),
+        sec('Theme and first cadence', 27000, [f"main theme on {s['lead']}: {th} (half cadence on {V}), then {an}",
+             f"full perfect cadence {V7} to {home} by the end of this section: the melody's {lt} resolves up to {key}, a clear arrival home"]),
+        sec('Build', 30000, [s['build'], f"Chords: {bu}, repeated, ending on {V} for tension", 'energy and volume rise steadily, layers keep entering']),
+        sec('Climax', 25000, [s['climax'], f"theme at full power: {th}, then {an}", 'the loudest, most intense part of the track']),
+        sec('Release and final cadence', 10000, [s['release'], f"drops back to quiet; final cadence {cd}", f"ends on a sustained {home} chord, then stops cleanly"], end_neg),
+    ]
+    return {'positive_global_styles': glob, 'negative_global_styles': neg, 'sections': secs}, \
+        f"{kname}, {s['meter']} {s['bpm']} BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; {th} -> {an}"
+
+
+BUILD = {
+ 'music/foe-fenrir': dict(key='D', minor=1, meter='6/8', bpm=140, genre='dark Nordic folk metal hunting music, instrumental with wordless female kulning calls',
+    lead='a nyckelharpa (Swedish keyed fiddle) with a buzzy, wild tone, playing a fierce, catchy hunting melody',
+    support=['kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, as a recurring hook', 'a low bowed tagelharpa riff', 'big war drums in a galloping 6/8 rhythm like running wolves', 'a low distorted electric guitar doubling the riff only in the climax'],
+    intro='a lone distant kulning call like a wolf howl, then the tagelharpa riff starts', build='war drums gallop faster and louder, the nyckelharpa and tagelharpa trade the melody, a second kulning voice answers',
+    climax='the low distorted guitar doubles the riff, drums pound, kulning soars over the full band, the pack in full chase', release='the band drops out, one nyckelharpa and a distant howl-like kulning',
+    mood='wild, hungry and thrilling, a wolf pack chasing prey through a moonlit snowy forest', neg=['choir', 'synthesizer', 'cheesy guitar solo', 'English lyrics']),
+ 'music/foe-forge': dict(key='A', minor=1, meter='4/4', bpm=104, genre='rowdy Nordic dwarven work song sung by a gang of deep male voices on wordless syllables (hey, ho, hum, dum), with a huge drum',
+    lead='a gang of deep, gruff dwarf voices singing a big, catchy chorus together in unison and rough harmony',
+    support=['a huge, deep barrel drum booming on beats 1 and 3 like the forge\'s heartbeat, felt in the chest', 'warm, muffled hammer-on-anvil strikes on the offbeats', 'a low bowed tagelharpa bass line', 'tankards thumping on a table at phrase ends'],
+    intro='the big deep drum alone, then one dwarf starts the song', build='more voices join, the big drum gets louder and adds a double hit, anvils join in rhythm',
+    climax='every dwarf singing at full voice, the huge drum pounding, anvils ringing in rhythm, a mighty shout of "hey!" on the downbeats', release='the drum softens to a slow heartbeat, a few voices hum',
+    mood='proud, stubborn, powerful and hearty, the singing and the big drum up front', neg=['shrill ringing metal', 'female voices', 'operatic choir', 'electric guitar', 'English lyrics']),
+ 'music/foe-poly': dict(key='D', minor=1, meter='4/4', bpm=76, genre='heavy, primal ancient Greek battle music, instrumental with a low male wordless chant',
+    lead='a growling low aulos (double reed pipe) playing a heavy, menacing giant\'s theme',
+    support=['deep stomping war drums like a giant\'s footsteps', 'a low male wordless grunting chant on the beat', 'sheep bells clinking now and then (his flock)', 'bronze salpinx trumpet blasts in the climax'],
+    intro='water dripping in a cave, a heavy footstep drum, a few sheep bells', build='the stomping speeds up and gets louder, the chant grows into angry grunts, the aulos gets harsher',
+    climax='the giant\'s rage: salpinx blasts, pounding drums, the chant roaring, the aulos theme at full force', release='everything collapses back to dripping cave quiet and a lone low aulos',
+    mood='primal, heavy and frightening, a one-eyed giant growing furious in his cave', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+ 'music/foe-shades': dict(key='A', minor=1, meter='3/4', bpm=72, genre='haunting ancient Greek underworld lament, instrumental with a low male wordless choir',
+    lead='a warm, breathy low aulos playing a sad, beautiful lament',
+    support=['a low male wordless choir of the dead that swells in', 'a kithara (large Greek lyre) playing rolling arpeggios', 'a slow heartbeat drum'],
+    intro='a lone kithara arpeggio in the dark', build='the choir of the dead swells in under the aulos, the heartbeat drum grows',
+    climax='a big, mournful peak: full choir, aulos soaring, kithara and drum strong', release='falls back to a lone lyre',
+    mood='haunting, mournful and beautiful, the restless dead of Hades', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+ 'music/foe-phaeacians': dict(key='D', minor=1, keyname='D Dorian (D minor with a raised sixth, B natural)', V='A', V7='A7', meter='7/8', bpm=132,
+    theme='Dm | G | C | A', answer='Dm | G | C A7 | Dm', buildprog='F | C | G | A',
+    genre='proud, competitive ancient Greek dance music for athletic games, instrumental',
+    lead='a bright, strong kithara (large Greek lyre) playing a proud, catchy Dorian melody',
+    support=['an aulos answering the kithara', 'frame drums in a driving 7/8 Greek dance rhythm', 'krotala (ancient wooden clappers) on the offbeats'],
+    intro='the frame drum alone in 7/8, then the kithara enters', build='the contest heats up: the aulos and kithara trade phrases, drums get busier',
+    climax='the final race: full ensemble, fast and fierce, the theme at full power', release='back to the kithara and a soft drum',
+    mood='regal, athletic and competitive, noble sportsmen at the games; not goofy, not silly, not cartoonish', neg=['electric guitar', 'synthesizer', 'hand claps', 'silly', 'comedic', 'cartoon', 'vocals']),
+ 'music/foe-cattle': dict(key='D', minor=1, keyname='D minor', meter='4/4', bpm=96,
+    genre='epic ancient Greek music, radiant then wrathful, instrumental with wordless choir',
+    lead='bronze salpinx trumpets playing a radiant, golden fanfare theme like rays of sun',
+    support=['a kithara strumming', 'soft cattle bells in the opening', 'a wordless choir that enters as the music turns ominous', 'thunderous drums in the climax'],
+    intro='gentle cattle bells and a kithara in golden sunlight', build='the music turns ominous: the choir enters, drums rumble like distant thunder, a god\'s anger rising',
+    climax='divine wrath: salpinx trumpets blaring, thunderous drums, choir at full force, like Zeus\'s thunderbolt', release='sunlit calm returns, kithara and a few cattle bells',
+    mood='sacred and radiant turning to divine wrath, the sun god Helios\'s holy herd', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+ 'music/foe-circe': dict(key='A', minor=1, meter='4/4', bpm=88,
+    genre='mysterious, enchanting ancient Greek music, instrumental with a wordless female voice',
+    lead='a solo harp playing a winding, spellbinding melody over a constantly moving arpeggio ostinato',
+    support=['a breathy wordless female voice weaving around the harp like an incantation', 'a low aulos drone that rises and falls', 'soft frame drum that grows in the build', 'shimmering finger cymbals'],
+    intro='the harp ostinato starts alone, like a spell being cast', build='the voice weaves in, the drum and aulos slowly swell, the spell tightens',
+    climax='the spell at full strength: harp, voice, drums and aulos swirling together, moderate power, hypnotic', release='back to the lone harp ostinato',
+    mood='enchanting and dangerous, a witch\'s spell in a candle-lit hall, always moving', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+}
+
+
+def main_build(only):
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cues.json')
+    d = json.load(open(p))
+    I = {it['path']: it for it in d['items']}
+    for k, s in BUILD.items():
+        if only and k not in only:
+            continue
+        pl, summ = plan_build(s)
+        it = I[k]
+        it.clear()
+        it.update(path=k, template='plan', variants=1, seconds=100, key=f"{s['key']} minor", plan=pl, plan_summary=summ,
+                  note='Dec 13 2026 redo, plan approved by Ben (early cadence, build, climax, release)')
+        print(k, '|', summ)
+    json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
+
+
 if __name__ == '__main__':
-    main()
+    if '--build' in sys.argv:
+        main_build(set(a for a in sys.argv[1:] if not a.startswith('--')))
+    else:
+        main()
