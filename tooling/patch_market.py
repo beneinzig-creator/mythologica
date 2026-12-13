@@ -109,6 +109,10 @@ html:not(.ph) .dft.loc-market{gap:20px}
 .mklegl{font-family:var(--fd);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f3e2b0;text-shadow:0 1px 3px #000}
 .mklegc{zoom:1.15}
 html[data-realm="ody"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/ui_market.jpg)}
+html[data-realm="odin"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/odin/ui_market.jpg)}
+html[data-realm="wukong"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/wukong/ui_market.jpg)}
+html[data-realm="thoth"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/thoth/ui_market.jpg)}
+html[data-realm="act3"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/act3/ui_market.jpg)}
 .mkw{cursor:pointer;border-radius:10px}
 .mkw.on{outline:4px solid #e0b04a;outline-offset:3px;box-shadow:0 0 18px #e0b04a}
 html.ph .mkdeals{gap:10px;flex-wrap:nowrap;max-width:none}
