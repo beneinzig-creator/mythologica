@@ -1,4 +1,4 @@
-// ut74_market: barter market spot (patch_market) + map cleanup helpers (patch_mapclean).
+// ut74_market: barter market spot (patch_market) 
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
@@ -11,7 +11,7 @@ vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=
 let cnt={1:0,2:0},bad=0,fights=0;
 for(let i=0;i<300;i++){R(`setChar('ody');G=null;newRun()`);const r=JSON.parse(R(`JSON.stringify((()=>{const N=G.web.nodes,m=N.filter(n=>n.t=='market');return {m:m.length,ok:N.every((n,i)=>n.id==i)&&m.every(x=>x.adj.length>=2&&x.adj.every(j=>N[j].adj.includes(x.id))),f:N.filter(n=>n.t=='fight').length,l:['camp','craft','altar'].map(t=>N.filter(n=>n.t==t).length).join()}})())`));
  cnt[r.m]=(cnt[r.m]||0)+1;if(!r.ok||r.l!='3,3,3')bad++;if(r.f!=15)fights++}
-ok('every map has 1 or 2 markets ('+cnt[1]+' one, '+cnt[2]+' two)',cnt[1]+cnt[2]==300&&cnt[2]>40&&cnt[2]<170);
+ok('every map has exactly 1 market',cnt[1]==300);
 ok('markets are linked both ways, ids = indexes, 3 of each rest stop',bad==0);
 ok('still 15 fights per map',fights==0);
 // 2. deals: legend about 1 market in 8, never more than 1 legend, 3 deals
@@ -52,9 +52,6 @@ at([{k:'legend',maxl:6,give:2,leg:R('LG')},{k:'swap',give:1},{k:'blood',life:4}]
 // realm prices + tooltip + node state helpers
 R(`setChar('ody');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);a2Realm=()=>'odin';G.p.life=9;G.fi=4;G.boss=1;G.phase='victory';startAct2()`);
 ok('Norse market: life prices 1 lower',R(`(()=>{const nd={};for(let i=0;i<50;i++){delete nd.deals;const d=mkDeals(nd).find(x=>x.k=='blood');if(d)return d.life}return 3})()`)==3);
-ok('market tooltip names the merchant',/Mímir/.test(R(`mcTip(G.web.nodes.find(n=>n.t=='market'))`)));
-ok('fight tooltip: name · Regular · Norse lands',/Regular · Norse lands/.test(R(`mcTip(G.web.nodes.find(n=>n.t=='fight'&&!n.el))`)));
-ok('elite tooltip says Elite',/Elite ·/.test(R(`mcTip(G.web.nodes.find(n=>n.el))`)));
-ok('from the start every spot is live',R(`mcState().live.every(x=>x)`));
+ok('market tooltip names the merchant',/Mímir/.test(R(`nodeTip(G.web.nodes.find(n=>n.t=='market'))`)));
 ok('save survives a market visit',R(`(()=>{const mn=G.web.nodes.find(n=>n.t=='market');G.pos=mn.id;G.phase='loc';mkDeals(mn);persist();return JSON.parse(localStorage.getItem(SAVEK)).G.web.nodes[mn.id].deals.length})()`)==3);
 console.log(f?f+' FAILED':'ALL OK ('+n+' checks)');

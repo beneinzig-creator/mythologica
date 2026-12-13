@@ -1,6 +1,6 @@
 # patch_market: the barter market, a new map spot (Ben, Dec 2026). There is no gold in the game, so the merchant
 # trades life or cards.
-# - genWeb adds 1 market to every act map (a 2nd one about a third of the time). It is placed in a free spot on the
+# - genWeb adds exactly 1 market to every act map (Ben: one per act). It is placed in a free spot on the
 #   map (never closer than 84 to another spot) and linked to its 2 nearest spots without crossing an existing route.
 # - Visiting is free; making a deal costs 1 action point, like a campfire or altar, on top of the deal's price. One deal
 #   per market, then it closes. Walking away is free (the market closes too, like the other rest stops).
@@ -19,7 +19,7 @@
 _JSMKT = r"""
 /* ===== patch_market: barter market ===== */
 LOCN.market=['⚖️','Market'];try{SAFE.push('mkt')}catch(e){}
-var MKTN=1,MKT2=.35,MKL=.125;
+var MKTN=1,MKT2=0,MKL=.125;
 function mktAdd(W){try{if(!W||!W.nodes||!MKTN)return W;const N=W.nodes,E=W.edges,want=Math.random()<MKT2?2:1;
  const ccw=(a,b,c)=>(c.y-a.y)*(b.x-a.x)-(b.y-a.y)*(c.x-a.x),cross=(p,q,r,s)=>p!==r&&p!==s&&q!==r&&q!==s&&ccw(p,q,r)*ccw(p,q,s)<0&&ccw(r,s,p)*ccw(r,s,q)<0;
  for(let m=0;m<want;m++)for(let t=0;t<500;t++){const a=Math.random()*6.2832,rr=140+Math.random()*200,x=500+Math.cos(a)*rr*1.3,y=360+Math.sin(a)*rr*.95;
