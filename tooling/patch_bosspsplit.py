@@ -29,6 +29,7 @@ html.ph .bsx .btx{padding:0 5% 10px;gap:4px}html.ph .bsx .nm2{font-size:18px}htm
 html.ph .bsx .blr{display:none}html.ph .bsx .b{min-height:30px;font-size:12px}
 @media (max-height:520px){.bsx .vs{width:40px;height:40px;font-size:13px}.bsx .hd{padding-top:8px}.bsx .hd .ovt{font-size:20px}.bsx .hd .dsub{font-size:12px}.bsx .btx{padding:0 5% 10px;gap:4px}.bsx .nm2{font-size:18px}.bsx .btr{font-size:11px;line-height:1.3}.bsx .blr{display:none}.bsx .b{min-height:30px;font-size:12px}}
 `;document.head.appendChild(s)}
+ if(G.bs&&G.bs.length>2)G.bs=sh(G.bs.slice()).slice(0,2);
  const B=G.bs.map(i=>BOSS[i]),fg=b=>{let f='';try{f=FIG[b.n]||''}catch(e){}if(!f){try{f=(SCN[b.n]||{}).id||''}catch(e){}}return f};
  const tr=b=>{const t=b.trump&&D[b.trump];return t?'<b>'+t[0]+':</b> '+t[6]:''};
  document.getElementById('app').innerHTML=`<div class="bsx">${B.map((b,k)=>{const f=fg(b);return `<div class="hf" data-b="bpick${G.bs[k]}"><div class="bg"${f?` style="background-image:url(art/game/figures/${f}.webp)"`:''}></div><div class="btx"><div class="nm2">${b.n}</div><div class="btr">${tr(b)}</div><div class="blr">${b.lore||''}</div><button class="b" data-b="bpick${G.bs[k]}">Face ${b.n.split(',')[0]}</button></div></div>`}).join('')}<div class="seam"></div><div class="vs">OR</div><div class="hd"><div class="ovt">${G.a3?'Two generals answer':'Two guardians answer'}</div><div class="dsub">Choose which one to face.</div></div></div>`}}catch(e){}
