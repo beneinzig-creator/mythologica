@@ -174,7 +174,13 @@ function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
 function botBP(){const p=G.p,fl=prs()?6:9;if(G.ch!=='odin'||(p.bp||0)>=bpMax()||p.life<=fl)return false;
  const need=c=>cost(c)-p.mana;
  const cs=p.hand.filter(c=>need(c)>0&&need(c)<=bpMax()-(p.bp||0)&&plan(c)).sort((a,b)=>cardVal(b)-cardVal(a));
- if(!cs.length){if(cr(p).some(x=>x.id=='bdrunk')&&p.life-bpc()>=12){bt('bp');return true}return false}const c=cs[0];if(p.life-bpc()<fl)return false;
+ if(!cs.length){
+  /* Dec 13 2026: pay for the payoffs too, not only to afford a card (Ben: the bot should be paying Blood price) */
+  const own=id=>p.bf.some(x=>x.id==id),safe=p.life-bpc()>=12;
+  const rage=(typeof rgSync=='function'?(rgSync(p),p.rage||0):0),brAtk=cr(p).some(x=>has(x,'i')&&canAtk(x));
+  const pay=safe&&(own('bdrunk')||(own('rgebo')&&p.gbT!==(typeof hfTk=='function'?hfTk():G.turn))||(own('tithe')&&p.tth!==G.turn)||(own('rnaud')&&p.ndT!==G.turn&&rage+bpc()>=RAGE_W)||(brAtk&&rage<RAGE_W&&rage+bpc()>=RAGE_W)||(p.hand.some(x=>x.id=='hoff')&&!(p.bp>0)));
+  if(pay){bt('bp');return true}return false}
+ const c=cs[0];if(p.life-bpc()<fl)return false;
  for(let i=need(c);i>0;i--)bt('bp');return true}
 function botTaps(){const p=G.p,E=tg(G.e);
  for(const it of p.bf.filter(x=>TAPA[x.id]&&!x.tap)){
@@ -289,7 +295,8 @@ function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefin
  case'iink':case'ihekau':case'isac':{const t=thBestOwn(M,room);return t?{t:'p:'+t.u}:null}
  case'ireed':{const t=thBestOwn(M,x=>room(x)&&x.sick&&!has(x,'h'))||(p.hand.length<=3?thBestOwn(M,room):null);return t?{t:'p:'+t.u}:null}
  case'gscroll':case'iunwr':return null;
- case'tsun':case'dammit':{const t=thBestFoe(E,x=>val(x)>=4&&sunRoom(x)&&(pwr(x)>=3||nameInfo(x).keys));return t?{t:'e:'+t.u}:null}
+ case'tsun':{const t=thBestFoe(E,x=>val(x)>=4&&sunRoom(x)&&(pwr(x)>=3||nameInfo(x).keys));return t?{t:'e:'+t.u}:null}
+ case'dammit':{const t=thBestFoe(E,x=>val(x)>=3);return t?{t:'e:'+t.u}:null}
  case'ierase':case'iname':{const t=thBestFoe(E,x=>val(x)>=4);return t?{t:'e:'+t.u}:null}
  case'ichisel':{const t=thBestFoe(E,x=>x.f.split('').some(k2=>'fwvdzrxb'.includes(k2)));return t?{t:'e:'+t.u}:null}
  case'dpart':{const t=thBestFoe(E,x=>D[x.id][1]<=3&&val(x)>=3&&sunRoom(x));return t?{t:'e:'+t.u}:null}

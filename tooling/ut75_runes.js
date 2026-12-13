@@ -20,6 +20,8 @@ ok('Runes family is 24 cards',R(`CHARS.odin.pool.filter(x=>TAG[x]=='H').length`)
 ok('Raven Banner and Valhalla Initiate are out',!R(`CHARS.odin.pool.includes('rfly')||CHARS.odin.pool.includes('vinit')`));
 ok('Seidr Hex and Tyr are neutral, Blot Bowl is a Berserker card',R(`!TAG.seid&&!TAG.tyr&&TAG.blot=='B'&&TAG.skal=='V'&&TAG.fylg=='V'`));
 
+ok('every Odin pool card has a rarity and a cost (the draft needs both)',R(`CHARS.odin.pool.every(x=>D[x]&&['C','U','R','L'].includes(RAR[x])&&typeof D[x][1]=='number')`));
+R(`setChar('odin');newRun()`);const o1=R(`G.dr.off.map(x=>x.id).join()`);R('pickDraft(0)');R('pickDraft(0)');ok('draft offers change between picks',R(`G.dr.off.map(x=>x.id).join()`)!=o1||R(`(()=>{newRun();return G.dr.off.map(x=>x.id).join()})()`)!=o1);
 // Fehu
 setup();put('fehu','p',1);R(`G.p.mana=1;thEnd(G.p)`);ok('Fehu: 1 life lost with mana left',R('G.p.life')==19);
 R(`G.p.mana=0;thEnd(G.p)`);ok('Fehu: nothing with no mana left',R('G.p.life')==19);
@@ -29,11 +31,11 @@ setup();put('ruru','p',1);const ua=put('bsrk','p',1);R(`G.cmb={side:'p',atk:[${u
 setup();put('ansu','p',1);const an=put('hird','p',1);ok('Ansuz: army has Rally',R(`has(${C(an)},'y')`));
 // Othala
 setup();put('othala','p',1);R(`G.p.gy=[mk('hird'),mk('odn')];G.p.odT=G.turn;thEnd(G.p)`);ok('Othala: most expensive returns to hand',R(`G.p.hand.some(x=>x.id=='odn')`));
-setup();put('othala','p',1);R(`G.p.gy=[mk('odn')];thEnd(G.p)`);ok('Othala: nothing if no death this turn',R('G.p.hand.length')==0);
+setup();put('othala','p',1);R(`G.p.gy=[mk('odn')];thEnd(G.p)`);ok('Othala: returns one even with no death this turn (tune 5)',R('G.p.hand.length')==1);
 // Tiwaz
 setup();put('tiwa','p',1);const tf=put('thrl','p',1);const te=put('hird','e',1);put('thrl','e',1);R(`offer(G.p,${C(tf)})`);ok('Tiwaz: offering taps their strongest',R(`${C(te)}.tap&&${C(te)}.frz`));
 // Hagalaz
-setup();put('hagl','p',1);const h1=put('thrl','p',1),h2=put('thrl','e',1);R(`upkeep(G.p,G.e)`);ok('Hagalaz: 1 damage to both armies',R(`${C(h1)}.dmg==1&&${C(h2)}.dmg==1`));
+setup();put('hagl','p',1);const h1=put('thrl','p',1),h2=put('thrl','e',1);R(`upkeep(G.p,G.e)`);ok('Hagalaz: 1 damage to the enemy army only (tune 5)',R(`${C(h1)}.dmg==0&&${C(h2)}.dmg==1`));
 // Rune of Eir
 setup();put('reir','p',1);const r1=put('thrl','p',1);const base=R(`D.thrl[4]`);ok('Rune of Eir: +0/+2',R(`th(${C(r1)})`)==base+2);
 R(`G.p.life-=4;rgSync(G.p)`);ok('Rune of Eir: +0/+3 while Wounded',R(`th(${C(r1)})`)==base+3);
@@ -43,9 +45,12 @@ R(`G.p.life-=5;rgSync(G.p)`);ok('Algiz: only once per turn',R('G.p.life')==12);
 // Raidho
 setup();put('rraid','p',1);const rd=play('hird');ok('Raidho: first army member can attack now',R(`canAtk(${C(rd)})`));
 const rd2=play('hird');ok('Raidho: only the first',!R(`canAtk(${C(rd2)})`));
-// Naudiz
-setup();put('rnaud','p',1);const nu=put('odn');ok('Naudiz: no discount when not Wounded',R(`cost(${C(nu)})`)==4);
-R(`G.p.life-=4;rgSync(G.p)`);ok('Naudiz: 1 less while Wounded',R(`cost(${C(nu)})`)==3);R(`cast(${C(nu)})`);const nu2=put('odn');ok('Naudiz: only the first card',R(`cost(${C(nu2)})`)==4);
+// Naudiz: the first time you are Wounded on your turn, +1 mana (at the start of the turn or mid-turn)
+setup();put('rnaud','p',1);R(`G.p.mana=2;upkeep(G.p,G.e)`);ok('Naudiz: nothing when not Wounded',R('G.p.mana')==2);
+R(`G.p.life-=4;rgSync(G.p)`);ok('Naudiz: +1 mana the moment you become Wounded mid-turn',R('G.p.mana')==3);
+R(`G.p.life-=2;rgSync(G.p)`);ok('Naudiz: only once a turn',R('G.p.mana')==3);
+R(`G.turn++;G.p.mana=2;upkeep(G.p,G.e)`);ok('Naudiz: +1 at the start of a turn you begin Wounded',R('G.p.mana')==3);
+setup();put('rnaud','p',1);R(`G.hfMine=0;G.p.life-=4;rgSync(G.p)`);ok("Naudiz: not on the enemy's turn",R('G.p.ndT')!==R('G.turn'));
 // Kenaz
 setup();put('rkena','p',1);put('fehu','p',1);put('alg','p',1);const kb=put('odn','e',1);put('thrl','e',1);R(`upkeep(G.p,G.e)`);ok('Kenaz: 3 Runes → 3 damage to their strongest',R(`${C(kb)}.dmg`)==3);
 // Gebo
@@ -65,10 +70,11 @@ setup();deck(['fehu','hird','hird','hird']);play('hugi');ok('Huginn: no Rune in 
 setup();deck(['hird','fehu','hird']);play('hugi');ok('Huginn: takes the Rune from the top 3',R(`G.p.hand.some(x=>x.id=='fehu')`)&&R('G.p.deck.length')==2);
 setup();const mu=put('muni','p',1);put('fehu','p',1);put('alg','p',1);ok('Muninn: +2/+2 with 2 Runes',R(`pwr(${C(mu)})`)==4&&R(`th(${C(mu)})`)==5);
 setup();put('fehu','p',1);deck(['hird','hird','hird']);play('hrav');ok('Hrafnagud: draws 1 per Rune',R('G.p.hand.length')==1);
-setup();put('rser','p',1);play('fehu');ok('Rune-Carver: a Rune deals 1',R('G.e.life')==29);
+setup();put('rser','p',1);play('fehu');ok('Rune-Carver: a Rune played deals 1',R('G.e.life')==29);
+setup();put('rser','p',1);deck(['hagl']);play('volv');ok('Rune-Carver: a Rune put into play deals 1 too',R('G.e.life')==29);
 setup();put('bragi','p',1);const bf=put('fehu'),bh=put('hird');ok('Bragi: Runes cost 1 less, others not',R(`cost(${C(bf)})`)==0&&R(`cost(${C(bh)})`)==D_h());
 function D_h(){return R('D.hird[1]')}
-setup();put('ygg','p',1);put('fehu','p',1);put('alg','p',1);const yg=put('thrl','p',1);ok('Yggdrasil: +2/+2 with 2 Runes',R(`pwr(${C(yg)})`)==R('D.thrl[3]')+2);
+setup();put('ygg','p',1);put('fehu','p',1);put('alg','p',1);const yg=put('thrl','p',1);ok('Yggdrasil: +3/+3 with 2 Runes (tune 5)',R(`pwr(${C(yg)})`)==R('D.thrl[3]')+3);
 setup();put('mimr','p',1);deck(['hird','fehu']);R(`upkeep(G.p,G.e)`);ok("Mimir's Well: top Rune to hand",R(`G.p.hand.some(x=>x.id=='fehu')`));
 ok('lcost: no more Rune-Carver discount',R(`(()=>{G.p.bf.push(mk('rser'));return lcost(mk('fehu'))})()`)==2);
 
@@ -86,4 +92,21 @@ setup();R(`G.p.gy=[mk('odn')]`);play('vfea');ok('Feast of Heroes: +3 life',R('G.
 setup();R(`G.p.gy=[mk('hird'),mk('odn')]`);play('swan');ok('Swan-Maiden: priciest back to hand',R(`G.p.hand.some(x=>x.id=='odn')`)&&R(`D.swan[5]`).includes('f'));
 setup();const sg=put('sigur','p',1),sv=put('thrl','e',1);R(`G.cmb={side:'p',atk:[${sg}],blk:{${sg}:${sv}},tg:{}};resolve()`);ok('Sigurd: kills a blocker → +3 life',R('G.p.life')==23);
 ok('Valkyrie 2/3, Standard-Bearer 2/2, Skald 1/3',R(`D.valk[4]==3&&D.stdb[3]==2&&D.stdb[4]==2&&D.skld[4]==3`));
+// tune 5
+setup();deck(['hird','fehu']);play('bragi');ok('Bragi: a Rune into play and a card',R(`G.p.bf.some(x=>x.id=='fehu')`)&&R('G.p.hand.length')==1);
+setup();deck(['hird','hird']);play('ansu');ok('Ansuz: draws a card',R('G.p.hand.length')==1);
+setup();put('mimr','p',1);deck(['fehu','hird']);R(`upkeep(G.p,G.e)`);ok("Mimir's Well: non-Rune drawn for 1 life",R(`G.p.hand.some(x=>x.id=='hird')`)&&R('G.p.life')==19);
+setup();put('rgebo','p',1);deck(['hird','hird']);const gf=put('thrl','p',1);R(`offer(G.p,${C(gf)})`);ok('Gebo: offering does not draw',R('G.p.hand.length')==0);
+setup();put('mhall','p',1);const mh=put('thrl','p',1);ok('Mead-Hall Fury: +1/+0 to everyone',R(`pwr(${C(mh)})`)==R('D.thrl[3]')+1);
+ok('stat buffs: Brynhild 4/5, Herald 4/5, Baldr Resilient, Blood-Drinker Draining',R(`D.brynh[3]==4&&D.brynh[4]==5&&D.odn[3]==4&&D.bald[5].includes('z')&&D.blod[5].includes('d')`));
+// Legendaries round: the 4-mana Legendaries that fell short cost 3
+ok('Legendary costs: Herald, Thor, Freyja, Starkad, Brynhild, Hades, Penthesilea, Achilles, Leonidas, Thermopylae, Ajax, All-Seeing Scribe, Weret-Hekau cost 3',R(`['odn','thor','freyja','star','brynh','hades','pent','achil','leon','thermo','ajax','yall','iweret'].every(x=>D[x][1]==3)`));
+ok('Yggdrasil: no Carve, +1/+1 with no Runes',(()=>{setup();put('ygg','p',1);const y=put('thrl','p',1);return !R('LC.ygg')&&R(`pwr(${C(y)})`)==R('D.thrl[3]')+1})());
+setup();put('othala','p',1);deck(['hird']);R(`upkeep(G.p,G.e)`);ok('Othala: draws at the start of your turn',R('G.p.hand.length')==1);
+setup();R(`G.ch='thoth'`);const dj=put('odn','e',1);R(`G.p.mana=9;FX.dammit(G.p,G.e,${C(dj)});sweep()`);ok('Devouring Jaws: destroys outright, no Spirit left, opponent loses its health',R(`cr(G.e).length`)==0&&R('G.e.life')==25);
+setup();const hz=put('horse','p',1);R(`G.turn++;startP()`);ok('Trojan Horse: soldiers arrive next turn',R(`cr(G.p).length`)>=3);
+setup();const k0=R('G.p.hand.length');deck(['hird']);play('karma');ok('Divine Karma: costs 2 and draws',R('D.karma[1]')==2&&R('G.p.hand.length')==k0+1);
+ok('Divine Intervention costs 1',R('D.dint[1]')==1);
+
+ok('no Carve on Algiz, Raidho, Blot Bowl',R(`!LC.alg&&!LC.rraid&&!LC.blot`));
 console.log(f?f+' FAILED':'all ok');process.exit(f?1:0);

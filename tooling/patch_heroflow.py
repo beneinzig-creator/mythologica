@@ -12,6 +12,9 @@ _oc("if(a.ren&&!free&&s.frN)s.frN=0;a.on=t.u;", "if(a.ren&&!free&&s.frN)s.frN=0;
 # Runes rework: Uruz, Algiz and Yggdrasil no longer give flat stats (their new effects are in the Odin block below)
 _oc("return n+omg(c,'ruru')+omg(c,'ygg')+amP(c)", "return n+amP(c)")
 _oc("const a=omg(c,'alg');if(a)n+=1+a;const y=omg(c,'ygg');if(y)n+=1+y;return n+amH(c)", "return n+amH(c)")
+# Legendaries round (Dec 13): the Book of Thoth no longer costs life; the Trojan Horse opens next turn
+_oc("p.life-=1;log('The Book of Thoth writes on your army; it costs you 1 life.')", "log('The Book of Thoth writes on your army.')")
+_oc("if(isId(c,'horse')&&++c.t>=2)", "if(isId(c,'horse')&&++c.t>=1)")
 _JSHF = r"""
 /* ===== patch_heroflow: Thoth ===== */
 D.tgold=['House of Gold',1,'E',0,0,'','Items you play from your hand can be equipped for free.','🏛️','A'];
@@ -80,7 +83,7 @@ hfDefRune('risa',{n:'Isa, Rune of Ice',c:2,lc:1,r:'U',e:'ᛁ',lore:'Rune of ice'
 /* the Carve cards that are no longer Runes keep Carve; the old tap abilities are gone */
 delete TAPA.reir;delete TAPA.tiwa;delete UPS.ygg;delete UPS.ruru;delete UPS.alg;
 /* support: find, count or pay off Runes */
-const hfSup=(id,o)=>{HX(id,o);RAR[id]=o.r;TAG[id]='H';if('lc' in o){if(o.lc)LC[id]=o.lc;else delete LC[id]}if(o.lore)LORE[id]=o.lore};
+const hfSup=(id,o)=>{HX(id,o);if(o.r)RAR[id]=o.r;TAG[id]='H';if('lc' in o){if(o.lc)LC[id]=o.lc;else delete LC[id]}if(o.lore)LORE[id]=o.lore};
 hfSup('hgod',{c:3,lc:3,r:'R',t:'Carve 3. When it enters, put 2 Runes from your deck into your hand. You can pay Blood price twice per turn.'});ETB.hgod=s=>{hfFetch(s,2)};
 hfSup('scrb',{c:2,a:2,h:3,r:'C',t:'When it enters, put a Rune from your deck into your hand.'});ETB.scrb=s=>{hfFetch(s,1)};
 hfSup('volv',{c:3,a:3,h:4,r:'U',t:'When it enters, put a Rune from your deck into play and deal 2 damage to you.'});ETB.volv=s=>{hfFetch(s,1,1);s.life-=2;log('The Volva sees far: 2 damage.')};
@@ -97,24 +100,26 @@ FOE.reir=Object.assign(FOE.reir||{},{aura:(c,x)=>isC(c)?[0,wnd(sideOf(x))?3:2]:[
 delete TAG.seid;delete TAG.tyr;TAG.blot='B';TAG.skal='V';TAG.fylg='V';
 /* Rune hooks */
 {const _a=amK;amK=function(c,x){try{if(x=='y'&&c&&isC(c)&&hfOwn(sideOf(c),'ansu'))return true;if(x=='h'&&c&&c.rdh===G.turn)return true}catch(e){}return _a.apply(this,arguments)}}
-{const _e=ecx;ecx=function(c){let r=_e.apply(this,arguments);try{const p=G.p;if(p&&p.hand&&p.hand.includes(c)){if(isRune(c)&&hfOwn(p,'bragi'))r-=1;if(hfOwn(p,'rnaud')&&p.c1T!==G.turn&&wnd(p))r-=1}}catch(e){}return r}}
+{const _e=ecx;ecx=function(c){let r=_e.apply(this,arguments);try{const p=G.p;if(p&&p.hand&&p.hand.includes(c)){if(isRune(c)&&hfOwn(p,'bragi'))r-=1}}catch(e){}return r}}
 {const _c=cast;cast=function(c,t){const p=G.p,inH=p&&p.hand.includes(c),first=p&&p.c1T!==G.turn;const r=_c.apply(this,arguments);
  try{if(inH&&!p.hand.includes(c)){p.c1T=G.turn;
-  if(isC(c)&&p.bf.includes(c)&&hfOwn(p,'rraid')&&p.rdT!==G.turn){p.rdT=G.turn;c.rdh=G.turn;c.sick=0;log('Raidho: '+D[c.id][0]+' rides in with Charge.')}
-  if(isRune(c)){const n=hfOwn(p,'rser');if(n){G.e.life-=n;log('The Rune-Carver\'s mark strikes for '+n+'.');chk()}}}}catch(e){}return r}}
+  if(isC(c)&&p.bf.includes(c)&&hfOwn(p,'rraid')&&p.rdT!==G.turn){p.rdT=G.turn;c.rdh=G.turn;c.sick=0;log('Raidho: '+D[c.id][0]+' rides in with Charge.')}}}catch(e){}return r}}
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(isC(c)&&hfOwn(oppOf(s),'risa'))c.tap=1}catch(e){}return r}}
-{const _b=bpHooks;bpHooks=function(p){const r=_b.apply(this,arguments);try{if(hfOwn(p,'rgebo')&&p.gbT!==G.turn){p.gbT=G.turn;draw(p,1);log('Gebo: a gift for a gift. You draw a card.')}}catch(e){}return r}}
+const hfGebo=p=>{if(hfOwn(p,'rgebo')&&p.gbT!==hfTk()){p.gbT=hfTk();draw(p,1);log('Gebo: a gift for a gift. A card is drawn.')}};
+{const _b=bpHooks;bpHooks=function(p){const r=_b.apply(this,arguments);try{hfGebo(p)}catch(e){}return r}}
 {const _o=offer;offer=function(s,c){const r=_o.apply(this,arguments);try{if(isC(c)&&hfOwn(s,'tiwa')&&s.twT!==hfTk()){const T=hfStrong(cr(oppOf(s)).filter(x=>!x.tap));if(T){s.twT=hfTk();T.tap=1;T.frz=1;log('Tiwaz binds '+D[T.id][0]+'.')}}}catch(e){}return r}}
 {const _r=rgSync;rgSync=function(p){try{if(p&&p.rl!=null&&G&&G.turn&&p.life<=p.rl-3&&hfOwn(p,'alg')&&p.algT!==hfTk()){p.algT=hfTk();p.life+=2;log('Algiz shields '+(p===G.p?'you':(p.nm||'the enemy'))+': 2 less life lost.')}}catch(e){}return _r.apply(this,arguments)}}
 {const _u=upkeep;upkeep=function(s,o){const r=_u.apply(this,arguments);try{o=o||oppOf(s);
- const h=hfOwn(s,'hagl');if(h){for(const z of[s,o])cr(z).forEach(c=>{c.dmg+=h});log('Hagalaz: hail strikes every army member for '+h+'.');sweep()}
+ const h=hfOwn(s,'hagl');if(h&&cr(o).length){cr(o).forEach(c=>{c.dmg+=h});log('Hagalaz: hail strikes the enemy army for '+h+'.');sweep()}
+ if(s===G.p){rgSync(s);hfNaud(s,1)}
+ {const n=hfOwn(s,'othala');if(n){draw(s,n);log('Othala: your ancestors send you a card.')}}
  const k=hfOwn(s,'rkena');if(k){const n=Math.min(3,nRunes(s))*k,T=hfStrong(tg(o));if(T&&n){T.dmg+=n;log('Kenaz burns '+D[T.id][0]+' for '+n+'.');sweep()}}
  for(let i=hfOwn(s,'rberk');i>0;i--)if(cr(s).length<=2&&cr(s).length<AM()){enter(s,mk('thrl'));log('Berkano: a Thrall joins the army.')}
- for(let i=hfOwn(s,'mimr');i>0;i--){const c=s.deck[s.deck.length-1];if(c&&isRune(c)&&s.hand.length<10){s.deck.pop();s.hand.push(c);try{flyIn(c,s)}catch(e){}log("Mimir's Well gives up "+D[c.id][0]+'.')}}
+ for(let i=hfOwn(s,'mimr');i>0;i--){const c=s.deck[s.deck.length-1];if(c&&s.hand.length<10){s.deck.pop();s.hand.push(c);try{flyIn(c,s)}catch(e){}if(!isRune(c)){s.life-=1;log("Mimir's Well: wisdom at a price. 1 damage.")}else log("Mimir's Well gives up "+D[c.id][0]+'.')}}
  chk()}catch(e){}return r}}
 {const _t=thEnd;thEnd=function(s){const r=_t.apply(this,arguments);try{
  const f=hfOwn(s,'fehu');if(f&&s.mana>0){s.life-=f;log('Fehu: unspent wealth breeds strife. You lose '+f+' life.')}
- if(hfOwn(s,'othala')&&s.odT===G.turn&&s.hand.length<10){const g=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).sort((a,b)=>D[b.id][1]-D[a.id][1])[0];if(g){s.gy.splice(s.gy.indexOf(g),1);g.sick=1;s.hand.push(g);log('Othala: '+D[g.id][0]+' comes home to your hand.')}}
+ if(hfOwn(s,'othala')&&s.hand.length<10){const g=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).sort((a,b)=>D[b.id][1]-D[a.id][1])[0];if(g){s.gy.splice(s.gy.indexOf(g),1);g.sick=1;s.hand.push(g);log('Othala: '+D[g.id][0]+' comes home to your hand.')}}
  }catch(e){}return r}}
 /* Uruz grows the survivors of combat; Sigurd heals per kill */
 {const _r=resolve;resolve=function(){let F=[];try{const c=G.cmb;if(c){const A=c.side=='p'?G.p:G.e,N=c.side=='p'?G.e:G.p;
@@ -153,6 +158,54 @@ CHARS.odin.play='Life is a resource. Pay Blood price (2 life) for 1 mana once pe
 CHARS.odin.pool=CHARS.odin.pool.filter(x=>x!='rfly'&&x!='vinit');
 /* glossary: a Rune is now a type, not "any card with Carve" */
 try{for(const g of GLX){if(g[1]=='Rune')g[2]='one of Odin\'s Rune modifiers (its type line says Rune). "Runes you control" counts your Runes on the battlefield.';if(g[1]=='Carve')g[2]=g[2].replace(' Rune-Carver reduces Carve by 1.','')}}catch(e){}
+
+/* ===== Tune round 5 (Dec 13 2026): the weakest Odin cards in the round-4 sims, and Legendaries that weren't clearly above average ===== */
+/* Legendaries */
+hfDefRune('othala',{n:'Othala, Rune of Heritage',c:2,r:'L',lore:'Rune of heritage',t:'At the end of your turn, return the most expensive army member in your graveyard to your hand.'});
+hfSup('ygg',{t:'Carve 2. Your army members get +1/+1, plus +1/+1 for each Rune you control (up to +4/+4 in all).',aura:(c,x)=>{if(!isC(c))return[0,0];const k=1+Math.min(3,nRunes(sideOf(x)));return[k,k]}});
+hfSup('bragi',{t:'When it enters, put a Rune from your deck into play and draw a card. Your Runes cost 1 less.'});ETB.bragi=s=>{hfFetch(s,1,1);draw(s,1)};
+HX('brynh',{a:4,h:5});HX('odn',{a:4});HX('thor',{c:4});
+HX('bald',{f:'z'});
+/* weak cards */
+HX('blod',{f:'d'});
+hfDefRune('rnaud',{n:'Naudiz, Rune of Need',c:1,r:'U',e:'ᚾ',lore:'Rune of need',t:'The first time you are Wounded during each of your turns, gain 1 mana (at the start of your turn, or the moment you become Wounded).'});
+const hfNaud=(s,start)=>{try{if(!G||!s||s!==G.p||!G.hfMine||!(start||['main','blockP','dmgP','atkP'].includes(G.phase)))return;const n=hfOwn(s,'rnaud');if(n&&(s.rage||0)>=RAGE_W&&s.ndT!==G.turn){s.ndT=G.turn;s.mana+=n;log('Naudiz: need kindles fire. +'+n+' mana.')}}catch(e){}};
+{const _r=rgSync;rgSync=function(p){const r=_r.apply(this,arguments);hfNaud(p);return r}}
+hfSup('rser',{t:'Each time a Rune enters under your control, deal 1 damage to the opponent.'});
+{const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(isRune(c)){const n=hfOwn(s,'rser');if(n){oppOf(s).life-=n;log('The Rune-Carver\'s mark strikes for '+n+'.')}}}catch(e){}return r}}
+hfDefRune('ansu',{n:'Ansuz, Rune of Speech',c:1,lc:1,r:'C',lore:'Rune of speech',t:'Carve 1. When it enters, draw a card. Your army members have Rally.'});ETB.ansu=s=>draw(s,1);
+hfDefRune('hagl',{n:'Hagalaz, Rune of Hail',c:2,r:'R',lore:'Rune of hail',t:'At the start of your turn, deal 1 damage to each opposing army member.'});
+hfDefRune('mimr',{n:"Mimir's Well",c:1,r:'R',lore:'The well of wisdom',t:'At the start of your turn, put the top card of your deck into your hand. If it isn\'t a Rune, deal 1 damage to you.'});
+hfDefRune('alg',{n:'Algiz, Rune of Protection',c:1,r:'C',lore:'Rune of protection',t:'The first time each turn you would lose 3 or more life at once, you lose 2 less.'});
+hfDefRune('rraid',{n:'Raidho, Rune of the Ride',c:1,r:'C',e:'ᚱ',lore:'Rune of the ride',t:'The first army member you play each turn has Charge.'});
+delete LC.blot;HX('blot',{t:'Your Blood price costs 1 less (never less than 1).'});
+HX('mhall',{t:'Your army members get +1/+0. Those with Bloodlust or Battle-rage get +1/+1 instead.',aura:x=>isC(x)&&!(has(x,'u')||has(x,'i'))?[1,0]:[0,0]});
+HX('bldr',{c:1});
+
+/* ===== Legendaries (Ben, Dec 13 2026: every Legendary should be above average) =====
+   Forced test (one copy added to a starting deck, Act I, ~960 fights each): 3-mana Legendaries beat the average card, almost every
+   4-mana one fell 2-12 points short, since 4 mana is two whole turns on a flat 2 mana a turn. So the 4-mana ones that fell short cost 3,
+   and the cheap ones that fell short get stronger effects. Data: tooling/bal/heroflow/REPORT.md, round 5. */
+/* Odin */
+HX('odn',{c:3});HX('thor',{c:3,a:5,h:4});HX('freyja',{c:3});HX('star',{c:3,a:5,h:5});HX('brynh',{c:3});
+hfSup('ygg',{lc:0,t:'Your army members get +1/+1, plus +1/+1 for each Rune you control (up to +4/+4 in all).'});
+hfDefRune('othala',{n:'Othala, Rune of Heritage',c:2,r:'L',lore:'Rune of heritage',t:'At the start of your turn, draw a card. At the end of your turn, return the most expensive army member in your graveyard to your hand.'});
+/* Odysseus */
+HX('hades',{c:3});HX('pent',{c:3});HX('achil',{c:3});HX('leon',{c:3});HX('thermo',{c:3});HX('ajax',{c:3,a:4,h:8});HX('charon',{c:2,a:2,h:3});
+HX('horse',{t:'At the start of your next turn: make three 2/3 Greek Soldiers, then sacrifice this.'});
+FX.horde=s=>cr(s).forEach(c=>{c.ta+=(has(c,'r')?4:3)+mg()});HX('horde',{t:'Your army members get +3/+0 until end of turn (+4/+0 for Raiders).'});
+/* Thoth */
+HX('yall',{c:3});HX('iweret',{c:3,a:4,h:4});HX('ysenet',{c:2});HX('ytruth',{c:1});
+HX('ithoth',{t:'At the start of your turn, Inscribe a random keyword onto each of your army members.'});
+FX.gweigh=(s,o)=>{for(const x of cr(o)){if(D[x.id][1]>glyphsOn(x)+amOf(x).length)x.dmg=99}log('The hearts are weighed against the feather.')};
+HX('gweigh',{t:'Destroy each opposing army member whose cost is greater than its number of glyphs plus amulets.'});
+FX.iname=(s,o,t)=>{if(t&&typeof t=='object'){thErase(t,s);t.pa-=2;t.pd-=2}draw(s,1)};HX('iname',{t:'Erase target opposing army member. It gets -2/-2 permanently. Draw a card.'});
+/* Devouring Jaws used to Sunder, which handed the opponent a flying Spirit with all the power: Ammit now eats the whole heart */
+FX.dammit=(s,o,t)=>{if(!t||typeof t!='object')return;const h=Math.max(0,th(t)-t.dmg),z=sideOf(t);if(z){destroyIt(z,t);o.life-=h;log('Ammit devours the heart: they lose '+h+' life.')}};
+HX('dammit',{t:'Destroy target opposing army member. The opponent loses life equal to its remaining health.'});
+/* neutral Legendaries (every hero) */
+HX('dint',{c:1});
+HX('karma',{c:2,t:'Leftover mana carries over to your next turn. When it enters, draw a card.'});ETB.karma=s=>draw(s,1);
 
 /* ===== patch_heroflow: Odysseus ===== */
 /* the starting trick never got cast (13%): cheaper, and it replaces itself */

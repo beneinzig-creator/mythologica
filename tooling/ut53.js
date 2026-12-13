@@ -41,7 +41,7 @@ A3();elite('Azazel, the Scapegoat');R("G.e.bf=G.e.bf.filter(x=>!isC(x));var gt=m
 R("var ss=mk('xsword');const p0=pwr(sm);enter(G.e,ss);globalThis.p0=p0");ok('Swordsmith arms the army',R('pwr(sm)')==R('p0')+1);
 A3();elite('Asmodeus');R("G.e.bf=G.e.bf.filter(x=>!isC(x));G.p.bf=[];var g1=mk('xgroom');enter(G.e,g1);enter(G.p,mk('hopl'));enter(G.p,mk('hopl'));const gp=g1.pa;egUp(G.e,G.p);globalThis.gp=gp");ok('Seven Grooms grow on the wedding night',R('g1.pa')==R('gp')+1);
 R("G.p.bf=[];var q1=mk('spear'),q2=mk('spear');enter(G.p,q1);enter(G.p,q2);FX.xfeast(G.e,G.p)");ok('Wedding Feast strikes every pair',R('q1.dmg')==2&&R('q2.dmg')==2);
-R("G.p.bf=[];enter(G.p,mk('charon'));G.p.hand=[mk('spear')];enter(G.e,mk('xdesire'))");ok('Demon of Desire matches costs',R('cost(G.p.hand[0])')==3);
+R("G.p.bf=[];enter(G.p,mk('hades'));G.p.hand=[mk('spear')];enter(G.e,mk('xdesire'))");ok('Demon of Desire matches costs',R('cost(G.p.hand[0])')==3);
 A3();elite('Lilith');R("G.p.bf=[];var nb=mk('spear');enter(G.p,nb);FX.xamulet(G.e,G.p,nb);sweep()");ok('Broken Amulet destroys a newborn',!R("G.p.bf.includes(nb)"));
 // --- generals ---
 A3();boss(0);ok('Lucifer starts with the Bargain',R("G.e.bf.some(x=>x.id=='xbarg')"));R("G.phase='main';G.p.mana=2;G.p.barg=0");R("bt('a3barg')");ok('Bargain: +1 mana and Lucifer gains a Fallen Angel',R('G.p.mana')==3&&R("G.e.bf.filter(x=>x.id=='xfang'&&x.barg).length")==1);

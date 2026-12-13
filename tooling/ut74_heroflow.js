@@ -28,7 +28,7 @@ const t2=put('snake','p',1);R(`cast(mk('dcut'),${card(t2)})`);ok('a Name (from S
 setup('odin');R("G.p.life=30;G.p.max=30;G.p.mana=0");
 const pays=[];for(let i=0;i<4;i++){R("G.p.bp=0;G.p.life=30");R("bloodPrice()");pays.push(30-R('G.p.life'))}
 ok('Blood price is a flat 2: '+pays.join(','),pays.join()=='2,2,2,2');
-ok('curve: Bear-Shirt 2, Wolf-Coat 2, Raven Banner 3, Herald 4, Housecarl 3',R("[D.bsrk[1],D.wulf[1],D.rfly[1],D.odn[1],D.huscl[1]].join()")=='2,2,3,4,3');
+ok('curve: Bear-Shirt 2, Wolf-Coat 2, Raven Banner 3, Herald 3, Housecarl 3',R("[D.bsrk[1],D.wulf[1],D.rfly[1],D.odn[1],D.huscl[1]].join()")=='2,2,3,3,3');
 // Frenzy does not give Bulldoze (Ben: too odd)
 setup('odin');const bz=put('wulf','p',1);const ho=put('hird','p',1);R("G.p.life=30;G.p.max=30;rgSync(G.p)");
 ok('no Bulldoze at Rage 0',!R(`has(${card(bz)},'b')`));
