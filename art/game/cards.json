@@ -2220,7 +2220,7 @@
 "mthief": "tc",
 "mtrump": "wls",
 "mumw": "tc",
-"muni": "oc",
+"muni": "ou",
 "muse": "us",
 "myrsh": "r",
 "nausi": "c",
@@ -2679,7 +2679,15 @@
 "tgold": "tcs",
 "vgate": "ous",
 "push": "us",
-"acol": "c"
+"acol": "c",
+"vout": "oc",
+"swan": "ou",
+"rraid": "ocs",
+"rnaud": "ous",
+"rkena": "ous",
+"rgebo": "ous",
+"rberk": "ocs",
+"risa": "ous"
 },
 "hero": {
 "odin": {
