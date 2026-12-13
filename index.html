@@ -7732,6 +7732,8 @@ function mkWhy(d){const p=G.p;if(G.act<1)return 'You need 1 action point.';if(d.
  if(d.give){const ok=d.k=='legend'?p.recs.filter(mkGood).length:p.recs.length;if(ok<d.give)return d.k=='legend'?'You need 2 Uncommon or better cards to give.':'Not enough cards.';if(p.recs.length-d.give+1<6)return 'Your library is too small.'}return ''}
 const MKT={swap:'Swap',two:'Two for one',blood:'Blood for craft',vital:'Strength for power',legend:'A Legendary price'};
 function mkPrice(d){const a=[];if(d.life)a.push('pay '+d.life+' life');if(d.maxl)a.push((a.length?'':'pay ')+d.maxl+' max life for good');if(d.give)a.push('give up '+d.give+(d.k=='legend'?' Uncommon-or-better':'')+' card'+(d.give>1?'s':'')+' from your deck');const s=a.join(d.k=='legend'?', ':' and ');return s[0].toUpperCase()+s.slice(1)}
+function mkPriceL(d){const a=[];if(d.life)a.push(d.life+' life');if(d.maxl)a.push(d.maxl+' max life, for good');if(d.give)a.push(d.give+(d.k=='legend'?' Uncommon-or-better':'')+' card'+(d.give>1?'s':'')+' from your deck');a.push('1 action point');return a.map(x=>'<div>'+x+'</div>').join('')}
+function mkGetS(d){return d.k=='swap'?'Choose 1 of 3 cards (mostly Common and Uncommon)':d.k=='two'?'Choose 1 of 3 Uncommon or Rare cards':d.k=='blood'?'Upgrade any card except a Legendary':d.k=='vital'?'Choose 1 of 3 Rare cards':'The Legendary <b>'+D[d.leg][0]+'</b>'}
 function mkGet(d){return d.k=='swap'?'Choose 1 of 3 cards (mostly Common and Uncommon)':d.k=='two'?'Choose 1 of 3 Uncommon or Rare cards':d.k=='blood'?'Upgrade any card (not Legendary)':d.k=='vital'?'Choose 1 of 3 Rare cards':'This Legendary card: '+D[d.leg][0]}
 function mkOffers(W){const rest=POOL.filter(x=>!STAPLES.includes(x)&&W[RAR[x]]>0),off=[];
  while(off.length<3&&rest.length){const tot=rest.reduce((n,x)=>n+W[RAR[x]],0);let r=Math.random()*tot,j=rest.length-1;for(let i=0;i<rest.length;i++){r-=W[RAR[rest[i]]];if(r<0){j=i;break}}off.push(rest.splice(j,1)[0])}return off}
@@ -7753,8 +7755,8 @@ function mkBt(b){const nd=mkNode(),M=G.mk,d=M&&mkDeals(nd)[M.i],p=G.p;if(!M||!d)
  if(b.startsWith('mkr')&&M.step=='upg'){const i=+b.slice(3),r=p.recs[i];if(!r||RAR[r.id]=='L')return;const o=sh(upgOpts(r)).slice(0,2);if(!o.length){G.hubMsg='That card has no available upgrade.';return render()}M.rm=i;M.uo=o;G.hubMsg='';return render()}
  if(b.startsWith('mku')&&M.step=='upg'&&M.rm>=0){const o=M.uo[+b.slice(3)];if(o==null)return;const r=p.recs[M.rm],nm=D[r.id][0];mkPay(d);KO[o][1](r);r.k++;return mkDone('The trade is done: '+nm+' is upgraded.')}}
 function renderMktLoc(){const p=G.p,n=G.act,nd=mkNode(),u=nd.used||(nd.used={}),R=mkInfo(),ds=mkDeals(nd);
- const deal=(d,i)=>{const why=u.t?'':mkWhy(d);return `<div class="mkdeal${d.k=='legend'?' leg':''}"><div class="mkk">${MKT[d.k]}</div><div class="mkp"><span>You pay</span>${mkPrice(d)}, plus 1 action point.</div><div class="mkg"><span>You get</span>${mkGet(d)}</div><button class="b" data-b="mkd${i}"${u.t||why?' disabled':''}>${u.t?'Market closed':'Trade'}</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`};
- document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market"><div class="ovt locttl" style="font-size:28px">⚖️ ${R.nm}</div><div class="dsub mkline">${R.line}</div><div class="dsub">⚡ ${n} action point${n==1?'':'s'} · 🏆 ${G.fi}/${FLOORS} · ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="mkdeals">${ds.map(deal).join('')}</div>${ds.some(d=>d.k=='legend')?`<div class="mklegrow"><div class="dsub">The Legendary on offer:</div><div class="mklegc">${card(mk(ds.find(d=>d.k=='legend').leg),'v:0')}</div></div>`:''}<div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Walk away'} (this market closes)</button></div><div class="dsub">${G.hubMsg||(n<1&&!u.t?'You have no action points. Defeat enemies to earn more.':'Pick one deal, or walk away.')}</div></div>`}
+ const deal=(d,i)=>{const why=u.t?'':mkWhy(d);return `<div class="mkdeal${d.k=='legend'?' leg':''}"><div class="mkk">${MKT[d.k]}</div><div class="mkp"><span>You pay</span>${mkPriceL(d)}</div><div class="mkg"><span>You get</span>${mkGetS(d)}</div><button class="b" data-b="mkd${i}"${u.t||why?' disabled':''}>${u.t?'Market closed':'Trade'}</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`};
+ document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market"><div class="ovt locttl mkttl">${R.nm}</div><div class="dsub mkline">${R.line}</div><div class="dsub mkstat">${n} action point${n==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div><div class="mkdeals">${ds.map(deal).join('')}${ds.some(d=>d.k=='legend')?`<div class="mklegrow"><div class="mklegl">On offer</div><div class="mklegc">${card(mk(ds.find(d=>d.k=='legend').leg),'v:0')}</div></div>`:''}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Walk away'} (this market closes)</button></div><div class="dsub">${G.hubMsg||(n<1&&!u.t?'You have no action points. Defeat enemies to earn more.':'Pick one deal, or walk away.')}</div></div>`}
 function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=mkDeals(nd)[M.i];let h='',ttl='',btn='';
  const L=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c));
  if(M.step=='give'){ttl=`Give up ${d.give} card${d.give>1?'s':''}${d.k=='legend'?' (Uncommon or better)':''}`;h=L.map(x=>{const bad=d.k=='legend'&&!mkGood(x.r);return `<div class="rmw mkw${M.gave.includes(x.i)?' on':''}" data-b="mkg${x.i}"${bad?' style="opacity:.35"':''}>${card(x.c,'v:'+x.i)}</div>`}).join('');
@@ -7770,29 +7772,38 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=mkDeals(nd)[M.i];let h='',
 try{const st=document.createElement('style');st.id='pmkt';st.textContent=`
 .loc-market .mkline{max-width:640px;font-style:italic;opacity:.9}
 .mkdeals{display:flex;gap:22px;flex-wrap:nowrap;justify-content:center;max-width:96vw}
-.mkdeal{width:226px;flex:none;box-sizing:border-box;aspect-ratio:2/3;display:flex;flex-direction:column;gap:6px;padding:46px 21px 38px;color:#2b1a0a;text-align:center;font-family:'IM Fell English','Palatino Linotype',Palatino,Georgia,serif;font-size:14px;line-height:1.28;position:relative;
+.mkdeal{width:252px;flex:none;box-sizing:border-box;aspect-ratio:2/3;display:flex;flex-direction:column;padding:54px 26px 42px;color:#24170a;text-align:center;font-family:'IM Fell English','Palatino Linotype',Palatino,Georgia,serif;font-size:17.5px;line-height:1.3;position:relative;
  background:url(art/game/icons/ui_plaque.jpg) center/100% 100% no-repeat;border-radius:6px;box-shadow:0 8px 20px #000a;transition:transform .15s,box-shadow .15s}
 .mkdeal:hover{transform:translateY(-3px);box-shadow:0 12px 26px #000c}
-.mkdeal .mkk{position:absolute;left:18%;right:18%;top:3.2%;height:6%;display:flex;align-items:center;justify-content:center;font-variant:small-caps;font-weight:700;font-size:13.5px;letter-spacing:.05em;color:#f3e2b0;text-shadow:0 1px 1px #000a,0 0 3px #000a;white-space:nowrap}
-.mkdeal span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:#4a300f;font-weight:700;margin-bottom:1px}
-.mkdeal .mkp{color:#6e1d12;font-weight:700;text-shadow:0 0 1px #f3e6c855}
-.mkdeal .mkg{border-top:1px solid #6b4a1f55;padding-top:6px}
+.mkdeal .mkk{position:absolute;left:16%;right:16%;top:3.2%;height:6%;display:flex;align-items:center;justify-content:center;font-variant:small-caps;font-weight:700;font-size:15px;letter-spacing:.05em;color:#f3e2b0;text-shadow:0 1px 1px #000,0 0 4px #000a;white-space:nowrap}
+.mkdeal span{display:block;font-family:var(--fd);font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#5a3b14;font-weight:700;margin-bottom:5px}
+.mkdeal .mkp{margin-top:auto;color:#132038;font-weight:700}
+.mkdeal .mkp div+div{margin-top:2px}
+.mkdeal .mkg{margin-top:16px;padding-top:12px;border-top:1px solid #6b4a1f66}
+.mkdeal .mkg b{font-weight:700}
 .mkdeal .b{margin-top:auto;font-size:14px;padding:6px 10px}
-.mkdeal .mkwhy{font-size:12px;color:#6e1d12;margin-top:-2px}
+.mkdeal .mkwhy{font-size:13px;color:#24170a;font-style:italic;margin-top:4px}
+html:not(.ph) .dft.loc-market{gap:20px}
+.loc-market .mkttl{font-size:50px!important;letter-spacing:.04em;margin:0!important}
+.dft.loc-market .dsub.mkline{font-size:17px;margin:2px 0 0;max-width:720px}
+.dft.loc-market .dsub.mkstat{font-size:16px;letter-spacing:.02em;margin:6px 0 10px}
 .mkdeal.leg{background-image:url(art/game/icons/ui_plaque_gold.jpg);box-shadow:0 0 18px #e8b92355,0 8px 20px #000a}
 .mkdeal.leg:hover{box-shadow:0 0 24px #e8b92377,0 12px 26px #000c}
-.mklegrow{display:flex;align-items:center;gap:12px;justify-content:center}
-.mklegc{zoom:1.05}
+.mklegrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:none}
+.mklegl{font-family:var(--fd);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f3e2b0;text-shadow:0 1px 3px #000}
+.mklegc{zoom:1.15}
 html[data-realm="ody"][data-hero] .dft.loc-market{--locbg:url(art/game/icons/ui_market.jpg)}
 .mkw{cursor:pointer;border-radius:10px}
 .mkw.on{outline:4px solid #e0b04a;outline-offset:3px;box-shadow:0 0 18px #e0b04a}
 html.ph .mkdeals{gap:10px;flex-wrap:nowrap;max-width:none}
-html.ph .mkdeal{width:auto;height:54vh;font-size:10.5px;line-height:1.18;gap:3px;padding:30px 14px 24px}
-html.ph .mkdeal .mkk{font-size:10px}
-html.ph .mkdeal span{font-size:8px}
+html.ph .mkdeal{width:auto;height:56vh;font-size:11.5px;line-height:1.2;padding:30px 15px 22px}
+html.ph .mkdeal .mkk{font-size:10.5px}
+html.ph .mkdeal span{font-size:7.5px;margin-bottom:2px}
+html.ph .mkdeal .mkg{margin-top:6px;padding-top:5px}
 html.ph .mkdeal .b{font-size:11px;padding:3px 6px}
 html.ph .mkdeal .mkwhy{font-size:9.5px}
-html.ph .loc-market .locttl{font-size:20px!important}
+html.ph .loc-market .mkttl{font-size:26px!important}
+html.ph .dft.loc-market .dsub.mkstat{font-size:11px;margin:2px 0 4px}
 html.ph .loc-market .hub .b{font-size:12px;padding:4px 10px}
 html.ph .loc-market .locttl{margin:0!important}
 html.ph .loc-market .mkline{display:none}
