@@ -762,7 +762,7 @@ setTimeout(()=>{if(!fin&&(!wrap||!wrap.isConnected))land()},d+DUR+2500);setTimeo
 const srcOf=()=>document.querySelector(mine?'.decks .pile.mine[data-z="lib"]':'.decks .pile:nth-child(2)');
 requestAnimationFrame(()=>{try{const src=srcOf(),dst0=dstOf();if(!src||!dst0)return land();
 wrap=document.createElement('div');wrap.style.cssText='position:fixed;left:0;top:0;z-index:300;pointer-events:none;transform-origin:50% 50%;visibility:hidden;will-change:transform';
-const inr=document.createElement('div');inr.className=mine?'hand':'eHand';inr.style.cssText='position:static;inset:auto;margin:0;padding:0;width:max-content;height:auto;max-width:none;display:block;overflow:visible;transform:none;translate:none;scale:none';
+const inr=document.createElement('div');inr.className=mine?'hand':'eHand';inr.style.cssText='position:static;inset:auto;margin:0;padding:0;width:max-content;height:auto;max-width:none;display:block;overflow:visible;transform:none;translate:none;scale:none';if(!mine)try{const eh=dst0.closest('.eHand'),eb=eh&&eh.style.getPropertyValue('--eb');if(eb)inr.style.setProperty('--eb',eb)}catch(e){}
 const cl=dst0.cloneNode(true);cl.removeAttribute('data-z');cl.removeAttribute('data-cu');cl.style.visibility='inherit';cl.style.margin='0';cl.style.transition='none';cl.style.translate='none';inr.appendChild(cl);wrap.appendChild(inr);document.body.appendChild(wrap);
 const r0=wrap.getBoundingClientRect(),w0=r0.width||1,h0=r0.height||1,rot0=mine?-8:8;let a=src.getBoundingClientRect();
 let bx=null,by=0,s1=1,el=-d,last=null;
