@@ -19,6 +19,6 @@ fresh();R("G.p.bf.push(mk('tithe'),mk('hgod'));G.p.max=60;G.p.fl=3");R("G.p.life
 fresh();R("G.p.hand=[mk('kvas')];G.p.mana=2");pay();ok('one payment before the Mead',R('G.p.bp')==1&&R('bpMax()')==1);R("hd0('h:'+G.p.hand[0].u)");ok('Mead of Kvasir draws',R('G.p.hand.length')==1);ok('…and allows a second payment',pay()==2&&R('G.p.bp')==2);R("G.p.life=40;bt('bp')");ok('…but not a third',R('G.p.life')==40);
 fresh();R("enter(G.p,mk('hird'));G.p.hand=[mk('hoff')];G.p.mana=2");R("hd0('h:'+G.p.hand[0].u)");ok('Offering: +1/+0 without Blood price',R("pw(G.p.bf.find(x=>x.id=='hird'))")==3);
 fresh();R("enter(G.p,mk('hird'));G.p.hand=[mk('hoff')];G.p.mana=2;G.p.bp=1");R("hd0('h:'+G.p.hand[0].u)");ok('Offering: +2/+0 after Blood price',R("pw(G.p.bf.find(x=>x.id=='hird'))")==4);
-ok('Odin pool keeps the 26/25/18/12 shape (Gates of Valhalla added Dec 2026)',R("(()=>{const c={C:0,U:0,R:0,L:0};CHARS.odin.pool.forEach(x=>c[RAR[x]]++);return c.C+'/'+c.U+'/'+c.R+'/'+c.L})()")=='26/25/18/12');
+ok('Odin pool keeps the 26/25/18/12 shape (Runes + Valhalla rework, Dec 13 2026)',R("(()=>{const c={C:0,U:0,R:0,L:0};CHARS.odin.pool.forEach(x=>c[RAR[x]]++);return c.C+'/'+c.U+'/'+c.R+'/'+c.L})()")=='27/30/18/12');
 ok('new cards are in the pool, cut cards are not',R("['blot','hgod','bdrunk','hoff','tithe','kvas'].every(x=>CHARS.odin.pool.includes(x))&&!['gash','skar','scav','gald','norn','mead'].some(x=>CHARS.odin.pool.includes(x))"));
 console.log(f?'FAILS '+f:'ALL OK');

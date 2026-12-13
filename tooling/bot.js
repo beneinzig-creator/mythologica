@@ -132,6 +132,7 @@ Object.assign(RATE,{tbull:7,mino:7,sphinx:7,eagle:8});
 
 /* ===== Odin bot ===== */
 Object.assign(RATE,{roar:5,hguard:7,scrb:6,odn:9,mead:5,sprm:6,gash:4,hamr:7,lstd:6,scav:5,stdb:5,slst:6,gunn:8,bald:9,ansu:5,volv:6,hagl:6,ulf:5,bsrk:6,fjrd:5,skar:6,wulf:6,gslay:6,egil:7,blod:7,skul:7,ulfk:8,star:9,bldr:5,howl:4,rage:6,mhall:7,rend:7,thegn:5,shmd:5,einw:5,skld:6,valk:7,eir:6,huscl:6,jarl:7,brynh:9,sigur:8,ghall:6,vfea:7,host:7,ofr:5,vmar:4,hugi:6,muni:5,skal:5,rser:4,fylg:6,hrav:7,ruru:6,alg:5,fehu:6,reir:4,mimr:7,rfly:5,gald:3,seid:6,ygg:8,norn:7,tiwa:6,slei:8,mjol:8,thor:9,loki:3,tyr:7,idun:5,hela:6,vlnd:5,hird:5,thrl:5,gung:6,oath:5});
+Object.assign(RATE,{rraid:5,rnaud:5,rkena:6,rgebo:5,rberk:5,risa:7,vout:6,swan:7,hugi:6,muni:6,hrav:8,scrb:6,volv:6,hgod:7,mimr:5,reir:5,tiwa:5});
 function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
  if(lcost(c)>0&&p.life<=lcost(c)+4)return null;
  const kill=n=>E.filter(x=>th(x)-x.dmg<=n&&!has(x,'w')).sort((a,b)=>val(b)-val(a))[0];
@@ -143,12 +144,18 @@ function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
   const n=(f)=>M.filter(f).length;
   if(id=='ghall')return M.length>=2?{}:null;
   if(id=='mhall')return n(x=>has(x,'u')||has(x,'i'))>=2?{}:null;
-  if(id=='ruru'||id=='alg'||id=='ygg')return M.length>=2&&p.life>8?{}:null;
-  if(id=='fehu'||id=='mimr')return p.life>9?{}:null;
-  if(id=='reir')return p.life*2<=p.max+2?{}:null;
+  /* Runes rework (Dec 13 2026) */
+  if(id=='ruru')return M.length>=2&&p.life>8?{}:null;
+  if(id=='ygg')return M.length>=2&&(typeof nRunes=='function'?nRunes(p):1)>=1?{}:null;
+  if(id=='alg')return p.life>6?{}:null;
+  if(id=='fehu')return p.life>9?{}:null;
+  if(id=='reir')return M.length>=2?{}:null;
+  if(id=='hagl')return cr(G.e).filter(x=>th(x)-x.dmg<=2).length>M.filter(x=>th(x)-x.dmg<=1).length?{}:null;
+  if(id=='rberk')return M.length<=2?{}:null;
+  if(id=='tiwa')return M.length>=2?{}:null;
   if(id=='rfly')return n(x=>has(x,'f'))>=2?{}:null;
   if(id=='idun')return M.length>=2?{}:null;
-  if(id=='ansu')return p.hand.length<=3&&p.life>6?{}:null;
+  if(id=='ansu')return M.length>=2?{}:null;
   return {}}
  switch(id){
  case'slst':{const n=Math.max(2,Math.min(6,p.fl||0));const x=kill(n);return x&&val(x)>=4?{t:'e:'+x.u}:null}

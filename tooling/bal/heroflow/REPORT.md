@@ -114,6 +114,32 @@ Options, roughly smallest to biggest:
 - Combat tricks are rarely cast by the bot (it only casts them inside combat when they swing a trade). That's partly a bot limit, so I didn't redesign the tricks.
 - New cards need art: House of Gold, Gates of Valhalla, Shield-Push, Temple Acolyte. Captions are in `art/game/cards.json`.
 
+## Round 4 (Dec 13): healing rule, Runes and Valhalla
+Built from RUNES.md (with Ben's picks) and VALHALLA.md.
+- **Healing never lowers Rage.** It only drops by 3 at the end of your turn. Every "(this doesn't lower your Rage)" note is gone.
+- **Runes:** 14 "Rune of ..." modifiers and 10 support cards. Raven Banner and Valhalla Initiate are cut. Seidr Hex and Tyr are now neutral, Blót Bowl is a Berserker card, and Skaldic Bard and Fylgja are Valhalla cards. A Rune is now a type, not "any card with Carve".
+- **Valhalla:** every card now heals from deaths, brings the dead back, or flies. New: Valkyrie Outrider (C, 2-mana 2/2 flier) and Swan-Maiden (U, 3-mana 2/3 flier).
+- **Implementation notes:**
+  - Tiwaz and Kenaz hit "the strongest" opposing army member, so there's no extra targeting step.
+  - Isa reads "Opposing army members enter tapped", which includes created tokens.
+  - Mimir's Well leaves a non-Rune on top of your deck.
+
+Odin, 6 runs × 20 fights, BOT=2:
+
+| | Cards/turn | Face dmg/turn | No-attack with board | Wounded at turn start | Act I win (regular) | Act II win | Turns (Act I) |
+|---|---|---|---|---|---|---|---|
+| N3 (round 2) | 1.21 | 1.05 | 52% | 21% | 53% (45%) | 59% | 8.4 |
+| **N4** | **1.24** | **1.19** | **46%** | **31%** | **61% (55%)** | **66%** | **7.7** |
+
+- **Flow:** better on every measure. Odin attacks more and deals about 13% more face damage a turn, and fights are shorter.
+- **Valhalla:** nearly every card is at or above average. The best are Feast of Heroes, Sleipnir, Thegn, Valkyrie, Skaldic Bard and Shield-Maiden.
+- **Runes:** better than before but still a little below average.
+  - Weakest: Naudiz, Othala, Rune-Carver, Ansuz, Hagalaz and Mimir's Well (small samples, 80–190 fights each).
+  - Above average: Berkano, Kenaz, Rune of Eir and Muninn.
+  - Isa and Fehu are about even.
+- **Berserkers:** average. The weak cards are Blood-Drinker and Mead-Hall Fury. Combat tricks are still rarely cast (Berserkergang 17%, Hanged Man's Offering 36%), which is partly the sim bot.
+- **Tests:** `ut75_runes.js` (new, 53 checks). `ut48`, `ut52` and `ut70` were updated for the new cards.
+
 ## Reproduce
 - Sims:
   - `scratchpad/fr/flow/run2.py <build> <tag> odin:6,ody:6` runs `bal/audit_2026-11/audit.js` with BOT=2, STOPACT=2 and the flow trace in `flow/patch.js`.

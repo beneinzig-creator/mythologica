@@ -29,14 +29,7 @@ put('closer');castId('closer');ok('Close Ranks: Phalanx to defense form, +1/+1',
 setup('odin');R(`G.p.gy=[mk('thegn'),mk('sigur'),mk('bald'),mk('hird')]`);put('freyja');castId('freyja');
 ok('Freyja: two priciest return to hand',R(`G.p.hand.map(x=>x.id).sort().join(',')`)=='bald,sigur'&&R('G.p.gy.length')==2);
 
-// Bragi draws per Rune and reduces Carve
-setup('odin');R(`['alg','ruru'].forEach(id=>{const c=mk(id);G.p.bf.push(c)})`);const d0=R('G.p.deck.length');put('bragi');castId('bragi');
-ok('Bragi: draws 2 for 2 Runes',R('d0=G.p.deck.length')==d0-2||R('G.p.hand.length')==2);
-ok('Bragi: Carve cost reduced',R(`lcost(mk('othala'))`)==1);
-
-// Othala: draw and +1 life at upkeep
-setup('odin');R(`G.p.bf.push(mk('othala'));G.p.life=10`);const hd0=R('G.p.hand.length');R('upkeep(G.p,G.e)');
-ok('Othala: draws a card and gains 1 life',R('G.p.hand.length')==hd0+1&&R('G.p.life')==11);
+// Bragi and Othala were reworked with the Runes (Dec 13 2026): see ut75_runes.js
 
 // Valhalla Initiate death trigger
 setup('odin');R(`G.e.bf.push(mk('pup'))`);put('vinit');castId('vinit');R(`(()=>{const c=G.p.bf.find(x=>x.id=='vinit');c.dmg=99;sweep()})()`);

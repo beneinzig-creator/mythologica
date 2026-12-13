@@ -91,7 +91,7 @@ _b3("/* ===== v103 balance pass ===== */", NEW + "\n/* ===== v103 balance pass =
 _b3("function chk(){instCap();", "function chk(){instCap();dintChk();")
 _b3("if(c.id=='hamr'&&wnd(s))n+=2;\n return n+omg(c,'ruru')", "if(c.id=='hamr'&&wnd(s))n+=2;if(c.id=='bodvar'&&wnd(s))n+=3;\n return n+omg(c,'ruru')")
 _b3("if(c.id=='hamr'&&wnd(s))n+=2;\n const a=omg(c,'alg')", "if(c.id=='hamr'&&wnd(s))n+=2;if(c.id=='bodvar'&&wnd(s))n+=3;\n const a=omg(c,'alg')")
-_b3("G.p.bf.some(x=>x.id=='rser'))?1:0)):0};", "G.p.bf.some(x=>x.id=='rser'||x.id=='bragi'))?1:0)):0};")
-_b3(" if(n('ygg')){", " if(n('othala')){draw(s,n('othala'));s.life=Math.min(s.max,s.life+n('othala'));log('Othala: a card and 1 life from your ancestors.')}\n if(n('ygg')){")
+# (removed in the Runes rework, Dec 2026: patch_heroflow.py)
+# (removed in the Runes rework, Dec 2026: patch_heroflow.py)
 _b3("for(let i=0;i<Math.min(2,room);i++)enter(p,mk('sold'));log(room<2?'The Trojan Horse opens, but the army is full ('+room+' Soldier'+(room==1?'':'s')+').':'The Trojan Horse opens: two Soldiers!')",
     "for(let i=0;i<Math.min(3,room);i++)enter(p,mk('sold'));log(room<3?'The Trojan Horse opens, but the army is nearly full ('+room+' Soldier'+(room==1?'':'s')+').':'The Trojan Horse opens: three Soldiers!')")
