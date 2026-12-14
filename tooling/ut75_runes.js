@@ -118,4 +118,11 @@ ok('new draws are written on the cards',R(`/Draw a card/.test(D.horde[6])&&/draw
 for(const [id,n] of [['thermo',2],['othala',1],['dbook',2],['horde',1],['yall',1]]){setup();deck(['hird','hird','hird','hird']);const h0=R('G.p.hand.length');play(id);ok(`${id} draws ${n} on play`,R('G.p.hand.length')==h0+n)}
 ok('round 9 stats: Bödvar Resilient, All-Seeing Scribe 2-mana 4/5',R(`D.bodvar[5].includes('z')&&D.yall[1]==2&&D.yall[3]==4&&D.yall[4]==5`));
 setup();{const a0=R('cr(G.p).length');play('thermo');ok('Thermopylae: two Greek Soldiers join your army',R(`cr(G.p).filter(x=>x.id=='sold').length`)==2&&R('cr(G.p).length')==a0+2)}
+/* card proposals (report Recommendations) */
+ok('proposal costs: Sack 2, Bastion 1, Isa 1, Mead-Hall Fury 1',R(`D.sack[1]==2&&D.bastion[1]==1&&D.risa[1]==1&&D.mhall[1]==1`));
+ok('Carve: none on Isa or Ansuz, 1 on Hanged God',R(`!LC.risa&&!LC.ansu&&LC.hgod==1&&/^Carve 1\./.test(D.hgod[6])&&!/Carve/.test(D.risa[6]+D.ansu[6])`));
+for(const id of ['ares','banner']){setup();R(`G.ch='odysseus'`);play(id);ok(id+': a Camp Follower joins your hand',R(`G.p.hand.some(x=>x.id=='camp')`))}
+setup();{const ph=R(`Object.keys(D).find(k=>D[k][2]=='C'&&(D[k][5]||'').includes('p')&&!/[^p]/.test(D[k][5]))`);const u=put(ph,'p',1);const h0=R(`th(${C(u)})`);put('shield','p',1);ok('Shield of Achilles: Phalanx get +0/+1 ('+ph+')',R(`th(${C(u)})`)==h0+1);}
+setup();deck(['hird','hird']);{const t=put('thrl','e',1);const h0=R('G.p.hand.length');R(`FX.tsun(G.p,G.e,${C(t)})`);ok('Sunder the Soul draws a card',R('G.p.hand.length')==h0+1&&/Draw a card\.$/.test(R('D.tsun[6]')));}
+
 console.log(f?f+' FAILED':'all ok');process.exit(f?1:0);
