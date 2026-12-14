@@ -2500,7 +2500,7 @@
     ]
    },
    "plan_summary": "D minor, 6/8 140 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Dm | Bb | Gm | A -> Dm | Bb | Gm A7 | Dm",
-   "note": "Dec 13 2026: the shipped file is NOT this plan's output. Ben preferred the Dec 13 v3 take (nyckelharpa/kulning/guitar plan); it was split with Demucs htdemucs_6s, the 'other' stem (nyckelharpa 'bagpipe') faded out after 0:08, guitar +4 dB, cut at the A-D cadence at 1:29. Do not regenerate."
+   "note": "Dec 13 2026: shipped file is a stem remix of Ben's preferred v3 take (Demucs htdemucs_6s), not this plan's output. 'other' stem kept as-is to 0:20 (pure flute-like lead), then low-passed at ~1.5 kHz to strip the buzzy nyckelharpa harmonics and raised as the lead; guitar full for the opening hit, then -7 dB as a secondary layer; drums -2 dB; Fenrir's own wolf howls (foe/fenrir/rule-1/2) at 0:33 and 1:04; cut at the A-D cadence at 1:29. Do not regenerate."
   },
   {
    "path": "foe/jotnar/idle",
