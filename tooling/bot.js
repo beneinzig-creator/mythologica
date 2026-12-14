@@ -332,15 +332,28 @@ Object.assign(WKP,{wbreath:7,waugury:4.5});
 
 /* ===== market bot (patch_market): a greedy but sensible trader, used by the sims ===== */
 function botMkVal(id){return RATE[id]==null?5:RATE[id]}
-function botMkPick(d){const p=G.p,ix=p.recs.map((r,i)=>i).filter(i=>d.k!='legend'||mkGood(p.recs[i])).sort((a,b)=>recVal(p.recs[a])-recVal(p.recs[b]));return ix.slice(0,d.give)}
-function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),weak=p.recs.map(r=>recVal(r)).sort((a,b)=>a-b);
- let want=d=>d.k=='legend'?p.max-d.maxl>=14:d.k=='vital'?p.max-d.maxl>=16:d.k=='two'?p.recs.length>=12&&weak[1]<=4:d.k=='swap'?weak[0]<=4.5:d.k=='blood'?p.life-d.life>=Math.min(14,p.max-2):false;
- if(typeof BOTMK!='undefined'){const w0=want;want=d=>d.k==BOTMK&&w0(d)}
- const order=['legend','vital','two','swap','blood'],d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k))[0];
- if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));if(G.phase!='mkt')return bt('hdone');
- if(G.mk.step=='give'){botMkPick(d).forEach(i=>bt('mkg'+i));bt('mkc')}
- if(G.phase=='mkt'&&G.mk.step=='pick'){const j=G.mk.off.map((id,j)=>j).sort((a,b)=>botMkVal(G.mk.off[b])-botMkVal(G.mk.off[a]))[0];bt('mkp'+j)}
- if(G.phase=='mkt'&&G.mk.step=='upg'){const idx=p.recs.map((r,i)=>i).sort((a,b)=>recVal(p.recs[b])-recVal(p.recs[a]));for(const i of idx){if(RAR[p.recs[i].id]=='L')continue;bt('mkr'+i);if(G.mk&&G.mk.rm>=0){const c=mk(p.recs[i].id,p.recs[i]),o=koBest(c,G.mk.uo);bt('mku'+G.mk.uo.indexOf(o));break}}}
+function botRv(r){return botMkVal(r.id)+r.k}
+function botMkPick(d){const p=G.p;return p.recs.map((r,i)=>i).filter(i=>mkOkGive(d,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,d.give)}
+// The bot takes a deal when it looks worth it, preferring the ones higher in MKORD. BOTMK limits it to one deal (sims).
+const MKORD=['legend','eye','vital','tyrian','credit','tradeup','bulk','stall','two','smith','trojan','swap','shell','crate','mirror','blood','heart','clean','restore','sell','hands'];
+function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),wk=p.recs.map(botRv).sort((a,b)=>a-b),safe=x=>p.life-x>=Math.min(14,p.max-2);
+ const nC=p.recs.filter(r=>RAR[r.id]=='C').length,minR=Math.min(99,...p.recs.filter(r=>RAR[r.id]=='R').map(botRv)),bestCU=Math.max(0,...p.recs.filter(r=>['C','U'].includes(RAR[r.id])).map(botRv));
+ let want=d=>({legend:p.max-d.maxl>=14,eye:p.max-d.maxl>=16,vital:p.max-d.maxl>=16,tyrian:p.max-d.maxl>=16,credit:true,tradeup:minR<=5.5,bulk:nC>=3&&p.recs.length>=10,stall:safe(d.life),
+  two:p.recs.length>=12&&wk[1]<=4,smith:wk[0]<=4.5&&p.recs.length>=8,trojan:nC>=1,swap:wk[0]<=4.5,shell:wk[0]<=4.5,crate:wk[0]<=4.5,mirror:safe(d.life)&&bestCU>=6,
+  blood:safe(d.life),heart:p.life*2>=p.max||safe(d.heart),clean:safe(d.life)&&p.recs.length>=10&&wk[1]<=4,restore:G.act>=3,sell:p.life<=p.max-8&&p.recs.length>=9&&wk[0]<=4.5,hands:p.recs.length>=12&&wk[1]<=3.5})[d.k];
+ if(typeof BOTMK!='undefined'){const w0=want;want=d=>d.k==BOTMK&&(typeof BOTALW!='undefined'||w0(d))}
+ const d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>MKORD.indexOf(a.k)-MKORD.indexOf(b.k))[0];
+ if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));
+ for(let g=0;g<8&&G.phase=='mkt'&&G.mk;g++){const M=G.mk,st=M.step+(M.rm>=0?'o':'');
+  if(M.step=='give'){botMkPick(d).forEach(i=>bt('mkg'+i));bt('mkc')}
+  else if(M.step=='pick'){const j=M.off.map((id,j)=>j).sort((a,b)=>botMkVal(M.off[b])-botMkVal(M.off[a]))[0];bt('mkp'+j)}
+  else if(M.step=='upg'){if(M.rm>=0){const r=p.recs[M.rm],c=mk(r.id,r),o=koBest(c,M.uo);bt('mku'+M.uo.indexOf(o))}
+   else{const idx=p.recs.map((r,i)=>i).filter(i=>mkUpgable(p.recs[i])&&!(M.done||[]).includes(i)).sort((a,b)=>botMkVal(p.recs[b].id)-botMkVal(p.recs[a].id));for(const i of idx){bt('mkr'+i);if(G.mk&&G.mk.rm>=0)break}}}
+  else if(M.step=='dup'){const i=p.recs.map((r,i)=>i).filter(i=>['C','U'].includes(RAR[p.recs[i].id])).sort((a,b)=>botRv(p.recs[b])-botRv(p.recs[a]))[0];bt('mkx'+i)}
+  else if(M.step=='rem'){const mx=Math.min(d.n,p.recs.length-6);p.recs.map((r,i)=>i).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,mx).forEach(i=>{if(botRv(p.recs[i])<=4.5||!M.sel.length)bt('mkx'+i)});bt('mkc')}
+  else if(M.step=='shell')bt('mks'+(Math.random()*3|0));
+  else if(M.step=='show')bt('mkok');
+  if(G.mk&&G.mk.step+(G.mk.rm>=0?'o':'')==st&&G.mk.step!='upg')break}
  if(G.phase=='mkt'){G.mk=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
 {const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];if(nd&&nd.t=='market')return botMarket();return _bl.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(n.t=='market')return !n.done&&G.act>=1&&typeof MKTN!='undefined'&&MKTN?9:0;return _bs.apply(this,arguments)}}
