@@ -8066,13 +8066,27 @@ HX('dbook',{t:'When it enters, draw 2 cards. Whenever you Sunder an army member,
 HX('yall',{c:2,a:4,h:5});
 HX('thermo',{t:'Your Phalanx army members get +2/+2. In defense form they get +2/+2 more and have Resilient. When it enters, two Greek Soldiers (2/3) join your army and you draw 2 cards.',
  etb:s=>{draw(s,1);const room=Math.max(0,AM()-cr(s).length);for(let i=0;i<Math.min(2,room);i++)enter(s,mk('sold'));log('The Spartans hold the pass: Greek Soldiers join your army.')}});
+/* ===== Card proposals (Ben OK'd Dec 13; card performance report, section Recommendations): cards that added nothing to the board ===== */
+/* Odysseus: Raider gear brings a body */
+{const e0=FOE.ares&&FOE.ares.etb;HX('ares',{t:'Your Raiders have Bulldoze. When it enters, a Camp Follower joins your hand.',etb:(s,o)=>{if(e0)e0(s,o);hxCamp(s,'The Spear of Ares draws a follower')}});}
+{const e0=FOE.banner&&FOE.banner.etb;HX('banner',{t:'Your Raiders get +1 power. When it enters, a Camp Follower joins your hand.',etb:(s,o)=>{if(e0)e0(s,o);hxCamp(s,'The Banner of the Argives draws a follower')}});}
+HX('sack',{c:2});
+HX('shield',{t:'Your Phalanx army members get +0/+1 and have Resilient.',aura:(c,x)=>isC(c)&&has(c,'p')?[0,1]:[0,0]});
+/* Odin: Runes that only taxed you */
+hfSup('risa',{c:1,lc:0,t:'Opposing army members enter tapped.'});
+hfSup('hgod',{lc:1,t:'Carve 1. When it enters, put 2 Runes from your deck into your hand. You can pay Blood price twice per turn.'});
+hfSup('ansu',{lc:0,t:'When it enters, draw a card. Your army members have Rally.'});
+HX('mhall',{c:1});
+/* Thoth: the starting removal handed the foe two bodies and nothing back */
+{const f0=FX.tsun;FX.tsun=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
+HX('tsun',{t:"Sunder target army member: its Spirit gets all its power and its Body all its health, and its Name goes to its owner's items. Draw a card."});
 
 /* ===== patch_heroflow: Odysseus ===== */
 /* the starting trick never got cast (13%): cheaper, and it replaces itself */
 {const f0=FX.aegis;FX.aegis=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
 HX('aegis',{c:1,t:'Target army member gets +2/+2 until end of turn. Draw a card.'});
 /* a cheaper curve */
-HX('drill',{c:1});HX('closer',{c:1});HX('bastion',{c:2});HX('testudo',{c:1});HX('rally',{c:1});
+HX('drill',{c:1});HX('closer',{c:1});HX('bastion',{c:1});HX('testudo',{c:1});HX('rally',{c:1});
 HX('muse',{c:1});HX('games',{c:1});
 HX('veteran',{c:2});HX('pikeman',{c:2});HX('reaver',{c:2});HX('sapper',{c:2});HX('plunder',{c:2});HX('pegasus',{c:2});HX('nike',{c:2});
 /* iteration 2: cheap bodies for the offering engine and the Phalanx (1 mana, a little less health) */

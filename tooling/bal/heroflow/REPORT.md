@@ -168,6 +168,24 @@ Full per-card write-up (every card for Odin, Odysseus and Thoth): https://claude
 - **Odin flow (N6 vs N4):** cards/turn 1.18 (was 1.24), face damage/turn 1.28 (was 1.19), no attack with a board 46% (unchanged), Act I win 59%.
 - **Reproduce:** `bal/audit_2026-11/forced.py <build> <outdir> 6 32 "odin:-,odin:thor,..." --env "BOT=2;RATE2FILE=rate2_hf.json" --tag F6 -j 12`.
 
+## Round 10 (Dec 13): card proposals and bot fixes
+Built from the performance report's recommendations, with Ben's OK. Full results are in the same doc.
+- **Cards:**
+  - Spear of Ares and Banner of the Argives bring a Camp Follower.
+  - Shield of Achilles adds +0/+1. Sack costs 2 and Bastion costs 1.
+  - Isa costs 1 with no Carve, Ansuz has no Carve, and the Hanged God is Carve 1.
+  - Mead-Hall Fury costs 1. Sunder the Soul draws a card.
+- **Bot (`bot.js`):**
+  - `spareTricks()` plays pump tricks with spare mana when they win a fight or add face damage, and when defending.
+  - It now casts Shield-Push, Weighing of the Heart (the old plan counted its own army, which the card no longer hits) and Names of the Dead (one graveyard target is enough).
+  - It pays Blood price for payoffs down to 10 life, and holds attacks when Aspis Wall pays more.
+  - It waits for three or more Raiders, or lethal, before casting Sack.
+- **Result (F10, about 3,800 Act I fights per hero, no forced card):**
+  - Baseline win rate: Odysseus 52% to 62%, Odin 61% to 64%, Thoth 49% to 53%.
+  - Tricks are cast about twice as often, and Shield-Push went from 0% to 41%.
+  - Banner, Spear of Ares and Bastion are now average.
+  - Still weak: Shield of Achilles, the Hanged God, Tithe of the Slain, Blót Bowl, Aspis Wall and Sunder the Soul.
+
 ## Reproduce
 - Sims:
   - `scratchpad/fr/flow/run2.py <build> <tag> odin:6,ody:6` runs `bal/audit_2026-11/audit.js` with BOT=2, STOPACT=2 and the flow trace in `flow/patch.js`.

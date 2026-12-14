@@ -388,3 +388,5 @@ function spareTricks(){const p=G.p;
   const pay=cr(p).filter(c=>has(c,'p')&&c.def).length*m;const pl=attackPlan(p,G.e);const S=pl&&pl.S||[];
   const exp=S.reduce((n,a)=>n+pwr(a),0)-cr(G.e).filter(b=>!b.tap).reduce((n,b)=>n+Math.min(pwr(b),3),0);
   if(pay>=2&&pay>=exp&&G.e.life>S.reduce((n,a)=>n+pwr(a),0))return}}catch(e){}return _ba.apply(this,arguments)}}
+/* Sack of Ismarus got cheap (2) and the bot fired it with one Raider out: wait for 3+ Raiders or lethal */
+{const _pl2=plan;plan=function(c){if(c.id=='sack'){const r=cr(G.p).filter(x=>has(x,'r')).length;return(r>=3||2*r>=G.e.life)?{}:null}return _pl2.apply(this,arguments)}}
