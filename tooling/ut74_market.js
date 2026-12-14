@@ -88,7 +88,7 @@ ok('a big deal in about 4 markets in 10 ('+fc.big+'/3000)',fc.big>900&&fc.big<15
 R(`RLM=()=>'ody'`);
 // big deals
 T('foreign');R(`bt('mkd0')`);giveLow();ok('foreign wares: 3 offers, none from your own set',R("G.mk.off.length==3&&G.mk.off.every(x=>!CHARS[G.ch||CH].pool.includes(x))"));R(`bt('mkp0')`);ok('foreign wares: card joins the deck',R('G.phase')=='loc'&&R('G.p.recs.length')==R('L0')-1);
-T('transmute');R(`C0=G.p.recs.filter(r=>RAR[r.id]=='C').length;bt('mkd0')`);ok('transmutation: no Commons left, 2 action points, 5 max life',R("G.p.recs.filter(r=>RAR[r.id]=='C').length")==0&&R('C0')>0&&R('G.act')==1&&R('G.p.max')==25);R(`bt('mkok')`);
+T('transmute');R(`C0=G.p.recs.filter(r=>RAR[r.id]=='C').length;bt('mkd0');G.p.recs.forEach((r,i)=>{if(RAR[r.id]=='C')bt('mkx'+i)});bt('mkc')`);ok('transmutation: 3 Commons become Uncommons, 3 max life',R("G.p.recs.filter(r=>RAR[r.id]=='C').length")==R('C0')-3&&R('G.act')==2&&R('G.p.max')==27&&R('G.mk.show.length')==3);R(`bt('mkok')`);
 T('mastery');R(`{const r0=G.p.recs.find(mkUpgable);G.p.recs.push({...r0})};id=mkMastIds()[0];n=G.p.recs.filter(r=>r.id==id).length;i=G.p.recs.findIndex(r=>r.id==id);bt('mkd0');bt('mkr'+i);bt('mku0')`);ok('mastery: every copy upgraded',R('n')>=2&&R('G.p.recs.filter(r=>r.id==id).every(r=>r.k==1)')&&R('G.p.life')==18);
 T('path');R(`e=mkPathTo().id;bt('mkd0')`);ok('hidden path: market now links to an elite',R('mkNode().adj.includes(e)&&G.web.nodes[e].adj.includes(G.pos)&&G.web.edges.some(x=>x[0]==G.pos&&x[1]==e)'));
 T('clear');R(`F0=G.fi;bt('mkd0')`);giveLow();R(`c=mkClearable()[0].id;bt('mkx'+c)`);ok('bribed guards: a fight counts as won, no action points',R('G.fi')==R('F0')+1&&R('G.web.nodes[c].cleared')==1&&R('G.act')==2);

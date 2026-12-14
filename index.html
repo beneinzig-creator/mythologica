@@ -7734,7 +7734,7 @@ function mkMake(k){const R=mkInfo(),lm=R.lm||0,mm=R.mm||0;return {
  sell:{give:1,rw:'heal',amt:8},hands:{give:2,rw:'ap',amt:2},mirror:{life:5+lm,rw:'dup'},clean:{life:3+lm,rw:'rem',n:2},crate:{give:1,rw:'crate'},
  smith:{give:1,rw:'upg',n:2,diff:1},tradeup:{give:1,gf:'R',rw:'pick',W:'vital'},bulk:{give:3,gf:'C',rw:'pick',W:'vital'},credit:{debt:2,rw:'pick',W:'vital'},
  restore:{ap:2,rw:'restore',amt:3},stall:{life:6+lm,rw:'pick',W:'stall',n:5},
- foreign:{give:2,rw:'foreign'},transmute:{maxl:5+mm,ap:2,rw:'transmute'},mastery:{life:6+lm,rw:'mastery'},path:{life:3+lm,rw:'path'},clear:{give:1,rw:'clear'},
+ foreign:{give:2,rw:'foreign'},transmute:{maxl:3+mm,rw:'transmute',n:3},mastery:{life:6+lm,rw:'mastery'},path:{life:3+lm,rw:'path'},clear:{give:1,rw:'clear'},
  bounty:{risk:5+mm,rw:'bounty'},double:{give:1,gf:'R',rw:'double'},
  trojan:{rw:'trojan'},eye:{maxl:4+mm,rw:'pick',W:'vital',n:5,up:1},shell:{give:1,rw:'shell'},heart:{heart:5+lm,rw:'upg',n:1},tyrian:{maxl:3+mm,rw:'upg',n:2,same:1},
  legend:{maxl:6+mm,give:2,gf:'good',rw:'legend'}}[k]}
@@ -7786,7 +7786,7 @@ function mkGetS(d){return {swap:'Choose 1 of 3 cards (mostly Common and Uncommon
  smith:'Upgrade 2 different cards',tradeup:'Choose 1 of 3 Rare cards',bulk:'Choose 1 of 3 Rare cards',credit:'Choose 1 of 3 Rare cards now',restore:'+'+d.amt+' max life (and '+d.amt+' life)',
  stall:'Choose 1 of 5 cards of any rarity except Legendary',trojan:'A random Rare card',eye:'Choose 1 of 5 Rare cards; it arrives upgraded',shell:'Pick 1 of 3 face-down cards: one Rare, two Commons',
  heart:'Upgrade any card except a Legendary',tyrian:'Upgrade 1 card twice',
- foreign:"Choose 1 of 3 Uncommon or Rare cards from another hero's set",transmute:'Every Common card in your deck becomes a random Uncommon',mastery:'Every copy of one card gets the upgrade you pick',
+ foreign:"Choose 1 of 3 Uncommon or Rare cards from another hero's set",transmute:'Choose up to 3 Common cards: each becomes a random Uncommon of the same kind (army member or spell)',mastery:'Every copy of one card gets the upgrade you pick',
  path:'A new path from this market to an elite fight',clear:'Choose a regular fight: it counts as won, without a battle (no reward, no action points)',
  bounty:'Beat an elite before this act ends: choose 1 of 2 Legendaries',double:'Win your next fight losing 5 life or less: choose 1 of 2 Legendaries. Lose more: your Rare is gone',legend:'The Legendary <b>'+(d.leg?D[d.leg][0]:'')+'</b>'}[d.k]}
 function mkGet(d){return mkGetS(d).replace(/<\/?b>/g,'')}
@@ -7818,7 +7818,7 @@ function mkReward(d){const p=G.p,M=G.mk;
  if(d.rw=='dup'){M.step='dup';return render()}
  if(d.rw=='rem'){M.sel=[];M.step='rem';return render()}
  if(d.rw=='foreign'){const a=sh(mkForeign().slice());M.off=a.slice(0,3);M.step='pick';return render()}
- if(d.rw=='transmute'){const out=[];p.recs.forEach((r,i)=>{if(RAR[r.id]=='C'){const id=mkRandOf('U');out.push(id);p.recs[i]=nrMk(id)}});M.show=out.slice(0,8);M.msg=out.length+' Common card'+(out.length>1?'s':'')+' became Uncommon'+(out.length>8?' (the first 8 are shown)':'')+'.';M.step='show';return render()}
+ if(d.rw=='transmute'){M.sel=[];M.step='tm';return render()}
  if(d.rw=='mastery'){M.step='mast';M.rm=-1;return render()}
  if(d.rw=='path'){const e=mkPathTo(),me=mkNode();me.adj.push(e.id);e.adj.push(me.id);G.web.edges.push([me.id,e.id]);return mkDone('A hidden path now leads from here to '+fo(e.o).n+', an elite fight.')}
  if(d.rw=='clear'){M.step='clear';return render()}
@@ -7840,6 +7840,8 @@ function mkBt(b){const nd=mkNode(),M=G.mk,d=M&&(M.dd||mkDeals(nd)[M.i]),p=G.p;if
   return mkDone(d.n>1&&!d.same?'The trade is done: 2 cards are upgraded.':'The trade is done: '+nm+' is upgraded'+(d.same?' twice':'')+'.')}
  if(b.startsWith('mkx')&&M.step=='dup'){const r=p.recs[+b.slice(3)];if(!r||!['C','U'].includes(RAR[r.id]))return;p.recs.push({...r});return mkDone('The trade is done: you now have another '+D[r.id][0]+'.')}
  if(b.startsWith('mkx')&&M.step=='rem'){const i=+b.slice(3);if(!p.recs[i])return;const j=M.sel.indexOf(i),mx=Math.min(d.n,p.recs.length-6);if(j>=0)M.sel.splice(j,1);else{if(M.sel.length>=mx)M.sel.shift();M.sel.push(i)}return render()}
+ if(b.startsWith('mkx')&&M.step=='tm'){const i=+b.slice(3),r=p.recs[i];if(!r||RAR[r.id]!='C')return;const j=M.sel.indexOf(i);if(j>=0)M.sel.splice(j,1);else{if(M.sel.length>=d.n)M.sel.shift();M.sel.push(i)}return render()}
+ if(b=='mkc'&&M.step=='tm'){if(!M.sel.length)return;const out=[];M.sel.forEach(i=>{const arm=isC(mk(p.recs[i].id)),a=mkPoolR('U').filter(x=>isC(mk(x))==arm),id=a.length?a[Math.random()*a.length|0]:mkRandOf('U');out.push(id);p.recs[i]=nrMk(id)});M.show=out;M.msg=out.length+' Common card'+(out.length>1?'s':'')+' became '+out.map(x=>D[x][0]).join(', ')+'.';M.step='show';return render()}
  if(b=='mkc'&&M.step=='rem'){if(!M.sel.length)return;const nm=M.sel.map(i=>D[p.recs[i].id][0]);M.sel.slice().sort((a,b)=>b-a).forEach(i=>p.recs.splice(i,1));return mkDone('Removed: '+nm.join(', ')+'.')}
  if(b.startsWith('mks')&&M.step=='shell'){const j=+b.slice(3),id=M.off[j];if(!id)return;p.recs.push(nrMk(id));M.show=[id];M.pickd=j;M.msg=RAR[id]=='R'?'You found the Rare: '+D[id][0]+'.':'The fox grins. You get '+D[id][0]+'.';M.step='show';return render()}
  if(b=='mkok'&&M.step=='show')return mkDone(M.msg)
@@ -7857,7 +7859,7 @@ function mkActEnd(){const p=G.p;let m='';if(G.mkBounty){const k=G.mkBounty.risk|
 {const f0=startAct3;startAct3=function(){const m=mkActEnd();const r=f0.apply(this,arguments);if(m){G.hubMsg=m+(G.hubMsg||'');G.msg=G.hubMsg}return r}}
 function mkPendOpen(){const q=G.mkPend.shift();if(!G.mkPend.length)G.mkPend=0;
  if(typeof botMarket=='function'){if(q.off){const id=q.off.sort((a,b)=>botMkVal(b)-botMkVal(a))[0];G.p.recs.push(nrMk(id))}return}
- G.mk=q.off?{pend:1,step:'pick',off:q.off,dd:{k:'pend',rw:'pick'},gave:[],rm:-1}:{pend:1,step:'show',show:[],msg:q.note,dd:{k:'pend',rw:'note'}};G.hubMsg=q.off?q.msg:'';G.phase='mkt'}
+ G.mk=q.off?{pend:1,step:'pick',off:q.off,msg:q.msg,dd:{k:'pend',rw:'pick'},gave:[],rm:-1}:{pend:1,step:'show',show:[],msg:q.note,dd:{k:'pend',rw:'note'}};G.hubMsg='';G.phase='mkt'}
 function renderMktLoc(){const p=G.p,n=G.act,nd=mkNode(),u=nd.used||(nd.used={}),R=mkInfo(),ds=mkDeals(nd);
  const deal=(d,i)=>{const why=u.t?'':mkWhy(d);return `<div class="mkdeal${d.k=='legend'?' leg':''}${MKSPN[d.k]?' sp':''}"><div class="mkk">${MKT[d.k]}</div>${MKSPN[d.k]?`<div class="mkonly">Only at ${(MKR[MKSPN[d.k]]||R).nm}</div>`:''}<div class="mkp"><span>You pay</span>${mkPriceL(d)}</div><div class="mkg"><span>You get</span>${mkGetS(d)}</div><button class="b" data-b="mkd${i}"${u.t||why?' disabled':''}>${u.t?'Market closed':'Trade'}</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`};
  const lg=ds.find(d=>d.k=='legend');
@@ -7867,7 +7869,7 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=M.dd||mkDeals(nd)[M.i];let
  const bk=`<div class="mkfd" style="background-image:url(art/game/back/back_${typeof CH!='undefined'&&['ody','odin','wukong','thoth'].includes(CH)?CH:'ody'}.jpg)"></div>`;
  if(M.step=='give'){ttl=`Give up ${d.give}${d.gf=='good'?' Uncommon-or-better':d.gf=='R'?' Rare':d.gf=='C'?' Common':''} card${d.give>1?'s':''}`;h=L.map(x=>`<div class="rmw mkw${M.gave.includes(x.i)?' on':''}" data-b="mkg${x.i}"${mkOkGive(d,x.r)?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('');
   btn=`<button class="b" data-b="mkc"${M.gave.length==d.give?'':' disabled'}>Confirm trade (${M.gave.length}/${d.give})</button><button class="b" data-b="mkb">Back</button>`;sub=mkPrice(d)+'.'}
- else if(M.step=='pick'){ttl=M.pend?'A Legendary, as promised':'Choose one card';sub=M.pend?(G.hubMsg||''):'The trade is paid. Take one card'+(d.up?'; it arrives upgraded':'')+'.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mkp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else if(M.step=='pick'){ttl=M.pend?'A Legendary, as promised':'Choose one card';sub=M.pend?(M.msg||''):'The trade is paid. Take one card'+(d.up?'; it arrives upgraded':'')+'.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mkp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(M.step=='upg'){const X=M.rm>=0?L.find(x=>x.i==M.rm):0;const of=d.n>1?` (${d.n-M.left+1} of ${d.n})`:'';
   if(X){ttl='Upgrade '+D[X.r.id][0]+of;h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+(d.same&&M.done.length?'':'<button class="b" data-b="mkb">Back</button>')}
   else{ttl=(d.diff&&M.done.length?'Upgrade a different card':'Upgrade one card')+of;sub='The trade is paid. Choose the card to upgrade.';h=L.map(x=>`<div class="rmw mkw" data-b="mkr${x.i}"${!mkUpgable(x.r)||(d.diff&&M.done.includes(x.i))?dim:''}>${card(x.c,'v:'+x.i)}</div>`).join('')}}
@@ -7876,9 +7878,10 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=M.dd||mkDeals(nd)[M.i];let
  else if(M.step=='shell'){ttl='Pick a card';sub='One of these is a Rare. The other two are Commons.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mks${j}">${bk}</div>`).join('')}
  else if(M.step=='mast'){const X=M.rm>=0?L.find(x=>x.i==M.rm):0,ids=mkMastIds();if(X){const n=p.recs.filter(r=>r.id==X.r.id).length;ttl='Master '+D[X.r.id][0]+' ('+n+' copies)';h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+'<button class="b" data-b="mkb">Back</button>'}
   else{ttl='Choose a card to master';sub='The trade is paid. Every copy of the card you choose gets the same upgrade.';const one={};h=L.filter(x=>{if(one[x.r.id])return false;one[x.r.id]=1;return true}).map(x=>`<div class="rmw mkw" data-b="mkr${x.i}"${ids.includes(x.r.id)?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}}
+ else if(M.step=='tm'){ttl='Transmute up to '+d.n+' Common cards';sub='The trade is paid. Each card you choose becomes a random Uncommon of the same kind.';h=L.map(x=>`<div class="rmw mkw${M.sel.includes(x.i)?' on':''}" data-b="mkx${x.i}"${RAR[x.r.id]=='C'?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('');btn=`<button class="b" data-b="mkc"${M.sel.length?'':' disabled'}>Transmute (${M.sel.length})</button>`}
  else if(M.step=='clear'){ttl='Which guards do you bribe?';sub='The trade is paid. The fight you choose counts as won, but gives no reward and no action points.';h=mkClearable().map(n=>`<button class="b mkclr" data-b="mkx${n.id}">${fo(n.o).n}</button>`).join('')}
  else if(M.step=='show'){ttl=d.rw=='note'?'The wager is settled':d.rw=='crate'?'The crate is open':d.rw=='shell'?'The cards are turned over':d.rw=='transmute'?'Transmutation':'The trader\'s gift';sub=M.msg;
-  h=d.rw=='shell'?M.off.map((id,j)=>`<div class="rmw mkw${j==M.pickd?' on':''}"${j==M.pickd?'':dim}>${card(mk(id),'v:'+j)}</div>`).join(''):M.show.map((id,j)=>`<div class="big">${card(mk(id),'v:'+j)}</div>`).join('');btn='<button class="b" data-b="mkok">Continue</button>'}
+  h=d.rw=='shell'?M.off.map((id,j)=>`<div class="rmw mkw${j==M.pickd?' on':''}"${j==M.pickd?'':dim}>${card(mk(id),'v:'+j)}</div>`).join(''):M.show.map((id,j)=>M.show.length>1?`<div class="rmw mkw">${card(mk(id),'v:'+j)}</div>`:`<div class="big">${card(mk(id),'v:'+j)}</div>`).join('');btn='<button class="b" data-b="mkok">Continue</button>'}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}<br>${G.hubMsg||''}</div></div></div>`}
 {const _r=renderLoc;renderLoc=function(){try{if(G&&G.web&&mkNode().t=='market')return renderMktLoc()}catch(e){}return _r.apply(this,arguments)}}
 {const _r=render0;render0=function(){try{if(G&&G.phase=='map'&&G.mkPend&&G.mkPend.length)mkPendOpen()}catch(e){}if(G&&G.phase=='mkt'&&G.mk)return renderMkt();return _r.apply(this,arguments)}}
