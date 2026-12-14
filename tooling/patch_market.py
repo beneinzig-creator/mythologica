@@ -123,7 +123,7 @@ function mkPay(d){const p=G.p;G.act-=(d.ap||1);if(d.life)p.life-=d.life;if(d.hea
 function mkDone(msg){const pd=G.mk&&G.mk.pend;G.mk=0;G.phase=pd?'map':'loc';G.lib=0;G.hubMsg=msg||'The trade is done.';if(pd)G.msg=G.hubMsg;render()}
 function mkReward(d){const p=G.p,M=G.mk;
  if(d.rw=='pick'){M.off=mkOffers(MKW[d.W],d.n);M.step='pick';return render()}
- if(d.rw=='heal'){const b=p.life;p.life=Math.min(p.max,p.life+d.amt);return mkDone('You heal '+(p.life-b)+' life.')}
+ if(d.rw=='heal'){const b=p.life,cap=p.max;p.life=Math.min(cap,p.life+d.amt);return mkDone('You heal '+(p.life-b)+' life.')}
  if(d.rw=='ap'){G.act+=d.amt;return mkDone('You gain '+d.amt+' action points.')}
  if(d.rw=='restore'){p.max+=d.amt;p.life+=d.amt;return mkDone('Your max life rises by '+d.amt+'.')}
  if(d.rw=='legend'){p.recs.push(nrMk(d.leg));return mkDone('The trade is done: '+D[d.leg][0]+' joins your deck.')}
