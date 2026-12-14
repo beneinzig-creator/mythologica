@@ -15,8 +15,8 @@ ok('every map has exactly 1 market',cnt[1]==300);
 ok('markets are linked both ways, ids = indexes, 3 of each rest stop',bad==0);
 ok('still 15 fights per map',fights==0);
 // 2. deals: legend about 1 market in 8, never more than 1 legend, 3 deals
-let leg=0,three=0;for(let i=0;i<2000;i++){const d=JSON.parse(R(`JSON.stringify(mkDeals({}))`));if(d.length==3)three++;leg+=d.filter(x=>x.k=='legend').length}
-ok('3 deals per market',three==2000);ok('Legendary deal in about 1 market in 8 ('+(leg/20).toFixed(1)+'%)',leg>150&&leg<350);
+let leg=0,three=0;for(let i=0;i<2000;i++){const d=JSON.parse(R(`JSON.stringify(mkDeals({}))`));if(d.length==3)three++;leg+=d.filter(x=>['legend','bounty','double'].includes(x.k)).length}
+ok('3 deals per market',three==2000);ok('a Legendary wager in about 1 market in 7 ('+(leg/20).toFixed(1)+'%)',leg>200&&leg<420);
 // helper: put the player at a market with given deals
 const at=(deals,life,act)=>R(`setChar('ody');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life||20};G.act=${act==null?3:act};G.pos=G.web.nodes.find(n=>n.t=='market').id;G.web.nodes[G.pos].deals=${JSON.stringify(deals)}.map(x=>Object.assign(mkD(x.k),x));G.phase='loc';render();`);
 // swap
@@ -80,5 +80,23 @@ T('tyrian');R(`i=G.p.recs.findIndex(mkUpgable);bt('mkd0');bt('mkr'+i);bt('mku0')
 R(`G.mkDebt=2;A1=G.act;`);ok('debt hook is in the victory code',/if\(G\.mkDebt>0\)G\.mkDebt--;else G\.act\+=2/.test(src));
 // deal mix: every realm's market can show all general deals + its own special, specials never elsewhere
 const MKSPN={trojan:'ody',eye:'odin',shell:'wukong',heart:'thoth',tyrian:'act3'};let seen={},bad2=0;for(const rl of ['ody','odin','wukong','thoth','act3']){R(`RLM=()=>'${rl}'`);for(let i=0;i<600;i++){const ks=JSON.parse(R('JSON.stringify(mkDeals({}).map(d=>d.k))'));if(new Set(ks).size!=3)bad2++;ks.forEach(k=>{seen[k]=1;if(MKSPN[k]&&MKSPN[k]!=rl)bad2++})}}
-ok('all 21 deals appear, 3 different per market, specials only at home ('+Object.keys(seen).length+')',Object.keys(seen).length==21&&bad2==0);
+ok('all 28 deals appear, 3 different per market, specials only at home ('+Object.keys(seen).length+')',Object.keys(seen).length==28&&bad2==0);
+// families: swap and two-for-one share a slot and come up about equally often
+R(`RLM=()=>'wukong'`);let fc={swap:0,two:0,stall:0,big:0},nm=0;for(let i=0;i<3000;i++){const ks=JSON.parse(R('JSON.stringify(mkDeals({}).map(d=>d.k))'));nm++;ks.forEach(k=>{if(k in fc)fc[k]++});if(ks.some(k=>['foreign','transmute','mastery','path','clear'].includes(k)))fc.big++}
+ok('family deals are equally likely (swap '+fc.swap+', two '+fc.two+', stall '+fc.stall+')',Math.abs(fc.swap-fc.two)<fc.swap*.25&&Math.abs(fc.swap-fc.stall)<fc.swap*.25);
+ok('a big deal in about 4 markets in 10 ('+fc.big+'/3000)',fc.big>900&&fc.big<1500);
+R(`RLM=()=>'ody'`);
+// big deals
+T('foreign');R(`bt('mkd0')`);giveLow();ok('foreign wares: 3 offers, none from your own set',R("G.mk.off.length==3&&G.mk.off.every(x=>!CHARS[G.ch||CH].pool.includes(x))"));R(`bt('mkp0')`);ok('foreign wares: card joins the deck',R('G.phase')=='loc'&&R('G.p.recs.length')==R('L0')-1);
+T('transmute');R(`C0=G.p.recs.filter(r=>RAR[r.id]=='C').length;bt('mkd0')`);ok('transmutation: no Commons left, 2 action points, 5 max life',R("G.p.recs.filter(r=>RAR[r.id]=='C').length")==0&&R('C0')>0&&R('G.act')==1&&R('G.p.max')==25);R(`bt('mkok')`);
+T('mastery');R(`{const r0=G.p.recs.find(mkUpgable);G.p.recs.push({...r0})};id=mkMastIds()[0];n=G.p.recs.filter(r=>r.id==id).length;i=G.p.recs.findIndex(r=>r.id==id);bt('mkd0');bt('mkr'+i);bt('mku0')`);ok('mastery: every copy upgraded',R('n')>=2&&R('G.p.recs.filter(r=>r.id==id).every(r=>r.k==1)')&&R('G.p.life')==18);
+T('path');R(`e=mkPathTo().id;bt('mkd0')`);ok('hidden path: market now links to an elite',R('mkNode().adj.includes(e)&&G.web.nodes[e].adj.includes(G.pos)&&G.web.edges.some(x=>x[0]==G.pos&&x[1]==e)'));
+T('clear');R(`F0=G.fi;bt('mkd0')`);giveLow();R(`c=mkClearable()[0].id;bt('mkx'+c)`);ok('bribed guards: a fight counts as won, no action points',R('G.fi')==R('F0')+1&&R('G.web.nodes[c].cleared')==1&&R('G.act')==2);
+R(`G.fi=FLOORS-1`);ok('bribed guards: never for your last victory',R('mkWhy(mkD("clear"))').includes('last'));
+T('bounty');R(`bt('mkd0')`);ok('bounty: set for this act',R('!!G.mkBounty'));R(`G.elt=1;mkWin();G.elt=0`);ok('bounty: beating an elite queues 2 Legendaries',R("G.mkPend.length==1&&G.mkPend[0].off.every(x=>RAR[x]=='L')"));
+R(`G.phase='map';render()`);ok('the Legendary choice opens on the map',R('G.phase')=='mkt'&&R('G.mk.pend')==1);R(`L1=G.p.recs.length;bt('mkp0')`);ok('choosing it adds the Legendary and returns to the map',R('G.phase')=='map'&&R('G.p.recs.length')==R('L1')+1&&R("RAR[G.p.recs.at(-1).id]")=='L');
+T('bounty');R(`bt('mkd0');M1=G.p.max;m=mkActEnd()`);ok('bounty failed at act end: 5 max life',R('G.p.max')==R('M1')-5&&R('m').includes('bounty'));
+T('double');R(`G.p.recs.push(nrMk(mkPoolR('R')[0]));bt('mkd0')`);giveLow();ok('double or nothing: the Rare is staked',R('!!G.mkStake')&&R('G.mkStake.l0')==null);
+R(`G.mkStake.l0=G.p.life;G.p.life-=4;mkWin()`);ok('double: lose 4 life, win the wager',R('G.mkPend[0].off.length')==2);R(`G.mkPend=0`);
+T('double');R(`G.p.recs.push(nrMk(mkPoolR('R')[0]));bt('mkd0')`);giveLow();R(`G.mkStake.l0=G.p.life;G.p.life-=6;mkWin()`);ok('double: lose 6 life, the Rare is gone',!!R('G.mkPend[0].note'));R(`G.phase='map';render()`);ok('the loss is reported on a notice',R('G.mk.step')=='show');R(`bt('mkok')`);ok('notice closes back to the map',R('G.phase')=='map');
 console.log(f?f+' FAILED':'ALL OK ('+n+' checks)');
