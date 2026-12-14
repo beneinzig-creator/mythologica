@@ -390,3 +390,35 @@ function spareTricks(){const p=G.p;
   if(pay>=2&&pay>=exp&&G.e.life>S.reduce((n,a)=>n+pwr(a),0))return}}catch(e){}return _ba.apply(this,arguments)}}
 /* Sack of Ismarus got cheap (2) and the bot fired it with one Raider out: wait for 3+ Raiders or lethal */
 {const _pl2=plan;plan=function(c){if(c.id=='sack'){const r=cr(G.p).filter(x=>has(x,'r')).length;return(r>=3||2*r>=G.e.life)?{}:null}return _pl2.apply(this,arguments)}}
+/* Dec 14 2026 (Ben): Blood price is worth paying below the life floor when not paying costs more life.
+   The floor (9, or 6 under pressure) only guards against bleeding out for value; it must not stop the bot
+   paying 1-2 life to cast the blocker or removal that stops a bigger hit, or the trick that saves a blocker. */
+const bpRoom=()=>{const p=G.p,c=bpc();return Math.max(0,Math.min(bpMax()-(p.bp||0),Math.floor((p.life-1)/c)))};
+/* face damage the opponent's army could deal next turn into the blockers we have (estimate) */
+function bpThreat(add,drop){const p=G.p,A=cr(G.e).filter(x=>!(drop&&drop.has(x.u))&&pw(x)>0&&!has(x,'k')).map(x=>Object.assign({},x,{tap:0,sick:0,def:0}));
+ const B=cr(p).filter(x=>!x.tap&&!has(x,'n'));if(add)B.push(add);
+ try{return combatEval(A,B,p.life,{}).dmg}catch(e){return A.reduce((n,x)=>n+pwr(x),0)}}
+function bpDefend(){const p=G.p;if(G.ch!=='odin'||G.phase!=='main')return false;const room=bpRoom();if(!room)return false;
+ const t0=bpThreat(),c1=bpc();if(t0<=0)return false;let best=null,bg=0,bn=0;
+ for(const c of p.hand){const need=cost(c)-p.mana;if(need<=0||need>room)continue;let pl;try{pl=plan(c)}catch(e){pl=null}if(!pl)continue;
+  let t1=t0;
+  if(D[c.id][2]=='C'){const x=mk(c.id);x.sick=0;t1=bpThreat(x)}
+  else if(pl.t&&pl.t.startsWith('e:')){const u=+pl.t.slice(2);t1=bpThreat(null,new Set([u]))}
+  else continue;
+  const paid=need*c1,saved=t0-t1;
+  /* pay when it saves more life than it costs, or when it turns a lethal hit into one we survive */
+  const ok=(saved>paid)||(t0>=p.life&&t1<p.life-paid);
+  if(ok&&saved-paid>bg-bn){best=c;bg=saved;bn=paid}}
+ if(!best)return false;for(let i=cost(best)-p.mana;i>0;i--)bt('bp');return true}
+{const _bp=botBP;botBP=function(){if(_bp.apply(this,arguments))return true;try{return bpDefend()}catch(e){return false}}}
+/* defending: pay Blood price to fund Aegis / Blood Oath / Fury on a blocker when the blocker it saves (or the attacker it kills) is worth more than the life */
+{const _bb2=botBlock;botBlock=function(){const p=G.p,c=G.cmb;
+ if(G.ch==='odin'){const _r=bt;let hk=false;
+  bt=function(x){if(x==='res'&&!hk){hk=true;try{const room=bpRoom();if(room){for(const id of['aegis','oath','fury']){const tr=p.hand.find(q=>q.id==id&&cost(q)>p.mana&&cost(q)-p.mana<=room);if(!tr)continue;if(id=='oath'&&lcost(tr)>0)continue;const k=TRK[id],paid=(cost(tr)-p.mana)*bpc();
+    for(const a of c.atk.map(u=>G.e.bf.find(y=>y.u==u)).filter(Boolean)){const bu=c.blk[a.u],b=bu&&p.bf.find(y=>y.u==bu);if(!b)continue;
+     const dies=pwr(a)>=th(b)-b.dmg,saved=pwr(a)<th(b)-b.dmg+trkV(k.h,b),kill0=pwr(b)>=th(a)-a.dmg,kill1=pwr(b)+trkV(k.p,b)>=th(a)-a.dmg;
+     const g=(dies&&saved?val(b):0)+(!kill0&&kill1?val(a):0);
+     if(g>=paid+3&&p.life-paid>Math.max(2,bpThreat()/2)){for(let i=cost(tr)-p.mana;i>0;i--)_r('bp');if(cost(tr)<=p.mana)exec(tr,{t:'p:'+b.u});break}}}}}catch(e){}}
+   return _r.apply(this,arguments)};
+  try{return _bb2.apply(this,arguments)}finally{bt=_r}}
+ return _bb2.apply(this,arguments)}}

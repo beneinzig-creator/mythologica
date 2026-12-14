@@ -186,6 +186,15 @@ Built from the performance report's recommendations, with Ben's OK. Full results
   - Banner, Spear of Ares and Bastion are now average.
   - Still weak: Shield of Achilles, the Hanged God, Tithe of the Slain, Blót Bowl, Aspis Wall and Sunder the Soul.
 
+## Round 11 (Dec 14): Odin pays Blood price when holding back costs more
+
+- **Ben:** the bot should pay Blood price below 10 life when not paying means taking more damage. That's a crucial part of Odin.
+- **Bot change (`tooling/bot.js`, end of file):**
+  - When the old rule says no, the bot now estimates the face damage the opponent's army can deal next turn. It pays to cast a blocker or a removal spell when that saves more life than the price costs, or when it turns a lethal hit into one the bot survives.
+  - While blocking, it pays to fund Aegis, Blood Oath or Fury on a blocker when that saves the blocker or kills the attacker, and the value gained beats the life paid by 3.
+- **Result (baseline only, 6,509 Act I fights):** Odin wins 66.8% of fights, up from 64.3% in F10.
+- **Reworks:** drafts for the six still-weak cards are in the performance doc. They aren't built yet and are waiting on Ben's OK.
+
 ## Reproduce
 - Sims:
   - `scratchpad/fr/flow/run2.py <build> <tag> odin:6,ody:6` runs `bal/audit_2026-11/audit.js` with BOT=2, STOPACT=2 and the flow trace in `flow/patch.js`.
