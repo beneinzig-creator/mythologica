@@ -1,0 +1,8 @@
+{
+ "id": "speak_blank",
+ "model": "gpt-image-2.5-sunburst",
+ "quality": "high",
+ "size": "1024x1024",
+ "edit_of": "art/icons/thoth/coin_blank.png",
+ "prompt": "Repaint this exact coin, seen straight-on on a fully transparent background, in the same hand-painted trading-card style. Keep its rim, wear, lighting and the ring of red and blue enamel panels, but make the face a deep lapis-blue and turquoise faience instead of plain gold, so it is clearly a different coin. Add ONE emblem in gold low relief near the top edge of the face, just inside the rim: the ancient Egyptian hieroglyph of an OPEN MOUTH (a pair of lips parted wide, seen from the front, as if speaking aloud), with three short curved sound-wave lines rising from it. The emblem is small, about one quarter of the coin's width, and sits only in the top quarter of the face. The rest of the face, the whole centre and lower part, stays a smooth, flat, EMPTY field of lapis, ready for a large number to be struck into it later. No text, no letters, no numbers. Keep the coin perfectly round and filling the frame."
+}

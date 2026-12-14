@@ -3131,7 +3131,7 @@ const TUT=[
  S.play('tmedj','Play <b>Medjay of the Temple</b>.'),
  S.end('Press <b>End turn</b>. The enemy will set up a Shield Dummy to block you.'),
  S.play('ycopy','Cast <b>Scribe\'s Copy</b> on the <b>Ibis</b>: a copy of its Name goes to your items, and you draw a card.','p:yibis'),
- S.speak('Speak the copied Name: click its <b>◆+2</b>. Every Name you make, speak or attach also adds 1 <b>Ink</b> (bottom left).'),
+ S.speak('Speak the copied Name: click the <b>blue mouth coin</b> on it for +2 mana. Every Name you make, speak or attach also adds 1 <b>Ink</b> (bottom left).'),
  S.play('ywatch','Spend the mana on <b>Watcher at the Gate</b>: it gets +2/+0 while it wears a Name or an amulet.'),
  S.atk(['yibis'],'Attack with the <b>Ibis</b>: the Shield Dummy can\'t block a flyer. Then <b>Resolve combat</b>.'),
  S.end('Press <b>End turn</b>.'),
@@ -8158,6 +8158,14 @@ try{if(typeof document!='undefined'&&document.head&&document.createElement){cons
  st.textContent='.cd .ar>.trn.tst{right:4%;bottom:5%;width:36%;aspect-ratio:192/124;filter:drop-shadow(0 2px 2px #000d)}'
  +'.cd .ar>.trn.tst>img{position:absolute;left:0;bottom:0;width:100%;height:auto;transform:translate(var(--x),calc(var(--k) * -12.9%))}'
  +'.cd .ar>.trn.tst.t0>img{opacity:.38;filter:grayscale(.85) brightness(.8)}';document.head.appendChild(st)}}catch(e){}
+
+/* ===== patch_speakcoin: Speak the Name as a coin in the Offer coin's spot ===== */
+{const _cd=card;card=function(c){let h=_cd.apply(this,arguments);try{if(typeof h=='string'&&h.indexOf('<b class="spk"')>=0){
+ const i=h.indexOf('<b class="spk"'),j=h.indexOf('</b>',i);const tag=h.slice(i,j+4);const z=(/data-z="([^"]+)"/.exec(tag)||[])[1];
+ if(z){h=h.slice(0,i)+h.slice(j+4);const coin='<b class="ob spk" data-z="'+z+'" title="Speak the Name: gain 2 mana (once each turn)"><img class="obn" src="art/game/icons/thoth/speak_2.png" alt="◆+2" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))"></b>';
+  const a=h.indexOf('<div class="ar"');const b=a<0?-1:h.indexOf('>',a);if(b>0)h=h.slice(0,b+1)+coin+h.slice(b+1);else h=h.replace('<div class="nm">',coin+'<div class="nm">')}}}catch(e){}return h}}
+try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pspkc';
+ st.textContent='.cd .ar>.ob.spk{top:auto;bottom:2px;left:auto;right:3px;width:14.5%;height:auto;aspect-ratio:1;background:none!important;border:0;box-shadow:none;padding:0!important;cursor:pointer;color:#ffd98a}.cd .ar>.ob.spk:hover{background:none!important;filter:drop-shadow(0 0 4px #7fd3ff) drop-shadow(0 1px 2px #000c)}.cd .ar>.ob.spk .obn{display:block;width:100%;height:100%;pointer-events:none}@media (max-height:520px){.cd.af .ar>.ob.spk{width:29%}}';document.head.appendChild(st)}}catch(e){}
 
 /* ===== patch_market: barter market ===== */
 LOCN.market=['⚖️','Market'];try{SAFE.push('mkt')}catch(e){}
