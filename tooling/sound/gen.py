@@ -34,6 +34,9 @@ def post(path, body, k):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
+                cost = {h: v for h, v in r.headers.items() if 'cost' in h.lower() or 'character' in h.lower() or 'credit' in h.lower()}
+                if cost:
+                    print('  cost:', cost, flush=True)
                 return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors='replace')[:400]
@@ -49,11 +52,13 @@ class _D(dict):
 
 def compose(spec, it):
     """Build the prompt from the style template, the realm block and the item's fields (cues.json)."""
+    if it['template'] == 'plan':
+        return dict(it, id=it['path'], kind='music', prompt=it['plan_summary'])
     f = _D(spec.get('realms', {}).get(it.get('realm', ''), {}))
     f.update(it)
     f['avoid'] = (' Avoid: ' + it['avoid'] + '.') if it.get('avoid') else ''
     prompt = spec['style'][it['template']].format_map(f)
-    kind = 'music' if it['template'] in ('music', 'sting', 'foemusic', 'bossmusic', 'fanfare') else 'sfx'
+    kind = 'music' if it['template'] in ('music', 'sting', 'foemusic', 'bossmusic', 'fanfare', 'foesong', 'foeheavy') else 'sfx'
     return dict(it, id=it['path'], kind=kind, prompt=prompt)
 
 
@@ -70,7 +75,7 @@ def main():
     for it in spec['items']:
         if 'template' in it:
             it = compose(spec, it)
-        if only and it['id'] not in only and not any(it['id'].startswith(o) for o in only):
+        if only and it['id'] not in only and ('--exact' in a or not any(it['id'].startswith(o) for o in only)):
             continue
         for n in range(1, it.get('variants', 1) + 1):
             f = os.path.join(out, f"{it['id']}-{n}.mp3")
@@ -86,11 +91,14 @@ def main():
                     body['loop'] = True
                 audio = post('/v1/sound-generation?output_format=mp3_44100_64', body, k)
             else:
-                body = {'prompt': it['prompt'], 'music_length_ms': int(it['seconds'] * 1000)}
+                if it.get('plan'):   # a composition plan: key, chords and cadences written per section
+                    body = {'composition_plan': it['plan']}
+                else:
+                    body = {'prompt': it['prompt'], 'music_length_ms': int(it['seconds'] * 1000)}
                 audio = post('/v1/music?output_format=mp3_44100_96', body, k)
             open(f, 'wb').write(audio)
             if 'template' in it:
-                man[f"{it['id']}-{n}.mp3"] = {'prompt': it['prompt'], 'seconds': it['seconds'], 'kind': it['kind']}
+                man[f"{it['id']}-{n}.mp3"] = {'prompt': it['prompt'], 'seconds': it['seconds'], 'kind': it['kind'], **({'plan': it['plan']} if it.get('plan') else {})}
                 json.dump(man, open(mf, 'w'), indent=1, ensure_ascii=False)
             print(f'{it["id"]}-{n}.mp3  {len(audio) // 1024} KB', flush=True)
 
