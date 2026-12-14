@@ -21,7 +21,7 @@ GLX.push(
  [/\bsealed\b/i,'Sealed','a sealed army member can\'t attack.'],
  [/\bcursed\b/i,'Cursed','a cursed card in your hand costs 1 more for the rest of the fight.'],
  [/\bquarry\b/i,'Quarry','the army member the Wild Hunt is hunting: Hunt riders deal 2 extra damage to it.'],
- [/\bsunder(ed|s)?\b/i,'Sunder','split an army member in two: its Spirit gets all its power (1 health, can\'t block) and its Body all its health (1 power, can\'t attack). Its keywords and abilities go into its Name, in its owner\'s items. You can\'t Sunder an army member if its owner\'s army is full, or a Body or Spirit.'],
+ [/\bsunder(ed|s)?\b/i,'Sunder','split an army member in two: its Spirit gets all its power (1 health, Flying, can\'t block) and its Body all its health (1 power, can\'t attack). Its keywords and abilities go into its Name, in its owner\'s items. You can\'t Sunder an army member if its owner\'s army is full, or a Body or Spirit.'],
  [/\bBod(y|ies)\b/,'Body','the half of a Sundered army member with all its health and 1 power. It can\'t attack, and it Reunites with its Spirit.'],
  [/\bSpirits?\b/,'Spirit','the half of a Sundered army member with all its power and 1 health. It can\'t block, and it Reunites with its Body.'],
  [/(?<!Gourd of )\bNames?\b/,'Name','an item holding all of a Sundered army member\'s keywords and abilities, in its owner\'s items. Attach it (◆1) to one of your army members to give it all of them (a "when it enters" ability doesn\'t happen again); if the wearer leaves the battlefield, the Name is lost. Thoth can also speak an unattached Name for 2 mana, once each turn.'],

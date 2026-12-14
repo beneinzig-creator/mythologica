@@ -80,8 +80,8 @@ if(typeof rgSync=='function'){const _r=rgSync;rgSync=function(p){const b=p&&p.ra
   const r=_u.apply(this,arguments);
   try{if(b!=null){rgSync(s);const a=s.rage||0;if(a<b)log('Your Rage fades to '+a+': life you lost before your last turn no longer counts.')}}catch(e){}return r}}
 /* Rage-safe heals: bigger heals that don't lower Rage */
-if(D.eir){DEATH.eir={p:1,fn:s=>{s.life+=hcap(s,4)}};D.eir[6]='When it dies, gain 4 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.eir)TXT.eir=D.eir[6]}
-if(D.skal){ETB.skal=s=>{s.life+=hcap(s,3)};D.skal[6]='When it enters, gain 3 life (this doesn\'t lower your Rage).';if(typeof TXT!='undefined'&&TXT.skal)TXT.skal=D.skal[6]}
+if(D.eir){DEATH.eir={p:1,fn:s=>{s.life+=hcap(s,4)}};D.eir[6]='When it dies, gain 4 life.';if(typeof TXT!='undefined'&&TXT.eir)TXT.eir=D.eir[6]}
+if(D.skal){ETB.skal=s=>{s.life+=hcap(s,3)};D.skal[6]='When it enters, gain 3 life.';if(typeof TXT!='undefined'&&TXT.skal)TXT.skal=D.skal[6]}
 /* Opponents that stalled holding 3-cost cards with 2 mana (sims: 13-27% of their turns): their 3-drops cost 2 and lose 2 points of stats (softened after the first sims made Odysseus's Act I too hard).
    Ben, 2026-12-07: fix the opponents' builds, not the core rules. Data: tooling/bal/enemy_tuning.md */
 [['brute',2,2,4],['cave',2,2,4],['bcap',2,3,3],['setst',2,2,2],['lamp',2,2,2],['apcoil',2,2,3],['skinw',2,3,3],['phguard',2,1,3],['siren',2,3,2]].forEach(([id,c,a,h])=>{if(D[id]){D[id][1]=c;D[id][3]=a;D[id][4]=h}});

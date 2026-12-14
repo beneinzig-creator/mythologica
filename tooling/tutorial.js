@@ -144,7 +144,7 @@ const TUT=[
  S.play('spoils','Some spells count your Raiders. Cast <b>Spoils of War</b>: 1 damage to the enemy for each Raider you control, and draw a card.'),
  S.atk(['corsair','sailor','raidr'],'Attack with all three again, then <b>Resolve combat</b>. Raiders are fragile, so they win before the enemy can answer.')]},
 /* ---------------- Odin ---------------- */
-{id:'odin1',h:'odin',t:'Berserkers',sub:'Pay life for mana, then hit hardest while Wounded.',ename:'Training Camp',eic:'🎯',elife:20,plife:14,ebg:['#0a1220','#2a3a5a'],
+{id:'odin1',h:'odin',t:'Berserkers',sub:'Pay life for mana, then hit hardest while Wounded.',ename:'Training Camp',eic:'🎯',elife:22,plife:14,ebg:['#0a1220','#2a3a5a'],
  deck:['fjrd','hird','bsrk','oath','skar','thrl','hird'],edeck:DUMMIES,
  steps:[
  S.info('Odin pays with his own blood. <b>Blood price</b>: pay life for 1 mana, once per turn. Life you lose builds <b>Rage</b>; at 3 Rage you are <b>Wounded</b>, and Berserkers get stronger.','.me .hp'),
@@ -153,12 +153,13 @@ const TUT=[
  S.atk(['fjrd'],'Attack with the <b>Fjord Raider</b>, then <b>Resolve combat</b>.'),
  S.play('hird','Play <b>Hirdman</b> with your last mana.'),
  S.end('Press <b>End turn</b>.'),
- S.bp('Pay <b>Blood price</b> again. It costs 3 now (the price rises each time this fight). That is 3 more Rage: you are <b>Wounded</b>.'),
- S.play('bsrk','Play <b>Bear-Shirt Berserker</b>. It has <b>Battle-rage</b>: +2 power while you are Wounded.'),
- S.atk(['fjrd','hird'],'Attack with the <b>Fjord Raider</b> and the <b>Hirdman</b>, then <b>Resolve combat</b>.'),
+ S.bp('Pay <b>Blood price</b> again: 2 more life, so your Rage is 2. Rage drops by 3 at the end of each of your turns, so keep bleeding to stay angry.'),
+ S.play('oath','Cast <b>Blood Oath</b> on the <b>Fjord Raider</b>: +3/+3 this turn. It costs 1 mana and <b>Carve 2</b>: you also pay 2 life. Rage 4: you are <b>Wounded</b>.','p:fjrd'),
+ S.play('bsrk','Play <b>Bear-Shirt Berserker</b> (cost 1). It has <b>Battle-rage</b>: +2 power while you are Wounded.'),
+ S.atk(['fjrd','hird'],'Attack with the <b>Fjord Raider</b> and the <b>Hirdman</b> (+1/+1 while you are Wounded), then <b>Resolve combat</b>.'),
  S.end('Press <b>End turn</b>.'),
- S.play('oath','Cast <b>Blood Oath</b> on the Berserker: +3/+3 this turn. It costs 1 mana and <b>Carve 2</b>: you also pay 2 life.','p:bsrk'),
- S.atk(['fjrd','hird','bsrk'],'Attack with all three, then <b>Resolve combat</b>.')]},
+ S.bp('Your Rage dropped to 1. Pay <b>Blood price</b>: Rage 3, and you are <b>Wounded</b> again.'),
+ S.atk(['fjrd','hird','bsrk'],'Attack with all three, then <b>Resolve combat</b>. At 6 Rage you would be in a <b>Frenzy</b>: Battle-rage gives +3 instead of +2.')]},
 {id:'odin2',h:'odin',t:'Valhalla',sub:'Army members that pay off when they die.',ename:'Straw Spearmen',eic:'🗡️',elife:10,ebg:['#0a1622','#3a5a6a'],
  deck:['huscl','thegn','einw','hguard','hird','thrl','hird'],edeck:['tspear','tspear','tspear',...DUMMIES],
  steps:[
