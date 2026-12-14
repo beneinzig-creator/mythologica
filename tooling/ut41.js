@@ -50,10 +50,10 @@ R(`var s5=mk('star'),h5=mk('hird');s5.sick=h5.sick=0;G.p.bf=[s5,h5];G.sel=[s5.u,
 ok('highest cost attacker returned',!R('G.p.bf.includes(s5)')&&R('G.p.hand.some(c=>c.id==\'star\')'));
 ok('cheap attacker stays',R('G.p.bf.length')==1);
 setup(3);
-R(`var thr=mk('thor');thr.sick=0;G.p.bf=[thr];var jm=mk('jorm');enter(G.e,jm);ETB.jorm(G.e,G.p);sweep()`);
+R(`var thr=mk('athena');thr.sick=0;G.p.bf=[thr];var jm=mk('jorm');enter(G.e,jm);ETB.jorm(G.e,G.p);sweep()`);
 ok('jorm enters tapped',R('jm.tap')==1);ok('jorm swallowed the 5 cost',!R('G.p.bf.includes(thr)'));
 setup(3);R(`G.e.hand=[mk('jorm')];G.e.mana=6;G.p.bf=[];var pj=planScore(G.e.hand[0])`);
 ok('jorm waits without bait',R('pj')===null);
-R(`var t2=mk('thor');t2.sick=0;G.p.bf=[t2];var pj2=planScore(G.e.hand[0])`);
+R(`var t2=mk('athena');t2.sick=0;G.p.bf=[t2];var pj2=planScore(G.e.hand[0])`);
 ok('jorm comes for bait',R('pj2')&&R('pj2.s')>0);
 console.log(f?'FAILS '+f:'ALL OK');

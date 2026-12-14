@@ -9,9 +9,9 @@ ok("Fenrir's Brood starts Act I fight 1 at 6 life, not 2",R('G.e.life')==6&&R('G
 R(`G.p.bf=[];var hc=mk('huscl');G.p.bf.push(hc);var L0=G.e.life;offer(G.p,hc)`);
 ok('offering Housecarl triggers its death damage (3)',R('G.e.life')==R('L0')-3);
 R(`G.p.bf=[];var ei=mk('eir');G.p.bf.push(ei);G.p.life=10;G.p.rl=10;offer(G.p,ei)`);
-ok('offering Eir heals 4',R('G.p.life')==14);
+ok('offering Eir heals 3 (Valhalla rework, Dec 13 2026)',R('G.p.life')==13);
 R(`G.p.life=10;G.p.rl=10;G.p.lost=5;G.p.prev=0;G.p.rage=5;G.p.bf=[];var e2=mk('eir');G.p.bf.push(e2);e2.dmg=99;sweep();rgSync(G.p)`);
-ok("Eir's heal doesn't lower Rage",R('G.p.rage')==5&&R('G.p.life')==14);
+ok("Eir's heal doesn't lower Rage",R('G.p.rage')==5&&R('G.p.life')==13);
 R(`G.p.bf=[];var tb=mk('tbull');G.p.bf.push(tb);var h0=G.p.hand.length;offer(G.p,tb)`);
 ok('Bull of Poseidon (dies or is offered) draws once, not twice',R('G.p.hand.length')==R('h0')+1);
 R(`var T=mk('sacril');G.e.bf.push(T);var cw=mk('cow');G.e.bf.push(cw);offer(G.e,cw)`);

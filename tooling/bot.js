@@ -67,6 +67,7 @@ function botAttack(){const p=G.p,e=G.e;{const hz=p.hand.find(c=>c.id==='horde'&&
   const hz=p.hand.find(c=>c.id==='horde'&&cost(c)<=p.mana);if(hz){const rr=G.cmb.atk.map(u=>p.bf.find(x=>x.u==u)).filter(x=>x&&has(x,'r'));if(rr.length>=2||(rr.length&&G.e.life<=rr.reduce((n,x)=>n+pwr(x),0)+4*rr.length))exec(hz,{})}
   const f=p.hand.find(c=>c.id==='fury'&&cost(c)<=p.mana);if(f){for(const u of G.cmb.atk){const a=p.bf.find(x=>x.u==u),bu=G.cmb.blk[u],b=bu&&G.e.bf.find(x=>x.u==bu);if(b&&!kills(a,b)&&pwr(a)+3>=th(b)-b.dmg&&th(a)-a.dmg>pwr(b)){exec(f,{t:'p:'+a.u});break}if(!b&&!(G.cmb.tg&&G.cmb.tg[u])&&G.e.life<=pwr(a)+3&&G.e.life>pwr(a)){exec(f,{t:'p:'+a.u});break}}}
   if(G.ch==='odin')odinTricks();
+  spareTricks();
   bt('res')}}}
 var MAXA=0;function trk(){MAXA=Math.max(MAXA,cr(G.p).length,cr(G.e).length)}
 /* v111 Act III: accept Lucifer's Bargain when the extra mana casts something now and his army has room */
@@ -132,6 +133,7 @@ Object.assign(RATE,{tbull:7,mino:7,sphinx:7,eagle:8});
 
 /* ===== Odin bot ===== */
 Object.assign(RATE,{roar:5,hguard:7,scrb:6,odn:9,mead:5,sprm:6,gash:4,hamr:7,lstd:6,scav:5,stdb:5,slst:6,gunn:8,bald:9,ansu:5,volv:6,hagl:6,ulf:5,bsrk:6,fjrd:5,skar:6,wulf:6,gslay:6,egil:7,blod:7,skul:7,ulfk:8,star:9,bldr:5,howl:4,rage:6,mhall:7,rend:7,thegn:5,shmd:5,einw:5,skld:6,valk:7,eir:6,huscl:6,jarl:7,brynh:9,sigur:8,ghall:6,vfea:7,host:7,ofr:5,vmar:4,hugi:6,muni:5,skal:5,rser:4,fylg:6,hrav:7,ruru:6,alg:5,fehu:6,reir:4,mimr:7,rfly:5,gald:3,seid:6,ygg:8,norn:7,tiwa:6,slei:8,mjol:8,thor:9,loki:3,tyr:7,idun:5,hela:6,vlnd:5,hird:5,thrl:5,gung:6,oath:5});
+Object.assign(RATE,{rraid:5,rnaud:5,rkena:6,rgebo:5,rberk:5,risa:7,vout:6,swan:7,hugi:6,muni:6,hrav:8,scrb:6,volv:6,hgod:7,mimr:5,reir:5,tiwa:5});
 function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
  if(lcost(c)>0&&p.life<=lcost(c)+4)return null;
  const kill=n=>E.filter(x=>th(x)-x.dmg<=n&&!has(x,'w')).sort((a,b)=>val(b)-val(a))[0];
@@ -143,12 +145,18 @@ function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
   const n=(f)=>M.filter(f).length;
   if(id=='ghall')return M.length>=2?{}:null;
   if(id=='mhall')return n(x=>has(x,'u')||has(x,'i'))>=2?{}:null;
-  if(id=='ruru'||id=='alg'||id=='ygg')return M.length>=2&&p.life>8?{}:null;
-  if(id=='fehu'||id=='mimr')return p.life>9?{}:null;
-  if(id=='reir')return p.life*2<=p.max+2?{}:null;
+  /* Runes rework (Dec 13 2026) */
+  if(id=='ruru')return M.length>=2&&p.life>8?{}:null;
+  if(id=='ygg')return M.length>=2&&(typeof nRunes=='function'?nRunes(p):1)>=1?{}:null;
+  if(id=='alg')return p.life>6?{}:null;
+  if(id=='fehu')return p.life>9?{}:null;
+  if(id=='reir')return M.length>=2?{}:null;
+  if(id=='hagl')return cr(G.e).filter(x=>th(x)-x.dmg<=2).length>M.filter(x=>th(x)-x.dmg<=1).length?{}:null;
+  if(id=='rberk')return M.length<=2?{}:null;
+  if(id=='tiwa')return M.length>=2?{}:null;
   if(id=='rfly')return n(x=>has(x,'f'))>=2?{}:null;
   if(id=='idun')return M.length>=2?{}:null;
-  if(id=='ansu')return p.hand.length<=3&&p.life>6?{}:null;
+  if(id=='ansu')return M.length>=2?{}:null;
   return {}}
  switch(id){
  case'slst':{const n=Math.max(2,Math.min(6,p.fl||0));const x=kill(n);return x&&val(x)>=4?{t:'e:'+x.u}:null}
@@ -167,7 +175,13 @@ function planOdin(c,p,e,E,M){const id=c.id,t=D[id][2];
 function botBP(){const p=G.p,fl=prs()?6:9;if(G.ch!=='odin'||(p.bp||0)>=bpMax()||p.life<=fl)return false;
  const need=c=>cost(c)-p.mana;
  const cs=p.hand.filter(c=>need(c)>0&&need(c)<=bpMax()-(p.bp||0)&&plan(c)).sort((a,b)=>cardVal(b)-cardVal(a));
- if(!cs.length){if(cr(p).some(x=>x.id=='bdrunk')&&p.life-bpc()>=12){bt('bp');return true}return false}const c=cs[0];if(p.life-bpc()<fl)return false;
+ if(!cs.length){
+  /* Dec 13 2026: pay for the payoffs too, not only to afford a card (Ben: the bot should be paying Blood price) */
+  const own=id=>p.bf.some(x=>x.id==id),safe=p.life-bpc()>=10;
+  const rage=(typeof rgSync=='function'?(rgSync(p),p.rage||0):0),brAtk=cr(p).some(x=>has(x,'i')&&canAtk(x));
+  const pay=safe&&(own('bdrunk')||(own('rgebo')&&p.gbT!==(typeof hfTk=='function'?hfTk():G.turn))||(own('tithe')&&p.tth!==G.turn)||(own('rnaud')&&p.ndT!==G.turn&&rage+bpc()>=RAGE_W)||(brAtk&&rage<RAGE_W&&rage+bpc()>=RAGE_W)||(p.hand.some(x=>x.id=='hoff')&&!(p.bp>0)));
+  if(pay){bt('bp');return true}return false}
+ const c=cs[0];if(p.life-bpc()<fl)return false;
  for(let i=need(c);i>0;i--)bt('bp');return true}
 function botTaps(){const p=G.p,E=tg(G.e);
  for(const it of p.bf.filter(x=>TAPA[x.id]&&!x.tap)){
@@ -282,7 +296,8 @@ function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefin
  case'iink':case'ihekau':case'isac':{const t=thBestOwn(M,room);return t?{t:'p:'+t.u}:null}
  case'ireed':{const t=thBestOwn(M,x=>room(x)&&x.sick&&!has(x,'h'))||(p.hand.length<=3?thBestOwn(M,room):null);return t?{t:'p:'+t.u}:null}
  case'gscroll':case'iunwr':return null;
- case'tsun':case'dammit':{const t=thBestFoe(E,x=>val(x)>=4&&sunRoom(x)&&(pwr(x)>=3||nameInfo(x).keys));return t?{t:'e:'+t.u}:null}
+ case'tsun':{const t=thBestFoe(E,x=>val(x)>=4&&sunRoom(x)&&(pwr(x)>=3||nameInfo(x).keys));return t?{t:'e:'+t.u}:null}
+ case'dammit':{const t=thBestFoe(E,x=>val(x)>=3);return t?{t:'e:'+t.u}:null}
  case'ierase':case'iname':{const t=thBestFoe(E,x=>val(x)>=4);return t?{t:'e:'+t.u}:null}
  case'ichisel':{const t=thBestFoe(E,x=>x.f.split('').some(k2=>'fwvdzrxb'.includes(k2)));return t?{t:'e:'+t.u}:null}
  case'dpart':{const t=thBestFoe(E,x=>D[x.id][1]<=3&&val(x)>=3&&sunRoom(x));return t?{t:'e:'+t.u}:null}
@@ -291,7 +306,7 @@ function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefin
  case'dsever':{const t=E.filter(x=>!has(x,'w')).sort((a,b)=>D[b.id][1]-D[a.id][1]||ev(b)-ev(a))[0];return t&&D[t.id][1]>=3&&E.length<AM()&&!(typeof A3ONE!='undefined'&&A3ONE.includes(t.id))?{}:null}
  case'dsplit':return E.length<AM()&&E.filter(x=>!has(x,'w')&&D[x.id][1]<=2).length>=2?{}:null;
  case'dkhep':return p.gy.some(x=>isC(x)&&!TOKE.includes(x.id))&&M.length<=3?{}:null;
- case'dren':return p.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).length>=2?{}:null;
+ case'dren':return p.gy.filter(x=>isC(x)&&!TOKE.includes(x.id)).length>=1?{}:null;
  case'inarm':return M.length>=2?{}:null;
  case'ytrap':{const t=thBestFoe(E,x=>!x.tap);return t&&M.some(canAtk)?{t:'e:'+t.u}:null}
  case'ycopy':{const t=thBestOwn(M,x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length});return t?{t:'p:'+t.u}:null}
@@ -301,7 +316,7 @@ function planThoth(c,p,e,E,M){const id=c.id,k=D[id][2];if(k==='C')return undefin
  case'yvizier':return M.filter(wearsAny).length>=1?{}:null;
  case'ywarn':return null;
  case'gnile':return p.life<=p.max-4?{}:null;
- case'gweigh':{const lose=x=>D[x.id][1]>glyphsOn(x)+amOf(x).length;const a=E.filter(lose).reduce((n,x)=>n+val(x),0),b=M.filter(lose).reduce((n,x)=>n+val(x),0);return a>=b+5?{}:null}
+ case'gweigh':{const lose=x=>D[x.id][1]>glyphsOn(x)+amOf(x).length;const L=E.filter(lose);return(L.length>=2||L.reduce((n,x)=>n+val(x),0)>=5)?{}:null}
  case'yledger':return nmFree(p).length||M.some(x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length})?{}:null;
  case'yread':case'ysenet':return{};
  default:return (k==='E'||k==='A')?(onbf()?null:{}):null}}
@@ -330,6 +345,83 @@ Object.assign(RATE,{tscr:5,tsun:6,tscar:5,tpen:4,dsk:4,dbal:5,dcut:7,dpart:5,dem
 {const _oh=orderHand;orderHand=function(p){const h=_oh(p);if(G.ch!=='wukong')return h;if(p.fcp>=0&&(p.cp||0)===p.fcp){return h.slice().sort((a,b)=>cost(b)-cost(a))}return h}}
 Object.assign(WKP,{wbreath:7,waugury:4.5});
 
+/* ===== Dec 13 2026 bot pass (card performance report): the bot held tricks, never cast Shield-Push, held Weighing / Names of the Dead, and attacked through its own Aspis Wall ===== */
+const TRK={aegis:{p:2,h:2,t:1},fury:{p:3,t:1},howl:{p:()=>wnd(G.p)?3:2,t:1},oath:{p:3,h:3,t:1},
+ rally:{p:1,h:1},lstd:{p:()=>wnd(G.p)?3:2,h:()=>wnd(G.p)?3:2},rage:{p:()=>(typeof hfFrz=='function'&&hfFrz(G.p))?7:wnd(G.p)?5:3},hoff:{p:()=>(G.p.bp||0)>0?2:1},horde:{p:a=>has(a,'r')?4:3}};
+const trkV=(v,a)=>typeof v=='function'?v(a):(v||0);
+/* what one attacker gains from +P/+H: a blocker it now kills, its own life saved, or face damage */
+function trkOne(a,P,H){const e=G.e,bu=G.cmb.blk[a.u],b=bu&&e.bf.find(x=>x.u==bu);
+ if(b){const k0=kills(a,b),k1=pwr(a)+P>=th(b)-b.dmg&&!(kw(b,'z')&&!b.rs),d0=pwr(b)>=th(a)-a.dmg,d1=pwr(b)>=th(a)-a.dmg+H;
+  return(!k0&&k1?val(b):0)+(d0&&!d1?val(a):0)+(kw(a,'b')&&k1?Math.max(0,pwr(a)+P-(th(b)-b.dmg))-Math.max(0,pwr(a)-(th(b)-b.dmg)):0)}
+ if(G.cmb.tg&&G.cmb.tg[a.u])return 0;
+ return P}
+function spareTricks(){const p=G.p;
+ for(let n=0;n<6;n++){
+  const atk=G.cmb.atk.map(u=>p.bf.find(x=>x.u==u)).filter(Boolean);if(!atk.length)return;
+  /* keep mana for a card the bot still wants to cast after combat */
+  const want=p.hand.filter(c=>!TRK[c.id]&&cost(c)<=p.mana&&(()=>{try{return plan(c)}catch(e){return null}})()).map(cost);
+  const reserve=want.length?Math.min(...want):0;
+  let best=null,bv=0,bt0=null;
+  for(const c of p.hand){const k=TRK[c.id];if(!k||cost(c)>p.mana)continue;if(c.id=='oath'&&lcost(c)>0&&p.life<=lcost(c)+4)continue;
+   if(reserve&&p.mana-cost(c)<reserve)continue;
+   let v=0,t=null;
+   if(k.t){for(const a of atk){const g=trkOne(a,trkV(k.p,a),trkV(k.h,a));if(g>v){v=g;t=a}}}
+   else v=atk.reduce((m,a)=>m+trkOne(a,trkV(k.p,a),trkV(k.h,a)),0);
+   const face=atk.filter(a=>!G.cmb.blk[a.u]&&!(G.cmb.tg&&G.cmb.tg[a.u])).reduce((m,a)=>m+pwr(a),0);
+   if(G.e.life>face&&G.e.life<=face+(k.t?trkV(k.p,t||atk[0]):atk.filter(a=>!G.cmb.blk[a.u]).reduce((m,a)=>m+trkV(k.p,a),0)))v+=20;
+   if(v>bv){bv=v;best=c;bt0=t}}
+  if(!best||bv<2)return;
+  exec(best,bt0?{t:'p:'+bt0.u}:{})}}
+/* defending: Testudo / Aegis / Blood Oath on a blocker when it turns the trade */
+{const _bb=botBlock;botBlock=function(){const p=G.p,c=G.cmb;
+ const _res=bt;let hooked=false;
+ bt=function(x){if(x==='res'&&!hooked){hooked=true;try{for(const id of['aegis','oath','fury']){const tr=p.hand.find(q=>q.id==id&&cost(q)<=p.mana);if(!tr)continue;if(id=='oath'&&lcost(tr)>0&&p.life<=lcost(tr)+4)continue;const k=TRK[id];
+   for(const a of c.atk.map(u=>G.e.bf.find(y=>y.u==u)).filter(Boolean)){const bu=c.blk[a.u],b=bu&&p.bf.find(y=>y.u==bu);if(!b)continue;
+    const dies=pwr(a)>=th(b)-b.dmg,saved=pwr(a)<th(b)-b.dmg+trkV(k.h,b),kill0=pwr(b)>=th(a)-a.dmg,kill1=pwr(b)+trkV(k.p,b)>=th(a)-a.dmg;
+    if((dies&&saved)||(!kill0&&kill1)){exec(tr,{t:'p:'+b.u});break}}}}catch(e){}}
+  return _res.apply(this,arguments)};
+ try{return _bb.apply(this,arguments)}finally{bt=_res}}}
+/* Shield-Push: cast before attacking when two or more Phalanx members can swing */
+{const _pl=plan;plan=function(c){if(c.id=='push'){const M=cr(G.p).filter(x=>has(x,'p')&&!x.tap&&!x.sick);return M.length>=2?{}:null}return _pl.apply(this,arguments)}}
+/* Aspis Wall: don't attack when the wall pays more than the attack would */
+{const _ba=botAttack;botAttack=function(){const p=G.p;try{const w=p.bf.filter(x=>x.id=='wall');if(w.length){const m=1+Math.max(...w.map(x=>(x.rec&&x.rec.m)||0));
+  const pay=cr(p).filter(c=>has(c,'p')&&c.def).length*m;const pl=attackPlan(p,G.e);const S=pl&&pl.S||[];
+  const exp=S.reduce((n,a)=>n+pwr(a),0)-cr(G.e).filter(b=>!b.tap).reduce((n,b)=>n+Math.min(pwr(b),3),0);
+  if(pay>=2&&pay>=exp&&G.e.life>S.reduce((n,a)=>n+pwr(a),0))return}}catch(e){}return _ba.apply(this,arguments)}}
+/* Sack of Ismarus got cheap (2) and the bot fired it with one Raider out: wait for 3+ Raiders or lethal */
+{const _pl2=plan;plan=function(c){if(c.id=='sack'){const r=cr(G.p).filter(x=>has(x,'r')).length;return(r>=3||2*r>=G.e.life)?{}:null}return _pl2.apply(this,arguments)}}
+/* Dec 14 2026 (Ben): Blood price is worth paying below the life floor when not paying costs more life.
+   The floor (9, or 6 under pressure) only guards against bleeding out for value; it must not stop the bot
+   paying 1-2 life to cast the blocker or removal that stops a bigger hit, or the trick that saves a blocker. */
+const bpRoom=()=>{const p=G.p,c=bpc();return Math.max(0,Math.min(bpMax()-(p.bp||0),Math.floor((p.life-1)/c)))};
+/* face damage the opponent's army could deal next turn into the blockers we have (estimate) */
+function bpThreat(add,drop){const p=G.p,A=cr(G.e).filter(x=>!(drop&&drop.has(x.u))&&pw(x)>0&&!has(x,'k')).map(x=>Object.assign({},x,{tap:0,sick:0,def:0}));
+ const B=cr(p).filter(x=>!x.tap&&!has(x,'n'));if(add)B.push(add);
+ try{return combatEval(A,B,p.life,{}).dmg}catch(e){return A.reduce((n,x)=>n+pwr(x),0)}}
+function bpDefend(){const p=G.p;if(G.ch!=='odin'||G.phase!=='main')return false;const room=bpRoom();if(!room)return false;
+ const t0=bpThreat(),c1=bpc();if(t0<=0)return false;let best=null,bg=0,bn=0;
+ for(const c of p.hand){const need=cost(c)-p.mana;if(need<=0||need>room)continue;let pl;try{pl=plan(c)}catch(e){pl=null}if(!pl)continue;
+  let t1=t0;
+  if(D[c.id][2]=='C'){const x=mk(c.id);x.sick=0;t1=bpThreat(x)}
+  else if(pl.t&&pl.t.startsWith('e:')){const u=+pl.t.slice(2);t1=bpThreat(null,new Set([u]))}
+  else continue;
+  const paid=need*c1,saved=t0-t1;
+  /* pay when it saves more life than it costs, or when it turns a lethal hit into one we survive */
+  const ok=(saved>paid)||(t0>=p.life&&t1<p.life-paid);
+  if(ok&&saved-paid>bg-bn){best=c;bg=saved;bn=paid}}
+ if(!best)return false;for(let i=cost(best)-p.mana;i>0;i--)bt('bp');return true}
+{const _bp=botBP;botBP=function(){if(_bp.apply(this,arguments))return true;try{return bpDefend()}catch(e){return false}}}
+/* defending: pay Blood price to fund Aegis / Blood Oath / Fury on a blocker when the blocker it saves (or the attacker it kills) is worth more than the life */
+{const _bb2=botBlock;botBlock=function(){const p=G.p,c=G.cmb;
+ if(G.ch==='odin'){const _r=bt;let hk=false;
+  bt=function(x){if(x==='res'&&!hk){hk=true;try{const room=bpRoom();if(room){for(const id of['aegis','oath','fury']){const tr=p.hand.find(q=>q.id==id&&cost(q)>p.mana&&cost(q)-p.mana<=room);if(!tr)continue;if(id=='oath'&&lcost(tr)>0)continue;const k=TRK[id],paid=(cost(tr)-p.mana)*bpc();
+    for(const a of c.atk.map(u=>G.e.bf.find(y=>y.u==u)).filter(Boolean)){const bu=c.blk[a.u],b=bu&&p.bf.find(y=>y.u==bu);if(!b)continue;
+     const dies=pwr(a)>=th(b)-b.dmg,saved=pwr(a)<th(b)-b.dmg+trkV(k.h,b),kill0=pwr(b)>=th(a)-a.dmg,kill1=pwr(b)+trkV(k.p,b)>=th(a)-a.dmg;
+     const g=(dies&&saved?val(b):0)+(!kill0&&kill1?val(a):0);
+     if(g>=paid+3&&p.life-paid>Math.max(2,bpThreat()/2)){for(let i=cost(tr)-p.mana;i>0;i--)_r('bp');if(cost(tr)<=p.mana)exec(tr,{t:'p:'+b.u});break}}}}}catch(e){}}
+   return _r.apply(this,arguments)};
+  try{return _bb2.apply(this,arguments)}finally{bt=_r}}
+ return _bb2.apply(this,arguments)}}
 /* ===== market bot (patch_market): a greedy but sensible trader, used by the sims ===== */
 function botMkVal(id){return RATE[id]==null?5:RATE[id]}
 function botRv(r){return botMkVal(r.id)+r.k}

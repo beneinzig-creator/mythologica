@@ -2,8 +2,8 @@
 const TOKE=['sold','ein'];
 CO.N='#9fb4c8';CO.M='#a58bc4';CO.F='#d4642a';CO.H='#7f9a9a';
 Object.assign(KWT,{u:'Bloodlust.',i:'Battle-rage.',j:'Pack.',t:'Forged.'});
-Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power.',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
-const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop. Healing lowers it, unless the card says it doesn\'t. Enemies have Rage too. At 6 Rage your Berserkers are in a Frenzy: +1/+0.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
+Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power (+3 in a Frenzy, at 6 or more Rage).',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
+const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage is the life you have lost since the start of your last turn (shown next to your life), so it builds while you bleed and fades a turn after you stop. Healing doesn\'t lower it. Enemies have Rage too. At 6 Rage you are in a Frenzy: Battle-rage gives +3 power instead of +2.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
 Object.assign(ARCH,{B:'Berserkers',V:'Valhalla',H:'Runes'});
 /* ---- Odin cards ---- */
 Object.assign(D,{
@@ -149,22 +149,20 @@ hela:(s,o,t)=>{const z=sideOf(t);if(z)destroyIt(z,t)}
 });
 Object.assign(TS,{gung:'c',oath:'c',howl:'c',rend:'c',gald:'c',seid:'c',loki:'c',hela:'d',ofr:'pc',gash:'pc',slst:'c'});TSM.d='Choose an army member that has damage on it.';
 const LC={oath:2,ruru:3,alg:2,fehu:3,reir:2,gald:1,seid:1,ygg:2,tiwa:1,ansu:1,hagl:1};
-const lcost=c=>{const b=LC[c.id]||0;return b?Math.max(0,b-((G&&G.p&&G.p.bf.some(x=>x.id=='rser'))?1:0)):0};
-const TAPA={reir:{fn:s=>{s.life+=hcap(s,1);log('The Rune of Eir restores 1 life.')}},tiwa:{dmg:1},mjol:{dmg:2}};
+const lcost=c=>LC[c.id]||0;
+const TAPA={mjol:{dmg:2}};
 /* Rage-safe heal (2026-11-28): no longer stops at half life; the amount doesn't lower Rage (allowance read by rgSync in hero_flow.js) */
 const hcap=(s,n)=>{s.rk=(s.rk||0)+n;return n};const BPB=1,BPCAP=5;const bpOwn=id=>G.p?G.p.bf.filter(x=>x.id==id).length:0;
 /* v110: the price rises by 1 per use each fight, capped at 5; the Blót Bowl takes 1 off (never below 1); The Hanged God allows 2 per turn */
-const bpc=()=>Math.max(1,Math.min(BPCAP,BPB+((G.e&&G.e.bpn)||0)+1)-bpOwn('blot'));const bpMax=()=>1+(bpOwn('hgod')?1:0);
+/* hero flow (Dec 2026): the price is a flat 2 life (the escalating price starved Odin of mana after turn 3); Mead of Kvasir adds a payment this turn */
+const bpc=()=>Math.max(1,BPB+1-bpOwn('blot'));const bpMax=()=>1+(bpOwn('hgod')?1:0)+(G.p&&G.p.kvt===G.turn?1:0);
 function bloodPrice(){const p=G.p;if(G.ch!='odin'||!['main','blockP','dmgP'].includes(G.phase))return;if((p.bp||0)>=bpMax())return msg('Blood price: at most '+bpMax()+' per turn.');const c=bpc();if(p.life<=c)return msg('You cannot spare any more life.');p.life-=c;G.e.bpn=(G.e.bpn||0)+1;p.mana+=1;p.bp=(p.bp||0)+1;log('Blood price: you pay '+c+' life for 1 mana.');bpHooks(p);chk();render()}
 function bpHooks(p){cr(p).filter(x=>x.id=='bdrunk').forEach(x=>{x.pa++;x.pd++;log('The Blood-Drunk Berserker grows: +1/+1.')});
  if(bpOwn('tithe')&&p.tth!==G.turn){p.tth=G.turn;const g=(p.fl||0)>=3?2:1;p.rk=(p.rk||0)+g;p.life=Math.min(p.max,p.life+g);log('Tithe of the Slain: you gain '+g+' life back.')}}
-const bpBtn=()=>G.ch=='odin'&&G.p?`<button class="b" data-b="bp" title="Pay ${bpc()} life to gain 1 mana (the price rises by 1 each time this fight, up to ${BPCAP}) (up to ${bpMax()} times per turn)"${(G.p.bp||0)>=bpMax()||G.p.life<=bpc()?' disabled':''}>Blood price ${bpc()}❤→◆ (${G.p.bp||0}/${bpMax()})</button>`:'';
+const bpBtn=()=>G.ch=='odin'&&G.p?`<button class="b" data-b="bp" title="Pay ${bpc()} life to gain 1 mana (up to ${bpMax()} times per turn)"${(G.p.bp||0)>=bpMax()||G.p.life<=bpc()?' disabled':''}>Blood price ${bpc()}❤→◆ (${G.p.bp||0}/${bpMax()})</button>`:'';
 function upk2(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;
  if(n('fehu')){s.mana+=n('fehu');log('Fehu grants extra mana.')}
  if(n('drpn')){s.mana+=n('drpn');log('Draupnir grants extra mana.')}
- if(n('ansu')&&s.hand.length<=2){draw(s,n('ansu'));log('Ansuz whispers: you draw a card.')}
- if(n('mimr')){if(!wnd(s))s.life-=n('mimr');draw(s,n('mimr'));log("Mimir's Well: a card, at a cost in blood.")}
- if(n('ygg')){s.life+=hcap(s,n('ygg'));log('Yggdrasil restores 1 life.')}
  if(n('idun')&&cr(s).some(c=>c.dmg>0)){cr(s).forEach(c=>heal(c,n('idun')));log("Idunn's Apples mend the army.")}}
 /* ---- Norse opponents ---- */
 Object.assign(D,{
