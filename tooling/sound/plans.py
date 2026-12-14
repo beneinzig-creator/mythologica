@@ -204,6 +204,13 @@ def plan_build(s):
 
 
 BUILD = {
+ 'music/foe-loki': dict(key='A', minor=1, meter='6/8', bpm=104, genre="sly, playful Nordic folk trickster tune with only three elements: plucked kantele, jaw harp and a frame drum",
+    lead='plucked kantele (Finnish zither) playing a catchy, twisting, cheeky melody that sneaks up and down the scale',
+    support=['a jaw harp (mouth harp) giving springy, laughing boing accents at the end of phrases, like a trickster snickering', 'a dry frame drum hitting off the beat, so the rhythm seems to dodge and skip'],
+    intro='a lone jaw harp boing, then the kantele sneaks in on tiptoe, quiet and teasing', build='the same three parts get quicker and more tangled: the kantele runs faster in little scurrying figures, the jaw harp answers more often, the drum gets busier',
+    climax='peak with still only the same three parts: the kantele melody high and fast, the jaw harp laughing on every phrase, the drum skipping hard, mischievous and dizzying but still catchy', release='slips back to the jaw harp and a quiet kantele phrase, as if the trickster tiptoes away',
+    mood='mischievous, sly and playful, a trickster god grinning in a torchlit hall of shifting shapes; light-footed, more mischief than menace; three parts only',
+    sparse=1, neg=['electric guitar', 'bagpipes', 'nyckelharpa', 'fiddle', 'violin', 'choir', 'singing', 'brass', 'orchestra', 'heavy metal', 'circus music', 'cartoon comedy', 'full band']),
  'music/foe-fenrir': dict(key='D', minor=1, meter='6/8', bpm=140, genre='dark Nordic folk metal hunting music with only three elements: a wordless female kulning voice, electric guitar and war drums',
     lead='kulning: a wordless Scandinavian female herding call that sounds like a wolf howl, singing a wild, catchy hunting melody',
     support=['one electric guitar playing a low riff: clean and palm-muted at first, more distorted as the energy rises', 'war drums in a galloping 6/8 rhythm like running wolves'],

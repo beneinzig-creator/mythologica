@@ -2762,5 +2762,289 @@
     }
    ]
   }
+ },
+ "foe/loki/idle-1.mp3": {
+  "prompt": "A soft, sly, sneaky snicker under the breath and a raven's quiet croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when waiting and scheming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/loki/angry-1.mp3": {
+  "prompt": "A sharp, offended hiss and a raven's harsh, angry caw that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/loki/angry-2.mp3": {
+  "prompt": "A sharp, offended hiss and a raven's harsh, angry caw that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/loki/rage-1.mp3": {
+  "prompt": "A shrill, furious trickster's cackle turning into a snarl, with ravens shrieking that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/loki/happy-1.mp3": {
+  "prompt": "A gleeful, mischievous giggle and a raven's pleased chuckling croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when pleased with a trick, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/loki/happy-2.mp3": {
+  "prompt": "A gleeful, mischievous giggle and a raven's pleased chuckling croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when pleased with a trick, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/loki/worry-1.mp3": {
+  "prompt": "A nervous, uncertain little hum and a raven shuffling its feathers that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.2,
+  "kind": "sfx"
+ },
+ "foe/loki/sad-1.mp3": {
+  "prompt": "A long, deflated sigh fading into silence and a lone raven's low croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/loki/win-1.mp3": {
+  "prompt": "A crowd of sly imps cackling and snickering in delight while ravens caw and flap that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/loki/win-2.mp3": {
+  "prompt": "A crowd of sly imps cackling and snickering in delight while ravens caw and flap that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/loki/dead-1.mp3": {
+  "prompt": "An empty cloak dropping onto wooden floorboards with a puff of breath and a few raven feathers settling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/loki/rule-1.mp3": {
+  "prompt": "A quick sleight of hand: cloth whisked away and a card flicked out of sight, then a raven's wings fluttering. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/loki/rule-2.mp3": {
+  "prompt": "A quick sleight of hand: cloth whisked away and a card flicked out of sight, then a raven's wings fluttering. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/loki/big-1.mp3": {
+  "prompt": "A shape-shifting rush: a cloak swirling, a burst of raven wings, then a sly breathy laugh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/loki/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on a plucked kantele (zither), a jaw harp and a dry frame drum. Loki's Court: a springy jaw harp boing, a quick, sly, twisting kantele phrase and one dry frame drum hit, ending on a cheeky unresolved note. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/foe-loki-1.mp3": {
+  "prompt": "A minor, 6/8 104 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Am | F | Dm | E -> Am | F | Dm E7 | Am",
+  "seconds": 100,
+  "kind": "music",
+  "plan": {
+   "positive_global_styles": [
+    "sly, playful Nordic folk trickster tune with only three elements: plucked kantele, jaw harp and a frame drum",
+    "key of A minor; the V chord is E major with Ab as the leading tone",
+    "6/8 time, 104 BPM, steady tempo throughout",
+    "lead: plucked kantele (Finnish zither) playing a catchy, twisting, cheeky melody that sneaks up and down the scale",
+    "also: a jaw harp (mouth harp) giving springy, laughing boing accents at the end of phrases, like a trickster snickering",
+    "also: a dry frame drum hitting off the beat, so the rhythm seems to dodge and skip",
+    "functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones",
+    "exciting, characterful and cinematic, every instrument clearly audible, never generic",
+    "mischievous, sly and playful, a trickster god grinning in a torchlit hall of shifting shapes; light-footed, more mischief than menace; three parts only"
+   ],
+   "negative_global_styles": [
+    "atonal",
+    "dissonant clusters",
+    "unresolved ending",
+    "fade-out ending",
+    "random noodling",
+    "modulating away from the home key",
+    "synthesizer",
+    "lyrics",
+    "English words",
+    "electric guitar",
+    "bagpipes",
+    "nyckelharpa",
+    "fiddle",
+    "violin",
+    "choir",
+    "singing",
+    "brass",
+    "orchestra",
+    "heavy metal",
+    "circus music",
+    "cartoon comedy",
+    "full band"
+   ],
+   "sections": [
+    {
+     "section_name": "Intro",
+     "positive_local_styles": [
+      "a lone jaw harp boing, then the kantele sneaks in on tiptoe, quiet and teasing",
+      "over Am, quiet, setting the scene"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 8000,
+     "lines": []
+    },
+    {
+     "section_name": "Theme and first cadence",
+     "positive_local_styles": [
+      "main theme on plucked kantele (Finnish zither) playing a catchy, twisting, cheeky melody that sneaks up and down the scale: Am | F | Dm | E (half cadence on E), then Am | F | Dm E7 | Am",
+      "full perfect cadence E7 to Am by the end of this section: the melody's Ab resolves up to A, a clear arrival home"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 27000,
+     "lines": []
+    },
+    {
+     "section_name": "Build",
+     "positive_local_styles": [
+      "the same three parts get quicker and more tangled: the kantele runs faster in little scurrying figures, the jaw harp answers more often, the drum gets busier",
+      "Chords: C | G | F | E, repeated, ending on E for tension",
+      "energy and volume rise steadily; no new instruments enter, the same parts play harder, higher and denser"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 30000,
+     "lines": []
+    },
+    {
+     "section_name": "Climax",
+     "positive_local_styles": [
+      "peak with still only the same three parts: the kantele melody high and fast, the jaw harp laughing on every phrase, the drum skipping hard, mischievous and dizzying but still catchy",
+      "theme at full power: Am | F | Dm | E, then Am | F | Dm E7 | Am",
+      "the loudest, most intense part of the track"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 25000,
+     "lines": []
+    },
+    {
+     "section_name": "Release and final cadence",
+     "positive_local_styles": [
+      "slips back to the jaw harp and a quiet kantele phrase, as if the trickster tiptoes away",
+      "drops back to quiet; final cadence Dm | E7 | Am",
+      "ends on a sustained Am chord, then stops cleanly"
+     ],
+     "negative_local_styles": [
+      "fade-out",
+      "new material",
+      "ending on any chord other than Am"
+     ],
+     "duration_ms": 10000,
+     "lines": []
+    }
+   ]
+  }
+ },
+ "music/norse-won-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for winning a fight in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. A short cry of triumph: a long wooden lur horn calls four rising notes ending on the home note over one deep frame drum hit, then rings out bright. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/norse-lost-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for losing a fight in a mythology card game. Played on tagelharpa (bowed lyre), a deep frame drum, a bone flute and a long wooden lur horn. A short mournful fall: a low lur horn plays a slow falling minor phrase over a soft drone note, settling on the minor home note and fading. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums.",
+  "seconds": 4,
+  "kind": "music"
+ },
+ "music/norse-victory-1.mp3": {
+  "prompt": "Triumphant victory fanfare, about 14 seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in the Norse Nine Worlds. The hero has fought through the Nine Worlds and the way onward opens: the sound of a Viking feast hall roaring in triumph, horns raised. In D major, ending on a big D major chord. Instruments: two long wooden lur horns, a choir of deep wordless Viking voices with one great shout, large war drums, a bowed tagelharpa and frame drums. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine). Avoid: sad or minor-key endings, fading away, modern orchestral trailer sounds, electric guitar.",
+  "seconds": 14,
+  "kind": "music"
+ },
+ "music/norse-map-1.mp3": {
+  "prompt": "A minor, 3/4 80 BPM, willow flute + kantele + soft frame drum; cadence E7-Am by 0:35, calm wandering middle in C, theme returns, ends Am",
+  "seconds": 150,
+  "kind": "music",
+  "plan": {
+   "positive_global_styles": [
+    "calm Nordic folk travelling music, instrumental, only three elements: a willow flute (seljefloyte), a plucked kantele and a soft frame drum",
+    "key of A minor; the V chord is E major with G# as the leading tone",
+    "3/4 time, 80 BPM, steady, unhurried tempo throughout",
+    "lead: willow flute playing a clear, singable, gently haunting melody",
+    "also: plucked kantele playing a flowing, rippling accompaniment",
+    "also: a soft frame drum, felt more than heard, like distant footsteps",
+    "functional tonal harmony, clear 4- and 8-bar phrases, gentle V-i cadences, melody phrases end on chord tones",
+    "wide, open and peaceful but a little uneasy: travelling across snowy fjords, rune stones and the roots of the World Tree; three parts only; every instrument clearly audible, never generic"
+   ],
+   "negative_global_styles": [
+    "atonal",
+    "dissonant clusters",
+    "unresolved ending",
+    "fade-out ending",
+    "random noodling",
+    "modulating away from the home key",
+    "synthesizer",
+    "lyrics",
+    "English words",
+    "electric guitar",
+    "heavy drums",
+    "war drums",
+    "bagpipes",
+    "nyckelharpa",
+    "fiddle",
+    "choir",
+    "brass",
+    "epic trailer",
+    "crescendo to a big climax"
+   ],
+   "sections": [
+    {
+     "section_name": "Intro",
+     "positive_local_styles": [
+      "kantele alone, rippling softly over Am, setting the scene of a quiet snowy landscape"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 10000,
+     "lines": []
+    },
+    {
+     "section_name": "Theme and first cadence",
+     "positive_local_styles": [
+      "willow flute enters with the main theme: Am | F | Dm | E (half cadence on E), then Am | F | Dm E7 | Am",
+      "full perfect cadence E7 to Am by the end of this section: the melody's G# resolves up to A, a clear, peaceful arrival home"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 25000,
+     "lines": []
+    },
+    {
+     "section_name": "Wandering middle",
+     "positive_local_styles": [
+      "a second, more open melody on the willow flute, moving to the relative major: C | G | F | E, the frame drum now gently marking each bar",
+      "still calm and unhurried, a slight lift in brightness like sunlight on the snow, ending on E for gentle tension"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 40000,
+     "lines": []
+    },
+    {
+     "section_name": "Theme returns",
+     "positive_local_styles": [
+      "the main theme returns on the willow flute, a little fuller, the kantele answering each phrase: Am | F | Dm | E, then Am | F | Dm E7 | Am",
+      "never loud: the same three parts, warm and steady"
+     ],
+     "negative_local_styles": [],
+     "duration_ms": 45000,
+     "lines": []
+    },
+    {
+     "section_name": "Outro and final cadence",
+     "positive_local_styles": [
+      "drops back to flute and kantele alone; final cadence Dm | E7 | Am",
+      "ends on a sustained A minor chord, quiet, then stops cleanly so it can loop"
+     ],
+     "negative_local_styles": [
+      "fade-out",
+      "new material",
+      "ending on any chord other than Am"
+     ],
+     "duration_ms": 30000,
+     "lines": []
+    }
+   ]
+  }
  }
 }
