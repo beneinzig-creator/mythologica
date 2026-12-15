@@ -9,6 +9,17 @@ Only Odysseus's cards change. No names or art change. Every effect is written on
 ## Ben's follow-up edits (Dec 14, after the sims below)
 Sack of Ismarus and Spear of Ares now cost 1, and Spear of Ares no longer brings a Camp Follower. Close Ranks is back to its original text. Bastion of Sparta now costs 0. The sim numbers below were measured before these edits.
 
+A short re-run checked the four edited cards: about 1,080 fights across the normal, Phalanx and Raider decks. The table shows each card's win rate in fights where it was cast, compared with the overall rate. Odysseus's overall win rate didn't move: 71.0% → 72.5%, within noise.
+
+| card | edit | cast when drawn | win when cast vs overall |
+|---|---|---|---|
+| Sack of Ismarus | 2 → 1 mana | 93% → 85% | −13 → **0** |
+| Spear of Ares | 2 → 1 mana, no Camp Follower | 78% → 71% | −10 → **0** |
+| Bastion of Sparta | 1 → 0 mana | 67% → 67% | −10 → **+6** |
+| Close Ranks | reverted to the original | 32% → 52% | −6 → **+20** (54 fights; it was +18 before this pass) |
+
+**Power.** Odysseus is strong right now, but his opponents haven't been tuned yet. Ben's call: tune the opponents first, then judge whether Odysseus is too strong.
+
 ## The short version
 - **Flow is much better for every deck type.** Fights are 1.2 to 2.0 turns shorter, and long fights (11+ turns) dropped from 15–26% to 7–18%. Odysseus plays more cards and makes more offers each turn, and turns where he has an army but doesn't attack fell from about 53% to about 46%.
 - **Phalanx is fixed the most in how it plays, but it is still the slowest deck.** The new Phalanx cards now get cast two to five times as often. They turn defense form into attacks, damage and card draw. The Phalanx deck still averages 7.6 turns, with 18% long fights.
