@@ -19,7 +19,7 @@ const amTuck=c=>typeof amOf=='function'&&isC(c)?amOf(c).filter(a=>!a.ren):[];
   const slot=A.map((a,k)=>card(a,t+':'+a.u).replace('class="cd','class="cd amtk').replace(/style="/,'style="--k:'+k+';')).reverse().join('');
   h='<div class="amslot" style="z-index:'+Math.max(0,(zi||1)-1)+';top:'+(yo||0)+'px">'+slot+'</div>'+h}}}catch(e){}return h}}
 /* a worn Name shows only what it gives the wearer, not its "Attach (◆1) ..." item text */
-function nmWorn(a){const t=String(TXT[a.id]||D[a.id][6]||'').replace(/<[^>]+>/g,'');const m=/it gains (.*?)(?: \(“When it enters” doesn't happen again\.\))? If the wearer leaves/.exec(t);if(!m)return t;const x=m[1];return x.charAt(0).toUpperCase()+x.slice(1)+'.'}
+function nmWorn(a){const t=String(TXT[a.id]||D[a.id][6]||'').replace(/<[^>]+>/g,'');const m=/it gains (.*?)(?: \(“When it enters” doesn't happen again\.\))? If the wearer leaves/.exec(t);if(!m)return t;const x=m[1].replace(/\.$/,'');return x.charAt(0).toUpperCase()+x.slice(1)+'.'}
 {const _tf=thFxp;thFxp=function(c,L){try{if(!isC(c))return;const g=c.gl||[];if(g.length)L.push('<b>Glyphs</b> ('+g.length+'/3): '+g.map(glName).join(', ')+'.');
  if(typeof amOf=='function')amOf(c).forEach(a=>{const d=D[a.id];L.push('<b>'+(a.ren?d[0]:'Wears '+d[0])+'</b>: '+(a.ren?nmWorn(a):String(TXT[a.id]||d[6]).replace(/^\s*Amulet \(equip [^)]*\)\.\s*/,''))+((a.gl||[]).length?' Glyphs: '+a.gl.map(glName).join(', ')+'.':''))})}catch(e){return _tf.apply(this,arguments)}}}
 {const _ab=amBadge;amBadge=function(c,t){try{if(typeof amOf!='function')return _ab.apply(this,arguments);const N=amOf(c).filter(a=>a.ren);if(!N.length)return'';const M=G&&G.mode;
