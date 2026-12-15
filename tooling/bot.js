@@ -453,3 +453,30 @@ function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkW
  if(G.phase=='mkt'){G.mk=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
 {const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];if(nd&&nd.t=='market')return botMarket();return _bl.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(G.mkBounty&&n.t=='fight'&&n.el&&!n.cleared)return 20;if(n.t=='market')return !n.done&&G.act>=1&&typeof MKTN!='undefined'&&MKTN?9:0;return _bs.apply(this,arguments)}}
+/* ===== Dec 14 2026: Odysseus offers for value, not only to afford a card =====
+   The old bot offered only to pay for a card it couldn't afford (0.29 offers a turn), so the Offering payoffs
+   (Hades, Eternal Pyre, Altar of Zeus, Telemachus) and the "when offered" bodies were rarely used.
+   Now, after casting, it offers an army member when what the offer pays beats the body it gives up, plus the
+   blocking it loses. Before attacking it only offers bodies that can't attack this turn, or for lethal. */
+const OFV={argus:2.5,augur:1.5,tbull:4,cass:3,mino:3,sphinx:2.5,cerb:5,thanat:4,myrsh:2};
+const ofN=(p,id,skip)=>p.bf.filter(x=>x.id===id&&x!==skip).length;
+function ofFace(c){const p=G.p;return 3*ofN(p,'hades',c)+2*ofN(p,'pyre',c)+(c.id==='mino'?3:0)}
+function ofPay(c){const p=G.p,E=cr(G.e).length;let v=ofFace(c)+2.5*ofN(p,'zeus',c)+2*ofN(p,'telem',c);
+ const t=OFV[c.id]||0;if(['cass','thanat','cerb','tbull'].includes(c.id)&&!E)v+=c.id==='tbull'?2.5:0;else v+=t;
+ /* the mana only counts when it lets us cast something we can't afford now */
+ if(v>0){const m=p.mana+sv(c)+(p.bf.some(x=>x.id=='altar')?1:0);if(p.hand.some(h=>cost(h)>p.mana&&cost(h)<=m))v+=1.5}return v}
+function ofThreat(skip){const p=G.p;const A=cr(G.e).filter(x=>pw(x)>0&&!has(x,'k')).map(x=>Object.assign({},x,{tap:0,sick:0,def:0}));
+ const B=cr(p).filter(x=>x!==skip&&!x.tap&&!has(x,'n'));if(!A.length)return 0;try{return combatEval(A,B,p.life,{}).dmg}catch(e){return 0}}
+function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return false;botHades();if(G.hq)return false;const M=cr(p);if(!M.length)return false;
+ /* lethal from offers alone */
+ const face=M.map(c=>[c,ofFace(c)]).filter(x=>x[1]>0);
+ if(face.length&&face.reduce((n,x)=>n+x[1],0)>=G.e.life){const c=face.sort((a,b)=>b[1]-a[1])[0][0];hd('o:'+c.u);return !p.bf.includes(c)}
+ const post=!!G.atkd,t0=ofThreat();let best=null,bg=-0.01;
+ for(const c of M){if(c.id==='iph'||c.id==='hades')continue;
+  if(!post&&canAtk(c)&&pwr(c)>0)continue;
+  const pay=ofPay(c);if(pay<=0)continue;
+  const lose=val(c)+Math.max(0,ofThreat(c)-t0)*(p.life<=10?1.5:1);
+  const g=pay-lose;if(g>bg){bg=g;best=c}}
+ if(!best)return false;hd('o:'+best.u);return !p.bf.includes(best)}
+{const _cl=castLoop;castLoop=function(){_cl.apply(this,arguments);if(G.ch!=='ody')return;
+ for(let k=0;k<8&&G.phase==='main';k++){let ok=false;try{ok=botOfferValue()}catch(e){}if(!ok)break;_cl.apply(this,arguments)}}}
