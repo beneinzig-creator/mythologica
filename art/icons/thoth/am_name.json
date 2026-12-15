@@ -1,0 +1,7 @@
+{
+ "id": "am_name",
+ "model": "gpt-image-2.5-sunburst",
+ "quality": "medium",
+ "size": "1024x1024",
+ "prompt": "A single small game icon, painted in a rustic 1990s hand-painted trading-card style (gouache and ink, muted antique colours, matte, slightly worn), with a bold, simple silhouette that still reads at 16 pixels. Centred with generous empty margin, on a fully transparent background. No text, no letters, no numbers, no border, no badge or circle behind it, no drop shadow.\n\nSubject: A True Name worn as a charm: an upright golden cartouche (a rounded oval ring of gold rope with a straight bar across its foot), its inside filled with deep lapis-blue enamel holding three or four simple gold hieroglyph shapes stacked top to bottom (an ibis, a reed, a wavy water line, a sun disc). A thin gold loop at its top, as if it hangs on a cord. Ancient Egyptian style, colourful, glinting gold."
+}

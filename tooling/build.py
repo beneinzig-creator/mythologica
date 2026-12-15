@@ -191,6 +191,7 @@ exec(open(S+'patch_risenframe.py',encoding='utf-8').read())
 exec(open(S+'patch_bosspsplit.py',encoding='utf-8').read())
 exec(open(S+'patch_foedrawback.py',encoding='utf-8').read())
 exec(open(S+'patch_counterstacks.py',encoding='utf-8').read())
+exec(open(S+'patch_amulettuck.py',encoding='utf-8').read())
 exec(open(S+'patch_market.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
