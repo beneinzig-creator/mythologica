@@ -82,7 +82,7 @@ function botBlock(){trk();botHades();const p=G.p,c=G.cmb,A=c.atk.map(u=>G.e.bf.f
   if(b){used.add(b.u);hd('p:'+b.u);hd('e:'+a.u)}}
  if(G.ch==='odin')odinBlockTricks(used);
  if(G.ch==='wukong')wkBlockTricks(used);
- {const t=p.hand.find(c=>c.id==='testudo'&&cost(c)<=p.mana);if(t&&[...used].filter(u=>{const b=p.bf.find(x=>x.u==u);return b&&b.def}).length>=1)exec(t,{})}
+ /* Testudo is an attacking card now (patch_odyflow): see the plan at the end */
  bt('res')}
 var KOS=[3.2,3,3.4,1.5,3.6,2.5,3.3];for(let i=7;i<20;i++)KOS.push(3.1);
 function koBest(c,opts){return opts.slice().sort((a,b)=>(KOS[b]+(b==2&&cost(c)>=3?.6:0))-(KOS[a]+(a==2&&cost(c)>=3?.6:0)))[0]}
@@ -96,8 +96,8 @@ while(G.phase==='draft'){const dr=G.dr,off=dr.off,crN=(dr.mode==='reward'?G.p.re
  if(needC>=left){const cs=idx.filter(i=>D[off[i].id][2]==='C');if(cs.length)idx=cs}
  const have=(dr.mode==='reward'?G.p.recs.map(r=>r.id):[]).concat(dr.picks).filter(x=>!STAPLES.includes(x)),cn={};have.forEach(id=>(TAG[id]||'').split('').forEach(k=>cn[k]=(cn[k]||0)+1));
  const FS={P:'drill bastion testudo wall shield rampart doct hearth',R:'fury rally spoils sack banner ares',O:'hecat altar zeus pyre ossuary requiem'};
- const FO=(typeof process!=='undefined'&&process.env&&process.env.FORCE)||'';
- const fb=id=>FO?(((TAG[id]||'').includes(FO)||(FS[FO]||'').split(' ').includes(id))?4:-1.5):0;
+ const FO=(typeof FORCEX!=='undefined'&&FORCEX)||(typeof process!=='undefined'&&process.env&&process.env.FORCE)||'';
+ const fb=id=>FO?(((TAG[id]||'').includes(FO)||(FS[FO]||'').split(' ').includes(id))?(typeof FORCEW!=='undefined'?FORCEW:4):-1.5):0;
  const dupp=id=>G.ch==='wukong'?1.3*have.filter(x=>x===id).length:0;
  const sc=i=>(RATE[off[i].id]==null?5:RATE[off[i].id])+fb(off[i].id)+.35*(TAG[off[i].id]||'').split('').reduce((n,k)=>n+(cn[k]||0),0)-dupp(off[i].id);
  idx.sort((a,b)=>sc(b)-sc(a));pickDraft(idx[0])}}
@@ -384,7 +384,7 @@ function spareTricks(){const p=G.p;
 /* Shield-Push: cast before attacking when two or more Phalanx members can swing */
 {const _pl=plan;plan=function(c){if(c.id=='push'){const M=cr(G.p).filter(x=>has(x,'p')&&!x.tap&&!x.sick);return M.length>=2?{}:null}return _pl.apply(this,arguments)}}
 /* Aspis Wall: don't attack when the wall pays more than the attack would */
-{const _ba=botAttack;botAttack=function(){const p=G.p;try{const w=p.bf.filter(x=>x.id=='wall');if(w.length){const m=1+Math.max(...w.map(x=>(x.rec&&x.rec.m)||0));
+{const _ba=botAttack;botAttack=function(){const p=G.p;try{const w=[];if(w.length){const m=1+Math.max(...w.map(x=>(x.rec&&x.rec.m)||0));
   const pay=cr(p).filter(c=>has(c,'p')&&c.def).length*m;const pl=attackPlan(p,G.e);const S=pl&&pl.S||[];
   const exp=S.reduce((n,a)=>n+pwr(a),0)-cr(G.e).filter(b=>!b.tap).reduce((n,b)=>n+Math.min(pwr(b),3),0);
   if(pay>=2&&pay>=exp&&G.e.life>S.reduce((n,a)=>n+pwr(a),0))return}}catch(e){}return _ba.apply(this,arguments)}}
@@ -453,3 +453,61 @@ function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkW
  if(G.phase=='mkt'){G.mk=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
 {const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];if(nd&&nd.t=='market')return botMarket();return _bl.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(G.mkBounty&&n.t=='fight'&&n.el&&!n.cleared)return 20;if(n.t=='market')return !n.done&&G.act>=1&&typeof MKTN!='undefined'&&MKTN?9:0;return _bs.apply(this,arguments)}}
+/* ===== Dec 14 2026: Odysseus offers for value, not only to afford a card =====
+   The old bot offered only to pay for a card it couldn't afford (0.29 offers a turn), so the Offering payoffs
+   (Hades, Eternal Pyre, Altar of Zeus, Telemachus) and the "when offered" bodies were rarely used.
+   Now, after casting, it offers an army member when what the offer pays beats the body it gives up, plus the
+   blocking it loses. Before attacking it only offers bodies that can't attack this turn, or for lethal. */
+const OFV={argus:2.5,augur:1.5,tbull:4,cass:3,mino:3,sphinx:2.5,cerb:5,thanat:4,myrsh:2};
+const ofN=(p,id,skip)=>p.bf.filter(x=>x.id===id&&x!==skip).length;
+function ofFace(c){const p=G.p;return 3*ofN(p,'hades',c)+2*ofN(p,'pyre',c)+(c.id==='mino'?3:0)}
+function ofPay(c){const p=G.p,E=cr(G.e).length,k=p.ofn||0;let v=ofFace(c)+2.5*ofN(p,'zeus',c)+2*ofN(p,'telem',c);
+ /* patch_odyflow scalers: Temple Acolyte (+1/+0) and Thanatos (+1/+1) up to 3 offers, Ossuary (+1/+0 army-wide every 2 offers, up to 3) */
+ if(k<3)v+=1*ofN(p,'acol',c)+2*ofN(p,'thanat',c);
+ if(ofN(p,'ossuary')&&k<6&&k%2==1)v+=0.8*(cr(p).length-1);
+ /* Votive Altar: +1/+0 to the rest of the army this turn, worth it before attacking */
+ if(ofN(p,'altar')&&!G.atkd)v+=0.8*cr(p).filter(x=>x!==c&&canAtk(x)&&pwr(x)>0).length;
+ const t=OFV[c.id]||0;if(['cass','thanat','cerb','tbull'].includes(c.id)&&!E)v+=c.id==='tbull'?2.5:0;else v+=t;
+ /* the mana only counts when it lets us cast something we can't afford now */
+ if(v>0){const m=p.mana+sv(c)+(p.bf.some(x=>x.id=='altar')?1:0);if(p.hand.some(h=>cost(h)>p.mana&&cost(h)<=m))v+=1.5}return v}
+function ofThreat(skip){const p=G.p;const A=cr(G.e).filter(x=>pw(x)>0&&!has(x,'k')).map(x=>Object.assign({},x,{tap:0,sick:0,def:0}));
+ const B=cr(p).filter(x=>x!==skip&&!x.tap&&!has(x,'n'));if(!A.length)return 0;try{return combatEval(A,B,p.life,{}).dmg}catch(e){return 0}}
+function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return false;botHades();if(G.hq)return false;const M=cr(p);if(!M.length)return false;
+ /* lethal from offers alone */
+ const face=M.map(c=>[c,ofFace(c)]).filter(x=>x[1]>0);
+ if(face.length&&face.reduce((n,x)=>n+x[1],0)>=G.e.life){const c=face.sort((a,b)=>b[1]-a[1])[0][0];hd('o:'+c.u);return !p.bf.includes(c)}
+ const post=!!G.atkd,t0=ofThreat();let best=null,bg=-0.01;
+ for(const c of M){if(c.id==='iph'||c.id==='hades')continue;
+  if(!post&&canAtk(c)&&pwr(c)>0)continue;
+  const pay=ofPay(c);if(pay<=0)continue;
+  const lose=val(c)+Math.max(0,ofThreat(c)-t0)*(p.life<=10?1.5:1);
+  const g=pay-lose;if(g>bg){bg=g;best=c}}
+ if(!best)return false;hd('o:'+best.u);return !p.bf.includes(best)}
+{const _cl=castLoop;castLoop=function(){_cl.apply(this,arguments);if(G.ch!=='ody')return;
+ for(let k=0;k<8&&G.phase==='main';k++){let ok=false;try{ok=botOfferValue()}catch(e){}if(!ok)break;_cl.apply(this,arguments)}}}
+
+/* ===== patch_odyflow (Dec 14 2026): plans for Odysseus's reworked cards ===== */
+{const _pl=plan;plan=function(c){const p=G.p,e=G.e,id=c.id;
+ if(G.ch==='ody'){const M=cr(p),E=cr(e);
+  /* Testudo: before attacking, when the defense-form Phalanx can hit something */
+  if(id=='testudo'){if(G.atkd)return null;const D0=M.filter(x=>has(x,'p')&&!x.tap&&!x.sick&&!has(x,'k')&&(x.def||!x.sw));return D0.length>=2||(D0.length>=1&&p.hand.length<=3)?{}:null}
+  /* Bastion of Sparta: draw per defense-form Phalanx */
+  if(id=='bastion'){const n=M.filter(x=>has(x,'p')&&x.def).length;return n>=1?{}:null}
+  /* Temple Plunder: break gear if there is any, otherwise kill something with 2 damage */
+  if(id=='plunder'){const it=e.bf.filter(x=>!isC(x)&&!has(x,'w'));if(it.length)return _pl.apply(this,arguments);const t=E.filter(x=>!has(x,'w')&&th(x)-x.dmg<=2).sort((a,b)=>val(b)-val(a))[0];return t?{t:'e:'+t.u}:null}
+  /* Ossuary of Heroes is army-wide now */
+  if(id=='ossuary')return p.bf.some(x=>x.id==id)||M.length<2?null:{};
+  /* Phalanx Doctrine: 2+ Phalanx members */
+  if(id=='doct')return p.bf.some(x=>x.id==id)?null:(M.filter(x=>has(x,'p')).length>=1?{}:null);
+  /* Aspis Wall: 2+ Phalanx members */
+  if(id=='wall')return p.bf.some(x=>x.id==id)?null:(M.filter(x=>has(x,'p')).length>=1?{}:null);
+  /* Hearth of Ithaca: a Camp Follower a turn while a Phalanx member holds */
+  if(id=='hearth')return p.bf.some(x=>x.id==id)?null:(M.filter(x=>has(x,'p')).length>=1?{}:null);
+  /* Shield of Achilles brings a body: play it when there is room */
+  if(id=='shield')return p.bf.some(x=>x.id==id)||M.length>=AM()?null:{};
+ }
+ return _pl.apply(this,arguments)}}
+/* the sim's generic fallback plan (bot_fallback.js, FBSET) must not override these plans when they say "not now" */
+{const _bm=botMain;botMain=function(){try{if(typeof FBSET!=='undefined')['testudo','bastion','plunder','ossuary','doct','wall','shield','hearth'].forEach(i=>FBSET.delete(i))}catch(e){}return _bm.apply(this,arguments)}}
+/* Testudo: first put the ready Phalanx into defense form, so the whole line advances under the shield-roof */
+{const _ex=exec;exec=function(c,pl){try{if(c&&c.id=='testudo'&&G.ch==='ody'&&!G.atkd)cr(G.p).filter(x=>has(x,'p')&&!x.def&&!x.sw&&!x.tap&&!x.sick&&!has(x,'k')).forEach(x=>hd('s:'+x.u))}catch(e){}return _ex.apply(this,arguments)}}
