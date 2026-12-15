@@ -6,6 +6,9 @@ Only Odysseus's cards change. No names or art change. Every effect is written on
 - Tests: `ut77_offerbot.js` and `ut78_odyflow.js`. `ut48` and `ut74_heroflow` were updated for the new Close Ranks, Doctrine and Aspis Wall.
 - The review this builds on is [ODYSSEUS.md](ODYSSEUS.md).
 
+## Ben's follow-up edits (Dec 14, after the sims below)
+Sack of Ismarus and Spear of Ares now cost 1, and Spear of Ares no longer brings a Camp Follower. Close Ranks is back to its original text. Bastion of Sparta now costs 0. The sim numbers below were measured before these edits.
+
 ## The short version
 - **Flow is much better for every deck type.** Fights are 1.2 to 2.0 turns shorter, and long fights (11+ turns) dropped from 15–26% to 7–18%. Odysseus plays more cards and makes more offers each turn, and turns where he has an army but doesn't attack fell from about 53% to about 46%.
 - **Phalanx is fixed the most in how it plays, but it is still the slowest deck.** The new Phalanx cards now get cast two to five times as often. They turn defense form into attacks, damage and card draw. The Phalanx deck still averages 7.6 turns, with 18% long fights.
@@ -53,7 +56,9 @@ In the code, a "Raider" is any army member with **Ruthless**, so the cards now s
 | Trojan Sapper | 2/3, destroys an item when it enters | same, plus **Ruthless** | same |
 | Chariot of the Sun | 5/5 Flying | 5/5 Flying, **Ruthless** | same |
 | Banner of the Argives | "Your Raiders get +1 power…" | "Your army members with Ruthless get +1 power…" | says what the game actually counts |
-| Spear of Ares, Penthesilea, Charge of the Amazons, Eurylochus, Spoils of War, Sack of Ismarus | "Raiders" | "army members with Ruthless" | same, with the upgrade texts too |
+| Sack of Ismarus | 2 mana | **1 mana** (Ben, Dec 14) | it was weak when cast, before and after the wording change |
+| Spear of Ares | 2 mana: Raiders have Bulldoze; a Camp Follower when it enters | **1 mana**: army members with Ruthless have Bulldoze. **No Camp Follower** (Ben, Dec 14) | weak when cast |
+| Penthesilea, Charge of the Amazons, Eurylochus, Spoils of War, Sack of Ismarus | "Raiders" | "army members with Ruthless" | same, with the upgrade texts too |
 | Siege Ram Crew | 3 mana, 4/4 Ruthless, Siege | 3 mana, 4/4 Ruthless, Siege, **Charge** | Ben: it hits the turn it arrives and brings its Camp Follower sooner |
 | Temple Plunder | 2 mana: destroy an opponent's item or modifier, draw a card | same, but **if they have none, deal 2 damage to an opposing army member instead**; draw a card | it was a dead card in most fights (cast 23–28% of the times it was drawn). Now it is cast 50–80% of the time |
 
@@ -76,8 +81,8 @@ Fewer plain stat boosts. Defense form now turns into attacks, damage and cards.
 | card | before | after | why |
 |---|---|---|---|
 | Testudo | 1 mana quick spell: army members in defense form +2/+2 this turn (a blocking trick) | 1 mana: **your Phalanx in defense form can attack this turn, keeping their +2/+2 and not tapping. At the end of your turn they return to defense form** | Ben's Testudo idea: the line attacks without dropping its guard |
-| Close Ranks | 1 mana: Phalanx switch to defense form and get +1/+1 permanently | 1 mana: **Phalanx switch to defense form, then deal 1 damage to target opposing army member for each Phalanx in defense form** | Ben's example: damage scaled by Phalanx in defense form |
-| Bastion of Sparta | 1 mana: Phalanx +1/+3 permanently | 1 mana: **draw a card for each Phalanx in defense form (up to 3)** | card draw instead of a stat boost |
+| Close Ranks | 1 mana: Phalanx switch to defense form and get +1/+1 permanently | **unchanged** (it was reworked into damage per Phalanx in defense form, then reverted by Ben on Dec 14) | the damage version was weak and rarely cast |
+| Bastion of Sparta | 1 mana: Phalanx +1/+3 permanently | **0 mana**: **draw a card for each Phalanx in defense form (up to 3)** | card draw instead of a stat boost |
 | Phalanx Drill | 1 mana: Phalanx +1/+1 permanently | same, **plus draw a card** | Ben: extra card draw |
 | Phalanx Doctrine | 1 mana: Phalanx have Steadfast | 1 mana: **Phalanx keep their +2 power in attack form** | an offensive version: the Phalanx hits as hard going in |
 | Aspis Wall (rework draft) | "…if you didn't attack, the opponent loses 1 life per Phalanx in defense form" | **the "if you didn't attack" clause is gone** | it no longer asks you to stall |

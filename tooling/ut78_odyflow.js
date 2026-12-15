@@ -37,8 +37,10 @@ ok('Testudo: defense-form Phalanx can attack',R(`canAtk(${C(t1)})&&canAtk(${C(t2
 ok('Testudo: they keep +2/+2',R(`pwr(${C(t1)})`)==tp&&R(`th(${C(t1)})`)==tt);
 ok('Testudo: they do not tap when attacking',R(`kw(${C(t1)},'s')`));
 R(`thEnd(G.p)`);ok('Testudo: back in defense form at end of turn',R(`${C(t1)}.def`)==1);
-setup();const c1=put('hopl'),c2=put('gate'),c3=put('pikeman');const ce=put('capt','e');play('closer',C(ce));
-ok('Close Ranks: 3 Phalanx in defense form deal 3',R(`${C(ce)}.dmg`)==3&&R(`[${C(c1)},${C(c2)},${C(c3)}].every(x=>x.def)`));
+setup();const c1=put('hopl');play('closer');
+ok('Close Ranks is the original: defense form and +1/+1 permanently',R(`${C(c1)}.def`)==1&&R(`D.closer[6]`).includes('+1/+1 permanently'));
+ok('Costs: Sack 1, Spear of Ares 1, Bastion 0',R('cost(mk("sack"))')==1&&R('cost(mk("ares"))')==1&&R('cost(mk("bastion"))')==0);
+setup();put('ares');ok('Spear of Ares: no Camp Follower any more',!R(`G.p.hand.some(x=>x.id=='camp')`)&&!R('D.ares[6]').includes('Camp'));
 setup();const b1=put('hopl'),b2=put('gate');R(`${C(b1)}.def=1;${C(b2)}.def=1`);play('bastion');ok('Bastion of Sparta draws 1 per defense-form Phalanx',R('G.p.hand.length')==2);
 setup();put('hopl');play('drill');ok('Phalanx Drill draws a card',R('G.p.hand.length')==1);
 setup();R(`(()=>{const c=mk('sent');G.p.hand.push(c);cast(c)})()`);ok('Argive Sentinel brings a Camp Follower when it enters',R(`G.p.hand.some(x=>x.id=='camp')`));

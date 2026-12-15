@@ -8114,12 +8114,12 @@ const ofnOf=c=>{const s=sideOf(c);return s?(s.ofn||0):0};
 /* ===== Raiders: "Raider" means an army member with Ruthless, so the cards say so ===== */
 HX('thess',{f:'rh'});HX('sapper',{f:'r'});HX('sunch',{f:'fr'});
 HX('banner',{t:'Your army members with Ruthless get +1 power. When it enters, a Camp Follower joins your hand.'});
-HX('ares',{t:'Your army members with Ruthless have Bulldoze. When it enters, a Camp Follower joins your hand.'});
+HX('ares',{c:1,t:'Your army members with Ruthless have Bulldoze.',etb:()=>{}});
 HX('pent',{t:'Your other army members with Ruthless have Charge and get +1 power.'});
 HX('horde',{t:'Your army members get +3/+0 until end of turn (+4/+0 for those with Ruthless). Draw a card.'});
 HX('eury',{t:'When it enters, your other army members with Ruthless get +1/+1 permanently.'});
 HX('spoils',{t:'Deal 1 damage to the opponent for each of your army members with Ruthless. Draw a card.'});
-HX('sack',{t:'Deal 2 damage to the opponent for each of your army members with Ruthless.'});
+HX('sack',{c:1,t:'Deal 2 damage to the opponent for each of your army members with Ruthless.'});
 UPS.sack=n=>`${2+n} damage per Ruthless member`;UPS.spoils=n=>`${1+n} damage per Ruthless member`;UPS.horde=n=>`Ruthless +${4+n}/+0`;
 /* Siege Ram Crew: Charge as well as Siege (still 3 mana) */
 HX('ram',{f:'rxh'});
@@ -8152,14 +8152,10 @@ HX('testudo',{t:'Your Phalanx army members in defense form can attack this turn:
 FX.testudo=s=>{let n=0;cr(s).filter(c=>has(c,'p')&&c.def).forEach(c=>{c.def=0;c.ta+=2+mg();c.td+=2+mg();c.tsd=G.turn;c.hfk=Object.assign(c.hfk||{},{s:G.turn});n++});log('Testudo: '+n+' Phalanx army member'+(n==1?'':'s')+' advance under the shield-roof.')};
 UPS.testudo=n=>`+${2+n}/+${2+n} while they advance`;
 {const _t=thEnd;thEnd=function(s){try{if(G&&G.e&&s===G.p)cr(s).filter(c=>c.tsd===G.turn&&!c.def).forEach(c=>{c.def=1;c.tsd=0})}catch(e){}return _t.apply(this,arguments)}}
-/* Close Ranks: the wall of spears strikes */
-TS.closer='x';
-FX.closer=(s,o,t)=>{cr(s).filter(x=>has(x,'p')&&!x.att).forEach(x=>{x.def=1});const n=cr(s).filter(x=>has(x,'p')&&x.def).length+mg();if(t&&typeof t=='object'&&isC(t)&&n){t.dmg+=n;log('Close Ranks: the spears strike '+D[t.id][0]+' for '+n+'.');try{sweep()}catch(e){}}};
-HX('closer',{t:'Your Phalanx army members switch to defense form. Then deal 1 damage to target opposing army member for each of your Phalanx army members in defense form.'});
-UPS.closer=n=>`+${n} damage`;
+/* Close Ranks: unchanged (Ben, Dec 14: reverted to the original) */
 /* Bastion of Sparta: a held line buys time to plan */
 FX.bastion=s=>{const n=Math.min(3+mg(),cr(s).filter(x=>has(x,'p')&&x.def).length);if(n)draw(s,n);log('Bastion of Sparta: you draw '+n+'.')};
-HX('bastion',{t:'Draw a card for each of your Phalanx army members in defense form (up to 3).'});
+HX('bastion',{c:0,t:'Draw a card for each of your Phalanx army members in defense form (up to 3).'});
 UPS.bastion=n=>`up to ${3+n} cards`;
 /* Phalanx Drill: replaces itself */
 {const f0=FX.drill;FX.drill=(s,o,t)=>{f0(s,o,t);draw(s,1)};}

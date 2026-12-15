@@ -491,9 +491,6 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
  if(G.ch==='ody'){const M=cr(p),E=cr(e);
   /* Testudo: before attacking, when the defense-form Phalanx can hit something */
   if(id=='testudo'){if(G.atkd)return null;const D0=M.filter(x=>has(x,'p')&&!x.tap&&!x.sick&&!has(x,'k')&&(x.def||!x.sw));return D0.length>=2||(D0.length>=1&&p.hand.length<=3)?{}:null}
-  /* Close Ranks: after attacking (it puts the whole Phalanx into defense form), kill the best target it can */
-  if(id=='closer'){const ready=M.some(x=>has(x,'p')&&canAtk(x));if(!G.atkd&&ready)return null;const n=M.filter(x=>has(x,'p')&&(x.def||!x.att)).length;if(!n)return null;
-   const t=E.filter(x=>!has(x,'w')&&th(x)-x.dmg<=n).sort((a,b)=>val(b)-val(a))[0]||(n>=2?E.filter(x=>!has(x,'w')).sort((a,b)=>val(b)-val(a))[0]:null);return t?{t:'e:'+t.u}:null}
   /* Bastion of Sparta: draw per defense-form Phalanx */
   if(id=='bastion'){const n=M.filter(x=>has(x,'p')&&x.def).length;return n>=1?{}:null}
   /* Temple Plunder: break gear if there is any, otherwise kill something with 2 damage */
@@ -511,6 +508,6 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
  }
  return _pl.apply(this,arguments)}}
 /* the sim's generic fallback plan (bot_fallback.js, FBSET) must not override these plans when they say "not now" */
-{const _bm=botMain;botMain=function(){try{if(typeof FBSET!=='undefined')['testudo','closer','bastion','plunder','ossuary','doct','wall','shield','hearth'].forEach(i=>FBSET.delete(i))}catch(e){}return _bm.apply(this,arguments)}}
+{const _bm=botMain;botMain=function(){try{if(typeof FBSET!=='undefined')['testudo','bastion','plunder','ossuary','doct','wall','shield','hearth'].forEach(i=>FBSET.delete(i))}catch(e){}return _bm.apply(this,arguments)}}
 /* Testudo: first put the ready Phalanx into defense form, so the whole line advances under the shield-roof */
 {const _ex=exec;exec=function(c,pl){try{if(c&&c.id=='testudo'&&G.ch==='ody'&&!G.atkd)cr(G.p).filter(x=>has(x,'p')&&!x.def&&!x.sw&&!x.tap&&!x.sick&&!has(x,'k')).forEach(x=>hd('s:'+x.u))}catch(e){}return _ex.apply(this,arguments)}}
