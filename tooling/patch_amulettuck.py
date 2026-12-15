@@ -4,6 +4,8 @@
 # 1. A worn amulet (not a Name) is drawn as its own card, tucked behind its wearer and peeking out at the top left (clear of the form button),
 #    so you can see it's still there. Each extra amulet peeks out a little further. It keeps its data-z, so it can be
 #    hovered for the loupe and targeted ("destroy target item") like any card on the field.
+#    The offset uses the translate/rotate properties, which stack on top of the board's own card transforms
+#    (the opponent's lane tilts its cards), so it lines up on both sides.
 #    It sits in a zero-width slot just before the wearer in the lane (.amslot), so the lane's spacing doesn't change.
 # 2. A worn Name keeps its little marker on the art (its effects are already listed on the wearer), but the dark box
 #    with a scroll emoji becomes a golden lapis cartouche charm (art/game/icons/thoth/am_name.png; source art/icons/thoth/am_name.png/.json).
@@ -19,7 +21,7 @@ const amTuck=c=>typeof amOf=='function'&&isC(c)?amOf(c).filter(a=>!a.ren):[];
   return'<b class="amb nmb'+(tz?' tok':'')+'"'+(tz?' data-z="'+t+':'+a.u+'"':'')+' title="'+(d[0]+': '+String(TXT[a.id]||d[6])).replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'"><img src="art/game/icons/thoth/am_name.png" alt="Name" draggable="false" onerror="ldErr(this)"></b>'}).join('')+'</div>'}catch(e){return _ab.apply(this,arguments)}}}
 try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pamtk';
  st.textContent='.ly>.amslot{position:relative;flex:0 0 0;width:0;margin-right:-10px;align-self:flex-start;pointer-events:none}'
- +'.ly>.amslot>.cd.amtk{position:absolute!important;left:0;top:0!important;margin:0!important;pointer-events:auto;transform:translate(calc(-15% - var(--k)*8%),calc(-13% - var(--k)*8%)) rotate(calc(-4deg - var(--k)*2deg));transform-origin:50% 100%;filter:brightness(.9) drop-shadow(0 2px 4px #000c);transition:transform .15s}'
+ +'.ly>.amslot>.cd.amtk{position:absolute!important;left:0;top:0!important;margin:0!important;pointer-events:auto;translate:calc(-15% - var(--k)*8%) calc(-13% - var(--k)*8%);rotate:calc(-4deg - var(--k)*2deg);filter:brightness(.9) drop-shadow(0 2px 4px #000c);transition:translate .15s}'
  +'.ly>.amslot>.cd.amtk:hover{filter:brightness(1.05) drop-shadow(0 2px 6px #000c)}'
  +'.ly>.amslot>.cd.amtk .ob,.ly>.amslot>.cd.amtk .sb,.ly>.amslot>.cd.amtk .fxp{display:none!important}'
  +'.cd .amw{left:auto}.cd .amw .amb.nmb{width:34px;height:34px;margin-right:-8px;margin-top:-2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 2px #000d) drop-shadow(0 0 3px #f3d58a66)}'
