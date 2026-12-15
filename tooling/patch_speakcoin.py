@@ -6,6 +6,25 @@
 _o="Speak the copied Name: click its <b>◆+2</b>."
 assert out.count(_o)==1,out.count(_o)
 out=out.replace(_o,"Speak the copied Name: click the <b>blue mouth coin</b> on it for +2 mana.")
+# Ben, Dec 2026: "add a button in the bottom right that says speak the name when there's a possibility to speak the name.
+# And then if someone clicks that, then make any names that are there light up blue. And then if they get clicked, then
+# they get spoken" (for players who skipped the tutorial). The button sits above Attack in the main-phase buttons.
+_o="if(ph=='main')b=`"
+assert out.count(_o)==1,out.count(_o)
+out=out.replace(_o,"if(ph=='main')b=`${typeof spkBtn=='function'?spkBtn():''}")
+out = out[:out.rindex("</script>")] + r"""
+/* ===== patch_speakcoin: Speak the Name button: lights up spare Names; click one to speak it ===== */
+function spkBtn(){try{const p=G.p;if(!p||G.ch!='thoth'||p.spk||G.mode||!p.bf.some(x=>canSpeak(x)))return'';
+ return '<button class="b spkb'+(G.spkm?' on':'')+'" data-b="spkm" title="Speak a spare Name: +2 mana, once each turn">'+(G.spkm?'Cancel':'Speak the Name')+'</button>'}catch(e){return''}}
+{const _bt=bt;bt=function(b){if(b=='spkm'){G.spkm=!G.spkm;return render()}if(G&&G.spkm)G.spkm=0;return _bt.apply(this,arguments)}}
+{const _hd=hd;hd=function(z){if(G&&G.spkm){G.spkm=0;const m=/^p:(\d+)$/.exec(z||'');if(m){const c=G.p.bf.find(x=>x.u==+m[1]);if(c&&canSpeak(c))return _hd.call(this,'spk:'+c.u)}
+ if(/^spk:/.test(z||''))return _hd.apply(this,arguments);return render()}return _hd.apply(this,arguments)}}
+{const _cd2=card;card=function(c,z){let h=_cd2.apply(this,arguments);try{if(G&&G.spkm&&typeof h=='string'&&/^p:\d+$/.test(z||'')&&canSpeak(c))h=h.replace('class="cd','class="cd spkgl')}catch(e){}return h}}
+try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pspkb';
+ st.textContent='.ctl .b.spkb{background:linear-gradient(#1d4f8a,#0e2c52)!important;border-color:#7fc4ff!important;color:#e8f4ff!important}.ctl .b.spkb.on{background:linear-gradient(#3a3a3a,#1c1c1c)!important;border-color:#999!important}'+
+ '.cd.spkgl{outline:3px solid #6cc0ff;outline-offset:1px;box-shadow:0 0 18px 6px #3a9cffcc!important;animation:spkgl 1.1s ease-in-out infinite alternate;cursor:pointer}'+
+ '@keyframes spkgl{from{box-shadow:0 0 10px 3px #3a9cff99}to{box-shadow:0 0 24px 9px #59b4ffee}}';document.head.appendChild(st)}}catch(e){}
+</script>""" + out[out.rindex("</script>")+9:]
 out = out[:out.rindex("</script>")] + r"""
 /* ===== patch_speakcoin: Speak the Name as a coin in the Offer coin's spot ===== */
 {const _cd=card;card=function(c){let h=_cd.apply(this,arguments);try{if(typeof h=='string'&&h.indexOf('<b class="spk"')>=0){
