@@ -23,7 +23,7 @@ ok('Bodvar: +3/+3 while Wounded (no Battle-rage, so a Frenzy adds nothing)',R(`p
 setup('ody');put('hopl');castId('hopl');put('myrsh');castId('myrsh');
 const hp=R(`th(G.p.bf.find(x=>x.id=='hopl'))`);ok('Myrmidon: other Phalanx +0/+2',R(`G.p.bf.find(x=>x.id=='hopl').pd`)==2);
 ok('Myrmidon: not itself',R(`G.p.bf.find(x=>x.id=='myrsh').pd`)==0);
-put('closer');castId('closer');ok('Close Ranks: Phalanx to defense form, +1/+1',R(`G.p.bf.filter(x=>has(x,'p')).every(x=>x.def&&x.pa>=1)`));
+R(`(()=>{const e=mk('capt');enter(G.e,e);const c=mk('closer');G.p.hand.push(c);cast(c,e)})()`);ok('Close Ranks (patch_odyflow): Phalanx to defense form, then 1 damage per defense-form Phalanx',R(`G.p.bf.filter(x=>has(x,'p')).every(x=>x.def)`)&&R(`G.e.bf.find(x=>x.id=='capt').dmg`)==2);
 
 // Freyja returns the two most expensive army members
 setup('odin');R(`G.p.gy=[mk('thegn'),mk('sigur'),mk('bald'),mk('hird')]`);put('freyja');castId('freyja');

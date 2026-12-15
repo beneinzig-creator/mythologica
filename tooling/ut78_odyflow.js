@@ -1,0 +1,51 @@
+// patch_odyflow (Dec 14 2026): Odysseus pass. Raiders = Ruthless, offer-scaling Offerings, Phalanx defense into offense.
+const vm=require('vm'),fs=require('fs');
+let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();");
+const el=()=>({style:{},classList:{add(){},remove(){},contains:()=>false},appendChild(){},setAttribute(){},addEventListener(){}});
+const ctx=vm.createContext({console,setTimeout:()=>{},setImmediate,requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:el,head:{appendChild(){}},body:{appendChild(){},classList:{add(){},remove(){},contains:()=>false}},documentElement:{classList:{add(){},remove(){}}}}});
+vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+const setup=()=>R(`setChar('ody');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=0;G.boss=0;G.fi=0;G.rt=[0,1,2,3,4,5];fight();G.phase='main';G.p.hand=[];G.p.bf=[];G.p.mana=30;G.p.deck=[mk('spear'),mk('spear'),mk('spear'),mk('spear')];G.e.bf=[];G.e.life=30;G.atkd=0`);
+const put=(id,s='p',sick=0)=>R(`(()=>{const c=mk('${id}');enter(G.${s},c);c.sick=${sick};return c.u})()`);
+const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
+const play=(id,t)=>R(`(()=>{const c=mk('${id}');G.p.hand.push(c);cast(c${t?','+t:''});return 1})()`);
+// Raiders
+setup();ok('Thessalian Rider, Trojan Sapper and Chariot of the Sun have Ruthless',R(`['thess','sapper','sunch'].every(i=>has(mk(i),'r'))`));
+ok('Siege Ram Crew has Charge and Siege, still 3 mana',R(`has(mk('ram'),'h')&&has(mk('ram'),'x')&&D.ram[1]==3`));
+ok('Raider cards say Ruthless',R(`['banner','ares','pent','horde','eury','spoils','sack'].every(i=>/Ruthless/.test(D[i][6])&&!/Raider/.test(D[i][6]))`));
+put('thess');put('sapper');R('G.e.life=30');play('sack');ok('Sack counts the new Ruthless members (2 x 2)',R('G.e.life')==26);
+setup();const ex=put('capt','e');play('plunder',C(ex));ok('Temple Plunder hits an army member when there is no item',R(`${C(ex)}.dmg`)==2&&R('G.p.hand.length')==1);
+// Offerings
+setup();const ac=put('acol');const th=put('thanat');put('camp');put('ox');put('argus');
+const p0=R(`pwr(${C(ac)})`),t0=R(`th(${C(th)})`);
+R(`offer(G.p,G.p.bf.find(x=>x.id=='camp'));offer(G.p,G.p.bf.find(x=>x.id=='ox'))`);
+ok('offers this fight are counted',R('G.p.ofn')==2);
+ok('Temple Acolyte gets +1/+0 per offer',R(`pwr(${C(ac)})`)==p0+2);
+ok('Thanatos gets +1/+1 per offer',R(`th(${C(th)})`)==t0+2);
+setup();const a1=put('spear');put('ossuary');put('camp');put('ox');const q0=R(`pwr(${C(a1)})`);
+R(`offer(G.p,G.p.bf.find(x=>x.id=='camp'))`);ok('Ossuary: no bonus after 1 offer',R(`pwr(${C(a1)})`)==q0);
+R(`offer(G.p,G.p.bf.find(x=>x.id=='ox'))`);ok('Ossuary: +1/+0 after 2 offers',R(`pwr(${C(a1)})`)==q0+1);
+setup();const v1=put('spear');put('camp');play('altar');ok('Votive Altar brings a Camp Follower',R(`G.p.hand.some(x=>x.id=='camp')`));
+const v0=R(`pwr(${C(v1)})`),m0=R('G.p.mana');R(`offer(G.p,G.p.bf.find(x=>x.id=='camp'))`);
+ok('Votive Altar: +1 extra mana and +1/+0 to the army',R('G.p.mana')==m0+1+1&&R(`pwr(${C(v1)})`)==v0+1);
+ok('Cassandra offers for 3, Cerberus costs 4, Hermes costs 1',R(`D.cass[9]==3&&D.cerb[1]==4&&D.herm[1]==1`));
+// Phalanx
+setup();const d1=put('hopl');R(`${C(d1)}.def=0`);const dp=R(`pwr(${C(d1)})`);put('doct');ok('Phalanx Doctrine: +2 power in attack form',R(`pwr(${C(d1)})`)==dp+2);
+ok('Phalanx Doctrine no longer gives Steadfast',!R(`kw(${C(d1)},'s')`));
+setup();const t1=put('hopl'),t2=put('pikeman');R(`${C(t1)}.def=1;${C(t2)}.def=1`);const tp=R(`pwr(${C(t1)})`),tt=R(`th(${C(t1)})`);play('testudo');
+ok('Testudo: defense-form Phalanx can attack',R(`canAtk(${C(t1)})&&canAtk(${C(t2)})`));
+ok('Testudo: they keep +2/+2',R(`pwr(${C(t1)})`)==tp&&R(`th(${C(t1)})`)==tt);
+ok('Testudo: they do not tap when attacking',R(`kw(${C(t1)},'s')`));
+R(`thEnd(G.p)`);ok('Testudo: back in defense form at end of turn',R(`${C(t1)}.def`)==1);
+setup();const c1=put('hopl'),c2=put('gate'),c3=put('pikeman');const ce=put('capt','e');play('closer',C(ce));
+ok('Close Ranks: 3 Phalanx in defense form deal 3',R(`${C(ce)}.dmg`)==3&&R(`[${C(c1)},${C(c2)},${C(c3)}].every(x=>x.def)`));
+setup();const b1=put('hopl'),b2=put('gate');R(`${C(b1)}.def=1;${C(b2)}.def=1`);play('bastion');ok('Bastion of Sparta draws 1 per defense-form Phalanx',R('G.p.hand.length')==2);
+setup();put('hopl');play('drill');ok('Phalanx Drill draws a card',R('G.p.hand.length')==1);
+setup();R(`(()=>{const c=mk('sent');G.p.hand.push(c);cast(c)})()`);ok('Argive Sentinel brings a Camp Follower when it enters',R(`G.p.hand.some(x=>x.id=='camp')`));
+setup();const w1=put('hopl');R(`${C(w1)}.def=1;G.atkd=1`);put('wall');R('G.e.life=30;thEnd(G.p)');ok('Aspis Wall drains even after attacking',R('G.e.life')==29);
+setup();play('shield');ok('Shield of Achilles brings a Greek Soldier',R(`G.p.bf.some(x=>x.id=='sold')`));
+ok('Brasidas is 3/5',R('D.brasidas[3]==3&&D.brasidas[4]==5'));
+setup();play('rally');ok('Rallying Cry draws a card',R('G.p.hand.length')==1);
+setup();const hh=put('hopl');R(`${C(hh)}.def=1;${C(hh)}.dmg=2`);put('hearth');R('upkeep(G.p,G.e)');ok('Hearth of Ithaca: Camp Follower with a Phalanx in defense form, no healing',R(`G.p.hand.some(x=>x.id=='camp')`)&&R(`${C(hh)}.dmg`)==2);
+ok('Odin and Thoth cards untouched',R(`/twice per turn/.test(D.hgod[6])&&/gain 1 life back/.test(D.tithe[6])&&!/draw/i.test(D.blot[6])&&/its owner's items/.test(D.tsun[6])`));
+console.log(f?f+' failed':'all passed');process.exit(f?1:0);
