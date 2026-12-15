@@ -53,10 +53,10 @@ ok('the new Odysseus cards are in his pool',R("['push','acol'].every(x=>CHARS.od
 setup('ody');put('wall','p',1);const aw1=put("hopl","p",1),aw2=put("gate","p",1),aw3=put("hopl","p",1);R(`(${card(aw1)}).def=1;(${card(aw2)}).def=1`);
 const hp0=R(`pwr(${card(aw1)})`);ok("Aspis Wall gives no stats now",hp0==R(`pw(${card(aw1)})`)+2);
 R("G.atkd=0");let el=R('G.e.life');R("thEnd(G.p)");ok('Aspis Wall: no attack, 2 Phalanx in defense form: they lose 2',el-R('G.e.life')==2);
-R("G.atkd=1");el=R('G.e.life');R("thEnd(G.p)");ok('…nothing if you attacked',el-R('G.e.life')==0);
+R("G.atkd=1");el=R('G.e.life');R("thEnd(G.p)");ok('…and also after you attacked (patch_odyflow)',el-R('G.e.life')>0);
 // Phalanx Doctrine: Steadfast for Phalanx only
 setup('ody');put('doct','p',1);const ds1=put('hopl','p',1),ds2=put('sailor','p',1);
-ok('Phalanx Doctrine: Phalanx members have Steadfast',R(`has(${card(ds1)},'s')`)&&!R(`has(${card(ds2)},'s')`));
+ok('Phalanx Doctrine no longer gives Steadfast (patch_odyflow: +2 power in attack form)',!R(`has(${card(ds1)},'s')`)&&!R(`has(${card(ds2)},'s')`));
 R(`(${card(ds1)}).def=1`);ok('…and no defense-form stat bonus beyond Phalanx\'s own',R(`pwr(${card(ds1)})`)==R(`pw(${card(ds1)})`)+2&&R(`th(${card(ds1)})`)==R(`D.hopl[4]`)+2);
 // Frenzy: top step of Battle-rage, plus Egil / Ulf / Berserkergang
 setup('odin');const fb=put('wulf','p',1),fh=put('hamr','p',1),fe=put('egil','p',1);R("G.p.life=30;G.p.max=30;rgSync(G.p)");

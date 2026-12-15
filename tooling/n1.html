@@ -374,7 +374,7 @@ const pw=c=>Math.max(0,c.a+c.pa+c.ta);
 const th=c=>c.d+c.pd+c.td+(c.def?2+(ramp(c)?omg(c,'rampart'):0):0)+aur(c)+tx(c);
 const bAll=cu=>[...Object.values(cu.blk),...Object.values(cu.bx||{})];const inCmb=x=>!!G.cmb&&(G.cmb.atk.includes(x.u)||bAll(G.cmb).includes(x.u));
 const qb=c=>{if(!has(c,'q'))return 0;const s=sideOf(c);return s?Math.min(3,cr(oppOf(s)).filter(x=>x.tap&&!inCmb(x)).length):0};
-const aur=c=>(has(c,'o')?omg(c,'ossuary'):0)+(has(c,'q')?omg(c,'garden'):0)+(has(c,'g')?omg(c,'forge'):0)+(has(c,'e')?omg(c,'shroud'):0)+(has(c,'p')&&c.id!='leon'&&own(c,'leon')?2:0)+(has(c,'p')&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'p')&&c.def&&own(c,'thermo')?1+omg(c,'thermo'):0)+(isId(c,'tiresias')&&sideOf(c)?Math.floor((G.p.gy.length+G.e.gy.length)/4):0)+(has(c,'l')?(s=>s?Math.min(3,s.bf.filter(x=>x!==c&&isC(x)&&has(x,'l')).length):0)(sideOf(c)):0)+au2(c);
+const aur=c=>(has(c,'q')?omg(c,'garden'):0)+(has(c,'g')?omg(c,'forge'):0)+(has(c,'e')?omg(c,'shroud'):0)+(has(c,'p')&&c.id!='leon'&&own(c,'leon')?2:0)+(has(c,'p')&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'p')&&c.def&&own(c,'thermo')?1+omg(c,'thermo'):0)+(isId(c,'tiresias')&&sideOf(c)?Math.floor((G.p.gy.length+G.e.gy.length)/4):0)+(has(c,'l')?(s=>s?Math.min(3,s.bf.filter(x=>x!==c&&isC(x)&&has(x,'l')).length):0)(sideOf(c)):0)+au2(c);
 const pwr=c=>pw(c)+(has(c,'r')&&!c.def?1:0)+(has(c,'p')&&c.def?2:0)+(has(c,'r')?omg(c,'banner'):0)+(has(c,'r')&&c.id!='pent'&&own(c,'pent')?1:0)+(has(c,'f')?omg(c,'skies'):0)+(has(c,'m')?omg(c,'drums'):0)+(has(c,'l')?omg(c,'sails'):0)+aur(c)+qb(c)+px(c);
 const kw=(c,k)=>has(c,k)||(k=='d'&&has(c,'f')&&own(c,'lyre'))||(k=='b'&&own(c,'club')&&pwr(c)>=3)||(k=='b'&&has(c,'r')&&own(c,'ares'))||(k=='z'&&has(c,'p')&&own(c,'shield'))||(k=='z'&&has(c,'p')&&c.def&&own(c,'thermo'));
 const cost=c=>{const b=D[c.id][1];if(c.free)return 0;const v=Math.max(0,(b&&c.rec?Math.max(1,b-c.rec.c):b)+ltx(c)+dcx(c)+ecx(c)+pcx(c)-(c.disc||0));return Math.max(v,b-1,0)},sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);
@@ -488,7 +488,7 @@ const tg=o=>cr(o).filter(c=>!has(c,'w'));
 const look=u=>[...G.p.bf,...G.e.bf].find(x=>x.u==u);
 function pendOpts(P,c){return(P.who=='e'?G.e:G.p).bf.filter(T=>P.ok(T,c)&&(P.who!='e'||!has(T,'w')))}
 const pendOk=(P,T,k)=>typeof T=='object'&&P.ok(T,G.pc)&&(P.who=='e'?k=='e'&&!has(T,'w'):k=='p');
-function upkeep(s,o){upk2(s,o);if(s.bf.some(x=>isId(x,'hearth'))&&cr(s).some(c=>c.dmg>0)){{const hm=1+Math.max(...s.bf.filter(x=>isId(x,'hearth')).map(x=>(x.rec&&x.rec.m)||0));cr(s).forEach(c=>heal(c,hm))}log('Hearth of Ithaca mends '+(s==G.p?'your':'its')+' army.')}
+function upkeep(s,o){upk2(s,o);if(false){{const hm=1+Math.max(...s.bf.filter(x=>isId(x,'hearth')).map(x=>(x.rec&&x.rec.m)||0));cr(s).forEach(c=>heal(c,hm))}log('Hearth of Ithaca mends '+(s==G.p?'your':'its')+' army.')}
 if(s.bf.some(x=>isId(x,'censer'))){const t=best(tg(o).filter(c=>!c.tap));if(t){t.tap=1;log('Poppy smoke lulls '+D[t.id][0]+' to sleep.')}}}
 function fight(){instCap();const f=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:EN[G.rt[G.fi]],p=G.p;G.e=side(f.d,f.l);G.e.nm=f.n;scaleEnemy(G.e,G.boss?f.sc:G.fi+(G.a3?8:G.a2?4:0));if(G.boss&&G.a2&&!G.a3)scaleEnemy(G.e,[4,1,0]);if(G.boss&&G.a3)scaleEnemy(G.e,A3BS);if(G.elt&&!G.boss)scaleEnemy(G.e,ELX[G.a3?3:G.a2?2:1]);if(!G.boss){const xa=xAdj(f);if(xa)scaleEnemy(G.e,xa);if(f.sb&&G.fi>=4)scaleEnemy(G.e,f.sb);const ca=G.a2?0:((G.elt?CFAE:CFA)[G.ch]||{})[G.fi];if(ca)scaleEnemy(G.e,ca);const lf=(G.a2||G.a3)?12:6;if(G.e.life<lf){G.e.max+=lf-G.e.life;G.e.life=lf}}p.deck=sh(p.recs.map(r=>mk(r.id,r)));p.gy=[];p.hand=[];p.bf=[];p.fl=0;p.bp=0;p.et=0;p.sp=0;G.turn=0;G.hq=0;G.hdisc=0;G.ft=G.fte=0;G.deal69=1;try{draw(p,4);startHand(f)}finally{G.deal69=0}G.cmb=0;G.sel=[];G.mode=0;G.blk=0;G.lib=0;G.pend=0;G.pc=0;G.endstep=0;log(G.boss?'Guardian: '+f.n:'Fight '+(G.fi+1)+' of '+FLOORS+': '+f.n);startP()}
 function startP(){const p=G.p;G.turn++;whStep();p.mana=2+(p.bf.some(x=>isId(x,'karma'))?p.mana:0);p.bp=0;G.endstep=0;
@@ -725,7 +725,7 @@ if(document.addEventListener)document.addEventListener('mouseover',ev=>{try{cons
 const SCN={"Abaddon, the Opened Abyss":{"bg":["#080404","#7a2a10"],"id":"abaddon"},"Ahriman, the Smiling Stranger":{"bg":["#080606","#6a3a1a"],"id":"ahriman"},"Ammit, the Devourer":{"id":"ammit"},"Apophis, the Serpent of Chaos":{"bg":["#05080a","#2f6a3a"],"id":"apophis"},"Asmodeus":{"bg":["#1a060c","#8a1a3a"],"id":"asmodeus"},"Azazel, the Scapegoat":{"bg":["#1a0606","#8a2a1a"],"id":"azazel"},"Beelzebub, Lord of the Flies":{"bg":["#0a0c06","#4a5a1a"],"id":"beelzebub"},"Cattle of the Sun":{"id":"cattle"},"Charybdis":{"bg":["#06121a","#1d4a5a"],"id":"charybdis"},"Circe, Witch of Aeaea":{"id":"circe"},"Erlang Shen, the Three-Eyed":{"id":"erlang"},"Fenrir's Brood":{"id":"fenrir"},"Fáfnir, the Hoard-Dragon":{"id":"fafnir"},"Hector, Tamer of Horses":{"bg":["#1a1208","#8a5a24"],"id":"hector"},"Hel's Legion":{"id":"hel"},"Hrungnir, the Stone-Hearted":{"bg":["#121418","#5a6068"],"id":"hrungnir"},"Jörmungandr, the World Serpent":{"bg":["#071412","#2f5a52"],"id":"jormungandr"},"King Paimon's Procession":{"id":"paimon"},"Legion":{"id":"legion"},"Lilith":{"bg":["#0c0614","#5a1a4a"],"id":"lilith"},"Loki's Court":{"id":"loki"},"Lucifer, the Morning Star":{"bg":["#0a0c1a","#6a5a2a"],"id":"lucifer"},"Mammon's Hoard":{"id":"mammon"},"Mastema's Spirits":{"id":"mastema"},"Muspelheim":{"id":"muspelheim"},"Polyphemus":{"id":"polyphemus"},"Princess Iron Fan":{"id":"ironfan"},"Red Boy":{"id":"redboy"},"Scylla":{"bg":["#08141a","#2f5560"],"id":"scylla"},"Sekhmet, the Eye of Ra":{"bg":["#2a0a04","#e07a24"],"id":"sekhmet"},"Servants of the Tomb":{"id":"servants"},"Set, Lord of the Red Desert":{"bg":["#1f0806","#b04a24"],"id":"set"},"Sons of Darkness":{"id":"sons"},"The Beast of the Sea":{"bg":["#060a0c","#6a1a1a"],"id":"beast"},"The Buddha's Palm":{"bg":["#14121e","#b08a3a"],"id":"buddhapalm"},"The Builders of Babel":{"id":"babel"},"The Bull Demon King":{"bg":["#140808","#7a2a1e"],"id":"bulldemon"},"The Cicones":{"id":"cicones"},"The Crocodiles of Sobek":{"id":"sobek"},"The Dwarven Forge":{"id":"forge"},"The Gold and Silver Horn Kings":{"id":"hornkings"},"The Great Sphinx":{"id":"sphinx"},"The Heavenly Host":{"id":"heavenlyhost"},"The Jackals of Anubis":{"id":"anubis"},"The Jotnar":{"id":"jotnar"},"The Lotus-Eaters":{"id":"lotus"},"The Nephilim":{"id":"nephilim"},"The Norns":{"id":"norns"},"The Pairikas":{"id":"pairikas"},"The Phaeacians":{"id":"phaeacians"},"The Priests of Heka":{"id":"heka"},"The Prophets of Baal":{"id":"baal"},"The Scorpions of Serket":{"id":"scorpions"},"The Shades of Hades":{"id":"shades"},"The Sirens":{"id":"sirens"},"The Six-Eared Macaque":{"bg":["#0a1614","#2f6a5c"],"id":"macaque"},"The Spider Cave":{"id":"spider"},"The Tomb Robbers":{"id":"robbers"},"The Watchers":{"id":"watchers"},"The White Bone Spirit":{"id":"whitebone"},"The Wild Hunt":{"bg":["#0a0f1a","#3e5470"],"id":"wildhunt"},"The Yellow Wind Ridge":{"id":"yellowwind"}};const SCR={"act3":{"a3front":"s_a3_fronts","bossp":"s_a3_bossp","draft_reward":"s_a3_draft_reward","final":"s_a3_victory","otg":"s_a3_otg"},"odin":{"bossp":"s_odin_bossp","draft_reward":"s_odin_draft_reward","draft_start":"s_odin_draft_start","otg":"s_odin_otg","tutfight":"s_odin_tut_ground"},"ody":{"bossp":"s_bossp","draft_reward":"s_draft_reward","draft_start":"s_draft_start","otg":"s_otg","tutfight":"s_tut_ground","tuttext":"s_tut_text"},"thoth":{"bossp":"s_th_bossp","draft_reward":"s_th_draft_reward","draft_start":"s_th_draft_start","otg":"s_th_otg","tutfight":"s_th_tut_ground"},"wukong":{"bossp":"s_wk_bossp","draft_reward":"s_wk_draft_reward","draft_start":"s_wk_draft_start","otg":"s_wk_otg","tutfight":"s_wk_tut_ground"}},LOCUI={"ody":{"camp":"icons/ui_camp.jpg","craft":"icons/ui_craft.jpg","altar":"icons/ui_altar.jpg"},"odin":{"camp":"icons/odin/ui_camp.jpg","craft":"icons/odin/ui_craft.jpg","altar":"icons/odin/ui_altar.jpg"},"wukong":{"camp":"icons/wukong/ui_camp.jpg","craft":"icons/wukong/ui_craft.jpg","altar":"icons/wukong/ui_altar.jpg"},"thoth":{"camp":"icons/thoth/ui_camp.jpg","craft":"icons/thoth/ui_craft.jpg","altar":"icons/thoth/ui_altar.jpg"}};function scrBg(){const ph=G.phase,rl=RLM(),rl2=(G&&(G.a2||G.ch))||'ody';let u='';if(ph=='tutmenu'||ph=='tutjourney'||ph=='tutend'){const id=(SCR.ody||{}).tuttext;if(id)u='scenes/'+id+'.jpg'}else if(G.tut&&(SCR[rl]||{}).tutfight&&['main','enemy','blockP','dmgP','nextf'].includes(ph)){u='scenes/'+SCR[rl].tutfight+'.jpg'}else if(ph=='draft'||ph=='otg'||ph=='bossp'){const k=ph=='draft'?(G.dr&&G.dr.mode=='start'?'draft_start':'draft_reward'):ph,id=(SCR[rl]||{})[k]||(SCR[rl2]||{})[k];if(id)u='scenes/'+id+'.jpg'}else if(ph=='a3front'){const id=(SCR.act3||{}).a3front;if(id)u='scenes/'+id+'.jpg'}else if(ph=='map'){u='icons/'+(rl=='ody'?'':rl+'/')+'ui_map.jpg';document.documentElement.classList.add('mapfull')}else if(ph=='remove'||ph=='hub'){const nd=G.web&&G.web.nodes&&G.web.nodes[G.pos];if(nd)u=(LOCUI[rl]||LOCUI[rl2]||{})[nd.t]||''}if(!u)return;const R=document.documentElement.style;R.setProperty('--scn',`url(art/game/${u})`);R.setProperty('--scno','1')}function render(){try{const R=document.documentElement;if(typeof CH!='undefined'&&R.dataset.hero!==CH)R.dataset.hero=CH;try{const rr=RLM();if(R.dataset.realm!==rr)R.dataset.realm=rr}catch(e){}R.style.setProperty('--scno','0');R.classList.remove('scn','mapfull')}catch(e){}instCap();try{uInv()}catch(e){}render0();try{scrBg()}catch(e){}fitHand();applyFlash();try{menuVis()}catch(e){}try{persist()}catch(e){}try{vicVis()}catch(e){}}
 function render0(){const p=G.p,e=G.e,ph=G.phase;if(ph=='tutmenu')return renderTutMenu();if(ph=='tutend')return renderTutEnd();if(ph=='tutjourney')return renderTutJourney();if(ph=='char')return renderChar();if(ph=='map')return renderMap();if(ph=='loc')return renderLoc();if(ph=='draft')return renderDraft();if(ph=='remove')return renderRemove();if(ph=='hub')return renderHub();if(ph=='nextf')return renderNextf();if(ph=='otg')return renderOtg();if(ph=='bossp')return renderBossp();let b='';requestAnimationFrame(align);
 const atkOk=G.sel.some(u=>{const c=p.bf.find(x=>x.u==u);return c&&canAtk(c)}),allOk=cr(p).some(canAtk);
-if(ph=='main')b=`${G.atkd?'':`<button class="b" data-b="atk"${atkOk?'':allOk?' disabled title="Select army members to attack with"':' disabled title="Nothing can attack right now"'}>Attack${G.sel.length?' ('+G.sel.length+(wallTax(G.sel.length)?', costs '+wallTax(G.sel.length)+' mana':'')+')':''}</button>`}${G.atkd?'':`<button class="b" data-b="atkall"${allOk?'':' disabled title="Nothing can attack right now"'}>Attack with all</button>`}<button class="b" data-b="end">End turn</button>${bpBtn()}${a3BargBtn()}`;
+if(ph=='main')b=`${typeof spkBtn=='function'?spkBtn():''}${G.atkd?'':`<button class="b" data-b="atk"${atkOk?'':allOk?' disabled title="Select army members to attack with"':' disabled title="Nothing can attack right now"'}>Attack${G.sel.length?' ('+G.sel.length+(wallTax(G.sel.length)?', costs '+wallTax(G.sel.length)+' mana':'')+')':''}</button>`}${G.atkd?'':`<button class="b" data-b="atkall"${allOk?'':' disabled title="Nothing can attack right now"'}>Attack with all</button>`}<button class="b" data-b="end">End turn</button>${bpBtn()}${a3BargBtn()}`;
 if(ph=='blockP'||ph=='dmgP')b='<button class="b" data-b="res">Resolve combat</button>'+bpBtn();
 if(ph=='kleos')b='<button class="b" data-b="next">Continue</button>';if(ph=='enemy'&&!G.rv&&!G.qp&&p.hand.some(c=>D[c.id][2]=='I'))b='<button class="b" data-b="qs">Use quick spell</button>';
 if(ph=='lost'||ph=='victory')b='<button class="b" data-b="new">New run</button><button class="b" data-b="rep">Copy run report</button>';
@@ -3132,7 +3132,7 @@ const TUT=[
  S.play('tmedj','Play <b>Medjay of the Temple</b>.'),
  S.end('Press <b>End turn</b>. The enemy will set up a Shield Dummy to block you.'),
  S.play('ycopy','Cast <b>Scribe\'s Copy</b> on the <b>Ibis</b>: a copy of its Name goes to your items, and you draw a card.','p:yibis'),
- S.speak('Speak the copied Name: click its <b>◆+2</b>. Every Name you make, speak or attach also adds 1 <b>Ink</b> (bottom left).'),
+ S.speak('Speak the copied Name: click the <b>blue mouth coin</b> on it for +2 mana. Every Name you make, speak or attach also adds 1 <b>Ink</b> (bottom left).'),
  S.play('ywatch','Spend the mana on <b>Watcher at the Gate</b>: it gets +2/+0 while it wears a Name or an amulet.'),
  S.atk(['yibis'],'Attack with the <b>Ibis</b>: the Shield Dummy can\'t block a flyer. Then <b>Resolve combat</b>.'),
  S.end('Press <b>End turn</b>.'),
@@ -7854,7 +7854,7 @@ CHARS.thoth.staples=CHARS.thoth.staples.map(x=>x=='tmedj'?'tgold':x);if(!CHARS.t
 
 /* ===== patch_heroflow: shared ===== */
 /* temporary keywords (until end of turn): c.hfk={b:turn} */
-{const _a=amK;amK=function(c,x){try{if(c&&c.hfk&&c.hfk[x]===G.turn)return true;if(x=='s'&&c&&c.f.includes('p')&&own(c,'doct'))return true}catch(e){}return _a.apply(this,arguments)}}
+{const _a=amK;amK=function(c,x){try{if(c&&c.hfk&&c.hfk[x]===G.turn)return true;}catch(e){}return _a.apply(this,arguments)}}
 {const _s=startP;startP=function(){try{if(G)G.hfMine=1}catch(e){}return _s.apply(this,arguments)}}
 {const _e=enemyTurn;enemyTurn=function(){try{if(G)G.hfMine=0}catch(e){}return _e.apply(this,arguments)}}
 const hfNew=(id,d,o)=>{D[id]=d;if(o.lore)LORE[id]=o.lore;if(o.tag)TAG[id]=o.tag;if(o.r)RAR[id]=o.r;if(o.hero&&!CHARS[o.hero].pool.includes(id))CHARS[o.hero].pool.push(id);if(o.etb)ETB[id]=o.etb;if(o.fx)FX[id]=o.fx;try{if(typeof TXT!='undefined')TXT[id]=d[6]}catch(e){}};
@@ -8095,7 +8095,7 @@ HX('peltast',{c:1,a:1});HX('augur',{c:1,h:2});HX('pythia',{c:1,h:2});HX('telem',
 /* Aspis Wall: a wall that hurts to stand in front of */
 HX('wall',{c:2,t:'At the end of your turn, if you didn\'t attack, the opponent loses 1 life for each of your Phalanx army members in defense form.'});
 UPS.wall=n=>`${1+n} life per Phalanx in defense form`;
-{const _t=thEnd;thEnd=function(s){try{if(G&&G.e&&s===G.p&&!G.atkd){const w=s.bf.filter(x=>isId(x,'wall'));if(w.length){const m=1+Math.max(...w.map(x=>(x.rec&&x.rec.m)||0));const n=cr(s).filter(c=>has(c,'p')&&c.def).length*m;if(n){G.e.life-=n;log('The Aspis Wall holds: they lose '+n+' life.');try{chk()}catch(e){}}}}}catch(e){}return _t.apply(this,arguments)}}
+{const _t=thEnd;thEnd=function(s){try{if(G&&G.e&&s===G.p){const w=s.bf.filter(x=>isId(x,'wall'));if(w.length){const m=1+Math.max(...w.map(x=>(x.rec&&x.rec.m)||0));const n=cr(s).filter(c=>has(c,'p')&&c.def).length*m;if(n){G.e.life-=n;log('The Aspis Wall holds: they lose '+n+' life.');try{chk()}catch(e){}}}}}catch(e){}return _t.apply(this,arguments)}}
 /* Phalanx Doctrine: the Phalanx attacks without dropping its guard */
 HX('doct',{c:1,t:'Your Phalanx army members have Steadfast (they don\'t tap when they attack).'});
 if(FOE.doct)delete FOE.doct.aura;delete UPS.doct;
@@ -8104,6 +8104,92 @@ hfNew('push',['Shield-Push',2,'S',0,0,'','Your Phalanx army members leave defens
  fx:s=>{cr(s).filter(c=>has(c,'p')).forEach(c=>{c.def=0;c.ta+=3;c.hfk=Object.assign(c.hfk||{},{b:G.turn})});log('Shield-Push: the Phalanx drives forward.')}});
 /* new: Temple Acolyte, a cheap offering that brings its own Camp Follower */
 hfNew('acol',['Temple Acolyte',1,'C',1,2,'o','When it enters, a Camp Follower joins your hand.','🕯️','W',1],{lore:'Keeper of the altar fire',tag:'O',r:'C',hero:'ody',etb:s=>hxCamp(s,'The Temple Acolyte brings a helper')});
+
+
+/* ===== patch_odyflow: Odysseus (Dec 14 2026) ===== */
+/* --- offers this fight: s.ofn counts the army members you have offered since the fight began --- */
+{const _f=fight;fight=function(){try{if(G&&G.p)G.p.ofn=0}catch(e){}return _f.apply(this,arguments)}}
+{const _o=offer;offer=function(s,c){try{if(s&&isC(c))s.ofn=(s.ofn||0)+1}catch(e){}return _o.apply(this,arguments)}}
+const ofnOf=c=>{const s=sideOf(c);return s?(s.ofn||0):0};
+
+/* ===== Raiders: "Raider" means an army member with Ruthless, so the cards say so ===== */
+HX('thess',{f:'rh'});HX('sapper',{f:'r'});HX('sunch',{f:'fr'});
+HX('banner',{t:'Your army members with Ruthless get +1 power. When it enters, a Camp Follower joins your hand.'});
+HX('ares',{c:1,t:'Your army members with Ruthless have Bulldoze.',etb:()=>{}});
+HX('pent',{t:'Your other army members with Ruthless have Charge and get +1 power.'});
+HX('horde',{t:'Your army members get +3/+0 until end of turn (+4/+0 for those with Ruthless). Draw a card.'});
+HX('eury',{t:'When it enters, your other army members with Ruthless get +1/+1 permanently.'});
+HX('spoils',{t:'Deal 1 damage to the opponent for each of your army members with Ruthless. Draw a card.'});
+HX('sack',{c:1,t:'Deal 2 damage to the opponent for each of your army members with Ruthless.'});
+UPS.sack=n=>`${2+n} damage per Ruthless member`;UPS.spoils=n=>`${1+n} damage per Ruthless member`;UPS.horde=n=>`Ruthless +${4+n}/+0`;
+/* Siege Ram Crew: Charge as well as Siege (still 3 mana) */
+HX('ram',{f:'rxh'});
+/* Temple Plunder: never a dead card. With no item or modifier to break, it hits an army member instead */
+Object.defineProperty(TS,'plunder',{configurable:true,enumerable:true,get(){try{return G&&G.e&&G.e.bf.some(x=>!isC(x)&&!has(x,'w'))?'ei':'x'}catch(e){return 'ei'}}});
+FX.plunder=(s,o,t)=>{if(t&&typeof t=='object'&&isC(t)){t.dmg+=2+mg();log('Temple Plunder: '+D[t.id][0]+' takes '+(2+mg())+'.');try{sweep()}catch(e){}}else if(t)destroyIt(o,t);draw(s,1)};
+HX('plunder',{t:"Destroy target opponent's item or modifier. If they have none, deal 2 damage to target opposing army member instead. Draw a card."});
+UPS.plunder=n=>`${2+n} damage when it hits an army member`;
+
+/* ===== Offerings: more cards grow with your offers ===== */
+D.cass[9]=3;                       /* Cassandra offers for her full cost */
+HX('cerb',{c:4});
+HX('herm',{c:1});
+/* Votive Altar: the offer pumps the rest of the army (the bridge from Offerings into attacks) */
+HX('altar',{t:'Each time you offer an army member, gain 1 extra mana and your other army members get +1/+0 until end of turn. When it enters, a Camp Follower joins your hand.',
+ etb:s=>hxCamp(s,'The Votive Altar draws a worshipper')});
+{const _o=offer;offer=function(s,c){const r=_o.apply(this,arguments);try{const n=s.bf.filter(x=>isId(x,'altar')).length;if(n&&isC(c)){cr(s).forEach(x=>{x.ta+=n});log('The Votive Altar: your army gets +'+n+'/+0 until end of turn.')}}catch(e){}return r}}
+/* Ossuary of Heroes: the bones of the offered arm the living */
+HX('ossuary',{t:'Your army members get +1/+0 for every 2 army members you have offered this fight (up to +3/+0).',aura:(c,x)=>isC(c)?[Math.min(3,Math.floor(ofnOf(x)/2)),0]:[0,0]});
+UPS.ossuary=n=>`+1/+0 per 2 offers, up to +${3+n}`;
+/* Temple Acolyte and Thanatos grow with each offering */
+HX('acol',{t:'When it enters, a Camp Follower joins your hand. It gets +1/+0 for each army member you have offered this fight (up to +3/+0).',self:c=>[Math.min(3,ofnOf(c)),0]});
+HX('thanat',{t:'It gets +1/+1 for each army member you have offered this fight (up to +3/+3). When it dies or is offered, deal 5 damage to a random opponent army member.',self:c=>{const n=Math.min(3,ofnOf(c));return[n,n]}});
+
+/* ===== Phalanx: defense turns into damage and cards ===== */
+/* Phalanx Doctrine: the Phalanx keeps its +2 power when it steps out to attack */
+HX('doct',{t:'Your Phalanx army members keep the Phalanx +2 power in attack form.',aura:(c,x)=>isC(c)&&has(c,'p')&&!c.def?[2,0]:[0,0]});
+/* Testudo: the shield-roof advances and closes again */
+HX('testudo',{t:'Your Phalanx army members in defense form can attack this turn: until end of turn they keep their +2/+2 from defense form and don\'t tap when they attack. At the end of your turn they return to defense form.'});
+FX.testudo=s=>{let n=0;cr(s).filter(c=>has(c,'p')&&c.def).forEach(c=>{c.def=0;c.ta+=2+mg();c.td+=2+mg();c.tsd=G.turn;c.hfk=Object.assign(c.hfk||{},{s:G.turn});n++});log('Testudo: '+n+' Phalanx army member'+(n==1?'':'s')+' advance under the shield-roof.')};
+UPS.testudo=n=>`+${2+n}/+${2+n} while they advance`;
+{const _t=thEnd;thEnd=function(s){try{if(G&&G.e&&s===G.p)cr(s).filter(c=>c.tsd===G.turn&&!c.def).forEach(c=>{c.def=1;c.tsd=0})}catch(e){}return _t.apply(this,arguments)}}
+/* Close Ranks: unchanged (Ben, Dec 14: reverted to the original) */
+/* Bastion of Sparta: a held line buys time to plan */
+FX.bastion=s=>{const n=Math.min(3+mg(),cr(s).filter(x=>has(x,'p')&&x.def).length);if(n)draw(s,n);log('Bastion of Sparta: you draw '+n+'.')};
+HX('bastion',{c:0,t:'Draw a card for each of your Phalanx army members in defense form (up to 3).'});
+UPS.bastion=n=>`up to ${3+n} cards`;
+/* Phalanx Drill: replaces itself */
+{const f0=FX.drill;FX.drill=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
+HX('drill',{t:'Your Phalanx army members get +1/+1 permanently. Draw a card.'});
+/* Brasidas: a body worth casting by itself */
+HX('brasidas',{a:3});
+/* Argive Sentinel: brings its Camp Follower when it arrives, not when the enemy attacks into it */
+if(FOE.sent)delete FOE.sent.blk;
+HX('sent',{t:'Can only defend. When it enters, a Camp Follower joins your hand.',etb:s=>hxCamp(s,'The Argive Sentinel brings a camp follower')});
+/* Aspis Wall (rework draft, Ben OK'd Dec 14): the drain no longer asks you to skip your attack */
+HX('wall',{t:'At the end of your turn, the opponent loses 1 life for each of your Phalanx army members in defense form.'});
+/* Shield of Achilles (rework draft, Ben OK'd Dec 14): brings its own body */
+HX('shield',{t:'When it enters, a Greek Soldier (2/3) joins your army. Your Phalanx army members get +0/+1 and have Resilient.',
+ etb:s=>{if(cr(s).length<AM()){enter(s,mk('sold'));log('A Greek Soldier takes up the Shield of Achilles.')}}});
+/* Hearth of Ithaca: home sends help to the line that holds (Phalanx into Offerings) */
+HX('hearth',{t:'At the start of your turn, if you have a Phalanx army member in defense form, a Camp Follower joins your hand.',
+ up:(s,o,c)=>{if(cr(s).some(x=>has(x,'p')&&x.def))hxCamp(s,'Hearth of Ithaca sends help')}});
+/* Rallying Cry: replaces itself */
+{const f0=FX.rally;FX.rally=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
+HX('rally',{t:'Your army members get +1/+1 until end of turn. Draw a card.'});
+/* ===== Tutorial: the Phalanx lesson teaches the new Testudo; the Raiders lesson says "Ruthless" ===== */
+try{(()=>{const L=TUT.find(x=>x.id=='ody3');if(!L)return;const i=L.steps.findIndex(x=>x.k=='info'&&x.m.startsWith('In defense form the Spearman hits'));if(i<0)return;
+ const eBf=id=>!!(G.e&&G.e.bf.some(x=>x.id==id));
+ const inf=S.info('Both Brutes are gone: time to strike back. <b>Testudo</b> lets your Phalanx in defense form attack without dropping their guard.');inf.when=()=>!eBf('tbrute');
+ L.steps=L.steps.slice(0,i+1).concat([
+  S.end('Press <b>End turn</b>. When the next Brute charges, block it with your <b>unhurt Spearman</b>, then press <b>Resolve combat</b>.',[['spear','tbrute']]),
+  inf,
+  S.play('testudo','Cast <b>Testudo</b>: your Spearmen in defense form can attack this turn with their +2/+2, and go back to defense form at the end of your turn.'),
+  S.atk(['spear','spear'],'Attack with both Spearmen, then <b>Resolve combat</b>.')]);
+ const R=TUT.find(x=>x.id=='ody4'||x.steps.some(s=>s.k=='play'&&s.id=='spoils'));
+ for(const T of TUT)for(const st of T.steps)if(st.k=='play'&&st.id=='spoils')st.m='Some spells count your army members with <b>Ruthless</b>. Cast <b>Spoils of War</b>: 1 damage to the enemy for each of them, and draw a card.';
+})()}catch(e){try{console.warn('odyflow tutorial',e)}catch(_){}}
+
 
 
 try{(function(){const dk=(typeof DECKS!='undefined'&&DECKS['The Dwarven Forge'])||null;
@@ -8159,6 +8245,26 @@ try{if(typeof document!='undefined'&&document.head&&document.createElement){cons
  st.textContent='.cd .ar>.trn.tst{right:4%;bottom:5%;width:36%;aspect-ratio:192/124;filter:drop-shadow(0 2px 2px #000d)}'
  +'.cd .ar>.trn.tst>img{position:absolute;left:0;bottom:0;width:100%;height:auto;transform:translate(var(--x),calc(var(--k) * -12.9%))}'
  +'.cd .ar>.trn.tst.t0>img{opacity:.38;filter:grayscale(.85) brightness(.8)}';document.head.appendChild(st)}}catch(e){}
+
+/* ===== patch_speakcoin: Speak the Name button: lights up spare Names; click one to speak it ===== */
+function spkBtn(){try{const p=G.p;if(!p||G.ch!='thoth'||p.spk||G.mode||!p.bf.some(x=>canSpeak(x)))return'';
+ return '<button class="b spkb'+(G.spkm?' on':'')+'" data-b="spkm" title="Speak a spare Name: +2 mana, once each turn">'+(G.spkm?'Cancel':'Speak the Name')+'</button>'}catch(e){return''}}
+{const _bt=bt;bt=function(b){if(b=='spkm'){G.spkm=!G.spkm;return render()}if(G&&G.spkm)G.spkm=0;return _bt.apply(this,arguments)}}
+{const _hd=hd;hd=function(z){if(G&&G.spkm){G.spkm=0;const m=/^p:(\d+)$/.exec(z||'');if(m){const c=G.p.bf.find(x=>x.u==+m[1]);if(c&&canSpeak(c))return _hd.call(this,'spk:'+c.u)}
+ if(/^spk:/.test(z||''))return _hd.apply(this,arguments);return render()}return _hd.apply(this,arguments)}}
+{const _cd2=card;card=function(c,z){let h=_cd2.apply(this,arguments);try{if(G&&G.spkm&&typeof h=='string'&&/^p:\d+$/.test(z||'')&&canSpeak(c))h=h.replace('class="cd','class="cd spkgl')}catch(e){}return h}}
+try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pspkb';
+ st.textContent='.ctl .b.spkb{background:linear-gradient(#1d4f8a,#0e2c52)!important;border-color:#7fc4ff!important;color:#e8f4ff!important}.ctl .b.spkb.on{background:linear-gradient(#3a3a3a,#1c1c1c)!important;border-color:#999!important}'+
+ '.cd.spkgl{outline:3px solid #6cc0ff;outline-offset:1px;box-shadow:0 0 18px 6px #3a9cffcc!important;animation:spkgl 1.1s ease-in-out infinite alternate;cursor:pointer}'+
+ '@keyframes spkgl{from{box-shadow:0 0 10px 3px #3a9cff99}to{box-shadow:0 0 24px 9px #59b4ffee}}';document.head.appendChild(st)}}catch(e){}
+
+/* ===== patch_speakcoin: Speak the Name as a coin in the Offer coin's spot ===== */
+{const _cd=card;card=function(c){let h=_cd.apply(this,arguments);try{if(typeof h=='string'&&h.indexOf('<b class="spk"')>=0){
+ const i=h.indexOf('<b class="spk"'),j=h.indexOf('</b>',i);const tag=h.slice(i,j+4);const z=(/data-z="([^"]+)"/.exec(tag)||[])[1];
+ if(z){h=h.slice(0,i)+h.slice(j+4);const coin='<b class="ob spk" data-z="'+z+'" title="Speak the Name: gain 2 mana (once each turn)"><img class="obn" src="art/game/icons/thoth/speak_2.png" alt="◆+2" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))"></b>';
+  const a=h.indexOf('<div class="ar"');const b=a<0?-1:h.indexOf('>',a);if(b>0)h=h.slice(0,b+1)+coin+h.slice(b+1);else h=h.replace('<div class="nm">',coin+'<div class="nm">')}}}catch(e){}return h}}
+try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pspkc';
+ st.textContent='.cd .ar>.ob.spk{top:auto;bottom:2px;left:auto;right:3px;width:23%!important;height:auto;aspect-ratio:1;background:none!important;border:0;box-shadow:none;padding:0!important;cursor:pointer;color:#ffd98a}.cd .ar>.ob.spk:hover{background:none!important;filter:drop-shadow(0 0 4px #7fd3ff) drop-shadow(0 1px 2px #000c)}.cd .ar>.ob.spk .obn{display:block;width:100%;height:100%;pointer-events:none}@media (max-height:520px){.cd.af .ar>.ob.spk{width:40%!important}}';document.head.appendChild(st)}}catch(e){}
 
 /* ===== patch_amulettuck: worn amulets tucked behind their wearer; Names as cartouches ===== */
 const amTuck=c=>typeof amOf=='function'&&isC(c)?amOf(c).filter(a=>!a.ren):[];
