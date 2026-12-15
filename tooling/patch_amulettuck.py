@@ -7,6 +7,8 @@
 #    The offset uses the translate/rotate properties, which stack on top of the board's own card transforms
 #    (the opponent's lane tilts its cards), so it lines up on both sides.
 #    It sits in a zero-width slot just before the wearer in the lane (.amslot), so the lane's spacing doesn't change.
+# 3. Hovering a wearer (and its cartouche) lists a worn Name by what it gives ("Name of Ithacan Spearman: Phalanx."),
+#    not by its item text ("Attach (◆1) to one of your army members: ... If the wearer leaves ..."). Ben, Dec 2026.
 # 2. A worn Name keeps its little marker on the art (its effects are already listed on the wearer), but the dark box
 #    with a scroll emoji becomes a golden lapis cartouche charm (art/game/icons/thoth/am_name.png; source art/icons/thoth/am_name.png/.json).
 out = out[:out.rindex("</script>")] + r"""
@@ -16,9 +18,13 @@ const amTuck=c=>typeof amOf=='function'&&isC(c)?amOf(c).filter(a=>!a.ren):[];
  if(typeof h=='string'&&typeof z=='string'&&/^[pe]:/.test(z)&&arguments.length>=3&&c){const A=amTuck(c);if(A.length){const t=z[0];
   const slot=A.map((a,k)=>card(a,t+':'+a.u).replace('class="cd','class="cd amtk').replace(/style="/,'style="--k:'+k+';')).reverse().join('');
   h='<div class="amslot" style="z-index:'+Math.max(0,(zi||1)-1)+';top:'+(yo||0)+'px">'+slot+'</div>'+h}}}catch(e){}return h}}
+/* a worn Name shows only what it gives the wearer, not its "Attach (◆1) ..." item text */
+function nmWorn(a){const t=String(TXT[a.id]||D[a.id][6]||'').replace(/<[^>]+>/g,'');const m=/it gains (.*?)(?: \(“When it enters” doesn't happen again\.\))? If the wearer leaves/.exec(t);if(!m)return t;const x=m[1];return x.charAt(0).toUpperCase()+x.slice(1)+'.'}
+{const _tf=thFxp;thFxp=function(c,L){try{if(!isC(c))return;const g=c.gl||[];if(g.length)L.push('<b>Glyphs</b> ('+g.length+'/3): '+g.map(glName).join(', ')+'.');
+ if(typeof amOf=='function')amOf(c).forEach(a=>{const d=D[a.id];L.push('<b>'+(a.ren?d[0]:'Wears '+d[0])+'</b>: '+(a.ren?nmWorn(a):(TXT[a.id]||d[6]))+((a.gl||[]).length?' Glyphs: '+a.gl.map(glName).join(', ')+'.':''))})}catch(e){return _tf.apply(this,arguments)}}}
 {const _ab=amBadge;amBadge=function(c,t){try{if(typeof amOf!='function')return _ab.apply(this,arguments);const N=amOf(c).filter(a=>a.ren);if(!N.length)return'';const M=G&&G.mode;
  return'<div class="amw">'+N.map(a=>{const d=D[a.id],tz=M&&M.tgt&&(t=='p'||t=='e')&&typeof tsOk=='function'&&tsOk(M.tgt,a,t);
-  return'<b class="amb nmb'+(tz?' tok':'')+'"'+(tz?' data-z="'+t+':'+a.u+'"':'')+' title="'+(d[0]+': '+String(TXT[a.id]||d[6])).replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'"><img src="art/game/icons/thoth/am_name.png" alt="Name" draggable="false" onerror="ldErr(this)"></b>'}).join('')+'</div>'}catch(e){return _ab.apply(this,arguments)}}}
+  return'<b class="amb nmb'+(tz?' tok':'')+'"'+(tz?' data-z="'+t+':'+a.u+'"':'')+' title="'+(d[0]+': '+nmWorn(a)).replace(/"/g,'&quot;')+'"><img src="art/game/icons/thoth/am_name.png" alt="Name" draggable="false" onerror="ldErr(this)"></b>'}).join('')+'</div>'}catch(e){return _ab.apply(this,arguments)}}}
 try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pamtk';
  st.textContent='.ly>.amslot{position:relative;flex:0 0 0;width:0;margin-right:-10px;align-self:flex-start;pointer-events:none}'
  +'.ly>.amslot>.cd.amtk{position:absolute!important;left:0;top:0!important;margin:0!important;pointer-events:auto;translate:calc(-15% - var(--k)*8%) calc(-13% - var(--k)*8%);rotate:calc(-4deg - var(--k)*2deg);filter:brightness(.9) drop-shadow(0 2px 4px #000c);transition:translate .15s}'
