@@ -8526,4 +8526,10 @@ html.ph .loc-market .mkline{display:none}
 html.ph .mklegrow{display:none}
 `;document.body.appendChild(st)}catch(e){}
 
+
+/* ---- patch_fuzzfix ---- */
+function fzStolenTS(c){const k=c&&c.id;if(!k||TS[k]||!D[k]||!'SI'.includes(D[k][2])||typeof FX[k]!='function')return;
+ const t=String((typeof ETX!='undefined'&&ETX&&ETX[k])||(typeof FOE!='undefined'&&FOE[k]&&FOE[k].t)||D[k][6]||'');if(/\btarget\b/i.test(t)&&!/untargeted/i.test(t))TS[k]='c'}
+{const _h=FX.wheist;if(_h)FX.wheist=function(s,o){const n=s.hand.length;const r=_h.apply(this,arguments);try{if(s.hand.length>n)fzStolenTS(s.hand[s.hand.length-1])}catch(e){}return r}}
+{const _sp=startP;startP=function(){const r=_sp.apply(this,arguments);try{if(G&&G.p&&G.e&&G.phase=='main'&&[...cr(G.p),...cr(G.e)].some(c=>th(c)-c.dmg<=0)){sweep();if(!chk())render()}}catch(e){}return r}}
 </script>
