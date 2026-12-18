@@ -900,7 +900,7 @@ function doUndo(){if(!uValid())return;const g=unsnap(UND.s,UND.fight?G.p.recs:nu
 const TOKE=['sold','ein'];
 CO.N='#9fb4c8';CO.M='#a58bc4';CO.F='#d4642a';CO.H='#7f9a9a';
 Object.assign(KWT,{u:'Bloodlust.',i:'Battle-rage.',j:'Pack.',t:'Forged.'});
-Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power (+3 in a Frenzy, at 6 or more Rage).',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
+Object.assign(KWL,{u:'Bloodlust: while it has damage on it, it gets +2 power.',i:'Battle-rage: while its controller is Wounded, it gets +2 power (+3 in a Frenzy).',j:'Pack: it gets +1 power for each other Pack army member you control (up to +2).',t:'Forged: it gets +1/+1 for each item and modifier you control (up to +3).'});
 const GLX=[[/\bbloodlust\b/i,'Bloodlust',KWL.u],[/battle-rage/i,'Battle-rage',KWL.i],[/\bwounded\b/i,'Wounded','you are Wounded while your Rage is 3 or more. Rage (shown next to your life) goes up by 1 for each life you lose, up to 9, and drops by 3 at the end of each of your turns. Healing doesn\'t lower it. Enemies have Rage too. At 6 Rage you are in a Frenzy: Battle-rage gives +3 power instead of +2.'],[/\bcarve\b/i,'Carve','an additional cost: pay that much life to cast it. You cannot Carve if it would leave you with no life. Rune-Carver reduces Carve by 1.'],[/\bfallen\b|have died this fight/i,'Fallen','your army members that have died or been offered this fight. Valhalla cards count them.'],[/\bpack\b/i,'Pack',KWL.j],[/\bforged\b/i,'Forged',KWL.t]];
 Object.assign(ARCH,{B:'Berserkers',V:'Valhalla',H:'Runes'});
 /* ---- Odin cards ---- */
