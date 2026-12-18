@@ -2764,72 +2764,72 @@
   }
  },
  "foe/loki/idle-1.mp3": {
-  "prompt": "A soft, sly, sneaky snicker under the breath and a raven's quiet croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when waiting and scheming, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A quiet, amused male hum through a smirk, a soft breathy 'hm-hm' under the breath: Loki the trickster god, a sly, smooth-voiced man, waiting and scheming. One real human voice, close, natural, about 1.6 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.6,
   "kind": "sfx"
  },
  "foe/loki/angry-1.mp3": {
-  "prompt": "A sharp, offended hiss and a raven's harsh, angry caw that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A sharp, irritated male scoff and a short annoyed growl through clenched teeth: Loki the trickster god, a sly, smooth-voiced man, angry. One real human voice, close, natural, about 1.0 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.0,
   "kind": "sfx"
  },
  "foe/loki/angry-2.mp3": {
-  "prompt": "A sharp, offended hiss and a raven's harsh, angry caw that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when angry, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A sharp, irritated male scoff and a short annoyed growl through clenched teeth: Loki the trickster god, a sly, smooth-voiced man, angry. One real human voice, close, natural, about 1.0 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.0,
   "kind": "sfx"
  },
  "foe/loki/rage-1.mp3": {
-  "prompt": "A shrill, furious trickster's cackle turning into a snarl, with ravens shrieking that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when furious, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A furious male shout without words that cracks into a snarling, unhinged laugh, a sly man losing his composure: Loki the trickster god, a sly, smooth-voiced man, furious. One real human voice, close, natural, about 1.4 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.4,
   "kind": "sfx"
  },
  "foe/loki/happy-1.mp3": {
-  "prompt": "A gleeful, mischievous giggle and a raven's pleased chuckling croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when pleased with a trick, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A sly, delighted, smug male chuckle, 'heh-heh': Loki the trickster god, a sly, smooth-voiced man, pleased with a trick. One real human voice, close, natural, about 1.2 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.2,
   "kind": "sfx"
  },
  "foe/loki/happy-2.mp3": {
-  "prompt": "A gleeful, mischievous giggle and a raven's pleased chuckling croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when pleased with a trick, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A sly, delighted, smug male chuckle, 'heh-heh': Loki the trickster god, a sly, smooth-voiced man, pleased with a trick. One real human voice, close, natural, about 1.2 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.2,
   "kind": "sfx"
  },
  "foe/loki/worry-1.mp3": {
-  "prompt": "A nervous, uncertain little hum and a raven shuffling its feathers that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when worried, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A nervous, uncertain male 'hmm?' with a quick sharp breath in: Loki the trickster god, a sly, smooth-voiced man, worried. One real human voice, close, natural, about 1.2 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.2,
   "kind": "sfx"
  },
  "foe/loki/sad-1.mp3": {
-  "prompt": "A long, deflated sigh fading into silence and a lone raven's low croak that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when defeated, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A long, deflated male sigh trailing off into a bitter little laugh: Loki the trickster god, a sly, smooth-voiced man, defeated. One real human voice, close, natural, about 1.6 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 1.6,
   "kind": "sfx"
  },
  "foe/loki/win-1.mp3": {
-  "prompt": "A crowd of sly imps cackling and snickering in delight while ravens caw and flap that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A gleeful, theatrical male laugh of a trickster who has fooled everyone, ringing through a great wooden hall: Loki the trickster god, a sly, smooth-voiced man, he has won. One real human voice, close, natural, about 2.5 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 2.5,
   "kind": "sfx"
  },
  "foe/loki/win-2.mp3": {
-  "prompt": "A crowd of sly imps cackling and snickering in delight while ravens caw and flap that Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens would make when they have won, about 1 second. Natural creature sounds only. No words, no speech, no singing, no movie-monster roar, no music, no electronic sounds. Avoid: words, speech, music, metal clanking, movie monster, cartoon.",
+  "prompt": "A gleeful, theatrical male laugh of a trickster who has fooled everyone, ringing through a great wooden hall: Loki the trickster god, a sly, smooth-voiced man, he has won. One real human voice, close, natural, about 2.5 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: birds, ravens, animals, cartoon, speech.",
   "seconds": 2.5,
   "kind": "sfx"
  },
  "foe/loki/dead-1.mp3": {
-  "prompt": "An empty cloak dropping onto wooden floorboards with a puff of breath and a few raven feathers settling. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "prompt": "A heavy cloak collapsing onto wooden floorboards with a surprised, fading male exhale. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: birds, ravens, feathers, animals, words, metallic ringing.",
   "seconds": 1.4,
   "kind": "sfx"
  },
  "foe/loki/rule-1.mp3": {
-  "prompt": "A quick sleight of hand: cloth whisked away and a card flicked out of sight, then a raven's wings fluttering. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "prompt": "A quick sleight of hand: a cloth whisked away and a sharp finger snap. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: birds, ravens, wings, animals, words, metallic ringing.",
   "seconds": 1.4,
   "kind": "sfx"
  },
  "foe/loki/rule-2.mp3": {
-  "prompt": "A quick sleight of hand: cloth whisked away and a card flicked out of sight, then a raven's wings fluttering. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: metallic ringing.",
+  "prompt": "A quick sleight of hand: a cloth whisked away and a sharp finger snap. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: birds, ravens, wings, animals, words, metallic ringing.",
   "seconds": 1.4,
   "kind": "sfx"
  },
  "foe/loki/big-1.mp3": {
-  "prompt": "A shape-shifting rush: a cloak swirling, a burst of raven wings, then a sly breathy laugh. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech.",
+  "prompt": "A heavy cloak swirling through the air, then a low, triumphant male chuckle, close and sly. Card game sound effect: tactile, short, satisfying, warm low body, quick clean fade. Organic sources only (card stock, leather, wool, pine wood, snow, breath, earth). Close, dry, instant. Nothing metallic: no clang, ring, springs, bells. No music, no speech. Avoid: birds, ravens, wings, animals, words, metallic ringing.",
   "seconds": 2.0,
   "kind": "sfx"
  },

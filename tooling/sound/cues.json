@@ -12,7 +12,7 @@
   "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in {setting}. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
   "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
   "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}",
-  "voice": "{noises} that {who} would make when {mood}. One real human voice only, recorded close in a quiet room, natural and expressive, about {seconds} seconds. No words, no speech, no singing, no animal or bird sounds, no creature noises, no music, no electronic sounds.{avoid}"
+  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}"
  },
  "realms": {
   "greek": {
@@ -3422,78 +3422,78 @@
   {
    "path": "foe/loki/idle",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A quiet, amused male hum through a smirk, a soft breathy 'hm-hm' under the breath, no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A quiet, amused male hum through a smirk, a soft breathy 'hm-hm' under the breath",
    "mood": "waiting and scheming",
    "seconds": 1.6,
    "variants": 1,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/angry",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A sharp, irritated male scoff and a short annoyed growl through clenched teeth, no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A sharp, irritated male scoff and a short annoyed growl through clenched teeth",
    "mood": "angry",
    "seconds": 1.0,
    "variants": 2,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/rage",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
    "noises": "A furious male shout without words that cracks into a snarling, unhinged laugh, a sly man losing his composure",
    "mood": "furious",
    "seconds": 1.4,
    "variants": 1,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/happy",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A sly, delighted, smug male chuckle, 'heh-heh', no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A sly, delighted, smug male chuckle, 'heh-heh'",
    "mood": "pleased with a trick",
    "seconds": 1.2,
    "variants": 2,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/worry",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A nervous, uncertain male 'hmm?' with a quick sharp breath in, no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A nervous, uncertain male 'hmm?' with a quick sharp breath in",
    "mood": "worried",
    "seconds": 1.2,
    "variants": 1,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/sad",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A long, deflated male sigh trailing off into a bitter little laugh, no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A long, deflated male sigh trailing off into a bitter little laugh",
    "mood": "defeated",
    "seconds": 1.6,
    "variants": 1,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/win",
    "template": "voice",
-   "who": "Loki, the Norse trickster god: a sly, silver-tongued, mischievous man in his thirties with a smooth, theatrical voice",
-   "noises": "A gleeful, theatrical male laugh of a trickster who has fooled everyone, ringing through a great wooden hall, no words",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A gleeful, theatrical male laugh of a trickster who has fooled everyone, ringing through a great wooden hall",
    "mood": "he has won",
    "seconds": 2.5,
    "variants": 2,
-   "avoid": "birds, ravens, crows, animals, creature noises, cartoon, words, speech, metal clanking, music",
+   "avoid": "birds, ravens, animals, cartoon, speech",
    "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
