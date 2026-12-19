@@ -50,7 +50,7 @@ DK('The Sirens',{d:'scout:3,song:3,eel:3,wreck:3,lyre,melody,lure,dirge,bonesir:
 AIDK.canto={d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),w=sirFallen()>=3?['dirge','wreck']:['wreck'];if(F.length>=2)w.push('lyre','skies');return w}};
 
 /* Ben, Dec 20: the Song forces an attack every turn: the strongest army member (power + health) that can attack hears it */
-D.canto[6]="Opposing army members can't switch to defense form. At the start of each of your turns, your strongest army member hears the song and must attack.";
+D.canto[6]="Opposing army members can't switch to defense form. Every turn, your opponent's strongest army member must attack.";
 {const _u=upkeep;upkeep=function(s,o){const r=_u.apply(this,arguments);try{if(o&&o.bf.some(x=>isId(x,'canto'))){
  const t=strongest(cr(s).filter(x=>!has(x,'k')&&!x.tap&&!(x.frz)&&!x.forced));if(t){t.forced=1;t.def=0;log(fNm(t)+' hears the song and must attack.')}}}catch(e){}return r}}
 /* Ben, Dec 20: Moray Eel costs 1 */
