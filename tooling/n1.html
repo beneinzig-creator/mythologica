@@ -402,7 +402,7 @@ breeze:s=>s.life+=3+2*mg(),melody:(s,o,t)=>{t.forced=1;if(t.def){t.def=0;t.dmg=M
 milk:s=>{s.life+=4+2*mg();cr(s).forEach(c=>heal(c,1+mg()))},hold:(s,o,t)=>{t.def=1;t.forced=0;t.sw=1;G.sel=G.sel.filter(x=>x!=t.u)},mist:(s,o,t)=>{t.tap=1},rally:s=>cr(s).forEach(c=>{c.ta+=1+mg();c.td+=1+mg()}),
 fury:(s,o,t)=>{t.ta+=3+mg()},testudo:s=>cr(s).filter(c=>c.def).forEach(c=>{c.ta+=2+mg();c.td+=2+mg()}),thunder:(s,o,t)=>{t.dmg+=(has(t,'f')?6:4)+mg()},
 requiem:(s,o)=>{o.life-=Math.min(8+2*mg(),s.gy.length)},dream:(s,o)=>cr(o).forEach(c=>{c.tap=1;c.frz=1}),dirge:(s,o)=>{o.life-=cr(s).filter(c=>has(c,'f')).reduce((n,c)=>n+pwr(c),0)-2*mg()},bastion:s=>cr(s).filter(c=>has(c,'p')).forEach(c=>{c.pa+=1+mg();c.pd+=3+mg()}),sack:(s,o)=>{o.life-=(2+mg())*cr(s).filter(c=>has(c,'r')).length},muse:s=>draw(s,2+mg()),libation:(s,o)=>{for(let n=0;n<2+mg()&&cr(s).length<AM();n++){let j=-1;for(let i=s.gy.length-1;i>=0;i--){const x=s.gy[i];if(isC(x)&&x.id!='sold'){j=i;break}}if(j<0)break;const c=s.gy.splice(j,1)[0];enter(s,c);log(D[c.id][0]+' rises from the dead.')}},burn:(s,o)=>{const n=cr(s).filter(c=>has(c,'m')).length;o.life-=(2+mg())*n;log('The granaries burn for '+(2+mg())*n+'.')},gift:s=>{s.life+=4+2*mg();cr(s).forEach(c=>heal(c,2+mg()))},curse:(s,o,t)=>{t.pa-=2+mg();t.pd-=2+mg()},javel:(s,o,t)=>{t.dmg+=3+mg()},drill:s=>cr(s).filter(c=>has(c,'p')).forEach(c=>{c.pa+=1+mg();c.pd+=1+mg()}),spoils:(s,o)=>{o.life-=(1+mg())*cr(s).filter(c=>has(c,'r')).length;draw(s,1)},hammer:(s,o,t)=>destroyIt(o,t),plunder:(s,o,t)=>{destroyIt(o,t);draw(s,1+mg())},hecat:(s,o,t)=>{offer(s,t);draw(s,2+mg())}};
-const ETB={eagle:s=>draw(s,1),brasidas:s=>cr(s).filter(c=>has(c,'p')).forEach(c=>{c.pa++;c.pd++}),eury:s=>{const me=s.bf[s.bf.length-1];cr(s).filter(c=>c!==me&&has(c,'r')).forEach(c=>{c.pa++;c.pd++})},nausi:s=>{s.life+=3},alcinous:s=>{s.life+=4;cr(s).forEach(c=>{c.dmg=0})},medic:s=>cr(s).forEach(c=>heal(c,3)),herm:s=>draw(s,1),priest:(s,o)=>{const b=best(tg(o).filter(c=>!c.tap));if(b)b.tap=1},nestor:(s,o)=>{const b=best(tg(o).filter(c=>!c.tap));if(b)b.tap=1},
+const ETB={eagle:s=>draw(s,1),brasidas:s=>cr(s).filter(c=>has(c,'p')).forEach(c=>{c.pa++;c.pd++}),eury:s=>{const me=s.bf[s.bf.length-1];cr(s).filter(c=>c!==me&&has(c,'r')).forEach(c=>{c.pa++;c.pd++})},nausi:s=>{s.life+=3},alcinous:s=>{s.life+=4;cr(s).forEach(c=>{c.dmg=0})},medic:s=>cr(s).forEach(c=>heal(c,3)),herm:s=>draw(s,1),priest:(s,o)=>{const b=strongest(tg(o).filter(c=>!c.tap));if(b)b.tap=1},nestor:(s,o)=>{const b=best(tg(o).filter(c=>!c.tap));if(b)b.tap=1},
 slinger:(s,o)=>{const E=tg(o),k=E.filter(x=>th(x)-x.dmg<=1),t=best(k.length?k:E);if(t)t.dmg++},
 healer:s=>{const w=cr(s).slice().sort((a,b)=>b.dmg-a.dmg)[0];if(w&&w.dmg>0)heal(w,3)},
 sapper:(s,o)=>{const t=o.bf.filter(x=>!isC(x)).sort((a,b)=>(IV[b.id]||5)-(IV[a.id]||5))[0];if(t)destroyIt(o,t)}};
@@ -489,7 +489,7 @@ const look=u=>[...G.p.bf,...G.e.bf].find(x=>x.u==u);
 function pendOpts(P,c){return(P.who=='e'?G.e:G.p).bf.filter(T=>P.ok(T,c)&&(P.who!='e'||!has(T,'w')))}
 const pendOk=(P,T,k)=>typeof T=='object'&&P.ok(T,G.pc)&&(P.who=='e'?k=='e'&&!has(T,'w'):k=='p');
 function upkeep(s,o){upk2(s,o);if(false){{const hm=1+Math.max(...s.bf.filter(x=>isId(x,'hearth')).map(x=>(x.rec&&x.rec.m)||0));cr(s).forEach(c=>heal(c,hm))}log('Hearth of Ithaca mends '+(s==G.p?'your':'its')+' army.')}
-if(s.bf.some(x=>isId(x,'censer'))){const t=best(tg(o).filter(c=>!c.tap));if(t){t.tap=1;log('Poppy smoke lulls '+D[t.id][0]+' to sleep.')}}}
+if(s.bf.some(x=>isId(x,'censer'))){const t=strongest(tg(o).filter(c=>!c.tap));if(t){t.tap=1;log('Poppy smoke lulls '+D[t.id][0]+' to sleep.')}}}
 function fight(){instCap();const f=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:EN[G.rt[G.fi]],p=G.p;G.e=side(f.d,f.l);G.e.nm=f.n;scaleEnemy(G.e,G.boss?f.sc:G.fi+(G.a3?8:G.a2?4:0));if(G.boss&&G.a2&&!G.a3)scaleEnemy(G.e,[4,1,0]);if(G.boss&&G.a3)scaleEnemy(G.e,A3BS);if(G.elt&&!G.boss)scaleEnemy(G.e,ELX[G.a3?3:G.a2?2:1]);if(!G.boss){const xa=xAdj(f);if(xa)scaleEnemy(G.e,xa);if(f.sb&&G.fi>=4)scaleEnemy(G.e,f.sb);const ca=G.a2?0:((G.elt?CFAE:CFA)[G.ch]||{})[G.fi];if(ca)scaleEnemy(G.e,ca);const lf=(G.a2||G.a3)?12:6;if(G.e.life<lf){G.e.max+=lf-G.e.life;G.e.life=lf}}p.deck=sh(p.recs.map(r=>mk(r.id,r)));p.gy=[];p.hand=[];p.bf=[];p.fl=0;p.bp=0;p.et=0;p.sp=0;G.turn=0;G.hq=0;G.hdisc=0;G.ft=G.fte=0;G.deal69=1;try{draw(p,4);startHand(f)}finally{G.deal69=0}G.cmb=0;G.sel=[];G.mode=0;G.blk=0;G.lib=0;G.pend=0;G.pc=0;G.endstep=0;log(G.boss?'Guardian: '+f.n:'Fight '+(G.fi+1)+' of '+FLOORS+': '+f.n);startP()}
 function startP(){const p=G.p;G.turn++;whStep();p.mana=2+(p.bf.some(x=>isId(x,'karma'))?p.mana:0);p.bp=0;G.endstep=0;
 for(const c of p.bf.slice()){if(c.frz)c.frz--;else c.tap=0;c.sick=0;c.att=0;c.sw=0;if(isId(c,'horse')&&++c.t>=1){p.bf.splice(p.bf.indexOf(c),1);bury(p,c);const room=Math.max(0,AM()-cr(p).length);for(let i=0;i<Math.min(3,room);i++)enter(p,mk('sold'));log(room<3?'The Trojan Horse opens, but the army is nearly full ('+room+' Soldier'+(room==1?'':'s')+').':'The Trojan Horse opens: three Soldiers!')}}
@@ -808,7 +808,7 @@ function endRunNow(){try{if(G&&G.p&&G.p.recs&&G.p.recs.length&&!G.rep&&G.phase!=
 let EDI=0;
 const WFREE=0,WHIRL=4,WHDMG=2;
 const wallTax=n=>(G&&G.e&&G.e.bf&&G.e.bf.some(x=>isId(x,'walls')))?Math.max(0,n-WFREE):0;
-function edict(){const p=G.p,L=cr(p);if(!L.length)return;const t=L.slice().sort((a,b)=>(th(a)-a.dmg)-(th(b)-b.dmg)||pwr(a)-pwr(b))[0];log('The Six Heads drag '+D[t.id][0]+' from your ranks!');offer(p,t);sweep()}
+function edict(){const p=G.p,L=cr(p);if(!L.length)return;const t=weakest(L);log('The Six Heads drag '+D[t.id][0]+' from your ranks!');offer(p,t);sweep()}
 function whirlpool(){G.p.life-=WHDMG;const L=[...cr(G.p),...cr(G.e)];log('The Whirlpool churns: you lose '+WHDMG+' life'+(L.length?', and every army member is dragged back to its owner\'s hand!':'.'));L.forEach(c=>bounce(c))}
 function whStep(){const w=G.e&&G.e.bf&&G.e.bf.find(x=>isId(x,'whirl'));if(!w)return;w.t=(w.t||0)+1;if(w.t>=WHIRL){w.t=0;whirlpool()}}
 function whNote(){const w=G.e&&G.e.bf&&G.e.bf.find(x=>isId(x,'whirl'));if(!w)return'';const n=WHIRL-(w.t||0);return(w.t||0)==0&&G.turn>1?' 🌀 It struck! Next in '+WHIRL+' turns.':' 🌀 Whirlpool in '+n+' turn'+(n==1?'':'s')+'.'}
@@ -1113,7 +1113,7 @@ hgrasp:['Grasp of the Grave',2,'S',0,0,'','Destroy target army member that has d
 });
 Object.assign(SPA,{maul:'hurl',icesp:'hurl',dbolt:'hurl',lokib:'javel',lcurse:'curse',lsnare:'honey',lgale:'gale'});
 Object.assign(FX,{maul:FX.hurl,icesp:FX.hurl,dbolt:FX.hurl,lokib:FX.javel,lcurse:FX.curse,lsnare:FX.honey,lgale:FX.gale});
-Object.assign(ETB,{rimew:ETB.priest,brokk:s=>draw(s,1),lrav:ETB.herm,skinw:(s,o)=>{const t=best(tg(o));if(t){log('The Skin-Changer sends '+D[t.id][0]+' back to its owner\'s hand.');bounce(t)}},lokis:(s,o)=>{const t=best(tg(o));if(t){log('Loki sends '+D[t.id][0]+' back to its owner\'s hand.');bounce(t)}draw(s,1)}});
+Object.assign(ETB,{rimew:ETB.priest,brokk:s=>draw(s,1),lrav:ETB.herm,skinw:(s,o)=>{const t=strongest(tg(o));if(t){log('The Skin-Changer sends '+D[t.id][0]+' back to its owner\'s hand.');bounce(t)}},lokis:(s,o)=>{const t=strongest(tg(o));if(t){log('Loki sends '+D[t.id][0]+' back to its owner\'s hand.');bounce(t)}draw(s,1)}});
 Object.assign(ETBV,{rimew:1.5,brokk:1.5,lrav:1.5,skinw:3,lokis:4});
 Object.assign(SPA,{mspear:'javel'});
 Object.assign(FX,{mspear:FX.javel,fbolt:(s,o)=>{const n=3+xb(s);o.life-=n;log((s==G.p?'You burn ':s.nm+' burns ')+(o==G.p?'you':o.nm)+' for '+n+'.')},hgrasp:FX.hela});
@@ -1184,7 +1184,7 @@ Object.assign(ETBV,{jorm:4});
 ETB.jorm=(s,o)=>{const L=cr(o).filter(x=>D[x.id][1]>=4&&!has(x,'w')).sort((a,b)=>D[b.id][1]-D[a.id][1]||pwr(b)-pwr(a));if(!L.length)return;const t=L[0];log('Jörmungandr rises and swallows '+D[t.id][0]+'!');t.dmg=th(t)+9;t.vn=1};
 ENTD.jorm=(s,c)=>{c.tap=1};
 /* Quarry (the Wild Hunt) */
-function markQ(){const e=G.e,p=G.p;cr(p).forEach(c=>{c.qy=0});if(!e||!e.bf.some(x=>isId(x,'hunt')))return;const Q=best(cr(p));if(Q){Q.qy=1;log('The Wild Hunt marks '+D[Q.id][0]+' as its Quarry.')}}
+function markQ(){const e=G.e,p=G.p;cr(p).forEach(c=>{c.qy=0});if(!e||!e.bf.some(x=>isId(x,'hunt')))return;const Q=strongest(cr(p));if(Q){Q.qy=1;log('The Wild Hunt marks '+D[Q.id][0]+' as its Quarry.')}}
 function qRew(){const L=QK;QK=[];const done=new Set();for(const[t,src]of L){if(done.has(t.u))continue;if([G.p,G.e].some(s=>s.bf.includes(t)))continue;if(!G.e.bf.includes(src))continue;done.add(t.u);src.pa++;src.pd++;draw(G.e,1);log('The Hunt has its Quarry: '+D[src.id][0]+' grows stronger and the Hunt draws a card.')}}
 function dAdj(t,n,src){let d=0;if(isId(t,'hrung')&&!has(src,'f'))d-=Math.min(n,2);if(isId(t,'hmokk'))d+=2;if(n>0&&has(t,'c')&&own(t,'rwall'))d-=1;if(t.qy&&src&&HUNT.includes(src.id))d+=3;return d}
 /* Ouroboros (Jormungandr) */
@@ -1219,13 +1219,13 @@ D.canto[1]=1;D.mouth[1]=1;D.blackship[1]=1;D.lhz[1]=1;
 Object.assign(LORE,Object.fromEntries(MT.map(k=>[k,'Opening trump'])));
 Object.assign(IV,Object.fromEntries(MT.map(k=>[k,40])));
 function mtUp(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;egUp(s,o);
- if(n('pgrow')&&(s.pgt=!s.pgt)){const L=cr(s);if(L.length){const t=L.slice().sort((a,b)=>(pw(a)+th(a))-(pw(b)+th(b)))[0];t.pa++;t.pd++;log('The Pack grows: '+D[t.id][0]+' gets +1/+1.')}}
+ if(n('pgrow')&&(s.pgt=!s.pgt)){const L=cr(s);if(L.length){const t=weakest(L);t.pa++;t.pd++;log('The Pack grows: '+D[t.id][0]+' gets +1/+1.')}}
  if(o&&s===G.p&&o.bf.some(x=>isId(x,'bland'))){s.life-=1;log('Scorched Earth: you lose 1 life.')}
  /* corp: Naglfar, foes_norse.js */}
 function ltx(c){if(!G||!G.e||!G.p||!G.e.bf||!G.p.hand)return 0;const t=D[c.id][2];if(t!='S'&&t!='I')return 0;if(!G.p.hand.includes(c))return 0;return(G.p.sp===G.turn||!G.e.bf.some(x=>isId(x,'ltax')))?0:1}
 function hdDie(){for(const o of[G.p,G.e])if(o&&o.bf&&o.bf.some(x=>isId(x,'hdead')))o.hd=Math.min(2,(o.hd||0)+1)}
 function hdb(e){const n=e.hd||0;e.hd=0;if(n)log('The Hungry Dead feed the Shades: +'+n+' mana.');return n}
-function ffGrow(e,pl){if(isId(pl,'ffire')||!'EA'.includes(D[pl.id][2])||!e.bf.some(x=>isId(x,'ffire')))return;const t=best(cr(e));if(t){t.pa++;t.pd++;log('The Forge-Fire flares: '+D[t.id][0]+' gets +1/+1.')}}
+function ffGrow(e,pl){if(isId(pl,'ffire')||!'EA'.includes(D[pl.id][2])||!e.bf.some(x=>isId(x,'ffire')))return;const t=strongest(cr(e));if(t){t.pa++;t.pd++;log('The Forge-Fire flares: '+D[t.id][0]+' gets +1/+1.')}}
 function hitRun(c){if(!c||c.side!='e'||!G.e.bf.some(x=>isId(x,'hitr')))return;const e=G.e;for(const u of c.atk){const a=e.bf.find(x=>x.u==u);if(!a||!has(a,'m')||c.blk[u]||(c.bx&&c.bx[u])||(c.tg&&c.tg[u]))continue;e.bf.splice(e.bf.indexOf(a),1);Object.assign(a,{tap:0,dmg:0,def:0,att:0,sw:0,sick:1,frz:0,pa:0,pd:0,ta:0,td:0,vn:0,rs:0,forced:0,free:1});e.hand.push(a);log(D[a.id][0]+' hits and runs back to its owner\'s hand (it can be played again for free).')}}
 function startHand(f){const e=G.e,t=G.boss?f.trump:f.mt;if(t){const c=mk(t);if(G.boss)c.boss=1;e.hand.push(c);draw(e,3)}else draw(e,4)}
 {const set=(R,i,d,mt,l)=>{const o=CHARS[R].en[i];o.d=ids(d);o.mt=mt;if(l)o.l=l};
@@ -1285,7 +1285,7 @@ D.sacril[1]=0;
 TOKE.push('swine');
 Object.assign(SPA,{cwand:'honey',cdraft:'curse',scorch:'hurl',ndoom:'hurl',ncut:'curse',fspit:'hurl'});
 Object.assign(FX,{cwand:FX.honey,cdraft:FX.curse,scorch:FX.hurl,ndoom:FX.hurl,ncut:FX.curse,fspit:FX.hurl,dbrth:(s,o)=>{tg(o).forEach(c=>{c.dmg+=2});log('Dragon\'s Breath scorches the opposing army.')}});
-Object.assign(ETB,{cmaid:s=>{cr(s).forEach(c=>heal(c,2))},circe:(s,o)=>{const t=best(tg(o).filter(x=>!x.tap))||best(tg(o));if(t){t.tap=1;t.frz=1;log('Circe\'s glance stills '+D[t.id][0]+'.')}},verd:(s,o)=>{const t=best(tg(o).filter(x=>!x.tap));if(t){t.tap=1;log('Verdandi ties '+D[t.id][0]+' to the present.')}},skuld:s=>draw(s,1),regin:s=>draw(s,1),
+Object.assign(ETB,{cmaid:s=>{cr(s).forEach(c=>heal(c,2))},circe:(s,o)=>{const t=strongest(tg(o).filter(x=>!x.tap))||strongest(tg(o));if(t){t.tap=1;t.frz=1;log('Circe\'s glance stills '+D[t.id][0]+'.')}},verd:(s,o)=>{const t=strongest(tg(o).filter(x=>!x.tap));if(t){t.tap=1;log('Verdandi ties '+D[t.id][0]+' to the present.')}},skuld:s=>draw(s,1),regin:s=>draw(s,1),
  urd:s=>{const g=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id));if(!g.length)return;const x=g[Math.random()*g.length|0];s.gy.splice(s.gy.indexOf(x),1);x.sick=1;s.hand.push(x);log('Urd draws '+D[x.id][0]+' back from the past.')}});
 Object.assign(ETBV,{cmaid:1,circe:3,verd:1.5,skuld:2,regin:1.5,urd:2});
 /* --- cattle: sacrilege tally and atonement --- */
@@ -1294,7 +1294,7 @@ function sacrilege(s){const t=sacTrump(s);if(!t)return;t.k=(t.k||0)+1;log('Sacri
 Object.assign(DEATH,{cow:{p:2,fn:s=>sacrilege(s)},bull:{p:2,fn:s=>sacrilege(s)}});
 function atoneHook(s,c){if(s!==G.p||!isC(c)||!G.e||!G.e.bf)return;const t=sacTrump(G.e);if(t&&(t.k||0)>0){t.k--;log('Your offering atones: the Sun God\'s tally falls to '+t.k+'.')}}
 /* --- Circe --- */
-function circeStart(){const e=G.e,p=G.p;if(!e||!e.bf.some(x=>isId(x,'cup'))||p.bf.some(x=>isId(x,'swine')))return;const L=tg(p).filter(c=>!c.tap&&D[c.id][1]>=2&&!TOKE.includes(c.id)).sort((a,b)=>ev(b)-ev(a));const t=L[0];if(!t)return;const sw=mk('swine');sw.orig=t;sw.sick=t.sick;sw.tap=0;sw.def=t.def;p.bf[p.bf.indexOf(t)]=sw;log('Circe\'s cup turns '+D[t.id][0]+' into a Swine!');sweep()}
+function circeStart(){const e=G.e,p=G.p;if(!e||!e.bf.some(x=>isId(x,'cup'))||p.bf.some(x=>isId(x,'swine')))return;const L=tg(p).filter(c=>!c.tap&&D[c.id][1]>=2&&!TOKE.includes(c.id));const t=strongest(L);if(!t)return;const sw=mk('swine');sw.orig=t;sw.sick=t.sick;sw.tap=0;sw.def=t.def;p.bf[p.bf.indexOf(t)]=sw;log('Circe\'s cup turns '+D[t.id][0]+' into a Swine!');sweep()}
 function swineBack(s,c){if(!c.orig)return;const o=c.orig;c.orig=0;Object.assign(o,{tap:0,dmg:0,def:0,att:0,sw:0,sick:1,frz:0,pa:0,pd:0,ta:0,td:0,vn:0,rs:0,forced:0});s.hand.push(o);log(D[o.id][0]+' is restored and returns to '+(s===G.p?'your':'its')+' hand.')}
 /* --- Norns --- */
 function foretell(){const e=G.e;if(!e||!e.bf.some(x=>isId(x,'fate'))||e.fore||!e.hand.length)return;const L=e.hand.filter(c=>D[c.id][1]>=2&&(D[c.id][2]!='C'||cr(e).length<AM())).sort((a,b)=>D[b.id][1]-D[a.id][1]);const c=L[0];if(!c)return;e.hand=e.hand.filter(x=>x!==c);e.fore=c;const ph=mk('foretold');ph.fc=c;e.bf.push(ph);log('The Norns foretell '+D[c.id][0]+': it will be played free at the start of their next turn.');return c}
@@ -1638,7 +1638,7 @@ ytig:'When it dies, draw a card.',
 ydef:'When it enters, the opponent takes 1 damage.',
 ygen:'When it enters, deal 1 damage to each opposing army member and tap the strongest one.'};
 for(const k in T)D[k][6]=T[k]}
-{const weak=o=>cr(o).slice().sort((a,b)=>(th(a)-a.dmg)-(th(b)-b.dmg))[0],strong=o=>cr(o).slice().sort((a,b)=>pw(b)-pw(a))[0];
+{const weak=o=>cr(o).slice().sort((a,b)=>(th(a)-a.dmg)-(th(b)-b.dmg))[0],strong=o=>strongest(cr(o));
 const lg=m=>log(m);
 Object.assign(ETB,{
 spd2:s=>{const c=strong(oppOf(s));if(c){c.tap=1;lg('A web snares '+D[c.id][0]+'.')}},
@@ -2492,7 +2492,7 @@ function thHook(ev,c){const p=G.p,e=G.e;if(!p||!e)return;
 const kickSp=(o,src)=>{cr(o).filter(x=>x.part=='ba'&&x.src===src.u).forEach(x=>{x.dmg+=1})};
 function thDie(s,c){const p=G.p,e=G.e;if(!p)return;if(s&&s.bf&&isC(c)){const k=s.bf.filter(a=>isId(a,'yushab')&&a.on===c.u).length;for(let i=0;i<k&&cr(s).length<AM();i++){enter(s,mk('shabt'));log('An Ushabti figure answers for '+D[c.id][0]+': a Shabti joins '+(s===G.p?'your':'their')+' army.')}}if(c.part){const n=nOn(p,'dduat');if(n){e.life-=2*n;log('The Gate of the Duat: they take '+2*n+'.')}}}
 function thUp(s,o){const p=G.p;if(s!==p)return;
- for(let i=0;i<nOn(p,'ykhon');i++){const t=cr(p).filter(x=>nameInfo(x).keys||nameInfo(x).die.length||nameInfo(x).ab.length).sort((a,b)=>ev(b)-ev(a))[0];if(t&&makeName(p,t,1))log('Khonsu copies the Name of '+D[t.id][0]+' into your items.')}
+ for(let i=0;i<nOn(p,'ykhon');i++){const t=strongest(cr(p).filter(x=>nameInfo(x).keys||nameInfo(x).die.length||nameInfo(x).ab.length));if(t&&makeName(p,t,1))log('Khonsu copies the Name of '+D[t.id][0]+' into your items.')}
  for(let i=0;i<nOn(p,'iobel');i++){const L=cr(p).filter(x=>roomOf(x)>0).sort((a,b)=>(a.gl||[]).length-(b.gl||[]).length);if(L[0])inscribe(L[0],'+')}
  if(nOn(p,'ithoth')){cr(p).forEach(x=>{const ks='fwhzrd'.split('').filter(k=>!x.f.includes(k));if(ks.length)inscribe(x,ks[Math.random()*ks.length|0])});log('The Book of Thoth writes on your army.')}}
 function thEnd(s){if(s!==G.p)return;let n=0;
@@ -2712,14 +2712,14 @@ Object.assign(LORE,{shabt:'Servant figure',grob:'Tomb robber',tdig:'Tomb robber'
  croc:'Crocodile',lurk:'Crocodile',sobpr:'Priest of Sobek',sobek:'God of the Nile',jack:'Jackal',jguard:'Jackal',wepw:'Jackal god',jpack:'Jackal',hekp:'Priest',snake:'Cobra',hekmag:'Magician',hekhigh:'High priest',ammit:'The devourer',soulw:'Lost soul',unwor:'The unworthy',hguard2:'Guardian',
  sphinx2:'The riddler',sphg:'Sphinx',sphs:'Sentinel',apepx:'Serpent of chaos',apsp:'Serpent',apcoil:'Serpent',setg:'God of storms',setb:'Beast of Set',setst:'Storm',sekhg:'The Eye of Ra',lion:'Lioness',plague:'Plague-bringer',torch:'Spell',sting:'Spell',curse2:'Curse',drag:'Spell',heal2:'Blessing',sand:'Spell'});
 Object.assign(ETB,{fence:s=>draw(s,1),mthief:(s,o)=>{if(o.hand.length){const c=o.hand[Math.random()*o.hand.length|0];o.hand=o.hand.filter(x=>x!==c);o.gy.push(c);log('The Master of Thieves steals '+D[c.id][0]+' from your hand.')}},
- squeen:(s,o)=>{const t=tg(o).sort((a,b)=>(th(a)-a.dmg)-(th(b)-b.dmg))[0];if(t)t.dmg+=1},embp:s=>{cr(s).forEach(c=>heal(c,3))},
- jpack:(s,o)=>{const t=tg(o).sort((a,b)=>(th(a)-a.dmg)-(th(b)-b.dmg))[0];if(t)t.dmg+=2},hekmag:(s,o)=>{const t=tg(o).sort((a,b)=>ev(b)-ev(a))[0];if(t){t.pa--;t.pd--}},plague:(s,o)=>{tg(o).forEach(c=>{c.dmg+=1})}});
+ squeen:(s,o)=>{const t=weakest(tg(o));if(t)t.dmg+=1},embp:s=>{cr(s).forEach(c=>heal(c,3))},
+ jpack:(s,o)=>{const t=weakest(tg(o));if(t)t.dmg+=2},hekmag:(s,o)=>{const t=strongest(tg(o));if(t){t.pa--;t.pd--}},plague:(s,o)=>{tg(o).forEach(c=>{c.dmg+=1})}});
 function egUp(s,o){const n=id=>s.bf.filter(x=>x.id==id).length;if(!o)return;
  if(n('trob')&&cr(s).length>cr(o).length){const it=o.bf.filter(x=>!isC(x)&&!has(x,'w'));if(it.length){const x=it[Math.random()*it.length|0];o.bf.splice(o.bf.indexOf(x),1);(s.loot=s.loot||[]).push(x);amFall();log('The Tomb Robbers steal '+D[x.id][0]+'.')}else if(o.hand.length){const x=o.hand[Math.random()*o.hand.length|0];o.hand=o.hand.filter(y=>y!==x);(s.loot=s.loot||[]).push(x);log('The Tomb Robbers steal '+D[x.id][0]+' from your hand.')}}
  if(n('heka')&&o.hand.length){const x=o.hand[Math.random()*o.hand.length|0];x.disc=(x.disc||0)-1;log('Execration: '+D[x.id][0]+' is cursed (costs 1 more).')}
  if(n('sphx')){const T=['C','S','A'];G.riddle=T[Math.random()*3|0];G.rdOk=0;log('The Sphinx asks its riddle: play '+({C:'an army member',S:'a spell',A:'an item or modifier'})[G.riddle]+' this turn, or lose 2 life.')}
- if(n('apep')){const t=cr(o).filter(x=>!x.id.startsWith('nm')).sort((a,b)=>ev(b)-ev(a))[0];if(t)thErase(t,s)}
- if(n('setx')){const t=cr(o).filter(x=>!x.part&&D[x.id][1]>=2).sort((a,b)=>ev(b)-ev(a))[0];if(t)thSunder(t,s)}
+ if(n('apep')){const t=strongest(cr(o).filter(x=>!x.id.startsWith('nm')));if(t)thErase(t,s)}
+ if(n('setx')){const t=strongest(cr(o).filter(x=>!x.part&&D[x.id][1]>=2));if(t)thSunder(t,s)}
  if(n('sekh')){cr(s).forEach(c=>{c.pa++});const k=cr(s).length;if(k){s.life-=k;log('The Eye of Ra: her army grows fiercer, and her rage burns her for '+k+'.')}}}
 function egDie(s,c){/* anub: claiming the dead, foes_egypt.js */
  /* ammt: the weighing now lives in foes_egypt.js */
@@ -3418,7 +3418,7 @@ Object.assign(LORE,{xlie:'A lie of Ahriman',xpos:'Possessed',xfly:'Fly',xspir:'S
  xapol:'The Destroyer',xkeep:'The fallen star',xcharg:'Locust of the Abyss',xsting:'Spell',xproph:'The Beast of the Earth',xbeast:'The Beast',xhb:'Head of the Beast',xhd:'Head of the Beast',xhl:'Head of the Beast',ximg:'The speaking image',xfheav:'Spell'});
 /* --- card abilities --- */
 const a3Room=s=>cr(s).length<AM();
-const a3Mark=o=>{const t=cr(o).filter(x=>!x.mk).sort((a,b)=>ev(b)-ev(a))[0];if(t){t.mk=1;log(D[t.id][0]+' is marked: it can\'t attack on your next turn.')}};
+const a3Mark=o=>{const t=strongest(cr(o).filter(x=>!x.mk));if(t){t.mk=1;log(D[t.id][0]+' is marked: it can\'t attack on your next turn.')}};
 const a3Learn=(s,n)=>{for(let i=0;i<n;i++){const L=cr(s).filter(x=>'fwhr'.split('').some(k=>!x.f.includes(k)));if(!L.length)return;const c=L[Math.random()*L.length|0],ks='fwhr'.split('').filter(k=>!c.f.includes(k)),k=ks[Math.random()*ks.length|0];c.f+=k;if(k=='h')c.sick=0;log(D[c.id][0]+' learns '+({f:'Flying',w:'Ward',h:'Charge',r:'Ruthless'})[k]+'.')}};
 Object.assign(ETB,{
  xkok:s=>draw(s,1),xcoin:s=>{s.mana+=1},xtenth:s=>{if(a3Room(s))enter(s,mk('xspir'))},xpaimon:s=>a3Learn(s,2),
@@ -3439,7 +3439,7 @@ function a3Up(s,o){if(!s||!o||!G.e)return;const E=G.e,P=G.p;
  if(s===P&&a3Has(o,'xtorm')){const L=cr(s).filter(c=>c.dmg>0);L.forEach(c=>{c.dmg+=1});if(L.length)log('Five months of torment: your damaged army members take 1 more.')}}
 function a3Die(s,c){const o=oppOf(s);if(!o)return;
  if(a3Has(s,'xmol')&&isC(c))a3Moloch(s);
- if(a3Has(s,'xaza')&&isC(c)){const t=cr(o).sort((a,b)=>ev(b)-ev(a))[0];if(t){t.dmg+=2;log('The Scapegoat: '+D[t.id][0]+' bears the sin (2 damage).')}}
+ if(a3Has(s,'xaza')&&isC(c)){const t=strongest(cr(o));if(t){t.dmg+=2;log('The Scapegoat: '+D[t.id][0]+' bears the sin (2 damage).')}}
  if(s===G.p&&a3Has(o,'xlil')){o.life=Math.min(healCapX(o),o.life+2);log('Lilith feeds: she gains 2 life.')}
  if(s===G.p&&a3Has(o,'xassa')&&a3Room(o)){enter(o,mk('xkhr'));log('A Khrafstra crawls from the dead.')}}
 function a3Moloch(s){cr(s).forEach(c=>{c.pa++});log('Blood on Carmel: the prophets of Baal grow more frenzied (+1/+0).')}
@@ -4906,8 +4906,7 @@ function F(id,o){const d=D[id];if(!d){try{console.warn('foes: no card',id)}catch
 const fRoom=s=>cr(s).length<AM();
 const fCnt=(s,id)=>s.bf.filter(x=>x.id==id).length;
 const fTag=(s,tag,ex)=>cr(s).filter(x=>x!==ex&&foH(x)&&foH(x).tag==tag);
-const fTop=L=>L.slice().sort((a,b)=>ev(b)-ev(a))[0];
-const fLow=L=>L.slice().sort((a,b)=>ev(a)-ev(b))[0];
+function swV(x){return pwr(x)+Math.max(0,th(x)-x.dmg)} function swS(a,b){return swV(b)-swV(a)||pwr(b)-pwr(a)} function swW(a,b){return swV(a)-swV(b)||pwr(a)-pwr(b)} function strongest(L){return L&&L.length?L.slice().sort(swS)[0]:undefined} function weakest(L){return L&&L.length?L.slice().sort(swW)[0]:undefined} function swPw(L){const t=strongest(L);return t?pw(t):0} var SWAI=0; const fTop=L=>SWAI?L.slice().sort((a,b)=>ev(b)-ev(a))[0]:strongest(L); const fLow=L=>SWAI?L.slice().sort((a,b)=>ev(a)-ev(b))[0]:weakest(L);
 const fRnd=L=>L.length?L[Math.random()*L.length|0]:null;
 const fNm=c=>D[c.id][0];
 const fHp=c=>th(c)-c.dmg;
@@ -4980,7 +4979,7 @@ F('siren',{c:3,a:4,h:3,f:'f',tag:'siren',t:'Flying. The Sirens die if someone pa
 /* ---------- Polyphemus: the cave, the flock and the son of Poseidon ---------- */
 F('cscout',{c:2,a:4,h:3,f:'rg',tag:'cyc',t:'Ruthless. Cyclops. Lawless: when it enters, it eats one of your army members with power 1 or less.',etb:(s,o)=>{const t=fLow(cr(o).filter(x=>pw(x)<=1&&!has(x,'w')));if(t){fDestroy(t);log('A Cyclops snatches up '+fNm(t)+'.')}}});
 F('cave',{c:3,a:3,h:5,f:'pg',tag:'cyc',t:'Phalanx. Cyclops. It rolls the boulder across the cave mouth: when it enters, your strongest army member is shut in (tapped, doesn\'t untap next turn).',etb:(s,o)=>{const t=fTop(cr(o));if(t)fTap(t,1)}});
-F('brute',{c:3,a:4,h:5,f:'rg',tag:'cyc',t:'Ruthless. Cyclops. He eats men two at a time: when it enters, your two weakest army members take 1 damage each.',etb:(s,o)=>{cr(o).slice().sort((a,b)=>ev(a)-ev(b)).slice(0,2).forEach(x=>{x.dmg+=1})}});
+F('brute',{c:3,a:4,h:5,f:'rg',tag:'cyc',t:'Ruthless. Cyclops. He eats men two at a time: when it enters, your two weakest army members take 1 damage each.',etb:(s,o)=>{cr(o).slice().sort(swW).slice(0,2).forEach(x=>{x.dmg+=1})}});
 F('elder',{c:4,a:5,h:6,f:'zg',tag:'cyc',t:'Resilient. Cyclops. He prays to his father: when it dies, Poseidon\'s curse strikes you for 3.',die:(s,o)=>fHurt(o,3,'Poseidon hears the Cyclops. ')});
 
 /* ---------- The Shades of Hades ---------- */
@@ -5059,7 +5058,7 @@ F('tiresias',{c:4,a:2,h:3,f:'e',tag:'shade',t:'Shade. He drinks first: when it e
 DK('The Shades of Hades',{d:'shade1:5,mourner:4,warden:3,tiresias,libation,pit',hint:'Every death fills the blood pit; the shades that drink grow strong and speak. Keep the pit dry'});
 
 /* ---------- The Phaeacians: THE GAMES. A peaceful people who test you with contests ---------- */
-const GAMES=[['boxing','the strongest army member',s=>Math.max(0,...cr(s).map(pw))],['the footrace','the most army members',s=>cr(s).length],['the discus','the costliest army member',s=>Math.max(0,...cr(s).map(x=>D[x.id][1]))]];
+const GAMES=[['boxing','the strongest army member',s=>{const t=strongest(cr(s));return t?swV(t):0}],['the footrace','the most army members',s=>cr(s).length],['the discus','the costliest army member',s=>Math.max(0,...cr(s).map(x=>D[x.id][1]))]];
 F('blackship',{t:'Their Fleet army members have Ward. The games of Scheria: at the start of their turn they hold a contest, in turn boxing (the strongest army member), the footrace (the most army members) and the discus (the costliest army member). If they win, you are shamed and lose 2 life. If you win, they honour their guest: you draw a card.',
  up:(s,o)=>{s.games=(s.games||0)+1;const[g,what,f]=GAMES[(s.games-1)%3];const a=f(s),b=f(o);if(a>b){fHurt(o,2,'The games: they win '+g+' ('+what+'). ')}else if(b>a){draw(o,1);log('The games: you win '+g+' ('+what+'); the Phaeacians honour you with a gift.')}else log('The games: '+g+' is a draw.')}});
 DK('The Phaeacians',{hint:'A contest every turn: boxing, the footrace, the discus. Win the games and they honour you; lose and you are shamed'});
@@ -5130,7 +5129,7 @@ DK("Hel's Legion",{d:'draug:5,wight:3,hgrd:4,nidh,hgrasp:2',hint:'Every one of t
 F('imp',{c:2,a:2,h:3,f:'',tag:'loki',t:'Mischief: when it enters, your strongest army member\'s power and health are swapped.',
  etb:(s,o)=>{const t=fTop(fTg(o));if(!t)return;const p=pw(t),h=Math.max(1,fHp(t));t.pa+=h-p;t.pd+=p-h;t.dmg=Math.min(t.dmg,Math.max(0,th(t)-1));log('A Sly Imp swaps '+fNm(t)+'\'s power and health.')}});
 F('lokis',{c:5,a:4,h:5,f:'',tag:'loki',t:'Höðr\'s hand: when it enters, your strongest army member strikes another of yours for damage equal to its power, then returns to your hand. They draw a card.',
- etb:(s,o)=>{const L=cr(o).slice().sort((a,b)=>pw(b)-pw(a));const a=L[0],b=L.find(x=>x!==a&&!has(x,'w'));if(a&&b){b.dmg+=pw(a);log('Loki puts the mistletoe in '+fNm(a)+'\'s hand: it strikes '+fNm(b)+'.')}if(a&&!has(a,'w'))bounce(a);draw(s,1)}});
+ etb:(s,o)=>{const L=cr(o).slice().sort(swS);const a=L[0],b=L.find(x=>x!==a&&!has(x,'w'));if(a&&b){b.dmg+=pw(a);log('Loki puts the mistletoe in '+fNm(a)+'\'s hand: it strikes '+fNm(b)+'.')}if(a&&!has(a,'w'))bounce(a);draw(s,1)}});
 F('lokib',{c:3,t:'The insults of Lokasenna: deal 1 damage to target army member for each card in your hand (at most 4).',
  ai:(s,o)=>fAiKill(o,Math.min(4,o.hand.length),2.5),fx:(s,o,t)=>{if(t)t.dmg+=Math.min(4,o.hand.length)}});
 F('skinw',{c:3,a:3,h:3,f:'',tag:'loki',t:'Shapeshifter: when it enters, it takes the shape of your strongest army member, copying its power, health and keywords.',
@@ -5267,13 +5266,13 @@ DK('The Yellow Wind Ridge',{d:'ybat:4,ytig:4,ydef:3,ygen,ygale:2',hint:'Everythi
 function fPredator(s,o,x){const er=s.bf.find(y=>isId(y,'eerl'));const t=er||fLow(cr(s));if(!t)return;const want=pw(x)+1;if(pw(t)<want)t.pa+=want-pw(t);t.pred=1;
  if(er)x.f.split('').forEach(k=>{if('fwhrvdbsxyq'.includes(k))fKey(t,k)});if(isId(t,'eplum'))fKey(t,'f');log(fNm(t)+' becomes the predator of '+fNm(x)+' (power '+pw(t)+').')}
 F('eye',{t:'Ward. Change for change: whenever you play an army member, one of their army members becomes its predator: its power becomes that army member\'s power + 1. Whenever you cast a spell or instant, their weakest army member gets +1/+1 permanently.',oppEnter:(s,o,c,x)=>fPredator(s,o,x),
- oppCast:(s,o)=>{const t=cr(s).sort((a,b)=>pw(a)-pw(b))[0];if(t){t.pa++;t.pd++;log('The Third Eye sees through the trick: '+fNm(t)+' gets +1/+1.')}}});
+ oppCast:(s,o)=>{const t=weakest(cr(s));if(t){t.pa++;t.pd++;log('The Third Eye sees through the trick: '+fNm(t)+' gets +1/+1.')}}});
 F('eplum',{c:2,a:2,h:3,f:'',tag:'erl',t:'A falcon on the wrist: when it becomes a predator, it also gains Flying.'});
 F('ehnd',{c:2,a:3,h:3,f:'q',tag:'erl',t:'Opportunist. It bites the leg: after it blocks an army member, that army member can\'t run: it doesn\'t untap on your next turn.',
  blk:(s,o,c)=>{const cm=G.cmbLast;if(!cm)return;for(const[a,b]of Object.entries(cm.blk||{}))if(b==c.u){const A=o.bf.find(x=>x.u==a);if(A){fTap(A,1);log('The Howling Celestial Hound bites '+fNm(A)+'\'s leg.')}}}});
 F('eerl',{c:4,a:4,h:5,f:'z',tag:'erl',t:'Resilient. While he lives, Erlang himself answers every change: he becomes the predator, and also takes the keywords of what he hunts.'});
 F('esw',{c:3,t:'The three-pointed, two-edged blade: deal damage to target army member equal to the power of their strongest predator.',
- ai:(s,o)=>{const m=Math.max(0,...cr(s).filter(x=>x.pred).map(pw));return m>=3?fAiKill(o,m,3):null},fx:(s,o,t)=>{if(t)t.dmg+=Math.max(0,...cr(s).filter(x=>x.pred).map(pw))}});
+ ai:(s,o)=>{const m=swPw(cr(s).filter(x=>x.pred));return m>=3?fAiKill(o,m,3):null},fx:(s,o,t)=>{if(t)t.dmg+=swPw(cr(s).filter(x=>x.pred))}});
 DK('Erlang Shen, the Three-Eyed',{d:'eplum:5,ehnd:4,eerl:2,esw:3',hint:'Every army member you play is answered by its predator, one power stronger, and every spell makes his weakest grow'});
 
 /* ---------- Princess Iron Fan: BLOWN AWAY BY WEIGHT. Light things blow a little way; heavy ones 84,000 li ---------- */
@@ -5297,7 +5296,7 @@ F('mape',{c:2,a:3,h:2,f:'q',tag:'mac',t:'Opportunist. It copies even your doubt:
 F('mear',{c:3,a:2,h:5,f:'',tag:'mac',t:'Six ears hear where everything is kept: when it enters, he steals the top 2 cards of your deck as well.',etb:(s,o)=>{fSteal(s,o,'The Listening Ear finds ');fSteal(s,o,'The Listening Ear finds ')}});
 F('mac6',{c:4,a:5,h:5,f:'z',tag:'mac',t:'Resilient. The false Sage: at the start of their turn, it gains every keyword your army members have.',
  up:(s,o,c)=>{const ks=new Set();cr(o).forEach(x=>x.f.split('').forEach(k=>{if('fwhrvdbsxyq'.includes(k))ks.add(k)}));ks.forEach(k=>fKey(c,k))}});
-F('mecho',{c:2,t:'His copied staff: deal damage to target army member equal to the power of your strongest army member.',ai:(s,o)=>fAiKill(o,Math.max(0,...cr(o).map(pw)),3),fx:(s,o,t)=>{if(t)t.dmg+=Math.max(0,...cr(o).map(pw))}});
+F('mecho',{c:2,t:'His copied staff: deal damage to target army member equal to the power of your strongest army member.',ai:(s,o)=>fAiKill(o,swPw(cr(o)),3),fx:(s,o,t)=>{if(t)t.dmg+=swPw(cr(o))}});
 DK('The Six-Eared Macaque',{d:'mmon:5,mape:4,mear:2,mac6,mecho:2'});
 
 /* ---------- The Bull Demon King: RAGE FROM BEING HIT. Every wound makes the bull angrier ---------- */
@@ -5498,7 +5497,7 @@ F('xog',{c:5,a:6,h:7,f:'z',tag:'neph',t:'Resilient. The last of the giants: gets
 F('xroar',{c:2,t:'"We were as grasshoppers": tap each opposing army member with power 2 or less. They don\'t untap next turn.',
  ai:(s,o)=>{const n=cr(o).filter(x=>!x.tap&&pw(x)<=2).length;return n>=2?{s:3+n*1.5}:null},fx:(s,o)=>{cr(o).filter(x=>pw(x)<=2).forEach(x=>fTap(x,1))}});
 F('xclub',{c:3,t:'Deal damage to target army member equal to the power of their strongest army member.',
- ai:(s,o)=>{const m=Math.max(0,...cr(s).map(pw));return fAiKill(o,m,3)},fx:(s,o,t)=>{if(t)t.dmg+=Math.max(0,...cr(s).map(pw))}});
+ ai:(s,o)=>{const m=swPw(cr(s));return fAiKill(o,m,3)},fx:(s,o,t)=>{if(t)t.dmg+=swPw(cr(s))}});
 DK('The Nephilim',{d:'xyneph:4,xnep:3,xgib:2,xog,xroar:2,xclub:2',hint:'Their hunger eats your hand, then each other'});
 
 /* ---------- The Prophets of Baal: they cut themselves for a god who never answers ---------- */
@@ -7551,7 +7550,7 @@ ltx=function(){return 0};
 DK("Loki's Court",{d:'lrav,imp:2,skinw:2,lokis:2,lsnare:2,lcurse,lgale,lokib:2,lwager:2',hint:'Tricks and stolen cards; every card Loki plays fuels the next, until he takes your strongest army member'});
 /* --- The Dwarven Forge (Ben, 2026-12-08): one champion in forged armor, plus bombs. Fewer troops, more cheap items; no Resilient --- */
 D.ffire[6]='Ward. Whenever you play an item, your strongest army member gets +1/+1 permanently.';
-ffGrow=function(e,pl){if(pl.id=='ffire'||D[pl.id][2]!='A'||!e.bf.some(x=>x.id=='ffire'))return;const t=best(cr(e));if(t){t.pa++;t.pd++;log('The Forge-Fire flares: '+D[t.id][0]+' gets +1/+1.')}};
+ffGrow=function(e,pl){if(pl.id=='ffire'||D[pl.id][2]!='A'||!e.bf.some(x=>x.id=='ffire'))return;const t=strongest(cr(e));if(t){t.pa++;t.pd++;log('The Forge-Fire flares: '+D[t.id][0]+' gets +1/+1.')}};
 F('dsmith',{c:2,a:1,h:3,f:'t',tag:'dwarf',t:'Forged. Your armor costs 1 less to equip.'});
 F('golem',{c:1,a:1,h:4,f:'tz',tag:'dwarf',t:'Forged. Resilient. +1/+1 for each item you have.',self:c=>{const n=fItems(sideOf(c)||{bf:[]});return[n,n]},ai:s=>cr(s).some(x=>x.id=='golem')?{s:4}:{s:50}});
 /* the Golem is the champion: a cheap one is always in the Forge's opening hand, and armor waits for it */
@@ -7892,7 +7891,7 @@ const hfTk=()=>G.turn*2+(G.hfMine?0:1);
 /* put Runes from the deck into the hand (or into play), nearest the top first */
 const hfFetch=(s,n,into)=>{let k=0;for(let i=s.deck.length-1;i>=0&&k<n;i--){const c=s.deck[i];if(!isRune(c))continue;if(!into&&s.hand.length>=10)break;s.deck.splice(i,1);k++;
  if(into){enter(s,c);try{ETB[c.id]&&ETB[c.id](s,oppOf(s))}catch(e){}log(D[c.id][0]+' is carved into play.')}else{s.hand.push(c);try{flyIn(c,s)}catch(e){}log(D[c.id][0]+' is put into '+(s===G.p?'your':'its')+' hand.')}}return k};
-const hfStrong=L=>L.slice().sort((a,b)=>pwr(b)-pwr(a)||(th(b)-b.dmg)-(th(a)-a.dmg))[0];
+const hfStrong=L=>strongest(L);
 const hfDefRune=(id,o)=>{const d=D[id]||(D[id]=['',0,'E',0,0,'','','ᚱ','U']);d[0]=o.n;d[1]=o.c;d[2]='E';d[3]=0;d[4]=0;d[5]='';d[6]=o.t;if(o.e)d[7]=o.e;
  if(o.lc)LC[id]=o.lc;else delete LC[id];LORE[id]=o.lore;TAG[id]='H';RAR[id]=o.r;if(!CHARS.odin.pool.includes(id))CHARS.odin.pool.push(id);delete UPS[id];delete FX[id];try{if(typeof TXT!='undefined')TXT[id]=o.t}catch(e){}};
 hfDefRune('fehu',{n:'Fehu, Rune of Wealth',c:1,lc:2,r:'R',lore:'Rune of wealth',t:'Carve 2. At the start of your turn, gain 1 mana. If you end your turn with mana left, lose 1 life.'});
@@ -8574,6 +8573,8 @@ F('dirge',{c:3,t:'Your army members with Flying get +1 power for each army membe
  fx:s=>{const n=sirFallen(),L=cr(s).filter(x=>has(x,'f'));L.forEach(x=>{x.ta+=n});log('The Sirens sing a dirge for '+n+' drowned: their fliers get +'+n+' power.')},
  ai:(s,o,c)=>{const n=sirFallen();if(n<2)return null;const R=cr(s).filter(x=>has(x,'f')&&canAtk(x));if(!R.length)return null;
   const blk=cr(o).filter(b=>!b.tap&&(has(b,'f')||has(b,'a'))).length,hit=R.map(x=>pwr(x)+n).sort((a,b)=>b-a).slice(blk).reduce((a,b)=>a+b,0);
+  /* Dec 20: tried singing for any +2 swing: easier (Odysseus 61% -> 65%) because the Dirge got spent before the big
+     turn; 2 Dirges without Lure was easier still (74%). So it waits for the real swing. */
   if(hit>=o.life)return{s:95};if(n*R.length>=6&&hit>=o.life*.5)return{s:25};return null}});
 TRC.canto=s=>{const n=sirFallen();return 'Died in combat this fight: '+n+'. Dirge of the Deep would give each flier +'+n+' power.'};try{TRCN.canto='the drowned'}catch(e){}
 D.lyre[1]=2;
@@ -8582,7 +8583,13 @@ DK('The Sirens',{hint:'The Sirens look harmless. Every army member that dies in 
 D.eel[3]=1;D.eel[4]=4;if(FOE.eel){FOE.eel.a=1;FOE.eel.h=4}
 D.wreck[6]="Gain 1 mana for each of your opponent's army members that attacked on their last turn (at most 3).";if(FOE.wreck)FOE.wreck.t=D.wreck[6];
 {const o=FOE.skies||{};F('skies',Object.assign({},o,{t:'Flying army members you control get +1 power and +1 health.',aura:(c,x)=>[0,isC(c)&&has(c,'f')?1:0]}))}
-DK('The Sirens',{d:'scout:3,song:3,eel:3,wreck:3,lyre,skies,shoal,melody,lure,dirge'});
+/* Ben, Dec 20: a beefy payoff for making them attack. The Sirens sit in a meadow heaped with the bones of men who came
+   to them: every attack makes this one stronger, and it's the best body for the Dirge */
+D.bonesir=['Siren of the Bone Meadow',3,'C',2,5,'f','','🦴','U',2];LORE.bonesir='Siren';
+F('bonesir',{c:3,a:2,h:5,f:'f',tag:'siren',t:'Flying. Whenever an opposing army member attacks, this gets +1 power permanently.',
+ dfd:(s,o,c,S)=>{if(!S||!S.length||!s.bf.includes(c))return;c.pa+=S.length;log('The meadow of bones grows: '+fNm(c)+' gets +'+S.length+' power.')}});
+try{Object.assign(LB.cards,{bonesir:"Around them lies a great heap of bones, the skin still shrivelling on them. Every sailor who answered the song is still here."})}catch(e){}
+DK('The Sirens',{d:'scout:3,song:3,eel:3,wreck:3,lyre,skies,lure,dirge,bonesir:2'});
 /* AI: the Dirge comes down once something can make you attack into it; Scouts have done their job once they've entered */
 AIDK.canto={d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),w=sirFallen()>=3?['dirge','wreck']:['wreck'];if(F.length>=2)w.push('lyre','skies');return w}};
 
@@ -8593,14 +8600,20 @@ F('cheese',{c:0,t:D.cheese[6],ai:(s,o,c)=>aiBuys(s,c,s.mana+2)?{s:30}:null,fx:s=
 F('mouth',{t:'Your army members with 4 or more power have Bulldoze.'});
 F('cscout',{c:1,a:3,h:2,f:'',tag:'',t:'When it enters, draw a card.',etb:s=>draw(s,1)});
 F('cave',{f:'p',tag:'',t:'Phalanx. When it enters, your opponent\'s strongest army member is tapped and doesn\'t untap next turn.',etb:(s,o)=>{const t=fTop(cr(o));if(t)fTap(t,1)}});
-F('brute',{f:'r',tag:'',t:'Ruthless. When it enters, your opponent\'s two weakest army members take 1 damage each.',etb:(s,o)=>{cr(o).slice().sort((a,b)=>ev(a)-ev(b)).slice(0,2).forEach(x=>{x.dmg+=1})}});
+F('brute',{f:'r',tag:'',t:'Ruthless. When it enters, your opponent\'s two weakest army members take 1 damage each.',etb:(s,o)=>{cr(o).slice().sort(swW).slice(0,2).forEach(x=>{x.dmg+=1})}});
 F('elder',{c:3,a:4,h:2,f:'z',tag:'',t:'Resilient. When it enters, draw two cards.',etb:s=>draw(s,2)});
 D.elder[9]=3;D.brute[9]=2;
 F('poly',{c:5,a:7,h:9,f:'',tag:'',t:'Attacks each turn if able.'});
 D.hurl[1]=2;
+/* Ben, Dec 20: Flock Sheep cost 0 to get the engine going (Odysseus Act I sims: 79% -> 66% player wins) */
+D.sheep[1]=0;if(FOE.sheep)FOE.sheep.c=0;
 Object.assign(LB.cards,{cheese:"The cave was stacked with racks of cheese and pens of lambs. His men begged Odysseus to take the cheese and run.",
  mouth:"Whatever walks out of this cave is big enough to walk through whatever stands in its way."});
-DK('Polyphemus',{d:'sheep:4,cscout:2,cave,brute:2,elder,poly:2,hurl:2,club:2,cheese:2',hint:'His army members with 4 or more power have Bulldoze, and his Clubs get them there. Kill what wears a Club.'});
+DK('Polyphemus',{d:'sheep:4,cscout:2,cave,brute:2,elder:2,poly:2,hurl,club:2,cheese:2',hint:'His army members with 4 or more power have Bulldoze, and his Clubs get them there. Kill what wears a Club.'});
+/* Ben, Dec 20: the Sheep are his engine, so his opening hand always has a Flock Sheep: if none was drawn, one comes
+   from his deck in place of a card that goes back to a random spot in the deck */
+{const _s=startHand;startHand=function(f){const r=_s.apply(this,arguments);try{const e=G.e;if(f&&f.mt=='mouth'&&!G.boss&&!e.hand.some(x=>isId(x,'sheep'))){
+ const i=e.deck.findIndex(x=>isId(x,'sheep'));const h=e.hand.findIndex(x=>!isId(x,'mouth'));if(i>=0&&h>=0){const sh=e.deck.splice(i,1)[0],back=e.hand.splice(h,1,sh)[0];e.deck.splice(Math.random()*(e.deck.length+1)|0,0,back)}}}catch(x){}return r}}
 /* AI: a Club goes to whoever it pushes to 4 power (Bulldoze), else to the strongest; one Club each */
 function polyClubs(e){if(!e||!e.bf)return 0;let n=0;
  for(const a of e.bf.filter(x=>isId(x,'club')&&!x.on)){const q=eqCost(a,e);if(e.mana<q)break;
@@ -8637,4 +8650,11 @@ aiSalvage=function(e,C,strict){C=C||{};const L=cr(e).filter(x=>aiLow(x)&&!aiKeep
  if(!L.length)return 0;const best=strict?Math.max(0,...e.hand.filter(c=>cost(c)<=e.mana).map(aiPS)):0;
  for(const x of L){const after=e.mana+sv(x);if(e.hand.some(c=>cost(c)>e.mana&&cost(c)<=after&&(D[c.id][2]!='C'||cr(e).length<=AM())&&(!strict||cost(c)>=3&&aiPS(c)>=best+3)&&aiPS(c)>0)){offer(e,x);return 1}}return 0};
 {const _r=aiRush;aiRush=function(e){const r=_r.apply(this,arguments);if(r)return r;try{if(e===G.e&&(G.boss||!aiTr(e))&&aiSalvage(e,{},1))return 1}catch(x){}return 0}}
+
+/* ---- patch_strweak ---- */
+/* while the AI weighs a play it ranks targets by its own value score, keywords included */
+{const _p=planScore;planScore=function(){SWAI++;try{return _p.apply(this,arguments)}finally{SWAI--}}}
+GLX.push(
+ [/\bstrongest\b/i,'Strongest','the army member with the most power and health added together. If two are tied, the one with more power.'],
+ [/\bweakest\b/i,'Weakest','the army member with the least power and health added together. If two are tied, the one with less power.']);
 </script>
