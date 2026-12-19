@@ -41,4 +41,7 @@ ok('Cheese eaten, one Sheep offered, Polyphemus out; Elder and Scout stay ('+lef
 poly();R(`(()=>{for(const id of ['elder','cscout','sheep']){const u=mk(id);enter(G.e,u);u.sick=0}G.e.hand=[mk('poly')]})()`);
 await R('enemyTurn()');const l2=R("cr(G.e).map(x=>x.id).join()");
 ok('no Cheese: Sheep then Scout go, the Elder stays ('+l2+')',R("G.e.bf.some(x=>isId(x,'poly'))")&&l2.includes('elder'));
+// a Sly Imp at 1 health holding your card is kept (patch_lokiimp)
+poly();R(`(()=>{const i=mk('imp');enter(G.e,i);i.dmg=i.d-1;G.imh=G.imh||[];G.imh.push({iu:i.u,c:mk('spear'),own:'p'})})()`);
+ok('a 1-health Sly Imp holding a card is kept',R(`aiKeep(G.e.bf.find(x=>isId(x,'imp')))`)==1);
 console.log(f?'FAILS '+f:'ALL OK')})();
