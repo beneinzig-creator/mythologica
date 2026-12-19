@@ -35,7 +35,7 @@ setup('ody');const bs=put('bonesir','e'),a1=put('spear'),a2=put('spear');const p
 ok('Bone Meadow Siren: 2/5 Flying, +1 power per attacker ('+p0+' -> '+R(`pwr(${C(bs)})`)+')',R('D.bonesir.slice(1,6).join()')=='3,C,2,5,f'&&R(`pwr(${C(bs)})`)==p0+2);
 setup('ody');put('canto','e');const sa=put('spear'),sb=put('spear');R(`(()=>{const a=${C(sa)},b=${C(sb)};a.a=4;a.d=1;b.a=2;b.d=5;a.pa=a.pd=b.pa=b.pd=0})()`);R('G.e.bf=G.e.bf.filter(x=>isId(x,"canto"));startP()');
 ok('the Song forces your strongest (the 2/5, not the 4/1) to attack',R(`${C(sb)}.forced`)==1&&!R(`${C(sa)}.forced`)&&R(`G.sel.includes(${C(sb)}.u)`));
-ok('the Song text says so',R('D.canto[6]')=="Opposing army members can't switch to defense form. Every turn, your opponent's strongest army member must attack.");ok('Moray Eel costs 1',R('D.eel[1]')==1&&R('cost(mk("eel"))')==1);
+ok('the Song text says so',R('D.canto[6]')=="Ward. Opposing army members can't switch to defense form. Every turn, your opponent's strongest army member must attack.");ok('Moray Eel costs 1',R('D.eel[1]')==1&&R('cost(mk("eel"))')==1);
 ok('Lure of the Deep is a quick spell',R('D.lure[2]')=='I');
 setup('ody');R(`G.e.bf=[];G.e.hand=[mk('lure')];G.e.mana=1;G.e.life=20`);let la=put('spear');R(`(()=>{const c=${C(la)};c.a=3;c.d=2;c.pa=c.pd=0})()`);
 R(`G.cmb=launch(G.p,[${C(la)}],{});aiBlock([${C(la)}])`);ok('the AI casts Lure on an attacker during your attack, killing a 3/2',!R(`G.p.bf.some(x=>x.u==${la})`)&&R('G.e.hand.length')==0&&R('G.e.mana')==0);
@@ -46,4 +46,6 @@ ok('Melody is back and Chorus is out',cnt2('melody')==1&&cnt2('skies')==0);
 setup('ody');R(`G.e.bf=[];G.e.hand=[mk('melody')];G.e.mana=3`);put('eel','e');const m1=put('spear'),m2=put('spear');R(`(()=>{const a=${C(m1)},b=${C(m2)};a.a=1;a.d=6;b.a=3;b.d=3;a.pa=a.pd=b.pa=b.pd=0})()`);
 ok('Melody forces the unit that dies to the Venomous Eel and leaves the Eel alive (the 1/6, not the 3/3)',R(`(planScore(G.e.hand[0])||{}).t===${C(m1)}`));
 ok('Melody text',R('D.melody[6]')=='Target opposing army member must attack next turn.'&&R('TXT.melody')==R('D.melody[6]'));
+ok('every opening card has Ward (Song, Cave Mouth, Black Ship included)',['canto','mouth','blackship'].every(k=>R(`has(mk('${k}'),'w')&&/^Ward\\./.test((FOE['${k}']&&FOE['${k}'].t)||D['${k}'][6])`)));
+setup('ody');put('canto','e');ok('the Trojan Sapper can no longer target the Song',!R(`PEND.sapper.has(G.p,G.e)`));
 console.log(f?'FAILS '+f:'ALL OK')
