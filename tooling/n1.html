@@ -8562,6 +8562,8 @@ function fzStolenTS(c){const k=c&&c.id;if(!k||TS[k]||!D[k]||!'SI'.includes(D[k][
 
 /* ---- patch_sirens ---- */
 D.melody[1]=1;D.skies[1]=1;D.shoal[1]=1;D.lure[1]=1;
+/* Ben, Dec 20: the Song already keeps them out of defense form, so Melody's text drops the switch (it still switches a unit that was in defense form before the Song) */
+D.melody[6]='Target opposing army member must attack next turn.';if(typeof TXT!='undefined')TXT.melody=D.melody[6];
 F('song',{c:2,a:3,h:3,f:'f',tag:'siren',t:'Flying. Whenever its opponent attacks, its controller draws a card.',
  dfd:(s,o,c,S)=>{if(!S||!S.length||!s.bf.includes(c))return;draw(s,1);log((s===G.e?'The Sirens learn':'You learn')+' from the song: a card is drawn.')}});
 /* Dirge of the Deep (Ben, Dec 19 round 3): the win condition. Every army member that dies in combat, on either side,

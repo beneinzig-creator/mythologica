@@ -45,4 +45,5 @@ setup('ody');R(`G.phase='enemy';G.e.hand=[mk('lure'),mk('song')];G.e.mana=2`);ok
 ok('Melody is back and Chorus is out',cnt2('melody')==1&&cnt2('skies')==0);
 setup('ody');R(`G.e.bf=[];G.e.hand=[mk('melody')];G.e.mana=3`);put('eel','e');const m1=put('spear'),m2=put('spear');R(`(()=>{const a=${C(m1)},b=${C(m2)};a.a=1;a.d=6;b.a=3;b.d=3;a.pa=a.pd=b.pa=b.pd=0})()`);
 ok('Melody forces the unit that dies to the Venomous Eel and leaves the Eel alive (the 1/6, not the 3/3)',R(`(planScore(G.e.hand[0])||{}).t===${C(m1)}`));
+ok('Melody text',R('D.melody[6]')=='Target opposing army member must attack next turn.'&&R('TXT.melody')==R('D.melody[6]'));
 console.log(f?'FAILS '+f:'ALL OK')
