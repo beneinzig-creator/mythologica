@@ -8674,6 +8674,11 @@ for(const k of ['canto','mouth','blackship']){if(!D[k])continue;if(!/w/.test(D[k
  const W=t=>t&&!/^Ward\./.test(t)?'Ward. '+t:t;D[k][6]=W(D[k][6]);if(FOE[k]&&FOE[k].t)FOE[k].t=W(FOE[k].t);if(typeof TXT!='undefined'&&TXT[k])TXT[k]=W(TXT[k])}
 if(typeof TXT!='undefined'&&TXT.mouth)TXT.mouth=FOE.mouth&&FOE.mouth.t||D.mouth[6];
 
+/* ---- patch_defendonly ---- */
+function defOnly(){try{for(const s of[G.p,G.e])if(s&&s.bf)for(const c of s.bf)if(isC(c)&&has(c,'k')&&!c.def){c.def=1;c.forced=0}}catch(e){}}
+{const _s=sweep;sweep=function(){const r=_s.apply(this,arguments);defOnly();return r}}
+{const _u=upkeep;upkeep=function(){const r=_u.apply(this,arguments);defOnly();return r}}
+
 /* ---- patch_ailow ---- */
 const AIK_ON=['up','end','oend','dfd','oppDie','allyDie','allyEnter','oppEnter','dmgIn','dmgOut','atk','hit','blk','tax','self','oppCast','allySac'];
 function aiKeep(x){try{if(!isC(x))return 0;if(x.boss||has(x,'w'))return 1;
