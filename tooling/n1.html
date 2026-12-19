@@ -8287,6 +8287,32 @@ try{if(typeof document!='undefined'&&document.head&&document.createElement){cons
  +'.cd .amw{left:auto}.cd .amw .amb.nmb{width:34px;height:34px;margin-right:-8px;margin-top:-2px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 2px #000d) drop-shadow(0 0 3px #f3d58a66)}'
  +'.cd .amw .amb.nmb img{display:block;width:100%!important;height:100%!important;max-width:none;object-fit:contain}.cd .amw .amb.nmb.tok{outline:2px solid #7be08a;outline-offset:1px;border-radius:40%}';document.head.appendChild(st)}}catch(e){}
 
+/* ===== patch_lokiimp: the Sly Imp holds the card it takes, and gives it back when it leaves ===== */
+/* G.imh: [{iu: the Imp's u, c: the held card, own: 'p'|'e' (whose hand it goes back to)}] */
+const imHeld=c=>(G&&G.imh||[]).filter(r=>c&&r.iu===c.u).map(r=>r.c);
+function imBack(){if(!G||!G.imh||!G.imh.length||!G.p||!G.e)return;const on=u=>G.p.bf.some(x=>x.u===u)||G.e.bf.some(x=>x.u===u);
+ G.imh=G.imh.filter(r=>{if(on(r.iu))return true;const s=r.own=='p'?G.p:G.e;const c=r.c;c.free=0;c.stolen=0;
+  if(s.hand.length<10){s.hand.push(c);log('The Sly Imp is gone: '+fNm(c)+' goes back to '+(s===G.p?'your':'their')+' hand.')}
+  else{(s.gy=s.gy||[]).push(c);log('The Sly Imp is gone, but '+(s===G.p?'your':'their')+' hand is full: '+fNm(c)+' goes to the graveyard.')}
+  return false})}
+const imAi0=FOE.imp&&FOE.imp.ai;
+F('imp',{ai:imAi0,c:2,a:2,h:3,f:'',tag:'loki',t:"When it enters, take a random card from your opponent's hand and hold it behind this army member. When this army member leaves the battlefield, that card goes back to your opponent's hand.",
+ etb:(s,o,c)=>{c=c||[...s.bf].reverse().find(x=>x.id=='imp');if(!o.hand.length||!c)return;const t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];G.imh=G.imh||[];G.imh.push({iu:c.u,c:t,own:o===G.p?'p':'e'});
+  log('A Sly Imp snatches '+fNm(t)+' from '+(o===G.p?'your':'their')+' hand and holds it. Defeat the Imp to get it back.')}});
+/* the card comes back as soon as the Imp is gone: checked after deaths (sweep), with the amulets (chk) and at every turn's end */
+{const _sw=sweep;sweep=function(){const r=_sw.apply(this,arguments);try{imBack()}catch(e){}return r}}
+{const _af=amFall;amFall=function(){const r=_af.apply(this,arguments);try{imBack()}catch(e){}return r}}
+{const _te=thEnd;thEnd=function(s){const r=_te.apply(this,arguments);try{imBack()}catch(e){}return r}}
+/* a new fight starts with nothing held */
+{const _f=fight;fight=function(){try{if(G)G.imh=[]}catch(e){}return _f.apply(this,arguments)}}
+/* draw the held card tucked behind the Imp, like a worn amulet; it can be hovered, not clicked */
+{const _cd=card;card=function(c,z,zi,yo){let h=_cd.apply(this,arguments);try{
+ if(typeof h=='string'&&typeof z=='string'&&/^[pe]:/.test(z)&&arguments.length>=3&&c&&isC(c)){const H=imHeld(c);if(H.length){
+  const slot=H.map((a,k)=>_cd(a,'x:'+a.u).replace(/ data-z="[^"]*"/g,'').replace('class="cd','class="cd amtk imh').replace(/style="/,'style="--k:'+k+';')).reverse().join('');
+  h='<div class="amslot" style="z-index:'+Math.max(0,(zi||1)-1)+';top:'+(yo||0)+'px">'+slot+'</div>'+h}}}catch(e){}return h}}
+/* hovering the Imp says what it holds */
+{const _tf=thFxp;thFxp=function(c,L){const r=_tf.apply(this,arguments);try{imHeld(c).forEach(a=>L.push('<b>Holds '+D[a.id][0]+'</b>: it goes back to its owner\'s hand when this army member leaves.'))}catch(e){}return r}}
+
 try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pnmfr';st.textContent='.af-krn{--fr:url(art/game/frames/krn.jpg)}.cd.af-krn>.ar{left:11.62%;top:13.8%;width:76.76%;height:39.78%}.cd.af-krn .nm b{left:12.89%;top:6.77%;width:64.45%;height:5.34%}.cd.af-krn .nm i{left:78.12%;top:5.99%;width:11.23%;height:6.71%}.cd.af-krn>.ty{left:10.55%;top:54.69%;width:79.49%;height:4.56%}.cd.af-krn>.tx{left:11.72%;top:60.22%;width:76.46%;height:28.84%}.cd.af-krn .nm i{left:83.11%;top:9.51%;width:13.92%}.cd.af-krn .nm i{display:none!important}.cd.af-krn .nm b{width:76%!important}';document.head.appendChild(st)}}catch(e){}
 
 /* ===== patch_market: barter market ===== */

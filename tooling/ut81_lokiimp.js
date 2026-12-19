@@ -1,0 +1,27 @@
+// ut81: the Sly Imp holds the card it takes and gives it back when it leaves (patch_lokiimp, Ben Dec 19 2026)
+const vm=require('vm'),fs=require('fs');
+let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
+const ctx=vm.createContext({window:{},console:{log(){},warn(){}},setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}}});
+vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+const go=()=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;G.rt[0]=EN.findIndex(e=>e.n=="Loki's Court");fight();G.phase='main';G.e.bf=G.e.bf.filter(x=>!isC(x));G.imh=[]`);
+go();
+ok('card text says it holds the card and gives it back',/hold it behind this army member/.test(R('D.imp[6]'))&&/goes back to your opponent's hand/.test(R('D.imp[6]'))&&!/0 mana/.test(R('D.imp[6]')));
+R(`G.p.hand=[mk('hird')];var hu=G.p.hand[0].u;var hs=G.e.hand.length;var imp=mk('imp');enter(G.e,imp)`);
+ok('the Imp takes the card: gone from your hand, not in Loki\'s hand',R('G.p.hand.length')==0&&R('G.e.hand.length')==R('hs'));
+ok('the Imp holds it',R('imHeld(imp).length')==1&&R('imHeld(imp)[0].u')==R('hu'));
+ok('Loki can\'t play it: it is in no hand or deck of his',!R('G.e.hand.some(x=>x.u==hu)')&&!R('G.e.deck.some(x=>x.u==hu)'));
+R('chk()');ok('while the Imp lives, the card stays held',R('G.p.hand.length')==0&&R('G.imh.length')==1);
+R(`imp.dmg=99;sweep()`);
+ok('when the Imp dies, the card goes back to your hand',R('G.p.hand.some(x=>x.u==hu)')&&R('G.imh.length')==0);
+ok('the returned card is a normal card again (not free, not stolen)',!R('G.p.hand.find(x=>x.u==hu).free')&&!R('G.p.hand.find(x=>x.u==hu).stolen'));
+go();R(`G.p.hand=[mk('hird')];var hu=G.p.hand[0].u;var imp=mk('imp');enter(G.e,imp);G.e.bf.splice(G.e.bf.indexOf(imp),1);G.e.hand.push(imp);thEnd(G.p)`);
+ok('if the Imp leaves another way (bounced), the card comes back too',R('G.p.hand.some(x=>x.u==hu)'));
+go();R(`G.p.hand=Array.from({length:10},()=>mk('hird'));var imp=mk('imp');enter(G.e,imp);var held=imHeld(imp)[0].u;for(let i=0;i<1;i++)G.p.hand.push(mk('hird'));imp.dmg=99;sweep()`);
+ok('with a full hand the card goes to your graveyard',R('G.p.gy.some(x=>x.u==held)')&&R('G.imh.length')==0);
+go();R(`G.p.hand=[];var imp=mk('imp');enter(G.e,imp)`);ok('with an empty hand it takes nothing',R('G.imh.length')==0);
+go();R(`G.p.hand=[mk('hird')];var imp=mk('imp');enter(G.e,imp)`);
+const h=R(`card(imp,'e:'+imp.u,3,0)`);ok('the held card is drawn tucked behind the Imp, not clickable',/class="amslot"/.test(h)&&/amtk imh/.test(h)&&!/data-z="x:/.test(h));
+R(`var L=[];thFxp(imp,L)`);ok('hovering the Imp names the held card',R('L.join()').includes('Holds '));
+R(`G.imh.push({iu:999999,c:mk('hird'),own:'p'});fight()`);ok('a new fight starts with nothing held',R('G.imh.length')==0);
+console.log(f?'FAILS '+f:'all passed');
