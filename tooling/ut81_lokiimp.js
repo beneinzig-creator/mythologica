@@ -6,7 +6,7 @@ const ctx=vm.createContext({window:{},console:{log(){},warn(){}},setTimeout:()=>
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const go=()=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;G.rt[0]=EN.findIndex(e=>e.n=="Loki's Court");fight();G.phase='main';G.e.bf=G.e.bf.filter(x=>!isC(x));G.imh=[]`);
 go();
-ok('card text says it holds the card and gives it back',/hold it behind this army member/.test(R('D.imp[6]'))&&/goes back to your opponent's hand/.test(R('D.imp[6]'))&&!/0 mana/.test(R('D.imp[6]')));
+ok('card text says it takes the card and gives it back',/take a random card from your opponent's hand\. When this army member leaves/.test(R('D.imp[6]'))&&/goes back to your opponent's hand/.test(R('D.imp[6]'))&&!/0 mana/.test(R('D.imp[6]')));
 R(`G.p.hand=[mk('hird')];var hu=G.p.hand[0].u;var hs=G.e.hand.length;var imp=mk('imp');enter(G.e,imp)`);
 ok('the Imp takes the card: gone from your hand, not in Loki\'s hand',R('G.p.hand.length')==0&&R('G.e.hand.length')==R('hs'));
 ok('the Imp holds it',R('imHeld(imp).length')==1&&R('imHeld(imp)[0].u')==R('hu'));

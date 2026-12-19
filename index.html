@@ -8297,7 +8297,7 @@ function imBack(){if(!G||!G.imh||!G.imh.length||!G.p||!G.e)return;const on=u=>G.
   else{(s.gy=s.gy||[]).push(c);log('The Sly Imp is gone, but '+(s===G.p?'your':'their')+' hand is full: '+fNm(c)+' goes to the graveyard.')}
   return false})}
 const imAi0=FOE.imp&&FOE.imp.ai;
-F('imp',{ai:imAi0,c:2,a:2,h:3,f:'',tag:'loki',t:"When it enters, take a random card from your opponent's hand and hold it behind this army member. When this army member leaves the battlefield, that card goes back to your opponent's hand.",
+F('imp',{ai:imAi0,c:2,a:2,h:3,f:'',tag:'loki',t:"When it enters, take a random card from your opponent's hand. When this army member leaves the battlefield, that card goes back to your opponent's hand.",
  etb:(s,o,c)=>{c=c||[...s.bf].reverse().find(x=>x.id=='imp');if(!o.hand.length||!c)return;const t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];G.imh=G.imh||[];G.imh.push({iu:c.u,c:t,own:o===G.p?'p':'e'});
   log('A Sly Imp snatches '+fNm(t)+' from '+(o===G.p?'your':'their')+' hand and holds it. Defeat the Imp to get it back.')}});
 /* the card comes back as soon as the Imp is gone: checked after deaths (sweep), with the amulets (chk) and at every turn's end */
