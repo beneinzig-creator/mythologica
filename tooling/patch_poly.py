@@ -62,6 +62,12 @@ const polyClubTarget=e=>cr(e).some(x=>!x.sick&&!x.tap&&!has(x,'k')&&!amOf(x).som
  if(P&&Ch&&cost(P)>e.mana&&cr(e).length<AM()){const C=AIDK.mouth,fv=cr(e).filter(x=>C.fod.includes(x.id)&&!x.risen&&aiSpare(C,x)).reduce((n,x)=>n+sv(x),0);
   if(e.mana+2+fv>=cost(P)){e.hand=e.hand.filter(x=>x!==Ch);log(e.nm+' plays '+D.cheese[0]+'.');FX.cheese(e,G.p);bury(e,Ch);return 1}}}}catch(x){}return _r.apply(this,arguments)}}
 {const _g=ffGrow;ffGrow=function(e,pl){const r=_g.apply(this,arguments);try{if(e===G.e&&isId(pl,'club'))polyClubs(e)}catch(x){}return r}}
+
+/* Ben, Dec 20: every opening card has Ward. These three were the exceptions (kept in patch_poly so it runs after Cave Mouth is redefined; Song and Cave Mouth date from before the
+   rule), so the Trojan Sapper or Volund could destroy them and switch off the whole fight's plan. */
+for(const k of ['canto','mouth','blackship']){if(!D[k])continue;if(!/w/.test(D[k][5]))D[k][5]+='w';
+ const W=t=>t&&!/^Ward\./.test(t)?'Ward. '+t:t;D[k][6]=W(D[k][6]);if(FOE[k]&&FOE[k].t)FOE[k].t=W(FOE[k].t);if(typeof TXT!='undefined'&&TXT[k])TXT[k]=W(TXT[k])}
+if(typeof TXT!='undefined'&&TXT.mouth)TXT.mouth=FOE.mouth&&FOE.mouth.t||D.mouth[6];
 """
 _i=out.rfind('</script>')
 assert _i>0

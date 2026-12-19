@@ -12,6 +12,7 @@
 # - Lyre of the Deep costs 2
 # - Song of the Sirens also forces your strongest army member to attack each turn (Ben, Dec 20)
 # - Moray Eel costs 1 (Ben, Dec 20)
+# - Song of the Sirens, Cave Mouth and The Black Ship get Ward, like every other opening card (Ben, Dec 20)
 # - Enthralling Melody back in, Chorus of the Deep out; the AI forces what will die into its blockers (Ben, Dec 20)
 # - Lure of the Deep is a quick spell; the AI casts it during your attack, after its blocks (Ben, Dec 20)
 # - Siren of the Bone Meadow (new, x2): 3 mana 2/5 Flying, +1 power permanently whenever you attack (Ben, Dec 20)
