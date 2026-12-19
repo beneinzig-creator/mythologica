@@ -33,7 +33,7 @@ setup();put('ansu','p',1);const an=put('hird','p',1);ok('Ansuz: army has Rally',
 setup();put('othala','p',1);R(`G.p.gy=[mk('hird'),mk('odn')];G.p.odT=G.turn;thEnd(G.p)`);ok('Othala: most expensive returns to hand',R(`G.p.hand.some(x=>x.id=='odn')`));
 setup();put('othala','p',1);R(`G.p.gy=[mk('odn')];thEnd(G.p)`);ok('Othala: returns one even with no death this turn (tune 5)',R('G.p.hand.length')==1);
 // Tiwaz
-setup();put('tiwa','p',1);const tf=put('thrl','p',1);const te=put('hird','e',1);put('thrl','e',1);R(`offer(G.p,${C(tf)})`);ok('Tiwaz: offering taps their strongest',R(`${C(te)}.tap&&${C(te)}.frz`));
+setup();put('tiwa','p',1);const tf=put('thrl','p',1);put('hird','e',1);const te=put('thrl','e',1);R(`offer(G.p,${C(tf)})`);ok('Tiwaz: offering taps their strongest (power + health: the 1/3 Thrall over the 2/1 Hirdman)',R(`${C(te)}.tap&&${C(te)}.frz`));
 // Hagalaz
 setup();put('hagl','p',1);const h1=put('thrl','p',1),h2=put('thrl','e',1);R(`upkeep(G.p,G.e)`);ok('Hagalaz: 1 damage to the enemy army only (tune 5)',R(`${C(h1)}.dmg==0&&${C(h2)}.dmg==1`));
 // Rune of Eir
