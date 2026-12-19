@@ -8590,9 +8590,41 @@ D.bonesir=['Siren of the Bone Meadow',3,'C',2,5,'f','','🦴','U',2];LORE.bonesi
 F('bonesir',{c:3,a:2,h:5,f:'f',tag:'siren',t:'Flying. Whenever an opposing army member attacks, this gets +1 power permanently.',
  dfd:(s,o,c,S)=>{if(!S||!S.length||!s.bf.includes(c))return;c.pa+=S.length;log('The meadow of bones grows: '+fNm(c)+' gets +'+S.length+' power.')}});
 try{Object.assign(LB.cards,{bonesir:"Around them lies a great heap of bones, the skin still shrivelling on them. Every sailor who answered the song is still here."})}catch(e){}
-DK('The Sirens',{d:'scout:3,song:3,eel:3,wreck:3,lyre,skies,lure,dirge,bonesir:2'});
+DK('The Sirens',{d:'scout:3,song:3,eel:3,wreck:3,lyre,melody,lure,dirge,bonesir:2'});
 /* AI: the Dirge comes down once something can make you attack into it; Scouts have done their job once they've entered */
 AIDK.canto={d:2,k:.2,l:.5,fod:['scout'],want:e=>{const F=cr(e).filter(x=>has(x,'f')),w=sirFallen()>=3?['dirge','wreck']:['wreck'];if(F.length>=2)w.push('lyre','skies');return w}};
+
+/* Ben, Dec 20: the Song forces an attack every turn: the strongest army member (power + health) that can attack hears it */
+D.canto[6]="Opposing army members can't switch to defense form. At the start of each of your turns, your strongest army member hears the song and must attack.";
+{const _u=upkeep;upkeep=function(s,o){const r=_u.apply(this,arguments);try{if(o&&o.bf.some(x=>isId(x,'canto'))){
+ const t=strongest(cr(s).filter(x=>!has(x,'k')&&!x.tap&&!(x.frz)&&!x.forced));if(t){t.forced=1;t.def=0;log(fNm(t)+' hears the song and must attack.')}}}catch(e){}return r}}
+/* Ben, Dec 20: Moray Eel costs 1 */
+D.eel[1]=1;if(FOE.eel)FOE.eel.c=1;
+
+/* Ben, Dec 20: Lure of the Deep is a quick spell, and the AI uses it as one: after it sets its blocks against your attack
+   it can cast Lure on an attacker, to kill it, to win a block, to save a blocker, or to stop lethal damage. On its own
+   turn it still casts Lure to kill outright, and while holding Lure it keeps 1 mana open unless the play is a strong one. */
+D.lure[2]='I';
+function sirLure(){try{const e=G.e,p=G.p,C=G.cmb;if(!e||!C||C.side!='p')return 0;const c=e.hand.find(x=>isId(x,'lure'));if(!c||cost(c)>e.mana)return 0;
+ const A=(C.atk||[]).map(u=>p.bf.find(x=>x.u==u)).filter(Boolean);if(!A.length)return 0;
+ const free=A.filter(a=>!C.blk[a.u]&&!C.tg[a.u]),hit=free.reduce((n,a)=>n+pwr(a),0);let best=null,bv=0;
+ for(const a of A){if(has(a,'w'))continue;let v=0;const b=C.blk[a.u]&&e.bf.find(x=>x.u==C.blk[a.u]);
+  if(fHp(a)<=2)v=10+swV(a);
+  else if(b){if(!kw(b,'v')&&pwr(b)<fHp(a)&&pwr(b)>=fHp(a)-2)v=Math.max(v,8+swV(a));if(pwr(a)>=fHp(b)&&pwr(a)-2<fHp(b))v=Math.max(v,6+swV(b))}
+  else if(hit>=e.life&&hit-Math.min(2,pwr(a))<e.life)v=100;
+  if(v>bv){bv=v;best=a}}
+ if(!best||bv<6)return 0;e.mana-=cost(c);e.hand=e.hand.filter(x=>x!==c);log(e.nm+' casts Lure of the Deep on '+fNm(best)+'.');try{FX.lure(e,p,best)}catch(z){}bury(e,c);sweep();return 1}catch(z){return 0}}
+{const _b=aiBlock;aiBlock=function(){const r=_b.apply(this,arguments);try{if(!duelOn()&&!(typeof hsOn=='function'&&hsOn()))sirLure()}catch(z){}return r}}
+{const _p=planScore;planScore=function(c){const P=_p.apply(this,arguments);try{const e=G.e;if(P&&G.phase=='enemy'&&c&&!isId(c,'lure')&&e.hand.some(x=>isId(x,'lure'))&&e.mana-cost(c)<1&&(P.s||0)<12)return null}catch(z){}return P}}
+
+/* Ben, Dec 20: Melody back, Chorus out. The AI picks what to force: an army member that will die attacking into its
+   blockers (a Venomous Eel, or a blocker strong enough), best of all one whose blocker survives; failing that, one
+   sitting in defense form. Never the one the Song is already forcing. */
+function sirMelT(e,p){const B=cr(e).filter(b=>!has(b,'n')&&(!b.tap||has(b,'k')));let best=null,bv=0;
+ for(const x of tg(p)){if(!isC(x)||has(x,'k')||x.forced||has(x,'w'))continue;let v=0;
+  for(const b of B){if(kw(b,'v')||pwr(b)>=fHp(x)){const surv=kw(x,'v')?0:pwr(x)<fHp(b);v=Math.max(v,6+swV(x)+(surv?3:0))}}
+  if(!v&&x.def)v=4;if(v>bv){bv=v;best=x}}return best?{s:bv,t:best}:null}
+{const _p=planScore;planScore=function(c){if(c&&isId(c,'melody')&&G.e&&G.p&&(G.e.hand.includes(c))){try{return sirMelT(G.e,G.p)}catch(z){}}return _p.apply(this,arguments)}}
 
 /* ---- patch_poly ---- */
 D.club=['Great Olive Club',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +2 power.','🏏','R'];LORE.club='Item';AMU.club={eq:1,p:2};

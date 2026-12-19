@@ -10,7 +10,7 @@ const put=(id,s='p')=>R(`(()=>{const c=mk('${id}');enter(G.${s},c);c.sick=0;retu
 const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
 // patch_sirens (Dec 2026): the Sirens rework
 const dk=R(`CHARS.ody.en.find(x=>x.n=='The Sirens').d.map(c=>c.id||c).join(',')`);
-const cnt=id=>dk.split(',').filter(x=>x==id).length;
+const cnt=id=>dk.split(',').filter(x=>x==id).length;const cnt2=id=>R(`CHARS.ody.en.find(x=>x.n=='The Sirens').d.map(c=>c.id||c)`).filter(x=>x==id).length;
 ok('Siren of Anthemoessa cut',cnt('siren')==0);ok('2 Bone Meadow Sirens',cnt('bonesir')==2);ok('3 Shipwreck Salvage',cnt('wreck')==3);ok('3 Moray Eels',cnt('eel')==3);
 ok('Melody, Chorus, Shoal, Lure cost 1',['melody','skies','shoal','lure'].every(i=>R(`D.${i}[1]`)==1));
 ok('Song-Caller is a 2-mana 3/3 flier',R(`[D.song[1],D.song[3],D.song[4],D.song[5]].join()`)=='2,3,3,f');ok('Eel is a 1/4',R('D.eel[3]+"/"+D.eel[4]')=='1/4');
@@ -33,4 +33,16 @@ setup('ody');put('skies','e');const fl=put('scout','e'),gr=put('eel','e');
 ok('Chorus: fliers +1/+1',R(`th(${C(fl)})`)==R(`D.scout[4]`)+1&&R(`pwr(${C(fl)})`)==R(`D.scout[3]`)+1);{const h1=R(`th(${C(gr)})`);R(`G.e.bf=G.e.bf.filter(x=>x.id!='skies')`);ok('Chorus: non-fliers unchanged',R(`th(${C(gr)})`)==h1)}
 setup('ody');const bs=put('bonesir','e'),a1=put('spear'),a2=put('spear');const p0=R(`pwr(${C(bs)})`);R(`launch(G.p,[${C(a1)},${C(a2)}])`);
 ok('Bone Meadow Siren: 2/5 Flying, +1 power per attacker ('+p0+' -> '+R(`pwr(${C(bs)})`)+')',R('D.bonesir.slice(1,6).join()')=='3,C,2,5,f'&&R(`pwr(${C(bs)})`)==p0+2);
+setup('ody');put('canto','e');const sa=put('spear'),sb=put('spear');R(`(()=>{const a=${C(sa)},b=${C(sb)};a.a=4;a.d=1;b.a=2;b.d=5;a.pa=a.pd=b.pa=b.pd=0})()`);R('G.e.bf=G.e.bf.filter(x=>isId(x,"canto"));startP()');
+ok('the Song forces your strongest (the 2/5, not the 4/1) to attack',R(`${C(sb)}.forced`)==1&&!R(`${C(sa)}.forced`)&&R(`G.sel.includes(${C(sb)}.u)`));
+ok('the Song text says so',/strongest army member hears the song and must attack/.test(R('D.canto[6]')));ok('Moray Eel costs 1',R('D.eel[1]')==1&&R('cost(mk("eel"))')==1);
+ok('Lure of the Deep is a quick spell',R('D.lure[2]')=='I');
+setup('ody');R(`G.e.bf=[];G.e.hand=[mk('lure')];G.e.mana=1;G.e.life=20`);let la=put('spear');R(`(()=>{const c=${C(la)};c.a=3;c.d=2;c.pa=c.pd=0})()`);
+R(`G.cmb=launch(G.p,[${C(la)}],{});aiBlock([${C(la)}])`);ok('the AI casts Lure on an attacker during your attack, killing a 3/2',!R(`G.p.bf.some(x=>x.u==${la})`)&&R('G.e.hand.length')==0&&R('G.e.mana')==0);
+setup('ody');R(`G.e.bf=[];G.e.hand=[mk('lure')];G.e.mana=1;G.e.life=20`);la=put('spear');R(`(()=>{const c=${C(la)};c.a=3;c.d=5;c.pa=c.pd=0})()`);
+R(`G.cmb=launch(G.p,[${C(la)}],{});aiBlock([${C(la)}])`);ok('but not to shave 2 damage off an unblocked 3/5 when it is not lethal',R('G.e.hand.length')==1);
+setup('ody');R(`G.phase='enemy';G.e.hand=[mk('lure'),mk('song')];G.e.mana=2`);ok('while holding Lure the AI keeps 1 mana open for a filler play',!R(`(planScore(G.e.hand[1])||{}).s>0`)||R(`planScore(G.e.hand[1]).s>=12`));R("G.phase='main'");
+ok('Melody is back and Chorus is out',cnt2('melody')==1&&cnt2('skies')==0);
+setup('ody');R(`G.e.bf=[];G.e.hand=[mk('melody')];G.e.mana=3`);put('eel','e');const m1=put('spear'),m2=put('spear');R(`(()=>{const a=${C(m1)},b=${C(m2)};a.a=1;a.d=6;b.a=3;b.d=3;a.pa=a.pd=b.pa=b.pd=0})()`);
+ok('Melody forces the unit that dies to the Venomous Eel and leaves the Eel alive (the 1/6, not the 3/3)',R(`(planScore(G.e.hand[0])||{}).t===${C(m1)}`));
 console.log(f?'FAILS '+f:'ALL OK')
