@@ -24,4 +24,6 @@ setup('ody');const one=put('wmonk');R(`${C(one)}.a=1;${C(one)}.pa=0`);put('mouth
 setup('ody');R('G.e.mana=0');R(`FX.cheese(G.e,G.p)`);ok('Cheese Racks: +2 mana',R('G.e.mana')==2);
 // the boulder rule is gone: hitting them while Polyphemus is untapped still deals damage
 ok('no boulder rule left',!R(`String(resolve)`).includes("isId(x,'poly')&&!x.tap"));
+let miss=0;for(let i=0;i<200;i++){R(`setChar('ody');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=0;G.boss=0;G.fi=0;G.rt=[2,0,1,3,4,5];fight()`);if(!R("G.e.hand.some(x=>isId(x,'sheep'))"))miss++}
+ok('opening hand always has a Flock Sheep (200 deals, '+miss+' without)',miss==0);ok('deck still 18 cards in all',R('G.e.hand.length+G.e.deck.length')>=18);
 console.log(f?'FAILS '+f:'ALL OK')

@@ -7,6 +7,9 @@
 # - Cyclops Elder: 3 mana 4/2 Resilient, draws two cards when it enters (Ben: moves the deck along toward Polyphemus)
 # - Polyphemus: 5 mana 7/9, attacks each turn; no Ruthless, no Bulldoze keyword (the Cave gives it), no boulder rule
 # - Boulder Hurl costs 2
+# - a Boulder Hurl swapped for a second Cyclops Elder (Ben, Dec 20: dig for Sheep and Polyphemus)
+# - his opening hand always has a Flock Sheep (Ben, Dec 20)
+# - Flock Sheep cost 0 (Ben, Dec 20): Polyphemus is reached more often; Odysseus Act I 79% -> 66%
 # - Cyclops Brute offers for 2 (was 3)
 # - the "Cyclops" keyword is gone; Cave Dweller is just Phalanx
 # - hover: "Defense form: ... Phalanx: +2 power." repeated the Phalanx line under it; the repeat is gone
@@ -31,9 +34,15 @@ F('elder',{c:3,a:4,h:2,f:'z',tag:'',t:'Resilient. When it enters, draw two cards
 D.elder[9]=3;D.brute[9]=2;
 F('poly',{c:5,a:7,h:9,f:'',tag:'',t:'Attacks each turn if able.'});
 D.hurl[1]=2;
+/* Ben, Dec 20: Flock Sheep cost 0 to get the engine going (Odysseus Act I sims: 79% -> 66% player wins) */
+D.sheep[1]=0;if(FOE.sheep)FOE.sheep.c=0;
 Object.assign(LB.cards,{cheese:"The cave was stacked with racks of cheese and pens of lambs. His men begged Odysseus to take the cheese and run.",
  mouth:"Whatever walks out of this cave is big enough to walk through whatever stands in its way."});
-DK('Polyphemus',{d:'sheep:4,cscout:2,cave,brute:2,elder,poly:2,hurl:2,club:2,cheese:2',hint:'His army members with 4 or more power have Bulldoze, and his Clubs get them there. Kill what wears a Club.'});
+DK('Polyphemus',{d:'sheep:4,cscout:2,cave,brute:2,elder:2,poly:2,hurl,club:2,cheese:2',hint:'His army members with 4 or more power have Bulldoze, and his Clubs get them there. Kill what wears a Club.'});
+/* Ben, Dec 20: the Sheep are his engine, so his opening hand always has a Flock Sheep: if none was drawn, one comes
+   from his deck in place of a card that goes back to a random spot in the deck */
+{const _s=startHand;startHand=function(f){const r=_s.apply(this,arguments);try{const e=G.e;if(f&&f.mt=='mouth'&&!G.boss&&!e.hand.some(x=>isId(x,'sheep'))){
+ const i=e.deck.findIndex(x=>isId(x,'sheep'));const h=e.hand.findIndex(x=>!isId(x,'mouth'));if(i>=0&&h>=0){const sh=e.deck.splice(i,1)[0],back=e.hand.splice(h,1,sh)[0];e.deck.splice(Math.random()*(e.deck.length+1)|0,0,back)}}}catch(x){}return r}}
 /* AI: a Club goes to whoever it pushes to 4 power (Bulldoze), else to the strongest; one Club each */
 function polyClubs(e){if(!e||!e.bf)return 0;let n=0;
  for(const a of e.bf.filter(x=>isId(x,'club')&&!x.on)){const q=eqCost(a,e);if(e.mana<q)break;

@@ -11,7 +11,7 @@ const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
 // patch_sirens (Dec 2026): the Sirens rework
 const dk=R(`CHARS.ody.en.find(x=>x.n=='The Sirens').d.map(c=>c.id||c).join(',')`);
 const cnt=id=>dk.split(',').filter(x=>x==id).length;
-ok('Siren of Anthemoessa cut',cnt('siren')==0);ok('3 Shipwreck Salvage',cnt('wreck')==3);ok('3 Moray Eels',cnt('eel')==3);
+ok('Siren of Anthemoessa cut',cnt('siren')==0);ok('2 Bone Meadow Sirens',cnt('bonesir')==2);ok('3 Shipwreck Salvage',cnt('wreck')==3);ok('3 Moray Eels',cnt('eel')==3);
 ok('Melody, Chorus, Shoal, Lure cost 1',['melody','skies','shoal','lure'].every(i=>R(`D.${i}[1]`)==1));
 ok('Song-Caller is a 2-mana 3/3 flier',R(`[D.song[1],D.song[3],D.song[4],D.song[5]].join()`)=='2,3,3,f');ok('Eel is a 1/4',R('D.eel[3]+"/"+D.eel[4]')=='1/4');
 ok('Dirge is a 3-mana spell',R(`D.dirge[1]+D.dirge[2]`)=='3S'&&!!R('FX.dirge'));
@@ -31,4 +31,6 @@ setup('ody');R('G.e.sirDead=0;G.p.life=20');put('scout','e');R(`G.e.hand=[mk('di
 ok('Lyre costs 2',R('D.lyre[1]')==2);
 setup('ody');put('skies','e');const fl=put('scout','e'),gr=put('eel','e');
 ok('Chorus: fliers +1/+1',R(`th(${C(fl)})`)==R(`D.scout[4]`)+1&&R(`pwr(${C(fl)})`)==R(`D.scout[3]`)+1);{const h1=R(`th(${C(gr)})`);R(`G.e.bf=G.e.bf.filter(x=>x.id!='skies')`);ok('Chorus: non-fliers unchanged',R(`th(${C(gr)})`)==h1)}
+setup('ody');const bs=put('bonesir','e'),a1=put('spear'),a2=put('spear');const p0=R(`pwr(${C(bs)})`);R(`launch(G.p,[${C(a1)},${C(a2)}])`);
+ok('Bone Meadow Siren: 2/5 Flying, +1 power per attacker ('+p0+' -> '+R(`pwr(${C(bs)})`)+')',R('D.bonesir.slice(1,6).join()')=='3,C,2,5,f'&&R(`pwr(${C(bs)})`)==p0+2);
 console.log(f?'FAILS '+f:'ALL OK')
