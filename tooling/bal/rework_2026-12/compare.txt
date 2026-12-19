@@ -1,0 +1,45 @@
+Dec 19 rework vs Dec 2026 audit, Acts I-II, player win %. fights 21970 | other opponents: mean shift 0.4 sd 2.6
+The Sirens                        70 ->  58 n 614 | ody  80-> 62 odin  71-> 64 wuko  76-> 72 thot  29-> 25
+Polyphemus                        63 ->  74 n 589 | ody  68-> 81 odin  65-> 72 wuko  74-> 82 thot  38-> 47
+Princess Iron Fan                 73 ->  64 n 349 | ody  75-> 60 odin  61-> 43 wuko  87-> 80 thot  38-> 36
+The Tomb Robbers                  62 ->  67 n 643 | ody  81-> 82 odin  69-> 70 wuko  74-> 86 thot  49-> 56
+Fenrir's Brood                    51 ->  56 n 615 | ody  34-> 50 odin  62-> 65 wuko  67-> 62 thot  22-> 29
+The Cicones                       64 ->  69 n 611 | ody  77-> 76 odin  62-> 73 wuko  69-> 74 thot  29-> 36
+Set, Lord of the Red Desert       68 ->  71 n 377 | ody  59-> 53 odin  58-> 56 wuko  62-> 71 thot  76-> 84
+Hel's Legion                      65 ->  68 n 624 | ody  70-> 72 odin  64-> 67 wuko  80-> 76 thot  48-> 57
+The Jackals of Anubis             37 ->  40 n 639 | ody  46-> 46 odin  46-> 55 wuko  52-> 58 thot  25-> 26
+Charybdis                         71 ->  74 n 391 | ody  92-> 92 odin  48-> 53 wuko  86-> 92 thot  23-> 26
+The Six-Eared Macaque             75 ->  78 n 370 | ody  68-> 81 odin  59-> 67 wuko  92-> 94 thot  52-> 47
+The Crocodiles of Sobek           68 ->  71 n 620 | ody  82-> 88 odin  90-> 88 wuko  86-> 85 thot  50-> 54
+The White Bone Spirit             73 ->  75 n 619 | ody  74-> 86 odin  73-> 82 wuko  73-> 77 thot  69-> 57
+The Phaeacians                    62 ->  59 n 603 | ody  70-> 69 odin  63-> 56 wuko  80-> 67 thot  21-> 20
+The Bull Demon King               61 ->  59 n 368 | ody  69-> 66 odin  71-> 70 wuko  65-> 62 thot  28-> 29
+Ammit, the Devourer               63 ->  61 n 358 | ody  63-> 52 odin  58-> 44 wuko  86-> 85 thot  56-> 62
+Muspelheim                        57 ->  55 n 629 | ody  54-> 55 odin  69-> 62 wuko  65-> 65 thot  27-> 25
+The Wild Hunt                     55 ->  57 n 359 | ody  57-> 70 odin  63-> 62 wuko  71-> 59 thot  18-> 31
+Red Boy                           87 ->  85 n 627 | ody  88-> 88 odin  90-> 83 wuko  92-> 91 thot  67-> 70
+The Dwarven Forge                 55 ->  53 n 611 | ody  59-> 59 odin  50-> 49 wuko  79-> 74 thot  42-> 41
+Circe, Witch of Aeaea             75 ->  73 n 326 | ody  83-> 89 odin  65-> 51 wuko  85-> 78 thot  41-> 44
+Hector, Tamer of Horses           79 ->  81 n 334 | ody  89-> 89 odin  83-> 77 wuko  72-> 79 thot  51-> 60
+The Lotus-Eaters                  49 ->  47 n 625 | ody  54-> 57 odin  41-> 30 wuko  62-> 51 thot  28-> 30
+The Shades of Hades               66 ->  67 n 591 | ody  68-> 68 odin  63-> 70 wuko  75-> 78 thot  49-> 51
+Sekhmet, the Eye of Ra            66 ->  67 n 365 | ody  68-> 72 odin  81-> 78 wuko  79-> 76 thot  57-> 60
+The Norns                         66 ->  68 n 339 | ody  65-> 67 odin  75-> 76 wuko  66-> 60 thot  44-> 54
+Scylla                            74 ->  72 n 350 | ody  86-> 77 odin  71-> 84 wuko  73-> 73 thot  40-> 47
+The Gold and Silver Horn Kings    72 ->  70 n 650 | ody  74-> 83 odin  69-> 70 wuko  80-> 78 thot  43-> 35
+The Great Sphinx                  72 ->  71 n 349 | ody  95-> 93 odin  92-> 84 wuko  94-> 91 thot  48-> 51
+Servants of the Tomb              67 ->  68 n 623 | ody  81-> 81 odin  83-> 90 wuko  87-> 81 thot  52-> 53
+The Priests of Heka               58 ->  58 n 617 | ody  80-> 81 odin  86-> 83 wuko  78-> 82 thot  37-> 36
+Jörmungandr, the World Serpent    71 ->  72 n 386 | ody  81-> 77 odin  69-> 69 wuko  90-> 92 thot  52-> 53
+The Spider Cave                   75 ->  74 n 603 | ody  75-> 85 odin  64-> 62 wuko  91-> 88 thot  37-> 35
+The Jotnar                        69 ->  70 n 607 | ody  61-> 74 odin  81-> 74 wuko  76-> 83 thot  39-> 43
+The Buddha's Palm                 79 ->  78 n 374 | ody  84-> 79 odin  67-> 77 wuko  85-> 82 thot  70-> 68
+Cattle of the Sun                 70 ->  70 n 335 | ody  77-> 80 odin  68-> 72 wuko  75-> 73 thot  44-> 37
+The Scorpions of Serket           66 ->  65 n 592 | ody  75-> 72 odin  76-> 74 wuko  71-> 77 thot  57-> 55
+Erlang Shen, the Three-Eyed       72 ->  73 n 334 | ody  80-> 84 odin  90-> 85 wuko  69-> 72 thot  59-> 56
+Apophis, the Serpent of Chaos     56 ->  55 n 369 | ody  73-> 68 odin  54-> 59 wuko  73-> 69 thot  44-> 45
+The Heavenly Host                 72 ->  72 n 654 | ody  68-> 67 odin  80-> 78 wuko  78-> 81 thot  48-> 45
+Loki's Court                      33 ->  33 n 633 | ody  39-> 41 odin  26-> 29 wuko  53-> 46 thot  29-> 18
+The Yellow Wind Ridge             79 ->  79 n 609 | ody  85-> 82 odin  74-> 73 wuko  89-> 93 thot  47-> 45
+Hrungnir, the Stone-Hearted       71 ->  71 n 355 | ody  72-> 61 odin  89-> 85 wuko  61-> 72 thot  33-> 45
+Fáfnir, the Hoard-Dragon          50 ->  50 n 334 | ody  47-> 40 odin  61-> 63 wuko  44-> 50 thot  26-> 23
