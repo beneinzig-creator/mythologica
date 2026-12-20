@@ -205,6 +205,7 @@ exec(open(S+'patch_poly.py',encoding='utf-8').read())
 exec(open(S+'patch_defendonly.py',encoding='utf-8').read())
 exec(open(S+'patch_ailow.py',encoding='utf-8').read())
 exec(open(S+'patch_countercolour.py',encoding='utf-8').read())
+exec(open(S+'patch_wardattack.py',encoding='utf-8').read())
 exec(open(S+'patch_strweak.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
