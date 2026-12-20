@@ -8,7 +8,7 @@ const setup=(ch,i)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(
 setup('wukong',5);R(`G.e.bf=[mk('ywind')];var bl=mk('spear');enter(G.p,bl);enter(G.e,mk('ygen'))`);ok('Yellow Wind Monster blinds your army',R('bl.blind')==1);
 R(`thEnd(G.p)`);ok('blindness wears off at the end of your next turn',!R('bl.blind'));
 R(`G.e.bf=[mk('ywind')];egUp(G.e,G.p)`);ok('the Yellow Wind trump no longer blinds by itself',!R('G.p.bf.some(x=>x.blind)'));
-setup('ody',2);R(`G.e.bf=[mk('mouth')];var py=mk('poly');enter(G.e,py);py.tap=0;var at=mk('hopl');enter(G.p,at);at.sick=0;G.e.life=15;G.cmb=launch(G.p,[at],{});resolve();G.cmb=null`);ok('Polyphemus untapped: the boulder holds',R('G.e.life')==15);
+setup('ody',2);R(`G.e.bf=[mk('mouth')];var py=mk('poly');enter(G.e,py);py.tap=0;var at=mk('hopl');enter(G.p,at);at.sick=0;G.e.life=15;G.cmb=launch(G.p,[at],{});resolve();G.cmb=null`);ok('Polyphemus untapped: no boulder any more (patch_poly), your blows land',R('G.e.life')<15);
 R(`py.tap=1;at.tap=0;G.cmb=launch(G.p,[at],{});resolve();G.cmb=null`);ok('Polyphemus out of the cave: your blows land',R('G.e.life')<15);
 setup('odin',1);R(`G.e.bf=[mk('rwall')];var ww=mk('hopl');enter(G.p,ww);var pw0=pwr(ww)`);ok('no Rime-Witch: no winter weakness',R('pwr(ww)')==R('pw0'));
 R(`enter(G.e,mk('rimew'));enter(G.e,mk('rimew'))`);ok('Rime-Witches: -1/-0 (not stacking)',R('pwr(ww)')==R('pw0')-1);

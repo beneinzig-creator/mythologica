@@ -1,0 +1,3648 @@
+{
+ "The Crocodiles of Sobek": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 573,
+  "win": 0.7260034904013961,
+  "hero": {
+   "ody": [
+    0.8854166666666666,
+    96
+   ],
+   "odin": [
+    0.875,
+    88
+   ],
+   "wukong": [
+    0.8108108108108109,
+    111
+   ],
+   "thoth": [
+    0.5899280575539568,
+    278
+   ]
+  },
+  "act": {
+   "1": [
+    0.5899280575539568,
+    278
+   ],
+   "2": [
+    0.8542372881355932,
+    295
+   ]
+  },
+  "turns": 8.855148342059337,
+  "lostWin": 4.5360576923076925,
+  "long": 0.06108202443280977,
+  "ai": {
+   "mana": 0.49622054246331704,
+   "army": 2.6222765673632726,
+   "playsPerTurn": 0.7963539350822588,
+   "holdback": 0.39276485788113696,
+   "atkShare": 0.325968321575935,
+   "plays": {
+    "Nile Crocodile": 3.27,
+    "Nile Lurker": 1.33,
+    "Jaws of Sobek": 1.0,
+    "Priest of Sobek": 0.38,
+    "Drag Below": 0.25,
+    "Spirit of Nile Crocodile": 0.01,
+    "Sobek, Lord of the Waters": 0.01,
+    "Spirit of Priest of Sobek": 0.0
+   },
+   "offers": {
+    "Spirit of Nile Crocodile": 0.22,
+    "Nile Lurker": 0.08,
+    "Body of Nile Crocodile": 0.06,
+    "Spirit of Nile Lurker": 0.02,
+    "Nile Crocodile": 0.01,
+    "Body of Nile Lurker": 0.01,
+    "Body of Priest of Sobek": 0.01,
+    "Spirit of Priest of Sobek": 0.01,
+    "Nameless Nile Crocodile": 0.01,
+    "Nameless Priest of Sobek": 0.01,
+    "Priest of Sobek": 0.0,
+    "Spirit of Nameless Nile Crocodile": 0.0,
+    "Nameless Body of Nile Crocodile": 0.0
+   },
+   "held": {
+    "Priest of Sobek": 1.45,
+    "Drag Below": 1.07,
+    "Nile Lurker": 0.92,
+    "Nile Crocodile": 0.63,
+    "Sobek, Lord of the Waters": 0.61,
+    "Spirit of Nile Crocodile": 0.0
+   }
+  }
+ },
+ "Servants of the Tomb": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 579,
+  "win": 0.7132987910189983,
+  "hero": {
+   "ody": [
+    0.8316831683168316,
+    101
+   ],
+   "odin": [
+    0.898876404494382,
+    89
+   ],
+   "wukong": [
+    0.8282828282828283,
+    99
+   ],
+   "thoth": [
+    0.5758620689655173,
+    290
+   ]
+  },
+  "act": {
+   "1": [
+    0.5758620689655173,
+    290
+   ],
+   "2": [
+    0.8512110726643599,
+    289
+   ]
+  },
+  "turns": 9.145077720207254,
+  "lostWin": 5.24455205811138,
+  "long": 0.09844559585492228,
+  "ai": {
+   "mana": 0.7607218683651805,
+   "army": 3.5176220806794056,
+   "playsPerTurn": 0.8819532908704883,
+   "holdback": 0.40702691596465995,
+   "atkShare": 0.2752727623829294,
+   "plays": {
+    "Shabti Servant": 2.79,
+    "Tomb Mummy": 1.27,
+    "Shabti Oath": 1.0,
+    "Embalming Priest": 0.98,
+    "Waters of the Nile": 0.91,
+    "Mummy King": 0.22,
+    "Spirit of Tomb Mummy": 0.01,
+    "Spirit of Mummy King": 0.0,
+    "Shabti": 0.0,
+    "Spirit of Shabti Servant": 0.0
+   },
+   "offers": {
+    "Shabti": 1.58,
+    "Embalming Priest": 0.53,
+    "Body of Shabti Servant": 0.17,
+    "Spirit of Shabti Servant": 0.14,
+    "Shabti Servant": 0.04,
+    "Spirit of Tomb Mummy": 0.03,
+    "Body of Tomb Mummy": 0.03,
+    "Body of Embalming Priest": 0.03,
+    "Spirit of Embalming Priest": 0.02,
+    "Body of Shabti": 0.01,
+    "Spirit of Mummy King": 0.01,
+    "Nameless Shabti Servant": 0.0,
+    "Body of Mummy King": 0.0,
+    "Spirit of Shabti": 0.0,
+    "Nameless Tomb Mummy": 0.0
+   },
+   "held": {
+    "Shabti Servant": 1.27,
+    "Tomb Mummy": 0.89,
+    "Waters of the Nile": 0.72,
+    "Mummy King": 0.49,
+    "Embalming Priest": 0.35,
+    "Spirit of Tomb Mummy": 0.0
+   }
+  }
+ },
+ "The Scorpions of Serket": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 676,
+  "win": 0.7115384615384616,
+  "hero": {
+   "ody": [
+    0.7837837837837838,
+    111
+   ],
+   "odin": [
+    0.7565217391304347,
+    115
+   ],
+   "wukong": [
+    0.71875,
+    128
+   ],
+   "thoth": [
+    0.6677018633540373,
+    322
+   ]
+  },
+  "act": {
+   "1": [
+    0.6677018633540373,
+    322
+   ],
+   "2": [
+    0.751412429378531,
+    354
+   ]
+  },
+  "turns": 9.25887573964497,
+  "lostWin": 5.742203742203742,
+  "long": 0.09319526627218935,
+  "ai": {
+   "mana": 0.6444088319088319,
+   "army": 3.053062678062678,
+   "playsPerTurn": 0.9535256410256411,
+   "holdback": 0.5648921363952679,
+   "atkShare": 0.2872210953346856,
+   "plays": {
+    "Scorpion Brood": 3.7,
+    "Sand Stalker": 1.96,
+    "Sting of Serket": 1.01,
+    "Serket's Venom": 1.0,
+    "Serket's Handmaiden": 0.22,
+    "Scorpion King": 0.02,
+    "Spirit of Sand Stalker": 0.01,
+    "Spirit of Scorpion Brood": 0.0
+   },
+   "offers": {
+    "Scorpion Brood": 0.3,
+    "Spirit of Sand Stalker": 0.16,
+    "Body of Sand Stalker": 0.03,
+    "Body of Scorpion Brood": 0.03,
+    "Spirit of Scorpion Brood": 0.02,
+    "Sand Stalker": 0.02,
+    "Nameless Body of Sand Stalker": 0.0,
+    "Spirit of Serket's Handmaiden": 0.0
+   },
+   "held": {
+    "Serket's Handmaiden": 1.03,
+    "Scorpion Brood": 0.82,
+    "Scorpion King": 0.6,
+    "Sting of Serket": 0.56,
+    "Sand Stalker": 0.31,
+    "Spirit of Scorpion Brood": 0.0,
+    "Spirit of Sand Stalker": 0.0
+   }
+  }
+ },
+ "The Priests of Heka": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 575,
+  "win": 0.6069565217391304,
+  "hero": {
+   "ody": [
+    0.8604651162790697,
+    86
+   ],
+   "odin": [
+    0.7931034482758621,
+    87
+   ],
+   "wukong": [
+    0.8461538461538461,
+    91
+   ],
+   "thoth": [
+    0.41479099678456594,
+    311
+   ]
+  },
+  "act": {
+   "1": [
+    0.41479099678456594,
+    311
+   ],
+   "2": [
+    0.8333333333333334,
+    264
+   ]
+  },
+  "turns": 8.245217391304347,
+  "lostWin": 4.9684813753581665,
+  "long": 0.06782608695652174,
+  "ai": {
+   "mana": 0.5733845784290176,
+   "army": 2.6216670670189766,
+   "playsPerTurn": 0.934902714388662,
+   "holdback": 0.3176605504587156,
+   "atkShare": 0.43820224719101125,
+   "plays": {
+    "Temple Cobra": 2.57,
+    "Priest of Heka": 2.3,
+    "Execration": 1.0,
+    "Curse of the Pharaoh": 0.6,
+    "Magician of the Court": 0.25,
+    "High Priest of Heka": 0.05
+   },
+   "offers": {
+    "Priest of Heka": 0.32,
+    "Spirit of Temple Cobra": 0.2,
+    "Body of Temple Cobra": 0.04,
+    "Body of Priest of Heka": 0.03,
+    "Magician of the Court": 0.02,
+    "Temple Cobra": 0.02,
+    "Spirit of Magician of the Court": 0.01
+   },
+   "held": {
+    "Curse of the Pharaoh": 1.31,
+    "Magician of the Court": 1.0,
+    "High Priest of Heka": 0.55,
+    "Temple Cobra": 0.4,
+    "Priest of Heka": 0.39,
+    "Spirit of Temple Cobra": 0.01
+   }
+  }
+ },
+ "Sekhmet, the Eye of Ra": {
+  "kind": "B",
+  "realm": "thoth",
+  "n": 394,
+  "win": 0.7055837563451777,
+  "hero": {
+   "ody": [
+    0.7424242424242424,
+    66
+   ],
+   "odin": [
+    0.803030303030303,
+    66
+   ],
+   "wukong": [
+    0.7397260273972602,
+    73
+   ],
+   "thoth": [
+    0.6455026455026455,
+    189
+   ]
+  },
+  "act": {
+   "1": [
+    0.6455026455026455,
+    189
+   ],
+   "2": [
+    0.7609756097560976,
+    205
+   ]
+  },
+  "turns": 5.880710659898477,
+  "lostWin": 6.629496402877698,
+  "long": 0.0,
+  "ai": {
+   "mana": 0.14017717561229806,
+   "army": 2.037519541427827,
+   "playsPerTurn": 1.1245440333507035,
+   "holdback": 0.18034398034398033,
+   "atkShare": 0.6917259786476868,
+   "plays": {
+    "Lioness of Sekhmet": 4.3,
+    "The Eye of Ra": 1.0,
+    "Bringer of Plague": 0.18,
+    "Spirit of Lioness of Sekhmet": 0.0
+   },
+   "offers": {
+    "Spirit of Lioness of Sekhmet": 0.13,
+    "Lioness of Sekhmet": 0.03,
+    "Nameless Lioness of Sekhmet": 0.01,
+    "Body of Lioness of Sekhmet": 0.01
+   },
+   "held": {
+    "Bringer of Plague": 1.82,
+    "Lioness of Sekhmet": 0.91,
+    "Sekhmet, the Eye of Ra": 0.49
+   }
+  }
+ },
+ "Princess Iron Fan": {
+  "kind": "E",
+  "realm": "wukong",
+  "n": 340,
+  "win": 0.65,
+  "hero": {
+   "ody": [
+    0.6666666666666666,
+    57
+   ],
+   "odin": [
+    0.42857142857142855,
+    56
+   ],
+   "wukong": [
+    0.8265895953757225,
+    173
+   ],
+   "thoth": [
+    0.2962962962962963,
+    54
+   ]
+  },
+  "act": {
+   "1": [
+    0.8265895953757225,
+    173
+   ],
+   "2": [
+    0.46706586826347307,
+    167
+   ]
+  },
+  "turns": 6.726470588235294,
+  "lostWin": 2.769230769230769,
+  "long": 0.008823529411764706,
+  "ai": {
+   "mana": 0.3869475847893114,
+   "army": 2.535971223021583,
+   "playsPerTurn": 1.1783144912641315,
+   "holdback": 0.2320736434108527,
+   "atkShare": 0.4899411946765707,
+   "plays": {
+    "Wind Spirit": 2.82,
+    "Fan Maiden": 2.23,
+    "The Banana-Leaf Fan": 0.99,
+    "Palm-Leaf Guard": 0.42,
+    "Princess Iron Fan": 0.29
+   },
+   "offers": {
+    "Wind Spirit": 0.87,
+    "Fan Maiden": 0.31,
+    "Palm-Leaf Guard": 0.08,
+    "Princess Iron Fan": 0.04,
+    "Body of Wind Spirit": 0.02,
+    "Spirit of Wind Spirit": 0.01,
+    "Spirit of Fan Maiden": 0.01,
+    "Body of Fan Maiden": 0.01,
+    "Spirit of Princess Iron Fan": 0.01,
+    "Nameless Wind Spirit": 0.0
+   },
+   "held": {
+    "Palm-Leaf Guard": 1.27,
+    "Wind Spirit": 0.62,
+    "Fan Maiden": 0.52,
+    "Princess Iron Fan": 0.35,
+    "Spirit of Palm-Leaf Guard": 0.0,
+    "Weight of the Mountain": 0.0
+   }
+  }
+ },
+ "The Gold and Silver Horn Kings": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 606,
+  "win": 0.7557755775577558,
+  "hero": {
+   "ody": [
+    0.7448979591836735,
+    98
+   ],
+   "odin": [
+    0.6990291262135923,
+    103
+   ],
+   "wukong": [
+    0.8597560975609756,
+    328
+   ],
+   "thoth": [
+    0.4025974025974026,
+    77
+   ]
+  },
+  "act": {
+   "1": [
+    0.8597560975609756,
+    328
+   ],
+   "2": [
+    0.6330935251798561,
+    278
+   ]
+  },
+  "turns": 7.838283828382838,
+  "lostWin": 3.041484716157205,
+  "long": 0.0016501650165016502,
+  "ai": {
+   "mana": 0.4017382906808305,
+   "army": 1.595364558184452,
+   "playsPerTurn": 1.1260260743602124,
+   "holdback": 0.22924440298507462,
+   "atkShare": 0.505121159130652,
+   "plays": {
+    "Horn Soldier": 2.93,
+    "Cave Captain": 1.74,
+    "Gourd of Names": 1.0,
+    "Humbling Rope": 0.89,
+    "Jade-Purity Bottle": 0.69,
+    "Silver Horn King": 0.38,
+    "Gold Horn King": 0.06
+   },
+   "offers": {
+    "Horn Soldier": 1.1,
+    "Cave Captain": 0.45,
+    "Silver Horn King": 0.08,
+    "Spirit of Horn Soldier": 0.02,
+    "Body of Horn Soldier": 0.01,
+    "Spirit of Cave Captain": 0.01,
+    "Body of Cave Captain": 0.01,
+    "Nameless Cave Captain": 0.0,
+    "Gold Horn King": 0.0,
+    "Body of Silver Horn King": 0.0,
+    "Spirit of Silver Horn King": 0.0
+   },
+   "held": {
+    "Silver Horn King": 1.2,
+    "Jade-Purity Bottle": 0.49,
+    "Gold Horn King": 0.43,
+    "Humbling Rope": 0.42,
+    "Horn Soldier": 0.24,
+    "Cave Captain": 0.2
+   }
+  }
+ },
+ "The White Bone Spirit": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 638,
+  "win": 0.6880877742946708,
+  "hero": {
+   "ody": [
+    0.7669902912621359,
+    103
+   ],
+   "odin": [
+    0.6517857142857143,
+    112
+   ],
+   "wukong": [
+    0.703030303030303,
+    330
+   ],
+   "thoth": [
+    0.5913978494623656,
+    93
+   ]
+  },
+  "act": {
+   "1": [
+    0.703030303030303,
+    330
+   ],
+   "2": [
+    0.672077922077922,
+    308
+   ]
+  },
+  "turns": 8.487460815047022,
+  "lostWin": 3.7289293849658316,
+  "long": 0.0438871473354232,
+  "ai": {
+   "mana": 0.46229576874738165,
+   "army": 2.7297863426895685,
+   "playsPerTurn": 0.9809384164222874,
+   "holdback": 0.40624370594159115,
+   "atkShare": 0.35422559113021834,
+   "plays": {
+    "Wandering Corpse": 3.48,
+    "Bone Soldier": 2.19,
+    "Corpse-Shedding Form": 1.0,
+    "The Old Hag": 0.54,
+    "The White Bone Spirit": 0.12,
+    "Spirit of The Old Hag": 0.0,
+    "Spirit of Wandering Corpse": 0.0
+   },
+   "offers": {
+    "Wandering Corpse": 0.34,
+    "Bone Soldier": 0.3,
+    "The Old Hag": 0.09,
+    "Spirit of Wandering Corpse": 0.03,
+    "Body of Wandering Corpse": 0.01,
+    "The White Bone Spirit": 0.01,
+    "Spirit of The Old Hag": 0.01,
+    "Body of Bone Soldier": 0.01,
+    "Spirit of Bone Soldier": 0.0,
+    "Nameless The Old Hag": 0.0
+   },
+   "held": {
+    "The Old Hag": 1.88,
+    "Wandering Corpse": 0.71,
+    "Bone Soldier": 0.61,
+    "The White Bone Spirit": 0.5
+   }
+  }
+ },
+ "The Heavenly Host": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 615,
+  "win": 0.7170731707317073,
+  "hero": {
+   "ody": [
+    0.6944444444444444,
+    108
+   ],
+   "odin": [
+    0.7435897435897436,
+    117
+   ],
+   "wukong": [
+    0.8175675675675675,
+    296
+   ],
+   "thoth": [
+    0.39361702127659576,
+    94
+   ]
+  },
+  "act": {
+   "1": [
+    0.8175675675675675,
+    296
+   ],
+   "2": [
+    0.6238244514106583,
+    319
+   ]
+  },
+  "turns": 5.173983739837398,
+  "lostWin": 5.0566893424036286,
+  "long": 0.0065040650406504065,
+  "ai": {
+   "mana": 0.4382547721075185,
+   "army": 2.721075185040904,
+   "playsPerTurn": 1.303856641994546,
+   "holdback": 0.2325072886297376,
+   "atkShare": 0.5358377506337866,
+   "plays": {
+    "Heavenly Soldier": 2.36,
+    "Celestial Hound": 1.37,
+    "Heavenly Decree": 0.99,
+    "Heavenly General": 0.63,
+    "Pagoda-Bearing King": 0.05,
+    "Nezha, the Third Prince": 0.03,
+    "Heaven-and-Earth Net": 0.01
+   },
+   "offers": {
+    "Heavenly Soldier": 0.72,
+    "Celestial Hound": 0.06,
+    "Spirit of Celestial Hound": 0.02,
+    "Body of Celestial Hound": 0.01,
+    "Body of Heavenly Soldier": 0.01,
+    "Spirit of Heavenly Soldier": 0.0,
+    "Pagoda-Bearing King": 0.0,
+    "Nameless Heavenly Soldier": 0.0,
+    "Spirit of Pagoda-Bearing King": 0.0
+   },
+   "held": {
+    "Heavenly Soldier": 0.99,
+    "Heavenly General": 0.44,
+    "Heaven-and-Earth Net": 0.44,
+    "Pagoda-Bearing King": 0.41,
+    "Nezha, the Third Prince": 0.4,
+    "Celestial Hound": 0.15,
+    "Weight of the Mountain": 0.0
+   }
+  }
+ },
+ "The Six-Eared Macaque": {
+  "kind": "B",
+  "realm": "wukong",
+  "n": 344,
+  "win": 0.7994186046511628,
+  "hero": {
+   "ody": [
+    0.75,
+    56
+   ],
+   "odin": [
+    0.5666666666666667,
+    60
+   ],
+   "wukong": [
+    0.9340659340659341,
+    182
+   ],
+   "thoth": [
+    0.6304347826086957,
+    46
+   ]
+  },
+  "act": {
+   "1": [
+    0.9340659340659341,
+    182
+   ],
+   "2": [
+    0.6481481481481481,
+    162
+   ]
+  },
+  "turns": 5.252906976744186,
+  "lostWin": 2.9345454545454546,
+  "long": 0.014534883720930232,
+  "ai": {
+   "mana": 0.426812585499316,
+   "army": 2.735294117647059,
+   "playsPerTurn": 1.0957592339261286,
+   "holdback": 0.2642249836494441,
+   "atkShare": 0.3847383140231722,
+   "plays": {
+    "Mimic Ape": 1.38,
+    "Shadow Monkey": 1.36,
+    "The Second Self": 1.0,
+    "Echo of the Staff": 0.42,
+    "Listening Ear": 0.25,
+    "The Six-Eared Macaque": 0.24,
+    "Camp Follower": 0.01,
+    "Lotus-Born Champion": 0.0,
+    "Nothingness Monk": 0.0,
+    "Spirit of Mimic Ape": 0.0
+   },
+   "offers": {
+    "Shadow Monkey": 0.31,
+    "Camp Follower": 0.02,
+    "Ibis of Thoth": 0.02,
+    "Keeper of Sacred Texts": 0.02,
+    "Mountain Monkey": 0.02,
+    "Whirlwind Vanguard": 0.01,
+    "Living Papyrus": 0.01,
+    "Temple Scribe": 0.01,
+    "Windborne Monkey": 0.01,
+    "Listening Ear": 0.01,
+    "Cicone Corsair": 0.01,
+    "Baldr the Beautiful": 0.01,
+    "Sigurd the Dragon-Slayer": 0.01,
+    "Nothingness Monk": 0.01,
+    "Sacred Ox": 0.01,
+    "Hirdman": 0.01,
+    "Clone of the Great Sage": 0.01,
+    "Mimic Ape": 0.01,
+    "Valkyrie": 0.01,
+    "Spirit of Mimic Ape": 0.01,
+    "Staff-Bearer": 0.01,
+    "Avatar of the Great Sage": 0.01,
+    "Delphic Augur": 0.01,
+    "Apprentice Scribe": 0.01,
+    "Body of Shadow Monkey": 0.01,
+    "Thrall": 0.01,
+    "Heaven-Breaker": 0.01,
+    "Spirit of Listening Ear": 0.01,
+    "Sha Wujing, the Sand Monk": 0.01,
+    "Blood-Drinker": 0.01,
+    "Lotus-Born Champion": 0.01,
+    "Ithacan Spearman": 0.01,
+    "Swan-Maiden": 0.01,
+    "Hair-Born Legion": 0.01,
+    "Chameleon Monkey": 0.01,
+    "Body of Mimic Ape": 0.01,
+    "Hair-Born Troop": 0.01,
+    "Skald of the Fallen": 0.01,
+    "Zhu Bajie, the Pig": 0.0,
+    "Star-Reader": 0.0,
+    "Army Surgeon": 0.0,
+    "Sailor of the Fleet": 0.0,
+    "Athena's Owl": 0.0,
+    "Hamramr the Shape-Shifter": 0.0,
+    "Freyja, Lady of the Slain": 0.0,
+    "Faithful Argus": 0.0,
+    "Monkey Sentry": 0.0,
+    "Myrmidon Shield-Bearer": 0.0,
+    "Telemachus": 0.0,
+    "Chariot of the Sun": 0.0,
+    "Weret-Hekau, Great of Magic": 0.0,
+    "Drum-Beater Monkey": 0.0,
+    "Blood-Drunk Berserker": 0.0,
+    "Bear-Shirt Berserker": 0.0,
+    "Soul-Collector": 0.0,
+    "Spirit of Shadow Monkey": 0.0,
+    "Skaldic Bard": 0.0,
+    "Herald of the Allfather": 0.0,
+    "Hrafnagud, the Raven-God": 0.0,
+    "Hall-Guard of Valhalla": 0.0,
+    "Baboon of the Dawn": 0.0,
+    "Spirit of The Six-Eared Macaque": 0.0,
+    "Bragi, God of Poetry": 0.0,
+    "Eir the Healer": 0.0,
+    "Minotaur of Crete": 0.0,
+    "Spirit Keeper": 0.0,
+    "Ulfhednar Initiate": 0.0,
+    "Shapeshifter Ape": 0.0,
+    "Mirror Monkey": 0.0,
+    "Spirit of Weigher of Souls": 0.0,
+    "Body of Weigher of Souls": 0.0,
+    "Housecarl": 0.0,
+    "Gunnar, Hall-Warden": 0.0
+   },
+   "held": {
+    "Shadow Monkey": 1.05,
+    "Mimic Ape": 0.86,
+    "Listening Ear": 0.77,
+    "Echo of the Staff": 0.6,
+    "The Six-Eared Macaque": 0.26,
+    "Spare Hair": 0.01,
+    "Lotus-Born Champion": 0.01,
+    "Weight of the Mountain": 0.0,
+    "Camp Follower": 0.0,
+    "Nothingness Monk": 0.0
+   }
+  }
+ },
+ "The Tomb Robbers": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 627,
+  "win": 0.6762360446570973,
+  "hero": {
+   "ody": [
+    0.7358490566037735,
+    106
+   ],
+   "odin": [
+    0.7142857142857143,
+    91
+   ],
+   "wukong": [
+    0.797979797979798,
+    99
+   ],
+   "thoth": [
+    0.6102719033232629,
+    331
+   ]
+  },
+  "act": {
+   "1": [
+    0.6102719033232629,
+    331
+   ],
+   "2": [
+    0.75,
+    296
+   ]
+  },
+  "turns": 7.29665071770335,
+  "lostWin": 5.365566037735849,
+  "long": 0.03827751196172249,
+  "ai": {
+   "mana": 0.6646372399797057,
+   "army": 2.884576357179097,
+   "playsPerTurn": 1.0202942668696093,
+   "holdback": 0.40502051653391263,
+   "atkShare": 0.33944402704733284,
+   "plays": {
+    "Grave Robber": 2.64,
+    "Tunnel Digger": 1.83,
+    "Grave-Goods": 1.0,
+    "Torchlight": 0.69,
+    "Black-Market Fence": 0.22,
+    "Master of Thieves": 0.02,
+    "Spirit of Grave Robber": 0.0,
+    "Spirit of Tunnel Digger": 0.0
+   },
+   "offers": {
+    "Spirit of Tunnel Digger": 0.14,
+    "Spirit of Grave Robber": 0.07,
+    "Grave Robber": 0.04,
+    "Body of Tunnel Digger": 0.04,
+    "Tunnel Digger": 0.02,
+    "Body of Grave Robber": 0.02,
+    "Black-Market Fence": 0.01,
+    "Body of Black-Market Fence": 0.0,
+    "Nameless Tunnel Digger": 0.0,
+    "Nameless Grave Robber": 0.0
+   },
+   "held": {
+    "Torchlight": 1.19,
+    "Black-Market Fence": 0.95,
+    "Grave Robber": 0.7,
+    "Master of Thieves": 0.54,
+    "Tunnel Digger": 0.18
+   }
+  }
+ },
+ "The Jackals of Anubis": {
+  "kind": "R",
+  "realm": "thoth",
+  "n": 655,
+  "win": 0.39541984732824426,
+  "hero": {
+   "ody": [
+    0.5689655172413793,
+    116
+   ],
+   "odin": [
+    0.49,
+    100
+   ],
+   "wukong": [
+    0.5087719298245614,
+    114
+   ],
+   "thoth": [
+    0.26461538461538464,
+    325
+   ]
+  },
+  "act": {
+   "1": [
+    0.26461538461538464,
+    325
+   ],
+   "2": [
+    0.5242424242424243,
+    330
+   ]
+  },
+  "turns": 8.517557251908396,
+  "lostWin": 7.447876447876448,
+  "long": 0.1083969465648855,
+  "ai": {
+   "mana": 0.799267846247712,
+   "army": 3.1328045556233475,
+   "playsPerTurn": 0.9155989424445801,
+   "holdback": 0.5200453857791225,
+   "atkShare": 0.30132872907439384,
+   "plays": {
+    "Desert Jackal": 3.73,
+    "Jackal Guard": 1.87,
+    "Guides of the Dead": 1.0,
+    "Wepwawet, Opener of Ways": 0.26,
+    "Jackal Packleader": 0.01,
+    "Spirit of Desert Jackal": 0.0
+   },
+   "offers": {
+    "Jackal Guard": 0.12,
+    "Spirit of Desert Jackal": 0.11,
+    "Desert Jackal": 0.06,
+    "Spirit of Jackal Guard": 0.05,
+    "Body of Desert Jackal": 0.03,
+    "Body of Jackal Guard": 0.01,
+    "Body of Jackal Packleader": 0.0,
+    "Wepwawet, Opener of Ways": 0.0,
+    "Nameless Body of Desert Jackal": 0.0
+   },
+   "held": {
+    "Jackal Guard": 1.54,
+    "Wepwawet, Opener of Ways": 1.08,
+    "Jackal Packleader": 0.63,
+    "Desert Jackal": 0.55
+   }
+  }
+ },
+ "Set, Lord of the Red Desert": {
+  "kind": "B",
+  "realm": "thoth",
+  "n": 364,
+  "win": 0.6730769230769231,
+  "hero": {
+   "ody": [
+    0.5921052631578947,
+    76
+   ],
+   "odin": [
+    0.603448275862069,
+    58
+   ],
+   "wukong": [
+    0.6086956521739131,
+    46
+   ],
+   "thoth": [
+    0.7445652173913043,
+    184
+   ]
+  },
+  "act": {
+   "1": [
+    0.7445652173913043,
+    184
+   ],
+   "2": [
+    0.6,
+    180
+   ]
+  },
+  "turns": 7.8791208791208796,
+  "lostWin": 4.910204081632653,
+  "long": 0.016483516483516484,
+  "ai": {
+   "mana": 0.19664938173115276,
+   "army": 2.2724371759074593,
+   "playsPerTurn": 1.0725967291583567,
+   "holdback": 0.4504573170731707,
+   "atkShare": 0.43926247288503256,
+   "plays": {
+    "Beast of Set": 3.6,
+    "Storm of the Desert": 2.04,
+    "The Dismemberment": 1.0,
+    "Sandstorm": 0.69,
+    "Set, Lord of the Red Desert": 0.05,
+    "Spirit of Beast of Set": 0.0
+   },
+   "offers": {
+    "Beast of Set": 0.34,
+    "Body of Beast of Set": 0.21,
+    "Storm of the Desert": 0.21,
+    "Spirit of Beast of Set": 0.16,
+    "Body of Storm of the Desert": 0.03,
+    "Nameless Beast of Set": 0.01,
+    "Nameless Body of Beast of Set": 0.01,
+    "Body of Nameless Beast of Set": 0.0
+   },
+   "held": {
+    "Sandstorm": 1.24,
+    "Storm of the Desert": 1.05,
+    "Set, Lord of the Red Desert": 0.56,
+    "Beast of Set": 0.24
+   }
+  }
+ },
+ "The Spider Cave": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 605,
+  "win": 0.7603305785123967,
+  "hero": {
+   "ody": [
+    0.7524752475247525,
+    101
+   ],
+   "odin": [
+    0.6666666666666666,
+    117
+   ],
+   "wukong": [
+    0.9096989966555183,
+    299
+   ],
+   "thoth": [
+    0.38636363636363635,
+    88
+   ]
+  },
+  "act": {
+   "1": [
+    0.9096989966555183,
+    299
+   ],
+   "2": [
+    0.6143790849673203,
+    306
+   ]
+  },
+  "turns": 5.656198347107438,
+  "lostWin": 3.258695652173913,
+  "long": 0.001652892561983471,
+  "ai": {
+   "mana": 0.2767317939609236,
+   "army": 1.9406749555950267,
+   "playsPerTurn": 1.263587921847247,
+   "holdback": 0.19864864864864865,
+   "atkShare": 0.5738669805768098,
+   "plays": {
+    "Cave Spiderling": 2.31,
+    "Silk-Spinner": 1.47,
+    "Cobweb": 1.0,
+    "Cocoon": 0.89,
+    "Web-Weaver": 0.2,
+    "Spider-Spirit Matron": 0.01
+   },
+   "offers": {
+    "Cave Spiderling": 0.54,
+    "Spirit of Cave Spiderling": 0.02,
+    "Body of Cave Spiderling": 0.02,
+    "Silk-Spinner": 0.02,
+    "Web-Weaver": 0.01,
+    "Nameless Body of Cave Spiderling": 0.0,
+    "Nameless Web-Weaver": 0.0
+   },
+   "held": {
+    "Spider-Spirit Matron": 0.9,
+    "Web-Weaver": 0.81,
+    "Cave Spiderling": 0.42,
+    "Silk-Spinner": 0.39,
+    "Cocoon": 0.27
+   }
+  }
+ },
+ "The Bull Demon King": {
+  "kind": "B",
+  "realm": "wukong",
+  "n": 375,
+  "win": 0.6053333333333333,
+  "hero": {
+   "ody": [
+    0.6756756756756757,
+    74
+   ],
+   "odin": [
+    0.6363636363636364,
+    66
+   ],
+   "wukong": [
+    0.6685714285714286,
+    175
+   ],
+   "thoth": [
+    0.3,
+    60
+   ]
+  },
+  "act": {
+   "1": [
+    0.6685714285714286,
+    175
+   ],
+   "2": [
+    0.55,
+    200
+   ]
+  },
+  "turns": 7.266666666666667,
+  "lostWin": 5.462555066079295,
+  "long": 0.037333333333333336,
+  "ai": {
+   "mana": 0.39123031077054066,
+   "army": 1.9484887186036612,
+   "playsPerTurn": 0.8842060451255853,
+   "holdback": 0.2460859092733842,
+   "atkShare": 0.3693143245078072,
+   "plays": {
+    "Buffalo Captain": 2.99,
+    "Bull Guard": 1.49,
+    "Fury of the Bull": 1.0,
+    "Horned Vanguard": 0.06,
+    "Spirit of Buffalo Captain": 0.0
+   },
+   "offers": {
+    "Buffalo Captain": 0.11,
+    "Body of Buffalo Captain": 0.01,
+    "Spirit of Buffalo Captain": 0.01,
+    "Nameless Buffalo Captain": 0.0,
+    "Bull Guard": 0.0,
+    "Spirit of Bull Guard": 0.0
+   },
+   "held": {
+    "Horned Vanguard": 1.6,
+    "Bull Guard": 1.58,
+    "The Bull Demon King": 0.57,
+    "Buffalo Captain": 0.56
+   }
+  }
+ },
+ "The Great Sphinx": {
+  "kind": "E",
+  "realm": "thoth",
+  "n": 343,
+  "win": 0.7551020408163265,
+  "hero": {
+   "ody": [
+    0.8852459016393442,
+    61
+   ],
+   "odin": [
+    0.8983050847457628,
+    59
+   ],
+   "wukong": [
+    0.9672131147540983,
+    61
+   ],
+   "thoth": [
+    0.5740740740740741,
+    162
+   ]
+  },
+  "act": {
+   "1": [
+    0.5740740740740741,
+    162
+   ],
+   "2": [
+    0.9171270718232044,
+    181
+   ]
+  },
+  "turns": 6.909620991253644,
+  "lostWin": 4.061776061776062,
+  "long": 0.0029154518950437317,
+  "ai": {
+   "mana": 0.5288888888888889,
+   "army": 2.9145679012345678,
+   "playsPerTurn": 0.8819753086419753,
+   "holdback": 0.10165369649805447,
+   "atkShare": 0.5134099616858238,
+   "plays": {
+    "Desert Sentinel": 3.62,
+    "Riddle of the Sphinx": 1.0,
+    "Sphinx Guardian": 0.57,
+    "Spirit of Desert Sentinel": 0.01,
+    "Spirit of Sphinx Guardian": 0.01
+   },
+   "offers": {
+    "Desert Sentinel": 0.36,
+    "Spirit of Desert Sentinel": 0.09,
+    "Body of Desert Sentinel": 0.06,
+    "Sphinx Guardian": 0.04,
+    "Body of Sphinx Guardian": 0.02,
+    "Spirit of Sphinx Guardian": 0.01,
+    "Nameless Desert Sentinel": 0.0
+   },
+   "held": {
+    "Sphinx Guardian": 2.37,
+    "Desert Sentinel": 1.03,
+    "The Great Sphinx": 0.57,
+    "Spirit of Desert Sentinel": 0.0
+   }
+  }
+ },
+ "Apophis, the Serpent of Chaos": {
+  "kind": "B",
+  "realm": "thoth",
+  "n": 337,
+  "win": 0.8219584569732937,
+  "hero": {
+   "ody": [
+    0.9302325581395349,
+    43
+   ],
+   "odin": [
+    0.75,
+    48
+   ],
+   "wukong": [
+    0.8732394366197183,
+    71
+   ],
+   "thoth": [
+    0.7942857142857143,
+    175
+   ]
+  },
+  "act": {
+   "1": [
+    0.7942857142857143,
+    175
+   ],
+   "2": [
+    0.8518518518518519,
+    162
+   ]
+  },
+  "turns": 13.204747774480712,
+  "lostWin": 4.84115523465704,
+  "long": 0.24629080118694363,
+  "ai": {
+   "mana": 0.96394640682095,
+   "army": 3.856516443361754,
+   "playsPerTurn": 0.9342265529841657,
+   "holdback": 0.648277523488316,
+   "atkShare": 0.11926176848499007,
+   "plays": {
+    "Spawn of Apophis": 6.63,
+    "Chaos Coil": 3.72,
+    "The Unmaking": 1.0,
+    "Apophis, the Serpent of Chaos": 0.03
+   },
+   "offers": {
+    "Spawn of Apophis": 1.67,
+    "Chaos Coil": 0.16,
+    "Body of Chaos Coil": 0.01,
+    "Nameless Chaos Coil": 0.0,
+    "Spirit of Apophis": 0.0
+   },
+   "held": {
+    "Spawn of Apophis": 1.87,
+    "Apophis, the Serpent of Chaos": 0.73,
+    "Chaos Coil": 0.54
+   }
+  }
+ },
+ "Muspelheim": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 628,
+  "win": 0.5621019108280255,
+  "hero": {
+   "ody": [
+    0.5742574257425742,
+    101
+   ],
+   "odin": [
+    0.6438356164383562,
+    292
+   ],
+   "wukong": [
+    0.7207207207207207,
+    111
+   ],
+   "thoth": [
+    0.21774193548387097,
+    124
+   ]
+  },
+  "act": {
+   "1": [
+    0.6438356164383562,
+    292
+   ],
+   "2": [
+    0.49107142857142855,
+    336
+   ]
+  },
+  "turns": 5.882165605095541,
+  "lostWin": 7.427762039660057,
+  "long": 0.004777070063694267,
+  "ai": {
+   "mana": 0.2936378466557912,
+   "army": 1.3804241435562805,
+   "playsPerTurn": 1.765089722675367,
+   "holdback": 0.12481293026040108,
+   "atkShare": 0.7776352911002822,
+   "plays": {
+    "Flame Raider": 1.58,
+    "Ember Sprite": 1.42,
+    "Stoke the Fires": 1.17,
+    "Scorched Earth": 1.0,
+    "Sparks of Muspelheim": 0.95,
+    "Muspel Giant": 0.93,
+    "Lava Hound": 0.8,
+    "Surtr, Lord of Muspelheim": 0.51,
+    "Molten Spear": 0.25
+   },
+   "offers": {
+    "Ember Sprite": 0.69,
+    "Flame Raider": 0.39,
+    "Lava Hound": 0.2,
+    "Spirit of Flame Raider": 0.01,
+    "Body of Ember Sprite": 0.01,
+    "Spirit of Muspel Giant": 0.01,
+    "Spirit of Surtr": 0.0,
+    "Spirit of Ember Sprite": 0.0,
+    "Body of Flame Raider": 0.0,
+    "Spirit of Lava Hound": 0.0,
+    "Body of Muspel Giant": 0.0
+   },
+   "held": {
+    "Stoke the Fires": 0.6,
+    "Lava Hound": 0.4,
+    "Ember Sprite": 0.37,
+    "Molten Spear": 0.37,
+    "Flame Raider": 0.36,
+    "Muspel Giant": 0.3,
+    "Surtr, Lord of Muspelheim": 0.14,
+    "Sparks of Muspelheim": 0.11
+   }
+  }
+ },
+ "The Norns": {
+  "kind": "E",
+  "realm": "odin",
+  "n": 357,
+  "win": 0.6722689075630253,
+  "hero": {
+   "ody": [
+    0.6031746031746031,
+    63
+   ],
+   "odin": [
+    0.793939393939394,
+    165
+   ],
+   "wukong": [
+    0.7,
+    70
+   ],
+   "thoth": [
+    0.3728813559322034,
+    59
+   ]
+  },
+  "act": {
+   "1": [
+    0.793939393939394,
+    165
+   ],
+   "2": [
+    0.5677083333333334,
+    192
+   ]
+  },
+  "turns": 7.120448179271708,
+  "lostWin": 6.1,
+  "long": 0.01680672268907563,
+  "ai": {
+   "mana": 0.6565934065934066,
+   "army": 3.505952380952381,
+   "playsPerTurn": 1.3466117216117217,
+   "holdback": 0.28335506301608,
+   "atkShare": 0.42122623205277454,
+   "plays": {
+    "Doomed Warrior": 2.22,
+    "Thread-Spinner": 2.14,
+    "Verdandi, Weaver of the Present": 1.2,
+    "The Well of Urd": 1.0,
+    "Urd, Keeper of the Past": 0.57,
+    "Doom Decree": 0.55,
+    "Skuld, Maiden of the Future": 0.54
+   },
+   "offers": {
+    "Thread-Spinner": 0.32,
+    "Doomed Warrior": 0.06,
+    "Skuld, Maiden of the Future": 0.05,
+    "Urd, Keeper of the Past": 0.02,
+    "Verdandi, Weaver of the Present": 0.02,
+    "Body of Thread-Spinner": 0.01,
+    "Spirit of Verdandi": 0.01,
+    "Nameless Thread-Spinner": 0.0,
+    "Spirit of Skuld": 0.0,
+    "Nameless Verdandi": 0.0,
+    "Body of Doomed Warrior": 0.0
+   },
+   "held": {
+    "Thread-Spinner": 1.18,
+    "Doomed Warrior": 0.74,
+    "Verdandi, Weaver of the Present": 0.21,
+    "Doom Decree": 0.19,
+    "Urd, Keeper of the Past": 0.15,
+    "Skuld, Maiden of the Future": 0.14
+   }
+  }
+ },
+ "The Dwarven Forge": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 642,
+  "win": 0.5,
+  "hero": {
+   "ody": [
+    0.616822429906542,
+    107
+   ],
+   "odin": [
+    0.43260188087774293,
+    319
+   ],
+   "wukong": [
+    0.7127659574468085,
+    94
+   ],
+   "thoth": [
+    0.4098360655737705,
+    122
+   ]
+  },
+  "act": {
+   "1": [
+    0.43260188087774293,
+    319
+   ],
+   "2": [
+    0.56656346749226,
+    323
+   ]
+  },
+  "turns": 5.165109034267913,
+  "lostWin": 7.598130841121495,
+  "long": 0.0,
+  "ai": {
+   "mana": 0.13997005988023953,
+   "army": 1.7732035928143712,
+   "playsPerTurn": 1.625748502994012,
+   "holdback": 0.07312186978297162,
+   "atkShare": 0.7414147343704138,
+   "plays": {
+    "Iron Golem": 1.72,
+    "The Forge-Fire": 1.0,
+    "Dwarven Helm": 0.76,
+    "Dwarf-Forged Shield": 0.75,
+    "Dwarf Miner": 0.53,
+    "Dwarf Smith": 0.43,
+    "Mj\u00f6lnir, the Short-Handled": 0.4,
+    "Fire-Keg": 0.35,
+    "Brokkr, the Master Smith": 0.3,
+    "Draupnir, Ring of Gold": 0.29,
+    "Dwarf Bomber": 0.23,
+    "Spirit of Dwarf Smith": 0.0,
+    "Spirit of Iron Golem": 0.0
+   },
+   "offers": {
+    "Iron Golem": 0.52,
+    "Dwarf Miner": 0.09,
+    "Spirit of Iron Golem": 0.03,
+    "Dwarf Bomber": 0.03,
+    "Dwarf Smith": 0.0,
+    "Spirit of Dwarf Smith": 0.0,
+    "Nameless Iron Golem": 0.0,
+    "Body of Iron Golem": 0.0,
+    "Spirit of Brokkr": 0.0
+   },
+   "held": {
+    "Dwarf Bomber": 0.52,
+    "Dwarf Smith": 0.4,
+    "Dwarf Miner": 0.34,
+    "Iron Golem": 0.2,
+    "Dwarven Helm": 0.16,
+    "Dwarf-Forged Shield": 0.15,
+    "Fire-Keg": 0.1,
+    "Draupnir, Ring of Gold": 0.09,
+    "Brokkr, the Master Smith": 0.09,
+    "Mj\u00f6lnir, the Short-Handled": 0.04
+   }
+  }
+ },
+ "Hrungnir, the Stone-Hearted": {
+  "kind": "B",
+  "realm": "odin",
+  "n": 353,
+  "win": 0.7025495750708215,
+  "hero": {
+   "ody": [
+    0.7321428571428571,
+    56
+   ],
+   "odin": [
+    0.8809523809523809,
+    168
+   ],
+   "wukong": [
+    0.5740740740740741,
+    54
+   ],
+   "thoth": [
+    0.37333333333333335,
+    75
+   ]
+  },
+  "act": {
+   "1": [
+    0.8809523809523809,
+    168
+   ],
+   "2": [
+    0.5405405405405406,
+    185
+   ]
+  },
+  "turns": 10.38243626062323,
+  "lostWin": 7.431451612903226,
+  "long": 0.031161473087818695,
+  "ai": {
+   "mana": 1.1301721534279674,
+   "army": 1.987617034128662,
+   "playsPerTurn": 0.8680157052250076,
+   "holdback": 0.32150190671751244,
+   "atkShare": 0.3818801753531417,
+   "plays": {
+    "Gravel-Giant": 2.33,
+    "Rock-Troll": 1.89,
+    "The Holmgang": 1.0,
+    "Whetstone": 0.87,
+    "Hrungnir, the Stone-Hearted": 0.81,
+    "Giant's Mead": 0.81,
+    "M\u00f6kkurk\u00e1lfi, the Clay Giant": 0.43
+   },
+   "offers": {
+    "Gravel-Giant": 0.66,
+    "Rock-Troll": 0.39,
+    "Hrungnir, the Stone-Hearted": 0.21,
+    "M\u00f6kkurk\u00e1lfi, the Clay Giant": 0.03,
+    "Body of Rock-Troll": 0.03,
+    "Body of Gravel-Giant": 0.01,
+    "Spirit of M\u00f6kkurk\u00e1lfi": 0.01,
+    "Body of Hrungnir": 0.01,
+    "Spirit of Rock-Troll": 0.0,
+    "Nameless Hrungnir": 0.0,
+    "Nameless Gravel-Giant": 0.0,
+    "Body of M\u00f6kkurk\u00e1lfi": 0.0
+   },
+   "held": {
+    "Rock-Troll": 2.39,
+    "M\u00f6kkurk\u00e1lfi, the Clay Giant": 0.48,
+    "Gravel-Giant": 0.36,
+    "Giant's Mead": 0.2,
+    "Hrungnir, the Stone-Hearted": 0.16,
+    "Whetstone": 0.11
+   }
+  }
+ },
+ "Red Boy": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 637,
+  "win": 0.8602825745682888,
+  "hero": {
+   "ody": [
+    0.8715596330275229,
+    109
+   ],
+   "odin": [
+    0.8461538461538461,
+    104
+   ],
+   "wukong": [
+    0.926605504587156,
+    327
+   ],
+   "thoth": [
+    0.6391752577319587,
+    97
+   ]
+  },
+  "act": {
+   "1": [
+    0.926605504587156,
+    327
+   ],
+   "2": [
+    0.7903225806451613,
+    310
+   ]
+  },
+  "turns": 5.4992150706436425,
+  "lostWin": 2.718978102189781,
+  "long": 0.015698587127158554,
+  "ai": {
+   "mana": 0.19070904645476772,
+   "army": 2.153684945860985,
+   "playsPerTurn": 1.262312259867272,
+   "holdback": 0.4061120543293718,
+   "atkShare": 0.3541882109617373,
+   "plays": {
+    "Fire-Wheel Imp": 1.65,
+    "Samadhi Guard": 1.3,
+    "Fire-Cloud Spearman": 1.29,
+    "True Samadhi Fire": 1.0,
+    "Fire-Cloud Blast": 0.3,
+    "Red Boy, the Holy Infant King": 0.14
+   },
+   "offers": {
+    "Fire-Wheel Imp": 0.51,
+    "Fire-Cloud Spearman": 0.06,
+    "Samadhi Guard": 0.04,
+    "Spirit of Fire-Cloud Spearman": 0.02,
+    "Spirit of Fire-Wheel Imp": 0.01,
+    "Body of Fire-Cloud Spearman": 0.01,
+    "Body of Fire-Wheel Imp": 0.01,
+    "Spirit of Red Boy": 0.0,
+    "Body of Samadhi Guard": 0.0
+   },
+   "held": {
+    "Samadhi Guard": 0.83,
+    "Fire-Wheel Imp": 0.81,
+    "Fire-Cloud Blast": 0.71,
+    "Red Boy, the Holy Infant King": 0.3,
+    "Fire-Cloud Spearman": 0.29,
+    "Weight of the Mountain": 0.02
+   }
+  }
+ },
+ "Erlang Shen, the Three-Eyed": {
+  "kind": "E",
+  "realm": "wukong",
+  "n": 351,
+  "win": 0.7464387464387464,
+  "hero": {
+   "ody": [
+    0.8059701492537313,
+    67
+   ],
+   "odin": [
+    0.8269230769230769,
+    52
+   ],
+   "wukong": [
+    0.7231638418079096,
+    177
+   ],
+   "thoth": [
+    0.6727272727272727,
+    55
+   ]
+  },
+  "act": {
+   "1": [
+    0.7231638418079096,
+    177
+   ],
+   "2": [
+    0.7701149425287356,
+    174
+   ]
+  },
+  "turns": 6.128205128205129,
+  "lostWin": 4.133587786259542,
+  "long": 0.002849002849002849,
+  "ai": {
+   "mana": 0.3602001111728738,
+   "army": 2.0300166759310727,
+   "playsPerTurn": 0.9171762090050027,
+   "holdback": 0.18475383800952885,
+   "atkShare": 0.4487072560467056,
+   "plays": {
+    "The Howling Celestial Hound": 2.11,
+    "Plum Mountain Brother": 1.51,
+    "The Third Eye": 1.0,
+    "Erlang Shen, the Illustrious Sage": 0.05,
+    "Three-Pointed Blade": 0.03
+   },
+   "offers": {
+    "Plum Mountain Brother": 0.11,
+    "Spirit of The Howling Celestial Hound": 0.03,
+    "Erlang Shen, the Illustrious Sage": 0.01,
+    "The Howling Celestial Hound": 0.0,
+    "Spirit of Nameless The Howling Celestial Hound": 0.0,
+    "Body of The Howling Celestial Hound": 0.0,
+    "Spirit of Plum Mountain Brother": 0.0,
+    "Body of Plum Mountain Brother": 0.0,
+    "Nameless Plum Mountain Brother": 0.0
+   },
+   "held": {
+    "Three-Pointed Blade": 1.51,
+    "Plum Mountain Brother": 1.44,
+    "Erlang Shen, the Illustrious Sage": 0.89,
+    "The Howling Celestial Hound": 0.41,
+    "Weight of the Mountain": 0.0
+   }
+  }
+ },
+ "The Buddha's Palm": {
+  "kind": "B",
+  "realm": "wukong",
+  "n": 371,
+  "win": 0.7628032345013477,
+  "hero": {
+   "ody": [
+    0.8363636363636363,
+    55
+   ],
+   "odin": [
+    0.7164179104477612,
+    67
+   ],
+   "wukong": [
+    0.8238341968911918,
+    193
+   ],
+   "thoth": [
+    0.5357142857142857,
+    56
+   ]
+  },
+  "act": {
+   "1": [
+    0.8238341968911918,
+    193
+   ],
+   "2": [
+    0.6966292134831461,
+    178
+   ]
+  },
+  "turns": 7.784366576819407,
+  "lostWin": 4.636042402826855,
+  "long": 0.005390835579514825,
+  "ai": {
+   "mana": 0.6543357199681782,
+   "army": 3.4029435163086714,
+   "playsPerTurn": 0.8977724741447892,
+   "holdback": 0.3765873015873016,
+   "atkShare": 0.3561967833491012,
+   "plays": {
+    "Finger of the Mountain": 3.02,
+    "Stone Disciple": 1.98,
+    "The Five-Finger Mountain": 1.0,
+    "Mountain Warden": 0.06,
+    "The Buddha's Palm": 0.02
+   },
+   "offers": {
+    "Stone Disciple": 0.14,
+    "Finger of the Mountain": 0.07,
+    "Spirit of Finger of the Mountain": 0.02,
+    "Body of Finger of the Mountain": 0.02,
+    "Body of Stone Disciple": 0.01,
+    "Nameless Finger of the Mountain": 0.0,
+    "Nameless Body of Finger of the Mountain": 0.0,
+    "Nameless Stone Disciple": 0.0,
+    "Spirit of Mountain Warden": 0.0,
+    "Mountain Warden": 0.0
+   },
+   "held": {
+    "Stone Disciple": 1.35,
+    "Mountain Warden": 1.09,
+    "Finger of the Mountain": 0.8,
+    "The Buddha's Palm": 0.24,
+    "Weight of the Mountain": 0.0
+   }
+  }
+ },
+ "Hel's Legion": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 608,
+  "win": 0.6875,
+  "hero": {
+   "ody": [
+    0.6972477064220184,
+    109
+   ],
+   "odin": [
+    0.67003367003367,
+    297
+   ],
+   "wukong": [
+    0.8775510204081632,
+    98
+   ],
+   "thoth": [
+    0.5480769230769231,
+    104
+   ]
+  },
+  "act": {
+   "1": [
+    0.67003367003367,
+    297
+   ],
+   "2": [
+    0.7041800643086816,
+    311
+   ]
+  },
+  "turns": 6.4375,
+  "lostWin": 5.492822966507177,
+  "long": 0.004934210526315789,
+  "ai": {
+   "mana": 0.41659097789887983,
+   "army": 2.9818346957311537,
+   "playsPerTurn": 1.4877384196185286,
+   "holdback": 0.23431681466628473,
+   "atkShare": 0.5240196910541504,
+   "plays": {
+    "Barrow-Wight": 3.06,
+    "Draugr": 1.63,
+    "Garm, Hound of Hel": 1.07,
+    "Naglfar, Ship of the Dead": 1.0,
+    "Grasp of the Grave": 0.54,
+    "Hel, Queen of the Dead": 0.43,
+    "Nidhogg, the Corpse-Gnawer": 0.35,
+    "Spirit of Garm": 0.0
+   },
+   "offers": {
+    "Barrow-Wight": 0.88,
+    "Draugr": 0.71,
+    "Hel, Queen of the Dead": 0.01,
+    "Spirit of Nidhogg": 0.01,
+    "Nidhogg, the Corpse-Gnawer": 0.01,
+    "Spirit of Hel": 0.0,
+    "Spirit of Garm": 0.0,
+    "Ulf, the Berserk King": 0.0,
+    "Spirit of Draugr": 0.0,
+    "Thrall": 0.0,
+    "Garm, Hound of Hel": 0.0,
+    "Nameless Barrow-Wight": 0.0
+   },
+   "held": {
+    "Draugr": 0.83,
+    "Grasp of the Grave": 0.64,
+    "Barrow-Wight": 0.41,
+    "Nidhogg, the Corpse-Gnawer": 0.21,
+    "Garm, Hound of Hel": 0.2,
+    "Hel, Queen of the Dead": 0.16,
+    "Spirit of Garm": 0.0
+   }
+  }
+ },
+ "Loki's Court": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 669,
+  "win": 0.336322869955157,
+  "hero": {
+   "ody": [
+    0.3269230769230769,
+    104
+   ],
+   "odin": [
+    0.2915451895043732,
+    343
+   ],
+   "wukong": [
+    0.5428571428571428,
+    105
+   ],
+   "thoth": [
+    0.2905982905982906,
+    117
+   ]
+  },
+  "act": {
+   "1": [
+    0.2915451895043732,
+    343
+   ],
+   "2": [
+    0.3834355828220859,
+    326
+   ]
+  },
+  "turns": 6.727952167414051,
+  "lostWin": 6.773333333333333,
+  "long": 0.014947683109118086,
+  "ai": {
+   "mana": 1.2428198433420365,
+   "army": 2.5989556135770235,
+   "playsPerTurn": 1.7524804177545692,
+   "holdback": 0.13201785294808552,
+   "atkShare": 0.6323115860517435,
+   "plays": {
+    "Sly Imp": 1.4,
+    "Skin-Changer": 1.25,
+    "Loki's Trick": 1.16,
+    "Loki's Wager": 1.12,
+    "Loki's Toll": 1.0,
+    "Loki, the Shapeshifter": 0.93,
+    "Loki's Raven": 0.63,
+    "Wind of Mischief": 0.6,
+    "Loki's Mischief": 0.39,
+    "Barbed Words": 0.35,
+    "Swan-Maiden": 0.05,
+    "Valkyrie": 0.05,
+    "Housecarl": 0.03,
+    "Sigurd the Dragon-Slayer": 0.03,
+    "Ritual Knife": 0.03,
+    "Muninn, Raven of Memory": 0.02,
+    "The Volva": 0.02,
+    "Eir the Healer": 0.02,
+    "Hrafnagud, the Raven-God": 0.02,
+    "Hall-Guard of Valhalla": 0.02,
+    "Fylgja, Guardian Spirit": 0.02,
+    "Lotus-Born Champion": 0.01,
+    "Eurylochus, Raid Captain": 0.01,
+    "Chariot of the Sun": 0.01,
+    "Rune of Eir": 0.01,
+    "Freyja, Lady of the Slain": 0.01,
+    "Ibis of Thoth": 0.01,
+    "Heaven-Breaker": 0.01,
+    "Hair Volley": 0.01,
+    "Transformation": 0.01,
+    "Blood-Drinker": 0.01,
+    "Gunnar, Hall-Warden": 0.01,
+    "Scarab Amulet": 0.01,
+    "Full Circle": 0.01,
+    "The Fallen Jarl": 0.01,
+    "Somersault Strike": 0.01,
+    "Mummy of the Old Kingdom": 0.01,
+    "Weret-Hekau, Great of Magic": 0.01,
+    "Nothingness Monk": 0.01,
+    "The Hanged God": 0.01,
+    "Baldr the Beautiful": 0.01,
+    "Marshal the Dead": 0.01,
+    "Egil the Mad": 0.01,
+    "Thrall": 0.01,
+    "Valkyrie Outrider": 0.01,
+    "Seshat, Mistress of Books": 0.01,
+    "Feint": 0.01,
+    "Whirlwind Vanguard": 0.01,
+    "Camp Follower": 0.01,
+    "Isa, Rune of Ice": 0.01,
+    "Palette of Narmer": 0.01,
+    "Tutor of Scribes": 0.01,
+    "House of Gold": 0.01,
+    "Lapis Amulet": 0.01,
+    "Khonsu, the Moon-Traveler": 0.01,
+    "Hall of the Slain": 0.01,
+    "Berserkergang": 0.01,
+    "Volund the Smith": 0.01,
+    "Brynhild, the Shield-Maiden": 0.01,
+    "Hanged Man's Offering": 0.01,
+    "Watcher at the Gate": 0.01,
+    "Sage of Hermopolis": 0.01,
+    "Temple Scribe": 0.01,
+    "Fire-Eyed Gaze": 0.01,
+    "Myriad Staffs": 0.01,
+    "Ithacan Spearman": 0.01,
+    "Sphinx of Thebes": 0.01,
+    "Charge of the Amazons": 0.01,
+    "Aspis Wall": 0.01,
+    "Requiem": 0.01,
+    "Uruz, Rune of Strength": 0.01,
+    "Counter-Strike": 0.01,
+    "Banner of the Argives": 0.01,
+    "Apprentice Scribe": 0.01,
+    "Scribe's Copy": 0.01,
+    "Flurry of Blows": 0.01,
+    "Tiwaz, Rune of Victory": 0.01,
+    "Weigher of Souls": 0.01,
+    "Words of Heka": 0.01,
+    "Mead-Hall Fury": 0.01,
+    "Thor, the Thunderer": 0.01,
+    "Feast of Heroes": 0.01,
+    "Keeper of Sacred Texts": 0.0,
+    "Amulet-Maker": 0.0,
+    "Roll of Names": 0.0,
+    "Scattering of the Pieces": 0.0,
+    "Parting of Souls": 0.0,
+    "Cicone Corsair": 0.0,
+    "Spear of Ares": 0.0,
+    "Thessalian Rider": 0.0,
+    "Myrmidon Shield-Bearer": 0.0,
+    "Mead of Kvasir": 0.0,
+    "Hirdman": 0.0,
+    "Berserker of Ares": 0.0,
+    "Ossuary of Heroes": 0.0,
+    "Minotaur of Crete": 0.0,
+    "Spirit Keeper": 0.0,
+    "Sack of Ismarus": 0.0,
+    "Hair Storm": 0.0,
+    "Reunion in the Field of Reeds": 0.0,
+    "Hair-Born Legion": 0.0,
+    "Staff-Bearer": 0.0,
+    "Bear-Shirt Berserker": 0.0,
+    "Living Papyrus": 0.0,
+    "Blood-Drunk Berserker": 0.0,
+    "Rout the Heavenly Host": 0.0,
+    "Sleipnir": 0.0,
+    "Rune-Scribe": 0.0,
+    "Recorded History": 0.0,
+    "Damnatio": 0.0,
+    "Djed Pillar": 0.0,
+    "Staff Spin": 0.0,
+    "Nike": 0.0,
+    "Bastion of Sparta": 0.0,
+    "Ithacan Raider": 0.0,
+    "Sailor of the Fleet": 0.0,
+    "Testudo": 0.0,
+    "Spoils of War": 0.0,
+    "Rampart of Troy": 0.0,
+    "Close Ranks": 0.0,
+    "Hecatomb": 0.0,
+    "Shield-Push": 0.0,
+    "Delphic Augur": 0.0,
+    "Host of Valhalla": 0.0,
+    "Bragi, God of Poetry": 0.0,
+    "Temple Plunder": 0.0,
+    "Eagle of Zeus": 0.0,
+    "Harbor Harrier": 0.0,
+    "Cassandra": 0.0,
+    "Fjord Raider": 0.0,
+    "Argive Peltast": 0.0,
+    "A Thousand Hairs": 0.0,
+    "Mirror Hair": 0.0,
+    "Orchard Raid": 0.0,
+    "Mountain-Felling Gale": 0.0,
+    "Sha Wujing, the Sand Monk": 0.0,
+    "Mirror Monkey": 0.0,
+    "Burn the Ledger": 0.0,
+    "Hades, Lord of the Dead": 0.0,
+    "Spirit of Sly Imp": 0.0,
+    "Acrobat Monkey": 0.0,
+    "Priest of Thoth": 0.0,
+    "Obelisk of Words": 0.0,
+    "Ulf, the Berserk King": 0.0,
+    "Last Stand of the Doomed": 0.0,
+    "Standard-Bearer": 0.0,
+    "Hel's Embrace": 0.0,
+    "Cloud Rider": 0.0,
+    "Heaven-Splitting Blow": 0.0,
+    "Gate of the Duat": 0.0,
+    "Ma'at's Ledger": 0.0,
+    "The Unspoken Name": 0.0,
+    "Avatar of the Great Sage": 0.0,
+    "Starkad the Oathbreaker": 0.0,
+    "Amulet of the Two Feathers": 0.0,
+    "Mountain Monkey": 0.0,
+    "Herald of the Allfather": 0.0,
+    "Baboon of the Dawn": 0.0,
+    "Spirit of Skin-Changer": 0.0,
+    "Eye of Horus": 0.0,
+    "Gift of the Nile": 0.0,
+    "Phalanx Drill": 0.0,
+    "Cerberus": 0.0,
+    "Army Surgeon": 0.0,
+    "Faithful Argus": 0.0,
+    "Idunn's Apples": 0.0,
+    "Staff of Ten Thousand Jin": 0.0,
+    "Windborne Monkey": 0.0,
+    "Argive Sentinel": 0.0,
+    "Sacred Ox": 0.0,
+    "Gates of Valhalla": 0.0,
+    "Rallying Cry": 0.0,
+    "Last Stand at Thermopylae": 0.0,
+    "Hoplite Captain": 0.0,
+    "Heart Scarab": 0.0,
+    "Juggler Monkey": 0.0,
+    "Great Wall Monkey": 0.0,
+    "Altar of Zeus": 0.0,
+    "Trojan Sapper": 0.0,
+    "Funeral Games": 0.0,
+    "Phalanx Doctrine": 0.0,
+    "Spirit of Loki": 0.0,
+    "Embalmer": 0.0,
+    "Ushabti Figure": 0.0,
+    "Body of Sly Imp": 0.0,
+    "Quick Dodge": 0.0,
+    "Shield of Achilles": 0.0,
+    "Fehu, Rune of Wealth": 0.0,
+    "Skaldic Bard": 0.0,
+    "Ledger of Deeds": 0.0,
+    "Shen Ring": 0.0,
+    "Feather of Ma'at": 0.0,
+    "Spirit of Loki's Raven": 0.0,
+    "Spirit of Khonsu": 0.0,
+    "Akh, the Glorified": 0.0,
+    "Spirit of Keeper of Sacred Texts": 0.0,
+    "Dancing Away": 0.0,
+    "Gebo, Rune of the Gift": 0.0,
+    "Thegn of the Hall": 0.0,
+    "Blood Rite": 0.0,
+    "Bl\u00f3t Bowl": 0.0,
+    "Cartouche Ring": 0.0,
+    "Soul-Collector": 0.0,
+    "Immortal Peach Tree": 0.0,
+    "Naudiz, Rune of Need": 0.0,
+    "Tyr, the One-Handed": 0.0,
+    "Hamramr the Shape-Shifter": 0.0,
+    "Thanatos": 0.0,
+    "Words of Binding": 0.0,
+    "Zhu Bajie, the Pig": 0.0,
+    "Pluck a Hair": 0.0,
+    "Shapeshifter Ape": 0.0,
+    "Peach Keeper": 0.0,
+    "Iron Rod": 0.0,
+    "Staff Smash": 0.0,
+    "Spare Hair": 0.0,
+    "Reed Pen": 0.0,
+    "Ankh of Life": 0.0,
+    "Skull-Cleaver": 0.0,
+    "Giant-Slayer": 0.0,
+    "Kenaz, Rune of the Torch": 0.0,
+    "B\u00f6dvar Bjarki, the Bear-Spirit": 0.0,
+    "Raidho, Rune of the Ride": 0.0
+   },
+   "offers": {
+    "Skin-Changer": 0.62,
+    "Sly Imp": 0.58,
+    "Loki's Raven": 0.22,
+    "Loki, the Shapeshifter": 0.02,
+    "Spirit of Sly Imp": 0.01,
+    "Ibis of Thoth": 0.01,
+    "Sigurd the Dragon-Slayer": 0.01,
+    "Spirit of Loki": 0.01,
+    "Swan-Maiden": 0.01,
+    "Spirit of Loki's Raven": 0.0,
+    "Baldr the Beautiful": 0.0,
+    "Valkyrie": 0.0,
+    "Eir the Healer": 0.0,
+    "Hirdman": 0.0,
+    "Monkey Sentry": 0.0,
+    "Sphinx of Thebes": 0.0,
+    "Athena's Owl": 0.0,
+    "Berserker of Ares": 0.0,
+    "Army Surgeon": 0.0,
+    "Housecarl": 0.0,
+    "Cicone Corsair": 0.0,
+    "Spirit Keeper": 0.0,
+    "Mirror Monkey": 0.0,
+    "Nothingness Monk": 0.0,
+    "Mummy of the Old Kingdom": 0.0,
+    "Bear-Shirt Berserker": 0.0,
+    "Thor, the Thunderer": 0.0,
+    "Blood-Drunk Berserker": 0.0,
+    "Fjord Raider": 0.0,
+    "Chameleon Monkey": 0.0,
+    "Whirlwind Vanguard": 0.0,
+    "Einherjar": 0.0,
+    "Hall-Guard of Valhalla": 0.0,
+    "Ulf, the Berserk King": 0.0,
+    "Freyja, Lady of the Slain": 0.0,
+    "Herald of the Allfather": 0.0,
+    "Gunnar, Hall-Warden": 0.0,
+    "Body of Loki's Raven": 0.0,
+    "Lotus-Born Champion": 0.0,
+    "Hair-Born Legion": 0.0,
+    "Staff-Bearer": 0.0,
+    "Mountain Monkey": 0.0,
+    "Spirit of Skin-Changer": 0.0,
+    "Priest of Thoth": 0.0,
+    "Heaven-Breaker": 0.0,
+    "Weret-Hekau, Great of Magic": 0.0,
+    "Soul-Collector": 0.0,
+    "Blood-Drinker": 0.0
+   },
+   "held": {
+    "Barbed Words": 0.89,
+    "Loki, the Shapeshifter": 0.47,
+    "Loki's Trick": 0.43,
+    "Loki's Mischief": 0.33,
+    "Loki's Wager": 0.32,
+    "Skin-Changer": 0.19,
+    "Blood Oath": 0.07,
+    "Sly Imp": 0.06,
+    "Loki's Raven": 0.02,
+    "Sunder the Soul": 0.02,
+    "Gungnir's Throw": 0.02,
+    "Spare Hair": 0.02,
+    "Seidr Hex": 0.01,
+    "Slain-Strike": 0.01,
+    "Spirit of Sly Imp": 0.01,
+    "Aegis Blessing": 0.01,
+    "Spear Cast": 0.01,
+    "Peach of Immortality": 0.01,
+    "Spirit of Loki": 0.01,
+    "Embalmer": 0.0,
+    "Hrafnagud, the Raven-God": 0.0,
+    "Fury of Ares": 0.0,
+    "Ritual Knife": 0.0,
+    "Ibis of Thoth": 0.0,
+    "Recorded History": 0.0,
+    "Loki's Snare": 0.0,
+    "Spirit of Keeper of Sacred Texts": 0.0,
+    "Gift of the Nile": 0.0,
+    "Seshat, Mistress of Books": 0.0,
+    "Spirit of Loki's Raven": 0.0,
+    "Testudo": 0.0,
+    "Harbor Harrier": 0.0,
+    "Temple Plunder": 0.0,
+    "Hel's Embrace": 0.0,
+    "Wine-Dark Gale": 0.0,
+    "War Howl": 0.0,
+    "Roll of Names": 0.0,
+    "Akh, the Glorified": 0.0,
+    "Cerberus": 0.0,
+    "Berserker of Ares": 0.0,
+    "Hall-Guard of Valhalla": 0.0,
+    "Lotus-Born Champion": 0.0,
+    "Valkyrie": 0.0,
+    "Counter-Strike": 0.0,
+    "Tutor of Scribes": 0.0,
+    "Host of Valhalla": 0.0,
+    "Camp Follower": 0.0,
+    "Hermes' Messenger": 0.0,
+    "Egil the Mad": 0.0,
+    "Sigurd the Dragon-Slayer": 0.0,
+    "Gunnar, Hall-Warden": 0.0,
+    "Transformation": 0.0,
+    "Berserkergang": 0.0,
+    "Keeper of Sacred Texts": 0.0,
+    "Bastion of Sparta": 0.0,
+    "Mead of Kvasir": 0.0,
+    "Swan-Maiden": 0.0,
+    "Housecarl": 0.0,
+    "Thanatos": 0.0,
+    "Wind of Mischief": 0.0,
+    "Parting of Souls": 0.0,
+    "Muninn, Raven of Memory": 0.0,
+    "Sleipnir": 0.0,
+    "Hair Volley": 0.0,
+    "Fylgja, Guardian Spirit": 0.0,
+    "Eir the Healer": 0.0,
+    "Spirit of Mummy of the Old Kingdom": 0.0,
+    "Staff Smash": 0.0,
+    "Fire-Eyed Gaze": 0.0,
+    "Ithacan Spearman": 0.0,
+    "Trojan Sapper": 0.0,
+    "Chariot of the Sun": 0.0,
+    "Palette of Narmer": 0.0,
+    "Whirlwind Vanguard": 0.0,
+    "Weigher of Souls": 0.0,
+    "Spirit of Khonsu": 0.0,
+    "Khonsu, the Moon-Traveler": 0.0,
+    "Weight of the Mountain": 0.0,
+    "Valkyrie Outrider": 0.0,
+    "Mummy of the Old Kingdom": 0.0,
+    "Sage of Hermopolis": 0.0,
+    "Skull-Cleaver": 0.0
+   }
+  }
+ },
+ "Polyphemus": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 598,
+  "win": 0.7090301003344481,
+  "hero": {
+   "ody": [
+    0.7851851851851852,
+    270
+   ],
+   "odin": [
+    0.6608695652173913,
+    115
+   ],
+   "wukong": [
+    0.8080808080808081,
+    99
+   ],
+   "thoth": [
+    0.49122807017543857,
+    114
+   ]
+  },
+  "act": {
+   "1": [
+    0.7851851851851852,
+    270
+   ],
+   "2": [
+    0.6463414634146342,
+    328
+   ]
+  },
+  "turns": 5.70066889632107,
+  "lostWin": 5.839622641509434,
+  "long": 0.0016722408026755853,
+  "ai": {
+   "mana": 0.20007119971520113,
+   "army": 1.8707725169099323,
+   "playsPerTurn": 1.6397294410822356,
+   "holdback": 0.15302013422818792,
+   "atkShare": 0.6379720993535216,
+   "plays": {
+    "Flock Sheep": 1.46,
+    "Cave Mouth": 1.0,
+    "Cheese Racks": 0.94,
+    "Great Olive Club": 0.87,
+    "Cyclops Scout": 0.83,
+    "Cyclops Brute": 0.8,
+    "Polyphemus": 0.61,
+    "Boulder Hurl": 0.53,
+    "Cave Dweller": 0.45,
+    "Cyclops Elder": 0.21
+   },
+   "offers": {
+    "Flock Sheep": 0.59,
+    "Cyclops Scout": 0.21,
+    "Cyclops Brute": 0.18,
+    "Cyclops Elder": 0.11,
+    "Cave Dweller": 0.11,
+    "Polyphemus": 0.03,
+    "Spirit of Cyclops Brute": 0.02,
+    "Body of Flock Sheep": 0.01,
+    "Spirit of Cyclops Scout": 0.01,
+    "Spirit of Cave Dweller": 0.0,
+    "Spirit of Polyphemus": 0.0,
+    "Nameless Cyclops Elder": 0.0,
+    "Body of Cyclops Brute": 0.0,
+    "Body of Cyclops Scout": 0.0,
+    "Spirit of Flock Sheep": 0.0
+   },
+   "held": {
+    "Flock Sheep": 0.54,
+    "Polyphemus": 0.48,
+    "Boulder Hurl": 0.43,
+    "Cyclops Brute": 0.22,
+    "Cyclops Elder": 0.21,
+    "Great Olive Club": 0.17,
+    "Cyclops Scout": 0.12,
+    "Cave Dweller": 0.12,
+    "Cheese Racks": 0.06
+   }
+  }
+ },
+ "The Shades of Hades": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 556,
+  "win": 0.6636690647482014,
+  "hero": {
+   "ody": [
+    0.6827586206896552,
+    290
+   ],
+   "odin": [
+    0.6705882352941176,
+    85
+   ],
+   "wukong": [
+    0.7865168539325843,
+    89
+   ],
+   "thoth": [
+    0.4782608695652174,
+    92
+   ]
+  },
+  "act": {
+   "1": [
+    0.6827586206896552,
+    290
+   ],
+   "2": [
+    0.6428571428571429,
+    266
+   ]
+  },
+  "turns": 9.082733812949641,
+  "lostWin": 3.983739837398374,
+  "long": 0.08453237410071943,
+  "ai": {
+   "mana": 0.5258582255907267,
+   "army": 3.149576460098083,
+   "playsPerTurn": 0.9259919750334373,
+   "holdback": 0.3933547695605573,
+   "atkShare": 0.297804208600183,
+   "plays": {
+    "Erebus Warden": 2.43,
+    "Restless Shade": 1.43,
+    "Mourning Shade": 1.43,
+    "The Hungry Dead": 1.0,
+    "Pit of the Dead": 0.51,
+    "Libation of Blood": 0.36,
+    "Tiresias, the Seer": 0.31,
+    "Spirit of Restless Shade": 0.0
+   },
+   "offers": {
+    "Restless Shade": 0.54,
+    "Erebus Warden": 0.08,
+    "Mourning Shade": 0.08,
+    "Spirit of Erebus Warden": 0.03,
+    "Spirit of Mourning Shade": 0.02,
+    "Tiresias, the Seer": 0.01,
+    "Spirit of Restless Shade": 0.01,
+    "Spirit of Tiresias": 0.01,
+    "Body of Erebus Warden": 0.0,
+    "Nameless Mourning Shade": 0.0,
+    "Body of Mourning Shade": 0.0,
+    "Nameless Erebus Warden": 0.0,
+    "Nameless Restless Shade": 0.0
+   },
+   "held": {
+    "Restless Shade": 1.77,
+    "Mourning Shade": 1.51,
+    "Erebus Warden": 0.6,
+    "Tiresias, the Seer": 0.33,
+    "Libation of Blood": 0.32,
+    "Pit of the Dead": 0.22
+   }
+  }
+ },
+ "The Cicones": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 578,
+  "win": 0.6557093425605537,
+  "hero": {
+   "ody": [
+    0.7706093189964157,
+    279
+   ],
+   "odin": [
+    0.6491228070175439,
+    114
+   ],
+   "wukong": [
+    0.6736842105263158,
+    95
+   ],
+   "thoth": [
+    0.28888888888888886,
+    90
+   ]
+  },
+  "act": {
+   "1": [
+    0.7706093189964157,
+    279
+   ],
+   "2": [
+    0.5484949832775919,
+    299
+   ]
+  },
+  "turns": 5.1280276816609,
+  "lostWin": 6.005277044854881,
+  "long": 0.0034602076124567475,
+  "ai": {
+   "mana": 0.07256711409395973,
+   "army": 1.6115771812080537,
+   "playsPerTurn": 1.4345637583892616,
+   "holdback": 0.2748447204968944,
+   "atkShare": 0.5857580398162328,
+   "plays": {
+    "Cicone Pillager": 1.02,
+    "Hit and Run": 1.0,
+    "Cicone Skirmisher": 0.97,
+    "Cicone Slinger": 0.82,
+    "Cicone Raider": 0.81,
+    "Burn the Granaries": 0.47,
+    "Ismarus Chieftain": 0.34,
+    "War Drums": 0.3,
+    "Javelin Volley": 0.19
+   },
+   "offers": {
+    "Cicone Raider": 0.77,
+    "Cicone Slinger": 0.04,
+    "Spirit of Cicone Pillager": 0.02,
+    "Spirit of Cicone Skirmisher": 0.01,
+    "Spirit of Cicone Slinger": 0.01,
+    "Nameless Cicone Pillager": 0.0,
+    "Body of Nameless Cicone Slinger": 0.0,
+    "Spirit of Cicone Raider": 0.0,
+    "Body of Cicone Slinger": 0.0,
+    "Nameless Cicone Skirmisher": 0.0,
+    "Body of Cicone Pillager": 0.0
+   },
+   "held": {
+    "Cicone Raider": 0.86,
+    "Burn the Granaries": 0.55,
+    "Javelin Volley": 0.3,
+    "Cicone Slinger": 0.29,
+    "War Drums": 0.25,
+    "Ismarus Chieftain": 0.23,
+    "Cicone Skirmisher": 0.13,
+    "Cicone Pillager": 0.03
+   }
+  }
+ },
+ "Cattle of the Sun": {
+  "kind": "E",
+  "realm": "ody",
+  "n": 341,
+  "win": 0.6832844574780058,
+  "hero": {
+   "ody": [
+    0.7784431137724551,
+    167
+   ],
+   "odin": [
+    0.6779661016949152,
+    59
+   ],
+   "wukong": [
+    0.6363636363636364,
+    55
+   ],
+   "thoth": [
+    0.4666666666666667,
+    60
+   ]
+  },
+  "act": {
+   "1": [
+    0.7784431137724551,
+    167
+   ],
+   "2": [
+    0.5919540229885057,
+    174
+   ]
+  },
+  "turns": 7.829912023460411,
+  "lostWin": 4.1888412017167385,
+  "long": 0.026392961876832845,
+  "ai": {
+   "mana": 0.4782982380747744,
+   "army": 2.787709497206704,
+   "playsPerTurn": 1.1001289213579717,
+   "holdback": 0.2304204451772465,
+   "atkShare": 0.47945891783567135,
+   "plays": {
+    "Sacred Cow": 2.6,
+    "Phaethusa, the Radiant": 1.81,
+    "Lampetia, the Shining": 1.16,
+    "The Sun God's Tally": 1.0,
+    "Helios, the Sun": 0.36,
+    "Bull of Helios": 0.34,
+    "Sun-Scorch": 0.23
+   },
+   "offers": {
+    "Sacred Cow": 1.02,
+    "Phaethusa, the Radiant": 0.13,
+    "Bull of Helios": 0.09,
+    "Body of Lampetia": 0.04,
+    "Body of Phaethusa": 0.04,
+    "Spirit of Phaethusa": 0.03,
+    "Spirit of Lampetia": 0.02,
+    "Lampetia, the Shining": 0.01,
+    "Nameless Sacred Cow": 0.0,
+    "Nameless Phaethusa": 0.0,
+    "Spirit of Helios": 0.0,
+    "Nameless Lampetia": 0.0
+   },
+   "held": {
+    "Sun-Scorch": 0.92,
+    "Bull of Helios": 0.73,
+    "Sacred Cow": 0.68,
+    "Helios, the Sun": 0.31,
+    "Lampetia, the Shining": 0.14,
+    "Phaethusa, the Radiant": 0.09
+   }
+  }
+ },
+ "Charybdis": {
+  "kind": "B",
+  "realm": "ody",
+  "n": 363,
+  "win": 0.6804407713498623,
+  "hero": {
+   "ody": [
+    0.8953488372093024,
+    172
+   ],
+   "odin": [
+    0.4166666666666667,
+    72
+   ],
+   "wukong": [
+    0.8703703703703703,
+    54
+   ],
+   "thoth": [
+    0.24615384615384617,
+    65
+   ]
+  },
+  "act": {
+   "1": [
+    0.8953488372093024,
+    172
+   ],
+   "2": [
+    0.4869109947643979,
+    191
+   ]
+  },
+  "turns": 9.333333333333334,
+  "lostWin": 5.82995951417004,
+  "long": 0.01928374655647383,
+  "ai": {
+   "mana": 0.060535891498511414,
+   "army": 1.6000661594442607,
+   "playsPerTurn": 1.2120410188554416,
+   "holdback": 0.1541184041184041,
+   "atkShare": 0.6112359550561798,
+   "plays": {
+    "Whirlpool Spawn": 3.4,
+    "Maelstrom Eel": 2.48,
+    "Drowned Sailor": 1.4,
+    "The Whirlpool": 1.0,
+    "Leviathan of the Deep": 0.6,
+    "Undertow": 0.53,
+    "Charybdis": 0.29,
+    "Honeyed Offering": 0.22,
+    "Body of Whirlpool Spawn": 0.06,
+    "Mending Tide": 0.02,
+    "Body of Maelstrom Eel": 0.02,
+    "Spirit of Leviathan of the Deep": 0.01,
+    "Body of Leviathan of the Deep": 0.01,
+    "Body of Drowned Sailor": 0.01,
+    "Body of Charybdis": 0.01,
+    "Body of Body of Whirlpool Spawn": 0.01,
+    "Spirit of Charybdis": 0.0,
+    "Body of Body of Charybdis": 0.0,
+    "Body of Body of Body of Charybdis": 0.0
+   },
+   "offers": {
+    "Drowned Sailor": 0.39,
+    "Whirlpool Spawn": 0.34,
+    "Maelstrom Eel": 0.22,
+    "Body of Whirlpool Spawn": 0.08,
+    "Body of Maelstrom Eel": 0.05,
+    "Spirit of Whirlpool Spawn": 0.04,
+    "Spirit of Maelstrom Eel": 0.02,
+    "Body of Drowned Sailor": 0.02,
+    "Leviathan of the Deep": 0.01,
+    "Spirit of Leviathan of the Deep": 0.01,
+    "Body of Body of Whirlpool Spawn": 0.01,
+    "Body of Leviathan of the Deep": 0.01,
+    "Charybdis": 0.01,
+    "Body of Charybdis": 0.0,
+    "Body of Body of Maelstrom Eel": 0.0,
+    "Body of Body of Body of Whirlpool Spawn": 0.0,
+    "Spirit of Charybdis": 0.0,
+    "Nameless Whirlpool Spawn": 0.0
+   },
+   "held": {
+    "Drowned Sailor": 1.76,
+    "Leviathan of the Deep": 1.28,
+    "Whirlpool Spawn": 0.82,
+    "Undertow": 0.65,
+    "Mending Tide": 0.44,
+    "Charybdis": 0.4,
+    "Honeyed Offering": 0.34,
+    "Maelstrom Eel": 0.18
+   }
+  }
+ },
+ "Ammit, the Devourer": {
+  "kind": "E",
+  "realm": "thoth",
+  "n": 346,
+  "win": 0.5780346820809249,
+  "hero": {
+   "ody": [
+    0.5245901639344263,
+    61
+   ],
+   "odin": [
+    0.4576271186440678,
+    59
+   ],
+   "wukong": [
+    0.75,
+    56
+   ],
+   "thoth": [
+    0.5823529411764706,
+    170
+   ]
+  },
+  "act": {
+   "1": [
+    0.5823529411764706,
+    170
+   ],
+   "2": [
+    0.5738636363636364,
+    176
+   ]
+  },
+  "turns": 7.878612716763006,
+  "lostWin": 3.92,
+  "long": 0.049132947976878616,
+  "ai": {
+   "mana": 0.493681550126369,
+   "army": 3.1229991575400167,
+   "playsPerTurn": 0.9650379106992418,
+   "holdback": 0.3796664019062748,
+   "atkShare": 0.390146750524109,
+   "plays": {
+    "The Unworthy Dead": 2.48,
+    "Wailing Soul": 2.11,
+    "Devour the Unworthy": 1.0,
+    "Guardian of the Scales": 0.91,
+    "Ammit, the Devourer": 0.1,
+    "Spirit of The Unworthy Dead": 0.01,
+    "Spirit of Guardian of the Scales": 0.01
+   },
+   "offers": {
+    "Wailing Soul": 0.75,
+    "Spirit of The Unworthy Dead": 0.13,
+    "Guardian of the Scales": 0.09,
+    "Spirit of Guardian of the Scales": 0.05,
+    "The Unworthy Dead": 0.05,
+    "Body of Wailing Soul": 0.04,
+    "Body of The Unworthy Dead": 0.03,
+    "Nameless The Unworthy Dead": 0.01,
+    "Spirit of Ammit": 0.0,
+    "Nameless Body of Ammit": 0.0,
+    "Body of Nameless The Unworthy Dead": 0.0,
+    "Nameless Guardian of the Scales": 0.0,
+    "Nameless Body of Guardian of the Scales": 0.0
+   },
+   "held": {
+    "Wailing Soul": 1.34,
+    "Guardian of the Scales": 1.17,
+    "The Unworthy Dead": 0.56,
+    "Ammit, the Devourer": 0.5,
+    "Spirit of The Unworthy Dead": 0.0
+   }
+  }
+ },
+ "The Jotnar": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 634,
+  "win": 0.6451104100946372,
+  "hero": {
+   "ody": [
+    0.59,
+    100
+   ],
+   "odin": [
+    0.732484076433121,
+    314
+   ],
+   "wukong": [
+    0.7807017543859649,
+    114
+   ],
+   "thoth": [
+    0.29245283018867924,
+    106
+   ]
+  },
+  "act": {
+   "1": [
+    0.732484076433121,
+    314
+   ],
+   "2": [
+    0.559375,
+    320
+   ]
+  },
+  "turns": 5.694006309148265,
+  "lostWin": 5.965770171149145,
+  "long": 0.006309148264984227,
+  "ai": {
+   "mana": 0.33198924731182794,
+   "army": 2.764448924731183,
+   "playsPerTurn": 1.4270833333333333,
+   "holdback": 0.1337281795511222,
+   "atkShare": 0.6676532033426184,
+   "plays": {
+    "Rime-Witch": 1.67,
+    "Hill Giant": 1.3,
+    "Frost Thrall": 1.0,
+    "Rimewall": 1.0,
+    "Winter's Tithe": 0.65,
+    "Frost Giant": 0.53,
+    "Ice Spear": 0.28,
+    "Avalanche": 0.27
+   },
+   "offers": {
+    "Frost Thrall": 0.26,
+    "Spirit of Hill Giant": 0.01,
+    "Frost Giant": 0.01,
+    "Rime-Witch": 0.01,
+    "Spirit of Rime-Witch": 0.0,
+    "Body of Hill Giant": 0.0
+   },
+   "held": {
+    "Avalanche": 0.65,
+    "Frost Thrall": 0.44,
+    "Frost Giant": 0.4,
+    "Winter's Tithe": 0.31,
+    "Rime-Witch": 0.22,
+    "Ice Spear": 0.17,
+    "Hill Giant": 0.17
+   }
+  }
+ },
+ "The Wild Hunt": {
+  "kind": "B",
+  "realm": "odin",
+  "n": 403,
+  "win": 0.5856079404466501,
+  "hero": {
+   "ody": [
+    0.5857142857142857,
+    70
+   ],
+   "odin": [
+    0.6798029556650246,
+    203
+   ],
+   "wukong": [
+    0.6545454545454545,
+    55
+   ],
+   "thoth": [
+    0.28,
+    75
+   ]
+  },
+  "act": {
+   "1": [
+    0.6798029556650246,
+    203
+   ],
+   "2": [
+    0.49,
+    200
+   ]
+  },
+  "turns": 6.0818858560794045,
+  "lostWin": 5.398305084745763,
+  "long": 0.004962779156327543,
+  "ai": {
+   "mana": 0.14990234375,
+   "army": 1.92431640625,
+   "playsPerTurn": 1.44287109375,
+   "holdback": 0.16666666666666666,
+   "atkShare": 0.6052740008240626,
+   "plays": {
+    "Phantom Rider": 1.93,
+    "Hel-Hound": 1.49,
+    "Wild Huntsman": 1.01,
+    "The Wild Hunt": 1.0,
+    "Horn of the Hunt": 0.95,
+    "Hunter's Spear": 0.58,
+    "Huntmaster of the Gandreid": 0.37,
+    "Spirit of Wild Huntsman": 0.0
+   },
+   "offers": {
+    "Hel-Hound": 0.83,
+    "Phantom Rider": 0.06,
+    "Body of Phantom Rider": 0.05,
+    "Spirit of Phantom Rider": 0.02,
+    "Spirit of Wild Huntsman": 0.02,
+    "Wild Huntsman": 0.02,
+    "Spirit of Huntmaster of the Gandreid": 0.0,
+    "Body of Wild Huntsman": 0.0,
+    "Nameless Phantom Rider": 0.0,
+    "Nameless Huntmaster of the Gandreid": 0.0,
+    "Huntmaster of the Gandreid": 0.0
+   },
+   "held": {
+    "Hel-Hound": 0.69,
+    "Horn of the Hunt": 0.57,
+    "Wild Huntsman": 0.42,
+    "Huntmaster of the Gandreid": 0.38,
+    "Phantom Rider": 0.16,
+    "Hunter's Spear": 0.15
+   }
+  }
+ },
+ "The Yellow Wind Ridge": {
+  "kind": "R",
+  "realm": "wukong",
+  "n": 565,
+  "win": 0.7982300884955752,
+  "hero": {
+   "ody": [
+    0.7835051546391752,
+    97
+   ],
+   "odin": [
+    0.6909090909090909,
+    110
+   ],
+   "wukong": [
+    0.9405204460966543,
+    269
+   ],
+   "thoth": [
+    0.5168539325842697,
+    89
+   ]
+  },
+  "act": {
+   "1": [
+    0.9405204460966543,
+    269
+   ],
+   "2": [
+    0.668918918918919,
+    296
+   ]
+  },
+  "turns": 5.258407079646018,
+  "lostWin": 4.314855875831485,
+  "long": 0.008849557522123894,
+  "ai": {
+   "mana": 0.17796257796257797,
+   "army": 1.997920997920998,
+   "playsPerTurn": 1.1962577962577963,
+   "holdback": 0.3419380460683082,
+   "atkShare": 0.4284683818225535,
+   "plays": {
+    "Tiger Vanguard": 2.35,
+    "Wind-Riding Bat": 1.1,
+    "The Yellow Wind": 1.0,
+    "Ridge Guard": 0.62,
+    "The Yellow Wind Monster": 0.02
+   },
+   "offers": {
+    "Tiger Vanguard": 0.14,
+    "Ridge Guard": 0.04,
+    "Spirit of Tiger Vanguard": 0.02,
+    "Body of Wind-Riding Bat": 0.01,
+    "Body of Tiger Vanguard": 0.0,
+    "Wind-Riding Bat": 0.0,
+    "The Yellow Wind Monster": 0.0,
+    "Body of Ridge Guard": 0.0
+   },
+   "held": {
+    "Ridge Guard": 0.91,
+    "Three-Sacrifice Gale": 0.87,
+    "Wind-Riding Bat": 0.77,
+    "Tiger Vanguard": 0.69,
+    "The Yellow Wind Monster": 0.45,
+    "Spirit of Tiger Vanguard": 0.0
+   }
+  }
+ },
+ "The Phaeacians": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 637,
+  "win": 0.6138147566718996,
+  "hero": {
+   "ody": [
+    0.7113702623906706,
+    343
+   ],
+   "odin": [
+    0.6019417475728155,
+    103
+   ],
+   "wukong": [
+    0.7083333333333334,
+    96
+   ],
+   "thoth": [
+    0.17894736842105263,
+    95
+   ]
+  },
+  "act": {
+   "1": [
+    0.7113702623906706,
+    343
+   ],
+   "2": [
+    0.5,
+    294
+   ]
+  },
+  "turns": 5.794348508634223,
+  "lostWin": 2.636828644501279,
+  "long": 0.006279434850863423,
+  "ai": {
+   "mana": 0.23525557011795545,
+   "army": 1.9400393184796854,
+   "playsPerTurn": 1.4593709043250327,
+   "holdback": 0.18323170731707317,
+   "atkShare": 0.6221724524076148,
+   "plays": {
+    "Phaeacian Navigator": 1.25,
+    "Scherian Guard": 1.16,
+    "Alcinous's Feast": 1.01,
+    "The Black Ship": 1.0,
+    "Phaeacian Oarsman": 0.79,
+    "Gift of Hospitality": 0.45,
+    "Favoring Winds": 0.42,
+    "Nausicaa": 0.41,
+    "King Alcinous": 0.33,
+    "Poseidon's Trident": 0.18
+   },
+   "offers": {
+    "Phaeacian Oarsman": 0.26,
+    "Scherian Guard": 0.03,
+    "Phaeacian Navigator": 0.01,
+    "King Alcinous": 0.01,
+    "Nausicaa": 0.0
+   },
+   "held": {
+    "Scherian Guard": 0.64,
+    "Phaeacian Navigator": 0.62,
+    "Poseidon's Trident": 0.39,
+    "Phaeacian Oarsman": 0.28,
+    "Alcinous's Feast": 0.27,
+    "King Alcinous": 0.25,
+    "Gift of Hospitality": 0.24,
+    "Nausicaa": 0.22,
+    "Favoring Winds": 0.2
+   }
+  }
+ },
+ "The Sirens": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 624,
+  "win": 0.5865384615384616,
+  "hero": {
+   "ody": [
+    0.6049382716049383,
+    324
+   ],
+   "odin": [
+    0.7272727272727273,
+    99
+   ],
+   "wukong": [
+    0.6354166666666666,
+    96
+   ],
+   "thoth": [
+    0.3523809523809524,
+    105
+   ]
+  },
+  "act": {
+   "1": [
+    0.6049382716049383,
+    324
+   ],
+   "2": [
+    0.5666666666666667,
+    300
+   ]
+  },
+  "turns": 7.519230769230769,
+  "lostWin": 4.308743169398907,
+  "long": 0.01282051282051282,
+  "ai": {
+   "mana": 0.36645351696999506,
+   "army": 2.0339399901623216,
+   "playsPerTurn": 1.5376291195277914,
+   "holdback": 0.07156133828996282,
+   "atkShare": 0.7913526378421262,
+   "plays": {
+    "Shipwreck Salvage": 1.74,
+    "Song-Caller": 1.7,
+    "Moray Eel": 1.6,
+    "Siren Scout": 1.52,
+    "Song of the Sirens": 1.0,
+    "Chorus of the Deep": 0.55,
+    "Lyre of the Deep": 0.48,
+    "Jagged Shoal": 0.42,
+    "Enthralling Melody": 0.39,
+    "Lure of the Deep": 0.38,
+    "Dirge of the Deep": 0.24
+   },
+   "offers": {
+    "Siren Scout": 0.36,
+    "Moray Eel": 0.11,
+    "Spirit of Moray Eel": 0.03,
+    "Spirit of Song-Caller": 0.01,
+    "Body of Song-Caller": 0.01,
+    "Spirit of Siren Scout": 0.0,
+    "Nameless Siren Scout": 0.0,
+    "Body of Siren Scout": 0.0,
+    "Nameless Moray Eel": 0.0
+   },
+   "held": {
+    "Dirge of the Deep": 0.34,
+    "Moray Eel": 0.32,
+    "Enthralling Melody": 0.25,
+    "Siren Scout": 0.22,
+    "Lure of the Deep": 0.21,
+    "Jagged Shoal": 0.16,
+    "Song-Caller": 0.15,
+    "Lyre of the Deep": 0.14,
+    "Chorus of the Deep": 0.09,
+    "Shipwreck Salvage": 0.07
+   }
+  }
+ },
+ "Scylla": {
+  "kind": "B",
+  "realm": "ody",
+  "n": 393,
+  "win": 0.7430025445292621,
+  "hero": {
+   "ody": [
+    0.8602150537634409,
+    186
+   ],
+   "odin": [
+    0.7419354838709677,
+    62
+   ],
+   "wukong": [
+    0.7945205479452054,
+    73
+   ],
+   "thoth": [
+    0.3888888888888889,
+    72
+   ]
+  },
+  "act": {
+   "1": [
+    0.8602150537634409,
+    186
+   ],
+   "2": [
+    0.6376811594202898,
+    207
+   ]
+  },
+  "turns": 6.763358778625954,
+  "lostWin": 2.1780821917808217,
+  "long": 0.010178117048346057,
+  "ai": {
+   "mana": 0.13660477453580902,
+   "army": 1.7714412024756852,
+   "playsPerTurn": 1.2908930150309461,
+   "holdback": 0.20540997464074387,
+   "atkShare": 0.5509309967141293,
+   "plays": {
+    "Gnashing Head": 2.01,
+    "Snapping Head": 1.59,
+    "Baying Head": 1.12,
+    "The Six Heads": 1.0,
+    "Venomous Head": 0.72,
+    "Javelin Volley": 0.5,
+    "Withering Curse": 0.46,
+    "Scylla": 0.04
+   },
+   "offers": {
+    "Snapping Head": 0.81,
+    "Baying Head": 0.36,
+    "Body of Gnashing Head": 0.04,
+    "Gnashing Head": 0.03,
+    "Venomous Head": 0.02,
+    "Spirit of Gnashing Head": 0.02,
+    "Body of Snapping Head": 0.01,
+    "Body of Venomous Head": 0.01,
+    "Spirit of Snapping Head": 0.01,
+    "Nameless Gnashing Head": 0.01,
+    "Body of Baying Head": 0.01,
+    "Scylla": 0.0,
+    "Spirit of Venomous Head": 0.0
+   },
+   "held": {
+    "Snapping Head": 0.78,
+    "Gnashing Head": 0.47,
+    "Venomous Head": 0.47,
+    "Scylla": 0.45,
+    "Withering Curse": 0.2,
+    "Javelin Volley": 0.1,
+    "Baying Head": 0.07
+   }
+  }
+ },
+ "Fenrir's Brood": {
+  "kind": "R",
+  "realm": "odin",
+  "n": 603,
+  "win": 0.572139303482587,
+  "hero": {
+   "ody": [
+    0.4823529411764706,
+    85
+   ],
+   "odin": [
+    0.6700680272108843,
+    294
+   ],
+   "wukong": [
+    0.6635514018691588,
+    107
+   ],
+   "thoth": [
+    0.3076923076923077,
+    117
+   ]
+  },
+  "act": {
+   "1": [
+    0.6700680272108843,
+    294
+   ],
+   "2": [
+    0.47896440129449835,
+    309
+   ]
+  },
+  "turns": 5.470978441127695,
+  "lostWin": 6.440579710144927,
+  "long": 0.006633499170812604,
+  "ai": {
+   "mana": 0.3969550686966209,
+   "army": 2.9621240252506498,
+   "playsPerTurn": 1.551800965466023,
+   "holdback": 0.31008801624915366,
+   "atkShare": 0.45493387589013223,
+   "plays": {
+    "Wolf Pup": 2.03,
+    "Grey Wolf": 2.0,
+    "The Pack Grows": 1.0,
+    "Skoll, the Sun-Chaser": 0.59,
+    "Hati, the Moon-Chaser": 0.55,
+    "Fenrir, the Unbound": 0.44,
+    "Maul": 0.32,
+    "Spirit of Hati": 0.0
+   },
+   "offers": {
+    "Wolf Pup": 5.98,
+    "Grey Wolf": 0.45,
+    "Spirit of Grey Wolf": 0.01,
+    "Spirit of Fenrir": 0.0,
+    "Spirit of Hati": 0.0,
+    "Body of Hati": 0.0,
+    "Nameless Skoll": 0.0,
+    "Body of Fenrir": 0.0,
+    "Nameless Grey Wolf": 0.0,
+    "Spirit of Skoll": 0.0,
+    "Body of Skoll": 0.0,
+    "Body of Grey Wolf": 0.0
+   },
+   "held": {
+    "Grey Wolf": 0.58,
+    "Wolf Pup": 0.5,
+    "Maul": 0.33,
+    "Fenrir, the Unbound": 0.21,
+    "Hati, the Moon-Chaser": 0.05,
+    "Skoll, the Sun-Chaser": 0.05
+   }
+  }
+ },
+ "The Lotus-Eaters": {
+  "kind": "R",
+  "realm": "ody",
+  "n": 673,
+  "win": 0.45468053491827637,
+  "hero": {
+   "ody": [
+    0.5102040816326531,
+    343
+   ],
+   "odin": [
+    0.33043478260869563,
+    115
+   ],
+   "wukong": [
+    0.6116504854368932,
+    103
+   ],
+   "thoth": [
+    0.26785714285714285,
+    112
+   ]
+  },
+  "act": {
+   "1": [
+    0.5102040816326531,
+    343
+   ],
+   "2": [
+    0.396969696969697,
+    330
+   ]
+  },
+  "turns": 5.2555720653789,
+  "lostWin": 6.428104575163399,
+  "long": 0.0,
+  "ai": {
+   "mana": 0.3561931420573828,
+   "army": 1.5552834149755073,
+   "playsPerTurn": 1.622113365990203,
+   "holdback": 0.060549313358302125,
+   "atkShare": 0.7985428051001822,
+   "plays": {
+    "Drowsy Islander": 1.12,
+    "Lotus Haze": 1.0,
+    "Lotus Harvest": 0.88,
+    "Slumber Reaper": 0.78,
+    "Lotus-Eater": 0.78,
+    "Hypnotic Sip": 0.59,
+    "Drowsy Titan": 0.47,
+    "Poppy Dart-Thrower": 0.46,
+    "Dreamless Sleep": 0.44,
+    "Lotus Garden": 0.36
+   },
+   "offers": {
+    "Drowsy Islander": 0.59,
+    "Poppy Dart-Thrower": 0.15,
+    "Spirit of Slumber Reaper": 0.01,
+    "Spirit of Lotus-Eater": 0.01,
+    "Spirit of Drowsy Titan": 0.01,
+    "Spirit of Drowsy Islander": 0.01,
+    "Body of Slumber Reaper": 0.0,
+    "Nameless Body of Slumber Reaper": 0.0,
+    "Body of Drowsy Titan": 0.0
+   },
+   "held": {
+    "Dreamless Sleep": 0.4,
+    "Lotus Harvest": 0.39,
+    "Poppy Dart-Thrower": 0.37,
+    "Drowsy Titan": 0.34,
+    "Hypnotic Sip": 0.26,
+    "Lotus-Eater": 0.12,
+    "Slumber Reaper": 0.11,
+    "Drowsy Islander": 0.08,
+    "Lotus Garden": 0.06
+   }
+  }
+ },
+ "Circe, Witch of Aeaea": {
+  "kind": "E",
+  "realm": "ody",
+  "n": 350,
+  "win": 0.7028571428571428,
+  "hero": {
+   "ody": [
+    0.8324022346368715,
+    179
+   ],
+   "odin": [
+    0.54,
+    50
+   ],
+   "wukong": [
+    0.7931034482758621,
+    58
+   ],
+   "thoth": [
+    0.38095238095238093,
+    63
+   ]
+  },
+  "act": {
+   "1": [
+    0.8324022346368715,
+    179
+   ],
+   "2": [
+    0.5672514619883041,
+    171
+   ]
+  },
+  "turns": 6.594285714285714,
+  "lostWin": 3.5609756097560976,
+  "long": 0.014285714285714285,
+  "ai": {
+   "mana": 0.4905467552376086,
+   "army": 2.122636688809402,
+   "playsPerTurn": 1.0367910066428205,
+   "holdback": 0.21397379912663755,
+   "atkShare": 0.5429930479326747,
+   "plays": {
+    "Handmaid of Circe": 2.17,
+    "Fawning Wolf": 1.74,
+    "Circe's Cup": 1.0,
+    "Circe's Wand": 0.55,
+    "Mountain Lion of Aeaea": 0.25,
+    "Circe, Daughter of Helios": 0.08,
+    "Draught of Forgetting": 0.0
+   },
+   "offers": {
+    "Handmaid of Circe": 0.34,
+    "Spirit of Fawning Wolf": 0.03,
+    "Body of Handmaid of Circe": 0.02,
+    "Body of Fawning Wolf": 0.02,
+    "Circe, Daughter of Helios": 0.01,
+    "Spirit of Handmaid of Circe": 0.01,
+    "Fawning Wolf": 0.01,
+    "Body of Circe": 0.0
+   },
+   "held": {
+    "Draught of Forgetting": 0.98,
+    "Mountain Lion of Aeaea": 0.81,
+    "Circe's Wand": 0.56,
+    "Circe, Daughter of Helios": 0.46,
+    "Handmaid of Circe": 0.31,
+    "Fawning Wolf": 0.28
+   }
+  }
+ },
+ "J\u00f6rmungandr, the World Serpent": {
+  "kind": "B",
+  "realm": "odin",
+  "n": 366,
+  "win": 0.73224043715847,
+  "hero": {
+   "ody": [
+    0.7592592592592593,
+    54
+   ],
+   "odin": [
+    0.7150837988826816,
+    179
+   ],
+   "wukong": [
+    0.8589743589743589,
+    78
+   ],
+   "thoth": [
+    0.5818181818181818,
+    55
+   ]
+  },
+  "act": {
+   "1": [
+    0.7150837988826816,
+    179
+   ],
+   "2": [
+    0.7486631016042781,
+    187
+   ]
+  },
+  "turns": 8.224043715846994,
+  "lostWin": 4.83955223880597,
+  "long": 0.01366120218579235,
+  "ai": {
+   "mana": 0.6077912254160364,
+   "army": 1.8101361573373675,
+   "playsPerTurn": 1.149394856278366,
+   "holdback": 0.13863553447646845,
+   "atkShare": 0.6676238334529792,
+   "plays": {
+    "Sea-Snake": 4.01,
+    "Brine-Wyrm": 1.8,
+    "Ouroboros": 1.0,
+    "Drowning Grip": 0.87,
+    "The Deep Takes Back": 0.48,
+    "Venom Spray": 0.1,
+    "J\u00f6rmungandr, the World Serpent": 0.04
+   },
+   "offers": {
+    "Sea-Snake": 1.68,
+    "Brine-Wyrm": 0.36,
+    "Body of Sea-Snake": 0.04,
+    "Spirit of Brine-Wyrm": 0.02,
+    "Spirit of Sea-Snake": 0.02,
+    "Nameless Brine-Wyrm": 0.01,
+    "Body of Brine-Wyrm": 0.01,
+    "J\u00f6rmungandr, the World Serpent": 0.01,
+    "Nameless Body of Sea-Snake": 0.0,
+    "Nameless Body of Brine-Wyrm": 0.0
+   },
+   "held": {
+    "Brine-Wyrm": 0.74,
+    "The Deep Takes Back": 0.61,
+    "J\u00f6rmungandr, the World Serpent": 0.48,
+    "Venom Spray": 0.42,
+    "Drowning Grip": 0.39,
+    "Sea-Snake": 0.2
+   }
+  }
+ },
+ "Hector, Tamer of Horses": {
+  "kind": "B",
+  "realm": "ody",
+  "n": 334,
+  "win": 0.8473053892215568,
+  "hero": {
+   "ody": [
+    0.8952879581151832,
+    191
+   ],
+   "odin": [
+    0.8431372549019608,
+    51
+   ],
+   "wukong": [
+    0.8260869565217391,
+    46
+   ],
+   "thoth": [
+    0.6739130434782609,
+    46
+   ]
+  },
+  "act": {
+   "1": [
+    0.8952879581151832,
+    191
+   ],
+   "2": [
+    0.7832167832167832,
+    143
+   ]
+  },
+  "turns": 11.982035928143713,
+  "lostWin": 3.812720848056537,
+  "long": 0.10179640718562874,
+  "ai": {
+   "mana": 0.6580310880829016,
+   "army": 2.9517316607581128,
+   "playsPerTurn": 0.9435505863103354,
+   "holdback": 0.5424413904607922,
+   "atkShare": 0.17300201477501678,
+   "plays": {
+    "Trojan Spearman": 3.03,
+    "Trojan Militia": 2.93,
+    "Walls of Troy": 1.0,
+    "King Priam": 0.78,
+    "Charioteer of Troy": 0.76,
+    "Gift of Hospitality": 0.75,
+    "Hector, Tamer of Horses": 0.52,
+    "Mending Tide": 0.35,
+    "Ilian Guard": 0.24,
+    "Spirit of Trojan Spearman": 0.0,
+    "Spirit of King Priam": 0.0
+   },
+   "offers": {
+    "Charioteer of Troy": 0.59,
+    "King Priam": 0.48,
+    "Trojan Militia": 0.11,
+    "Trojan Spearman": 0.08,
+    "Body of Trojan Militia": 0.03,
+    "Hector, Tamer of Horses": 0.01,
+    "Ilian Guard": 0.01,
+    "Body of Trojan Spearman": 0.01,
+    "Spirit of Trojan Spearman": 0.01,
+    "Spirit of King Priam": 0.01,
+    "Body of King Priam": 0.0,
+    "Body of Charioteer of Troy": 0.0,
+    "Spirit of Hector": 0.0,
+    "Nameless Ilian Guard": 0.0
+   },
+   "held": {
+    "Ilian Guard": 1.14,
+    "Trojan Militia": 0.6,
+    "Mending Tide": 0.44,
+    "Hector, Tamer of Horses": 0.28,
+    "Trojan Spearman": 0.27,
+    "Gift of Hospitality": 0.21,
+    "Charioteer of Troy": 0.12,
+    "King Priam": 0.02
+   }
+  }
+ },
+ "F\u00e1fnir, the Hoard-Dragon": {
+  "kind": "E",
+  "realm": "odin",
+  "n": 344,
+  "win": 0.5058139534883721,
+  "hero": {
+   "ody": [
+    0.5686274509803921,
+    51
+   ],
+   "odin": [
+    0.630057803468208,
+    173
+   ],
+   "wukong": [
+    0.3673469387755102,
+    49
+   ],
+   "thoth": [
+    0.2535211267605634,
+    71
+   ]
+  },
+  "act": {
+   "1": [
+    0.630057803468208,
+    173
+   ],
+   "2": [
+    0.38011695906432746,
+    171
+   ]
+  },
+  "turns": 7.738372093023256,
+  "lostWin": 7.626436781609195,
+  "long": 0.023255813953488372,
+  "ai": {
+   "mana": 0.3261432269197584,
+   "army": 2.8140638481449525,
+   "playsPerTurn": 1.0823986194995685,
+   "holdback": 0.2945674044265594,
+   "atkShare": 0.41875388118401985,
+   "plays": {
+    "Lindworm": 2.57,
+    "Hoard-Guard": 2.11,
+    "The Hoard of Andvari": 1.0,
+    "Venom Spit": 0.95,
+    "Regin, the Smith": 0.64,
+    "Dragon's Breath": 0.02,
+    "F\u00e1fnir, the Hoard-Dragon": 0.01
+   },
+   "offers": {
+    "Hoard-Guard": 0.69,
+    "Lindworm": 0.08,
+    "Body of Lindworm": 0.03,
+    "Spirit of F\u00e1fnir": 0.01,
+    "Spirit of Lindworm": 0.01,
+    "Body of Hoard-Guard": 0.0,
+    "Spirit of Regin": 0.0,
+    "Nameless Hoard-Guard": 0.0
+   },
+   "held": {
+    "Hoard-Guard": 1.07,
+    "Regin, the Smith": 0.64,
+    "Dragon's Breath": 0.57,
+    "Lindworm": 0.49,
+    "Venom Spit": 0.45,
+    "F\u00e1fnir, the Hoard-Dragon": 0.08
+   }
+  }
+ }
+}
