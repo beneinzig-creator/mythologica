@@ -7328,8 +7328,10 @@ const AUD=(()=>{
  const buf={},off={},tl={},want=new Set();let moodSnd=null,moodAt=0,moodLast='';let gloatAt=0,mus=null,musName='',musBus=null,last={},lastMood=0,restMood='';
  const ctx=()=>{try{return SFX.ctx}catch(e){return null}};
  const vars=base=>Object.keys(F).filter(k=>k.slice(0,k.lastIndexOf('-'))===base);
- function load(name){if(buf[name]||!ok())return;const c=ctx();if(!c)return;buf[name]='loading';
-  fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{buf[name]=b;off[name]=onset(b);if(name.startsWith('music/')){tl[name]=tail(b);setTimeout(()=>{try{tick()}catch(e){}},0)}}).catch(()=>{buf[name]='fail'})}
+ // a failed download is tried again (after 2, 4, 8 ... up to 30 s) instead of staying silent until the page is reloaded
+ const miss={};
+ function load(name){if(buf[name]&&buf[name]!=='fail'||!ok())return;const c=ctx();if(!c)return;if(miss[name]&&Date.now()<miss[name].at)return;buf[name]='loading';
+  fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{buf[name]=b;delete miss[name];off[name]=onset(b);if(name.startsWith('music/')){tl[name]=tail(b);setTimeout(()=>{try{tick()}catch(e){}},0)}}).catch(()=>{const n=(miss[name]?miss[name].n:0)+1;miss[name]={n,at:Date.now()+Math.min(30000,1000*2**n)};buf[name]='fail'})}
  function onset(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
   const th=pk*.08;for(let i=0;i<d.length;i++)if(Math.abs(d[i])>th)return Math.max(0,i/b.sampleRate-.008);return 0}
  function tail(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
@@ -7359,7 +7361,8 @@ const AUD=(()=>{
   const b=vars(name+'-b')[0],useB=!first&&b&&buf[b]&&typeof buf[b]=='object'&&(++musN%3===0);
   const n=useB?b:vars(name)[0];if(!n||!buf[n]||typeof buf[n]!='object')return;
   const amb=/-(camp|craft|altar)-\d+$/.test(n);
-  const v=useB?.6:1;mus=fire(n,{dest:musBus,vol:v,loop:amb});if(!mus)return;mus.base=(F[n]||1)*v;
+  const v=useB?.6:1;mus=fire(n,{dest:musBus,vol:v,loop:amb});if(!mus){musName='';return}   // sound is off or the audio is paused: tick() tries again, so the tune starts once sound is back
+  mus.base=(F[n]||1)*v;
   if(amb){const t=c.currentTime;mus.g.gain.setValueAtTime(0,t);mus.g.gain.linearRampToValueAtTime(mus.base,t+1.5);return}
   // no overlapping tunes: the old piece fades out over its last 2.5 s, and the next one fades in only as it goes quiet
   const t=c.currentTime,FO=2.5,FI=1.5,len=(tl[n]||buf[n].duration)-(off[n]||0);mus.g.gain.setValueAtTime(0,t);mus.g.gain.linearRampToValueAtTime(mus.base,t+(first?.6:FI));
@@ -7369,7 +7372,7 @@ const AUD=(()=>{
   if(!musBus){musBus=c.createGain();musBus.gain.value=.5;musBus.connect(SFX.out)}
   const t=c.currentTime;if(mus){const o=mus;mus=null;clearTimeout(o.tm);o.g.gain.setTargetAtTime(0,t,.5);setTimeout(()=>{try{o.s.stop()}catch(e){}},3000)}
   musName=name;if(!name)return;const n=vars(name)[0];if(!n)return;
-  if(!buf[n]||buf[n]==='loading'){load(n);vars(name+'-b').forEach(load);musName='';return}if(buf[n]==='fail')return;
+  if(!buf[n]||typeof buf[n]!='object'){load(n);vars(name+'-b').forEach(load);musName='';return}
   musN=0;next(name,true)}
  function tick(){if(!ok())return;try{
   const r=RLMK[typeof RLM=='function'?RLM():hero()]||'',s=screen(),boss=G&&G.boss;
