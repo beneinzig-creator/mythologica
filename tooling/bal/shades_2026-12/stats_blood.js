@@ -1,0 +1,18 @@
+// blood use, Tiresias draws and hand size at the end of Shades fights. usage: node stats_blood.js game.html HERO FIGHTS [fi]
+const vm=require('vm'),fs=require('fs'),path=require('path');const[html,ch,N,fi]=process.argv.slice(2);
+let src=fs.readFileSync(html,'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
+const el=()=>({style:{},classList:{add(){},remove(){},contains:()=>false},appendChild(){},setAttribute(){},addEventListener(){}});
+const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:el,head:{appendChild(){}},body:{appendChild(){},classList:{add(){},remove(){},contains:()=>false}},documentElement:{classList:{add(){},remove(){},contains:()=>false},style:{setProperty(){}}}}});
+vm.runInContext(src,ctx);const L=f=>vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx);L('../../bot.js');const R=e=>vm.runInContext(e,ctx);
+R('var FBIDS='+JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname,'../audit_2026-11/fb_ids.json'),'utf8'))[ch]));L('../audit_2026-11/bot_fallback.js');R('var RATE2='+fs.readFileSync(path.join(__dirname,'../audit_2026-11/rate2_hf.json'),'utf8'));L('../audit_2026-11/bot2.js');
+R(`var FOPP=-1;FOSET=0;var TL=[];var _b=s=>cr(s).map(x=>fNm(x)+' '+pwr(x)+'/'+(th(x)-x.dmg)+(x.tap?'t':'')+(x.sick?'z':'')+(x.drunk?'d':'')+(x.def?'D':'')).join(', ');{const _a=attackPlan;attackPlan=function(e,p){const r=_a.apply(this,arguments);if(e===G.e)TL.push('  [T'+G.turn+' them '+e.life+' vs you '+p.life+' | blood '+(e.blood??'-')+' mana '+e.mana+' hand '+e.hand.map(x=>x.id+(x.rt?'*':'')).join(',')+' | army: '+_b(e)+' | yours: '+_b(p)+' | attack: '+(r&&r.S.map(fNm).join(',')||'none')+']');return r}}`);
+R(`var ST={dr:{},drn:{},drb:{},dryb:{},tx:{},dry:{},end:[],ht:[],bt:[]};const inc=(o,k,v)=>o[k]=(o[k]||0)+(v==null?1:v);
+{const _d=shDrink;shDrink=function(s,c,n){const b=shBlood(s);const r=_d.apply(this,arguments);if(r&&s===G.e){inc(ST.dr,c.id);inc(ST.drn,c.id,r);if(c.id=='tiresias')inc(ST.tx,r);}return r}}
+{const _a=attackPlan;attackPlan=function(e,p){const r=_a.apply(this,arguments);if(e===G.e&&ST.lt!==G.turn){ST.lt=G.turn;ST.ht.push(e.hand.length);ST.bt.push(shBlood(e));
+ for(const c of cr(e)){const K=DRINK[c.id];if(K&&isC(c)&&!c.drunk&&!c.tap&&shBlood(e)<K.n)inc(ST.dry,c.id)}}return r}}`);
+if(process.env.SHX)R('Object.assign(SHX,'+process.env.SHX+')');const tick=()=>new Promise(r=>setImmediate(r));
+(async()=>{for(let i=0;i<+N;i++){R(`setChar('${ch}');resetCnt();G=null;newRun()`);while(R('G.phase')=='draft')R('botDraft()');
+ R(`G.boss=0;G.elt=0;G.fi=${fi||2};G.rt=[0,0,0,0,0,0,0,0];EN.splice(0,EN.length,...Array(8).fill(CHARS.ody.en.find(x=>x.n=='The Shades of Hades')));TL.length=0;fight();{const p=G.log.push;G.log.push=function(m){TL.push(String(m).replace(/<[^>]+>/g,''));return Array.prototype.push.call(this,m)}}`);
+ for(let g=0;g<4000;g++){const ph=R('G.phase');if(ph=='main'&&R('G.turn')<40)R('botMain()');else if(ph=='blockP')R('botBlock()');else if(ph=='dmgP')R("bt('res')");else if(ph!='enemy')break;await tick()}
+ R('ST.end.push([G.phase,G.p.life,G.e.hand.length,shBlood(G.e),G.e.deck.length,G.turn,G.e.hand.map(x=>x.id).join(" ")])');if(0)console.log('===== fight',i+1,R('G.phase'),'turn',R('G.turn'),'life you/them',R('G.p.life'),R('G.e.life'))}console.log(R('JSON.stringify(ST)'))})();
