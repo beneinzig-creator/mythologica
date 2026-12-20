@@ -286,8 +286,8 @@
   "palette": "grey mist"
  },
  "mourner": {
-  "composition": "seen from behind, a veiled ghost holding a withered rose",
-  "palette": "cold blue-grey"
+  "composition": "kneeling at the pit, one hand still on its earthen edge, head lifting with eyes just opening wide; warm living colour spreads through his face and chest while his legs and back are still grey mist",
+  "palette": "warm flesh and amber spreading into cold grey"
  },
  "warden": {
   "composition": "from a low angle, an armoured warden barring a gate with his spear",
@@ -1339,5 +1339,25 @@
  },
  "thoth:sekh": {
   "palette": "sunset red-orange over the desert"
+ },
+ "shanti": {
+  "composition": "waist-up, facing the viewer, one open hand reaching towards us, her face clear and tender, her sleeves, shoulder and veil dissolving into drifting smoke",
+  "palette": "pale silver and dove grey with one soft touch of warm rose in her face"
+ },
+ "shagam": {
+  "composition": "standing, three-quarter view, head bowed and eyes fixed on the viewer, the mist showing through his chest and cloak, a dim row of ghostly men close behind him; no throne, no bright gold, no ships, no fire",
+  "palette": "ashen blue-grey with tarnished bronze-green and a trace of faded purple"
+ },
+ "shajax": {
+  "composition": "seen large from behind and to the side, his face turned away in profile with one faintly glowing eye, his hand on top of his huge, tall, half-cylinder rectangular tower shield, which is as see-through as he is; his outline glows, his hair and robe stream away as smoke, and below the waist he dissolves into mist. No flesh colour, no blood, no pit, no helmet, no ships, no fire",
+  "palette": "luminous blue-white and teal against near-black"
+ },
+ "crydead": {
+  "composition": "a rushing wave of ghostly figures sweeping diagonally at the viewer out of blackness, mouths open in a wail, hair and shrouds streaming into mist, the edge of the dark pit low in the foreground",
+  "palette": "sickly pale green-white against black"
+ },
+ "hdead": {
+  "composition": "seen from a raised angle in front, so all four straight sides and four sharp corners of the square trench are visible; jagged, tooth-like broken rocks around the outside of the rim; the blood glows a sullen deep red; a few pale hands reach up out of it near the far side; behind the far edge a crowd of gaunt shadowy ghouls with cold white eyes looms out of black smoke",
+  "palette": "smouldering crimson from below against pitch black, with cold white eyes"
  }
 }
