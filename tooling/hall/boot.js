@@ -10,7 +10,7 @@
  R.innerHTML=`<div class="cam"><div class="track">${HS.map((h,i)=>{const I=INFO[h];return `<div class="bay b-${h}" style="left:${i*100}%"><div class="pic"><img class="wall" data-src="${gi}room_${h}.webp" alt=""><div class="pnt"><img data-src="${gi}hero_${h}.webp" alt="${I[0]}"></div><div class="plq" style="left:${I[5][0]}%;top:${I[5][1]}%"><div class="n">${I[0]}</div><div class="ep">${I[1]}</div><div class="q">${I[2]}</div></div></div></div>`}).join('')}</div></div>
  <div class="dim"></div><canvas class="fx"></canvas>
  <div class="hui"><div class="cont"><button class="beg" data-tw='[data-b="cont"]'></button></div><div class="sm"></div>
- <button class="arr l" aria-label="Previous hero">&#10094;</button><button class="arr r" aria-label="Next hero">&#10095;</button>
+ <button class="arr l" aria-label="Previous hero"></button><button class="arr r" aria-label="Next hero"></button>
  ${HS.map(h=>{const I=INFO[h];return `<div class="inf i-${h}"><div class="pl">${I[3]} <i>${I[4].join(' · ')} · 20 life</i></div><div class="row"><button class="lk" data-do="startcards:${h}">Starting cards</button><button class="beg" data-do="pick:${h}">Begin as ${I[0]}</button><button class="lk" data-do="fullib:${h}">Full card pool</button></div></div>`}).join('')}
  <div class="mn l"><button class="lk" data-tw='[data-b="tutmenu"]'>How to play</button><button class="lk" data-tw='[data-sx="open"]'>Sandbox</button></div>
  <div class="mn r"><button class="lk" data-tw='[data-hs="open"]'>Hot-seat duel</button><button class="lk" data-tw='[data-net="open"]'>Online duel</button></div></div>
@@ -23,16 +23,17 @@
  document.body.appendChild(R);const FG=document.createElement('canvas');FG.id='hallfog';document.body.appendChild(FG);const hall=Hall(R);   // the smoke lies over the title as well, so it has its own layer
  const want=()=>!!(G&&G.phase=='char'&&!G.lib);
  let title=null,TT=null,raf=0,open=false,t0=0,arr=0,prev=0,skip=0,busy=0,seen=false;
+ const brass=on=>document.documentElement.classList.toggle('hallon',on);   // the corner buttons match the hall while it is up
  const clock=n=>(n-t0)/1000+skip;
  function refresh(){const N=app?[...app.querySelectorAll('.dft.hsel .dsub')].map(e=>e.textContent.trim()).filter(Boolean):[];R.querySelector('.sm').textContent=N.join(' ');
   const c=app&&app.querySelector('[data-b="cont"]'),w=R.querySelector('.cont');w.classList.toggle('on',!!c);if(c)zj(w.firstChild,c.textContent);
   const h=app&&app.querySelector('[data-b="tutmenu"]');if(h)zj(R.querySelector('.mn.l .lk'),h.dataset.full||h.textContent)}
  function show(){ // called whenever the old home screen has just been drawn
-  if(!want()){hide();return}refresh();if(open)return;open=true;R.classList.remove('out');busy=0;hall.still=reduced();if(app)app.inert=true;
+  if(!want()){hide();return}refresh();if(open)return;open=true;brass(true);R.classList.remove('out');busy=0;hall.still=reduced();if(app)app.inert=true;
   const i=HS.indexOf(CH);if(!seen&&i>=0)hall.at=i;load(hall.hero);
   const go=()=>{HS.forEach(load)};hall.ready().then(go,go);
   if(!t0){t0=performance.now()}if(!title){R.style.display='block';arr=clock(performance.now())-(seen?4.4:1.2)}seen=true;if(!raf)raf=requestAnimationFrame(loop)}
- function hide(){if(!open)return;open=false;R.style.display='none';FG.style.display='none';R.classList.remove('out');if(app)app.inert=false;if(title)endTitle()}
+ function hide(){if(!open)return;open=false;brass(false);R.style.display='none';FG.style.display='none';R.classList.remove('out');if(app)app.inert=false;if(title)endTitle()}
  function endTitle(){if(title){try{title.free()}catch(e){}title=null;TT=null}}
  function loop(n){raf=0;if(!open)return;if(!want()){hide();return}raf=requestAnimationFrame(loop);
   try{const dt=prev?Math.min(.1,(n-prev)/1000):0;prev=n;
@@ -40,7 +41,7 @@
     title.render(t,dt);const ta=title.clickAt==null?-9:t-arr;if(ta>-2.7){R.style.display='block';hall.render(t,ta)}if(ta>=.2)endTitle();return}
    hall.still=reduced();hall.render(clock(n),clock(n)-arr)}
   catch(e){try{console.warn('hall',e)}catch(_){}fail()}}
- function fail(){open=false;if(raf)cancelAnimationFrame(raf);raf=0;endTitle();R.remove();FG.remove();if(app)app.inert=false;dead=1}
+ function fail(){open=false;brass(false);if(raf)cancelAnimationFrame(raf);raf=0;endTitle();R.remove();FG.remove();if(app)app.inert=false;dead=1}
  let dead=0;
  // the title screen, once per visit to the page
  function startTitle(){if(reduced()||q.has('notitle')||!window.HallTitle)return;
