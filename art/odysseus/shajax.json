@@ -1,0 +1,21 @@
+{
+  "id": "shajax",
+  "model": "gpt-image-2.5-sunburst",
+  "quality": "medium",
+  "size": "1536x1024",
+  "created": "2026-12-20 02:28:17",
+  "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The GHOST of Ajax the Great on the grey shore of Erebus (Odyssey, Book 11), standing apart in silent anger: a huge bareheaded, long-haired, bearded warrior made entirely of pale spectral light and smoke, clearly not a living man. The black rocks and mist behind him show through his body.\n\nComposition: seen large from behind and to the side, his face turned away in profile with one faintly glowing eye, his hand on top of his huge, tall, half-cylinder rectangular tower shield, which is as see-through as he is; his outline glows, his hair and robe stream away as smoke, and below the waist he dissolves into mist. No flesh colour, no blood, no pit, no helmet, no ships, no fire. Light and colour: luminous blue-white and teal against near-black. Presence: monumental, brooding and unearthly. The subject fills most of the picture; keep the background minimal.",
+  "usage": {
+    "input_tokens": 478,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 478
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 821
+  }
+}
