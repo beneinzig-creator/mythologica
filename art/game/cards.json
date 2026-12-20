@@ -2689,7 +2689,11 @@
 "rberk": "ocs",
 "risa": "ous",
 "bonesir": "u",
-"cheese": "rs"
+"cheese": "rs",
+"shanti": "u",
+"shagam": "r",
+"shajax": "r",
+"crydead": "cs"
 },
 "hero": {
 "odin": {
@@ -2913,7 +2917,7 @@
 "hbot": "The jade-purity bottle: a small white jade vase with a gold stopper, its mouth sucking in a whirlwind of light and a tiny shrinking figure.",
 "hcap": "A cave captain: a stout horned demon officer in patched leather armour, barking orders with a whip in his hand, a red banner behind him.",
 "hchar": "A Trojan charioteer driving two horses at full gallop across the plain of Troy.",
-"hdead": "The hungry dead of Hades crowding around a trench of dark offerings, pale and longing, in the grey twilight of Erebus.",
+"hdead": "The pit Odysseus dug at the edge of the world, brimming with dark sacrificial blood to call up the dead.",
 "heads": "Scylla's six heads seen from the deck of a ship, rising from the cliff cave into the mist, each on its long neck.",
 "heal2": "The waters of the Nile: a priest pouring water from a tall silver jar over a wounded warrior on the riverbank, the water glowing with healing light.",
 "hearth": "The great hearth of Odysseus's hall on Ithaca, the fire burning low; in the shadows Penelope's loom holds the burial shroud she weaves by day and unravels by night.",
@@ -3054,7 +3058,7 @@
 "mino": "The Minotaur, the bull-headed son of the Cretan queen, in the dark stone corridors of the Labyrinth at Knossos, torchlight and bones on the floor.",
 "mjol": "Mjolnir, the hammer of Thor: the short-handled iron hammer alone, resting on a snow-covered runestone, its head carved with interlaced beasts.",
 "mmon": "A shadow monkey: a monkey made entirely of black shadow and smoke, only its glowing eyes clear, slipping along a temple wall.",
-"mourner": "A mourning shade, a veiled ghostly woman holding a withered rose, weeping in the gloom of Erebus.",
+"mourner": "A shade that has drunk the blood lifts its head: colour, strength and memory flood back into the grey figure at the edge of the pit.",
 "mouth": "The mouth of the Cyclops's cave sealed by an enormous boulder, firelight glowing through the gap, sheep pressed inside.",
 "mpill": "A Cicone pillager carrying a flaming torch past a burning storehouse at night.",
 "mraid": "A Cicone raider of Thrace with a battle axe and a round painted shield, charging out of the dawn mist.",
@@ -3401,6 +3405,10 @@
 "rberk": "Berkano, the rune of the birch: the rune Berkano carved into the white bark of a young birch in spring, new green leaves budding around it.",
 "risa": "Isa, the rune of ice: the rune Isa standing as a single straight stroke of blue light inside a frozen waterfall, the world around it locked in ice.",
 "bonesir": "A Siren of the Bone Meadow crouches on the heap of sailors' bones, bronze helmets and broken oars by the moonlit sea, still singing to the ships that pass.",
-"cheese": "Firelit racks of cheese wheels in the Cyclops's cave, lambs penned behind; a sailor's hand reaches for one."
+"cheese": "Firelit racks of cheese wheels in the Cyclops's cave, lambs penned behind; a sailor's hand reaches for one.",
+"shanti": "Anticleia, Odysseus's mother, who died of longing for him, reaches out on the shore of Erebus as she slips away like smoke.",
+"shagam": "The shade of Agamemnon, murdered on his return from Troy, comes grim and betrayed through the mist with the men who died beside him.",
+"shajax": "The shade of Ajax stands apart beside his great tower shield, still angry with Odysseus, and turns away without a word.",
+"crydead": "The numberless dead surge out of Erebus towards the pit of blood with an eerie cry, and pale fear seizes Odysseus."
 }
 }

@@ -116,11 +116,11 @@
   "club": "The great olive-wood club of the Cyclops lying in his cave, as long as a ship's mast, beside a dying fire.",
   "mouth": "The mouth of the Cyclops's cave sealed by an enormous boulder, firelight glowing through the gap, sheep pressed inside.",
   "shade1": "A restless shade of the dead, a pale translucent figure drifting in grey mist at the edge of the underworld.",
-  "mourner": "A mourning shade, a veiled ghostly woman holding a withered rose, weeping in the gloom of Erebus.",
+  "mourner": "A shade that has just drunk from the trench of sacrificial blood on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist: colour, strength and memory flood back into a grey, translucent young man, and he lifts his head as he remembers who he was. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.",
   "warden": "A warden of the dead in dark bronze armour, standing guard before the gates of Erebus with a long spear.",
   "libation": "Odysseus pouring a dark offering into a trench in the ground at the edge of the world, as pale shades gather to drink.",
   "pit": "A dark pit at the edge of the underworld, pale ghostly hands and faces rising from its depths in the mist.",
-  "hdead": "The hungry dead of Hades crowding around a trench of dark offerings, pale and longing, in the grey twilight of Erebus.",
+  "hdead": "The pit Odysseus dug to call up the dead: a square trench cut in dark earth, brimming with dark sacrificial blood, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. No figures in the foreground.",
   "oarsman": "A Phaeacian oarsman pulling at the oar of a swift, sleek ship on a calm sea, the island of Scheria behind.",
   "navig": "A Phaeacian navigator at the stern of a ship that steers itself by thought alone, gazing at the stars above a calm sea.",
   "phguard": "A guard of Scheria in polished bronze, standing before the gleaming golden gates of King Alcinous's palace.",
@@ -183,7 +183,11 @@
   "dint": "Divine intervention: a vast shining hand reaching down through parting storm clouds to catch a falling, wounded warrior just before he strikes the ground, pure golden light pouring through the gap in the clouds.",
   "tdum": "A training dummy in a sandy Greek practice yard by the sea: a figure of straw and sacking lashed to a wooden post, wearing a dented old bronze helmet and a battered round shield, spear-holes in its chest.",
   "tstraw": "A straw raider: a straw dummy dressed as a raider with a wooden sword, mounted on a little wheeled cart that young soldiers are shoving across a Greek training yard toward the viewer.",
-  "tbrute": "A straw brute: a big, heavy straw dummy built like a wrestler, stuffed into an old bronze breastplate with a wooden club strapped to its arm, mounted on a wheeled sledge that a team of young soldiers is shoving across a Greek training yard toward the viewer."
+  "tbrute": "A straw brute: a big, heavy straw dummy built like a wrestler, stuffed into an old bronze breastplate with a wooden club strapped to its arm, mounted on a wheeled sledge that a team of young soldiers is shoving across a Greek training yard toward the viewer.",
+  "shanti": "Anticleia, the mother of Odysseus, who died of longing for her absent son: an old Greek woman in a simple veil and long peplos, unarmed, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. She reaches out with sorrow and love while her body starts to slip away like smoke. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.",
+  "shagam": "The shade of Agamemnon, murdered commander of the Greek army, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist: a bearded king, grim and betrayed, in ruined and tarnished royal armour with a torn cloak and no helmet, his sceptre lowered. Behind him gather the faint shapes of the men killed alongside him. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.",
+  "shajax": "The shade of Ajax the Great on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist, standing apart from everyone in silent anger, refusing to speak. A huge bareheaded warrior with long dark hair and beard, his great rectangular tower shield of seven ox-hides standing beside him like a wall. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.",
+  "crydead": "The numberless dead surge out of the dark of Erebus towards a dug trench of sacrificial blood, raising an eerie wail that turns the living pale with fear, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. The dead are pale and translucent like smoke, dignified, with no wounds and no gore."
  },
  "odin": {
   "brynh": "Brynhild the valkyrie from the Volsunga saga, who defied Odin and was cast into an enchanted sleep inside a ring of fire on the mountain Hindarfjall: she stands awake at the heart of the wall of flame in a long iron mail byrnie and a plain iron helmet, gripping a spear and a round painted shield, her pale braids lifting in the heat, the fire ring closing around her on a dark snowy peak.",

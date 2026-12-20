@@ -2506,24 +2506,22 @@
           }
         },
         "mourner": {
-          "name": "Mourning Shade",
-          "lore": "Shade of mourning",
+          "name": "Waking Shade",
+          "lore": "Shade",
           "type": "Army member",
           "opponent": "The Shades of Hades",
           "frame": "common",
           "colour": "B",
           "emoji": "🥀",
           "subject_source": "subjects.json",
-          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: A mourning shade, a veiled ghostly woman holding a withered rose, weeping in the gloom of Erebus.\n\nComposition: seen from behind, a veiled ghost holding a withered rose. Light and colour: cold blue-grey. Presence: a dangerous but ordinary foe. The subject fills most of the picture; keep the background minimal.",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: A shade that has just drunk from the trench of sacrificial blood on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist: colour, strength and memory flood back into a grey, translucent young man, and he lifts his head as he remembers who he was. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: kneeling at the pit, one hand still on its earthen edge, head lifting with eyes just opening wide; warm living colour spreads through his face and chest while his legs and back are still grey mist. Light and colour: warm flesh and amber spreading into cold grey. Presence: a moving moment of awakening. The subject fills most of the picture; keep the background minimal.",
           "output": "art/odysseus/mourner.webp",
           "composition": {
             "group": "opp:The Shades of Hades",
-            "kind": "monster",
-            "shot": "a close-up of the head and jaws",
-            "angle": "from a low angle looking up",
-            "palette": "cold blue-grey",
-            "power": "a dangerous but ordinary foe",
-            "composition": "seen from behind, a veiled ghost holding a withered rose",
+            "kind": "person",
+            "palette": "warm flesh and amber spreading into cold grey",
+            "power": "a moving moment of awakening",
+            "composition": "kneeling at the pit, one hand still on its earthen edge, head lifting with eyes just opening wide; warm living colour spreads through his face and chest while his legs and back are still grey mist",
             "source": "compositions.json"
           }
         },
@@ -2590,7 +2588,7 @@
           }
         },
         "hdead": {
-          "name": "The Hungry Dead",
+          "name": "The Blood Pit",
           "lore": "Opening trump",
           "type": "Modifier",
           "opponent": "The Shades of Hades",
@@ -2598,15 +2596,15 @@
           "colour": "B",
           "emoji": "🥀",
           "subject_source": "subjects.json",
-          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The hungry dead of Hades crowding around a trench of dark offerings, pale and longing, in the grey twilight of Erebus.\n\nComposition: the main subject partly in silhouette against light, at a dramatic tilted angle. Light and colour: stormy grey-green. Presence: an overwhelming, mythic sight. The subject fills most of the picture; keep the background minimal.",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The pit Odysseus dug to call up the dead: a square trench cut in dark earth, brimming with dark sacrificial blood, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. No figures in the foreground.\n\nComposition: the square trench fills the lower and middle picture, seen from a low angle at one corner, its still dark surface reflecting the pale sky, mist curling over the cut earth; only a few very faint shades far off in the fog. Light and colour: deep crimson against ash grey. Presence: ominous, still and mythic. The subject fills most of the picture; keep the background minimal.",
           "output": "art/odysseus/hdead.webp",
           "composition": {
             "group": "opp:The Shades of Hades",
             "kind": "object",
-            "shot": "the main subject partly in silhouette against light",
-            "angle": "at a dramatic tilted angle",
-            "palette": "stormy grey-green",
-            "power": "an overwhelming, mythic sight"
+            "palette": "deep crimson against ash grey",
+            "power": "ominous, still and mythic",
+            "composition": "the square trench fills the lower and middle picture, seen from a low angle at one corner, its still dark surface reflecting the pale sky, mist curling over the cut earth; only a few very faint shades far off in the fog",
+            "source": "compositions.json"
           }
         },
         "oarsman": {
@@ -3760,6 +3758,86 @@
             "palette": "stormy grey-green",
             "power": "an overwhelming, mythic sight",
             "composition": "at water level, a curling wall of water at the whirlpool's rim towering over the viewer",
+            "source": "compositions.json"
+          }
+        },
+        "shanti": {
+          "name": "Anticleia",
+          "lore": "Shade, mother of Odysseus",
+          "type": "Army member",
+          "opponent": "The Shades of Hades",
+          "frame": "uncommon",
+          "colour": "B",
+          "emoji": "👵",
+          "subject_source": "subjects.json",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: Anticleia, the mother of Odysseus, who died of longing for her absent son: an old Greek woman in a simple veil and long peplos, unarmed, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. She reaches out with sorrow and love while her body starts to slip away like smoke. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: waist-up, facing the viewer, one open hand reaching towards us, her face clear and tender, her sleeves, shoulder and veil dissolving into drifting smoke. Light and colour: pale silver and dove grey with one soft touch of warm rose in her face. Presence: a quiet, heartbreaking presence. The subject fills most of the picture; keep the background minimal.",
+          "output": "art/odysseus/shanti.webp",
+          "composition": {
+            "group": "opp:The Shades of Hades",
+            "kind": "person",
+            "palette": "pale silver and dove grey with one soft touch of warm rose in her face",
+            "power": "a quiet, heartbreaking presence",
+            "composition": "waist-up, facing the viewer, one open hand reaching towards us, her face clear and tender, her sleeves, shoulder and veil dissolving into drifting smoke",
+            "source": "compositions.json"
+          }
+        },
+        "shagam": {
+          "name": "Shade of Agamemnon",
+          "lore": "Shade king",
+          "type": "Army member",
+          "opponent": "The Shades of Hades",
+          "frame": "rare",
+          "colour": "B",
+          "emoji": "👑",
+          "subject_source": "subjects.json",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The shade of Agamemnon, murdered commander of the Greek army, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist: a bearded king, grim and betrayed, in ruined and tarnished royal armour with a torn cloak and no helmet, his sceptre lowered. Behind him gather the faint shapes of the men killed alongside him. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: standing, three-quarter view, head bowed and eyes fixed on the viewer, the mist showing through his chest and cloak, a dim row of ghostly men close behind him; no throne, no bright gold, no ships, no fire. Light and colour: ashen blue-grey with tarnished bronze-green and a trace of faded purple. Presence: an imposing but ruined presence. The subject fills most of the picture; keep the background minimal.",
+          "output": "art/odysseus/shagam.webp",
+          "composition": {
+            "group": "opp:The Shades of Hades",
+            "kind": "person",
+            "palette": "ashen blue-grey with tarnished bronze-green and a trace of faded purple",
+            "power": "an imposing but ruined presence",
+            "composition": "standing, three-quarter view, head bowed and eyes fixed on the viewer, the mist showing through his chest and cloak, a dim row of ghostly men close behind him; no throne, no bright gold, no ships, no fire",
+            "source": "compositions.json"
+          }
+        },
+        "shajax": {
+          "name": "Shade of Ajax",
+          "lore": "Shade champion",
+          "type": "Army member",
+          "opponent": "The Shades of Hades",
+          "frame": "rare",
+          "colour": "B",
+          "emoji": "🏺",
+          "subject_source": "subjects.json",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The shade of Ajax the Great on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist, standing apart from everyone in silent anger, refusing to speak. A huge bareheaded warrior with long dark hair and beard, his great rectangular tower shield of seven ox-hides standing beside him like a wall. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: seen large from behind and to the side, filling the picture, his face turned away in profile over a massive shoulder; beside him, planted upright on the ground and as tall as his chest, stands his famous tower shield: a huge, tall, half-cylinder rectangle of layered ox-hide rimmed and studded with tarnished bronze, like a wall (not round, not oval), his hand resting on its top edge; empty mist all around; no blood, no pit, no helmet, no ships, no fire. Light and colour: cold slate grey and deep teal. Presence: monumental, brooding and unreachable. The subject fills most of the picture; keep the background minimal.",
+          "output": "art/odysseus/shajax.webp",
+          "composition": {
+            "group": "opp:The Shades of Hades",
+            "kind": "person",
+            "palette": "cold slate grey and deep teal",
+            "power": "monumental, brooding and unreachable",
+            "composition": "seen large from behind and to the side, filling the picture, his face turned away in profile over a massive shoulder; beside him, planted upright on the ground and as tall as his chest, stands his famous tower shield: a huge, tall, half-cylinder rectangle of layered ox-hide rimmed and studded with tarnished bronze, like a wall (not round, not oval), his hand resting on its top edge; empty mist all around; no blood, no pit, no helmet, no ships, no fire",
+            "source": "compositions.json"
+          }
+        },
+        "crydead": {
+          "name": "Cry of the Dead",
+          "lore": "",
+          "type": "Spell",
+          "opponent": "The Shades of Hades",
+          "frame": "common",
+          "colour": "B",
+          "emoji": "😱",
+          "subject_source": "subjects.json",
+          "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The numberless dead surge out of the dark of Erebus towards a dug trench of sacrificial blood, raising an eerie wail that turns the living pale with fear, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: a rushing wave of ghostly figures sweeping diagonally at the viewer out of blackness, mouths open in a wail, hair and shrouds streaming into mist, the edge of the dark pit low in the foreground. Light and colour: sickly pale green-white against black. Presence: sudden, overwhelming dread. The subject fills most of the picture; keep the background minimal.",
+          "output": "art/odysseus/crydead.webp",
+          "composition": {
+            "group": "opp:The Shades of Hades",
+            "kind": "scene",
+            "palette": "sickly pale green-white against black",
+            "power": "sudden, overwhelming dread",
+            "composition": "a rushing wave of ghostly figures sweeping diagonally at the viewer out of blackness, mouths open in a wail, hair and shrouds streaming into mist, the edge of the dark pit low in the foreground",
             "source": "compositions.json"
           }
         }
