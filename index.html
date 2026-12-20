@@ -8738,11 +8738,15 @@ D.shajax=['Shade of Ajax',3,'C',4,6,'','','🛡️','B',3];LORE.shajax='Silent h
 /* Ajax never drinks. The tower shield: while he stands, the shades that tapped to drink (or to attack) can't be attacked */
 F('shajax',{c:3,a:4,h:6,f:'s',t:"Steadfast. While Ajax is untapped, your opponent can't attack your tapped army members."});
 D.shajax[6]=FOE.shajax.t;
-Object.assign(RAR,{mourner:'C',shanti:'R',shagam:'L',shajax:'R',libation:'U',crydead:'U'});
-Object.assign(TAG,{shanti:'E',shagam:'E',shajax:'E'});
+D.tantal=['Tantalus',2,'C',2,3,'','','💧','B',1];LORE.tantal='The thirsting king';
+F('tantal',{c:2,a:2,h:3,f:'',t:'Whenever another of your army members drinks, Tantalus gets +1/+1 permanently.'});
+D.tantal[6]=FOE.tantal.t;
+Object.assign(RAR,{tantal:'R',mourner:'C',shanti:'R',shagam:'L',shajax:'R',libation:'U',crydead:'U'});
+Object.assign(TAG,{tantal:'E',shanti:'E',shagam:'E',shajax:'E'});
 Object.assign(LB.cards,{shade1:LB.cards.shade1,
  hdead:"Odysseus cut a trench a cubit long and a cubit wide, and let the blood of a ram and a black ewe run into it. Then the dead came.",
  mourner:"One mouthful, and it remembers it was strong.",
+ tantal:"He stood in the water up to his chin, and every time he stooped to drink, it vanished.",
  tiresias:"Blind in the world above, he alone keeps his mind among the dead. No other shade may touch the blood until he has drunk.",
  libation:"First milk and honey, then sweet wine, then water and white barley. Then the blood.",
  shanti:"She died of longing for her son. Three times he tried to hold her, and three times she slipped through his arms like a shadow.",
@@ -8760,7 +8764,7 @@ const DRINK={
  tiresias:{n:1,x:4,fx:(s,o,c,n)=>{draw(s,n);log('Tiresias prophesies: '+n+' card'+(n>1?'s':'')+' drawn.')}}};
 function shCan(s,c){const K=c&&DRINK[c.id];return !!K&&isC(c)&&!c.drunk&&!c.tap&&s.bf.includes(c)&&s.bf.some(x=>isId(x,'hdead'))&&shBlood(s)>=K.n}
 function shDrink(s,c,n){if(!shCan(s,c))return 0;const K=DRINK[c.id];n=K.x?Math.max(K.n,Math.min(K.x,n||K.x,shBlood(s))):K.n;
- s.blood=shBlood(s)-n;c.drunk=1;if(!K.notap)c.tap=1;log(fNm(c)+' drinks '+n+' blood from the pit ('+s.blood+' left).');K.fx(s,oppOf(s),c,n);sweep();return n}
+ s.blood=shBlood(s)-n;c.drunk=1;if(!K.notap)c.tap=1;log(fNm(c)+' drinks '+n+' blood from the pit ('+s.blood+' left).');K.fx(s,oppOf(s),c,n);for(const t of cr(s))if(t!==c&&isId(t,'tantal')){t.pa+=1;t.pd+=1;log('Tantalus watches '+fNm(c)+' drink, and his thirst grows: +1/+1.')}sweep();return n}
 {const _e=enter;enter=function(s,c){if(c&&c.drunk)c.drunk=0;return _e.apply(this,arguments)}}
 /* 2 damage: the best army member it kills, else the strongest */
 function shHit(o){const L=tg(o),K=L.filter(x=>fHp(x)<=2&&!(has(x,'z')&&!x.rs));return strongest(K)||strongest(L)}
@@ -8814,14 +8818,16 @@ function shRush(e){const ord=['shade1','mourner','warden','shanti','tiresias'];
   x=c&&weakest(cr(e).filter(x=>x.id=='shade1'||(x.id=='mourner'&&x.drunk&&swV(x)<=5)));if(x){e.shR=G.turn;offer(e,x);sweep();G.eForce=c;return 1}}
  return 0}
 /* Libation first: it is free, it draws, and every drink after it has more to take */
-{const _r=aiRush;aiRush=function(e){if(e===G.e&&!G.boss&&aiTr(e)=='hdead'){const c=e.hand.find(x=>x.id=='libation'&&cost(x)<=e.mana);if(c){G.eForce=c;return 0}}return _r.apply(this,arguments)}}
+{const _r=aiRush;aiRush=function(e){if(e===G.e&&!G.boss&&aiTr(e)=='hdead'){let c=e.hand.find(x=>x.id=='libation'&&cost(x)<=e.mana);if(c){G.eForce=c;return 0}
+ /* Tantalus next: every drink after he arrives feeds him */
+ c=e.hand.find(x=>x.id=='tantal'&&cost(x)<=e.mana&&cr(e).length<AM());if(c&&!cr(e).some(x=>isId(x,'tantal'))){G.eForce=c;return 0}}return _r.apply(this,arguments)}}
 AIDK.hdead={d:2.2,k:.15,l:.35,fod:[],always:e=>shAct(e)||shRush(e),want:()=>SHW};
 /* play first what pays for the bigger card this same turn: a Waking Shade (drinks for 2) or a Restless Shade (offers for 2) */
 {const _p=planScore;planScore=function(c){const r=_p.apply(this,arguments);try{const e=G.e;if(r&&!G.shp&&e.hand.includes(c)&&aiTr(e)=='hdead'&&cr(e).length<AM()){
  const wk=isId(c,'mourner')&&shBlood(e)>=2&&cr(e).length<AM()-1,rs=isId(c,'shade1');
  if(wk||rs){const m=e.mana-cost(c);G.shp=1;try{if(e.hand.some(x=>x!==c&&cost(x)>e.mana&&cost(x)<=m+2&&(wk||SHW.includes(x.id))&&(!isId(x,'shagam')||(shBlood(e)>=3&&cr(e).length>=2))&&shPlay(e,x,99)))return Object.assign({},r,{s:Math.max(r.s,rs?46:45)})}finally{G.shp=0}}}}catch(x){}return r}}
 for(const k of ['hdead','shade1','mourner','warden','tiresias','libation'])if(typeof TXT!='undefined'&&TXT[k])TXT[k]=D[k][6];
-DK('The Shades of Hades',{d:'shade1:3,mourner:2,warden:2,shanti,tiresias,shagam,shajax,libation:2,crydead:2',
+DK('The Shades of Hades',{d:'shade1:2,tantal,mourner:2,warden:2,shanti,tiresias,shagam,shajax,libation:2,crydead:2',
  hint:'The pit is full of blood, and every shade that drinks grows dangerous. Strike the ones that have just drunk, and outlast the rest.'});
 
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */

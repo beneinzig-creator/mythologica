@@ -39,5 +39,9 @@ pit();const aj2=put('shajax','e');R(`G.cmb=launch(G.e,[${C(aj2)}],{})`);ok('Ajax
 pit();const at3=put('achil','p'),tp3=put('sailor','p');R(`${C(tp3)}.tap=1`);ok('your own tapped army members are not covered by theirs',(put('shajax','e'),put('shanti','e'),R(`isC(${C(tp3)})&&!shWall(${C(tp3)})`)));
 R('G.e.hand=[];G.e.deck=[mk("shade1"),mk("shade1")];FX.libation(G.e,G.p)');ok('Libation draws a card',R('G.e.hand.length')==1);
 pit();put('tiresias','e');R('G.e.deck=[1,2,3,4,5].map(()=>mk("shade1"));G.e.hand=[mk("libation")];G.e.mana=0;G.eForce=0');ok('AI: Libation goes first, before any drink',!R('aiRush(G.e)')&&R('G.eForce&&G.eForce.id')=='libation'&&bl()==8);
+pit();const tn=put('tantal','e'),w1=put('warden','e'),m1=put('mourner','e');put('sailor','p');drink(w1);drink(m1);ok('Tantalus: +1/+1 for each other drink',R(`pwr(${C(tn)})`)==4&&R(`th(${C(tn)})`)==5);
+ok('Tantalus never drinks, deck has 2 Restless and 1 Tantalus',!drink(tn)&&dk.filter(x=>x=='shade1').length==2&&dk.filter(x=>x=='tantal').length==1);
+R(`${C(tn)}.dmg=99;sweep()`);const tn2=put("tantal","e");ok("a new Tantalus starts at 2/3",R(`pwr(${C(tn2)})`)==2&&R(`th(${C(tn2)})`)==3);
+pit();put('mourner','e');R('G.e.hand=[mk("tantal")];G.e.mana=2;G.eForce=0');ok('AI: Tantalus goes down before the shades drink',!R('aiRush(G.e)')&&R('G.eForce&&G.eForce.id')=='tantal'&&bl()==8);
 ok('hover explains Drink and Restless',R(`(()=>{const L=[];GL(mk('tiresias'),L);GL(mk('shade1'),L);return /Drink/.test(L.join())&&/Restless/.test(L.join())})()`));
 console.log(f?'FAILS '+f:'ALL OK');
