@@ -3,19 +3,20 @@
   "model": "gpt-image-2.5-sunburst",
   "quality": "medium",
   "size": "1536x1024",
-  "created": "2026-12-20 02:28:16",
-  "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: The blood pit Odysseus dug at the edge of the world to call up the dead (Odyssey, Book 11): a square trench hacked into black earth, brimming with dark sacrificial blood, in the sunless mist of Erebus. The pit itself is the menacing subject, as if it were hungry. No gore, no bodies, no living people.\n\nComposition: seen from above at a steep, tilted angle, the sharp-cornered trench cutting diagonally across the picture; the blood swirls in a slow whirlpool around a bottomless black centre, and in its surface are the reflections of a crowd of wailing ghost faces, though nobody stands at the edge; blood-red vapour coils up out of it like grasping fingers, cracks spread through the black ground from its corners, and a bronze sacrificial sword lies at the rim. Light and colour: deep crimson and black with ghostly pale green reflections. Presence: a terrifying, mythic sight.",
+  "created": "2026-12-20 02:31:24",
+  "edit_of": "an earlier, unused painting of the pit (jagged rocks, hands and watching eyes)",
+  "prompt": "Repaint this picture in the same hand-painted 1990s card style, keeping its mood, glowing crimson blood, pale hands reaching up, black smoke, jagged broken rock and the dark crowd of ghouls with cold white eyes behind it. Change the shape of the pit: it must clearly be a SQUARE trench dug by hand with a sword, seen from a little higher up so that all four straight sides and all four sharp right-angled corners are visible inside the picture. The straight sides are cut cleanly down into the earth; the jagged, tooth-like rocks stand around the outside of the square rim without hiding its edges or corners. Let the ghouls behind be slightly easier to make out: gaunt shadowy shapes crowding up to the far edge. The blood is calm, dark and near the brim. No faces in the blood, no whirlpool, no sword, no gore, no text, no border.",
   "usage": {
-    "input_tokens": 483,
+    "input_tokens": 1744,
     "input_tokens_details": {
-      "image_tokens": 0,
-      "text_tokens": 483
+      "image_tokens": 1536,
+      "text_tokens": 208
     },
     "output_tokens": 343,
     "output_tokens_details": {
       "image_tokens": 343,
       "text_tokens": 0
     },
-    "total_tokens": 826
+    "total_tokens": 2087
   }
 }
