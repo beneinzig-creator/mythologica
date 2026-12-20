@@ -2185,7 +2185,7 @@
 "leon": "l",
 "lgale": "ocs",
 "lhz": "ls",
-"libation": "cs",
+"libation": "us",
 "lion": "tr",
 "loki": "ous",
 "lokib": "ocs",
@@ -2690,10 +2690,10 @@
 "risa": "ous",
 "bonesir": "u",
 "cheese": "rs",
-"shanti": "u",
-"shagam": "r",
+"shanti": "r",
+"shagam": "l",
 "shajax": "r",
-"crydead": "cs"
+"crydead": "us"
 },
 "hero": {
 "odin": {
