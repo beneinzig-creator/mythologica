@@ -1,0 +1,27 @@
+#ttl{z-index:210;position:fixed;inset:0;overflow:hidden;cursor:pointer;background:#030507;contain:strict}
+#ttl .ly{position:absolute;will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden}
+#ttl .ly>img,#ttl .ly>.pc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#ttl .pc{will-change:transform}
+#ttl .sky{inset:-7%}#ttl .mid{inset:-4%}#ttl .fore{inset:-6%}#ttl .forest{inset:-2%}
+#ttl .mid img{object-position:50% 100%}
+/* the sky's own life: aurora light, the storm's fire, lightning */
+#ttl .aur{position:absolute;left:16%;top:-3%;width:54%;height:42%;mix-blend-mode:screen;will-change:transform,opacity}
+#ttl .aur img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#ttl .aur .a2{-webkit-mask:linear-gradient(90deg,#0000 0,#000 8%,#0000 16%) 0 0/34% 100% repeat-x;mask:linear-gradient(90deg,#0000 0,#000 8%,#0000 16%) 0 0/34% 100% repeat-x}
+#ttl .fire{position:absolute;left:-6%;top:30%;width:42%;height:42%;background:radial-gradient(closest-side,#ff7a2a 0,#d8401888 35%,#0000 100%);mix-blend-mode:screen;will-change:opacity}
+#ttl .bolt{position:absolute;left:48%;top:24%;height:30%;aspect-ratio:2/3;mix-blend-mode:screen;opacity:0;will-change:opacity}
+#ttl .bolt img{width:100%;height:100%}
+#ttl .flash{position:absolute;left:25%;top:5%;width:60%;height:70%;background:radial-gradient(closest-side,#c9c2ffaa,#6a5aa033 55%,#0000);mix-blend-mode:screen;opacity:0;will-change:opacity}
+#ttl .mist{position:absolute;left:-25%;width:150%;height:30%;pointer-events:none;will-change:transform;filter:blur(22px);
+ background:radial-gradient(ellipse 20% 50% at 12% 50%,#b8c0c844 0,#0000 70%),radial-gradient(ellipse 16% 42% at 42% 60%,#b8c0c838 0,#0000 70%),radial-gradient(ellipse 24% 50% at 76% 45%,#b8c0c840 0,#0000 70%)}
+#ttl .m1{top:46%}#ttl .m2{top:64%}
+#ttl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ttl #near{filter:blur(2.5px)}
+#ttl .grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 42%,#0000 48%,#000d 100%),linear-gradient(#0007,#0000 30%,#0000 70%,#000b)}
+#ttl .logo{position:absolute;left:50%;top:25%;width:min(76vw,1080px);aspect-ratio:3/2;pointer-events:none;will-change:transform,opacity;
+ background:url(art/game/hall/logo.webp) center/contain no-repeat;filter:drop-shadow(0 6px 10px #000) drop-shadow(0 0 28px #000c) sepia(.35) brightness(.86) contrast(1.05)}
+#ttl .shine{position:absolute;inset:0;-webkit-mask:url(art/game/hall/logo.webp) center/contain no-repeat;mask:url(art/game/hall/logo.webp) center/contain no-repeat;
+ background:linear-gradient(105deg,#0000 42%,#fff7 50%,#0000 58%) 0 0/250% 100% no-repeat;mix-blend-mode:overlay}
+#ttl .go{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font:600 clamp(14px,1.5vw,21px)/1 "Cinzel Decorative","Trajan Pro",Georgia,serif;letter-spacing:.45em;color:#e2c98e;
+ text-shadow:0 0 10px #000,0 0 22px #000,0 0 16px #c9902a99;white-space:nowrap;will-change:opacity;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'calt' 0}
+#ttl .fade{position:absolute;inset:0;background:#000;pointer-events:none;will-change:opacity}
+

@@ -8713,6 +8713,328 @@ aiSalvage=function(e,C,strict){C=C||{};const L=cr(e).filter(x=>aiLow(x)&&!aiKeep
 GLX.push(
  [/\bstrongest\b/i,'Strongest','the army member with the most power and health added together. If two are tied, the one with more power.'],
  [/\bweakest\b/i,'Weakest','the army member with the least power and health added together. If two are tied, the one with less power.']);
+
+/* ===== patch_hall: title screen and the Hall of Portraits ===== */
+const HALLDIR='art/game/hall/';
+try{/* GPU layer: draws one painted layer with wind. Each region bends from its anchor (where the branch grows)
+   and its leaves flutter with noise; the sky layer also gets a flowing aurora. */
+window.WindLayer=function(canvas,src,opt){
+ const gl=canvas.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,antialias:false});
+ const R=(opt.regions||[]).slice(0,6);
+ const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+ const FS=`precision highp float;varying vec2 v;uniform sampler2D tx,au;uniform float t,wd,ca,ia,py,aon;uniform vec4 rr[6];uniform vec4 ra[6];
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ void main(){
+  // cover-fit the image into the canvas (like object-fit:cover; py = vertical anchor)
+  vec2 u=v;float k=ca/ia;if(k>1.){u.y=(u.y-py)/k+py;}else{u.x=(u.x-.5)*k+.5;}
+  vec2 sp=u;   // where to sample: every region rotates its pixels rigidly about its anchor, more toward the tips (a bend, never a ripple)
+  for(int i=0;i<6;i++){vec4 r=rr[i];vec4 a=ra[i];if(r.z<=r.x)continue;
+   float e=smoothstep(r.x,r.x+.05,u.x)*smoothstep(r.z,r.z-.05,u.x)*smoothstep(r.y,r.y+.05,u.y)*smoothstep(r.w,r.w-.05,u.y);
+   vec2 rel=(u-a.xy)*vec2(ia,1.);float L=length(vec2(r.z-r.x,r.w-r.y)*vec2(ia,1.));float s=clamp(length(rel)/L,0.,1.);
+   float g=wd+.3*sin(t*1.7-s*3.)*(.6+.4*sin(t*.31));             // the gust, plus a wave that travels out along the branch
+   float ang=a.z*g*s*e;                                            // radians: the further from the anchor, the more it bends
+   float cs=cos(-ang),sn=sin(-ang);vec2 rr2=vec2(rel.x*cs-rel.y*sn,rel.x*sn+rel.y*cs);
+   // light parts (flowers, leaf clusters, moss) bob a little on their own; the phase field is smooth and fixed, so clusters move, nothing warps
+   float ph1=n(u*7.)*6.283,ph2=n(u*7.+13.)*6.283;
+   vec2 bob=a.w*s*s*e*vec2(sin(t*2.2+ph1)*(.6+.4*g),cos(t*1.8+ph2)*.6);
+   sp+=(rr2-rel)/vec2(ia,1.)-bob;}
+  vec4 c=texture2D(tx,clamp(sp,0.,1.));
+  if(aon>0.){ // aurora: curtains wave sideways and up and down, light runs along them, green turns to violet and back
+   vec2 q=(u-vec2(.13,-.03))/vec2(.62,.46);
+   if(q.x>-.05&&q.x<1.05&&q.y>-.05&&q.y<1.1){
+    float wv=.05*sin(q.x*7.+t*1.1)+.025*sin(q.x*19.-t*1.9)+.012*sin(q.x*41.+t*3.1);
+    vec2 s=vec2(q.x+.015*sin(q.y*6.+t*.9),q.y+wv);
+    vec4 A=texture2D(au,clamp(s,0.,1.));
+    float band=.55+.45*sin(q.x*16.-t*2.2)*sin(q.x*5.+t*.7);float pul=.75+.25*sin(t*.8);
+    vec3 col=A.rgb*mix(vec3(1.),vec3(1.3,.7,1.4),.5+.5*sin(t*.35+q.x*3.));
+    float edge=smoothstep(0.,.16,q.x)*smoothstep(1.,.84,q.x)*smoothstep(1.08,.75,q.y);c.rgb+=col*A.a*band*pul*aon*1.15*edge;}}
+  gl_FragColor=c;}`;
+ const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n);
+ const tex=(img,unit)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return x};
+ const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+ let ready=false,ia=1.5;
+ const p=Promise.all([load(src),opt.aurora?load(opt.aurora):null]).then(([i,a])=>{ia=i.width/i.height;tex(i,0);gl.uniform1i(U('tx'),0);
+  if(a){tex(a,1);gl.uniform1i(U('au'),1)}else{tex(i,1);gl.uniform1i(U('au'),1)}
+  const rr=new Float32Array(24),ra=new Float32Array(24);R.forEach((r,j)=>{rr.set(r.rect,j*4);ra.set([r.anchor[0],r.anchor[1],r.bend,r.flutter],j*4)});
+  gl.uniform4fv(U('rr'),rr);gl.uniform4fv(U('ra'),ra);gl.uniform1f(U('py'),opt.py==null?.5:opt.py);ready=true});
+ function size(){const r=canvas.getBoundingClientRect(),d=Math.min(1.15,devicePixelRatio||1);const w=Math.round(canvas.offsetWidth*d),h=Math.round(canvas.offsetHeight*d);if(canvas.width!=w||canvas.height!=h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h)}
+ return {ready:p,draw(t,wd,aon){if(!ready)return;size();gl.uniform1f(U('t'),t);gl.uniform1f(U('wd'),wd);gl.uniform1f(U('ca'),canvas.width/canvas.height);gl.uniform1f(U('ia'),ia);gl.uniform1f(U('aon'),aon||0);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+};
+
+/* shared: helpers and the quiet weather inside each hero painting */
+window.WX=(()=>{const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*cl(t,-9,9),ss=t=>{t=cl(t);return t*t*t*(t*(t*6-15)+10)},eo=t=>{t=cl(t);return 1-Math.pow(1-t,3)};
+ const rng=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+ // a soft dot: one cached sprite per colour, drawn at any size and strength (a gradient per particle was too slow live)
+ const SP={},spr=col=>{let o=SP[col];if(!o){o=SP[col]=document.createElement('canvas');o.width=o.height=128;const x=o.getContext('2d'),G=x.createRadialGradient(64,64,0,64,64,64);G.addColorStop(0,`rgba(${col},1)`);G.addColorStop(.4,`rgba(${col},.4)`);G.addColorStop(1,`rgba(${col},0)`);x.fillStyle=G;x.fillRect(0,0,128,128)}return o};
+ const glow=(c,x,y,r,col,al)=>{if(al<=.003||r<=0)return;const g=c.globalAlpha;c.globalAlpha=g*Math.min(1,al);c.drawImage(spr(col),x-r,y-r,2*r,2*r);c.globalAlpha=g};
+ const cloud=(c,x,y,r,al,col)=>{for(let k=0;k<5;k++)glow(c,x+Math.cos(k*1.3)*r*.45,y+Math.sin(k*2.1)*r*.25,r*(.55+.1*k),col,al)};
+ let b,dpr;
+ function weather(ctx,dp,h,v,P,u,a){b=ctx;dpr=dp;const T=v;
+  if(h=='ody'){ // sea spray blowing across the rocks, the break of light in the storm breathing
+   {const [x,y]=P(.62,.17);glow(b,x,y,u*.12,'255,236,190',a*(.16+.08*Math.sin(T*.6)))}
+   for(let i=0;i<70;i++){const k=(T*(.05+rng(i,1)*.06)+rng(i,2))%1,[x,y]=P(-.05+k*1.1,.45+rng(i,3)*.55-k*.08+.02*Math.sin(T+i));glow(b,x,y,(1+rng(i,4)*2.2)*dpr,'225,240,240',a*.55*Math.sin(Math.PI*k))}
+   for(let i=0;i<5;i++){const k=(T*.025+rng(i,5))%1,[x,y]=P(-.2+k*1.4,.62+rng(i,6)*.3);cloud(b,x,y,u*(.08+rng(i,7)*.06),a*.05*Math.sin(Math.PI*k),'215,225,230')}}
+  if(h=='odin'){ // snow driving across the field, the red glow low in the sky smouldering
+   {const [x,y]=P(.9,.28);glow(b,x,y,u*.1,'255,90,50',a*(.18+.1*Math.sin(T*.9)+.05*Math.sin(T*2.3)))}
+   for(let i=0;i<110;i++){const sp=.05+rng(i,1)*.07,k=(T*sp+rng(i,2))%1,[x,y]=P(rng(i,3)*1.2-.1-k*.25+.015*Math.sin(T*1.3+i),k*1.05-.03);glow(b,x,y,(.8+rng(i,4)*2)*dpr*(rng(i,5)<.15?1.8:1),'235,240,250',a*.7*Math.min(1,Math.sin(Math.PI*k)*3))}}
+  if(h=='wukong'){ // mist rolling round the crag, petals drifting, the waterfall's shimmer
+   for(let i=0;i<7;i++){const k=(T*.02+rng(i,1))%1,[x,y]=P(lerp(1.15,-.2,k),.55+rng(i,2)*.45);cloud(b,x,y,u*(.09+rng(i,3)*.07),a*.07*Math.sin(Math.PI*k),'255,240,225')}
+   for(let i=0;i<22;i++){const k=(T*(.03+rng(i,4)*.03)+rng(i,5))%1,[x,y]=P(lerp(1.05,-.05,k)+.03*Math.sin(T*.8+i*2),rng(i,6)*.7+k*.25);glow(b,x,y,(1.6+rng(i,7)*1.6)*dpr,'255,180,170',a*.6*Math.sin(Math.PI*k))}
+   for(let i=0;i<12;i++){const k=(T*.5+rng(i,8))%1,[x,y]=P(.8+rng(i,9)*.04,.62+k*.18);glow(b,x,y,u*.008,'255,255,250',a*.35*Math.sin(Math.PI*k))}}
+  if(h=='thoth'){ // the moon and the disc breathe, the lamps flicker, gold dust rises through the hall
+   {const [x,y]=P(.89,.32);glow(b,x,y,u*.09,'215,228,255',a*(.22+.08*Math.sin(T*.5)))}
+   {const [x,y]=P(.5,.06);glow(b,x,y,u*.07,'225,232,255',a*(.16+.07*Math.sin(T*.7+1)))}
+   for(const [lx,ly,ph] of [[.26,.62,0],[.31,.73,1.7],[.72,.74,3.1],[.97,.71,4.2]]){const fl=.6+.25*Math.sin(T*7+ph)+.15*Math.sin(T*11.3+ph*2);const [x,y]=P(lx,ly);glow(b,x,y,u*.04,'255,190,90',a*.35*fl)}
+   for(let i=0;i<30;i++){const k=(T*(.03+rng(i,1)*.03)+rng(i,2))%1,[x,y]=P(rng(i,3)+.02*Math.sin(T*.7+i),1-k*.9);glow(b,x,y,(1+rng(i,4)*1.6)*dpr,'255,215,140',a*.5*Math.sin(Math.PI*k))}}
+ }
+ return {cl,lerp,ss,eo,rng,glow,cloud,weather}})();
+
+/* The Hall of Portraits (hero select). Each hero hangs as a colossal oil painting in a room built for them; the arrows walk you
+   to the next room. render(t,ta): t = time, ta = time since arriving. Layout: H = height of the room picture in px. */
+window.Hall=function(root){
+ const {cl,lerp,ss,rng,glow,cloud,weather}=WX,$=s=>root.querySelector(s);
+ const HS=['ody','odin','wukong','thoth'],IW=2304,IH=1024;
+ // per room: canvas corners in the 2304x1024 picture, plaque centre, fires [x%,y%,kind: 1 great fire, 0 candle, 2 lantern], what drifts in its air
+ const ROOM={
+  ody:{q:[[848,81],[1457,81],[1479,673],[826,673]],p:[50,81.8],f:[[24.2,45.9,1],[75.7,46.9,1],[3.5,52.5,0],[10,61.5,0],[96.7,52.5,0],[90,62,0],[21.5,63.8,0],[27.2,61,0],[29.7,63.8,0],[70.4,63.8,0],[72.7,61,0],[78.3,64.7,0]],air:'dust'},
+  odin:{q:[[868,96],[1406,96],[1423,653],[852,653]],p:[49.4,80],f:[[25.2,46.3,1],[74.6,47,1],[1.8,41.6,0],[7,61,0],[98,41.6,0],[93,61,0]],air:'snow'},
+  wukong:{q:[[870,82],[1435,82],[1453,649],[854,649]],p:[50.1,78],f:[[25.7,54.8,1],[75.4,54,1],[25.6,15.4,2],[75,15.4,2],[10.5,33.4,2],[89.3,33.4,2]],air:'petal'},
+  thoth:{q:[[874,89],[1432,89],[1453,672],[851,672]],p:[50,82.2],f:[[24.5,47.5,1],[75.5,47.5,1],[8.2,63,0],[91.6,63,0]],air:'sand'}};
+ // a 3D transform taking a w x h box onto a quad
+ function homog(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];for(let i=0;i<4;i++){const [x,y]=s[i],[u,v]=q[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v)}
+  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[B[c],B[p]]=[B[p],B[c]];for(let r=0;r<8;r++)if(r!=c){const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];B[r]-=f*B[c]}}
+  const m=B.map((b,i)=>b/A[i][i]);return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`}
+ const cam=$('.cam'),track=$('.track'),bays=HS.map(h=>$('.bay.b-'+h)),pics=bays.map(b=>b.querySelector('.pic')),PN=bays.map(b=>b.querySelector('.pnt')),IM=PN.map(p=>p.querySelector('img')),
+  arL=$('.arr.l'),arR=$('.arr.r'),dim=$('.dim'),ui=$('.hui'),inf=HS.map(h=>$('.inf.i-'+h)),gc=$('canvas.fx'),b=gc.getContext('2d'),fgc=document.getElementById('hallfog'),fx=fgc.getContext('2d');
+ let cur=0,prv=0,navAt=-99,now=0,dpr=1,W=0,H=0,key='',still=false,tall=false,top=0;
+ function layout(){const w=innerWidth,h=innerHeight,k=w+'x'+h+'@'+(devicePixelRatio||1);if(k==key)return;key=k;
+  dpr=Math.min(1.5,devicePixelRatio||1);W=w;tall=w/h<.95;
+  // the whole frame must fit across; the room must cover the window, or on a tall window its upper part
+  H=tall?Math.min(h*.72,w/.82):Math.max(h*1.06,w*IH/IW*1.02);top=tall?0:-(H-h)*(h<520?1:H>h*1.1?.7:.5);
+  root.classList.toggle('tall',tall);root.classList.toggle('small',h<520||w<700);root.style.setProperty('--H',H.toFixed(1)+'px');root.style.setProperty('--top',top.toFixed(1)+'px');
+  gc.width=Math.round(w*dpr);gc.height=Math.round(h*dpr);fgc.width=Math.round(w/3);fgc.height=Math.round(h/3);   // the smoke is all soft: a third of the size looks the same
+
+  HS.forEach((hh,i)=>{PN[i].style.transform=homog(1000,1000,ROOM[hh].q.map(([x,y])=>[x/IH*H,y/IH*H]))})}
+ function go(i){if(i<0||i>=HS.length||i==cur)return false;if(now-navAt<.5)return false;prv=cur;cur=i;navAt=now;info();return true}
+ function info(){inf.forEach((e,i)=>e.classList.toggle('on',i==cur));arL.disabled=cur==0;arR.disabled=cur==HS.length-1}
+ function render(t,ta){now=t;layout();
+  const ar=still?1:ss(ta/6.5),k=still?1:ss((t-navAt)/1.7),pos=k>=1?cur:lerp(prv,cur,k),walk=still?0:Math.pow(Math.sin(Math.PI*cl((t-navAt)/1.7)),2);
+  // out of the smoke, a slow step toward the wall; walking on, a slight step back and forth so it feels like moving, not sliding
+  const sc=lerp(1.28,1,ar)*(1-.02*walk)+(still?0:.003*(1+Math.sin(t*.4)));
+  cam.style.transform=`scale(${sc.toFixed(4)})`;track.style.transform=`translate3d(${(-pos*W).toFixed(2)}px,0,0)`;
+  ui.style.opacity=(still?1:ss((ta-2.6)/1.4)).toFixed(3);ui.style.pointerEvents=still||ta>2.6?'auto':'none';
+  const fl=1-ss((t-navAt-.1)/.8),dir=Math.sign(cur-prv);arL.style.setProperty('--f',(dir<0?fl:0).toFixed(3));arR.style.setProperty('--f',(dir>0?fl:0).toFixed(3));
+  dim.style.opacity=(.86+(still?0:.05*(.6*Math.sin(t*7.3)+.4*Math.sin(t*11.9+1)))).toFixed(3);
+  HS.forEach((h,i)=>{const v=Math.abs(i-pos)<1;bays[i].style.display=v?'block':'none';if(v)IM[i].style.transform=`translate3d(${(still?0:Math.sin(t*.19)*.4).toFixed(3)}%,0,0) scale(${(1.03+(still?0:.04*ss((i==cur?t-navAt-1:0)/14))).toFixed(4)})`});
+  // the smoke we came through
+  fx.setTransform(1,0,0,1,0,0);const wisp=still?0:ss((ta+2.6)/1.6)*(1-ss((ta-1)/2.4)),full=still?0:ss((ta+1.3)/1.1)*(1-ss((ta-.3)/2.8)),FW=fgc.width,FH=fgc.height;
+  if(wisp>0||full>0){fgc.style.display='block';fx.clearRect(0,0,FW,FH);
+   if(full>0){const G=fx.createRadialGradient(FW/2,FH/2,0,FW/2,FH/2,Math.max(FW,FH)*.75);G.addColorStop(0,`rgba(70,56,44,${full})`);G.addColorStop(.6,`rgba(40,30,24,${full})`);G.addColorStop(1,`rgba(14,10,8,${full})`);fx.fillStyle=G;fx.fillRect(0,0,FW,FH)}
+   for(let i=0;i<60;i++){const sp=.3+rng(i,1)*.4,u=((ta+4)*sp*.3+rng(i,2))%1,an=rng(i,3)*6.283,d=Math.pow(u,2.4)*1.2;cloud(fx,FW*(.5+Math.cos(an)*d*.8),FH*(.5+Math.sin(an)*d*.65),(50+u*u*700+rng(i,4)*100)/3,wisp*.22*Math.sin(Math.PI*u),i%3?'110,100,92':'150,110,80')}
+  }else fgc.style.display='none';
+  b.setTransform(1,0,0,1,0,0);b.globalAlpha=1;b.clearRect(0,0,gc.width,gc.height);if(still)return;
+  b.globalCompositeOperation='lighter';const u=Math.min(gc.width,gc.height),cx=W/2,cy=top+H*.92,PW=H*IW/IH;
+  HS.forEach((h,i)=>{if(Math.abs(i-pos)>=1)return;
+   // picture % -> canvas px, through the camera's scale about its origin
+   const ox=(i-pos)*W+(W-PW)/2,X=x=>(cx+(ox+x/100*PW-cx)*sc)*dpr,Y=y=>(cy+(top+y/100*H-cy)*sc)*dpr,hu=H*sc*dpr;
+   ROOM[h].f.forEach(([fx0,fy,kind],j)=>{const f=.75+.15*Math.sin(t*8+j*2+i)+.1*Math.sin(t*13.7+j+i*3),big=kind==1,x=X(fx0),y=Y(fy);if(x<-hu*.3||x>gc.width+hu*.3)return;
+    if(kind==2)return glow(b,x,y,hu*.14,'255,70,40',.2*(.85+.15*Math.sin(t*1.3+j*2)));
+    glow(b,x,y,hu*(big?.2:.06),'255,150,60',(big?.16:.1)*f);glow(b,x,y,hu*(big?.05:.018),'255,215,140',(big?.35:.22)*f);
+    if(big)for(let s=0;s<10;s++){const kk=(t*(.4+rng(s+j*10,1)*.3)+rng(s+j*10,2))%1;glow(b,x+(rng(s,3)-.5)*hu*.03+Math.sin(t*2+s)*hu*.006*kk,y-kk*hu*.16,(1.2+rng(s,4)*1.4)*dpr,'255,170,80',.8*(1-kk))}});
+   // the weather inside the painting, clipped to its canvas
+   const q=ROOM[h].q.map(([x,y])=>[X(x/IW*100),Y(y/IH*100)]);b.save();b.beginPath();q.forEach(([x,y],j)=>j?b.lineTo(x,y):b.moveTo(x,y));b.closePath();b.clip();
+   const l=q[3][0],r=q[2][0],tp=q[0][1],bt=q[3][1];weather(b,dpr,h,Math.max(0,i==cur?t-navAt:99)+i*7,(ix,iy)=>[l+ix*(r-l),tp+iy*(bt-tp)],(bt-tp)*1.4,.85);b.restore();
+   air(ROOM[h].air,t,(i-pos)*gc.width,(1-Math.min(1,Math.abs(i-pos)))*ss((ta-1)/2))});
+ }
+ // the air of the room: it belongs to the room, so it slides away with it as you walk on
+ function air(kind,t,ox,A){if(A<=0)return;const W=gc.width,HH=gc.height,M=Math.min(W,HH)/900;
+  if(kind=='snow')for(let i=0;i<110;i++){const z=rng(i,5),k=(t*(.035+z*.06)+rng(i,2))%1,side=rng(i,6)<.5?rng(i,3)*.34:1-rng(i,3)*.34,x=(i%4?side:rng(i,3))+Math.sin(t*(.4+z*.5)+i)*.018+k*.03;glow(b,ox+x*W,(k*1.1-.05)*HH,(1.4+z*z*4.5)*M,'205,225,255',A*(.35+.4*z)*Math.min(1,(1-k)*5))}
+  else if(kind=='sand')for(let i=0;i<70;i++){const z=rng(i,5),k=(t*(.02+z*.03)+rng(i,2))%1,x=k*1.2-.1,y=.35+rng(i,3)*.62+Math.sin(t*.5+i)*.02-k*.05,tw=.5+.5*Math.sin(t*(1+rng(i,7)*2)+i*2);glow(b,ox+x*W,y*HH,(1.2+z*2.4)*M,'255,214,130',A*.6*tw*Math.sin(Math.PI*k))}
+  else if(kind=='petal'){b.globalCompositeOperation='source-over';for(let i=0;i<26;i++){const z=rng(i,5),k=(t*(.028+z*.03)+rng(i,2))%1,lf=i%2,x=(lf?.04+rng(i,3)*.2:.96-rng(i,3)*.2)+(lf?1:-1)*k*.12+Math.sin(t*.9+i)*.02,y=.3+k*.68,s=(4+z*7)*M,f=Math.cos(t*(1.1+z*1.4)+i);
+    b.save();b.globalAlpha=A*.85*Math.min(1,k*8)*Math.min(1,(1-k)*5);b.translate(ox+x*W,y*HH);b.rotate(t*(.4+z*.6)+i);b.scale(Math.max(.15,Math.abs(f)),1);b.fillStyle=f>0?'#e9a3ad':'#b65a6b';b.beginPath();b.moveTo(0,-s);b.bezierCurveTo(s*.95,-s*.5,s*.6,s*.7,0,s);b.bezierCurveTo(-s*.6,s*.7,-s*.95,-s*.5,0,-s);b.fill();b.restore()}b.globalCompositeOperation='lighter'}
+  else for(let i=0;i<40;i++){const k=(t*(.02+rng(i,1)*.03)+rng(i,2))%1,x=rng(i,3)+Math.sin(t*.3+i)*.02;glow(b,ox+x*W,(1-k)*HH,(1+rng(i,4)*1.5)*dpr,'255,200,140',A*.35*Math.sin(Math.PI*k))}}
+ info();
+ return {render,go,step:d=>go(cur+d),get cur(){return cur},get hero(){return HS[cur]},set still(v){still=v},set at(i){cur=prv=i;navAt=-99;info()},ready:()=>Promise.all([...root.querySelectorAll('.b-'+HS[cur]+' img')].map(i=>i.decode().catch(()=>0)))};
+};
+
+/* The title screen: out of the forest, the four worlds under one sky, the name; a click flies into the smoke. */
+window.HallTitle=function(){
+const T=document.getElementById('ttl'),$=s=>T.querySelector(s);
+const sky=$('.sky'),mid=$('.mid'),fore=$('.fore'),forest=$('.forest'),m1=$('.m1'),m2=$('.m2'),logo=$('.logo'),shine=$('.shine'),go=$('.go'),fade=$('.fade'),C=$('#mot'),g=C.getContext('2d');
+const fire=$('.fire'),bolt=$('.bolt'),flash=$('.flash'),NC=$('#near'),ng=NC.getContext('2d');
+const RG=(x0,y0,x1,y1,ax,ay,bend,flut)=>({rect:[x0,y0,x1,y1],anchor:[ax,ay],bend,flutter:flut});
+const GL={sky:WindLayer($('#gsky'),HALLDIR+'sky.webp',{aurora:HALLDIR+'aurora.webp'}),
+ mid:WindLayer($('#gmid'),HALLDIR+'mid.webp',{py:1,regions:[RG(.18,.02,.46,.37,.31,.40,.006,.0012),RG(.6,.6,1,.9,.8,.9,.012,.0015)]}),
+ fore:WindLayer($('#gfore'),HALLDIR+'fore.webp',{regions:[RG(0,0,.48,.40,0,.24,.022,.0025),RG(.72,0,1,.46,1,.02,-.03,.0035),RG(.80,.33,1,.86,.9,.86,.035,.0025),RG(.15,.78,.85,1,.5,1,.03,.0015)]}),
+ forest:WindLayer($('#gforest'),HALLDIR+'forest.webp',{regions:[RG(0,0,1,.34,.5,.45,.012,.003),RG(.52,.15,.80,.55,.66,.15,.04,.002),RG(.15,.1,.40,.45,.27,.1,.04,.002),RG(0,.75,1,1,.5,1,.02,.0015)]})};
+const ready=Promise.all(Object.values(GL).map(l=>l.ready));
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const ss=t=>{t=cl(t);return t*t*t*(t*(t*6-15)+10)};
+const rng=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const wind=t=>Math.sin(t*.8)+.45*Math.sin(t*1.9+1)+.2*Math.sin(t*4.3+2)+.35*Math.max(0,Math.sin(t*.23))**6*Math.sin(t*3.1);  // gusts
+// lightning strikes: a few uneven flickers every so often
+const STR=[4.2,10.6,15.1,21.9,27.4,33.8];
+const strike=t=>{let v=0;for(const s of STR){const u=t-s;if(u<0||u>.7)continue;v=Math.max(v,(u<.06?u/.06:0)+(u>.11&&u<.16?.55:0)+(u>.22&&u<.42?1-(u-.22)/.2:0))}return cl(v)};
+const FLY=8.5;
+let W=0,H=0,dpr=1;function rs(){dpr=Math.min(1.25,devicePixelRatio||1);W=C.width=Math.round(innerWidth*dpr);H=C.height=Math.round(innerHeight*dpr);NC.width=W>>1;NC.height=H>>1}rs();addEventListener('resize',rs);
+let mx=0,my=0,sx=0,sy=0,clickAt=null,last=null;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+function render(t,dt){
+ last=t;
+ const k=1-Math.exp(-dt*2);sx+=(mx-sx)*k;sy+=(my-sy)*k;
+ const f=ss(t/FLY),o=clickAt==null?0:Math.pow(ss((t-clickAt)/4.4),1.7);
+ // a steady camera: only a faint mouse parallax, no swaying
+ const px=sx*.45*(1-o),py=sy*.45*(1-o);
+ const L=(el,s,d,ty,op)=>{el.style.transform=`translate3d(${(-px*d*100).toFixed(3)}%,${(-py*d*60+ty).toFixed(3)}%,0) scale(${s.toFixed(4)})`;if(op!=null)el.style.opacity=op.toFixed(3)};
+ L(sky,   lerp(.965,1,f)*lerp(1,1.18,o), .012, lerp(2,0,f));
+ L(mid,   lerp(.94,1,f)*lerp(1,1.55,o),  .028, lerp(4,0,f), 1-ss((o-.25)/.5));
+ L(fore,  lerp(.90,1,f)*lerp(1,2.6,o),   .055, lerp(6,0,f), 1-ss((o-.05)/.45));
+ const fp=ss(t/(FLY*.95));L(forest,1+7*fp*fp*fp,.09,lerp(0,-4,fp),1-ss((t/FLY-.68)/.27));
+ // wind: the GPU layers bend every branch from where it grows and flutter the leaves; the aurora flows
+ const w=wind(t);
+ GL.sky.draw(t,0,1);if(o<.74)GL.mid.draw(t,w*.8,0);else mid.style.display='none';if(o<.49)GL.fore.draw(t,w,0);else fore.style.display='none';if(t<FLY*.96)GL.forest.draw(t,w*1.1,0);else forest.style.display='none';
+ // the Greek storm: a fire glow that flickers, and lightning
+ fire.style.opacity=(.5+.16*Math.sin(t*3.1)+.1*Math.sin(t*7.3+1)+.07*Math.sin(t*12.9+2)).toFixed(3);
+ const sk=strike(t);bolt.style.opacity=(sk*.95).toFixed(3);flash.style.opacity=(sk*.8).toFixed(3);
+ const bi=STR.findIndex(s=>t>=s&&t<s+1);if(bi>=0){bolt.style.left=(44+rng(bi,9)*14).toFixed(2)+'%';bolt.style.transform=`scaleX(${rng(bi,8)<.5?-1:1})`}
+ m1.style.transform=`translate3d(${(Math.sin(t*.05)*7-px*2).toFixed(3)}%,0,0)`;m1.style.opacity=(.5*(1-o)).toFixed(3);
+ m2.style.transform=`translate3d(${(Math.sin(t*.037+2)*-8-px*4).toFixed(3)}%,0,0)`;m2.style.opacity=(.32*(1-o)).toFixed(3);
+ const lg=ss((t-FLY*.62)/2.4);
+ logo.style.opacity=(lg*(1-ss(o/.45))).toFixed(3);
+ logo.style.transform=`translate(-50%,-50%) translate3d(${(-px*1.5).toFixed(2)}%,${(-py*1).toFixed(2)}%,0) scale(${(lerp(.92,1,lg)*lerp(1,1.12,o)).toFixed(4)})`;
+ const sp=((t-FLY)%7+7)%7;shine.style.backgroundPosition=`${lerp(-150,150,ss(sp/2.8)).toFixed(2)}% 0`;shine.style.opacity=t>FLY?1:0;
+ go.style.opacity=(ss((t-FLY-.6)/1.2)*(.55+.45*Math.cos((t-FLY)*2.3)**2)*(1-ss(o/.25))).toFixed(3);
+ fade.style.opacity=(1-ss(t/1.6)).toFixed(3);
+ parts(t,w,o,f);
+}
+// particles, each from its own place in the scene, at three depths (z: 0 far ... 1 near);
+// near ones are bigger, faster and drawn on the blurred canvas in front of everything. Positions are pure functions of time.
+function parts(t,w,o,f){
+ const L=[g,ng];L.forEach(c=>{c.setTransform(c==ng?.5:1,0,0,c==ng?.5:1,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,W,H)});
+ const show=1-o;if(show<=0)return;
+ const glow=WX.glow;
+ // fireflies inside the forest, gone once we are out of it
+ const ff=(1-ss((t/FLY-.45)/.3))*ss(t/1.5);
+ if(ff>0){g.globalCompositeOperation='lighter';for(let i=0;i<30;i++){const a=t*(.15+rng(i,1)*.2)+rng(i,2)*6.28,x=.5+(rng(i,3)-.5)*.9+Math.sin(a)*.04,y=.5+(rng(i,4)-.5)*.7+Math.cos(a*1.3)*.03,z=1+ss(t/FLY)*(1.5+rng(i,5)*2);
+  const X=(.5+(x-.5)*z)*W,Y=(.5+(y-.5)*z)*H,bl=.5+.5*Math.sin(t*(1.5+rng(i,6)*2)+i);glow(g,X,Y,(5+bl*5)*dpr*z,'210,255,120',ff*(.25+.6*bl))}}
+ const vis=ss((t-FLY*.55)/2)*show;if(vis<=0)return;
+ // 1. embers thrown up by the burning Greek sky, behind the temple: they rise, curl in the wind, flicker and leave short trails
+ const ember=(c,i,z)=>{const sp=(.05+rng(i,11)*.05)*(.6+z*.8),u=(t*sp+rng(i,12))%1;
+   const pos=uu=>[(.03+rng(i,13)*.2+uu*(.10+z*.1)+Math.sin(t*1.3+i+uu*6)*.012*(1+z)+w*.006*uu)*W,(.5+rng(i,14)*.1-uu*(.55+z*.3))*H];
+   const [x,y]=pos(u),[x0,y0]=pos(Math.max(0,u-.012*(1+z))),fl=.55+.45*Math.sin(t*(8+rng(i,15)*6)+i*2.1),a=vis*Math.sin(Math.PI*u)**.6*fl,r=(1+z*3.2+rng(i,16))*dpr;
+   c.globalCompositeOperation='lighter';c.strokeStyle=`rgba(255,120,30,${a*.45})`;c.lineWidth=r*.9;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x,y);c.stroke();
+   glow(c,x,y,r*3.2,'255,140,40',a*.8);glow(c,x,y,r*1.1,'255,230,170',a)};
+ for(let i=0;i<46;i++)ember(g,i,rng(i,10)*.6);
+ for(let i=0;i<5;i++)ember(ng,100+i,.85+rng(i,17)*.15);
+ // 2. sparks of green-gold light lifting off Yggdrasil's glowing heart and drifting up into its crown
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<30;i++){const sp=.03+rng(i,51)*.03,u=(t*sp+rng(i,52))%1,an=rng(i,53)*6.28,rad=.02+u*(.06+rng(i,54)*.05);
+  const x=(.305+Math.cos(an)*rad+Math.sin(t*.9+i)*.006)*W,y=(.47+Math.sin(an)*rad*.6-u*.12)*H,pu=.5+.5*Math.sin(t*2.4+i*1.9),a=vis*Math.sin(Math.PI*u)*(.35+.65*pu);
+  glow(g,x,y,(3+rng(i,55)*3)*dpr,i%3?'150,255,170':'255,225,140',a*.9)}
+ // 3. blossom petals shaken loose from the branch on the right; they tumble (turning edge-on and back) and sail left on the wind
+ const petal=(c,i,z)=>{const sp=(.025+rng(i,31)*.025)*(.7+z*.9),u=(t*sp+rng(i,32))%1;
+   const x=(.86+rng(i,33)*.14-u*(.35+z*.35)+Math.sin(t*1.1+i)*.025-w*.012*u)*W,y=(.04+rng(i,34)*.28+u*(.7+z*.3))*H;
+   const s=(2.6+z*7+rng(i,35)*1.5)*dpr,spin=t*(1.2+rng(i,36)*1.8)+i,fl=Math.cos(spin),rot=t*(.6+rng(i,37))+i;
+   const a=vis*Math.min(1,u*8)*Math.min(1,(1-u)*4)*(.75+.25*Math.abs(fl));if(a<=.01)return;
+   c.save();c.globalCompositeOperation='source-over';c.globalAlpha=a;c.translate(x,y);c.rotate(rot);c.scale(Math.max(.12,Math.abs(fl)),1);
+   const G=c.createLinearGradient(0,-s,0,s);G.addColorStop(0,fl>0?'#ffd9e0':'#f3a3b6');G.addColorStop(1,fl>0?'#e2708a':'#b94a66');c.fillStyle=G;
+   c.beginPath();c.moveTo(0,-s);c.bezierCurveTo(s*.95,-s*.55,s*.6,s*.7,0,s);c.bezierCurveTo(-s*.6,s*.7,-s*.95,-s*.55,0,-s);c.fill();c.restore()};
+ for(let i=0;i<20;i++)petal(g,i,rng(i,30)*.55);
+ for(let i=0;i<6;i++)petal(ng,200+i,.8+rng(i,38)*.2);
+ // 4. sand blown off the dunes by the pyramids, with a few grains catching the light
+ g.globalCompositeOperation='source-over';
+ for(let i=0;i<5;i++){const u=(t*.04+rng(i,61))%1,x=(.68+u*.22)*W,y=(.6+rng(i,62)*.06)*H,a=vis*.12*Math.sin(Math.PI*u);
+  const G=g.createRadialGradient(x,y,0,x,y,90*dpr);G.addColorStop(0,`rgba(214,170,100,${a})`);G.addColorStop(1,'rgba(214,170,100,0)');g.save();g.translate(x,y);g.scale(2.6,.5);g.translate(-x,-y);g.fillStyle=G;g.fillRect(x-90*dpr,y-90*dpr,180*dpr,180*dpr);g.restore()}
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<26;i++){const sp=.03+rng(i,41)*.03,u=(t*sp+rng(i,42))%1,x=(.66+rng(i,43)*.3+u*.12)*W,y=(.6+rng(i,44)*.1-u*.05+Math.sin(t*1.5+i)*.006)*H,tw=Math.max(0,Math.sin(t*(2+rng(i,46)*3)+i*2.3))**4;
+  const a=vis*Math.sin(Math.PI*u),r=(1.2+rng(i,45)*1.2)*dpr;glow(g,x,y,r*2,'240,205,120',a*.55);
+  if(tw>.05){g.strokeStyle=`rgba(255,240,200,${a*tw})`;g.lineWidth=1*dpr;g.beginPath();g.moveTo(x-r*4*tw,y);g.lineTo(x+r*4*tw,y);g.moveTo(x,y-r*4*tw);g.lineTo(x,y+r*4*tw);g.stroke()}}
+ g.globalCompositeOperation='source-over'}
+
+return {ready,render,FLY,click(t){if(clickAt==null)clickAt=t},get clickAt(){return clickAt},
+ free(){for(const c of T.querySelectorAll('canvas.gl'))try{c.getContext('webgl').getExtension('WEBGL_lose_context').loseContext()}catch(e){}T.remove()}};
+};
+}catch(e){}
+/* the first showChars() runs before the later patches add their cards, so a saved run holding one was judged broken and lost its Continue button until the next visit home: draw it again now */
+try{if(G&&G.phase=='char')render()}catch(e){}
+/* Wires the title screen and the Hall of Portraits over the old home screen. The old screen stays underneath: its buttons do the
+   work (each button here presses its twin), the card library still opens on it, and if anything here fails it simply shows. */
+(()=>{try{
+ if(typeof document.createElement!='function'||!document.body||!document.body.insertAdjacentHTML||typeof performance=='undefined')return;
+ const INFO={"ody": ["Odysseus", "King of Ithaca", "“The way home is the only teacher; every shore is a mirror.”", "Offer cheap bodies for mana to trade up into bigger threats.", ["Phalanx", "Raiders", "Offerings"], [50, 81.8]], "odin": ["Odin", "The Allfather", "“Wisdom is bought in the coin of the self.”", "Life is a resource: pay life for mana, and grow stronger when Wounded.", ["Berserkers", "Valhalla", "Runes"], [49.4, 80]], "wukong": ["Sun Wukong", "The Monkey King", "“I have no name that holds.”", "Chain Strikes, Tricks and Leaps to build Momentum; the more you play, the harder it hits.", ["Clones", "Staff", "Trickster"], [50.1, 78]], "thoth": ["Thoth", "Scribe of the Gods", "“What is written is made real, and what is erased was never so.”", "Take things apart and rewrite them: Sunder, Inscribe, and wear Names.", ["Sundered", "Scribes", "Names"], [50, 82.2]]},HS=Object.keys(INFO);if(!HS.every(h=>CHARS[h]))return;
+ const gi=HALLDIR,q=new URLSearchParams(location.search||'');if(q.has('oldhome'))return;
+ const reduced=()=>{try{return document.documentElement.classList.contains('rmo')||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+ const st=document.createElement('style');st.id='hallcss';st.textContent="#hall *,#ttl *{font-variant-ligatures:none!important;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0!important}\n#hall{position:fixed;inset:0;z-index:200;overflow:hidden;background:#080604;contain:strict;display:none;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0;--fd2:'Cinzel Decorative',Georgia,serif;--fb2:'IM Fell English','Palatino Linotype',Georgia,serif}\n#hall .cam{position:absolute;inset:0;transform-origin:50% calc(var(--top) + var(--H)*.92);will-change:transform}\n#hall .track{position:absolute;inset:0;will-change:transform}\n#hall .bay{position:absolute;top:var(--top);width:100%;height:var(--H);overflow:hidden;display:none}\n#hall .bay::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#060403 0,#0000 7%,#0000 93%,#060403 100%)}\n#hall .pic{position:absolute;top:0;left:50%;height:var(--H);width:calc(var(--H)*2.25);margin-left:calc(var(--H)*-1.125)}\n#hall .wall{position:absolute;inset:0;width:100%;height:100%}\n#hall .pnt{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;overflow:hidden;background:#0d0906}\n#hall .pnt img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.97) sepia(.06) contrast(1.02)}\n#hall .pnt::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 60px 10px #000d;background:linear-gradient(#000a,#0000 18%,#0000 70%,#ffb35a14),radial-gradient(ellipse 80% 70% at 50% 75%,#0000 50%,#0006 100%)}\n#hall img{user-select:none;-webkit-user-drag:none}\n#hall .dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 85% at 50% 45%,#0000 45%,#0a0604b8 100%),linear-gradient(#0a060488,#0000 18%),linear-gradient(0deg,#0a0604f0,#0a0604b0 8%,#0000 20%)}\n#hall canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#hall canvas.fx{mix-blend-mode:screen}\n/* the nameplate: engraved brass under the frame, part of the room */\n#hall .plq{position:absolute;width:calc(var(--H)*.49);height:calc(var(--H)*.134);transform:translate(-50%,-50%);background:radial-gradient(ellipse 62% 70% at 50% 52%,#e9c67a8c,#e9c67a00 100%),url(art/game/hall/plaque.webp) center/100% 100%;filter:brightness(1.15) drop-shadow(0 4px 6px #000c);\n display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(var(--H)*.003);padding:0 calc(var(--H)*.03);box-sizing:border-box}\n#hall .b-odin .plq{filter:saturate(.45) brightness(1.15) drop-shadow(0 4px 6px #000c)}\n#hall .plq *{color:#120802;text-shadow:0 1px 0 #f6dc9ca0}\n#hall .plq .n{font:700 calc(var(--H)*.034)/1 var(--fd2);letter-spacing:.06em;white-space:nowrap}\n#hall .plq .ep{font:700 calc(var(--H)*.0145)/1.1 var(--fd2);letter-spacing:.14em}\n#hall .plq .q{font:italic calc(var(--H)*.0198)/1.04 var(--fb2);text-wrap:balance;-webkit-text-stroke:.25px #120802}\n/* what you can do here */\n#hall .hui{position:absolute;inset:0;opacity:0;font-family:var(--fb2)}\n#hall .inf{position:absolute;left:50%;bottom:max(10px,1.4vh);transform:translateX(-50%);width:min(760px,60vw);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}\n#hall .inf.on{opacity:1;visibility:visible;transition:opacity .6s .75s,visibility 0s .75s}\n#hall .pl{font-size:clamp(15px,1.9vh,20px);line-height:1.15;color:#f0ddb2;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 14px #000}\n#hall .pl i{color:#cda96a;white-space:nowrap}\n#hall .row{display:flex;align-items:center;justify-content:center;gap:22px}\n#hall button{font-family:var(--fd2);font-weight:700;cursor:pointer;border:0;background:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent}\n#hall button:focus-visible{outline:2px solid #ffe2a0;outline-offset:3px;border-radius:4px}\n#hall .beg{min-width:230px;padding:.62em 1.8em .56em;font-size:clamp(14px,1.75vh,18px);letter-spacing:.08em;color:#140902;text-shadow:0 1px 0 #f8e2aab0;background:linear-gradient(#f3cf7f9c,#d9a94e7a) center/calc(100% - 10px) calc(100% - 10px) no-repeat,url(art/game/hall/plaque.webp) center/100% 100%;filter:brightness(1.12) drop-shadow(0 3px 8px #000c);transition:filter .15s,transform .15s;white-space:nowrap}\n#hall .beg:hover{filter:brightness(1.3) drop-shadow(0 0 12px #f0b25099);transform:translateY(-1px)}\n#hall .lk{font-size:clamp(12px,1.45vh,15px);letter-spacing:.05em;color:#d9ba7c;text-shadow:0 1px 2px #000,0 0 8px #000;padding:8px 2px;white-space:nowrap;transition:color .15s}\n#hall .lk:hover{color:#ffe9b8}\n#hall .mn{position:absolute;bottom:max(10px,1.6vh);display:flex;flex-direction:column;gap:2px}\n#hall .mn.l{left:max(20px,env(safe-area-inset-left,0px));align-items:flex-start}#hall .mn.r{right:max(20px,env(safe-area-inset-right,0px));align-items:flex-end}\n#hall .cont{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:14px;max-width:46vw;display:none}#hall .cont.on{display:block}\n#hall .cont .beg{min-width:0;font-size:clamp(12px,1.5vh,15px)}\n/* cast-brass spearheads: no button around them, a pool of shadow behind so they read over fire and gilding; --f flares the way you walk */\n#hall .arr{--f:0;position:absolute;top:29%;width:clamp(74px,7vw,118px);aspect-ratio:1.35;transition:opacity .3s}\n#hall .arr::before{content:'';position:absolute;inset:-45% -30%;background:radial-gradient(closest-side,#f0b250,#f0b25000) center/100% 100% no-repeat,radial-gradient(closest-side,#000b,#0007 55%,#0000);background-size:calc(var(--f)*100%) calc(var(--f)*100%),100% 100%}\n#hall .arr::after{content:'';position:absolute;inset:0;background:url(art/game/hall/arrow.webp) center/contain no-repeat;filter:brightness(1.12) drop-shadow(0 4px 5px #000d);transition:filter .18s,transform .18s}\n#hall .arr.l::after{transform:scaleX(-1)}\n#hall .arr.r:hover::after{filter:brightness(1.4) drop-shadow(0 0 12px #f0b250aa);transform:translateX(7%)}#hall .arr.l:hover::after{filter:brightness(1.4) drop-shadow(0 0 12px #f0b250aa);transform:translateX(-7%) scaleX(-1)}\n#hall .arr:active::after{filter:brightness(.95)}#hall .arr:disabled{opacity:0;pointer-events:none}\n#hall .arr.l{left:max(3%,env(safe-area-inset-left,0px))}#hall .arr.r{right:max(3%,env(safe-area-inset-right,0px))}\n/* sound and settings wear the same brass while the title or the hall is up */\nhtml.hallon:root #sndb,html.hallon:root #setb{width:52px!important;height:52px!important;top:calc(12px + env(safe-area-inset-top,0px));filter:brightness(1.1) drop-shadow(0 3px 5px #000d);transition:filter .15s,transform .15s}\nhtml.hallon:root #setb{right:max(14px,env(safe-area-inset-right,0px));background-image:url(art/game/hall/gear.webp)}\nhtml.hallon:root #sndb{right:calc(max(14px,env(safe-area-inset-right,0px)) + 62px);background-image:url(art/game/hall/snd_on.webp)!important}\nhtml.hallon:root #sndb[title=\"Sound off\"]{background-image:url(art/game/hall/snd_off.webp)!important}\nhtml.hallon:root #sndb:hover,html.hallon:root #setb:hover{filter:brightness(1.35) drop-shadow(0 0 9px #f0b250aa)}html.hallon:root #sndb:active,html.hallon:root #setb:active{transform:scale(.95)}\nhtml.hallon:root #sndb:focus-visible,html.hallon:root #setb:focus-visible{outline:2px solid #ffe2a0;outline-offset:2px}\nhtml.hallon:root.ph #sndb,html.hallon:root.ph #setb{width:42px!important;height:42px!important;top:calc(7px + env(safe-area-inset-top,0px))}html.hallon:root.ph #setb{right:max(8px,env(safe-area-inset-right,0px))}html.hallon:root.ph #sndb{right:calc(max(8px,env(safe-area-inset-right,0px)) + 49px)}\n#hall .veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .38s}#hall.out .veil{opacity:1}\n/* phones on their side: the room is small, so the plate keeps only the name */\n#hall.small .plq .ep,#hall.small .plq .q{display:none}#hall.small .plq{height:calc(var(--H)*.1)}#hall.small .plq .n{font-size:calc(var(--H)*.052)}\n#hall.small .pl{font-size:12.5px}#hall.small .pl i{display:none}#hall.small .inf{gap:2px;width:56vw;bottom:5px}#hall.small .beg{font-size:12px;min-width:150px}#hall.small .lk{font-size:10.5px;padding:7px 2px}#hall.small .row{gap:12px}#hall.small .mn{gap:0;bottom:4px}\n/* tall windows: the room sits on top, the words below it */\n#hall.tall .dim{background:linear-gradient(#0a060466,#0000 12%)}#hall.tall .bay::before{content:'';position:absolute;inset:80% 0 0;z-index:1;background:linear-gradient(#0000,#080604 92%)}\n#hall.tall .plq{z-index:2}#hall.tall .inf{top:calc(var(--H) + 6px);bottom:auto;width:88vw;gap:12px}#hall.tall .pl{font-size:17px}#hall.tall .pl i{display:block;margin-top:4px}#hall.tall .row{flex-wrap:wrap}#hall.tall .beg{font-size:17px;order:-1;min-width:70vw}#hall.tall .cont .beg{min-width:0;font-size:12px}\n#hall.tall .lk{font-size:13.5px}#hall.tall .arr{top:calc(var(--H)*.42);width:64px}#hall.tall .arr.l{left:6px}#hall.tall .arr.r{right:6px}\n/* the small print of the old home screen: what a new run does to a saved one, and that results are shared */\n#hall .sm{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:16px;width:min(250px,17vw);font-size:12.5px;line-height:1.25;color:#cdb58a;text-shadow:0 1px 2px #000,0 0 6px #000}#hall .cont.on~.sm{top:56px}\n#hall.small .sm{font-size:10px;width:24vw;top:10px}#hall.small .cont.on~.sm{top:46px}#hall.tall .sm{top:auto;bottom:74px;left:20px;right:20px;width:auto;text-align:center;font-size:12px}\n#hallfog{position:fixed;inset:0;width:100%;height:100%;z-index:215;pointer-events:none;display:none}\n#ttl{z-index:210;position:fixed;inset:0;overflow:hidden;cursor:pointer;background:#030507;contain:strict}\n#ttl .ly{position:absolute;will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden}\n#ttl .ly>img,#ttl .ly>.pc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}\n#ttl .pc{will-change:transform}\n#ttl .sky{inset:-7%}#ttl .mid{inset:-4%}#ttl .fore{inset:-6%}#ttl .forest{inset:-2%}\n#ttl .mid img{object-position:50% 100%}\n/* the sky's own life: aurora light, the storm's fire, lightning */\n#ttl .aur{position:absolute;left:16%;top:-3%;width:54%;height:42%;mix-blend-mode:screen;will-change:transform,opacity}\n#ttl .aur img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}\n#ttl .aur .a2{-webkit-mask:linear-gradient(90deg,#0000 0,#000 8%,#0000 16%) 0 0/34% 100% repeat-x;mask:linear-gradient(90deg,#0000 0,#000 8%,#0000 16%) 0 0/34% 100% repeat-x}\n#ttl .fire{position:absolute;left:-6%;top:30%;width:42%;height:42%;background:radial-gradient(closest-side,#ff7a2a 0,#d8401888 35%,#0000 100%);mix-blend-mode:screen;will-change:opacity}\n#ttl .bolt{position:absolute;left:48%;top:24%;height:30%;aspect-ratio:2/3;mix-blend-mode:screen;opacity:0;will-change:opacity}\n#ttl .bolt img{width:100%;height:100%}\n#ttl .flash{position:absolute;left:25%;top:5%;width:60%;height:70%;background:radial-gradient(closest-side,#c9c2ffaa,#6a5aa033 55%,#0000);mix-blend-mode:screen;opacity:0;will-change:opacity}\n#ttl .mist{position:absolute;left:-25%;width:150%;height:30%;pointer-events:none;will-change:transform;filter:blur(22px);\n background:radial-gradient(ellipse 20% 50% at 12% 50%,#b8c0c844 0,#0000 70%),radial-gradient(ellipse 16% 42% at 42% 60%,#b8c0c838 0,#0000 70%),radial-gradient(ellipse 24% 50% at 76% 45%,#b8c0c840 0,#0000 70%)}\n#ttl .m1{top:46%}#ttl .m2{top:64%}\n#ttl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ttl #near{filter:blur(2.5px)}\n#ttl .grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 42%,#0000 48%,#000d 100%),linear-gradient(#0007,#0000 30%,#0000 70%,#000b)}\n#ttl .logo{position:absolute;left:50%;top:25%;width:min(76vw,1080px);aspect-ratio:3/2;pointer-events:none;will-change:transform,opacity;\n background:url(art/game/hall/logo.webp) center/contain no-repeat;filter:drop-shadow(0 6px 10px #000) drop-shadow(0 0 28px #000c) sepia(.35) brightness(.86) contrast(1.05)}\n#ttl .shine{position:absolute;inset:0;-webkit-mask:url(art/game/hall/logo.webp) center/contain no-repeat;mask:url(art/game/hall/logo.webp) center/contain no-repeat;\n background:linear-gradient(105deg,#0000 42%,#fff7 50%,#0000 58%) 0 0/250% 100% no-repeat;mix-blend-mode:overlay}\n#ttl .go{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font:600 clamp(14px,1.5vw,21px)/1 \"Cinzel Decorative\",\"Trajan Pro\",Georgia,serif;letter-spacing:.45em;color:#e2c98e;\n text-shadow:0 0 10px #000,0 0 22px #000,0 0 16px #c9902a99;white-space:nowrap;will-change:opacity;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'calt' 0}\n#ttl .fade{position:absolute;inset:0;background:#000;pointer-events:none;will-change:opacity}\n\n";document.head.appendChild(st);
+ const R=document.createElement('div');R.id='hall';R.setAttribute('role','region');R.setAttribute('aria-label','Choose your hero');
+ R.innerHTML=`<div class="cam"><div class="track">${HS.map((h,i)=>{const I=INFO[h];return `<div class="bay b-${h}" style="left:${i*100}%"><div class="pic"><img class="wall" data-src="${gi}room_${h}.webp" alt=""><div class="pnt"><img data-src="${gi}hero_${h}.webp" alt="${I[0]}"></div><div class="plq" style="left:${I[5][0]}%;top:${I[5][1]}%"><div class="n">${I[0]}</div><div class="ep">${I[1]}</div><div class="q">${I[2]}</div></div></div></div>`}).join('')}</div></div>
+ <div class="dim"></div><canvas class="fx"></canvas>
+ <div class="hui"><div class="cont"><button class="beg" data-tw='[data-b="cont"]'></button></div><div class="sm"></div>
+ <button class="arr l" aria-label="Previous hero"></button><button class="arr r" aria-label="Next hero"></button>
+ ${HS.map(h=>{const I=INFO[h];return `<div class="inf i-${h}"><div class="pl">${I[3]} <i>${I[4].join(' · ')} · 20 life</i></div><div class="row"><button class="lk" data-do="startcards:${h}">Starting cards</button><button class="beg" data-do="pick:${h}">Begin as ${I[0]}</button><button class="lk" data-do="fullib:${h}">Full card pool</button></div></div>`}).join('')}
+ <div class="mn l"><button class="lk" data-tw='[data-b="tutmenu"]'>How to play</button><button class="lk" data-tw='[data-sx="open"]'>Sandbox</button></div>
+ <div class="mn r"><button class="lk" data-tw='[data-hs="open"]'>Hot-seat duel</button><button class="lk" data-tw='[data-net="open"]'>Online duel</button></div></div>
+ <div class="veil"></div>`;
+ const app=document.getElementById('app'),snd=()=>{try{if(!SFX.muted)SFX.play('click')}catch(e){}};
+ const load=h=>R.querySelectorAll('.b-'+h+' img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+ // Cinzel Decorative fuses some lowercase pairs (he, oo) even with ligatures off: give the second letter a box of its own
+ const zj=(e,x)=>{e.innerHTML=x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(h)(e)|(o)(o)/g,(m,a,b,c,d)=>(a||c)+'<span style="display:inline-block">'+(b||d)+'</span>')};
+ R.querySelectorAll('.lk,.beg,.ep,.n').forEach(e=>zj(e,e.textContent));
+ document.body.appendChild(R);const FG=document.createElement('canvas');FG.id='hallfog';document.body.appendChild(FG);const hall=Hall(R);   // the smoke lies over the title as well, so it has its own layer
+ const want=()=>!!(G&&G.phase=='char'&&!G.lib);
+ let title=null,TT=null,raf=0,open=false,t0=0,arr=0,prev=0,skip=0,busy=0,seen=false;
+ const brass=on=>document.documentElement.classList.toggle('hallon',on);   // the corner buttons match the hall while it is up
+ const clock=n=>(n-t0)/1000+skip;
+ function refresh(){const N=app?[...app.querySelectorAll('.dft.hsel .dsub')].map(e=>e.textContent.trim()).filter(Boolean):[];R.querySelector('.sm').textContent=N.join(' ');
+  const c=app&&app.querySelector('[data-b="cont"]'),w=R.querySelector('.cont');w.classList.toggle('on',!!c);if(c)zj(w.firstChild,c.textContent);
+  const h=app&&app.querySelector('[data-b="tutmenu"]');if(h)zj(R.querySelector('.mn.l .lk'),h.dataset.full||h.textContent)}
+ function show(){ // called whenever the old home screen has just been drawn
+  if(!want()){hide();return}refresh();if(open)return;open=true;brass(true);R.classList.remove('out');busy=0;hall.still=reduced();if(app)app.inert=true;
+  const i=HS.indexOf(CH);if(!seen&&i>=0)hall.at=i;load(hall.hero);
+  const go=()=>{HS.forEach(load)};hall.ready().then(go,go);
+  if(!t0){t0=performance.now()}if(!title){R.style.display='block';arr=clock(performance.now())-(seen?4.4:1.2)}seen=true;if(!raf)raf=requestAnimationFrame(loop)}
+ function hide(){if(!open)return;open=false;brass(false);R.style.display='none';FG.style.display='none';R.classList.remove('out');if(app)app.inert=false;if(title)endTitle()}
+ function endTitle(){if(title){try{title.free()}catch(e){}title=null;TT=null}}
+ function loop(n){raf=0;if(!open)return;if(!want()){hide();return}raf=requestAnimationFrame(loop);
+  try{const dt=prev?Math.min(.1,(n-prev)/1000):0;prev=n;
+   if(title){if(!TT.on)return;if(TT.rush&&clock(n)<title.FLY)skip+=dt*5;const t=clock(n);if(TT.rush&&t>=title.FLY&&title.clickAt==null){title.click(t);arr=t+4.2}
+    title.render(t,dt);const ta=title.clickAt==null?-9:t-arr;if(ta>-2.7){R.style.display='block';hall.render(t,ta)}if(ta>=.2)endTitle();return}
+   hall.still=reduced();hall.render(clock(n),clock(n)-arr)}
+  catch(e){try{console.warn('hall',e)}catch(_){}fail()}}
+ function fail(){open=false;brass(false);if(raf)cancelAnimationFrame(raf);raf=0;endTitle();R.remove();FG.remove();if(app)app.inert=false;dead=1}
+ let dead=0;
+ // the title screen, once per visit to the page
+ function startTitle(){if(reduced()||q.has('notitle')||!window.HallTitle)return;
+  document.body.insertAdjacentHTML('beforeend',"<div id=\"ttl\">\n <div class=\"ly sky\"><canvas class=\"gl\" id=\"gsky\"></canvas>\n  <div class=\"fire\"></div><div class=\"flash\"></div>\n  <div class=\"bolt\"><img src=\"art/game/hall/bolt.webp\" alt=\"\"></div></div>\n <div class=\"mist m1\"></div>\n <div class=\"ly mid\"><canvas class=\"gl\" id=\"gmid\"></canvas></div>\n <div class=\"mist m2\"></div>\n <canvas id=\"mot\"></canvas>\n <div class=\"ly fore\"><canvas class=\"gl\" id=\"gfore\"></canvas></div>\n <div class=\"ly forest\"><canvas class=\"gl\" id=\"gforest\"></canvas></div>\n <canvas id=\"near\"></canvas>\n <div class=\"grade\"></div>\n <div class=\"logo\"><div class=\"shine\"></div></div>\n <div class=\"go\">CLICK TO BEGIN</div>\n <div class=\"fade\"></div>\n</div>");const T=document.getElementById('ttl');
+  try{title=HallTitle();TT={on:0,rush:0}}catch(e){title=null;T.remove();return}
+  const begin=()=>{if(title&&TT){TT.rush=1}};T.addEventListener('click',begin);TT.begin=begin;
+  // start the clock when everything is in; if the art is slow or missing, go straight to the hall
+  const imgs=[...T.querySelectorAll('img')].map(i=>i.decode().catch(()=>0)),lg=new Image();lg.src=gi+'logo.webp';
+  const t1=title,wait=Promise.all([title.ready,...imgs,lg.decode().catch(()=>0)]);
+  const ld=()=>{const o=document.getElementById('ldov');if(title!==t1)return;if(o&&o.classList.contains('on'))return setTimeout(ld,60);t0=performance.now();skip=0;prev=0;TT.on=1};
+  const drop=()=>{if(title===t1&&!TT.on){endTitle();if(open){R.style.display='block';t0=performance.now();arr=-1.2}}};
+  wait.then(ld,drop);setTimeout(drop,15000)}
+ R.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||busy||dead)return;
+  if(b.classList.contains('arr')){if(hall.step(b.classList.contains('l')?-1:1)){snd();load(hall.hero)}return}
+  if(b.dataset.tw){const tw=app&&app.querySelector(b.dataset.tw);if(tw){app.inert=false;tw.click();if(open&&want())app.inert=true}return}
+  const d=b.dataset.do;if(!d)return;if(d.startsWith('pick:')){busy=1;snd();R.classList.add('out');setTimeout(()=>{bt(d)},reduced()?0:380)}else{snd();bt(d)}});
+ addEventListener('keydown',e=>{if(!open||dead||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')||document.querySelector('#seto.on,#mnuo.on'))return;
+  if(title){if(e.key=='Enter'||e.key==' ')TT.begin();return}
+  if(e.key=='ArrowLeft'||e.key=='ArrowRight'){if(hall.step(e.key=='ArrowLeft'?-1:1)){snd();load(hall.hero)}e.preventDefault()}});
+ let sx=null,sy=0;R.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ R.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&hall.step(dx>0?-1:1)){snd();load(hall.hero)}},{passive:true});
+ const _rc=renderChar;renderChar=function(){const r=_rc.apply(this,arguments);if(!dead)try{show()}catch(e){fail()}return r};
+ window.__hall={hall,get open(){return open},get title(){return !!title},get ta(){return clock(performance.now())-arr}};
+ startTitle();if(want())renderChar();   // (patch_hall.py has just redrawn it with every card known)
+}catch(e){try{console.warn('hall off',e)}catch(_){}}})();
 </script>
 
 </body></html>
