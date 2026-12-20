@@ -124,6 +124,8 @@ function shRush(e){const ord=['shade1','mourner','warden','shanti','tiresias'];
  if(cr(e).length>=AM()&&e.shR!==G.turn){const c=e.hand.find(x=>DRINK[x.id]&&x.id!='mourner'&&shBlood(e)>=DRINK[x.id].n&&cost(x)<=e.mana+1),
   x=c&&weakest(cr(e).filter(x=>x.id=='shade1'||(x.id=='mourner'&&x.drunk&&swV(x)<=5)));if(x){e.shR=G.turn;offer(e,x);sweep();G.eForce=c;return 1}}
  return 0}
+/* Libation first: it is free, it draws, and every drink after it has more to take */
+{const _r=aiRush;aiRush=function(e){if(e===G.e&&!G.boss&&aiTr(e)=='hdead'){const c=e.hand.find(x=>x.id=='libation'&&cost(x)<=e.mana);if(c){G.eForce=c;return 0}}return _r.apply(this,arguments)}}
 AIDK.hdead={d:2.2,k:.15,l:.35,fod:[],always:e=>shAct(e)||shRush(e),want:()=>SHW};
 /* play first what pays for the bigger card this same turn: a Waking Shade (drinks for 2) or a Restless Shade (offers for 2) */
 {const _p=planScore;planScore=function(c){const r=_p.apply(this,arguments);try{const e=G.e;if(r&&!G.shp&&e.hand.includes(c)&&aiTr(e)=='hdead'&&cr(e).length<AM()){

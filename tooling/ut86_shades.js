@@ -38,5 +38,6 @@ R(`${C(aj)}.tap=0;${C(aj)}.dmg=99;sweep()`);ok('kill Ajax and they can',R(`canHi
 pit();const aj2=put('shajax','e');R(`G.cmb=launch(G.e,[${C(aj2)}],{})`);ok('Ajax is Steadfast: attacking doesn\'t tap him',!R(`${C(aj2)}.tap`));
 pit();const at3=put('achil','p'),tp3=put('sailor','p');R(`${C(tp3)}.tap=1`);ok('your own tapped army members are not covered by theirs',(put('shajax','e'),put('shanti','e'),R(`isC(${C(tp3)})&&!shWall(${C(tp3)})`)));
 R('G.e.hand=[];G.e.deck=[mk("shade1"),mk("shade1")];FX.libation(G.e,G.p)');ok('Libation draws a card',R('G.e.hand.length')==1);
+pit();put('tiresias','e');R('G.e.deck=[1,2,3,4,5].map(()=>mk("shade1"));G.e.hand=[mk("libation")];G.e.mana=0;G.eForce=0');ok('AI: Libation goes first, before any drink',!R('aiRush(G.e)')&&R('G.eForce&&G.eForce.id')=='libation'&&bl()==8);
 ok('hover explains Drink and Restless',R(`(()=>{const L=[];GL(mk('tiresias'),L);GL(mk('shade1'),L);return /Drink/.test(L.join())&&/Restless/.test(L.join())})()`));
 console.log(f?'FAILS '+f:'ALL OK');
