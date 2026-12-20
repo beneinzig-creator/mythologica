@@ -245,7 +245,10 @@ HX('sack',{c:2});
 HX('shield',{t:'Your Phalanx army members get +0/+1 and have Resilient.',aura:(c,x)=>isC(c)&&has(c,'p')?[0,1]:[0,0]});
 /* Odin: Runes that only taxed you */
 hfSup('risa',{c:1,lc:0,t:'Opposing army members enter tapped.'});
-hfSup('hgod',{lc:1,t:'Carve 1. When it enters, put 2 Runes from your deck into your hand. You can pay Blood price twice per turn.'});
+hfSup('hgod',{lc:1,t:'Carve 1. When it enters, put 2 Runes from your deck into your hand. You can pay Blood price twice per turn. The first time you pay it each turn, draw a card.'});
+/* Dec 20 (Ben): the Hanged God pays you in cards (same once-a-turn rule as Gebo); Tithe of the Slain costs 1 */
+{const _b=bpHooks;bpHooks=function(p){const r=_b.apply(this,arguments);try{if(hfOwn(p,'hgod')&&p.hgT!==hfTk()){p.hgT=hfTk();draw(p,1);log('The Hanged God trades blood for wisdom. A card is drawn.')}}catch(e){}return r}}
+HX('tithe',{c:1});
 hfSup('ansu',{lc:0,t:'When it enters, draw a card. Your army members have Rally.'});
 HX('mhall',{c:1});
 /* Thoth: the starting removal handed the foe two bodies and nothing back */

@@ -64,6 +64,10 @@ R(`enter(G.p,mk('hird'))`);ok('Isa: not your own',!R(`cr(G.p)[0].tap`));
 
 // support
 setup();deck(['hird','fehu','hird','alg','hird']);play('hgod');ok('Hanged God: fetches 2 Runes',R(`G.p.hand.filter(isRune).length`)==2);
+setup();put('hgod','p',1);deck(['hird','hird','hird']);R(`G.p.life=20;G.p.bp=0;G.p.hand=[]`);R(`bloodPrice()`);ok('Hanged God: the first Blood price draws a card',R('G.p.hand.length')==1);
+R(`bloodPrice()`);ok('Hanged God: the second payment goes through but does not draw',R('G.p.bp')==2&&R('G.p.hand.length')==1);
+R(`G.turn++;G.p.bp=0;bloodPrice()`);ok('Hanged God: draws again next turn',R('G.p.hand.length')==2);
+ok('Hanged God says so; Tithe of the Slain costs 1',R(`/The first time you pay it each turn, draw a card\\.$/.test(D.hgod[6])&&D.hgod[1]==3&&D.tithe[1]==1&&/gain 1 life back/.test(D.tithe[6])`));
 setup();deck(['fehu','hird']);play('scrb');ok('Rune-Scribe: fetches a Rune',R(`G.p.hand.some(x=>x.id=='fehu')`));
 setup();deck(['hagl','hird']);play('volv');ok('Volva: a Rune into play and 2 damage',R(`G.p.bf.some(x=>x.id=='hagl')`)&&R('G.p.life')==18);
 setup();deck(['fehu','hird','hird','hird']);play('hugi');ok('Huginn: no Rune in top 3 → draws',R('G.p.hand.length')==1&&R(`G.p.hand[0].id`)=='hird');
