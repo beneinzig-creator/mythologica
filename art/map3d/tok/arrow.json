@@ -1,0 +1,10 @@
+{
+ "id": "arr2",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "0060.jpg"
+ ],
+ "prompt": "One single object: a crude old marker arrowhead pointing STRAIGHT DOWN, upright and symmetrical, hammered by hand from dark tarnished bronze, like an ancient spearhead or a blacksmith-made weathervane arrow: a plain bold triangular head with two short barbs and a short rough stub of shaft on top, edges uneven and nicked, dull dark bronze with a few muted gold strokes of light along the edges. Very simple bold silhouette, readable when tiny. Fills the picture from top to bottom. Painted in oils into the attached map painting by the same hand: FEW, BIG, loose bristle strokes, dull and matte, dark and earthy, sombre storm light from the upper left. NOT shiny, NOT polished, NOT glossy, no glow, no sparkle, no fine engraved detail, no gems, no ornament. It must look old, worn and handmade, as if it belonged to the painting all along. Fully transparent background, no cast shadow, nothing else in the picture, no text."
+}

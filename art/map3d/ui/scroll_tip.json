@@ -1,0 +1,10 @@
+{
+ "id": "scroll_tip",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "hero_ody.png"
+ ],
+ "prompt": "One single object, filling the picture, seen perfectly straight on and level: an ancient Greek parchment scroll unrolled DOWNWARDS, about as tall as it is wide. Along the very top and the very bottom the parchment is wound round a straight horizontal dark wooden rod with small worn bronze knobs at both ends. The sheet between them is one broad, plain, EMPTY, fairly even field of old parchment, warm tan and dull ochre, pale enough to write dark ink on, its left and right edges ragged, nicked, torn and scorched brown, with stains and creases only near the edges. Painted in oils by the painter of the attached picture: the same thick bristle strokes, dark umber underpainting, dirty yellowed varnish and storm light from the upper left. Not a clean game asset, no glow, no cartoon outline. Fully transparent background, no cast shadow, nothing else in the picture, no text, no letters, no marks or drawing on the parchment."
+}

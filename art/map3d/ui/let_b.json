@@ -1,0 +1,10 @@
+{
+ "id": "let_b",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "scroll_title.png"
+ ],
+ "prompt": "Hand-lettered words, exactly: \"Chart Your Course\" on ONE single line, filling the full width of the picture, nothing else. Uncial medieval lettering like an old chronicle: round, heavy, sturdy letters. The three capitals C, Y and C are larger decorated initials in deep oxblood red with small ink flourishes. Written by a medieval scribe with a broad quill in dark brown-black iron-gall ink, as it would be written on the parchment in the attached picture: slightly uneven, worn and cracked ink with darker pooled edges. Very easy to read at a small size: bold strokes, clear letters, correct spelling. Fully transparent background, no parchment, no scroll, no border, no shadow."
+}
