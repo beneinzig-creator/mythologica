@@ -3434,12 +3434,12 @@
    "path": "foe/loki/angry",
    "template": "voice",
    "who": "Loki the trickster god, a sly, smooth-voiced man",
-   "noises": "A sharp, irritated male scoff and a short annoyed growl through clenched teeth",
+   "noises": "An annoyed man clicks his tongue, 'tch', then gives a short, offended, breathy scoff, 'hah'",
    "mood": "angry",
    "seconds": 1.0,
    "variants": 2,
-   "avoid": "birds, ravens, animals, cartoon, speech",
-   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
+   "avoid": "growling, snarling, roaring, lion, animals, birds, speech",
+   "note": "Dec 18 2026: human redo; angry-1 is from the earlier 'scoff and growl' prompt and approved. Dec 19: only angry-2 redone with this prompt (Ben: it sounded like a lion growling)"
   },
   {
    "path": "foe/loki/rage",
