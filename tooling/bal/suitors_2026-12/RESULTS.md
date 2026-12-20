@@ -17,3 +17,4 @@ The player bot doesn't aim for the Lords or the feast on purpose, so a person ma
 | 3 Lords, 1 Ambush | 46 | 50 | 59 | 65 | 11 | 50 | 5.4 |
 | 2 Lords, 2 Ambush (875 fights) | 43 | 46 | 56 | 58 | 12 | 43 | 6.1 |
 Lords played per fight fell 1.40 to 1.06, but Ambush went 0.29 to 0.52: the extra removal made up for it. Not easier; within noise of the old deck.
+Ben's call: back to 3 Lords and 1 Ambush (the first deck, 46% / Ody Act I ~50%). Fine to be a little hard; revisit after playtesting.
