@@ -31,5 +31,12 @@ R(`(()=>{const c=G.e.hand.shift();enter(G.e,c);c.dmg=99;sweep()})()`);ok('only t
 pit();const t2=put('tiresias','e');R('G.e.deck=[1,2,3,4,5].map(()=>mk("shade1"));G.e.hand=[mk("shagam")];G.e.mana=0');R('shAct(G.e)');ok('AI: Tiresias drinks 4 and leaves Agamemnon 3',bl()==4);
 pit();const m2=put('mourner','e');R('G.e.hand=[mk("shajax")];G.e.mana=1');R('shAct(G.e)');ok('AI: the Waking Shade drinks when it buys Ajax',R('G.e.mana')==3);
 pit();put('mourner','e');R('G.e.hand=[];G.e.mana=0');ok('AI: but not for nothing',!R('shAct(G.e)'));
+pit();const aj=put('shajax','e'),tw=put('warden','e'),at=put('achil','p');R(`${C(tw)}.tap=1`);
+ok('Ajax: tapped army members beside him can\'t be attacked',!R(`canHit(${C(at)},${C(tw)})`));
+R(`G.sel=[${at}];G.cur=${at};G.tg={};${C(aj)}.tap=1`);ok('tap Ajax and they can',R(`canHit(${C(at)},${C(tw)})`)&&R(`canHit(${C(at)},${C(aj)})`));
+R(`${C(aj)}.tap=0;${C(aj)}.dmg=99;sweep()`);ok('kill Ajax and they can',R(`canHit(${C(at)},${C(tw)})`));
+pit();const aj2=put('shajax','e');R(`G.cmb=launch(G.e,[${C(aj2)}],{})`);ok('Ajax is Steadfast: attacking doesn\'t tap him',!R(`${C(aj2)}.tap`));
+pit();const at3=put('achil','p'),tp3=put('sailor','p');R(`${C(tp3)}.tap=1`);ok('your own tapped army members are not covered by theirs',(put('shajax','e'),put('shanti','e'),R(`isC(${C(tp3)})&&!shWall(${C(tp3)})`)));
+R('G.e.hand=[];G.e.deck=[mk("shade1"),mk("shade1")];FX.libation(G.e,G.p)');ok('Libation draws a card',R('G.e.hand.length')==1);
 ok('hover explains Drink and Restless',R(`(()=>{const L=[];GL(mk('tiresias'),L);GL(mk('shade1'),L);return /Drink/.test(L.join())&&/Restless/.test(L.join())})()`));
 console.log(f?'FAILS '+f:'ALL OK');

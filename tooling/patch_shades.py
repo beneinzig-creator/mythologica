@@ -5,7 +5,8 @@
 #   without tapping can say so (DRINK[id].notap).
 # - Waking Shade (was Mourning Shade; same id): 1 mana 2/3, Drink 2: gain 2 mana. The deck's mana from blood.
 # - Erebus Warden 2/4, Drink 1: 2 damage. Tiresias, Drink X (up to 4): draw X. New: Anticleia, Shade of Agamemnon,
-#   Shade of Ajax (never drinks), Cry of the Dead. Libation of Blood: 0 mana, 2 more blood.
+#   Cry of the Dead. Libation of Blood: 0 mana, 2 more blood and a card.
+# - Shade of Ajax never drinks: Steadfast, and while he is untapped the tapped ones beside him can't be attacked.
 # - Pit of the Dead left the deck. The word "Shade." and its keyword are off every card.
 def _sh(a,b,n=1):
     global out
@@ -19,6 +20,9 @@ _sh("if(c.sick&&t!='h'&&t!='d'&&t!='v'&&t!='k')L.push('Fatigue: cannot attack ye
 _sh(" hdead:s=>'Blood in the pit: '+Math.min(4,s.blood||0)+' of 4.',"," hdead:s=>'Blood in the pit: '+shBlood(s)+'.',")
 _sh("Every death on this field spills more blood into the pit. Keep it dry, and the dead stay silent.",
     "Now the pit is full, and all of them are thirsty. Strike the ones that stoop to drink, and outlast the rest when the blood is gone.")
+# Ajax's shield: one rule, used by the player's clicks, the launch and both attack planners
+_sh("const canHit=(a,T)=>isC(T)&&T.tap&&","const shWall=T=>{const s=sideOf(T);return s?s.bf.find(x=>x!==T&&isId(x,'shajax')&&isC(x)&&!x.tap):0};\nconst canHit=(a,T)=>isC(T)&&T.tap&&!shWall(T)&&")
+_sh("return msg('Only tapped army members can be targeted.');","return msg('Only tapped army members can be targeted.');{const w=shWall(T);if(w)return msg(D[w.id][0]+' stands over '+D[T.id][0]+'. Tapped army members can\\'t be attacked while he is untapped.')}")
 # the trump already spells the Drink rule out, so its hover does not repeat it
 _sh("if(re.test(tx)&&!seen.includes(nm+':')","if(re.test(tx)&&!(nm=='Drink'&&isId(c,'hdead'))&&!seen.includes(nm+':')")
 # Tiresias kept a hidden bonus from his first version (+1/+1 for every 4 cards in both graveyards)
@@ -36,12 +40,15 @@ DEATH.shade1={p:4,fn:(s,o,c)=>{if(c.rt)return;c.rt=1;const i=s.gy.indexOf(c);if(
 D.mourner[0]='Waking Shade';LORE.mourner='Shade of the dead';D.mourner[7]='👁️';
 F('mourner',{c:1,a:2,h:3,f:'',t:'Drink 2: gain 2 mana.'});
 F('warden',{c:2,a:2,h:4,f:'za',t:"Resilient. Range. Drink 1: deal 2 damage to an opponent's army member."});
-F('tiresias',{c:3,a:2,h:3,f:'',t:'Drink X (up to 4): draw X cards.'});
+F('tiresias',{c:3,a:3,h:4,f:'',t:'Drink X (up to 4): draw X cards.'});
 D.shanti=['Anticleia',2,'C',1,4,'','','🕯️','B',1];LORE.shanti='Mother of Odysseus';
 F('shanti',{c:2,a:1,h:4,f:'',t:"Drink 2: tap your opponent's strongest army member. It doesn't untap next turn."});
 D.shagam=['Shade of Agamemnon',3,'C',3,4,'','','👑','B',2];LORE.shagam='Murdered king';
 F('shagam',{c:3,a:3,h:4,f:'',t:'Drink 3: your other army members get +2/+2 permanently.'});
-D.shajax=['Shade of Ajax',3,'C',4,6,'','','🛡️','B',3];LORE.shajax='Silent hero';F('shajax',{c:3,a:4,h:6,f:'',t:''});
+D.shajax=['Shade of Ajax',3,'C',4,6,'','','🛡️','B',3];LORE.shajax='Silent hero';
+/* Ajax never drinks. The tower shield: while he stands, the shades that tapped to drink (or to attack) can't be attacked */
+F('shajax',{c:3,a:4,h:6,f:'s',t:"Steadfast. While Ajax is untapped, your opponent can't attack your tapped army members."});
+D.shajax[6]=FOE.shajax.t;
 Object.assign(RAR,{mourner:'C',shanti:'R',shagam:'L',shajax:'R',libation:'U',crydead:'U'});
 Object.assign(TAG,{shanti:'E',shagam:'E',shajax:'E'});
 Object.assign(LB.cards,{shade1:LB.cards.shade1,
@@ -69,8 +76,8 @@ function shDrink(s,c,n){if(!shCan(s,c))return 0;const K=DRINK[c.id];n=K.x?Math.m
 /* 2 damage: the best army member it kills, else the strongest */
 function shHit(o){const L=tg(o),K=L.filter(x=>fHp(x)<=2&&!(has(x,'z')&&!x.rs));return strongest(K)||strongest(L)}
 
-F('libation',{c:0,t:'Add 2 blood to the pit.',
- ai:s=>s.bf.some(x=>isId(x,'hdead'))?{s:30}:null,fx:s=>{s.blood=shBlood(s)+2;log('Blood is poured: '+s.blood+' in the pit.')}});
+F('libation',{c:0,t:'Add 2 blood to the pit. Draw a card.',
+ ai:s=>s.bf.some(x=>isId(x,'hdead'))?{s:30}:null,fx:s=>{s.blood=shBlood(s)+2;log('Blood is poured: '+s.blood+' in the pit.');draw(s,1)}});
 /* -2/-0 until the caster's next turn. It covers army members that arrive later too, and never takes power below 0 */
 D.crydead=['Cry of the Dead',1,'S',0,0,'',"Your opponent's army members get -2/-0 until your next turn.",'😱','B'];LORE.crydead='Spell';
 F('crydead',{c:1,t:D.crydead[6],fx:(s,o)=>{o.cried=1;log('An eerie cry rises from the pit: opposing army members get -2/-0.')},
