@@ -8739,7 +8739,7 @@ D.shajax=['Shade of Ajax',3,'C',4,6,'','','🛡️','B',3];LORE.shajax='Silent h
 F('shajax',{c:3,a:4,h:6,f:'s',t:"Steadfast. While Ajax is untapped, your opponent can't attack your tapped army members."});
 D.shajax[6]=FOE.shajax.t;
 D.tantal=['Tantalus',2,'C',2,3,'','','💧','B',1];LORE.tantal='The thirsting king';
-F('tantal',{c:2,a:2,h:3,f:'',t:'Whenever another of your army members drinks, Tantalus gets +1/+1 permanently.'});
+F('tantal',{c:2,a:2,h:3,f:'',t:'Whenever another of your army members drinks, Tantalus gets +2/+2 permanently.'});
 D.tantal[6]=FOE.tantal.t;
 Object.assign(RAR,{tantal:'R',mourner:'C',shanti:'R',shagam:'L',shajax:'R',libation:'U',crydead:'U'});
 Object.assign(TAG,{tantal:'E',shanti:'E',shagam:'E',shajax:'E'});
@@ -8764,7 +8764,7 @@ const DRINK={
  tiresias:{n:1,x:4,fx:(s,o,c,n)=>{draw(s,n);log('Tiresias prophesies: '+n+' card'+(n>1?'s':'')+' drawn.')}}};
 function shCan(s,c){const K=c&&DRINK[c.id];return !!K&&isC(c)&&!c.drunk&&!c.tap&&s.bf.includes(c)&&s.bf.some(x=>isId(x,'hdead'))&&shBlood(s)>=K.n}
 function shDrink(s,c,n){if(!shCan(s,c))return 0;const K=DRINK[c.id];n=K.x?Math.max(K.n,Math.min(K.x,n||K.x,shBlood(s))):K.n;
- s.blood=shBlood(s)-n;c.drunk=1;if(!K.notap)c.tap=1;log(fNm(c)+' drinks '+n+' blood from the pit ('+s.blood+' left).');K.fx(s,oppOf(s),c,n);for(const t of cr(s))if(t!==c&&isId(t,'tantal')){t.pa+=1;t.pd+=1;log('Tantalus watches '+fNm(c)+' drink, and his thirst grows: +1/+1.')}sweep();return n}
+ s.blood=shBlood(s)-n;c.drunk=1;if(!K.notap)c.tap=1;log(fNm(c)+' drinks '+n+' blood from the pit ('+s.blood+' left).');K.fx(s,oppOf(s),c,n);for(const t of cr(s))if(t!==c&&isId(t,'tantal')){t.pa+=2;t.pd+=2;log('Tantalus watches '+fNm(c)+' drink, and his thirst grows: +2/+2.')}sweep();return n}
 {const _e=enter;enter=function(s,c){if(c&&c.drunk)c.drunk=0;return _e.apply(this,arguments)}}
 /* 2 damage: the best army member it kills, else the strongest */
 function shHit(o){const L=tg(o),K=L.filter(x=>fHp(x)<=2&&!(has(x,'z')&&!x.rs));return strongest(K)||strongest(L)}
