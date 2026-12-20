@@ -1,0 +1,11 @@
+{
+ "id": "tok2",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1536",
+ "transparent": true,
+ "references": [
+  "0060.jpg",
+  "hero_ody.png"
+ ],
+ "prompt": "One single object: a small, heavy, ANTIQUE GAME PIECE of old dark bronze, like a worn chess piece from a Greek tomb: a stocky little figure of Odysseus (crested helmet, round shield, upright spear) on a thick round base, cast simply and roughly, the shapes blunt and chunky with almost no detail, the metal dark brown-black with dull green verdigris in the hollows and only a few warm dull bronze strokes of light on the top edges of the helmet, shoulders and shield rim. Readable as a bold simple silhouette when only a thumb tall. Painted in oils into the attached map painting by the same hand: FEW, BIG, loose bristle strokes, dull and matte, dark and earthy, sombre storm light from the upper left. NOT shiny, NOT polished, NOT glossy, no glow, no sparkle, no fine engraved detail, no gems, no ornament. It must look old, worn and handmade, as if it belonged to the painting all along. Fully transparent background, no cast shadow, nothing else in the picture, no text."
+}

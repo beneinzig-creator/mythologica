@@ -1,0 +1,10 @@
+{
+ "id": "pdc",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "plc.png"
+ ],
+ "prompt": "Repaint this exact sheet with every place AFTER its light has gone out. Keep every place in exactly the same position, size, shape, viewpoint and brushwork, same transparent background. Change only this: every glow, flame, lit window, ember, coloured light and coloured mist is completely gone, and everything is cold, dead and quiet, in soot grey, slate and dull umber, a clear step darker, no saturated colour anywhere. The campfire is only black ash and charred logs; the furnace is cold and black; the altar has no flame, only ash; the trident is dull dark bronze; the lanterns are dark; the candle is out."
+}

@@ -1,0 +1,8 @@
+{
+ "id": "grass",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "reference": "art/hall/hero_ody.png",
+ "prompt": "A flat texture seen from directly overhead, filling the entire square evenly: bleak storm-dark heath, dead grass and moss, in dark olive-umber, black-brown and dull ochre brush strokes. Very even overall, low contrast, no objects, no rocks, no path, no focal point, no vignette. Use the attached painting ONLY as the style reference: match its paint handling, darkness, palette and mood exactly, as if the same painter made this on the same day. Do not copy its man, ship or composition. A traditional 19th-century-style oil painting on rough canvas: thick impasto and loose, confident bristle-brush strokes you can see, scumbled and dragged paint, dark umber underpainting showing through, dirty yellowed varnish. Big simple shapes with soft lost edges and few crisp accents; detail is suggested by the brush, never rendered. Dark, grim and heavy: soot black, deep umber, slate, cold storm blue-grey, desaturated olive, with sparse dull-gold light. Overcast storm light from the upper left, deep black shadow sides on the right. Absolutely no outlines, no ink, no cartoon, no cute or toy-like miniature look, no clean isometric game asset look, no bright green, no saturated colour, no hyper-detail, no airbrush, no CGI. No text, no letters, no border, no frame. "
+}
