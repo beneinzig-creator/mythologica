@@ -116,8 +116,8 @@ Object.assign(LB.cards,{
 {const x=fFoe('The Phaeacians');if(x){const old=x.n;x.n='The Suitors';x.ic='🍖';x.l=13;x.mt='sfeast';x.bg=['#1c0f0a','#7a4a22'];
  x.hint="The hall keeps filling, and every guest eats what's yours. Throw out the lords who bring them.";
  x.lore=LB.foes[x.n]="Odysseus has been gone for twenty years, and everyone believes he is dead. More than a hundred young nobles have moved into his hall on Ithaca, each wanting to marry Penelope and take his place. They slaughter his herds, drink his wine and plot to murder his son. Penelope held them off for three years: she would choose, she said, when her weaving was done, and every night she unpicked what she had woven. Now the trick is found out and the feast goes on, louder every day. They do not need to beat anyone. They only need to stay.";
- /* placeholder until the Suitors have their own art, music and voice */
- try{SCN[x.n]=SCN[old]}catch(e){}try{FIG[x.n]=FIG[old]}catch(e){}}}
+ /* their own art: fight background, pre-fight figure, portrait and moods, card back (music and voice still to come) */
+ try{SCN[x.n]={id:'suitors',bg:x.bg}}catch(e){}try{FIG[x.n]='suitors'}catch(e){}try{FFH.suitors=[33,18,.22]}catch(e){}try{FMOOD.add('suitors')}catch(e){}try{ENBX.add('suitors')}catch(e){}}}
 DK('The Suitors',{d:'sround:2,sambush,santin:2,seury,smaid:2,sirus,smelan,sarms:3,smast:2,slord:3'});
 """
 _i=out.rfind('</script>')
