@@ -32,8 +32,8 @@ poly();R(`(()=>{const s=mk('song');enter(G.e,s);s.sick=0;s.dmg=s.d-1;G.e.hand=[m
 ok('a Song-Caller at 1 health (it draws whenever you attack) is kept',R(`aiKeep(G.e.bf.find(x=>isId(x,'song')))`)&&!R('aiSalvage(G.e,{})'));
 poly();R(`(()=>{const s=mk('scout');enter(G.e,s);s.sick=0;s.dmg=1;G.e.hand=[mk('elder')];G.e.mana=1})()`);
 ok('a Siren Scout at 1 health (its ability was on entering) is offered',!R(`aiKeep(G.e.bf.find(x=>isId(x,'scout')))`)&&R('aiSalvage(G.e,{})')==1);
-poly();R(`(()=>{const w=mk('warden');enter(G.e,w);w.dmg=w.d-1})()`);ok('a Warden with no other Shade to buff is not kept',!R(`aiKeep(G.e.bf.find(x=>isId(x,'warden')))`));
-R(`enter(G.e,mk('shade1'))`);ok('a Warden buffing another Shade is kept',R(`aiKeep(G.e.bf.find(x=>isId(x,'warden')))`)==1);
+poly();R(`(()=>{const w=mk('warden');enter(G.e,w);w.dmg=w.d-1})()`);ok('a Warden with nothing to buff is not kept',!R(`aiKeep(G.e.bf.find(x=>isId(x,'warden')))`));
+R(`FOE.warden.aura=x=>[0,1];enter(G.e,mk('shade1'))`);ok('an army member whose aura buffs another is kept',R(`aiKeep(G.e.bf.find(x=>isId(x,'warden')))`)==1);
 // offering order for Polyphemus: Cheese first, then Sheep, Scouts, then the Elder
 poly();R(`(()=>{for(const id of ['elder','cscout','sheep']){const u=mk(id);enter(G.e,u);u.sick=0}G.e.hand=[mk('poly'),mk('cheese')]})()`);
 await R('enemyTurn()');const left=R("cr(G.e).map(x=>x.id).join()");

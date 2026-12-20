@@ -17,10 +17,7 @@ R(`G.turn++;var c=mk('hird');enter(G.p,c)`);ok('next turn first tapped again',R(
 setup('odin',5);R(`G.e.bf.push(mk('ltax'));var sp=mk('hurl');G.p.hand=[sp,mk('hurl')];`);
 ok('Loki\'s Toll no longer taxes spells (rework 2026-12-08)',R(`cost(G.p.hand[0])==D.hurl[1]`));
 R(`G.p.hand=[];`);
-// The blood pit
-setup('ody',3);R(`G.e.bf.push(mk('hdead'));G.e.blood=0;var x=mk('hird');enter(G.p,x);x.dmg=9;sweep();`);
-ok('blood pit: a death fills a drop',R('G.e.blood')==1);
-R(`var shd=mk('mourner');enter(G.e,shd)`);ok('a Shade drinks and speaks (+1/+1, unblockable Mourner)',R('G.e.blood')==0&&R('shd.spoke==1&&shd.ub==1&&pwr(shd)==4'));
+// The blood pit: see ut86_shades.js
 // Naglfar
 /* Naglfar (Corpse-Cold) replaced by the Ship of the Dead: see ut73_hellegion.js */
 // Scorched
