@@ -1,0 +1,10 @@
+{
+ "id": "icons",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "hero_ody.png"
+ ],
+ "prompt": "Four separate small emblems in an exact 2 by 2 grid, each centred in its own quarter with wide empty space round it, none touching. Top left: a short bronze torch with a big bold orange flame. Top right: a golden laurel wreath, open at the top, thick leaves. Bottom left: a deep blood-red heart cut from garnet in a thin worn gold setting. Bottom right: a small closed golden treasure casket with a round lid. Each one a bold, simple, chunky silhouette, clear when only as tall as a line of writing, with a dark umber edge so it stands out on tan parchment. Painted in oils by the painter of the attached picture: thick strokes, rich old colour, strong highlights. Not cartoon, not an emoji, no glow. Fully transparent background, no shadow, no text."
+}

@@ -17,12 +17,15 @@ _JSMTE = r"""
   t.style.removeProperty('transform');t.style.removeProperty('top');t.style.removeProperty('bottom');
   let r=t.getBoundingClientRect();if(!r.width)return;
   const sc=r.width/(t.offsetWidth||r.width)||1,c=clipRect(t);
+  // on the painted map the title is a scroll with rollers: stay clear of it as well
+  const hd=document.documentElement.classList.contains('m3on')&&document.querySelector('.mapfull>.mhd');if(hd){const h=hd.getBoundingClientRect();if(r.right>h.left-54&&r.left<h.right+54)c.T=Math.max(c.T,h.bottom+22)}
   const below=t.classList.contains('dn');
   if(!below&&r.top<c.T+M){t.style.setProperty('bottom','auto','important');t.style.setProperty('top','62px','important')}
   else if(below&&r.bottom>c.B-M){t.style.setProperty('top','auto','important');t.style.setProperty('bottom','62px','important')}
   r=t.getBoundingClientRect();
   let dx=0;if(r.width>c.R-c.L-2*M)dx=c.L+M-r.left;else if(r.left<c.L+M)dx=c.L+M-r.left;else if(r.right>c.R-M)dx=c.R-M-r.right;
-  if(dx)t.style.setProperty('transform','translateX(calc(-50% + '+(dx/sc).toFixed(1)+'px))','important')}
+  let dy=0;if(hd){const h=hd.getBoundingClientRect(),T=r.right+dx>h.left-54&&r.left+dx<h.right+54?Math.max(c.T,h.bottom+22):c.T+M;if(r.bottom>c.B-M)dy=c.B-M-r.bottom;if(r.top+dy<T)dy=T-r.top}
+  if(dx||dy)t.style.setProperty('transform','translate(calc(-50% + '+(dx/sc).toFixed(1)+'px),'+(dy/sc).toFixed(1)+'px)','important')}
  if(typeof document.addEventListener=='function')document.addEventListener('mouseover',e=>{const wn=e.target&&e.target.closest&&e.target.closest('.wn');if(!wn||wn.contains(e.relatedTarget))return;try{place(wn)}catch(err){}},true);
 })();
 """

@@ -1,0 +1,48 @@
+#m3c{position:absolute;left:0;top:0;z-index:0;display:block;pointer-events:none}
+html.m3on .mapfull .tmap>svg{display:none}
+html.m3on .mapfull .tmap::after{display:none!important}
+html.m3on .mapfull .wn{opacity:1!important;transform-origin:50% 100%}
+html.m3on .mapfull .wn .mi{position:relative;border-color:#2c1e10;box-shadow:1px 0 0 #1f150b,2px 1px 0 #1f150b,3px 1px 0 #150e07,4px 2px 0 #150e07,6px 5px 8px #000d}
+html.m3on .mapfull .wn .mi img{filter:brightness(.92) saturate(.8) sepia(.12)}
+html.m3on .mapfull .wn:disabled .mi{filter:brightness(.62) saturate(.6)}
+html.m3on .mapfull .wn.fin .mi{opacity:1;filter:brightness(.36) saturate(.3)}
+html.m3on .mapfull .wn.walk .mi{box-shadow:1px 0 0 #3a2812,2px 1px 0 #3a2812,3px 1px 0 #24170a,0 0 0 1.5px #a8813fcc,0 0 14px 2px #c8641e66,6px 6px 8px #000d}
+html.m3on .mapfull .wn.go .mi{animation:m3glow 2.6s ease-in-out infinite!important;border-color:#8a5f26;box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #d99a3c,0 0 20px 5px #e0701c88,6px 6px 8px #000d}
+html.m3on .mapfull .wn.go:hover .mi,html.m3on .mapfull .wn.walk:hover .mi{filter:brightness(1.18)}
+html.m3on .mapfull .wn.cur .mi{opacity:1!important;filter:brightness(.8)!important}
+/* important: the game's own fitting and its intro animation also write these */
+html.m3on .mapfull .tmap>.wn{left:0!important;top:0!important;translate:var(--m3p)!important;zoom:var(--m3z)!important}
+html.m3walk .mapfull .wn .tipx{display:none!important}
+@keyframes m3glow{0%,100%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #b87a2c,0 0 14px 3px #d8601a77,6px 6px 8px #000d}50%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #e0a046,0 0 26px 8px #e8701caa,6px 6px 8px #000d}}
+html.m3on .mapfull .wn.elt:after{color:#c08a34;text-shadow:0 1px 2px #000,0 0 6px #000}
+html.m3on .mapfull .wn.elt:not(.go) .mi{border-color:#7a5a24}
+html.m3on .mapfull .ptokw{opacity:0!important}
+html.rmo.m3on .mapfull .wn.go .mi{animation:none!important}
+
+/* the stops are painted places in the land; the buttons stay on top of them, unseen */
+html.m3on .mapfull .tmap>.wn>.mi{opacity:0!important;animation:none!important}
+html.m3on .mapfull .wn.elt:after{display:none!important}
+html.m3on .mapfull .wn .hit{inset:-42px -26px -8px!important;border-radius:40%}
+html.m3on .mapfull .wn .ptokw{left:24px;bottom:-14px}
+html.m3on .mapfull .wn.oto{box-shadow:none;animation:none}
+
+/* the title is written on an unrolled scroll, the hover text on a hanging one */
+html.m3on:not(.ph) .mapfull .mhd{background:none;border:0;box-shadow:none;margin-top:32px;padding:7px 34px 10px;max-width:min(640px,calc(100vw - 320px));filter:none}
+html.m3on:not(.ph) .mapfull .mhd::before{content:'';position:absolute;inset:-30px -54px -28px;z-index:-1;border-style:solid;border-width:44px 62px;border-image:url(art/game/map3d/ui/title.webp) 170 172 170 172 fill/44px 62px stretch;filter:brightness(.86) saturate(.92) drop-shadow(0 7px 7px #000c)}
+html.m3on:not(.ph) .mapfull .mhd .ovt{color:#2a1508;text-shadow:0 1px 0 #f1d9a366,0 0 1px #2a1508}
+html.m3on:not(.ph) .mapfull .mhd .dsub{color:#2e1a0b!important}
+html.m3on:not(.ph) .mapfull .mhd .dsub+.dsub{color:#4a2b12!important;border-top:1px solid #5a351888}
+html.m3on:not(.ph) .mapfull .wn .tipx{box-sizing:border-box;width:250px;padding:5px 2px 6px;color:#241307!important;background:none!important;box-shadow:none!important;border-radius:0;border-style:solid!important;border-width:19px 34px!important;border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186 fill/19px 34px stretch!important;filter:brightness(.93) drop-shadow(0 6px 6px #000c);animation:m3unroll .2s ease-out}
+html.m3on:not(.ph) .mapfull .wn .tipx b{color:#6a1a0a}
+html.m3on:not(.ph) .mapfull .wn .tipx .flore{color:#4a3018;opacity:1}
+@keyframes m3unroll{from{clip-path:inset(0 0 78% 0)}to{clip-path:inset(0 0 0 0)}}
+html.rmo.m3on .mapfull .wn .tipx{animation:none!important}
+html.m3on:not(.ph) .mapfull .wn .tipx .flore+br{display:none}
+html.m3on:not(.ph) .mapfull .wn .tipx .flore{margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #5a351855}
+html.m3on:not(.ph) .mapfull .mhd .ovt .m3ttl{display:block;width:clamp(250px,24vw,370px);aspect-ratio:1476/282;height:auto;margin:1px auto -2px;max-width:none;filter:contrast(1.12)}
+html.m3on:not(.ph) .mapfull .mhd .ovt .m3act{display:block;font:italic 16px/1 var(--fb);letter-spacing:.04em;margin-bottom:7px;color:#6a1a0a}
+html.m3on:not(.ph) .mapfull .mhd .ico{width:1.75em!important;height:1.75em!important;object-fit:contain;vertical-align:-.5em;margin:0 1px 0 3px;filter:drop-shadow(0 1px 1px #2a150899)}
+html.m3on:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/ui/action.webp)}
+html.m3on:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory.webp)}
+html.m3on:not(.ph) .mapfull .mhd .ico[src*="life"]{content:url(art/game/map3d/ui/life.webp)}
+html.m3on:not(.ph) .mapfull .mhd .ico[src*="gift"]{content:url(art/game/map3d/ui/gift.webp)}
