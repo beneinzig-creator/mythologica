@@ -1,0 +1,62 @@
+{
+ "ody": [
+  "Odysseus",
+  "King of Ithaca",
+  "“The way home is the only teacher; every shore is a mirror.”",
+  "Offer cheap bodies for mana to trade up into bigger threats.",
+  [
+   "Phalanx",
+   "Raiders",
+   "Offerings"
+  ],
+  [
+   50,
+   81.8
+  ]
+ ],
+ "odin": [
+  "Odin",
+  "The Allfather",
+  "“Wisdom is bought in the coin of the self.”",
+  "Life is a resource: pay life for mana, and grow stronger when Wounded.",
+  [
+   "Berserkers",
+   "Valhalla",
+   "Runes"
+  ],
+  [
+   49.4,
+   80
+  ]
+ ],
+ "wukong": [
+  "Sun Wukong",
+  "The Monkey King",
+  "“I have no name that holds.”",
+  "Chain Strikes, Tricks and Leaps to build Momentum; the more you play, the harder it hits.",
+  [
+   "Clones",
+   "Staff",
+   "Trickster"
+  ],
+  [
+   50.1,
+   78
+  ]
+ ],
+ "thoth": [
+  "Thoth",
+  "Scribe of the Gods",
+  "“What is written is made real, and what is erased was never so.”",
+  "Take things apart and rewrite them: Sunder, Inscribe, and wear Names.",
+  [
+   "Sundered",
+   "Scribes",
+   "Names"
+  ],
+  [
+   50,
+   82.2
+  ]
+ ]
+}

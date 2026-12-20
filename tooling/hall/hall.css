@@ -1,0 +1,55 @@
+#hall *,#ttl *{font-variant-ligatures:none!important;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0!important}
+#hall{position:fixed;inset:0;z-index:200;overflow:hidden;background:#080604;contain:strict;display:none;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0;--fd2:'Cinzel Decorative',Georgia,serif;--fb2:'IM Fell English','Palatino Linotype',Georgia,serif}
+#hall .cam{position:absolute;inset:0;transform-origin:50% calc(var(--top) + var(--H)*.92);will-change:transform}
+#hall .track{position:absolute;inset:0;will-change:transform}
+#hall .bay{position:absolute;top:var(--top);width:100%;height:var(--H);overflow:hidden;display:none}
+#hall .bay::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#060403 0,#0000 7%,#0000 93%,#060403 100%)}
+#hall .pic{position:absolute;top:0;left:50%;height:var(--H);width:calc(var(--H)*2.25);margin-left:calc(var(--H)*-1.125)}
+#hall .wall{position:absolute;inset:0;width:100%;height:100%}
+#hall .pnt{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;overflow:hidden;background:#0d0906}
+#hall .pnt img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.97) sepia(.06) contrast(1.02)}
+#hall .pnt::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 60px 10px #000d;background:linear-gradient(#000a,#0000 18%,#0000 70%,#ffb35a14),radial-gradient(ellipse 80% 70% at 50% 75%,#0000 50%,#0006 100%)}
+#hall img{user-select:none;-webkit-user-drag:none}
+#hall .dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 85% at 50% 45%,#0000 45%,#0a0604b8 100%),linear-gradient(#0a060488,#0000 18%),linear-gradient(0deg,#0a0604f0,#0a0604b0 8%,#0000 20%)}
+#hall canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#hall canvas.fx{mix-blend-mode:screen}
+/* the nameplate: engraved brass under the frame, part of the room */
+#hall .plq{position:absolute;width:calc(var(--H)*.49);height:calc(var(--H)*.134);transform:translate(-50%,-50%);background:radial-gradient(ellipse 62% 70% at 50% 52%,#e9c67a8c,#e9c67a00 100%),url(art/game/hall/plaque.webp) center/100% 100%;filter:brightness(1.15) drop-shadow(0 4px 6px #000c);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(var(--H)*.003);padding:0 calc(var(--H)*.03);box-sizing:border-box}
+#hall .b-odin .plq{filter:saturate(.45) brightness(1.15) drop-shadow(0 4px 6px #000c)}
+#hall .plq *{color:#120802;text-shadow:0 1px 0 #f6dc9ca0}
+#hall .plq .n{font:700 calc(var(--H)*.034)/1 var(--fd2);letter-spacing:.06em;white-space:nowrap}
+#hall .plq .ep{font:700 calc(var(--H)*.0145)/1.1 var(--fd2);letter-spacing:.14em}
+#hall .plq .q{font:italic calc(var(--H)*.0198)/1.04 var(--fb2);text-wrap:balance;-webkit-text-stroke:.25px #120802}
+/* what you can do here */
+#hall .hui{position:absolute;inset:0;opacity:0;font-family:var(--fb2)}
+#hall .inf{position:absolute;left:50%;bottom:max(10px,1.4vh);transform:translateX(-50%);width:min(760px,60vw);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#hall .inf.on{opacity:1;visibility:visible;transition:opacity .6s .75s,visibility 0s .75s}
+#hall .pl{font-size:clamp(15px,1.9vh,20px);line-height:1.15;color:#f0ddb2;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 14px #000}
+#hall .pl i{color:#cda96a;white-space:nowrap}
+#hall .row{display:flex;align-items:center;justify-content:center;gap:22px}
+#hall button{font-family:var(--fd2);font-weight:700;cursor:pointer;border:0;background:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
+#hall button:focus-visible{outline:2px solid #ffe2a0;outline-offset:3px;border-radius:4px}
+#hall .beg{min-width:230px;padding:.62em 1.8em .56em;font-size:clamp(14px,1.75vh,18px);letter-spacing:.08em;color:#140902;text-shadow:0 1px 0 #f8e2aab0;background:linear-gradient(#f3cf7f9c,#d9a94e7a) center/calc(100% - 10px) calc(100% - 10px) no-repeat,url(art/game/hall/plaque.webp) center/100% 100%;filter:brightness(1.12) drop-shadow(0 3px 8px #000c);transition:filter .15s,transform .15s;white-space:nowrap}
+#hall .beg:hover{filter:brightness(1.3) drop-shadow(0 0 12px #f0b25099);transform:translateY(-1px)}
+#hall .lk{font-size:clamp(12px,1.45vh,15px);letter-spacing:.05em;color:#d9ba7c;text-shadow:0 1px 2px #000,0 0 8px #000;padding:8px 2px;white-space:nowrap;transition:color .15s}
+#hall .lk:hover{color:#ffe9b8}
+#hall .mn{position:absolute;bottom:max(10px,1.6vh);display:flex;flex-direction:column;gap:2px}
+#hall .mn.l{left:max(20px,env(safe-area-inset-left,0px));align-items:flex-start}#hall .mn.r{right:max(20px,env(safe-area-inset-right,0px));align-items:flex-end}
+#hall .cont{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:14px;max-width:46vw;display:none}#hall .cont.on{display:block}
+#hall .cont .beg{min-width:0;font-size:clamp(12px,1.5vh,15px)}
+#hall .arr{--f:0;position:absolute;top:40%;width:clamp(48px,4.6vw,80px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#5a4224,#2a1c0e 70%);transition:opacity .3s,filter .15s;
+ box-shadow:0 0 0 2px #b88a3e,0 0 0 4px #3a2812,0 6px 16px #000c,0 0 calc(var(--f)*40px) calc(var(--f)*10px) #f0b25088;color:#e9c77e;font:400 clamp(22px,2.1vw,38px)/1 Georgia,serif!important;text-shadow:0 1px 0 #000}
+#hall .arr:hover{filter:brightness(1.3)}#hall .arr:disabled{opacity:.22;cursor:default;filter:none}
+#hall .arr.l{left:max(3.5%,env(safe-area-inset-left,0px))}#hall .arr.r{right:max(3.5%,env(safe-area-inset-right,0px))}
+#hall .veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .38s}#hall.out .veil{opacity:1}
+/* phones on their side: the room is small, so the plate keeps only the name */
+#hall.small .plq .ep,#hall.small .plq .q{display:none}#hall.small .plq{height:calc(var(--H)*.1)}#hall.small .plq .n{font-size:calc(var(--H)*.052)}
+#hall.small .pl{font-size:12.5px}#hall.small .pl i{display:none}#hall.small .inf{gap:2px;width:56vw;bottom:5px}#hall.small .beg{font-size:12px;min-width:150px}#hall.small .lk{font-size:10.5px;padding:7px 2px}#hall.small .row{gap:12px}#hall.small .mn{gap:0;bottom:4px}
+/* tall windows: the room sits on top, the words below it */
+#hall.tall .dim{background:linear-gradient(#0a060466,#0000 12%)}#hall.tall .bay::before{content:'';position:absolute;inset:80% 0 0;z-index:1;background:linear-gradient(#0000,#080604 92%)}
+#hall.tall .plq{z-index:2}#hall.tall .inf{top:calc(var(--H) + 6px);bottom:auto;width:88vw;gap:12px}#hall.tall .pl{font-size:17px}#hall.tall .pl i{display:block;margin-top:4px}#hall.tall .row{flex-wrap:wrap}#hall.tall .beg{font-size:17px;order:-1;min-width:70vw}#hall.tall .cont .beg{min-width:0;font-size:12px}
+#hall.tall .lk{font-size:13.5px}#hall.tall .arr{top:calc(var(--H)*.42)}#hall.tall .arr.l{left:6px}#hall.tall .arr.r{right:6px}
+/* the small print of the old home screen: what a new run does to a saved one, and that results are shared */
+#hall .sm{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:16px;width:min(250px,17vw);font-size:12.5px;line-height:1.25;color:#cdb58a;text-shadow:0 1px 2px #000,0 0 6px #000}#hall .cont.on~.sm{top:56px}
+#hall.small .sm{font-size:10px;width:24vw;top:10px}#hall.small .cont.on~.sm{top:46px}#hall.tall .sm{top:auto;bottom:74px;left:20px;right:20px;width:auto;text-align:center;font-size:12px}
+#hallfog{position:fixed;inset:0;width:100%;height:100%;z-index:215;pointer-events:none;display:none}
