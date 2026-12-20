@@ -11,7 +11,8 @@
   "amb": "{sound}. Seamless looping background ambience for a rest screen in a Greek mythology card game. Calm and steady, nothing sudden, so players can think. Real acoustic sources only. No speech, no electronic sounds.{avoid}",
   "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in {setting}. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
   "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
-  "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}"
+  "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}",
+  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}"
  },
  "realms": {
   "greek": {
@@ -3420,73 +3421,80 @@
   },
   {
    "path": "foe/loki/idle",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A soft, sly, sneaky snicker under the breath and a raven's quiet croak",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A quiet, amused male hum through a smirk, a soft breathy 'hm-hm' under the breath",
    "mood": "waiting and scheming",
    "seconds": 1.6,
    "variants": 1,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/angry",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A sharp, offended hiss and a raven's harsh, angry caw",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A sharp, irritated male scoff",
    "mood": "angry",
    "seconds": 1.0,
    "variants": 2,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "growling, snarling, lion, birds, ravens, animals, speech",
+   "note": "Do not regenerate. angry-1: approved scoff. angry-2 (Dec 20 2026): made from its own prompt, see audio/manifest.json; Ben rejected a growl, a 'tch' and a spoken 'What?!' as too much. Played quieter via SOFT in levels.py"
   },
   {
    "path": "foe/loki/rage",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A shrill, furious trickster's cackle turning into a snarl, with ravens shrieking",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A furious male shout without words that cracks into a snarling, unhinged laugh, a sly man losing his composure",
    "mood": "furious",
    "seconds": 1.4,
    "variants": 1,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/happy",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A gleeful, mischievous giggle and a raven's pleased chuckling croak",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A sly, delighted, smug male chuckle, 'heh-heh'",
    "mood": "pleased with a trick",
    "seconds": 1.2,
    "variants": 2,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/worry",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A nervous, uncertain little hum and a raven shuffling its feathers",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A nervous, uncertain male 'hmm?' with a quick sharp breath in",
    "mood": "worried",
    "seconds": 1.2,
    "variants": 1,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/sad",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A long, deflated sigh fading into silence and a lone raven's low croak",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A long, deflated male sigh trailing off into a bitter little laugh",
    "mood": "defeated",
    "seconds": 1.6,
    "variants": 1,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/win",
-   "template": "mood",
-   "who": "Loki's Court, the trickster god Loki of Norse myth with his sly imps, shape-changers and black ravens",
-   "noises": "A crowd of sly imps cackling and snickering in delight while ravens caw and flap",
-   "mood": "they have won",
+   "template": "voice",
+   "who": "Loki the trickster god, a sly, smooth-voiced man",
+   "noises": "A gleeful, theatrical male laugh of a trickster who has fooled everyone, ringing through a great wooden hall",
+   "mood": "he has won",
    "seconds": 2.5,
    "variants": 2,
-   "avoid": "words, speech, music, metal clanking, movie monster, cartoon"
+   "avoid": "birds, ravens, animals, cartoon, speech",
+   "note": "Dec 18 2026: redo as a human man (Ben: the first set sounded like birds)"
   },
   {
    "path": "foe/loki/dead",
@@ -3495,7 +3503,8 @@
    "seconds": 1.4,
    "variants": 1,
    "influence": 0.5,
-   "sound": "An empty cloak dropping onto wooden floorboards with a puff of breath and a few raven feathers settling"
+   "sound": "A heavy cloak collapsing onto wooden floorboards with a surprised, fading male exhale",
+   "avoid": "birds, ravens, feathers, animals, words, metallic ringing"
   },
   {
    "path": "foe/loki/rule",
@@ -3504,8 +3513,8 @@
    "seconds": 1.4,
    "variants": 2,
    "influence": 0.5,
-   "sound": "A quick sleight of hand: cloth whisked away and a card flicked out of sight, then a raven's wings fluttering",
-   "avoid": "metallic ringing"
+   "sound": "A quick sleight of hand: a cloth whisked away and a sharp finger snap",
+   "avoid": "birds, ravens, wings, animals, words, metallic ringing"
   },
   {
    "path": "foe/loki/big",
@@ -3514,7 +3523,8 @@
    "seconds": 2.0,
    "variants": 1,
    "influence": 0.5,
-   "sound": "A shape-shifting rush: a cloak swirling, a burst of raven wings, then a sly breathy laugh"
+   "sound": "A heavy cloak swirling through the air, then a low, triumphant male chuckle, close and sly",
+   "avoid": "birds, ravens, wings, animals, words, metallic ringing"
   },
   {
    "path": "foe/loki/sting",
