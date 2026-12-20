@@ -1349,15 +1349,15 @@
   "palette": "ashen blue-grey with tarnished bronze-green and a trace of faded purple"
  },
  "shajax": {
-  "composition": "seen large from behind and to the side, filling the picture, his face turned away in profile over a massive shoulder; beside him, planted upright on the ground and as tall as his chest, stands his famous tower shield: a huge, tall, half-cylinder rectangle of layered ox-hide rimmed and studded with tarnished bronze, like a wall (not round, not oval), his hand resting on its top edge; empty mist all around; no blood, no pit, no helmet, no ships, no fire",
-  "palette": "cold slate grey and deep teal"
+  "composition": "seen large from behind and to the side, his face turned away in profile with one faintly glowing eye, his hand on top of his huge, tall, half-cylinder rectangular tower shield, which is as see-through as he is; his outline glows, his hair and robe stream away as smoke, and below the waist he dissolves into mist. No flesh colour, no blood, no pit, no helmet, no ships, no fire",
+  "palette": "luminous blue-white and teal against near-black"
  },
  "crydead": {
   "composition": "a rushing wave of ghostly figures sweeping diagonally at the viewer out of blackness, mouths open in a wail, hair and shrouds streaming into mist, the edge of the dark pit low in the foreground",
   "palette": "sickly pale green-white against black"
  },
  "hdead": {
-  "composition": "the square trench fills the lower and middle picture, seen from a low angle at one corner, its still dark surface reflecting the pale sky, mist curling over the cut earth; only a few very faint shades far off in the fog",
-  "palette": "deep crimson against ash grey"
+  "composition": "seen from above at a steep, tilted angle, the sharp-cornered trench cutting diagonally across the picture; the blood swirls in a slow whirlpool around a bottomless black centre, and in its surface are the reflections of a crowd of wailing ghost faces, though nobody stands at the edge; blood-red vapour coils up out of it like grasping fingers, cracks spread through the black ground from its corners, and a bronze sacrificial sword lies at the rim",
+  "palette": "deep crimson and black with ghostly pale green reflections"
  }
 }
