@@ -10,3 +10,10 @@ Forced sims: every regular fight of Acts I-II is this opponent, 4 heroes, about 
 
 Rerun: `run.sh <html> <outdir> "The Suitors" <tag> 5`, then `an.py <outdir>`.
 The player bot doesn't aim for the Lords or the feast on purpose, so a person may do a little better.
+
+## Dec 20: one Lord swapped for a second Ambush at Sea (Ben's call)
+| build | player win | Ody | Odin | Wukong | Thoth | Ody Act I | life lost in wins |
+|---|---|---|---|---|---|---|---|
+| 3 Lords, 1 Ambush | 46 | 50 | 59 | 65 | 11 | 50 | 5.4 |
+| 2 Lords, 2 Ambush (875 fights) | 43 | 46 | 56 | 58 | 12 | 43 | 6.1 |
+Lords played per fight fell 1.40 to 1.06, but Ambush went 0.29 to 0.52: the extra removal made up for it. Not easier; within noise of the old deck.

@@ -118,7 +118,7 @@ Object.assign(LB.cards,{
  x.lore=LB.foes[x.n]="Odysseus has been gone for twenty years, and everyone believes he is dead. More than a hundred young nobles have moved into his hall on Ithaca, each wanting to marry Penelope and take his place. They slaughter his herds, drink his wine and plot to murder his son. Penelope held them off for three years: she would choose, she said, when her weaving was done, and every night she unpicked what she had woven. Now the trick is found out and the feast goes on, louder every day. They do not need to beat anyone. They only need to stay.";
  /* placeholder until the Suitors have their own art, music and voice */
  try{SCN[x.n]=SCN[old]}catch(e){}try{FIG[x.n]=FIG[old]}catch(e){}}}
-DK('The Suitors',{d:'sround:2,sambush,santin:2,seury,smaid:2,sirus,smelan,sarms:3,smast:2,slord:3'});
+DK('The Suitors',{d:'sround:2,sambush:2,santin:2,seury,smaid:2,sirus,smelan,sarms:3,smast:2,slord:2'});
 """
 _i=out.rfind('</script>')
 assert _i>0
