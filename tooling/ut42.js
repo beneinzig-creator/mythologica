@@ -4,7 +4,7 @@ src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=m
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const setup=(ch,i)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.rt[0]=${i};G.fi=0;fight();G.phase='main';G.p.life=20;G.p.mana=9;G.p.bf=[]`);
-for(const [ch,names] of [['ody','lhz canto mouth hdead blackship hitr'],['odin','pgrow rwall ffire bland naglf ltax']]){names.split(' ').forEach((t,i)=>{
+for(const [ch,names] of [['ody','lhz canto mouth hdead sfeast hitr'],['odin','pgrow rwall ffire bland naglf ltax']]){names.split(' ').forEach((t,i)=>{
  setup(ch,i);
  ok(ch+' '+t+' in enemy hand, not on field, hand=4',R(`G.e.hand.some(c=>c.id=='${t}')&&!G.e.bf.some(c=>c.id=='${t}')&&G.e.hand.length==4`));
  ok(ch+' '+t+' not duplicated in deck',R(`G.e.deck.every(c=>c.id!='${t}')`));

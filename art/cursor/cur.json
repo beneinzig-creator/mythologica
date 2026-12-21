@@ -1,0 +1,10 @@
+{
+ "id": "cur",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "arrow.png"
+ ],
+ "prompt": "One single object on a fully transparent background: a royal golden arrowhead pointer, the same design as the attached one: a broad curved blade with a raised central ridge, two swept barbs, a collar and two scrolled volutes behind it, pointing exactly to the RIGHT, level, seen straight on, perfectly symmetrical about its horizontal axis, filling the width. Make it far more regal than the attached one: solid polished royal gold, rich and gleaming, crisp bright bevelled edges, deep warm amber shadows, fine engraved laurel lines on the blade, and one round deep crimson ruby set in the collar. Clean gold with no dirt, rust or grey patina. Painted in oils, strong simple contrast so it still reads as a gold arrow when tiny. No text, no background, no shadow."
+}

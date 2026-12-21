@@ -28,6 +28,7 @@ HEADS = {
 # Medallion head positions from juice.js FFH: [x%, y%, crop side as share of height].
 # Widened 1.8x into a head-and-shoulders square, head in the upper part of the frame.
 FFH = {
+    'suitors': (33, 18, .22),
     'circe': (46, 10, .2), 'hector': (46, 18, .22), 'erlang': (47, 11, .2), 'ironfan': (45, 14, .22),
     'redboy': (45, 15, .22), 'macaque': (45, 15, .22), 'whitebone': (46, 13, .22), 'sekhmet': (45, 10, .2),
     'set': (43, 15, .22), 'sphinx': (57, 30, .35), 'fafnir': (46, 18, .3), 'hrungnir': (45, 9, .22),
@@ -61,7 +62,7 @@ NAMES = {'poly': 'Polyphemus the Cyclops', 'bulldemon': 'the Bull Demon King',
          'beelzebub': 'Beelzebub, Lord of the Flies', 'abaddon': 'Abaddon, the Opened Abyss',
          'apophis': 'Apophis, the Serpent of Chaos',
          'lotus': 'the Lotus-Eaters', 'sirens': 'the Sirens', 'shades': 'the Shades of Hades',
-         'phaeacians': 'the Phaeacians', 'cicones': 'the Cicones', 'cattle': 'the Cattle of the Sun',
+         'phaeacians': 'the Phaeacians', 'suitors': 'Antinous, ringleader of the Suitors', 'cicones': 'the Cicones', 'cattle': 'the Cattle of the Sun',
          'charybdis': 'Charybdis, the whirlpool', 'jotnar': 'the Jotnar', 'fenrir': 'Fenrir the wolf',
          'forge': 'the Dwarven Forge', 'muspelheim': 'Muspelheim', 'hel': 'Hel', 'loki': 'Loki', 'norns': 'the Norns',
          'wildhunt': 'the Wild Hunt', 'heavenlyhost': 'the Heavenly Host', 'spider': 'the Spider Cave',
@@ -74,6 +75,7 @@ NAMES = {'poly': 'Polyphemus the Cyclops', 'bulldemon': 'the Bull Demon King',
          'paimon': 'King Paimon', 'beast': 'the Beast of the Sea', 'scylla': 'Scylla'}
 # Who the portrait is of, where the painting shows a group, a scene or something unusual.
 LEAD = {
+    'suitors': 'the young man in the purple cloak with the gold wreath',
     'lotus': 'the reclining youth with the flower crown', 'sirens': 'the bird-bodied siren woman in front',
     'shades': 'the lead ghost warrior, a skull face under a crested helmet',
     'phaeacians': 'the man in the purple cloak on the ship prow', 'cicones': 'the warrior in the wolf-pelt hood',

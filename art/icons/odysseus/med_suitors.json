@@ -1,0 +1,7 @@
+{
+ "id": "med",
+ "model": "gpt-image-2.5-sunburst",
+ "quality": "high",
+ "size": "1024x1024",
+ "prompt": "A round medallion portrait for a game map, painted like an old bronze coin or a roundel from a Greek vase: a circular picture with a worn bronze rim that fills the frame, on a fully transparent background outside the circle. Rustic 1990s hand-painted style, gouache, bold and readable at 32 pixels. No text, no letters.\n\nSubject: The Suitors: a golden two-handled wine cup overflowing with dark red wine above a roast on a platter, on a dark red ground."
+}
