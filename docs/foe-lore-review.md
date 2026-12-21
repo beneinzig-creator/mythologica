@@ -26,9 +26,9 @@ The Cyclops shepherd ate six of Odysseus's men in his cave, two at a time, as a 
 
 ### The Shades of Hades
 
-At the edge of the world Odysseus dug a pit and poured in the blood of a ram and a black ewe, and the dead came up out of Erebus in their thousands, crying. They have no strength and no memory until they drink; then they know you, and speak. He held them off with his drawn sword so that Tiresias the seer could drink first, and even his own mother Anticleia had to wait; when at last she spoke, he tried three times to embrace her, and three times she slipped through his arms like a shadow. Every death on this field spills more blood into the pit. Keep it dry, and the dead stay silent.
+At the edge of the world Odysseus dug a pit and poured in the blood of a ram and a black ewe, and the dead came up out of Erebus in their thousands, crying. They have no strength and no memory until they drink; then they know you, and speak. He held them off with his drawn sword so that Tiresias the seer could drink first, and even his own mother Anticleia had to wait; when at last she spoke, he tried three times to embrace her, and three times she slipped through his arms like a shadow. Now the pit is full, and all of them are thirsty. Strike the ones that stoop to drink, and outlast the rest when the blood is gone.
 
-*Hint: Every death fills the blood pit; the shades that drink grow strong and speak. Keep the pit dry*
+*Hint: The pit is full of blood, and every shade that drinks grows dangerous. Strike the ones that have just drunk, and outlast the rest*
 
 ### The Phaeacians
 
