@@ -1,0 +1,22 @@
+{
+  "id": "tantal",
+  "model": "gpt-image-2.5-sunburst",
+  "quality": "high",
+  "size": "1536x1024",
+  "created": "2026-12-20 19:01:00",
+  "prompt": "Fantasy trading-card illustration in the style of early-to-mid 1990s card art: hand-made traditional media (gouache, acrylic, watercolour and pen-and-ink), visible brushstrokes and pen lines, matte paper texture, and the slightly soft, faded look of a card printed in the 1990s. Expressive and a little stylised rather than realistic: strong shapes, bold silhouettes, sometimes inked outlines and flat patterned colour. Dark overall with near-black shadows, lit by bold, saturated accent colours taken from the card's own light and colour key (no default orange) where they matter. Frame the subject tightly: it fills most of the picture and may be cropped by the edges, with its face or focal point near the centre; keep the background minimal, simple and dark. Landscape 3:2 composition. No text, no letters, no border, no card frame, no logo, no watermark, no signature. Not photorealistic, not 3D render, not modern digital concept art, not anime.\n\nSetting: Greek myth as told in Homer, Hesiod and the Greek tragedies, depicted faithfully to those stories: bronze armour, crested helmets, round aspis shields, linen chitons, black ships, the wine-dark Aegean sea, white limestone, temples, cypress, smoke and fire.\n\nSubject: Tantalus, the once-regal king punished in the underworld, on the grey shore of Erebus at the edge of the world (Odyssey, Book 11), sunless and thick with mist: a gaunt, hollow-cheeked old king with a faint tarnished crown and the rags of royal robes, pale and spectral like the other shades, standing chin-deep in a dark pool. Desperate with thirst he stoops to drink, and the water visibly sinks away from his lips, leaving a ring of bare wet mud around him. Just above his head, branches heavy with ripe pears, pomegranates and figs sway out of his reach. The dead are pale and translucent like smoke, dignified, with no wounds and no gore.\n\nComposition: the whole gaunt king seen from the side, waist-deep in a black pool that is sinking away into the ground, bent far forward with both cupped hands reaching down for water that slips away; above him a fruit tree leans in, its laden branches lifting away on the wind as his eyes turn up towards them; no pit, no fire, no other figures. Light and colour: ashen grey and cold blue-black, the fruit a muted gold and dull red, one thin thread of blood-red in the water. Presence: endless longing and torment, quiet and pitiable. The subject fills most of the picture; keep the background minimal.",
+  "revised_prompt": null,
+  "usage": {
+    "input_tokens": 572,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 572
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1944
+  }
+}
