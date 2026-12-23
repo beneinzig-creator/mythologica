@@ -12,7 +12,8 @@
   "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in {setting}. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
   "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
   "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}",
-  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}"
+  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}",
+  "crowd": "{noises}: {who}, {mood}. Real human voices of a group of young men in a big hall, natural, about {seconds} seconds. Only wordless shouts like 'hey!', no clear words, no singing, no animal or bird sounds, no music.{avoid}"
  },
  "realms": {
   "greek": {
@@ -3764,6 +3765,273 @@
    },
    "plan_summary": "A minor, 3/4 80 BPM, willow flute + kantele + soft frame drum; cadence E7-Am by 0:35, calm wandering middle in C, theme returns, ends Am",
    "note": "Dec 14 2026: plan approved by Ben (Norse plan)"
+  },
+  {
+   "path": "foe/suitors/idle",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "Antinous, a young man, gives a lazy, smug hum and takes a slow sip of wine",
+   "mood": "idle and pleased with himself",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/idle-crowd",
+   "template": "crowd",
+   "who": "the Suitors, arrogant drunken young noblemen",
+   "noises": "Quiet banquet chatter of young men in a big hall with one distant laugh",
+   "mood": "idle",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/angry",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "A short, contemptuous young male scoff, small and quiet",
+   "mood": "mildly annoyed",
+   "seconds": 1.0,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/angry-cup",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "A short annoyed young male 'pff' and a clay cup set down hard on a wooden table",
+   "mood": "annoyed",
+   "seconds": 1.0,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/rage",
+   "template": "crowd",
+   "who": "the Suitors, arrogant drunken young noblemen",
+   "noises": "A fist slams a wooden table and a young man yells in outrage without words, the crowd booing",
+   "mood": "furious",
+   "seconds": 1.4,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/happy",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "Antinous, a young man, laughs a short, mocking, cruel laugh",
+   "mood": "mocking",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/happy-crowd",
+   "template": "crowd",
+   "who": "the Suitors, arrogant drunken young noblemen",
+   "noises": "A few young men snickering together at someone",
+   "mood": "amused",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/worry",
+   "template": "crowd",
+   "who": "the Suitors, arrogant drunken young noblemen",
+   "noises": "A noisy hall falls suddenly quiet, then one uneasy young male laugh",
+   "mood": "uneasy",
+   "seconds": 1.2,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/sad",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "A drunken young male groan, then a clay cup rolling across a stone floor",
+   "mood": "defeated",
+   "seconds": 1.6,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/win",
+   "template": "voice",
+   "who": "the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader",
+   "noises": "Antinous, a young man, lets out a loud, gloating, triumphant laugh, raising his cup",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/win-crowd",
+   "template": "crowd",
+   "who": "the Suitors, arrogant drunken young noblemen",
+   "noises": "A whole hall of young men roaring with laughter and banging cups on wooden tables, then a toasting cheer",
+   "mood": "they have won",
+   "seconds": 2.5,
+   "variants": 1,
+   "avoid": "growling, snarling, lion, animals, birds, cartoon, speech, words"
+  },
+  {
+   "path": "foe/suitors/dead",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.8,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A bowstring twang, an arrow thudding into wood, then a heavy feast table crashing over, plates and cups smashing, a crowd scattering",
+   "avoid": "words, speech, sword clang"
+  },
+  {
+   "path": "foe/suitors/rule",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.2,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Teeth tearing into roast meat and a big gulp of wine, then a young man's short laugh",
+   "avoid": "metallic ringing, words, speech"
+  },
+  {
+   "path": "foe/suitors/rule-pour",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.2,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "Wine poured from a jug into clay cups, then a short rowdy male 'hey!'",
+   "avoid": "metallic ringing, words, speech"
+  },
+  {
+   "path": "foe/suitors/big",
+   "template": "card",
+   "realm": "greek",
+   "seconds": 1.4,
+   "variants": 1,
+   "influence": 0.5,
+   "sound": "A crowd of young men cheering a toast as clay cups knock together",
+   "avoid": "metallic ringing, words, speech"
+  },
+  {
+   "path": "foe/suitors/sting",
+   "template": "sting",
+   "realm": "greek",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Suitors: a swaggering barbiton (bass lyre) strum, one frame drum hit and a drunken crowd shout of 'hey!', ending on a low, threatening note",
+   "instruments": "a barbiton (Greek bass lyre), a frame drum and a rowdy crowd of young men"
+  },
+  {
+   "path": "music/foe-suitors",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 100,
+   "key": "G minor",
+   "plan": {
+    "positive_global_styles": [
+     "rowdy ancient Greek drinking-party music in 9/8 (counted 2+2+2+3, a lurching karsilamas banquet dance) with only three elements: a barbiton, a crowd of young men and a frame drum",
+     "key of G minor; the V chord is D major with F# as the leading tone",
+     "9/8 time, 120 BPM, steady tempo throughout",
+     "lead: a deep, buzzy barbiton (Greek bass lyre of the drinking party) playing a swaggering, catchy, cocky melody",
+     "also: a rowdy crowd of young men with no words: rhythmic \"hey!\" shouts at phrase ends, laughter, and hand claps that get sloppier as they get drunker",
+     "also: a frame drum with jingles keeping the lurching 9/8 beat, light, never louder than the barbiton",
+     "also: wine cups clinking together now and then, in rhythm on the beat, like guests toasting",
+     "functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones",
+     "exciting, characterful and cinematic, every instrument clearly audible, never generic",
+     "arrogant, drunken and swaggering young nobles feasting in a stolen hall, with a threat underneath: the feast will end in blood; rowdy but not silly, three parts only"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "electric guitar",
+     "kithara lead",
+     "aulos lead",
+     "bagpipes",
+     "choir",
+     "sung words",
+     "English lyrics",
+     "brass",
+     "orchestra",
+     "synthesizer",
+     "circus music",
+     "cartoon comedy",
+     "pirate shanty",
+     "Irish jig",
+     "full band"
+    ],
+    "sections": [
+     {
+      "section_name": "Intro",
+      "positive_local_styles": [
+       "the barbiton alone, strutting in, one wine cup clink, then the frame drum enters",
+       "over Gm, quiet, setting the scene"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 8000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme and first cadence",
+      "positive_local_styles": [
+       "main theme on a deep, buzzy barbiton (Greek bass lyre of the drinking party) playing a swaggering, catchy, cocky melody: Gm | Eb | Cm | D (half cadence on D), then Gm | Eb | Cm D7 | Gm",
+       "full perfect cadence D7 to Gm by the end of this section: the melody's F# resolves up to G, a clear arrival home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 27000,
+      "lines": []
+     },
+     {
+      "section_name": "Build",
+      "positive_local_styles": [
+       "the party gets louder: the same parts play harder, faster and higher, more \"hey!\" shouts, clapping and cup clinks in rhythm, laughter in the gaps",
+       "Chords: Bb | F | Eb | D, repeated, ending on D for tension",
+       "energy and volume rise steadily; no new instruments enter, the same parts play harder, higher and denser"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 30000,
+      "lines": []
+     },
+     {
+      "section_name": "Climax",
+      "positive_local_styles": [
+       "the feast at full roar: barbiton theme loud and high, the crowd shouting \"hey!\" on every downbeat, clapping and clinking cups in rhythm, the drum pounding; cocky and reckless",
+       "theme at full power: Gm | Eb | Cm | D, then Gm | Eb | Cm D7 | Gm",
+       "the loudest, most intense part of the track"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 25000,
+      "lines": []
+     },
+     {
+      "section_name": "Release and final cadence",
+      "positive_local_styles": [
+       "everything suddenly drops away: a lone barbiton plays the theme low, slow-feeling and dark, a hush before something terrible, then the quiet final cadence",
+       "drops back to quiet; final cadence Cm | D7 | Gm",
+       "ends on a sustained Gm chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Gm"
+      ],
+      "duration_ms": 10000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "G minor, 9/8 120 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Gm | Eb | Cm | D -> Gm | Eb | Cm D7 | Gm",
+   "note": "Dec 23 2026: plan approved by Ben, with wine cups clinking in rhythm now and then"
   }
  ]
 }

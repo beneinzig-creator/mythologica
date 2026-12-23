@@ -258,6 +258,16 @@ BUILD = {
     intro='the harp ostinato starts alone, like a spell being cast', build='the voice weaves in, the drum and aulos slowly swell, the spell tightens',
     climax='the spell at full strength: harp, voice, drums and aulos swirling together, moderate power, hypnotic', release='back to the lone harp ostinato',
     mood='enchanting and dangerous, a witch\'s spell in a candle-lit hall, always moving', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+ 'music/foe-suitors': dict(key='G', minor=1, keyname='G minor', meter='9/8', bpm=120,
+    genre='rowdy ancient Greek drinking-party music in 9/8 (counted 2+2+2+3, a lurching karsilamas banquet dance) with only three elements: a barbiton, a crowd of young men and a frame drum',
+    lead='a deep, buzzy barbiton (Greek bass lyre of the drinking party) playing a swaggering, catchy, cocky melody',
+    support=['a rowdy crowd of young men with no words: rhythmic "hey!" shouts at phrase ends, laughter, and hand claps that get sloppier as they get drunker', 'a frame drum with jingles keeping the lurching 9/8 beat, light, never louder than the barbiton', 'wine cups clinking together now and then, in rhythm on the beat, like guests toasting'],
+    intro='the barbiton alone, strutting in, one wine cup clink, then the frame drum enters',
+    build='the party gets louder: the same parts play harder, faster and higher, more "hey!" shouts, clapping and cup clinks in rhythm, laughter in the gaps',
+    climax='the feast at full roar: barbiton theme loud and high, the crowd shouting "hey!" on every downbeat, clapping and clinking cups in rhythm, the drum pounding; cocky and reckless',
+    release='everything suddenly drops away: a lone barbiton plays the theme low, slow-feeling and dark, a hush before something terrible, then the quiet final cadence',
+    mood='arrogant, drunken and swaggering young nobles feasting in a stolen hall, with a threat underneath: the feast will end in blood; rowdy but not silly, three parts only',
+    sparse=1, neg=['electric guitar', 'kithara lead', 'aulos lead', 'bagpipes', 'choir', 'sung words', 'English lyrics', 'brass', 'orchestra', 'synthesizer', 'circus music', 'cartoon comedy', 'pirate shanty', 'Irish jig', 'full band']),
 }
 
 
