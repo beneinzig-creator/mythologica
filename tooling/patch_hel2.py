@@ -6,6 +6,7 @@
 # - Modgud (2, 1/4): the first time one of your army members dies each turn, draw a card
 # - Sickbed (1, spell): deal 2 damage to target army member (damage stays, so Grasp of the Grave can follow)
 # - Famine, Hel's Knife (1, item): Equip 1: +2/+0 and Venomous
+# - Nidhogg costs 3 (was 4)
 # - Lore: the old "at eight, the ship of nails sails" line now matches the 3-corpse ship
 def _hl(a,b,n=1):
     global out
@@ -20,6 +21,8 @@ _hl("const nagMax=3;","const nagMax=3;const nagN=s=>s&&s.bf&&s.bf.some(y=>y.id==
 _hl("  if(dr&&hel&&loops<2){loops++;offer(s,dr);continue}\n","")
 _HL_JS=r"""
 /* ---- patch_hel2 ---- */
+/* Ben, Dec 23: Nidhogg costs 3 so the Legion's threat lands earlier (Hel stays at 4) */
+D.nidh[1]=3;FOE.nidh.c=3;
 D.hel[6]='While Hel lives, Naglfar needs only 2 corpses. When she enters, the army member with the most health in your graveyard returns to your hand.';
 FOE.hel.t=D.hel[6];
 FOE.hel.etb=(s,o)=>{const L=s.gy.filter(x=>D[x.id]&&D[x.id][2]=='C').sort((a,b)=>D[b.id][4]-D[a.id][4]||D[b.id][1]-D[a.id][1]);const x=L[0];

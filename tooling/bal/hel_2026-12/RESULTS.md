@@ -9,3 +9,10 @@ Forced sims (every regular fight of Acts I-II is Hel's Legion), Odysseus/Odin/Wu
 | same, Hel + Nidhogg cost 3 (test only) | 66 | 61 | 68 | 69 | 0.60 | 0.38 |
 Cutting 3 Wights cut the mana that paid for the 4-costs, so the second Nidhogg rarely lands. Cheaper 4-costs are the lever.
 AI fix from the trace: Sickbed was held (5 casts in 4 traced fights); it now also wounds the biggest threat when it can't kill.
+
+## Ben's call: Nidhogg costs 3, Hel stays 4
+| build | player win | Ody | Odin | Wukong | Odin Act I | Nidhogg/fight |
+|---|---|---|---|---|---|---|
+| Nidhogg 3, 3 Wights, 2 Sickbed (kept) | 67 | 61 | 71 | 70 | 70 | 0.61 |
+| Nidhogg 3, 4 Wights, 1 Sickbed | 65 | 69 | 60 | 65 | 58 | 0.61 |
+The fourth Wight is within noise (+/-4), so the deck keeps 3.
