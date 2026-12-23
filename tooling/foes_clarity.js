@@ -12,7 +12,7 @@ const TRC={
  xpaim:s=>'Heralds: '+s.bf.filter(x=>x.id=='xher').length+' in play.',
  sobk:s=>'Held in the river: '+(s.river||[]).length+'.',
  anub:s=>'Souls they hold: '+(typeof fSouls=='function'?fSouls(s):0)+'.',
- hitr:s=>s.dawn?'Dawn has come.':'Dawn comes on turn 6 (now turn '+(G.turn||0)+').',
+ hitr:s=>s.dawn?'Dawn has come.':'Dawn comes on turn 4 (now turn '+(G.turn||0)+').',
  blackship:s=>{const g=['boxing (strongest army member)','the footrace (most army members)','the discus (costliest army member)'];return'Next contest: '+g[(s.games||0)%3]+'.'},
  cweb:(s,o)=>{const n=cr(o).filter(x=>x.silk).length;return n?'Your army members with silk: '+n+'.':''},
  ywind:(s,o)=>{const n=cr(o).filter(x=>x.blind).length;return n?'Your blinded army members: '+n+'.':''}

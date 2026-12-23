@@ -75,7 +75,7 @@ drums|Your Marauders get +1 power.
 burn|Deal 2 damage to your opponent for each Marauder you control.
 javel|Deal 3 damage to target army member (more in later fights).
 cbow|Marauder. Range. When it enters, your opponent's weakest army member takes 1 damage.
-hitr|Ward. At the start of your sixth turn, two Cicone Raiders join you and your army gets +1/+0 permanently (army members that arrive later get it too).
+hitr|Ward. At the start of your fourth turn, two Cicone Raiders join you and your army gets +1/+0 permanently (army members that arrive later get it too).
 cwolf|Ruthless. +1/+1 while your opponent has a Swine.
 clion|Ruthless. When it deals combat damage to your opponent, their newest army member gets -1/-1 permanently.
 cmaid|When it enters, restore 2 health to each of your army members.
