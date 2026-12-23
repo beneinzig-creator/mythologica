@@ -3,8 +3,7 @@
 # - Herdsman of Ismarus (new, x2): costs 1, offers for 2
 # - "Marauder" is gone as a keyword: War Drums buffs army members with Charge; Burn the Granaries counts every
 #   army member and can only be cast after dawn; the Chieftain's Raiders come from dawn on (was the 5th turn)
-# - The old Hit and Run bounce (an unblocked Cicone that hits goes back to hand, free to replay) still runs, now
-#   keyed to the five old Marauder cards instead of the keyword, so nothing else changes. CIC_BOUNCE=0 turns it off.
+# - The old Hit and Run bounce (hitRun) is already switched off in foes_greek.js (hitRun=function(){}), so it's left alone.
 def _ci(a,b,n=1):
     global out
     assert out.count(a)==n,(a[:60],out.count(a))
@@ -12,10 +11,9 @@ def _ci(a,b,n=1):
 _ci("(has(c,'m')?omg(c,'drums'):0)","(has(c,'h')?omg(c,'drums'):0)")
 _ci("burn:(s,o)=>{const n=cr(s).filter(c=>has(c,'m')).length;","burn:(s,o)=>{const n=s.dawn?cr(s).length:0;")
 _ci("case'burn':{const d=2*cr(e).filter(x=>has(x,'m')).length;","case'burn':{const d=e.dawn?2*cr(e).length:0;")
-_ci("if(!a||!has(a,'m')||c.blk[u]","if(!a||!CIC_BOUNCE||!CICRUN.has(a.id)||c.blk[u]")
 _CI_JS=r"""
 /* ---- patch_cicones ---- */
-var CIC_BOUNCE=1;const CICRUN=new Set(['mraid','mskirm','mpill','chief','cbow']);
+const CICRUN=new Set(['mraid','mskirm','mpill','chief','cbow']);
 for(const i of CICRUN)D[i][5]=D[i][5].replace('m','');
 D.cherd=['Herdsman of Ismarus',1,'C',1,1,'','','🐑','R',2];
 Object.assign(LORE,{cherd:'Cicone herdsman'});Object.assign(RAR,{cherd:'C'});

@@ -1228,7 +1228,7 @@ function ltx(c){if(!G||!G.e||!G.p||!G.e.bf||!G.p.hand)return 0;const t=D[c.id][2
 function hdDie(){for(const o of[G.p,G.e])if(o&&o.bf&&o.bf.some(x=>isId(x,'hdead')))o.hd=Math.min(2,(o.hd||0)+1)}
 function hdb(e){const n=e.hd||0;e.hd=0;if(n)log('The Hungry Dead feed the Shades: +'+n+' mana.');return n}
 function ffGrow(e,pl){if(isId(pl,'ffire')||!'EA'.includes(D[pl.id][2])||!e.bf.some(x=>isId(x,'ffire')))return;const t=strongest(cr(e));if(t){t.pa++;t.pd++;log('The Forge-Fire flares: '+D[t.id][0]+' gets +1/+1.')}}
-function hitRun(c){if(!c||c.side!='e'||!G.e.bf.some(x=>isId(x,'hitr')))return;const e=G.e;for(const u of c.atk){const a=e.bf.find(x=>x.u==u);if(!a||!CIC_BOUNCE||!CICRUN.has(a.id)||c.blk[u]||(c.bx&&c.bx[u])||(c.tg&&c.tg[u]))continue;e.bf.splice(e.bf.indexOf(a),1);Object.assign(a,{tap:0,dmg:0,def:0,att:0,sw:0,sick:1,frz:0,pa:0,pd:0,ta:0,td:0,vn:0,rs:0,forced:0,free:1});e.hand.push(a);log(D[a.id][0]+' hits and runs back to its owner\'s hand (it can be played again for free).')}}
+function hitRun(c){if(!c||c.side!='e'||!G.e.bf.some(x=>isId(x,'hitr')))return;const e=G.e;for(const u of c.atk){const a=e.bf.find(x=>x.u==u);if(!a||!has(a,'m')||c.blk[u]||(c.bx&&c.bx[u])||(c.tg&&c.tg[u]))continue;e.bf.splice(e.bf.indexOf(a),1);Object.assign(a,{tap:0,dmg:0,def:0,att:0,sw:0,sick:1,frz:0,pa:0,pd:0,ta:0,td:0,vn:0,rs:0,forced:0,free:1});e.hand.push(a);log(D[a.id][0]+' hits and runs back to its owner\'s hand (it can be played again for free).')}}
 function startHand(f){const e=G.e,t=G.boss?f.trump:f.mt;if(t){const c=mk(t);if(G.boss)c.boss=1;e.hand.push(c);draw(e,3)}else draw(e,4)}
 {const set=(R,i,d,mt,l)=>{const o=CHARS[R].en[i];o.d=ids(d);o.mt=mt;if(l)o.l=l};
 set('ody',0,'isl:2,lot:2,priest,reaper:2,titan,sip,dream,censer,garden,fog,breeze,lbow:2,nshade','lhz');
@@ -8942,7 +8942,7 @@ Object.assign(LB.cards,{
 DK('The Suitors',{d:'sround:2,sambush,santin:2,seury,smaid:2,sirus,smelan,sarms:3,smast:2,slord:3'});
 
 /* ---- patch_cicones ---- */
-var CIC_BOUNCE=1;const CICRUN=new Set(['mraid','mskirm','mpill','chief','cbow']);
+const CICRUN=new Set(['mraid','mskirm','mpill','chief','cbow']);
 for(const i of CICRUN)D[i][5]=D[i][5].replace('m','');
 D.cherd=['Herdsman of Ismarus',1,'C',1,1,'','','🐑','R',2];
 Object.assign(LORE,{cherd:'Cicone herdsman'});Object.assign(RAR,{cherd:'C'});
