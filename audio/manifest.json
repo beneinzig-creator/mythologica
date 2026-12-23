@@ -3047,42 +3047,22 @@
    ]
   }
  },
- "foe/suitors/idle-1.mp3": {
-  "prompt": "Antinous, a young man, gives a lazy, smug hum and takes a slow sip of wine: the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader, idle and pleased with himself. One real human voice, close, natural, about 1.6 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: growling, snarling, lion, animals, birds, cartoon, speech, words.",
-  "seconds": 1.6,
-  "kind": "sfx"
- },
- "foe/suitors/happy-1.mp3": {
-  "prompt": "Antinous, a young man, laughs a short, mocking, cruel laugh: the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader, mocking. One real human voice, close, natural, about 1.2 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: growling, snarling, lion, animals, birds, cartoon, speech, words.",
-  "seconds": 1.2,
-  "kind": "sfx"
- },
- "foe/suitors/win-1.mp3": {
-  "prompt": "Antinous, a young man, lets out a loud, gloating, triumphant laugh, raising his cup: the Suitors: arrogant, drunken young noblemen feasting in a stolen hall; Antinous, their cruel, cocky ringleader, they have won. One real human voice, close, natural, about 2.5 seconds. No words, no singing, no animal or bird sounds, no music. Avoid: growling, snarling, lion, animals, birds, cartoon, speech, words.",
-  "seconds": 2.5,
-  "kind": "sfx"
- },
- "foe/suitors/win-crowd-1.mp3": {
-  "prompt": "A whole hall of young men roaring with laughter and banging cups on wooden tables, then a toasting cheer: the Suitors, arrogant drunken young noblemen, they have won. Real human voices of a group of young men in a big hall, natural, about 2.5 seconds. Only wordless shouts like 'hey!', no clear words, no singing, no animal or bird sounds, no music. Avoid: growling, snarling, lion, animals, birds, cartoon, speech, words.",
-  "seconds": 2.5,
-  "kind": "sfx"
- },
  "music/foe-suitors-1.mp3": {
-  "prompt": "G minor, 9/8 120 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Gm | Eb | Cm | D -> Gm | Eb | Cm D7 | Gm",
+  "prompt": "G minor, 6/8 88 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Gm | Eb | Cm | D -> Gm | Eb | Cm D7 | Gm",
   "seconds": 100,
   "kind": "music",
   "plan": {
    "positive_global_styles": [
-    "rowdy ancient Greek drinking-party music in 9/8 (counted 2+2+2+3, a lurching karsilamas banquet dance) with only three elements: a barbiton, a crowd of young men and a frame drum",
+    "authentic ancient Greek symposium (aristocratic drinking party) music from the age of Homer, around 1200 BC, as played live in a torchlit banquet hall by three musicians on period instruments only: a barbiton lyre, an aulos and a tympanon frame drum. Acoustic, raw, human, historically plausible; nothing from any later era",
     "key of G minor; the V chord is D major with F# as the leading tone",
-    "9/8 time, 120 BPM, steady tempo throughout",
-    "lead: a deep, buzzy barbiton (Greek bass lyre of the drinking party) playing a swaggering, catchy, cocky melody",
-    "also: a rowdy crowd of young men with no words: rhythmic \"hey!\" shouts at phrase ends, laughter, and hand claps that get sloppier as they get drunker",
-    "also: a frame drum with jingles keeping the lurching 9/8 beat, light, never louder than the barbiton",
-    "also: wine cups clinking together now and then, in rhythm on the beat, like guests toasting",
+    "6/8 time, 88 BPM, steady tempo throughout",
+    "lead: a barbiton, the low-pitched ancient Greek lyre of drinking parties, plucked by hand with gut strings, warm, woody and slightly rough, playing a swaggering, catchy, cocky melody",
+    "also: an aulos (ancient Greek double reed pipe, nasal and reedy, played by a hired pipe-girl at the feast) answering the lyre phrases with loose, tipsy slides and bends",
+    "also: a tympanon (hand-held ancient Greek frame drum) played softly with fingers and palm in a lilting, swaying, uneven 6/8 pattern; no kick, no steady thump on every beat; quieter than the lyre and the pipe",
+    "also: two clay wine cups knocked together now and then, exactly in time at the end of some phrases, like guests toasting",
     "functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones",
     "exciting, characterful and cinematic, every instrument clearly audible, never generic",
-    "arrogant, drunken and swaggering young nobles feasting in a stolen hall, with a threat underneath: the feast will end in blood; rowdy but not silly, three parts only"
+    "swaggering, drunken and arrogant young noblemen feasting in a stolen king's hall in Homeric Greece, with a cruel threat underneath: the feast will end in blood; sways like men rocking in their seats with cups in hand; purely instrumental, three ancient instruments only"
    ],
    "negative_global_styles": [
     "atonal",
@@ -3094,47 +3074,70 @@
     "synthesizer",
     "lyrics",
     "English words",
-    "electric guitar",
-    "kithara lead",
-    "aulos lead",
-    "bagpipes",
-    "choir",
-    "sung words",
-    "English lyrics",
+    "disco",
+    "house music",
+    "EDM",
+    "pop",
+    "funk",
+    "modern dance beat",
+    "four-on-the-floor kick",
+    "kick drum",
+    "drum kit",
+    "snare drum",
+    "hi-hat",
+    "bass guitar",
+    "electric bass",
+    "synth bass",
+    "drum machine",
+    "modern production",
+    "bouzouki",
+    "sirtaki",
+    "Greek taverna music",
+    "accordion",
+    "clarinet",
+    "Balkan brass",
     "brass",
+    "guitar",
+    "electric guitar",
+    "oud",
+    "violin",
+    "strings section",
     "orchestra",
-    "synthesizer",
-    "circus music",
-    "cartoon comedy",
-    "pirate shanty",
-    "Irish jig",
-    "full band"
+    "vocals",
+    "singing",
+    "choir",
+    "chanting",
+    "shouting",
+    "hand claps",
+    "cartoon",
+    "comedy",
+    "Middle Eastern belly dance"
    ],
    "sections": [
     {
      "section_name": "Intro",
      "positive_local_styles": [
-      "the barbiton alone, strutting in, one wine cup clink, then the frame drum enters",
+      "the barbiton alone, plucking the opening of the theme straight away; the aulos and frame drum join within a few seconds; no drum-only intro",
       "over Gm, quiet, setting the scene"
      ],
      "negative_local_styles": [],
-     "duration_ms": 8000,
+     "duration_ms": 4000,
      "lines": []
     },
     {
      "section_name": "Theme and first cadence",
      "positive_local_styles": [
-      "main theme on a deep, buzzy barbiton (Greek bass lyre of the drinking party) playing a swaggering, catchy, cocky melody: Gm | Eb | Cm | D (half cadence on D), then Gm | Eb | Cm D7 | Gm",
+      "main theme on a barbiton, the low-pitched ancient Greek lyre of drinking parties, plucked by hand with gut strings, warm, woody and slightly rough, playing a swaggering, catchy, cocky melody: Gm | Eb | Cm | D (half cadence on D), then Gm | Eb | Cm D7 | Gm",
       "full perfect cadence D7 to Gm by the end of this section: the melody's F# resolves up to G, a clear arrival home"
      ],
      "negative_local_styles": [],
-     "duration_ms": 27000,
+     "duration_ms": 31000,
      "lines": []
     },
     {
      "section_name": "Build",
      "positive_local_styles": [
-      "the party gets louder: the same parts play harder, faster and higher, more \"hey!\" shouts, clapping and cup clinks in rhythm, laughter in the gaps",
+      "the drinking party grows rowdier: the same three instruments play faster figures, higher and louder; the aulos bends wilder and tipsier, the frame drum busier with more hand strokes, cups clinking in time more often; no new instruments enter",
       "Chords: Bb | F | Eb | D, repeated, ending on D for tension",
       "energy and volume rise steadily; no new instruments enter, the same parts play harder, higher and denser"
      ],
@@ -3145,7 +3148,7 @@
     {
      "section_name": "Climax",
      "positive_local_styles": [
-      "the feast at full roar: barbiton theme loud and high, the crowd shouting \"hey!\" on every downbeat, clapping and clinking cups in rhythm, the drum pounding; cocky and reckless",
+      "the feast at its most reckless: barbiton theme loud and high, aulos wailing above it, frame drum hit hard by hand, cups knocking in rhythm; drunk, arrogant and swaggering, still only these three instruments",
       "theme at full power: Gm | Eb | Cm | D, then Gm | Eb | Cm D7 | Gm",
       "the loudest, most intense part of the track"
      ],
@@ -3156,7 +3159,7 @@
     {
      "section_name": "Release and final cadence",
      "positive_local_styles": [
-      "everything suddenly drops away: a lone barbiton plays the theme low, slow-feeling and dark, a hush before something terrible, then the quiet final cadence",
+      "everything suddenly drops away: the barbiton alone plays the theme low and slow-feeling, dark and threatening, the hush before a slaughter, then the quiet final cadence",
       "drops back to quiet; final cadence Cm | D7 | Gm",
       "ends on a sustained Gm chord, then stops cleanly"
      ],
@@ -3170,5 +3173,85 @@
     }
    ]
   }
+ },
+ "foe/suitors/idle-1.mp3": {
+  "prompt": "Red wine poured slowly from a clay jug into a clay drinking cup, a soft glugging trickle. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.6 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/suitors/idle-2.mp3": {
+  "prompt": "Red wine poured slowly from a clay jug into a clay drinking cup, a soft glugging trickle. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.6 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/suitors/happy-1.mp3": {
+  "prompt": "Two heavy clay wine cups knocked together once in a toast, a dull ceramic clack. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.0 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/suitors/happy-2.mp3": {
+  "prompt": "Two heavy clay wine cups knocked together once in a toast, a dull ceramic clack. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.0 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.0,
+  "kind": "sfx"
+ },
+ "foe/suitors/angry-1.mp3": {
+  "prompt": "A clay wine cup set down hard on a wooden table, one short thud. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 0.8 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "foe/suitors/angry-2.mp3": {
+  "prompt": "A clay wine cup set down hard on a wooden table, one short thud. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 0.8 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 0.8,
+  "kind": "sfx"
+ },
+ "foe/suitors/rage-1.mp3": {
+  "prompt": "A fist slammed down on a long wooden feast table, clay cups and plates jumping and rattling. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.3 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.3,
+  "kind": "sfx"
+ },
+ "foe/suitors/worry-1.mp3": {
+  "prompt": "Clay cups and plates on a wooden table go still, one cup wobbling on its base and settling. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.3 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.3,
+  "kind": "sfx"
+ },
+ "foe/suitors/sad-1.mp3": {
+  "prompt": "A single clay cup rolling slowly across a stone floor and coming to rest. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.6 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/suitors/win-1.mp3": {
+  "prompt": "Many clay cups banged on long wooden tables together in a steady rhythm, a whole drunken feast celebrating. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 2.5 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/suitors/win-2.mp3": {
+  "prompt": "Many clay cups banged on long wooden tables together in a steady rhythm, a whole drunken feast celebrating. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 2.5 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 2.5,
+  "kind": "sfx"
+ },
+ "foe/suitors/rule-1.mp3": {
+  "prompt": "A knife carving roast meat off the bone onto a wooden platter, then wine glugging into a clay cup. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.4 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/suitors/rule-2.mp3": {
+  "prompt": "A knife carving roast meat off the bone onto a wooden platter, then wine glugging into a clay cup. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.4 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.4,
+  "kind": "sfx"
+ },
+ "foe/suitors/big-1.mp3": {
+  "prompt": "A heavy clay wine jug thumped down on a wooden table, then wine splashing into several clay cups. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 1.6 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 1.6,
+  "kind": "sfx"
+ },
+ "foe/suitors/dead-1.mp3": {
+  "prompt": "A wooden hunting bow's string twangs, an arrow thuds into wood, then a heavy wooden feast table crashes over and clay pots and plates smash on a stone floor. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about 2.0 seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food. Avoid: voices, laughter, speech, animals, creatures, music, glass, metal, modern objects.",
+  "seconds": 2.0,
+  "kind": "sfx"
+ },
+ "foe/suitors/sting-1.mp3": {
+  "prompt": "Short musical sting, 3 to 5 seconds, for the moment an opponent is revealed in a mythology card game. Played on a barbiton (low ancient Greek lyre), an aulos (ancient Greek double reed pipe) and two clay cups; no modern instruments, no voices. The Suitors, arrogant drunken noblemen feasting in Odysseus's hall in Homeric Greece: one swaggering strum on a low ancient Greek lyre (barbiton), a short tipsy aulos phrase, one clink of clay cups, ending on a low threatening note. One strong opening hit, a short motif, a clean ring-out. No sung words, no synths, no modern drums. Avoid: voices, singing, drum kit, synth, guitar, bouzouki, brass.",
+  "seconds": 4,
+  "kind": "music"
  }
 }
