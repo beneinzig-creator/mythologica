@@ -7621,7 +7621,7 @@ try{if(typeof document!='undefined'&&document.head&&document.createElement){cons
 {const _o=offer;offer=function(s,c){const was=G&&G.offd;if(G)G.offd=c;try{return _o.apply(this,arguments)}finally{if(G)G.offd=was}}}
 D.naglf=['Naglfar, Ship of the Dead',1,'E',0,0,'w','Ward. Whenever an army member dies (not offered), add a corpse. At 3 corpses, the army member with the most health in either graveyard rises under your control, then the corpses reset.','⛵','H'];
 MT.push('naglf');LORE.naglf='Naglfar is built from the untrimmed nails of the dead. When the flood of the last days lifts it, it carries Hel\'s host against the gods.';IV.naglf=40;
-const nagMax=3;
+const nagMax=3;const nagN=s=>s&&s.bf&&s.bf.some(y=>y.id=='hel')?2:nagMax;
 function nagRaise(s){const o=oppOf(s);if(!fRoom(s))return false;
  const P=[];for(const side of[s,o])for(const x of side.gy)if(D[x.id]&&D[x.id][2]=='C')P.push([side,x]);
  if(!P.length)return true;
@@ -7630,11 +7630,11 @@ function nagRaise(s){const o=oppOf(s);if(!fRoom(s))return false;
  Object.assign(x,{tap:0,dmg:0,def:0,att:0,sw:0,sick:1,frz:0,pa:0,pd:0,risen:1});x.rOwn=from===s?null:from;
  s.bf.push(x);log('Naglfar lands: '+D[x.id][0]+' rises for Hel'+(from===s?'.':' from your graveyard.'));return true}
 function nagAdd(s,x){if(!s||!s.bf.some(y=>y.id=='naglf'))return;
- if(G.offd===x&&!s.bf.some(y=>y.id=='hel'))return;
+ if(G.offd===x)return;
  s.corpses=(s.corpses||0)+1;
  for(const n of s.bf)if(n.id=='nidh'){n.pa++;n.pd++}
- log('A corpse comes aboard Naglfar ('+Math.min(s.corpses,nagMax)+' of '+nagMax+').');
- if(s.corpses>=nagMax&&nagRaise(s))s.corpses=0}
+ const nm=nagN(s);log('A corpse comes aboard Naglfar ('+Math.min(s.corpses,nm)+' of '+nm+').');
+ if(s.corpses>=nm&&nagRaise(s))s.corpses=0}
 /* AI: Draugr are free to offer (+1 mana and they come back to hand). The Legion offers them to unclog a full army,
    to reach Hel or Nidhogg, and (with Hel out) up to twice a turn to feed the ship. Wights go out early and are cashed
    for 3 mana when that reaches Hel or Nidhogg. */
@@ -7643,13 +7643,12 @@ function nagAI(s){if(s!==G.e)return;let loops=0;
  for(let g=0;g<6;g++){const dr=cr(s).find(x=>x.id=='draug'),hel=s.bf.some(x=>x.id=='hel'),w=want();
   const full=cr(s).length>=AM();
   if(dr&&full&&w){offer(s,dr);continue}
-  if(dr&&hel&&loops<2){loops++;offer(s,dr);continue}
   const big=s.hand.find(x=>(x.id=='hel'||x.id=='nidh')&&cost(x)>s.mana);
   if(big){const wt=cr(s).find(x=>x.id=='wight');if(wt&&s.mana+3>=cost(big)){offer(s,wt);continue}
    if(dr&&s.mana+1>=cost(big)){offer(s,dr);continue}}
   break}}
 F('naglf',{t:D.naglf[6],allyDie:(s,o,c,x)=>nagAdd(s,x),oppDie:(s,o,c,x)=>{if(G.offd===x)return;nagAdd(s,x)},up:(s,o)=>{try{nagAI(s)}catch(e){}}});
-TRC.naglf=s=>'Corpses: '+Math.min(s.corpses||0,nagMax)+' of '+nagMax+'.';
+TRC.naglf=s=>{const n=nagN(s);return 'Corpses: '+Math.min(s.corpses||0,n)+' of '+n+'.'};
 for(const k in CHARS)for(const e of CHARS[k].en||[])if(e.n=="Hel's Legion"){e.mt='naglf';e.l=15}
 /* a Risen army member that dies goes back to its owner's graveyard */
 {const _d=egDie;egDie=function(s,c){_d.apply(this,arguments);try{if(c&&c.risen){delete c.risen;const ow=c.rOwn;delete c.rOwn;if(ow&&ow!==s){const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);ow.gy.push(c)}}}}catch(e){}}}
@@ -8939,6 +8938,33 @@ Object.assign(LB.cards,{
  /* their own art: fight background, pre-fight figure, portrait and moods, card back (music and voice still to come) */
  try{SCN[x.n]={id:'suitors',bg:x.bg}}catch(e){}try{FIG[x.n]='suitors'}catch(e){}try{FFH.suitors=[33,18,.22]}catch(e){}try{FMOOD.add('suitors')}catch(e){}try{ENBX.add('suitors')}catch(e){}}}
 DK('The Suitors',{d:'sround:2,sambush,santin:2,seury,smaid:2,sirus,smelan,sarms:3,smast:2,slord:3'});
+
+/* ---- patch_hel2 ---- */
+D.hel[6]='While Hel lives, Naglfar needs only 2 corpses. When she enters, the army member with the most health in your graveyard returns to your hand.';
+FOE.hel.t=D.hel[6];
+FOE.hel.etb=(s,o)=>{const L=s.gy.filter(x=>D[x.id]&&D[x.id][2]=='C').sort((a,b)=>D[b.id][4]-D[a.id][4]||D[b.id][1]-D[a.id][1]);const x=L[0];
+ if(x){s.gy.splice(s.gy.indexOf(x),1);Object.assign(x,{tap:0,dmg:0,def:0,att:0,sw:0,sick:0,frz:0,pa:0,pd:0});delete x.risen;delete x.rOwn;s.hand.push(x);log('Hel calls '+D[x.id][0]+' back from the dead.')}
+ try{if(s.corpses>=nagN(s)&&nagRaise(s))s.corpses=0}catch(e){}};
+D.modg=['Modgud, Warden of the Bridge',2,'C',1,4,'','The first time one of your army members dies each turn, draw a card.','🌉','H',1];
+D.sickb=['Sickbed',1,'S',0,0,'','Deal 2 damage to target army member.','🛏️','H'];
+D.famine=["Famine, Hel's Knife",1,'I',0,0,'','Equip ◆1: the army member wearing it gets +2/+0 and is Venomous.','🔪','H'];
+AMU.famine={eq:1,p:2,h:0,k:'v'};
+Object.assign(LORE,{modg:'Giantess of the bridge',sickb:'Spell',famine:'Item'});
+Object.assign(RAR,{modg:'R',sickb:'C',famine:'U'});
+try{Object.assign(LB.cards,{
+ modg:"Modgud guards the golden bridge over the river Gjöll. Five troops of the dead crossed it in a day and it barely rang; the living make it thunder.",
+ sickb:"Those who die of sickness and old age do not go to Valhalla. They take the long road down to Hel.",
+ famine:"Hel eats from a dish called Hunger with a knife called Famine."})}catch(e){}
+F('modg',{c:2,a:1,h:4,f:'',tag:'hel',t:D.modg[6],allyDie:(s,o,c,x)=>{if(x===c)return;const k=hfTk();if(s.modT===k)return;s.modT=k;draw(s,1);log('Modgud points the dead down the road to Hel: '+(s===G.e?s.nm+' draws':'you draw')+' a card.')}});
+F('sickb',{c:1,t:D.sickb[6],ai:(s,o)=>{const k=fAiKill(o,2,2.5);if(k)return k;
+  /* no kill: wound the biggest threat anyway (damage stays, and Grasp of the Grave finishes it); a cheap play when nothing better is around */
+  const T=fTop(cr(o).filter(x=>!has(x,'w')&&!x.dmg));if(!T)return null;return{s:(s.hand.some(x=>x.id=='hgrasp')?3:1.5)+ev(T)*.4,t:T}},
+ fx:(s,o,t)=>{if(t){t.dmg+=2;log('Sickness takes hold of '+fNm(t)+'.')}}});
+F('famine',{c:1,t:D.famine[6],ai:s=>{const free=s.bf.filter(x=>AMU[x.id]&&!x.on&&!x.ren).length;if(free||!cr(s).length)return null;return{s:12}}});
+try{const L="Every death adds a corpse, and at three, Naglfar raises the strongest of the fallen to fight for Hel.";
+ for(const k in CHARS)for(const e of CHARS[k].en||[])if(e.n=="Hel's Legion"){if(e.lore)e.lore=e.lore.replace(/On this field[\s\S]*$/,'')+L}
+ if(LB.foes["Hel's Legion"])LB.foes["Hel's Legion"]=LB.foes["Hel's Legion"].replace(/On this field[\s\S]*$/,'')+L}catch(e){}
+DK("Hel's Legion",{d:'draug:3,wight:3,garm:2,nidh:2,hel,hgrasp:2,modg:2,sickb:2,famine'});
 
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */
 const HALLDIR='art/game/hall/';
