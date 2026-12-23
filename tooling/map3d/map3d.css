@@ -11,7 +11,7 @@ html.m3on .mapfull .wn.go .mi{animation:m3glow 2.6s ease-in-out infinite!importa
 html.m3on .mapfull .wn.go:hover .mi,html.m3on .mapfull .wn.walk:hover .mi{filter:brightness(1.18)}
 html.m3on .mapfull .wn.cur .mi{opacity:1!important;filter:brightness(.8)!important}
 /* important: the game's own fitting and its intro animation also write these */
-html.m3on .mapfull .tmap>.wn{left:0!important;top:0!important;translate:var(--m3p)!important;zoom:var(--m3z)!important}
+html.m3on .mapfull .tmap>.wn{left:0!important;top:0!important;translate:var(--m3p)!important;zoom:var(--m3z)!important;transform:none!important;scale:none!important}
 html.m3walk .mapfull .wn .tipx{display:none!important}
 @keyframes m3glow{0%,100%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #b87a2c,0 0 14px 3px #d8601a77,6px 6px 8px #000d}50%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #e0a046,0 0 26px 8px #e8701caa,6px 6px 8px #000d}}
 html.m3on .mapfull .wn.elt:after{color:#c08a34;text-shadow:0 1px 2px #000,0 0 6px #000}
