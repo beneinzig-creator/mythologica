@@ -16,4 +16,17 @@ up(5);ok('dawn comes once',nr()==2);
 const t=R(`D.hitr?(FOE.hitr.t+' | '+(typeof TXT!='undefined'&&TXT.hitr||'')):''`);ok('trump text says fourth ('+t.slice(0,90)+')',/fourth/.test(t)&&!/sixth/.test(t));
 E();R('G.turn=2');ok('countdown shows 2 turns until dawn',/Turns until dawn: 2/.test(R(`(trCount(G.e.bf.find(x=>x.id=='hitr'))||{}).t||''`)));
 ok('hint says fourth',/fourth/.test(R(`Object.values(CHARS).flatMap(c=>c.en).find(e=>e.n=='The Cicones').hint`)));
+// Ben, Dec 22: engine + no Marauder keyword
+ok('deck: 16 cards with two Herdsmen',R(`Object.values(CHARS).flatMap(c=>c.en).find(e=>e.n=='The Cicones').d.length`)==16&&R(`Object.values(CHARS).flatMap(c=>c.en).find(e=>e.n=='The Cicones').d.filter(x=>x=='cherd').length`)==2);
+ok('Herdsman costs 1 and offers for 2',R(`D.cherd[1]==1&&D.cherd[9]==2`));
+ok('no card says Marauder any more',!R(`['mraid','mskirm','mpill','chief','cbow','drums','burn'].some(k=>/Marauder/.test(D[k][6])||D[k][5].includes('m'))`));
+E();R('G.e.bf=[]');let s=put('mskirm','e'),h=put('cherd','e');const P=u=>R(`pwr([...G.e.bf].find(x=>x.u==${u}))`);const s0=P(s),h0=P(h);put('drums','e');
+ok('War Drums: Charge +1, others not',P(s)==s0+1&&P(h)==h0);
+E();R('G.e.bf=[]');put('mraid','e');put('cherd','e');put('cbow','e');R('G.p.max=30;G.p.life=30;G.e.dawn=0');
+ok('the AI does not cast Burn before dawn',R(`planScore(mk('burn'))`)==null||!R(`(planScore(mk('burn'))||{}).s`));
+R(`FX.burn(G.e,G.p)`);ok('Burn before dawn does nothing',R('G.p.life')==30);
+R('G.e.dawn=1');R(`FX.burn(G.e,G.p)`);ok('Burn after dawn: 2 per army member (3 -> 6)',R('G.p.life')==24);
+E();R('G.e.bf=[]');put('chief','e');up(3);ok('Chieftain: no Raider before dawn',nr()==0);R('G.e.dawn=1');up(3);ok('Chieftain: a Raider after dawn',nr()==1);
+E();R('G.e.bf=[];G.p.hand=[mk("wmonk"),mk("wmonk")]');R(`FOE.mpill.hit(G.e,G.p)`);ok('Pillager hit burns a card and banks 1 mana',R('G.p.hand.length')==1&&R('G.e.spoils')==1);
+R('G.e.mana=2');R('upkeep(G.e,G.p)');ok('Spoils pay out next turn, once',R('G.e.mana')==3&&!R('G.e.spoils'));
 console.log(f?f+' FAILED':'ALL OK');process.exitCode=f?1:0
