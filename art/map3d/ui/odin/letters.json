@@ -1,0 +1,10 @@
+{
+ "id": "letters",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "ref_ansu.png"
+ ],
+ "prompt": "Hand-carved words, exactly: \"Chart Your Course\" on ONE single line, filling the full width of the picture, nothing else. Bold angular Norse lettering in the manner of carved runes but fully readable Latin letters: straight strokes, sharp wedge-cut corners, no curves where an angle will do. The letters are cut into wood and filled with black-brown pigment, slightly uneven and worn. The three capitals C, Y and C are larger and painted a deep ember red with a thin black outline and a tiny knotwork flourish. Fully transparent background, no board, no frame, no shadow, nothing else."
+}

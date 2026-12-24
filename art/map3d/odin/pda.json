@@ -1,0 +1,14 @@
+{
+ "id": "pda",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "pla.png"
+ ],
+ "prompt": "Repaint this exact sheet with every place AFTER its light has gone out. Keep every place in exactly the same position, size, shape, viewpoint and brushwork, same transparent background and the same ink-hatched drawing style. Change only this: every glow, flame, lit window, ember, coloured light and coloured mist is completely gone, and everything is cold, dead and quiet, in soot grey, slate and dull umber, a clear step darker, no saturated colour anywhere. The den is empty and black with no eyes, the chain lying slack; the ice hall is dark and cracked; the forge is cold and black; the burning rift is cold black rock; the bone gate hangs broken open with no light; the serpent is gone and the bowl is dry and dark. No sky, no haze, nothing painted behind them, pure transparency.",
+ "v2": {
+  "how": "v2: /images/edits on the new pla.png",
+  "prompt": "This is a sheet of six map stops for a dark Norse card game, each with its enemy. Repaint this exact sheet as it looks AFTER THE PLAYER HAS WON each fight. Keep every place and every figure in exactly the same position, size, outline, viewpoint and drawing style, same transparent background. Change only this: every enemy is defeated and lifeless, slumped or fallen where it stood, broken weapons, the iron golem toppled and cracked, the giants slumped and still, Hel's guards collapsed into bones, Loki's mask cracked; every glow, flame, glowing eye, ember, coloured light and coloured mist is completely gone, and everything is cold, dead and quiet, in soot grey, slate and dull umber, a clear step darker, no saturated colour anywhere. Same pen-and-ink hatching. No text."
+ }
+}

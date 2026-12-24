@@ -1,0 +1,11 @@
+{
+ "id": "icons",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "Four separate small emblems in an exact 2 by 2 grid, each centred in its own quarter with wide empty space round it, none touching. Top left: a short wooden torch bound with iron with a big bold ember-orange flame. Top right: a thick twisted gold Viking arm-ring, open at the front with two dragon-head ends. Bottom left: a deep blood-red heart cut from garnet in a worn silver knotwork setting. Bottom right: a small closed iron-bound wooden chest with a round lid. Each one a bold, simple, chunky silhouette, clear when only as tall as a line of writing. Drawn in the style of the attached illustrations: dark, grim Norse illustration, black pen-and-ink cross-hatching and engraved line work over cold washes; worn, weathered, handmade, matte, never shiny or glowing. Fully transparent background, no cast shadow, no text unless asked."
+}

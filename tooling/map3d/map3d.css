@@ -11,7 +11,7 @@ html.m3on .mapfull .wn.go .mi{animation:m3glow 2.6s ease-in-out infinite!importa
 html.m3on .mapfull .wn.go:hover .mi,html.m3on .mapfull .wn.walk:hover .mi{filter:brightness(1.18)}
 html.m3on .mapfull .wn.cur .mi{opacity:1!important;filter:brightness(.8)!important}
 /* important: the game's own fitting and its intro animation also write these */
-html.m3on .mapfull .tmap>.wn{left:0!important;top:0!important;translate:var(--m3p)!important;zoom:var(--m3z)!important}
+html.m3on .mapfull .tmap>.wn{left:0!important;top:0!important;translate:var(--m3p)!important;zoom:var(--m3z)!important;transform:none!important;scale:none!important}
 html.m3walk .mapfull .wn .tipx{display:none!important}
 @keyframes m3glow{0%,100%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #b87a2c,0 0 14px 3px #d8601a77,6px 6px 8px #000d}50%{box-shadow:1px 0 0 #5c3a12,2px 1px 0 #5c3a12,3px 1px 0 #351f08,4px 2px 0 #351f08,0 0 0 1.5px #e0a046,0 0 26px 8px #e8701caa,6px 6px 8px #000d}}
 html.m3on .mapfull .wn.elt:after{color:#c08a34;text-shadow:0 1px 2px #000,0 0 6px #000}
@@ -46,3 +46,19 @@ html.m3on:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory.webp)}
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="life"]{content:url(art/game/map3d/ui/life.webp)}
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="gift"]{content:url(art/game/map3d/ui/gift.webp)}
+
+/* Odin's realm: a carved, iron-bound sign-board instead of the parchment scroll, written in dark ink, with his own emblems */
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd::before{inset:-34px -48px -24px;border-width:40px 50px 26px;border-image:url(art/game/map3d/ui/title_odin.webp) 135 175 90 175 fill/40px 50px 26px stretch;filter:brightness(.80) saturate(.8) drop-shadow(0 7px 7px #000c)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt{color:#dfe3e8;text-shadow:0 1px 2px #000,0 0 6px #000c}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .dsub{color:#d3d8df!important;text-shadow:0 1px 2px #000,0 0 5px #000b}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .dsub+.dsub{color:#c4cad2!important;border-top-color:#c4cad244}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt .m3ttl{aspect-ratio:1487/365;filter:brightness(.72) saturate(.62) contrast(1.08)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt .m3act{color:#7a1a0e}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico{filter:drop-shadow(0 1px 1px #0008)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/ui/action_odin.webp)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory_odin.webp)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="life"]{content:url(art/game/map3d/ui/life_odin.webp)}
+html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="gift"]{content:url(art/game/map3d/ui/gift_odin.webp)}
+
+/* the whole painted stop can be hovered and clicked, not just the small button under it: far stops are small on this map */
+html.m3on[data-m3r=odin] .mapfull .tmap>.wn::before{content:'';position:absolute;inset:-58px -40px -12px;border-radius:42%}

@@ -1,0 +1,12 @@
+{
+ "id": "tree",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "tree.png",
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "Repaint the FIRST attached picture completely in the drawing style of the SECOND and THIRD attached pictures, which are illustrations from the same game. Keep exactly the same objects in exactly the same positions, sizes, outlines and arrangement, on the same fully transparent background, nothing added behind them. Change only how they are drawn and coloured: a dark, grim Norse illustration in black pen-and-ink with dense cross-hatching and engraved line work, laid over washes of cold slate-blue, blue-grey, iron grey and dull bone white; snow drawn with hard white ink lines and flecks; carved Norse knotwork on wooden and stone surfaces where it fits; any fire stays a deep ember red-orange, any magic light a cold aurora green or rune violet. Like a midnight in the far north: dark, cold, wintry, never bright. NO oil-paint daubs, NO brown, olive or golden-brown tones (except firelight), no smooth airbrushed gradients, no text."
+}

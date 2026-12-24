@@ -1,0 +1,11 @@
+{
+ "id": "water",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "references": [
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "A seamless square texture, seen from straight above, that tiles with no visible seams: the surface of a black, cold northern sea crowded with drifting broken plates of grey ice and slush, dark open water between them. Drawn in the style of the attached illustrations: black pen-and-ink cross-hatching and scratchy engraved line work over washes of black-blue, deep slate and icy grey. Even overall tone across the whole square: no single feature, no light or dark corners, no vignette, no horizon, no objects, no text. Dark and wintry, not bright."
+}

@@ -3,7 +3,7 @@ try{const st=document.createElement('style');st.id='m3css';st.textContent=/*CSS*
 {const r0=render;render=function(){const o=r0.apply(this,arguments);try{M3V.show()}catch(e){}return o}}
 try{addEventListener('resize',()=>setTimeout(()=>{try{if(G&&G.phase=='map')M3V.show()}catch(e){}},40))}catch(e){}
 /* fetch the art while the player is still drafting, so the first map opens on it */
-{const n0=newRun;newRun=function(){try{if(typeof CH=='undefined'||CH=='ody')M3V.load()}catch(e){}return n0.apply(this,arguments)}}
+{const n0=newRun;newRun=function(){try{M3V.pre(typeof CH=='undefined'?'ody':CH)}catch(e){}return n0.apply(this,arguments)}}
 {const g0=goNode;goNode=function(id){const me=this,a=arguments;try{if(M3V.busy)return;const cu=G&&G.web&&G.web.nodes[G.pos];if(G.phase=='map'&&cu&&id!==G.pos&&cu.adj.includes(id)&&M3V.travel(id,()=>g0.apply(me,a)))return}catch(e){}return g0.apply(me,a)}}
 try{window.__m3=M3V}catch(e){}
 /* the hover scroll opens on the far side of the stop from your piece (Ben): moving right, it sits to the right; moving up, above; so the way between you and it stays clear */

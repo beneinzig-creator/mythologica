@@ -1,6 +1,8 @@
 /* Builds the land around a run's web of stops: where the sea, mountains, roads, woods and landmarks go.
    Same web in, same land out (seeded), so a saved run keeps its map. World units are the web's own pixels: x right, z toward the viewer, y up. */
 const M3T=(()=>{
+ // per realm: land pushes the sea further out, bay scales how deep the bays bite
+ const opt={land:0,bay:1,fill:1,wav:0};
  const PITCH=.83,SP=Math.sin(PITCH),CP=Math.cos(PITCH),D=1650,Z0=345,BEND=.0085;
  const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const noise=R=>{const g=new Float32Array(4096);for(let i=0;i<4096;i++)g[i]=R();const at=(x,y)=>g[(x&63)+(y&63)*64],sm=t=>t*t*(3-2*t);
@@ -74,9 +76,9 @@ const M3T=(()=>{
   const rp=[];for(const k in roads)roads[k].forEach((p,i)=>{if(i%2==0)rp.push(p)});
   rp.forEach(p=>{stamp(dist,p.x,p.z,190,0);stamp(dr,p.x,p.z,90,0)});P.forEach(p=>{stamp(dist,p.x,p.z,190,18);stamp(dr,p.x,p.z,110,26)});sprites.forEach(m=>stamp(dist,m.x,m.z,m.w*.5+190,m.w*.42));
   const h=new Float32Array(HW*HH),ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const o=j*HW+i,x=hx(i),z=hz(j),n=no(x*.009+5,z*.009+5),wob=no(x*.02+3,z*.02+60);let lim=26+64*no(x*.0065+31,z*.0065+11)+ss(-250,-380,z)*260;
-   let gu=0;for(const q of gulf)gu=Math.max(gu,ss(1.28,.95,Math.hypot(q.x-x,q.z-z)/(q.r+26)+(wob-.5)*.5));lim=lim*(1-gu)+(17+9*wob)*gu;const sea=ss(lim,lim+26+70*ss(-285,-340,z),dist[o]);
-   const flat=ss(12,62,dr[o]),land=9+flat*(34*Math.max(0,n-.28)*1.5+7*no(x*.05,z*.05));h[o]=(z<-290?land+(5-land)*ss(-290,-345,z)*ss(26,-14,dist[o]-lim):land)*(1-sea)-26*sea}
+  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const o=j*HW+i,x=hx(i),z0=hz(j),z=z0+opt.wav*((no(x*.0045+17,9.3)-.5)*170+(no(x*.017+3,2.1)-.5)*40),n=no(x*.009+5,z0*.009+5),wob=no(x*.02+3,z0*.02+60);let lim=26+opt.land+64*no(x*.0065+31,z0*.0065+11)+ss(-250,-380,z)*260;
+   let gu=0;for(const q of gulf)gu=Math.max(gu,ss(1.28,.95,Math.hypot(q.x-x,q.z-z0)/(q.r+26)+(wob-.5)*.5));gu*=opt.bay;lim=lim*(1-gu)+(17+9*wob)*gu;const sea=ss(lim,lim+26+70*ss(-285,-340,z),dist[o]);
+   const flat=ss(12,62,dr[o]),land=9+flat*(34*Math.max(0,n-.28)*1.5+7*no(x*.05,z0*.05));h[o]=(z<-290?land+(5-land)*ss(-290,-345,z)*ss(26,-14,dist[o]-lim):land)*(1-sea)-26*sea}
   // fill in puddles: only real stretches of sea stay
   {const seen=new Uint8Array(HW*HH);for(let s=0;s<HW*HH;s++){if(seen[s]||h[s]>0)continue;const q=[s];seen[s]=1;for(let i=0;i<q.length;i++){const u=q[i],x=u%HW;for(const v of [x?u-1:-1,x<HW-1?u+1:-1,u-HW,u+HW])if(v>=0&&v<HW*HH&&!seen[v]&&h[v]<=3){seen[v]=1;q.push(v)}}if(q.length<260)q.forEach(u=>h[u]=5+Math.max(0,h[u])*.5)}}
   // a stop that stands in the sea has its own small water round it, with the road running out to it on a bank
@@ -98,8 +100,8 @@ const M3T=(()=>{
    if([0,1,2,3,4,5,6,7].every(q=>hAt(x+Math.cos(q*.785)*rr*1.1,z+Math.sin(q*.785)*rr*1.1)<-8)&&hAt(x,z)<-8&&!sprites.some(s=>s.z>z&&s.z-z<s.h&&Math.abs(s.x-x)<s.w*.5+rr*.8)){whirl={x,z,r:rr};taken.push({x,z,r:rr})}}if(whirl)break}
   // what the war left behind
   for(const k of ['fig2','fig4','fig2'])for(const w of [74,62,50,42]){let ok=0;for(let i=0;i<200&&!ok;i++){const x=rx(),z=rz(),a=proj(c,x,0,z);if(z<-290||a[0]<w*.5||a[0]>W-w*.5||a[1]>H-10)continue;if(free(k,x,z,w,2,w*.45,1)){put(k,x,z,w,{});taken.push({x,z,r:w*.45});ok=1}}if(ok)break}
-  const hl=of('hill').filter(k=>k!='hill4');for(let i=0;i<520;i++){const k=hl[Math.floor(R()*hl.length)],x=rx(),z=rz(),w=34+R()*44;if(free(k,x,z,w,1,w*.42,1)){put(k,x,z,w,{});taken.push({x,z,r:w*.4})}}
-  const tr=of('tree');for(let i=0;i<1500;i++){const sh=i%9==0,x=rx()*1.08,z=sh?-352-R()*45:rz(),g=sh?1:no(x*.012+50,z*.012+50);if(R()>ss(.36,.62,g)*.95+.05)continue;const k=tr[Math.floor(Math.max(0,Math.min(.999,no(x*.02+80,z*.02)*1.5-.25+(R()-.5)*.5))*tr.length)],w=SPR[k].r>1.3?13+R()*9:24+R()*20;if(z<-300&&Math.abs(x-gap)<70)continue;if(free(k,x,z,w,0,sh?-8:w*.3,1)){put(k,x,z,w,{sway:1});taken.push({x,z,r:w*.3})}}
+  const hl=of('hill').filter(k=>k!='hill4');for(let i=0;i<520*opt.fill;i++){const k=hl[Math.floor(R()*hl.length)],x=rx(),z=rz(),w=34+R()*44;if(free(k,x,z,w,1,w*.42,1)){put(k,x,z,w,{});taken.push({x,z,r:w*.4})}}
+  const tr=of('tree');for(let i=0;i<1500;i++){const sh=i%9==0,x=rx()*1.08,z=sh?-352-R()*45:rz(),g=sh?1:no(x*.012+50,z*.012+50);if(R()>ss(.36-.12*(opt.fill-1),.62-.12*(opt.fill-1),g)*.95+.05)continue;const k=tr[Math.floor(Math.max(0,Math.min(.999,no(x*.02+80,z*.02)*1.5-.25+(R()-.5)*.5))*tr.length)],w=SPR[k].r>1.3?13+R()*9:24+R()*20;if(z<-300&&Math.abs(x-gap)<70)continue;if(free(k,x,z,w,0,sh?-8:w*.3,1)){put(k,x,z,w,{sway:1});taken.push({x,z,r:w*.3})}}
   sprites.forEach(s=>{s.y=s.giant?-14:s.sea?0:Math.max(1,s.far?6:hAt(s.x,s.z))-(s.w>90?3:1)});sprites.sort((a,b)=>a.z-b.z);
   return {wet,gulf,whirl,disc,rpx,seed,kx,c,P,roads,sprites,h,HW,HH,XW,ZA,ZB,dist,dr,hAt,dAt,no,R,T,W,H}}
- return {build,fit,proj,PITCH,D,Z0,BEND}})();
+ return {build,fit,proj,PITCH,D,Z0,BEND,opt}})();

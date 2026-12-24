@@ -1,0 +1,10 @@
+{
+ "id": "sky",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": false,
+ "references": [
+  "sky.png (previous Odin sky)"
+ ],
+ "prompt": "Keep this painting exactly as it is from the top down to the bottoms of the far mountains: the same storm clouds, northern lights, stars and mountains, same style. Repaint ONLY the lower part below the mountains, where the flat sea is now: replace the sea completely with dark, rolling, snow-dusted hills and black spruce-forested ridges rising irregularly into the foot of the mountains, overlapping, ragged and broken, in the same ink-hatched style and cold slate-blue, black and bone-white colours. There must be NO water and NO straight or flat horizon line anywhere: the land meets the mountains in an uneven, wandering line. Dark, cold, never bright. No text."
+}
