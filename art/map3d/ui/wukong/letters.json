@@ -1,0 +1,10 @@
+{
+ "id": "letters",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "letters.png"
+ ],
+ "prompt": "Hand-painted words, exactly: \"Chart Your Course\" on ONE single line, filling the full width of the picture, nothing else. Bold brush-written Latin lettering with the feeling of a Chinese calligrapher's thick ink brush: strong pressed starts, tapering dry-brush ends, slightly uneven, but fully and easily readable. The letters are deep brown-black ink. The three capitals C, Y and C are larger and painted in dark vermilion red with a thin black edge. Fully transparent background, no board, no frame, no shadow, no seal, nothing else."
+}

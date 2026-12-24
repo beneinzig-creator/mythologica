@@ -1,0 +1,11 @@
+{
+ "id": "fig",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "fig.png"
+ ],
+ "prompt": "Six separate things, 3 columns by 2 rows. Top row: the Southern Gate of Heaven seen from far off, a grand old three-arched palace gate with tiled roofs in dim old gold, standing on a wide heavy bank of dusky amber-grey cloud, no ground; an abandoned pilgrims' camp with a patched canopy, bundles and a dead fire; a stone cairn grave stuck with bamboo poles and tattered yellow paper charms. Bottom row: one bronze tripod fire bowl on three tall legs, green with age, with a small real fire of red coals and flame at the top; a broken pilgrim's cart with one wheel, spilled scroll boxes; a row of broken spears and torn vermilion war banners stuck in the ground. LAYOUT: use the SECOND attached picture ONLY for its layout, camera height and scale: the same number of separate objects in the same even grid, each looked down on from about thirty degrees above. Nothing of its snow, ice, Norse subject or ink style. Every object is whole, centred in its own cell, small enough to leave WIDE empty transparent gaps on all sides, nothing touching. Each stands on only a small, low, ragged patch of dark moss, earth and stones that thins out at the edges. Fully transparent background, nothing painted behind. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

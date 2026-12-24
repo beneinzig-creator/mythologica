@@ -1,0 +1,11 @@
+{
+ "id": "sea",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "sea.png"
+ ],
+ "prompt": "Six separate things that rise out of deep mist in a gorge, 3 columns by 2 rows. Each one fades away softly into nothing at its foot instead of standing on ground, with only a little thin grey mist about the base, NO water. Top row: two sheer limestone stacks joined by a high arched red-lacquered wooden footbridge, old and worn; a single stack with a tiny lamplit hermit's pavilion on top; the head, horns, whiskers and rearing coils of a huge old grey-jade Chinese river dragon, mouth closed, facing right. Bottom row: three thin stone needles; a broad stack crowned with twisted pines; a tall split stack with a thin white waterfall. LAYOUT: use the SECOND attached picture ONLY for its layout, camera height and scale: the same number of separate objects in the same even grid, each looked down on from about thirty degrees above. Nothing of its snow, ice, Norse subject or ink style. Every object is whole, centred in its own cell, small enough to leave WIDE empty transparent gaps on all sides, nothing touching. Fully transparent background, nothing painted behind. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

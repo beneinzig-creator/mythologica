@@ -1,0 +1,10 @@
+{
+ "id": "icons",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "Four separate small emblems in an exact 2 by 2 grid, each centred in its own quarter with wide empty space round it, none touching. Top left: a round red paper lantern with a warm light inside. Top right: a plain old gold circlet, the Monkey King's headband, open at the front with two curled ends. Bottom left: a ripe dark red peach shaped like a heart, with two leaves. Bottom right: a closed old red-lacquered wooden box tied with a gold cord. Each one a bold, simple, chunky silhouette, clear when only as tall as a line of writing. Fully transparent background, no cast shadow. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

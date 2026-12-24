@@ -1,0 +1,10 @@
+{
+ "id": "rock",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "A flat texture of a bare limestone cliff face seen straight on: tall vertical flutes, columns, cracks and ledges in grey, warm grey-brown and slate, stained black by water, thin dark moss and tiny ferns only in a few cracks. Even light. Fills the whole square edge to edge, same scale and same even light everywhere so it can repeat as a texture: no single feature, no dark or light corners, no vignette, no horizon, no shadow from outside, no objects. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

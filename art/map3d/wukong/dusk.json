@@ -1,0 +1,10 @@
+{
+ "id": "dusk",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": false,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "Only sky, no land at all, edge to edge: a vast dark smoky dusk sky over the mountains of the West with real depth. Heavy layered umber and slate storm clouds receding toward a low horizon, large at the top, small and thin far away at the bottom. The bottom third glows with a wide, dull amber, copper and rose afterglow through broken cloud. No mountains, no buildings, no trees, no sun, no moon, no birds. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}
