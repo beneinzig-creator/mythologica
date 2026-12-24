@@ -12,7 +12,9 @@
   "fanfare": "Triumphant victory fanfare, about {seconds} seconds, for finally beating the last boss of an act in a hand-painted mythology card game set in {setting}. {idea} Instruments: {instruments_f}. One bold opening call, a rising heroic motif, a full joyous swell, then a big final chord that rings out and ends cleanly. Glorious and celebratory, not a loop. No synths, no electric guitar, no modern drum kit, no sung words (wordless choir is fine).{avoid}",
   "foesong": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. The heart of it: {voices}, singing {melody}. Backed by {backing}. {feel}. Rough, real and human, like a group singing together in a stone hall, not a polished choir. Wordless vocables only, no real lyrics, no English words. No synths, no electric guitar, no modern drum kit. Ends where it began so it loops cleanly.{avoid}",
   "foeheavy": "Looping fight music for one opponent in a hand-painted mythology card game. {screen}. {sound}. Main melody: {melody}. {feel}. Ends where it began so it loops cleanly. No sung words, no synths.{avoid}",
-  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}"
+  "voice": "{noises}: {who}, {mood}. One real human voice, close, natural, about {seconds} seconds. No words, no singing, no animal or bird sounds, no music.{avoid}",
+  "crowd": "{noises}: {who}, {mood}. Real human voices of a group of young men in a big hall, natural, about {seconds} seconds. Only wordless shouts like 'hey!', no clear words, no singing, no animal or bird sounds, no music.{avoid}",
+  "feast": "{sound}. Real acoustic foley recorded close in a stone-walled ancient Greek banquet hall, about {seconds} seconds, natural and dry, clean ending. Only clay, wood, stone, leather and food.{avoid}"
  },
  "realms": {
   "greek": {
@@ -3764,6 +3766,236 @@
    },
    "plan_summary": "A minor, 3/4 80 BPM, willow flute + kantele + soft frame drum; cadence E7-Am by 0:35, calm wandering middle in C, theme returns, ends Am",
    "note": "Dec 14 2026: plan approved by Ben (Norse plan)"
+  },
+  {
+   "path": "music/foe-suitors",
+   "template": "plan",
+   "variants": 1,
+   "seconds": 100,
+   "key": "G minor",
+   "plan": {
+    "positive_global_styles": [
+     "authentic ancient Greek symposium (aristocratic drinking party) music from the age of Homer, around 1200 BC, as played live in a torchlit banquet hall by three musicians on period instruments only: a barbiton lyre, an aulos and a tympanon frame drum. Acoustic, raw, human, historically plausible; nothing from any later era",
+     "key of G minor; the V chord is D major with F# as the leading tone",
+     "6/8 time, 88 BPM, steady tempo throughout",
+     "lead: a barbiton, the low-pitched ancient Greek lyre of drinking parties, plucked by hand with gut strings, warm, woody and slightly rough, playing a swaggering, catchy, cocky melody",
+     "also: an aulos (ancient Greek double reed pipe, nasal and reedy, played by a hired pipe-girl at the feast) answering the lyre phrases with loose, tipsy slides and bends",
+     "also: a tympanon (hand-held ancient Greek frame drum) played softly with fingers and palm in a lilting, swaying, uneven 6/8 pattern; no kick, no steady thump on every beat; quieter than the lyre and the pipe",
+     "also: two clay wine cups knocked together now and then, exactly in time at the end of some phrases, like guests toasting",
+     "functional tonal harmony, clear 4- and 8-bar phrases, strong V-i cadences, melody phrases end on chord tones",
+     "exciting, characterful and cinematic, every instrument clearly audible, never generic",
+     "swaggering, drunken and arrogant young noblemen feasting in a stolen king's hall in Homeric Greece, with a cruel threat underneath: the feast will end in blood; sways like men rocking in their seats with cups in hand; purely instrumental, three ancient instruments only"
+    ],
+    "negative_global_styles": [
+     "atonal",
+     "dissonant clusters",
+     "unresolved ending",
+     "fade-out ending",
+     "random noodling",
+     "modulating away from the home key",
+     "synthesizer",
+     "lyrics",
+     "English words",
+     "disco",
+     "house music",
+     "EDM",
+     "pop",
+     "funk",
+     "modern dance beat",
+     "four-on-the-floor kick",
+     "kick drum",
+     "drum kit",
+     "snare drum",
+     "hi-hat",
+     "bass guitar",
+     "electric bass",
+     "synth bass",
+     "drum machine",
+     "modern production",
+     "bouzouki",
+     "sirtaki",
+     "Greek taverna music",
+     "accordion",
+     "clarinet",
+     "Balkan brass",
+     "brass",
+     "guitar",
+     "electric guitar",
+     "oud",
+     "violin",
+     "strings section",
+     "orchestra",
+     "vocals",
+     "singing",
+     "choir",
+     "chanting",
+     "shouting",
+     "hand claps",
+     "cartoon",
+     "comedy",
+     "Middle Eastern belly dance"
+    ],
+    "sections": [
+     {
+      "section_name": "Intro",
+      "positive_local_styles": [
+       "the barbiton alone, plucking the opening of the theme straight away; the aulos and frame drum join within a few seconds; no drum-only intro",
+       "over Gm, quiet, setting the scene"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 4000,
+      "lines": []
+     },
+     {
+      "section_name": "Theme and first cadence",
+      "positive_local_styles": [
+       "main theme on a barbiton, the low-pitched ancient Greek lyre of drinking parties, plucked by hand with gut strings, warm, woody and slightly rough, playing a swaggering, catchy, cocky melody: Gm | Eb | Cm | D (half cadence on D), then Gm | Eb | Cm D7 | Gm",
+       "full perfect cadence D7 to Gm by the end of this section: the melody's F# resolves up to G, a clear arrival home"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 31000,
+      "lines": []
+     },
+     {
+      "section_name": "Build",
+      "positive_local_styles": [
+       "the drinking party grows rowdier: the same three instruments play faster figures, higher and louder; the aulos bends wilder and tipsier, the frame drum busier with more hand strokes, cups clinking in time more often; no new instruments enter",
+       "Chords: Bb | F | Eb | D, repeated, ending on D for tension",
+       "energy and volume rise steadily; no new instruments enter, the same parts play harder, higher and denser"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 30000,
+      "lines": []
+     },
+     {
+      "section_name": "Climax",
+      "positive_local_styles": [
+       "the feast at its most reckless: barbiton theme loud and high, aulos wailing above it, frame drum hit hard by hand, cups knocking in rhythm; drunk, arrogant and swaggering, still only these three instruments",
+       "theme at full power: Gm | Eb | Cm | D, then Gm | Eb | Cm D7 | Gm",
+       "the loudest, most intense part of the track"
+      ],
+      "negative_local_styles": [],
+      "duration_ms": 25000,
+      "lines": []
+     },
+     {
+      "section_name": "Release and final cadence",
+      "positive_local_styles": [
+       "everything suddenly drops away: the barbiton alone plays the theme low and slow-feeling, dark and threatening, the hush before a slaughter, then the quiet final cadence",
+       "drops back to quiet; final cadence Cm | D7 | Gm",
+       "ends on a sustained Gm chord, then stops cleanly"
+      ],
+      "negative_local_styles": [
+       "fade-out",
+       "new material",
+       "ending on any chord other than Gm"
+      ],
+      "duration_ms": 10000,
+      "lines": []
+     }
+    ]
+   },
+   "plan_summary": "G minor, 6/8 88 BPM; intro, theme + cadence by 0:35, build, climax 1:05-1:30, release; Gm | Eb | Cm | D -> Gm | Eb | Cm D7 | Gm",
+   "note": "Dec 23 2026 v2: ancient symposium plan approved by Ben (v1 sounded like disco: kick on every beat + bass)"
+  },
+  {
+   "path": "foe/suitors/idle",
+   "template": "feast",
+   "seconds": 1.6,
+   "variants": 2,
+   "influence": 0.6,
+   "sound": "Red wine poured slowly from a clay jug into a clay drinking cup, a soft glugging trickle",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/happy",
+   "template": "feast",
+   "seconds": 1.0,
+   "variants": 2,
+   "influence": 0.6,
+   "sound": "Two heavy clay wine cups knocked together once in a toast, a dull ceramic clack",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/angry",
+   "template": "feast",
+   "seconds": 0.8,
+   "variants": 2,
+   "influence": 0.6,
+   "sound": "A clay wine cup set down hard on a wooden table, one short thud",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/rage",
+   "template": "feast",
+   "seconds": 1.3,
+   "variants": 1,
+   "influence": 0.6,
+   "sound": "A fist slammed down on a long wooden feast table, clay cups and plates jumping and rattling",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/worry",
+   "template": "feast",
+   "seconds": 1.3,
+   "variants": 1,
+   "influence": 0.6,
+   "sound": "Clay cups and plates on a wooden table go still, one cup wobbling on its base and settling",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/sad",
+   "template": "feast",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.6,
+   "sound": "A single clay cup rolling slowly across a stone floor and coming to rest",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/win",
+   "template": "feast",
+   "seconds": 2.5,
+   "variants": 2,
+   "influence": 0.6,
+   "sound": "Many clay cups banged on long wooden tables together in a steady rhythm, a whole drunken feast celebrating",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/rule",
+   "template": "feast",
+   "seconds": 1.4,
+   "variants": 2,
+   "influence": 0.6,
+   "sound": "A knife carving roast meat off the bone onto a wooden platter, then wine glugging into a clay cup",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/big",
+   "template": "feast",
+   "seconds": 1.6,
+   "variants": 1,
+   "influence": 0.6,
+   "sound": "A heavy clay wine jug thumped down on a wooden table, then wine splashing into several clay cups",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/dead",
+   "template": "feast",
+   "seconds": 2.0,
+   "variants": 1,
+   "influence": 0.6,
+   "sound": "A wooden hunting bow's string twangs, an arrow thuds into wood, then a heavy wooden feast table crashes over and clay pots and plates smash on a stone floor",
+   "avoid": "voices, laughter, speech, animals, creatures, music, glass, metal, modern objects"
+  },
+  {
+   "path": "foe/suitors/sting",
+   "template": "sting",
+   "seconds": 4,
+   "moment": "the moment an opponent is revealed",
+   "idea": "The Suitors, arrogant drunken noblemen feasting in Odysseus's hall in Homeric Greece: one swaggering strum on a low ancient Greek lyre (barbiton), a short tipsy aulos phrase, one clink of clay cups, ending on a low threatening note",
+   "instruments": "a barbiton (low ancient Greek lyre), an aulos (ancient Greek double reed pipe) and two clay cups; no modern instruments, no voices",
+   "avoid": "voices, singing, drum kit, synth, guitar, bouzouki, brass"
   }
  ]
 }
