@@ -82,11 +82,11 @@ html.m3on.m3drag[data-m3r=odin] .mapfull :is(.tmap,.wn){cursor:grabbing!importan
 html.m3drag .mapfull .wn .tipx{display:none!important}
 html.m3on[data-m3r=odin] .mapfull .tmap>.wn::before{inset:calc(54px - 172px*var(--m3s,1)) calc(27px - 76px*var(--m3s,1)) calc(-12px*var(--m3s,1))}
 html.m3on[data-m3r=odin] .mapfull .wn .hit{inset:calc(54px - 100px*var(--m3s,1)) calc(27px - 54px*var(--m3s,1)) calc(-8px*var(--m3s,1))!important}
-.m3nav{position:absolute;right:22px;bottom:22px;z-index:70;display:flex;flex-direction:column;gap:7px}
+.m3nav{position:absolute;right:22px;bottom:22px;z-index:900;display:flex;flex-direction:column;gap:7px}
 .m3nav button{width:42px;height:42px;padding:0;display:grid;place-items:center;font:700 28px/1 var(--fb);color:#d5dae0;text-shadow:0 1px 2px #000,0 0 5px #000c;cursor:var(--cup,pointer);border:3px solid #15181d;border-radius:7px 9px 6px 10px;background:url(art/game/map3d/ui/title_odin.webp) 50% 38%/720px auto;box-shadow:inset 0 0 0 1px #59636f88,inset 0 0 12px #000a,0 4px 7px #000c;filter:brightness(.78) saturate(.7)}
 .m3nav button:hover{filter:brightness(1.05) saturate(.8)}
 .m3nav button i{width:9px;height:9px;border:3px solid #d5dae0;border-radius:50%;outline:2px solid #d5dae0;outline-offset:3px;box-shadow:0 0 3px #000}
-.m3edge{position:absolute;left:0;top:0;width:56px;height:56px;padding:0;border:0;z-index:65;background:center/contain no-repeat;filter:brightness(1.35) drop-shadow(0 2px 3px #000) drop-shadow(0 0 7px #e09a4699);cursor:var(--cup,pointer);opacity:0;pointer-events:none;transition:opacity .25s}
+.m3edge{position:absolute;left:0;top:0;width:56px;height:56px;padding:0;border:0;z-index:890;background:center/contain no-repeat;filter:brightness(1.35) drop-shadow(0 2px 3px #000) drop-shadow(0 0 7px #e09a4699);cursor:var(--cup,pointer);opacity:0;pointer-events:none;transition:opacity .25s}
 .m3edge.on{opacity:1;pointer-events:auto}
 .m3edge:hover{filter:brightness(1.5) drop-shadow(0 3px 4px #000)}
 
