@@ -4,6 +4,7 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');realm=sys.a
 S=f'{R}/art/map3d/{realm}/';O=f'{R}/art/game/map3d/{realm}/';W,H,Q=1536,1024,4
 GR={'mtn':(3,2),'hill':(4,2),'tree':(4,2),'land':(3,2),'sea':(3,2),'fig':(3,2),'men':(3,2)};out={}
 def ff(*a):return subprocess.run(['ffmpeg','-v','error','-y',*a],capture_output=True,check=True).stdout
+if realm=='wukong':del GR['mtn']
 for n,(c,r) in GR.items():
     a=ff('-i',S+n+'.png','-vf',f'alphaextract,scale={W//Q}:{H//Q}:flags=area,format=gray','-f','rawvideo','-');w,h=W//Q,H//Q
     lab=[-1]*(w*h);comps=[]
@@ -79,13 +80,18 @@ for n,(c,r) in GR.items():
                         if i<len(sheet):sheet[i]=int(sheet[i]*f)
         out[f'{n}{k}']={'t':n,'b':[round(x0/OW,5),round(y0/OH,5),round((x0+bw)/OW,5),round((y0+bh)/OH,5)],'r':round(bh/bw,3)}
     subprocess.run(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{OW}x{OH}','-i','-','-c:v','libwebp','-quality','86',O+n+'.webp'],input=bytes(sheet),check=True);print(n,OW,OH)
-for k in('sea0','sea1','sea2'):out[k]['bob']=1
+for k in ('sea2',) if realm=='wukong' else ('sea0','sea1','sea2'):out[k]['bob']=1
 json.dump(out,open(O+'sprites.json','w'),separators=(',',':'))
 # ground textures: take out the painting's own light and dark corners so they repeat, and set how bright each one is (r,g,b)
 LEV={'ody':{'grass':(64,58,38),'earth':(60,51,42),'road':(94,76,53),'water':(27,35,36)},
      # Odin: a dark snowy moor, black rock, a paler trodden track, a black sea of ice
-     'odin':{'grass':(76,84,96),'earth':(48,53,62),'road':(92,98,108),'water':(13,19,28)}}
+     'odin':{'grass':(76,84,96),'earth':(48,53,62),'road':(92,98,108),'water':(13,19,28)},
+     # Wukong: old moss and earth, dry grass, bare limestone, a pale dusty track, cloud in the gorges
+     'wukong':{'grass':(92,82,54),'snow':(66,66,48),'rock':(98,94,86),'road':(132,110,78),'water':(104,96,94)}}
 for n,(r,g,b) in LEV.get(realm,LEV['ody']).items():
     ff('-i',S+n+'.png','-filter_complex',f"[0]format=gbrp,median=radius=3,split[a][b];[b]gblur=sigma=110[b];[a][b]blend=c0_expr='clip(A-B+{g},0,255)':c1_expr='clip(A-B+{b},0,255)':c2_expr='clip(A-B+{r},0,255)',crop=960:960",'-c:v','libwebp','-quality','84',O+n+'.webp')
+if realm=='wukong':
+    for n in('dusk','ygg','fore'):ff('-i',S+n+'.png','-c:v','libwebp','-quality','88',O+n+'.webp')
+    sys.exit()
 ff('-i',S+'sky.png','-vf','crop=1500:760:18:8','-c:v','libwebp','-quality','88',O+'sky.webp')
 ff('-i',S+'dais.png','-vf','scale=512:512','-c:v','libwebp','-quality','88',O+'dais.webp')

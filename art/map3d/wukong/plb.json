@@ -1,0 +1,11 @@
+{
+ "id": "plb",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "plb.png"
+ ],
+ "prompt": "Six separate resting places on a mountain pilgrim road, 3 columns by 2 rows. Top row: (1) a travellers' camp: a campfire with a hanging kettle, bedrolls, a round straw hat and gourd leaning on a staff, a patched canopy with a small banner; (2) an alchemist's furnace: one big round old bronze eight-trigram furnace on three legs with an ember-red mouth, bellows and gourds, under a small open tiled roof; (3) a wayside altar: a low stone platform with a small weathered seated Buddha under a little red-pillared tiled roof, a bronze censer with burning incense sticks and two peaches. Bottom row: (4) the great altar: a broad worn white-stone stairway up to a square stone altar with carved cloud rails and gold inlay, two tall narrow banners, one soft shaft of gold light on the altar; (5) a night market stall: a wooden stall with a tiled roof, four round red paper lanterns, strings of coins, jars and cloth, nobody there; (6) the Water Curtain Cave: a small mossy rock with a thin waterfall falling over a dark cave mouth into a pool, a peach tree with a few fruits beside it, one little stone lantern. LAYOUT: use the SECOND attached picture ONLY for its layout, camera height and scale: the same number of separate objects in the same even grid, each looked down on from about thirty degrees above. Nothing of its snow, ice, Norse subject or ink style. Every object is whole, centred in its own cell, small enough to leave WIDE empty transparent gaps on all sides, nothing touching. Each stands on only a small, low, ragged patch of dark moss, earth and stones that thins out at the edges. Fully transparent background, nothing painted behind. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

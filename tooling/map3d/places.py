@@ -2,7 +2,8 @@
 import subprocess,json,os
 import sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');realm=sys.argv[1] if len(sys.argv)>1 else 'ody';S=R+f'/art/map3d/{realm}/';O=R+f'/art/game/map3d/{realm}/'
-LS={'odin':[('fenrir','a',0),('jotnar','a',1),('forge','a',2),('muspel','a',3),('hel','a',4),('loki','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('fafnir','c',0),('norns','c',1)]}
+LS={'odin':[('fenrir','a',0),('jotnar','a',1),('forge','a',2),('muspel','a',3),('hel','a',4),('loki','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('fafnir','c',0),('norns','c',1)],
+ 'wukong':[('spider','a',0),('hornkings','a',1),('heavenlyhost','a',2),('redboy','a',3),('whitebone','a',4),('yellowwind','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('erlang','c',0),('ironfan','c',1)]}
 L=LS.get(realm) or [('poly','a',0),('circe','a',1),('cattle','a',3),('lotus','a',4),('shades','a',5),('sirens','d',0),('scylla','d',1),('hector','d',2),('phaeacians','d',3),('suitors','e',4),('start','d',4),('greataltar','d',5),('charybdis','b',1),('cicones','b',2),('camp','c',0),('craft','c',1),('altar','c',2),('market','c',4)]
 TOK=['ody','odin','wukong','thoth'];N=384;C=6
 # rows of the sheet: the stops, then the four statues and the arrow
@@ -11,7 +12,7 @@ RW=-(-(len(L)+len(TOK)+1)//C)
 FOOT="split[q][q2];[q2]gblur=sigma=17[q3];[q][q3]blend=all_expr='A*(1-clip((Y/H-.66)/.14,0,1))+clip((Y/H-.66)/.14,0,1)*A*clip((B-96)/130,0,1)'"
 # foes that stand free (foes/<name>_l.png alive, _d beaten): each has a mask of what stands up and a depth map. The painted ground is let go except close round the feet, so they stand in the map's own snow
 FOE=S+'foes/';solid=[os.path.exists(FOE+n+'_l.png') for n,_,_ in L]
-KEEP={'fafnir':(.10,.52,.78,.84),'fenrir':(.46,.40,.82,.68)}
+KEEP={'fafnir':(.10,.52,.78,.84),'fenrir':(.46,.40,.82,.68),'whitebone':(0,.5,1,.95),'redboy':(0,.4,1,.95),'spider':(0,.6,1,.95)}
 def stand(f):
     # the mask without the loose stones: a small low blob on its own is ground, anything big, tall or high up belongs to the foe
     import tempfile

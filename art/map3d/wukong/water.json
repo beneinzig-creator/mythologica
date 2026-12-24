@@ -1,0 +1,10 @@
+{
+ "id": "water",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "A flat texture seen from straight above: a sea of drifting cloud filling a deep gorge at dusk, soft rolling banks of grey, slate-blue and dim amber-rose mist with darker gaps between, painted in long soft scumbled strokes. Mid-dark, never white. Fills the whole square edge to edge, same scale and same even light everywhere so it can repeat as a texture: no single feature, no dark or light corners, no vignette, no horizon, no shadow from outside, no objects. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

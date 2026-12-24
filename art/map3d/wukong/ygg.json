@@ -1,0 +1,10 @@
+{
+ "id": "ygg",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "One single colossal mountain, seen whole and from very far away: the FIVE-FINGER MOUNTAIN, unmistakably a gigantic upright right hand of weathered stone rising out of its own ridge, palm toward us: four tall rock fingers of different lengths standing close together, slightly bent and cracked like cliffs, and a shorter thumb set apart at the side, a broad cliff palm below, twisted pines tiny along the knuckles, thin waterfalls between the fingers. On the palm hangs one small old golden paper seal, softly glowing. Its foot spreads into low broken stone peaks that fade out. Hazy, dim blue-grey and dusty umber, softened by distance. Centred, everything inside the picture with a small margin, fully transparent background, no sky, no clouds behind. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

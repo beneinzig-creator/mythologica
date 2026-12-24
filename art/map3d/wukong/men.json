@@ -1,0 +1,10 @@
+{
+ "id": "men",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png"
+ ],
+ "prompt": "Six separate birds in flight, 3 columns by 2 rows, each seen from the side, facing right, wings spread, NO ground, no shadow. Top row: a crow gliding; a crow flapping; a hawk. Bottom row: a black crow with wings raised; a grey-white crane with long neck stretched forward, black wingtips and trailing legs; a crane with wings lowered. Each bird is centred in its own cell with WIDE empty transparent gaps. Fully transparent background. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}
