@@ -3,7 +3,7 @@ try{const st=document.createElement('style');st.id='m3css';st.textContent=/*CSS*
 {const r0=render;render=function(){const o=r0.apply(this,arguments);try{M3V.show()}catch(e){}return o}}
 try{addEventListener('resize',()=>setTimeout(()=>{try{if(G&&G.phase=='map')M3V.show()}catch(e){}},40))}catch(e){}
 /* fetch the art while the player is still drafting, so the first map opens on it */
-{const n0=newRun;newRun=function(){try{if(typeof CH=='undefined'||CH=='ody')M3V.load()}catch(e){}return n0.apply(this,arguments)}}
+{const n0=newRun;newRun=function(){try{M3V.pre(typeof CH=='undefined'?'ody':CH)}catch(e){}return n0.apply(this,arguments)}}
 {const g0=goNode;goNode=function(id){const me=this,a=arguments;try{if(M3V.busy)return;const cu=G&&G.web&&G.web.nodes[G.pos];if(G.phase=='map'&&cu&&id!==G.pos&&cu.adj.includes(id)&&M3V.travel(id,()=>g0.apply(me,a)))return}catch(e){}return g0.apply(me,a)}}
 try{window.__m3=M3V}catch(e){}
 /* the hover scroll opens on the far side of the stop from your piece (Ben): moving right, it sits to the right; moving up, above; so the way between you and it stays clear */
@@ -19,4 +19,6 @@ try{document.addEventListener('mouseover',e=>{try{const H=document.documentEleme
  const pc=cu&&cu!==wn?[a.left-40,a.top-110,a.right+40,a.bottom+20]:null,onp=(x,y)=>pc&&x<pc[2]&&x+w>pc[0]&&y<pc[3]&&y+h>pc[1];
  const fits=([x,y])=>x>=M&&y>=M&&x+w<=innerWidth-M&&y+h<=innerHeight-M&&!clash(x,y)&&!onp(x,y);
  const all=pref.concat(['r','l','u','d'].filter(s=>!pref.includes(s))),cl=([x,y])=>[Math.max(M,Math.min(innerWidth-M-w,x)),Math.max(M,Math.min(innerHeight-M-h,y))],ov=(x,y,q)=>x<q[2]&&x+w>q[0]&&y<q[3]&&y+h>q[1],me=[bx-30,by-30,bx+30,by+30];let k=all[0],x=0,y=0,best=1e9;all.forEach((sd,o)=>{const p=at[sd],[cx,cy]=cl(p),sc2=(clash(cx,cy)?1e4:0)+(ov(cx,cy,me)?1e3:0)+(onp(cx,cy)?100:0)+(fits(p)?0:10)+o;if(sc2<best){best=sc2;k=sd;x=cx;y=cy}});
- t.dataset.side=k;S('left',((x-b.left)/sc).toFixed(1)+'px');S('top',((y-b.top)/sc).toFixed(1)+'px');S('right','auto');S('bottom','auto');S('transform','none');S('margin','0')}catch(err){}},true)}catch(e){}
+ t.dataset.side=k;S('left',((x-b.left)/sc).toFixed(1)+'px');S('top',((y-b.top)/sc).toFixed(1)+'px');S('right','auto');S('bottom','auto');S('transform','none');S('margin','0');
+ // Odin's land drifts with the mouse and carries the scroll along: hold it inside the window while the view settles
+ if(H.dataset.m3r=='odin'){const t1=performance.now()+2200,hold=()=>{if(performance.now()>t1||!wn.isConnected||!wn.matches(':hover'))return;const r=t.getBoundingClientRect(),q=(lo,hi,v)=>lo<6?6-lo:hi>v-6?v-6-hi:0,ex=q(r.left,r.right,innerWidth),ey=q(r.top,r.bottom,innerHeight);if(r.width&&ex)S('left',(parseFloat(t.style.left)+ex/sc).toFixed(1)+'px');if(r.width&&ey)S('top',(parseFloat(t.style.top)+ey/sc).toFixed(1)+'px');requestAnimationFrame(hold)};requestAnimationFrame(hold)}}catch(err){}},true)}catch(e){}

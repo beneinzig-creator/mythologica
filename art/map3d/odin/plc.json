@@ -1,0 +1,11 @@
+{
+ "id": "plc",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "pla.png"
+ ],
+ "prompt": "The attached sheet shows six map stops for a dark Norse card game, each with its enemy, in a 3 by 2 grid. Paint a NEW sheet in exactly the same drawing style, scale and layout, with the same 3 by 2 grid, but with only TWO stops in it, in the top row: the LEFT cell and the MIDDLE cell. Every other cell (top right and the whole bottom row) is completely empty and fully transparent. Each stop stands on the same kind of small snowy rock mound, centred in its cell, the same size as the stops in the attached sheet, with its enemy big, clear and instantly recognisable as a silhouette even when tiny. Top row, LEFT: FAFNIR, THE HOARD-DRAGON. A huge dark serpentine dragon with ragged wings folded, coiled around and over a great heap of dull old gold coins, cups and a crown in the mouth of a mountain cave, horned head raised and snarling, ember-orange eyes, a faint warm glow from the gold. Top row, MIDDLE: THE NORNS. Three tall hooded women standing at a dark round stone well beneath a vast gnarled root of the World-Tree, weaving one long glowing pale thread between them, one young, one grown, one ancient; a cold silver-blue light rising from the well. Eerie and fateful, not friendly. Same dark grim pen-and-ink cross-hatching over cold slate-blue, iron-grey and bone-white washes, snow in hard white ink lines. Fully transparent background, no text.",
+ "note": "Ben, 2026-12-23: the two elite foes (Fafnir, the Norns) had no stop and showed as Fenrir. Each object then scaled into its grid cell."
+}

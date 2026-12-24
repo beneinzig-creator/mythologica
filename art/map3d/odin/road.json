@@ -1,0 +1,11 @@
+{
+ "id": "road",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "references": [
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "A seamless square texture, seen from straight above, that tiles with no visible seams: a trodden winter track: packed, rutted, dirty snow and ice with sledge marks and footprints, a few flat stones showing. Drawn in the style of the attached illustrations: black pen-and-ink cross-hatching and scratchy engraved line work over washes of pale cold blue-grey and bone white with dark grey ruts. Even overall tone across the whole square: no single feature, no light or dark corners, no vignette, no horizon, no objects, no text. Dark and wintry, not bright."
+}

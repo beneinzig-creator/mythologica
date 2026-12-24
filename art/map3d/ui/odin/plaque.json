@@ -1,0 +1,15 @@
+{
+ "id": "plaque",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "One single object, filling the full width of the picture, seen perfectly straight on and level: a long, low Viking carved sign-board, about four times as wide as it is tall. Its frame is old dark weathered wood carved with interlaced Norse knotwork and two snarling dragon heads at the far left and far right ends, bound at the corners with black hammered iron straps and big round rivets, a little old snow lying along the top edge. The wide field inside the frame is one broad, plain, EMPTY, fairly even panel of pale, worn, grey-white limewashed planks, light enough for dark writing to read clearly, nothing written or carved on it, with only faint wood grain. The frame is about one eighth of the height on each side. Drawn in the style of the attached illustrations: dark, grim Norse illustration, black pen-and-ink cross-hatching and engraved line work over cold washes; worn, weathered, handmade, matte, never shiny or glowing. Fully transparent background, no cast shadow, no text unless asked.",
+ "v2": {
+  "how": "/images/edits on the first plaque.png, quality high (Ben, 2026-12-23: Norse carving, not Celtic; darker board)",
+  "prompt": "Repaint this exact sign-board, keeping its outline, size, position, dragon heads, iron straps, rivets and snow exactly where they are. Change only two things. 1) The carving on the frame: replace the Celtic-style interlaced ribbon knots with true Viking Age Norse carving in the Urnes and Ringerike style: long thin gripping beasts and serpents biting each other, with a few worn runes cut between them; shallow, old, chipped carving in dark weathered wood. 2) The plank panel: make it darker and older, a dim frost-grey wood, about mid-grey, weathered and stained, with a thin rime of frost in the cracks, still plain and empty with nothing written on it. Overall darker, colder and duller, matte, worn, handmade, never shiny. Dark grim Norse illustration, black pen-and-ink hatching over cold washes. Fully transparent background, no text."
+ }
+}

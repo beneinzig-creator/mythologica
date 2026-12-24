@@ -1,0 +1,8 @@
+{
+ "id": "dais",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "reference": "art/hall/hero_ody.png",
+ "prompt": "One single object on a fully transparent background: a low, perfectly circular ancient stone platform seen from DIRECTLY overhead, a flat disc filling most of the square. Rings of big worn, cracked flagstones, edges broken, dark moss and dirt in the gaps, a plain empty middle. Dull grey-brown stone. Nothing on it. Use the attached painting ONLY as the style reference: match its paint handling, darkness, palette and mood exactly, as if the same painter made this on the same day. Do not copy its man, ship or composition. A traditional 19th-century-style oil painting on rough canvas: thick impasto and loose, confident bristle-brush strokes you can see, scumbled and dragged paint, dark umber underpainting showing through, dirty yellowed varnish. Big simple shapes with soft lost edges and few crisp accents; detail is suggested by the brush, never rendered. Dark, grim and heavy: soot black, deep umber, slate, cold storm blue-grey, desaturated olive, with sparse dull-gold light. Overcast storm light from the upper left, deep black shadow sides on the right. Absolutely no outlines, no ink, no cartoon, no cute or toy-like miniature look, no clean isometric game asset look, no bright green, no saturated colour, no hyper-detail, no airbrush, no CGI. No text, no letters, no border, no frame. "
+}
