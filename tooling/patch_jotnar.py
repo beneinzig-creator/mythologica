@@ -1,6 +1,6 @@
 # patch_jotnar (Ben, 2026-12-25): the Jotnar were the easiest regular (77% player wins).
-# - A second Ice Spear and a third Frost Giant in for the two old Avalanches
-# - Avalanche reworked: it hits every opposing army member (was one target), and it is back in the deck (1 copy)
+# - A third Frost Giant in (18 cards)
+# - Avalanche reworked: it hits every opposing army member (was one target), and the deck keeps 2 copies (Ben: over a second Ice Spear)
 #   Its type line was a whole sentence; it now says Spell and the sentence is its lore
 # - AI: piloting fixes from the traces, see the comments in the code. Offering freely to rush giants made it EASIER (77% vs 70%).
 # - Hint: the winter deepens every turn (the text still said every other turn)
@@ -14,7 +14,7 @@ LORE.avlch='Spell';try{LB.cards.avlch='When the long winter breaks, the mountain
  f.ai=(s,o)=>{const n=fW3(s),L=cr(o);if(!n||!L.length)return null;let v=0,k=0;
   for(const x of L){if(fHp(x)<=n){k++;v+=ev(x)*.8}else v+=n*.5}
   v-=cr(s).filter(x=>x.id=='hgnt').length*.7;return k&&v>=2||v>=3?{s:3+v}:null}}
-DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:3,icesp:2,avlch,wtithe:2',hint:'The winter deepens every turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
+DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:3,icesp,avlch:2,wtithe:2',hint:'The winter deepens every turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
 /* how the AI pilots it (each rule fixes a mistake caught in the traces) */
 {const A=AIDK.rwall,wit=e=>cr(e).filter(x=>x.id=='rimew').length;
  const canPlay=(e,no)=>e.hand.some(c=>c.id!=no&&cost(c)<=e.mana&&(D[c.id][2]!='C'||cr(e).length<AM())&&(()=>{const P=planScore(c);return P&&P.s>0})());

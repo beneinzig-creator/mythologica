@@ -10,7 +10,7 @@ const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
 // patch_jotnar (Ben, Dec 25 2026): no Avalanche, 2 Ice Spears, 3 Frost Giants; hint; AI lands Frost Giants
 R("var _e=CHARS.odin.en.find(x=>x.n=='The Jotnar')");
 const c={};JSON.parse(R("JSON.stringify(_e.d)")).forEach(i=>c[i]=(c[i]||0)+1);
-ok('deck: 18 cards, 3 Frost Giants, 2 Ice Spears, 1 Avalanche',c.fgnt==3&&c.icesp==2&&c.avlch==1&&Object.values(c).reduce((a,b)=>a+b,0)==18);
+ok('deck: 18 cards, 3 Frost Giants, 1 Ice Spear, 2 Avalanches',c.fgnt==3&&c.icesp==1&&c.avlch==2&&Object.values(c).reduce((a,b)=>a+b,0)==18);
 ok('hint says every turn',R("/deepens every turn;/.test(_e.hint)"));
 const jot=(bf,hand,mana)=>{setup('odin');R(`G.e.bf=[mk('rwall')];`);bf.forEach(i=>put(i,'e'));R(`G.e.mana=${mana};G.e._rt=-1;G.aft=1;G.e.hand=${JSON.stringify(hand)}.map(i=>mk(i))`);const r=R('aiRush(G.e)');R('G.aft=0');return r};
 ok('winter deepens every turn',(()=>{setup('odin');return R(`G.e.bf=[mk('rwall')];G.e.winter=0;FOE.rwall.up(G.e,G.p);FOE.rwall.up(G.e,G.p);G.e.winter`)==2})());
