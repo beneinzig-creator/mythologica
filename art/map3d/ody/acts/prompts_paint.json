@@ -1,0 +1,61 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "3072x1536",
+ "note": "<name>_a: 8 key poses, <name>_b: the 8 drawings between them; <name>.json: measured by tooling/map3d/act_pack.c",
+ "acts": {
+  "cicones": {
+   "poses": "the raider chief swings his axe in a full heavy blow. 1 the axe held high over his shoulder with both hands. 2 he winds up further back, chest twisting, knees bending. 3 the swing starts, axe above his head. 4 the axe comes down across in front of him, arms stretched. 5 the axe is low at his other side at the end of the blow, body bent forward, cloak flying past him. 6 he lets the axe swing on round behind his side, straightening. 7 he heaves it up again on that side, elbows lifting. 8 he brings it back over his shoulder. Behind him the shield man thumps his spear up and down and lifts his shield, the drummer strikes his drum with one stick then the other, the torn red banner waves, and the torch burns.",
+   "between": "In particular: cell 3 has the axe halfway down, stretched out in front to the upper left at shoulder height, both arms straight; cell 6 has the axe swinging up behind his left side at hip height; cell 7 has the axe upright beside his head on the left, rising."
+  },
+  "circe": {
+   "poses": "the witch casts a spell. 1 wand arm stretched out to the left, cup held low. 2 the wand arm sweeps up. 3 the wand is high over her head, face lifted, sleeve falling back. 4 the wand arm comes round in front of her body, drawing a curl of thin violet smoke. 5 she points the wand down at the cauldron, leaning over it, and violet steam jumps up. 6 she raises the cup to her lips with a sly smile. 7 she lowers the cup, turns her face to the viewer, the wand arm opening. 8 the wand arm stretches out to the left again. The wolf beside her sits down, looks up at her and swishes its tail over the frames. One pig roots in the ground with its snout, the other lifts its head and flaps its ears. The cauldron stays fixed.",
+   "between": "In particular: cell 3 has the wand arm bent, coming down from above her head towards her chest; cell 4 has the wand arm reaching across; cell 5 has the arms opening, cup halfway to her lips."
+  },
+  "cattle": {
+   "poses": "the sacred bull of the sun and his herdswoman. A real bull's motion: 1 head low, breathing hard. 2 he paws the ground, one front hoof lifting and bending back. 3 the hoof scrapes back, head dipping lower. 4 he tosses his head up, horns high. 5 he bellows with open mouth, tail swishing up. 6 he shakes his head to one side, ears flapping. 7 the other front hoof stamps. 8 his head sinks low again, tail swinging the other way. The woman in gold beside him lifts her sun staff slowly from frame 2, holds it high in frames 4 and 5 with her other hand raised in warning, and lowers it again. The small calves behind turn their heads and flick their ears.",
+   "between": "1 the bull's front hoof just leaving the ground. 2 the hoof in the air, moving back. 3 the hoof set down, the head at middle height, swinging up. 4 the head high, mouth just opening, tail half raised. 5 the head coming down and starting to turn to the side, mouth half shut. 6 the head turned halfway back to the front, ears flying. 7 the other hoof in the air, head sinking. 8 head low, tail in the middle. The woman's staff and free hand are also halfway each time."
+  },
+  "lotus": {
+   "poses": "the hooded lotus giver offers the flower. 1 he holds the shining lotus at his chest, head bowed. 2 he lifts it slowly in both hands. 3 he holds it up at face height and breathes in its scent, eyes closed. 4 he raises it above his head, the petals opening wider, glowing. 5 he leans forward and holds it out to the viewer. 6 he beckons with one hand, the flower in the other. 7 he draws it back to him, swaying dreamily. 8 it is at his chest again. The sleeper on the left stirs, lifts his head from his jar in frames 4 and 5, then sinks back to sleep; the sleeper on the right rolls his head and lifts a limp arm toward the flower, then lets it fall. The lily leaves sway. ",
+   "between": "1 the flower at upper chest height, head half raised. 2 the flower just below his chin. 3 the flower at forehead height, arms rising, petals half open. 4 the flower coming forward and down at head height, body beginning to lean out. 5 the flower at shoulder height, one hand just letting go of it. 6 the beckoning hand returning to the flower, body half upright. 7 the flower at chest height, body swaying back to the middle. 8 the flower at his belly, head bowed lower. The two sleepers are halfway between rising and sinking each time."
+  },
+  "phaeacians": {
+   "poses": "the sea king at the prow. 1 trident planted upright, looking ahead. 2 he raises the trident. 3 he lifts it high over his head. 4 he points it forward over the prow. 5 he shouts an order, other arm flung out. 6 he shades his eyes with the free hand, looking out to sea. 7 he brings the trident back upright. 8 he thumps it down on the planks. His two guards lift their shields and level their spears in frames 3 to 5 and stand up straight again. The torn striped flag and cloaks blow in the wind. The boat stays fixed.",
+   "between": "1 the trident a hand's breadth off the deck. 2 the trident at half height, arm lifting past his shoulder, guards' spears tipping down. 3 the trident above his shoulder, tipping forward to a slant. 4 the trident pointing forward and a little up, free arm half out, mouth opening. 5 the trident slanting up at half angle, free hand rising to his brow, guards' spears half raised. 6 the hand leaving his brow, trident nearly upright. 7 the trident upright, sinking to the deck. 8 the trident touching the deck, cloak settling."
+  },
+  "poly": {
+   "poses": "the giant cyclops threatens with his rock and club. 1 rock held high on one hand, club in the other. 2 he bends his knees and pulls the rock back behind his head. 3 he stretches up, rock at its highest, roaring. 4 he swings the club up from the ground on the other side. 5 he thumps the club down hard, the sheep jump. 6 he leans forward and peers about with his one eye, turning his head left. 7 he turns his head right, sniffing, the rock sinking to his shoulder. 8 he heaves the rock up high again. The three sheep behave like real sheep: one grazes and lifts its head, one hops away in fright in frame 5, one turns round to look. The big planted foot stays fixed. The space around and behind him is completely EMPTY and transparent: no sky, no clouds, no smoke, no white backdrop.",
+   "between": "1 the rock at head height moving back, knees half bent. 2 the rock beside his head pushing up, mouth half open. 3 the club at hip height swinging up on the left, mouth closing. 4 the club at shoulder height coming down on the left, body leaning. 5 the club lifted a little off the ground, slanting, body half upright. 6 his face straight to the front between looking left and right, rock sinking. 7 the rock rising past his ear, face half turned. 8 the rock almost at its highest, club steady. The sheep are in the middle of their hops and head turns."
+  },
+  "shades": {
+   "poses": "three ghosts drift up out of the ground. 1 the old prophet in the middle holds out an open hand, leaning on his crooked staff. 2 he lifts the staff. 3 he raises the staff high and lifts his skull face. 4 he points a bony finger at the viewer. 5 he opens his jaw in a wail, shroud streaming. 6 he bows his head and shakes it slowly. 7 he reaches out a begging hand. 8 he leans on the staff again. The helmeted warrior ghost behind lifts his spear and drives it down, turning his helmet to look. The veiled woman ghost covers her face with her hands, then lifts her face and holds out her arms, then covers it again. All three float gently up and down, and their lower parts trail away in wisps of cold blue mist that keep curling upward. They are half transparent only at the very bottom.",
+   "between": "1 the staff a little off the ground, open hand half raised. 2 the staff at half height, skull face tipping up. 3 the staff coming down, the hand turning to point. 4 the pointing hand sinking, jaw half open. 5 the jaw half shut, head beginning to bow. 6 the head lifting to the side, the hand opening. 7 the hand drawn half back, leaning toward the staff. 8 leaning, shoulders sunk. The warrior's spear and the veiled woman's hands are halfway each time, and the mist wisps curl to new shapes."
+  },
+  "sirens": {
+   "poses": "the winged singer lures the sailors. 1 one arm stretched out, wings half folded. 2 she breathes in, wings lifting, the arm drawing back to her breast. 3 wings spread wide, face lifted, singing with open mouth. 4 both arms open, wings at their highest. 5 the wings sweep down, robe blown forward. 6 she beckons with a curling hand, head tilted. 7 she sways to the other side, the wings folding. 8 the arm stretches out again. The second siren on her rock strums the lyre, her hand sweeping over the strings frame by frame, her head swaying and her wings opening and closing a little. The rock and the broken mast stay fixed.",
+   "between": "1 the arm bent, halfway to her breast. 2 wings three quarters open, arm opening outward again, mouth half open. 3 the other arm half raised, wings nearly highest. 4 wings level, halfway down, arms coming in. 5 the hand turning palm up, wings half folded. 6 her head passing the upright, body in the middle of the sway. 7 the arm half stretched, body swaying back. 8 the arm a little higher, wings settling. The lyre player's hand is on the middle strings and her head is upright each time."
+  },
+  "suitors": {
+   "poses": "a drunken feast. 1 the leader stands with one foot on the table, cup raised high in a toast. 2 he swings the cup down to his mouth. 3 he drinks with his head thrown back. 4 he wipes his mouth with his arm and laughs. 5 he waves the knife in his other hand through the air. 6 he stabs the knife toward the meat on the table, bending down. 7 he straightens up with a lump of meat on the knife. 8 he lifts the cup high again. The man on the left in his chair lifts his jug, drinks, and slumps back laughing. The man on the right tears at the meat with both hands, chews, looks up and tears again. The tall lamp burns, its flame flickering. The table and chair stay fixed.",
+   "between": "1 the cup at forehead height coming down. 2 the cup touching his lips, head tipping back. 3 the cup leaving his mouth, his other arm rising. 4 his arm swinging away from his mouth, the knife rising at waist height. 5 the knife at shoulder height coming down, body half bent. 6 the knife lifting from the table with meat on it, body half upright. 7 the cup at shoulder height going up. 8 the cup nearly highest, the meat falling from the knife. The two seated men are halfway through their movements and the lamp flame has a new shape."
+  },
+  "camp": {
+   "poses": "the campfire burns strongly: flames leap, lean, split and shrink into clearly different shapes in every frame, sparks fly up, smoke curls and rises; the two red pennants whip in the wind; the tent canvas breathes in and out."
+  },
+  "craft": {
+   "poses": "the forge fire behind the anvil roars up and sinks by turns as if a bellows were blowing, flames of a different shape in every frame, sparks bursting out over the anvil; dark smoke puffs from the chimney, curling and widening as it rises."
+  },
+  "altar": {
+   "poses": "the great golden flame on the altar burns in clearly different shapes in every frame: tall, leaning, split in two tongues, low, flaring high, sparks rising; the two small side bowls flicker; the dark cloths stir."
+  },
+  "greataltar": {
+   "poses": "the golden trident glows brighter and dimmer with small rays turning round it; the two fire bowls flicker in different shapes in every frame; the water at the foot of the steps laps up and runs back."
+  },
+  "market": {
+   "poses": "the striped awning billows up and sinks in the wind, a wave running along its edge; the four lanterns swing on their hooks, each at another moment, flickering; the table cloths flutter."
+  },
+  "start": {
+   "poses": "the beached ship: its red sail fills with wind, bellies out, goes slack and flaps, ropes swaying; the lantern at the bow swings and flickers; the ship rocks very slightly on its props."
+  }
+ }
+}

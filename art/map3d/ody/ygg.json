@@ -1,0 +1,10 @@
+{
+ "id": "ygg",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "hero.png"
+ ],
+ "prompt": "One single colossal mountain seen whole and from very far away: MOUNT OLYMPUS, a broad, jagged, many-ridged grey massif with one high broken crown of peaks; a ring of heavy storm cloud hangs around its shoulders and just above the cloud, tiny on the summit ridge, stand the pale columns of the gods' hall with one faint gold light. Long bare ridges run down to low foothills that fade out. Hazy, dim slate-blue and dusty umber, softened by distance. Centred, everything inside the picture with a small margin, fully transparent background, no sky. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible bristle and palette-knife strokes, umber underpainting, storm-grey, olive, dried earth and old bronze, sparing dark wine-red and firelight, one low light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, sombre, Homeric; never bright, glossy, polished, cute, cartoonish or airbrushed. No text."
+}

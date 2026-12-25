@@ -1,0 +1,10 @@
+{
+ "id": "cicones_d",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "cicones_l.png"
+ ],
+ "prompt": "Repaint this exact miniature as it looks AFTER THE PLAYER HAS WON the fight here. Same piece, same viewpoint, same scale and place in the picture, same ground patch, same painter and brushwork, same fully transparent background. THERE IS NOBODY LEFT STANDING. Change only this: the three raiders are gone; the great axe is stuck upright in the ground, an empty bronze breastplate, a fox-fur cap and wine-red cloak lie at its foot, the crescent shield and the split drum beside them, the torch burnt out, the red banner leaning in rags. Every glow, flame, lit eye, ember, coloured light, smoke and mist is completely gone; everything is cold and still in soot grey, slate and dull umber, a clear step darker, dust settled on it, hardly any colour. No blood, no wounds. Keep an open, uneven silhouette with clear gaps. No text."
+}

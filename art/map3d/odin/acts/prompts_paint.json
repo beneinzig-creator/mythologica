@@ -1,0 +1,57 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "3072x1536",
+ "note": "<name>_a: 8 key poses, <name>_b: the 8 drawings between them; <name>.json: measured by tooling/map3d/act_pack.c",
+ "acts": {
+  "fenrir": {
+   "poses": "the great wolf prowls on the spot and snaps, a real dog's motion. 1 head low, growling, mouth nearly shut, weight back. 2 he lowers his chest and sniffs, ears back, one front paw lifting. 3 the paw reaches forward, shoulders roll, head rising. 4 he lunges forward against the ribbon, jaws opening. 5 jaws wide, neck stretched, tail up. 6 the jaws snap shut, head twisted to one side, fur flying. 7 he shakes his head, settling back on his haunches, tail swinging the other way. 8 the paw steps back down, head sinking low again. The two small wolves behind move too: one crouches and barks, the other turns its head. The stone post and the chain ribbon stay fixed, the ribbon pulling tight and going slack.",
+   "between": "In particular: cell 3 has the jaws half open and the paw in the air; cell 5 has the jaws half closed; cell 6 has the head turning; the tail is halfway each time."
+  },
+  "fafnir": {
+   "poses": "the dragon guards his hoard and breathes fire. 1 coiled, head low over his gold, eyes narrow, wing half folded. 2 his neck draws back in an S, chest swelling, wing beginning to open. 3 head reared high, wing spread wide, throat glowing orange. 4 he strikes forward, jaws opening. 5 jaws wide, a short burst of orange fire from the mouth, wing sweeping down. 6 the fire dies to smoke, jaws closing, wing folding. 7 he swings his head to look the other way, tongue flicking, the tail tip curling. 8 he sinks back over the gold. The tail tip lashes slowly from side to side through all frames. The coils and the gold hoard stay fixed.",
+   "between": "1 head lifting off the gold, neck half raised. 2 neck three quarters up, tilted back, wing half open. 3 head coming forward and down from the high point, jaws just parting, throat bright. 4 jaws nearly fully open, a small lick of flame just leaving the mouth. 5 jaws half closed, a last short flame breaking up into smoke. 6 head facing forward between the two directions, mouth shut, thin smoke. 7 head sinking, neck half lowered, eyes half shut. 8 head low, slightly turned, the tail tip in the middle."
+  },
+  "forge": {
+   "poses": "a dwarf smith at work beside his iron giant. The dwarf: 1 hammer raised high. 2 hammer coming down. 3 hammer strikes the anvil, bright sparks fly. 4 hammer bounces up. 5 hammer raised again. 6 comes down. 7 strikes, sparks. 8 lifts, he wipes his brow. The iron giant meanwhile slowly: 1 stands with his great hammer hanging low, 2-3 lifts the hammer with one arm, 4 hammer held at his chest, 5 turns his helmeted head to look at the viewer, visor glowing brighter, 6-7 lowers the hammer, 8 thumps it down. The furnace fire flares and smoke rolls from the chimney. Furnace, anvil, barrel stay fixed.",
+   "between": "1 dwarf's hammer at shoulder height coming down, giant's hammer a little off the ground. 2 dwarf's hammer just above the anvil, giant's arm half bent. 3 dwarf's hammer at chest height going up, last sparks falling, giant's hammer near his belly. 4 dwarf's hammer beside his head, giant's hammer at his chest and helmet half turned. 5 dwarf's hammer at shoulder height coming down, giant's hammer sinking to his belt. 6 dwarf's hammer just above the anvil, giant's hammer at hip height. 7 dwarf's hammer lifted to chest height, sparks falling, giant's hammer at knee height. 8 dwarf's arm rising from his brow, hammer halfway up."
+  },
+  "hel": {
+   "poses": "the queen of the dead commands her guard. 1 staff planted, free hand at her side. 2 her free hand rises, palm up, green mist gathering. 3 the hand is high, fingers curled, head lifted. 4 she lifts the skull staff off the ground. 5 she thumps the staff down, a ring of green mist bursts up from the foot of it, hair and skirts blown back. 6 she points her free hand at the viewer. 7 she turns her head slowly aside, the hand lowering. 8 back to rest. The two draugr guards at her sides raise their spears when the staff rises, stamp and beat spear on shield in frame 5, then lower them. The frozen posts stay fixed.",
+   "between": "1 free hand at waist height, rising. 2 hand at shoulder height, fingers opening. 3 staff a little off the ground, hand beginning to sink. 4 staff just touching down, a first small ring of green mist, guards' spears lowering toward their shields. 5 the mist ring large and thin and fading, her arm half stretched. 6 her pointing arm half lowered, head half turned. 7 her hand at waist height, head turned a little. 8 hand near her side, about to rise."
+  },
+  "jotnar": {
+   "poses": "the frost giant swings his tree-trunk club. 1 club resting on his shoulder, he glares. 2 he heaves the club up off the shoulder, both knees bending. 3 the club is high above his head, body stretched, beard flying. 4 the club comes swinging down in front of him. 5 the club slams low in front, he is bent over it, ice splinters fly up. 6 he drags the club up again, leaning back. 7 he roars with his head thrown back, free fist clenched, frosty breath. 8 he swings the club back onto his shoulder. The ice pillars and the crushed roof stay fixed.",
+   "between": "1 the club just off the shoulder, slanting up behind his head. 2 the club straight up beside his head, arm half stretched. 3 the club upright over him, tipping forward to the left, body starting to bend. 4 the club at knee height in front of him, both hands on it, body bent halfway. 5 the club lifted to knee height on the right, body half straightened. 6 the club carried low across his thighs toward the left, head tipping back. 7 the club upright at his left side at chest height, being swung up, mouth closing. 8 the club settling, just above the shoulder."
+  },
+  "loki": {
+   "poses": "the trickster plays with fire and his serpent sways. 1 violet flame in his raised palm, a sly grin. 2 he tosses the flame up. 3 the flame hangs above his head as he spreads both hands. 4 he catches it in the other hand, body swaying across. 5 he draws the hand in front of his face with two fingers, bowing his horned head. 6 he throws his head back laughing. 7 he flicks his cloak wide with one arm. 8 the flame is back in his first palm. The huge serpent behind him rears back, sways across above him, then strikes forward with open jaws in frame 5 and pulls back. The three carved masks on posts stay fixed.",
+   "between": "1 the flame just leaving his open palm at head height. 2 the flame higher, beside his horn, both arms opening. 3 the flame falling toward the other hand, body swaying to the middle. 4 the flame hand coming in across his chest, head beginning to bow, the serpent's head halfway forward with jaws half open. 5 his head lifting from the bow, hand opening out, serpent's jaws half shut and pulling back. 6 his head coming down from the laugh, cloak arm half out. 7 cloak arm half lowered, cloak falling. 8 the flame hand rising a little."
+  },
+  "muspel": {
+   "poses": "the fire giant, risen from the rock to the waist, swings his flaming sword. 1 sword held high and back over his shoulder. 2 he leans back, sword further behind his head, chest cracks glowing brighter. 3 the sword starts forward above his head, flames trailing. 4 the sword sweeps down across in front of his chest, arm stretched. 5 the sword is low at his far side, body twisted, a trail of fire in the air. 6 he roars, mouth blazing, sword rising from the low side. 7 the sword comes round in front, point up. 8 he raises it back over his shoulder. His other hand stays planted on the ground the whole time, and his body stays rooted at the waist in a jagged ring of black broken rocks with glowing lava cracks, which is drawn in every frame, always exactly the same, covering the place where his body comes out of the ground.",
+   "between": "1 the sword straight up over his fist. 2 the sword lying flat behind his head, body swaying forward. 3 the sword in front of his face, sweeping down, point to the right and forward. 4 the sword pointing straight at the viewer and down, low in front of his belly, arm crossing. 5 the sword halfway up on the left side, a shorter trail of fire. 6 the sword at shoulder height on the left, mouth half open. 7 the sword upright, rising beside his head. 8 the sword just short of its highest place."
+  },
+  "norns": {
+   "poses": "three hooded fates work the shining thread over their well. 1 the left one draws the thread out with both hands. 2 she pulls it wider while the right one winds her spindle. 3 the tall one in the middle raises both hands with the loop of thread. 4 she holds it up high, her head bowed, the light from the well growing stronger. 5 the right one lifts the thread to her eyes and measures it. 6 the left one turns her hooded head to the viewer and points with a thin finger. 7 the middle one lowers her hands, the light falls. 8 all three bend over the well again. The thread is always one unbroken glowing line running between their hands. The stone well and the great root stay fixed.",
+   "between": "1 the left one's hands moving apart, the thread rising. 2 the middle one's hands lifting from the well at waist height. 3 the thread loop at the middle one's chin height, light growing. 4 the loop a little lower than the highest, the right one's hands coming up. 5 the right one's hands at chest height going down, the left one's hood half turned to the viewer. 6 the left one's pointing hand half drawn back, the loop at chest height. 7 all three half bent, hands lowering. 8 all bent, the left one's hands starting to draw."
+  },
+  "camp": {
+   "poses": "the campfire burns strongly: the flames leap, lean, split and shrink into clearly different shapes in every frame, sparks fly up, the column of smoke curls and rises; the two torn flags whip in the wind like a wave running along the cloth, the tent flaps lift and fall."
+  },
+  "craft": {
+   "poses": "smoke puffs and curls from the chimney, rising and widening; the lantern in the door swings slowly left and right on its hook and its light grows and shrinks; the cloth on the table lifts in the wind; a little snow slides off the roof edge."
+  },
+  "altar": {
+   "poses": "the cold blue fire in the bowl burns in clearly different shapes in every frame: tall, leaning left, split in two tongues, low, flaring up high; blue sparks rise; the two dark cloths on the stone stir in the wind."
+  },
+  "greataltar": {
+   "poses": "the two ravens on the throne are alive: one spreads its wings, beats them twice and folds them again, the other turns its head, caws with open beak and ruffles its feathers; the glowing green spear pulses with light rising along the shaft; the two hanging banners swing and ripple in the wind."
+  },
+  "market": {
+   "poses": "the striped awning billows up and sinks in the wind, a wave running along its edge; the four lanterns swing on their hooks, each at another moment, flickering; the hanging cloths flutter."
+  },
+  "start": {
+   "poses": "the dragon ship rocks a little on its keel, prow rising and sinking slightly; the torn sail swings and flaps hard in the wind, ropes swaying; the stern lantern swings and flickers."
+  }
+ }
+}
