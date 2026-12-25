@@ -104,9 +104,9 @@ DK('The Phaeacians',{hint:'A contest every turn: boxing, the footrace, the discu
 
 /* ---------- The Cicones: THE DAWN COUNTERATTACK. Linger on the beach and the inland neighbours come ---------- */
 hitRun=function(){};
-F('hitr',{t:'Ward. You linger on the beach: at dawn on the sixth turn, the inland neighbours counterattack: two Cicone Raiders join them, and their army gets +1/+0 permanently. Sack the town before dawn.',
- up:s=>{if(s.dawn||G.turn<6)return;s.dawn=1;fSum(s,'mraid',2);cr(s).forEach(x=>{x.pa++;fKey(x,'h')});log('Dawn: the inland Cicones counterattack, more numerous than leaves in spring.')},allyEnter:(s,o,c,x)=>{if(s.dawn&&x!==c){x.pa++;fKey(x,'h')}}});
-DK('The Cicones',{hint:'Weak at first; at dawn on the sixth turn the inland Cicones counterattack. Win fast'});
+F('hitr',{t:'Ward. You linger on the beach: at dawn on the fourth turn, the inland neighbours counterattack: two Cicone Raiders join them, and their army gets +1/+0 permanently. Sack the town before dawn.',
+ up:s=>{if(s.dawn||G.turn<4)return;s.dawn=1;fSum(s,'mraid',2);cr(s).forEach(x=>{x.pa++;fKey(x,'h')});log('Dawn: the inland Cicones counterattack, more numerous than leaves in spring.')},allyEnter:(s,o,c,x)=>{if(s.dawn&&x!==c){x.pa++;fKey(x,'h')}}});
+DK('The Cicones',{hint:'Weak at first; at dawn on the fourth turn the inland Cicones counterattack. Win fast'});
 
 DK('The Lotus-Eaters',{hint:'Your sleeping crew forget the way home; attack to drag them back to the ships'});
 DK('The Sirens',{hint:'The song draws you in; sail past without attacking and the Sirens die'});
