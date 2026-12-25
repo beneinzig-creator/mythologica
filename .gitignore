@@ -25,3 +25,6 @@ tooling/sound/rec/prof*/
 tooling/sound/rec/take*/
 tooling/sound/rec/*.log
 tooling/sound/board-embedded.html
+
+# Written on every deploy by tooling/assets.js
+/assets.json
