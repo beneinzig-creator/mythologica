@@ -1,0 +1,15 @@
+# The Jotnar, Dec 25 2026 (Odysseus, Odin, Wukong; ~480 regular fights of Acts I-II each; about +/-4)
+
+| Version | Player wins | Act I | Act II |
+|---|---|---|---|
+| Live deck | 75% | 83 | 67 |
+| Cards swapped (2 Avalanche out; Ice Spear, Frost Giant in), old AI | 70% | 76 | 64 |
+| AI rushes Frost Giants, offers spare witches freely | 77% | 82 | 71 |
+| AI offers a spare witch only when stuck | 71% | 76 | 67 |
+| **Full piloting fixes (kept)** | **70%** | 75 | 65 |
+| Same, more aggressive attacks | 71% | 72 | 69 |
+| Same, more cautious attacks | 71% | 75 | 68 |
+
+Kept AI by hero: Odysseus 62, Odin 68 (Act I 73), Wukong 80. Attack style is within noise.
+Known limit (all opponents): the AI casts only before combat, so space freed by a death in combat isn't refilled until its next turn.
+Not tested: winter cap 4.

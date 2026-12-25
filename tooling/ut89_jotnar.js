@@ -19,4 +19,11 @@ ok('offers a spare Rime-Witch for a Frost Giant',jot(['rimew','rimew'],['fgnt'],
 ok('keeps its only Rime-Witch',!jot(['rimew'],['fgnt'],2)&&n('rimew')==1);
 ok('casts what it can before offering a witch',!jot(['rimew','rimew'],['fgnt','hgnt'],2)&&n('rimew')==2);
 ok('offers a Frost Thrall for a Frost Giant',jot(['ithrl','rimew'],['fgnt'],2)&&n('ithrl')==0&&n('rimew')==1);
+ok('does not offer a Thrall played this turn',(()=>{setup('odin');R("G.e.bf=[mk('rwall')]");put('ithrl','e');R("cr(G.e)[0].sick=1;G.e.mana=2;G.e._rt=-1;G.e.hand=[mk('fgnt')]");return !R('aiRush(G.e)')&&n('ithrl')==1})());
+ok('full army: trades a Thrall up for a Hill Giant',jot(['ithrl','fgnt','fgnt','hgnt','hgnt'],['hgnt'],2)&&n('ithrl')==0&&R("G.eForce.id")=='hgnt');
+ok('full army of giants: offers nothing',!jot(['hgnt','fgnt','fgnt','hgnt','hgnt'],['hgnt'],2));
+const spear=(w,foe,hand,mana)=>{setup('odin');R(`G.e.bf=[mk('rwall')];G.e.winter=${w};G.e.mana=${mana};G.e.hand=${JSON.stringify(hand)}.map(i=>mk(i))`);foe.forEach(i=>put(i));return R("(()=>{const c=G.e.hand.find(x=>x.id=='icesp'||x.id=='wtithe');const r=planScore(c);return !!(r&&r.s>0)})()")};
+ok('Ice Spear wounds a big threat when nothing else can be cast',spear(0,['poly'],['icesp'],2));
+ok('Ice Spear waits when a giant can be cast',!spear(0,['poly'],['icesp','hgnt'],2));
+{const t0=Date.now();spear(0,['poly'],['icesp','icesp','wtithe','wtithe','fgnt'],1);ok('spear and tithe do not loop',Date.now()-t0<200)}
 console.log(f?'FAILS '+f:'ALL OK');process.exit(f?1:0);
