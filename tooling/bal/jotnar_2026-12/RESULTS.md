@@ -13,3 +13,12 @@
 Kept AI by hero: Odysseus 62, Odin 68 (Act I 73), Wukong 80. Attack style is within noise.
 Known limit (all opponents): the AI casts only before combat, so space freed by a death in combat isn't refilled until its next turn.
 Not tested: winter cap 4.
+
+## With every opponent able to play after combat (patch_aiafter)
+| Version | Player wins | Act I | Act II | Ody | Odin | Wukong |
+|---|---|---|---|---|---|---|
+| Winter cap 3 | 68% | 75 | 61 | 66 | 60 | 79 |
+| Winter cap 4 (trial, not in the code) | 65% | 75 | 56 | 55 | 62 | 79 |
+
+Normal runs, all opponents and heroes (~1,120 fights each), before -> after playing post-combat:
+regular 59 -> 60, elites 77 -> 60 (~134 each), bosses 71 -> 62 (224 each); elites + bosses 73 -> 61 (clear of noise).
