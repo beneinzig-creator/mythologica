@@ -51,7 +51,7 @@ for n,(c,r) in GR.items():
         x,y=sum(p%w for p in q)/len(q),sum(p//w for p in q)/len(q)
         own[i]=main.index(min(main,key=lambda m:max(mb[m][0]-x,0,x-mb[m][2])**2+max(mb[m][1]-y,0,y-mb[m][3])**2))
     # solid paint (the sheets come back slightly see-through) and broader daubs: fine detail turns to noise at map size
-    HL="r='if(gt(val,120),120+(val-120)*.5,val)':g='if(gt(val,120),120+(val-120)*.5,val)':b='if(gt(val,125),125+(val-125)*.55,val)':" if realm!='ody' else ''
+    HL="r='if(gt(val,120),120+(val-120)*.5,val)':g='if(gt(val,120),120+(val-120)*.5,val)':b='if(gt(val,125),125+(val-125)*.55,val)':" 
     raw=ff('-i',S+n+'.png','-vf',"format=gbrap,median=radius=2:planes=7,lutrgb="+HL+"a='clip((val-40)*1.75,0,255)'",'-f','rawvideo','-pix_fmt','rgba','-');objs=[[p for i,q in enumerate(comps) if own[i]==k for p in q] for k in range(c*r)]
     # repack with clear gaps so no sprite shows a scrap of its neighbour
     G=12;pos=[];y=G;rows=[]
@@ -70,7 +70,7 @@ for n,(c,r) in GR.items():
                 if 0<=dy+l<OH:sheet[do:do+Q*4]=raw[so:so+Q*4]
         bw,bh=(q[2]-q[0]+2)*Q,(q[3]-q[1]+2)*Q
         # snowy feet are pale: let the last stretch of each one thin out so it melts into the ground instead of ending in a line
-        if realm!='ody':
+        if 1:
             for yy in range(int(bh*.72),bh):
                 f=max(0.,(bh-yy)/(bh*.28));f=f*f*(3-2*f)
                 if 0<=y0+yy<OH:
@@ -83,14 +83,15 @@ for n,(c,r) in GR.items():
 for k in ('sea2',) if realm=='wukong' else ('sea0','sea1','sea2'):out[k]['bob']=1
 json.dump(out,open(O+'sprites.json','w'),separators=(',',':'))
 # ground textures: take out the painting's own light and dark corners so they repeat, and set how bright each one is (r,g,b)
-LEV={'ody':{'grass':(64,58,38),'earth':(60,51,42),'road':(94,76,53),'water':(27,35,36)},
+LEV={# Odysseus: sun-dead grass over dark earth, weathered limestone, a dusty track, a storm-dark sea
+     'ody':{'grass':(82,73,48),'snow':(66,58,42),'rock':(98,90,78),'road':(126,104,74),'water':(30,40,42)},
      # Odin: a dark snowy moor, black rock, a paler trodden track, a black sea of ice
      'odin':{'grass':(76,84,96),'earth':(48,53,62),'road':(92,98,108),'water':(13,19,28)},
      # Wukong: old moss and earth, dry grass, bare limestone, a pale dusty track, cloud in the gorges
      'wukong':{'grass':(92,82,54),'snow':(66,66,48),'rock':(98,94,86),'road':(132,110,78),'water':(104,96,94)}}
 for n,(r,g,b) in LEV.get(realm,LEV['ody']).items():
     ff('-i',S+n+'.png','-filter_complex',f"[0]format=gbrp,median=radius=3,split[a][b];[b]gblur=sigma=110[b];[a][b]blend=c0_expr='clip(A-B+{g},0,255)':c1_expr='clip(A-B+{b},0,255)':c2_expr='clip(A-B+{r},0,255)',crop=960:960",'-c:v','libwebp','-quality','84',O+n+'.webp')
-if realm=='wukong':
+if realm in('wukong','ody'):
     for n in('dusk','ygg','fore'):ff('-i',S+n+'.png','-c:v','libwebp','-quality','88',O+n+'.webp')
     sys.exit()
 ff('-i',S+'sky.png','-vf','crop=1500:760:18:8','-c:v','libwebp','-quality','88',O+'sky.webp')

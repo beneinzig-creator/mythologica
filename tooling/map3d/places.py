@@ -49,10 +49,10 @@ for lit,out in(('l','pl'),('d','pd')):
     subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fc),'-map','[o]','-frames:v','1','-c:v','libwebp','-quality','88',O+out+'.webp'],check=True)
 # their depth, for the relief: near is light. Same layout as the stops, half size, alive above, beaten below; spread past the outline so the edge does not tear, and levelled so the ground under every foe is the same grey
 def depth(f):
-    M=N//2;g=lambda x,v:subprocess.run(['ffmpeg','-v','error','-i',x,'-vf',v+f'scale={M}:{M}:flags=area,format=gray','-f','rawvideo','-'],capture_output=True,check=True).stdout
+    gnd=realm=='ody' and ('shades' in f or f.endswith('_d'));M=N//2;g=lambda x,v:subprocess.run(['ffmpeg','-v','error','-i',x,'-vf',v+f'scale={M}:{M}:flags=area,format=gray','-f','rawvideo','-'],capture_output=True,check=True).stdout
     d,a,m=g(f+'z.png','format=gray,'),g(f+'.png','format=rgba,alphaextract,'),g(f+'m.png','format=gray,');I=range(M*M)
     ok=[a[o]>200 and all(0<=o+k<M*M and a[o+k]>200 for k in(1,-1,2,-2,M,-M,2*M,-2*M)) for o in I]
-    gr=sorted(d[y*M+x] for y in range(int(M*.72),int(M*.82)) for x in range(int(M*.2),int(M*.8)) if ok[y*M+x] and m[y*M+x]<60) or [189];gm=gr[len(gr)//2]
+    gr=sorted(d[y*M+x] for y in range(int(M*.72),int(M*.82)) for x in range(int(M*.2),int(M*.8)) if ok[y*M+x] and (m[y*M+x]<60 or gnd)) or [189];gm=gr[len(gr)//(6 if gnd else 2)]
     lv=[([140+(d[o]-gm)*.75 if ok[o] else 0. for o in I],[1. if ok[o] else 0. for o in I],M)]
     while lv[-1][2]>1:
         v,w,k=lv[-1];h=(k+1)//2;V=[0.]*(h*h);W=[0.]*(h*h)

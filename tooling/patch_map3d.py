@@ -9,7 +9,7 @@ _mboot=_mboot.replace("/*CSS*/''/*CSS*/",_mj.dumps(_mr('map3d.css')))
 import os as _mo
 # every realm with a painted land gets its sprite boxes; the map only appears where they exist
 _mspr='{'+','.join('"%s":%s'%(_r,open(S+'../art/game/map3d/%s/sprites.json'%_r,encoding='utf-8').read()) for _r in ('ody','odin','wukong','thoth') if _mo.path.exists(S+'../art/game/map3d/%s/sprites.json'%_r))+'}'
-_MJS="\n/* ===== patch_map3d: the map as a landscape ===== */\ntry{(()=>{const SPRA="+_mspr+";let SPRITES=SPRA.ody;\n"+_mr('lay.js')+_mr('terrain.js')+_mr('relief.js')+_mr('reliefgl.js')+_mr('paint.js')+_mr('view.js')+_mboot+"})()}catch(e){}\n"
+_MJS="\n/* ===== patch_map3d: the map as a landscape ===== */\ntry{(()=>{const SPRA="+_mspr+";let SPRITES=SPRA.ody;\n"+_mr('lay.js')+_mr('terrain.js')+_mr('relief.js')+_mr('reliefgl.js')+_mr('paint.js')+_mr('idle.js')+_mr('act.js')+_mr('view.js')+_mboot+"})()}catch(e){}\n"
 assert '</script' not in _MJS
 # the start is not always in the middle any more
 for _a,_b in (('return to the altar at the center of the map.','return to the altar where you set out.'),('Now return to the <b>center of the map</b>. Your starting point','Now return to <b>where you set out</b>. Your starting point'),('return to the centre of the map and make','return to where you set out and make')):

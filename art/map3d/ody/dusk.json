@@ -1,0 +1,10 @@
+{
+ "id": "dusk",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": false,
+ "references": [
+  "hero.png"
+ ],
+ "prompt": "Only sky, no land and no sea at all, edge to edge: a vast dark stormy evening sky over the Aegean with real depth. Heavy layered slate-grey and umber storm clouds receding toward a low horizon, large at the top, small and thin far away at the bottom. In the bottom third a long torn break in the cloud lets out a dull tarnished gold and pale sulphur light with two or three faint slanting rays. No mountains, no buildings, no ships, no sun disc, no moon, no birds. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible bristle and palette-knife strokes, umber underpainting, storm-grey, olive, dried earth and old bronze, sparing dark wine-red and firelight, one low light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, sombre, Homeric; never bright, glossy, polished, cute, cartoonish or airbrushed. No text."
+}
