@@ -10,7 +10,7 @@ const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand].find(x=>x.u==${u})`;
 // patch_jotnar (Ben, Dec 25 2026): no Avalanche, 2 Ice Spears, 3 Frost Giants; hint; AI lands Frost Giants
 R("var _e=CHARS.odin.en.find(x=>x.n=='The Jotnar')");
 const c={};JSON.parse(R("JSON.stringify(_e.d)")).forEach(i=>c[i]=(c[i]||0)+1);
-ok('deck: 17 cards, 3 Frost Giants, 2 Ice Spears, no Avalanche',c.fgnt==3&&c.icesp==2&&!c.avlch&&Object.values(c).reduce((a,b)=>a+b,0)==17);
+ok('deck: 18 cards, 3 Frost Giants, 2 Ice Spears, 1 Avalanche',c.fgnt==3&&c.icesp==2&&c.avlch==1&&Object.values(c).reduce((a,b)=>a+b,0)==18);
 ok('hint says every turn',R("/deepens every turn;/.test(_e.hint)"));
 const jot=(bf,hand,mana)=>{setup('odin');R(`G.e.bf=[mk('rwall')];`);bf.forEach(i=>put(i,'e'));R(`G.e.mana=${mana};G.e._rt=-1;G.aft=1;G.e.hand=${JSON.stringify(hand)}.map(i=>mk(i))`);const r=R('aiRush(G.e)');R('G.aft=0');return r};
 ok('winter deepens every turn',(()=>{setup('odin');return R(`G.e.bf=[mk('rwall')];G.e.winter=0;FOE.rwall.up(G.e,G.p);FOE.rwall.up(G.e,G.p);G.e.winter`)==2})());
@@ -26,4 +26,10 @@ const spear=(w,foe,hand,mana)=>{setup('odin');R(`G.e.bf=[mk('rwall')];G.e.winter
 ok('Ice Spear wounds a big threat when nothing else can be cast',spear(0,['poly'],['icesp'],2));
 ok('Ice Spear waits when a giant can be cast',!spear(0,['poly'],['icesp','hgnt'],2));
 {const t0=Date.now();spear(0,['poly'],['icesp','icesp','wtithe','wtithe','fgnt'],1);ok('spear and tithe do not loop',Date.now()-t0<200)}
+setup('odin');R("G.e.bf=[mk('rwall')];G.e.winter=3");['poly','poly','thral'].filter(i=>R(`!!D['${i}']`)).forEach(i=>put(i));
+ok('Avalanche hits every opposing army member, then the winter eases',R("(()=>{const L=cr(G.p),b=L.map(x=>x.dmg);FX.avlch(G.e,G.p);return L.length>=2&&L.every((x,i)=>x.dmg==b[i]+3)&&G.e.winter==2})()"));
+ok('Avalanche type line says Spell',R("LORE.avlch")=='Spell');
+R("G.p.bf=[];G.e.winter=3");ok('AI keeps it with no targets',!R("planScore(mk('avlch'))"));
+put('poly');put('poly');ok('AI casts it into an army',R("(()=>{const c=mk('avlch');G.e.hand=[c];const r=planScore(c);return !!(r&&r.s>0)})()"));
+R("G.e.winter=0");ok('AI keeps it with no winter',!R("planScore(G.e.hand[0])"));
 console.log(f?'FAILS '+f:'ALL OK');process.exit(f?1:0);

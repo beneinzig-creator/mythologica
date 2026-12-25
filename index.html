@@ -9001,7 +9001,15 @@ AIDK.hitr.want=e=>['chief','mpill',...(e.dawn?['burn']:[])];
 DK('The Cicones',{d:'mraid:3,mskirm:2,mpill:2,chief,drums,burn:2,javel,cbow:2,cherd:2'});
 
 /* ---- patch_jotnar ---- */
-DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:3,icesp:2,wtithe:2',hint:'The winter deepens every turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
+D.avlch[6]='Deal 1 damage for each winter to each opposing army member, then the winter eases by 1.';
+LORE.avlch='Spell';try{LB.cards.avlch='When the long winter breaks, the mountains come down with it.'}catch(e){}
+{const f=FOE.avlch;f.t=D.avlch[6];
+ f.fx=(s,o)=>{const n=fW3(s),L=cr(o);if(n&&L.length){L.forEach(x=>{x.dmg+=n});log('The Avalanche buries the opposing army for '+n+' each.')}fE3(s,1)};
+ /* worth it when it kills, or wounds a wide army; each Hill Giant out loses +1/+1 when the winter eases */
+ f.ai=(s,o)=>{const n=fW3(s),L=cr(o);if(!n||!L.length)return null;let v=0,k=0;
+  for(const x of L){if(fHp(x)<=n){k++;v+=ev(x)*.8}else v+=n*.5}
+  v-=cr(s).filter(x=>x.id=='hgnt').length*.7;return k&&v>=2||v>=3?{s:3+v}:null}}
+DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:3,icesp:2,avlch,wtithe:2',hint:'The winter deepens every turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
 /* how the AI pilots it (each rule fixes a mistake caught in the traces) */
 {const A=AIDK.rwall,wit=e=>cr(e).filter(x=>x.id=='rimew').length;
  const canPlay=(e,no)=>e.hand.some(c=>c.id!=no&&cost(c)<=e.mana&&(D[c.id][2]!='C'||cr(e).length<AM())&&(()=>{const P=planScore(c);return P&&P.s>0})());
