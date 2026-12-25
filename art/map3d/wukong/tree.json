@@ -1,0 +1,11 @@
+{
+ "id": "tree",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "tree.png"
+ ],
+ "prompt": "Eight separate trees for a mountain landscape, 4 columns by 2 rows. Top row: three tall dark old pines together; one old gnarled peach tree with sparse dull pink blossom; a small dense dark mixed grove; one pine bent flat by the wind, leaning to the right. Bottom row: one tall single dark mountain pine with flat layered branches; two dead bare twisted trunks; a thick dark clump of tall bamboo; a low dark fern and azalea bush. LAYOUT: use the SECOND attached picture ONLY for its layout, camera height and scale: the same number of separate objects in the same even grid, each looked down on from about thirty degrees above. Nothing of its snow, ice, Norse subject or ink style. Every object is whole, centred in its own cell, small enough to leave WIDE empty transparent gaps on all sides, nothing touching. Each stands on only a small, low, ragged patch of dark moss, earth and stones that thins out at the edges. Fully transparent background, nothing painted behind. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

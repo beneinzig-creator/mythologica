@@ -56,7 +56,10 @@ function screenIn(ph){const tl=gsap.timeline({defaults:{ease:'power3.out',clearP
  if(ph=='char'){tl.from('.dft > div:first-child',{opacity:0,y:-30,scale:1.06,duration:.8})
   .from('.dft > .ovt',{opacity:0,y:10,duration:.5},'-=.45').from('.htile',{opacity:0,y:40,rotationX:-30,duration:.6,stagger:.1},'-=.3').from('.hhint',{opacity:0,duration:.4},'-=.2');return}
  if(ph=='draft'){tl.from('.dhd',{opacity:0,y:-16,duration:.5}).from('.dlibw',{opacity:0,x:-40,duration:.5},'-=.3');return}
- if(ph=='map'){tl.from('#app svg path',{opacity:0,duration:.6,stagger:.006}).from('.wn,.mn',{opacity:0,scale:.6,duration:.45,ease:'back.out(1.8)',stagger:.025},'-=.45');return}
+ if(ph=='map'){
+  // the painted map pins each stop with the CSS translate property; a GSAP scale would copy that into transform and move the stop's click target twice as far, so there the stops only fade in
+  if(document.documentElement.classList.contains('m3on')){tl.from('.wn,.mn',{opacity:0,duration:.45,stagger:.025,clearProps:'opacity'});return}
+  tl.from('#app svg path',{opacity:0,duration:.6,stagger:.006}).from('.wn,.mn',{opacity:0,scale:.6,duration:.45,ease:'back.out(1.8)',stagger:.025},'-=.45');return}
  if(anGrp(ph)=='fight'){tl.from('.top',{opacity:0,y:-30,duration:.5}).from('.fld',{opacity:0,duration:.5},'-=.3');
   cdFrom('.fld .cd',{opacity:0,y:-24,scale:1.2,duration:.5,ease:'back.out(1.6)',stagger:.06,delay:.35});
   cdFrom('.hand .cd',{opacity:0,y:90,duration:.5,ease:'power3.out',stagger:.06,delay:.45});

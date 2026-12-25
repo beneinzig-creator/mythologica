@@ -192,8 +192,8 @@ def plan_build(s):
     neg = BASE_NEG + s.get('neg', [])
     end_neg = ['fade-out', 'new material', f'ending on any chord other than {home}']
     secs = [
-        sec('Intro', 8000, [s['intro'], f"over {C['i']}, quiet, setting the scene"]),
-        sec('Theme and first cadence', 27000, [f"main theme on {s['lead']}: {th} (half cadence on {V}), then {an}",
+        sec('Intro', s.get('intro_ms', 8000), [s['intro'], f"over {C['i']}, quiet, setting the scene"]),
+        sec('Theme and first cadence', 35000 - s.get('intro_ms', 8000), [f"main theme on {s['lead']}: {th} (half cadence on {V}), then {an}",
              f"full perfect cadence {V7} to {home} by the end of this section: the melody's {lt} resolves up to {key}, a clear arrival home"]),
         sec('Build', 30000, [s['build'], f"Chords: {bu}, repeated, ending on {V} for tension", 'energy and volume rise steadily' + ('; no new instruments enter, the same parts play harder, higher and denser' if s.get('sparse') else ', layers keep entering')]),
         sec('Climax', 25000, [s['climax'], f"theme at full power: {th}, then {an}", 'the loudest, most intense part of the track']),
@@ -258,6 +258,16 @@ BUILD = {
     intro='the harp ostinato starts alone, like a spell being cast', build='the voice weaves in, the drum and aulos slowly swell, the spell tightens',
     climax='the spell at full strength: harp, voice, drums and aulos swirling together, moderate power, hypnotic', release='back to the lone harp ostinato',
     mood='enchanting and dangerous, a witch\'s spell in a candle-lit hall, always moving', neg=['electric guitar', 'synthesizer', 'English lyrics']),
+ 'music/foe-suitors': dict(key='G', minor=1, keyname='G minor', meter='6/8', bpm=88, intro_ms=4000,
+    genre='authentic ancient Greek symposium (aristocratic drinking party) music from the age of Homer, around 1200 BC, as played live in a torchlit banquet hall by three musicians on period instruments only: a barbiton lyre, an aulos and a tympanon frame drum. Acoustic, raw, human, historically plausible; nothing from any later era',
+    lead='a barbiton, the low-pitched ancient Greek lyre of drinking parties, plucked by hand with gut strings, warm, woody and slightly rough, playing a swaggering, catchy, cocky melody',
+    support=['an aulos (ancient Greek double reed pipe, nasal and reedy, played by a hired pipe-girl at the feast) answering the lyre phrases with loose, tipsy slides and bends', 'a tympanon (hand-held ancient Greek frame drum) played softly with fingers and palm in a lilting, swaying, uneven 6/8 pattern; no kick, no steady thump on every beat; quieter than the lyre and the pipe', 'two clay wine cups knocked together now and then, exactly in time at the end of some phrases, like guests toasting'],
+    intro='the barbiton alone, plucking the opening of the theme straight away; the aulos and frame drum join within a few seconds; no drum-only intro',
+    build='the drinking party grows rowdier: the same three instruments play faster figures, higher and louder; the aulos bends wilder and tipsier, the frame drum busier with more hand strokes, cups clinking in time more often; no new instruments enter',
+    climax='the feast at its most reckless: barbiton theme loud and high, aulos wailing above it, frame drum hit hard by hand, cups knocking in rhythm; drunk, arrogant and swaggering, still only these three instruments',
+    release='everything suddenly drops away: the barbiton alone plays the theme low and slow-feeling, dark and threatening, the hush before a slaughter, then the quiet final cadence',
+    mood='swaggering, drunken and arrogant young noblemen feasting in a stolen king\'s hall in Homeric Greece, with a cruel threat underneath: the feast will end in blood; sways like men rocking in their seats with cups in hand; purely instrumental, three ancient instruments only',
+    sparse=1, neg=['disco', 'house music', 'EDM', 'pop', 'funk', 'modern dance beat', 'four-on-the-floor kick', 'kick drum', 'drum kit', 'snare drum', 'hi-hat', 'bass guitar', 'electric bass', 'synth bass', 'drum machine', 'modern production', 'bouzouki', 'sirtaki', 'Greek taverna music', 'accordion', 'clarinet', 'Balkan brass', 'brass', 'guitar', 'electric guitar', 'oud', 'violin', 'strings section', 'orchestra', 'vocals', 'singing', 'choir', 'chanting', 'shouting', 'hand claps', 'cartoon', 'comedy', 'Middle Eastern belly dance']),
 }
 
 

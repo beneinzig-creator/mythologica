@@ -1,0 +1,10 @@
+{
+ "id": "pdb",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "plb.png"
+ ],
+ "prompt": "Repaint this exact sheet with every place AFTER its light has gone out. Keep every place in exactly the same position, size, shape, viewpoint and brushwork, same fully transparent background. Change only this: every fire, ember, lit lantern, glow, light shaft, incense smoke is completely gone, the thin waterfall is a dull grey trickle, and everything is cold and quiet, in soot grey, slate and dull umber, a clear step darker, hardly any colour. Nothing painted behind. No text."
+}

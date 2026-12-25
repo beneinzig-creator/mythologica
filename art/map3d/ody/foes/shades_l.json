@@ -1,0 +1,12 @@
+{
+ "id": "shades_l",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": true,
+ "references": [
+  "hero.png",
+  "loki_l.png",
+  "ref_shades.png"
+ ],
+ "prompt": "Paint ONE solid, sculptural piece for a miniature landscape of Homer's Odyssey, like a hand-made figure on a wargame table: THE SHADES OF HADES: three tall ghostly dead in tattered grey burial shrouds rising out of a ragged dark crack in the ground, pale and half translucent below the waist, the one in front an old hollow-eyed seer with a staff, one behind a dead warrior with a cracked bronze helmet and spear, one a mourning veiled woman; faint cold blue light from the crack. The THIRD attached picture shows who this enemy is: keep the face, clothes, weapon and colours, but not its flat composition or background. VIEWPOINT: looked down on from about thirty degrees above and slightly from one side, exactly like the piece in the SECOND attached picture, so we see the tops of heads and shoulders and a wide patch of ground around the feet running away from us in perspective. SHAPE: open air behind, NO cave, NO arch, NO mountain backdrop, NO frame, NO cloud wall. A bold, uneven, open silhouette with clear empty transparent gaps between limbs, weapons and props; nothing round or oval about the outline. Some parts clearly nearer to us and others further back, overlapping. The main figure is big, fills most of the height, and reads at thumb size. GROUND: a wide, low, flat, irregular patch of trodden dry grass, dark earth and stones, thin at the edges, no raised mound, no plinth. LIGHT: one low light from the upper left; strong form shading, right-hand and under sides fall into near-black shadow, deep contact shadow where things touch the ground. Broad simple masses, few small details. Fully transparent background, whole piece inside the picture with a clear margin on every side. Everyone is fully clothed. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible bristle and palette-knife strokes, umber underpainting, storm-grey, olive, dried earth and old bronze, sparing dark wine-red and firelight, one low light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, sombre, Homeric; never bright, glossy, polished, cute, cartoonish or airbrushed. No text."
+}

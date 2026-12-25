@@ -1,0 +1,11 @@
+{
+ "id": "fore",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "fore.png"
+ ],
+ "prompt": "Two separate foreground objects side by side on a fully transparent background with a wide empty gap between them. LEFT HALF: a very dark, near-black, ancient gnarled pine seen close up from slightly above, twisted trunk growing from rock, flat layered needle clouds, tall. RIGHT HALF: a very dark tall jagged limestone crag with a small leaning broken stone lantern, a few hanging roots and one thin peach branch with a few dull pink blossoms, seen close up from slightly above. Both nearly silhouettes, with a thin warm rim of light on their upper left edges. Each is whole and does not touch the picture's edges. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

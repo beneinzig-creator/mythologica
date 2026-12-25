@@ -1,0 +1,11 @@
+{
+ "id": "pdc",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "plc.png"
+ ],
+ "prompt": "This is a sheet of six map stops for a dark Norse card game, each with its enemy. Repaint this exact sheet as it looks AFTER THE PLAYER HAS WON each fight. Keep every place and every figure in exactly the same position, size, outline, viewpoint and drawing style, same transparent background. Change only this: every enemy is defeated and lifeless, slumped or fallen where it stood, broken weapons, the iron golem toppled and cracked, the giants slumped and still, Hel's guards collapsed into bones, Loki's mask cracked, the dragon slain and sprawled across his scattered gold, the three Norns gone with only their cut thread lying by the dark well; every glow, flame, glowing eye, ember, coloured light and coloured mist is completely gone, and everything is cold, dead and quiet, in soot grey, slate and dull umber, a clear step darker, no saturated colour anywhere. Same pen-and-ink hatching. No text.",
+ "note": "came back larger than the grid; each object scaled into its cell"
+}

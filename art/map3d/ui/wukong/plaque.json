@@ -1,0 +1,11 @@
+{
+ "id": "plaque",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1536x1024",
+ "transparent": true,
+ "references": [
+  "t1.png",
+  "plaque.png"
+ ],
+ "prompt": "One single object, filling the full width of the picture, seen perfectly straight on and level: a long, low old Chinese temple name-board, about four times as wide as it is tall. Its frame is dark worn red-lacquered wood, chipped and dulled, with sparing tarnished old-gold carving: curling clouds along the edges and two small coiled dragons at the far left and far right ends, dark bronze corner fittings. The wide field inside the frame is one broad, plain, EMPTY, fairly even panel of dull aged ochre-brown wood, mid-dark, nothing written or carved on it, only faint grain and wear. The frame is about one eighth of the height on each side. Fully transparent background, no cast shadow. STYLE: exactly the painter of the FIRST attached picture: dark, aged, matte oil paint on rough canvas, visible brush and palette-knife strokes, umber underpainting, muted jade, slate, moss and earth, sparing vermilion and old gold, one low warm light from the upper left, right-hand and under sides in near-black shadow. Rustic, weathered, mysterious; never bright, glossy, cute, cartoonish or airbrushed. No text."
+}

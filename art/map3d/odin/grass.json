@@ -1,0 +1,11 @@
+{
+ "id": "grass",
+ "model": "gpt-image-2.5-sunburst",
+ "size": "1024x1024",
+ "transparent": false,
+ "references": [
+  "ref_jotnar.png",
+  "ref_ansu.png"
+ ],
+ "prompt": "A seamless square texture, seen from straight above, that tiles with no visible seams: the ground of a frozen northern moor at night: thin wind-blown old snow over dark frozen earth, tufts of dead grass and heather poking through. Drawn in the style of the attached illustrations: black pen-and-ink cross-hatching and scratchy engraved line work over washes of dark slate-blue, blue-grey and dull white. Even overall tone across the whole square: no single feature, no light or dark corners, no vignette, no horizon, no objects, no text. Dark and wintry, not bright."
+}

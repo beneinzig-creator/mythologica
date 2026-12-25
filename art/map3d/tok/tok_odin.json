@@ -1,10 +1,13 @@
 {
- "id": "tok_odin",
+ "id": "tok",
  "model": "gpt-image-2.5-sunburst",
  "size": "1024x1536",
  "transparent": true,
  "references": [
-  "hero_odin.png"
+  "tok_odin.png (previous version)",
+  "art/hall/hero_odin.png"
  ],
- "prompt": "One single object: a full-length statue of the figure in the attached painting, Odin: one-eyed, long beard, wide-brimmed hat, heavy cloak, the great spear Gungnir upright in one hand, a raven with open wings on his shoulder. Cast as a heroic antique BRONZE STATUE, entirely of one metal from head to foot: rich warm golden bronze with bright polished gold highlights on the raised edges and deep brown-black in the folds, only a trace of green patina low down. No skin, cloth or painted colour anywhere. Standing on a low round stepped bronze base. A bold, simple, unmistakable silhouette with clear gaps between arm, weapon and body, readable when only a thumb tall. The whole figure from the top of the weapon to the base is in the picture, seen from slightly above, lit by strong light from the upper left. Painted in thick oil strokes like the attached painting. Fully transparent background, no cast shadow, no text."
+ "prompt": "One single object: a cast bronze statue of Odin, used as a heavy game piece, much better sculpted than the attached one but clearly the same character and pose: long braided beard, wide-brimmed hat with one eye in shadow under it, heavy fur-collared cloak falling in a few big clean folds, a tall upright spear Gungnir with a broad leaf blade, one raven on his shoulder. He stands proud and broad on a thick round bronze plinth ringed with a single band of large carved runes and a little snow caught on its rim. Work of a master Viking bronze-caster: strong clear anatomy, a stern readable face, crisp big planes, deep dark hollows, a bold simple silhouette that still reads when only a thumb tall. Old dark brown-black bronze, dull green verdigris in the hollows, worn warm bronze only on the highest edges, a thin cold blue rim of dusk light down his left side. Matte, aged, handmade, NOT gold, NOT shiny, NOT polished, no glow. Painted as a traditional oil painting with broad confident brush strokes that follow the forms, not dabbed or speckled. Seen from slightly above. Whole figure, spear tip and plinth fully inside the picture with a small margin. Fully transparent background with clean edges, no halo, no cast shadow, no text besides the runes.",
+ "quality": "high",
+ "v": 2
 }
