@@ -385,7 +385,7 @@ const bury=(s,c)=>{if(boneBack(s,c))return;if(isId(c,'swine')){swineBack(s,c);re
 const log=m=>{G.log.push(m);if(G.log.length>3)G.log.shift()};
 const draw=(s,n)=>{while(n--&&s.deck.length){const c=s.deck.pop();s.hand.push(c);try{flyIn(c,s)}catch(e){}}};
 const shoal=()=>[...G.p.bf,...G.e.bf].some(c=>isId(c,'shoal'));
-const canAtk=c=>{const s=sideOf(c),o=s&&oppOf(s);return!c.tap&&!c.sick&&!c.def&&isC(c)&&!has(c,'k')};
+const canAtk=c=>{if(G&&G.aft&&G.e&&G.e.bf.includes(c))return false;const s=sideOf(c),o=s&&oppOf(s);return!c.tap&&!c.sick&&!c.def&&isC(c)&&!has(c,'k')};
 const canBlock=(b,a)=>!b.tap&&isC(b)&&!has(b,'n')&&!a.ub&&(!has(a,'f')||has(b,'f')||has(b,'a'));
 const shWall=T=>{const s=sideOf(T);return s?s.bf.find(x=>x!==T&&isId(x,'shajax')&&isC(x)&&!x.tap):0};
 const canHit=(a,T)=>isC(T)&&T.tap&&!shWall(T)&&(!has(T,'f')||has(a,'f'));
@@ -523,7 +523,7 @@ if(b){const db=pwr(b);H.push([b,da,a]);H.push([a,db,b]);if(kw(a,'d'))aGain+=da;i
 else{const T=c.tg&&c.tg[u]&&N.bf.find(x=>x.u==c.tg[u]);if(T){const dd=cdmg(a);H.push([T,dd,a]);if(kw(a,'d'))aGain+=dd}else{N.life-=da;if(da>0&&c.side=='e'&&A.bf.some(x=>isId(x,'heads')))EDI=1;if(kw(a,'d'))aGain+=da}}}
 sFire(c);for(const[t,n,src]of H)if(n>0){t.dmg+=Math.max(0,n+dAdj(t,n,src));if(kw(src,'v'))t.vn=1;if(t.qy&&HUNT.includes(src.id))QK.push([t,src])}
 A.life+=aGain;N.life+=nGain;
-sweep();qRew();coil(c);hitRun(c);webHook(c);if(EDI){EDI=0;edict()}G.cmb=0;G.blk=0;G.sel=[];if(chk())return render();if(c.side=='p'){G.phase='main';G.msg='Combat resolved.';if(idle()){G.msg='Nothing left to do. Ending your turn…';const g=G;setTimeout(()=>{if(g==G&&G.phase=='main')bt('end')},1800)}render()}else endE()}
+sweep();qRew();coil(c);hitRun(c);webHook(c);if(EDI){EDI=0;edict()}G.cmb=0;G.blk=0;G.sel=[];if(chk())return render();if(c.side=='p'){G.phase='main';G.msg='Combat resolved.';if(idle()){G.msg='Nothing left to do. Ending your turn…';const g=G;setTimeout(()=>{if(g==G&&G.phase=='main')bt('end')},1800)}render()}else aiAfter()}
 async function aiEnd(){const e=G.e,g=G,dm=[];if(!dm.length)return;
 const alt=e.bf.some(x=>isId(x,'altar'))?1:0;for(const c of dm){if(!e.bf.includes(c))continue;const gain=sv(c)+alt,pl=e.hand.filter(x=>'CEA'.includes(D[x.id][2])&&cost(x)>e.mana&&cost(x)<=e.mana+gain&&(D[x.id][2]!='C'||cr(e).length-1<5)).sort((a,b)=>cost(b)-cost(a))[0];
 if(!pl)continue;offer(e,c);await wait(1200);if(g!=G)return;e.mana-=cost(pl);e.hand=e.hand.filter(x=>x!==pl);log(e.nm+' plays '+D[pl.id][0]+' in its end step.');if(D[pl.id][2]!='C'){if(!await reveal(pl))return}enter(e,pl);ETB[pl.id]&&ETB[pl.id](e,G.p);render();await wait(1200);if(g!=G)return}}
@@ -565,26 +565,30 @@ for(const tgm of S.length?[{},mkT(S)]:[{}]){const r=S.length?combatEval(S,Bp,p.l
 let sc;if(r.dmg>=p.life)sc=5000;else{const w=FUT?3:p.life<=8?2:1.2,_y=aiSty(e),ret=FUT?0:(()=>{const c=counter(S);return c>=e.life?1000:c*(e.life<=12?1.2:.6)*_y.k})();sc=w*r.dmg*_y.d+r.gain-(FUT?.5:1)*r.loss*_y.l-ret+(S.length?.01:0)+_y.b(S)}
 if(sc>bs){bs=sc;bestS={S,tgm}}}}
 return bestS}
-async function enemyTurn(){const e=G.e,p=G.p,g=G;G.phase='enemy';e.mana=(G.boss&&BOSS[G.bi].mp||2)+hdb(e);G.sel=[];G.mode=0;
-for(const c of e.bf){if(c.frz)c.frz--;else c.tap=0;c.sick=0;c.att=0;c.sw=0}upkeep(e,p);sweep();markQ();circeStart();try{bossStart()}catch(e2){}draw(e,1);foreIn();try{thEnemyWear(e,1)}catch(e2){}G.msg=e.nm+' takes its turn…';
-G.qp=0;G.qk=0;G.qrs=0;G.eForce=0;const PT=e.bf.some(x=>isId(x,'fate'))?5000:3000;const pause=async()=>{render();let r=PT;while(r>0){await wait(100);if(g!=G)return false;if(G.phase!='enemy')return false;if(G.qp)continue;if(G.qrs){G.qrs=0;r=PT;continue}r-=100}return g==G&&G.phase=='enemy'};if(!await pause())return;
-let ns=0;const lethalNow=()=>{const r=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));return r.length>0&&combatEval(r,B,p.life,{}).dmg>=p.life};for(let i=0;i<14;i++){if(lethalNow())break;try{if(aiRush(e)){if(!await pause())return;continue}}catch(x){}const opts=e.hand.map(c=>({c,pl:planScore(c)})).filter(x=>x.pl&&x.pl.s>0),aff=opts.filter(x=>cost(x.c)<=e.mana).sort((a,b)=>(b.c.fcome?1:0)-(a.c.fcome?1:0)||b.pl.s-a.pl.s||cost(b.c)-cost(a.c)),top=(G.eForce&&aff.find(x=>x.c===G.eForce))||aff[0];
+async function aiPlays(e,p,g,pause){let ns=0;const lethalNow=()=>{const r=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));return r.length>0&&combatEval(r,B,p.life,{}).dmg>=p.life};for(let i=0;i<14;i++){if(!G.aft&&lethalNow())break;try{if(aiRush(e)){if(!await pause())return;continue}}catch(x){}const opts=e.hand.map(c=>({c,pl:planScore(c)})).filter(x=>x.pl&&x.pl.s>0&&!(G.aft&&aiPre(x.c))),aff=opts.filter(x=>cost(x.c)<=aiFree(e)).sort((a,b)=>(b.c.fcome?1:0)-(a.c.fcome?1:0)||b.pl.s-a.pl.s||cost(b.c)-cost(a.c)),top=(G.eForce&&aff.find(x=>x.c===G.eForce))||aff[0];
 {let s=0;if(!aiTr(e)&&ns<(fenOff()?4:2))for(const x of opts.filter(x=>cost(x.c)>e.mana&&(!top||x.pl.s>=top.pl.s+3&&cost(x.c)>=3)).sort((a,b)=>b.pl.s-a.pl.s)){const c=x.c,tgtOk=D[c.id][2]!='C'||cr(e).length<=AM();
 const alt=e.bf.some(y=>isId(y,'altar'))?1:0,need=cost(c)-e.mana,val=y=>ev(y),S=[];let gn=0;for(const y of cr(e).sort((a,b)=>val(a)-val(b))){if(gn>=need)break;S.push(y);gn+=sv(y)+alt}
 const ok=fenOk(c)?(tgtOk&&gn>=need&&S.length<=(c.id=='fenr'?4:2)&&S.every(y=>c.id=='fenr'?(FOE[y.id]&&FOE[y.id].tag=='wolf'&&y.id!='fenr'):y.id=='pup')):tgtOk&&gn>=need&&S.length<=2&&(D[c.id][2]!='C'||cr(e).length-S.length<AM())&&(S.every(y=>y.dmg>0&&th(y)-y.dmg<=1)||x.pl.s>=S.reduce((n,y)=>n+val(y),0)+4);
-if(ok){S.forEach(y=>{offer(e,y);ns++});G.eForce=c;s=1;break}}
+if(ok&&!aiWait(e,c,S)){S.forEach(y=>{offer(e,y);ns++});G.eForce=c;s=1;break}}
 if(s){if(!await pause())return;continue}if(!top)break}
 const pl=top.c,P=top.pl,d=D[pl.id];if(G.eForce===pl)G.eForce=0;e.mana-=cost(pl);e.hand=e.hand.filter(x=>x!==pl);e.cpt=(e.cpt||0)+1;log(e.nm+' plays '+d[0]+'.');if(d[2]!='C'||pl.fcome){G.rvt=pl.fcome?'The Norns: fate comes to pass':0;const okr=await reveal(pl);G.rvt=0;pl.fcome=0;if(!okr)return}
 if('CEA'.includes(d[2])){enter(e,pl);if(pl.boss){try{render();if(typeof fxStampTrump=='function'&&typeof GSOK=='function'&&GSOK())fxStampTrump()}catch(e2){}}ETB[pl.id]&&ETB[pl.id](e,p);ffGrow(e,pl);hoardAdd(e,pl)}else{try{FX[pl.id](e,p,P.t)}catch(e3){}bury(e,pl)}
 sweep();if(chk())return render();if(!await pause())return}
-try{if(thEnemyWear(e,0)){render()}}catch(e2){}
-/* stances */
-const Bp0=cr(p).filter(b=>!b.tap&&!has(b,'n')),r0=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),LETHAL=r0.length&&combatEval(r0,Bp0,p.life,{}).dmg>=p.life;
+return 1}
+async function aiStances(e,p,pause){/* stances */
+const Bp0=cr(p).filter(b=>!b.tap&&!has(b,'n')),r0=cr(e).filter(c=>!c.tap&&!c.sick&&pwr(c)>0&&!has(c,'k')).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),LETHAL=!G.aft&&r0.length&&combatEval(r0,Bp0,p.life,{}).dmg>=p.life;
 const pA=cr(p).filter(c=>!has(c,'k')&&pw(c)>0&&!(c.tap&&c.frz)),myA=Math.max(0,...cr(p).filter(x=>!x.def).map(x=>pwr(x)));
 const FUT0=!LETHAL&&combatEval(pA,cr(e).filter(b=>!b.tap&&!has(b,'n')),e.life,{}).dmg>=e.life;
-try{suiSettle(e,LETHAL)}catch(x){}for(const c of cr(e)){const want=aiTr(e)=='sfeast'&&!G.boss?c.def:has(c,'k')?1:has(c,'n')?0:(pA.length&&pw(c)>0&&!pA.some(a=>canBlock(c,a)))?0:(LETHAL||FUT0)&&pw(c)>0?0:(isId(c,'poly')||c.forced)?0:pw(c)==0?1:(th(c)-c.dmg<=1&&!aiSty(e).agg)?1:(e.life<=6&&myA>0&&th(c)-c.dmg<=myA)?1:0;
-if(!!c.def!=!!want&&!c.sw&&!(want&&c.att)){if(!stance(e,c)){log(e.nm+' sets '+D[c.id][0]+' to '+(c.def?'defense.':'attack.'));if(!await pause())return}}}
-let plan=attackPlan(e,p);{const all=cr(e).filter(canAtk).filter(c=>pwr(c)>0).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));if(all.length&&combatEval(all,B,p.life,{}).dmg>=p.life&&(!plan||combatEval(plan.S,B,p.life,{}).dmg<p.life))plan={S:all,tgm:{}}}if(!plan||!plan.S.length){log(e.nm+' holds position.');return endE()}
+if(!G.aft)try{suiSettle(e,LETHAL)}catch(x){}for(const c of cr(e)){const want=aiTr(e)=='sfeast'&&!G.boss?c.def:has(c,'k')?1:has(c,'n')?0:(pA.length&&pw(c)>0&&!pA.some(a=>canBlock(c,a)))?0:(LETHAL||FUT0)&&pw(c)>0?0:(isId(c,'poly')||c.forced)?0:pw(c)==0?1:(th(c)-c.dmg<=1&&!aiSty(e).agg)?1:(e.life<=6&&myA>0&&th(c)-c.dmg<=myA)?1:0;
+if(!!c.def!=!!want&&(want||!G.aft)&&!c.sw&&!(want&&c.att)){if(!stance(e,c)){log(e.nm+' sets '+D[c.id][0]+' to '+(c.def?'defense.':'attack.'));if(!await pause())return 0}}}
+return 1}
+async function enemyTurn(){const e=G.e,p=G.p,g=G;G.phase='enemy';e.mana=(G.boss&&BOSS[G.bi].mp||2)+hdb(e);G.sel=[];G.mode=0;
+for(const c of e.bf){if(c.frz)c.frz--;else c.tap=0;c.sick=0;c.att=0;c.sw=0}upkeep(e,p);sweep();markQ();circeStart();try{bossStart()}catch(e2){}draw(e,1);foreIn();try{thEnemyWear(e,1)}catch(e2){}G.msg=e.nm+' takes its turn…';
+G.qp=0;G.qk=0;G.qrs=0;G.eForce=0;const PT=e.bf.some(x=>isId(x,'fate'))?5000:3000;const pause=async()=>{render();let r=PT;while(r>0){await wait(100);if(g!=G)return false;if(G.phase!='enemy')return false;if(G.qp)continue;if(G.qrs){G.qrs=0;r=PT;continue}r-=100}return g==G&&G.phase=='enemy'};if(!await pause())return;
+e._rsv=0;G.aft=0;if(!await aiPlays(e,p,g,pause))return;
+try{if(thEnemyWear(e,0)){render()}}catch(e2){}
+if(!await aiStances(e,p,pause))return;
+let plan=attackPlan(e,p);{const all=cr(e).filter(canAtk).filter(c=>pwr(c)>0).sort((a,b)=>pwr(b)-pwr(a)).slice(0,duelOn()?1:9),B=cr(p).filter(b=>!b.tap&&!has(b,'n'));if(all.length&&combatEval(all,B,p.life,{}).dmg>=p.life&&(!plan||combatEval(plan.S,B,p.life,{}).dmg<p.life))plan={S:all,tgm:{}}}if(!plan||!plan.S.length){log(e.nm+' holds position.');return aiAfter()}
 G.cmb=launch(e,plan.S,plan.tgm);G.phase='blockP';G.blk=0;G.msg='They attack! Click your army member, then the attacker to block (two blockers can gang up on one attacker). Quick spells and offerings work now. A dashed red outline marks a targeted army member.';chk();render()}
 function hd0(z){if(G.hq)return;if(['enemy','kleos','lost','victory','draft','remove','nextf','map','char','loc','hub'].includes(G.phase)&&!(G.phase=='enemy'&&G.qp))return;const[k,u]=z.split(':'),p=G.p,e=G.e,M=G.mode,sf=s=>s.bf.find(c=>c.u==u);
 if(G.pend){const P=PEND[G.pend],T=k=='e'?sf(e):k=='p'?sf(p):0;if(!T||!pendOk(P,T,k))return msg(pendM(P));P.fn(T);G.pend=0;G.pc=0;G.msg='Your turn.';sweep();chk();return render()}
@@ -7717,7 +7721,7 @@ const AIDK={
 const aiSpare=(C,x)=>fHp(x)<=2||pw(x)+fHp(x)<=(C.keep||6);
 /* salvage: any of our army members at 1 health is worth more as mana, if that mana buys a play right now */
 function aiSalvage(e,C){const L=cr(e).filter(x=>fHp(x)<=1&&!x.risen&&!(C.nosalv||[]).includes(x.id)).sort((a,b)=>ev(a)-ev(b));
- for(const x of L){const after=e.mana+sv(x);if(e.hand.some(c=>cost(c)>e.mana&&cost(c)<=after&&(D[c.id][2]!='C'||cr(e).length<=AM())&&(()=>{try{const P=planScore(c);return P&&P.s>0}catch(z){return false}})())){offer(e,x);return 1}}return 0}
+ for(const x of L){const after=e.mana+sv(x);if(e.hand.some(c=>cost(c)>e.mana&&cost(c)<=after&&(D[c.id][2]!='C'||cr(e).length<=AM())&&(()=>{try{const P=planScore(c);return P&&P.s>0}catch(z){return false}})())){const _b=e.hand.find(c=>cost(c)>e.mana&&cost(c)<=after&&(()=>{try{const P=planScore(c);return P&&P.s>0}catch(z){return false}})());if(_b&&aiWait(e,_b,[x]))return 0;offer(e,x);return 1}}return 0}
 const AIB0=S=>0,AIDEF={agg:0,d:1,k:1,l:1,b:AIB0};
 function aiSty(e){try{if(!e||e!==G.e||G.boss)return AIDEF;const t=aiTr(e);if(!t)return AIDEF;
  /* low on life: play it safe */
@@ -7729,11 +7733,11 @@ function aiRush(e){const t=aiTr(e);if(!t||G.boss||e!==G.e)return 0;const C=AIDK[
  for(const id of C.want(e)){const c=e.hand.find(x=>x.id==id);if(!c)continue;
   const need=cost(c)-e.mana;if(need<=0)return 0;
   const isCr=D[id][2]=='C';
-  const fod=cr(e).filter(x=>C.fod.includes(x.id)&&!x.risen&&aiSpare(C,x)).sort((a,b)=>(aiLow(a)&&!aiKeep(a)?0:1)-(aiLow(b)&&!aiKeep(b)?0:1)||C.fod.indexOf(a.id)-C.fod.indexOf(b.id)||ev(a)-ev(b));
+  const _fd=C.fod,fod=cr(e).filter(x=>_fd.includes(x.id)&&!(C.nosick&&x.sick)&&!x.risen&&aiSpare(C,x)).sort((a,b)=>(aiLow(a)&&!aiKeep(a)?0:1)-(aiLow(b)&&!aiKeep(b)?0:1)||C.fod.indexOf(a.id)-C.fod.indexOf(b.id)||ev(a)-ev(b));
   const S=[];let g=0;for(const f of fod){if(g>=need)break;S.push(f);g+=sv(f)}
   if(g<need||e._ro+S.length>4)continue;
   if(isCr&&cr(e).length-S.length>=AM())continue;
-  S.forEach(f=>{offer(e,f);e._ro++});G.eForce=c;return 1}
+  if(aiWait(e,c,S))return 0;S.forEach(f=>{offer(e,f);e._ro++});G.eForce=c;return 1}
  return 0}
 /* win-condition cards beat ordinary plays when affordable */
 {const _p=planScore;planScore=function(c){let r=_p.apply(this,arguments);try{const e=G.e,t=aiTr(e);if(t&&!G.boss&&e.hand.includes(c)&&AIDK[t].want(e).includes(c.id)){const room=D[c.id][2]!='C'||cr(e).length<AM();if(room)r=Object.assign({},r||{},{s:Math.max(r&&r.s||0,40)})}}catch(x){}return r}}
@@ -8995,6 +8999,62 @@ AIDK.hitr.fod=['mraid','cherd'];
 AIDK.hitr.want=e=>['chief','mpill',...(e.dawn?['burn']:[])];
 {const _p=planScore;planScore=function(c){if(c&&c.id=='burn'&&G&&G.e&&!G.e.dawn&&G.e.hand.includes(c))return null;return _p.apply(this,arguments)}}
 DK('The Cicones',{d:'mraid:3,mskirm:2,mpill:2,chief,drums,burn:2,javel,cbow:2,cherd:2'});
+
+/* ---- patch_jotnar ---- */
+D.avlch[6]='Deal 1 damage for each winter to each opposing army member, then the winter eases by 1.';
+LORE.avlch='Spell';try{LB.cards.avlch='When the long winter breaks, the mountains come down with it.'}catch(e){}
+{const f=FOE.avlch;f.t=D.avlch[6];
+ f.fx=(s,o)=>{const n=fW3(s),L=cr(o);if(n&&L.length){L.forEach(x=>{x.dmg+=n});log('The Avalanche buries the opposing army for '+n+' each.')}fE3(s,1)};
+ /* worth it when it kills, or wounds a wide army; each Hill Giant out loses +1/+1 when the winter eases */
+ f.ai=(s,o)=>{const n=fW3(s),L=cr(o);if(!n||!L.length)return null;let v=0,k=0;
+  for(const x of L){if(fHp(x)<=n){k++;v+=ev(x)*.8}else v+=n*.5}
+  v-=cr(s).filter(x=>x.id=='hgnt').length*.7;return k&&v>=2||v>=3?{s:3+v}:null}}
+DK('The Jotnar',{d:'ithrl:3,rimew:4,hgnt:3,fgnt:3,icesp,avlch:2,wtithe:2',hint:'The winter deepens every turn; the giants grow in it, and the jötnar can cash it in for mana. While a Rime-Witch lives your army is weakened'});
+/* how the AI pilots it (each rule fixes a mistake caught in the traces) */
+{const A=AIDK.rwall,wit=e=>cr(e).filter(x=>x.id=='rimew').length;
+ const canPlay=(e,no)=>e.hand.some(c=>c.id!=no&&cost(c)<=e.mana&&(D[c.id][2]!='C'||cr(e).length<AM())&&(()=>{const P=planScore(c);return P&&P.s>0})());
+ /* a body played this turn isn't offered back (paying 1 for a Thrall and offering it for 1 just throws the card away) */
+ A.nosick=1;
+ /* with nothing else to cast, a spare Rime-Witch pays for a Frost Giant (the witches' -1/-0 doesn't stack) */
+ Object.defineProperty(A,'fod',{get:()=>{try{if(wit(G.e)>1&&!canPlay(G.e))return['ithrl','rimew']}catch(x){}return['ithrl']}});
+ /* one witch is enough: after that the Hill Giant is the better 2 mana */
+ A.want=e=>wit(e)?['hgnt','fgnt']:['rimew','fgnt','hgnt'];
+ /* army full: trade a Thrall or a spare witch up for a giant instead of ending the turn with mana unspent */
+ A.always=e=>{if(cr(e).length<AM()||(e._fo||0)>=2)return 0;
+  const f=cr(e).filter(x=>!x.sick&&(x.id=='ithrl'||x.id=='rimew'&&wit(e)>1)).sort((a,b)=>ev(a)-ev(b))[0];if(!f)return 0;
+  const g=['fgnt','hgnt'].map(i=>e.hand.find(x=>x.id==i)).find(x=>x&&cost(x)<=e.mana+sv(f));if(!g)return 0;
+  e._fo=(e._fo||0)+1;offer(e,f);G.eForce=g;return 1};
+ /* Ice Spear: kill when it can; with nothing else to cast, wound their biggest (damage stays) instead of wasting the mana */
+ /* busy: the Tithe asks what it could buy, which asks the Spear again */
+ let busy=0;const sp=FOE.icesp,k0=sp.ai;sp.ai=(s,o)=>{const k=k0(s,o);if(k)return k;if(busy)return null;busy=1;let q;try{q=canPlay(s,'icesp')}finally{busy=0}if(q)return null;
+  const T=fTop(fTg(o));return T&&ev(T)>=4?{s:1.5,t:T}:null};
+ /* Winter's Tithe: not for a single mana while Hill Giants are out (each would lose +1/+1) */
+ const ti=FOE.wtithe,t0=ti.ai;ti.ai=(s,o,c)=>fW3(s)<2&&cr(s).some(x=>x.id=='hgnt')?null:t0(s,o,c)}
+
+/* ---- patch_aiafter ---- */
+/* spells that only help an attack */
+function aiPre(c){const d=D[c.id],t=String(d[6]||'');return 'SI'.includes(d[2])&&!AMU[c.id]&&(/until end of turn/i.test(t)||/\btaps?\b/i.test(t)&&!/untap|stays? tapped/i.test(t))}
+/* mana left once the card waiting for after combat is paid for */
+function aiFree(e){const r=e._rsv;return r&&!G.aft&&e.hand.includes(r.c)?Math.max(0,Math.min(e.mana,e.mana+r.g-cost(r.c))):e.mana}
+/* 1: attack with these bodies first and offer them after combat (nothing can block them, and the card they pay for gains nothing by coming early) */
+function aiWait(e,c,S){try{if(G.aft||G.tut||e!==G.e)return 0;if(e._rsv)return e.hand.includes(e._rsv.c)?1:0;
+ const d=D[c.id];if(d[2]!='C'||has(c,'h')||(d[5]||'').includes('h')||ETB[c.id]||FOE[c.id]&&(FOE[c.id].etb||FOE[c.id].aura||FOE[c.id].oaura||FOE[c.id].allyEnter))return 0;
+ const B=cr(G.p).filter(b=>!b.tap&&!has(b,'n'));
+ if(!S.every(f=>canAtk(f)&&pwr(f)>0&&!B.some(b=>canBlock(b,f))))return 0;
+ e._rsv={c,g:S.reduce((n,f)=>n+sv(f),0)};return 1}catch(x){return 0}}
+async function aiAfter(){const g=G,e=G.e,p=G.p;
+ if(!e||G.tut||(typeof hsOn=='function'&&hsOn()))return endE();
+ await Promise.resolve();if(g!=G||['victory','lost','kleos'].includes(G.phase))return;
+ G.phase='enemy';G.qp=0;G.qk=0;G.qrs=0;G.eForce=0;G.aft=1;
+ const PT=e.bf.some(x=>isId(x,'fate'))?5000:3000;
+ const pause=async()=>{render();let r=PT;while(r>0){await wait(100);if(g!=G)return false;if(G.phase!='enemy')return false;if(G.qp)continue;if(G.qrs){G.qrs=0;r=PT;continue}r-=100}return g==G&&G.phase=='enemy'};
+ try{const h=e.hand.length,b=cr(e).length;
+  /* Hel's Legion offers through its own routine: run it again if that lands a card now */
+  if(!G.boss&&aiTr(e)=='naglf'&&e.hand.some(x=>x.id!='draug'&&D[x.id][2]=='C'&&cost(x)<=e.mana+1)&&cr(e).some(x=>x.id=='draug'))nagAI(e);
+  if(!await aiPlays(e,p,g,pause))return;
+  if(e.hand.length!=h||cr(e).length!=b){try{if(thEnemyWear(e,0))render()}catch(x){}if(!await aiStances(e,p,pause))return}
+ }catch(x){console.error('aiAfter',x)}finally{g.aft=0;e._rsv=0}
+ return endE()}
 
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */
 const HALLDIR='art/game/hall/';

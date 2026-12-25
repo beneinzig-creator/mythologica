@@ -4,18 +4,20 @@ let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
 ctx.globalThis=ctx;vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+/* the opponent's whole turn: a body nothing can block attacks first and is offered after combat (patch_aiafter) */
+const full=async()=>{await R('enemyTurn()');if(R('G.phase')=='blockP'){R('resolve()');for(let k=0;k<80&&R('G.phase')!='main';k++)await new Promise(r=>setImmediate(r))}};
 (async()=>{
 const poly=()=>R(`setChar('ody');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=0;G.boss=0;G.fi=0;G.rt=[2,0,1,3,4,5];fight();G.p.life=20;G.p.bf=[];G.p.hand=[];G.e.bf=[mk('mouth')];G.e.hand=[];G.e.deck=[mk('sheep'),mk('sheep'),mk('sheep'),mk('sheep'),mk('sheep')]`);
 poly();ok('fight is Polyphemus',R('G.e.nm').includes('Polyphemus')&&R("G.e.bf.some(x=>isId(x,'mouth'))"));
 // turn 2: a Brute from last turn, a Club and a Sheep in hand, 2 mana: Club, equip, attack
 R(`(()=>{const b=mk('brute');enter(G.e,b);b.sick=0;G.e.hand=[mk('club'),mk('sheep')]})()`);
-await R('enemyTurn()');
+await full();
 const br=R("JSON.stringify((()=>{const b=G.e.bf.find(x=>isId(x,'brute'));return{club:amOf(b).length,pw:pwr(b),bz:kw(b,'b'),att:b.att||0}})())");
 console.log('   brute after turn 2:',br,'| hand:',R("G.e.hand.map(c=>c.id).join()"));
 const B=JSON.parse(br);ok('turn 2: the Club is played and equipped to the Brute',B.club==1);ok('the Brute is a 5-power Bulldozer',B.pw>=5&&B.bz);ok('the Brute attacks',B.att==1);
 // turn 4: Elder in play, Polyphemus in hand, 2 mana: offer the Elder (3) and bring out Polyphemus
 poly();R(`(()=>{const e=mk('elder');enter(G.e,e);e.sick=0;const s=mk('sheep');enter(G.e,s);s.sick=0;G.e.hand=[mk('poly')]})()`);
-await R('enemyTurn()');
+await full();
 ok('turn 4: Polyphemus comes out ('+R("cr(G.e).map(x=>x.id).join()")+')',R("G.e.bf.some(x=>isId(x,'poly'))"));
 
 // patch_ailow: a Brute beaten down to 2/1 is offered when its mana buys a play
@@ -36,10 +38,10 @@ poly();R(`(()=>{const w=mk('warden');enter(G.e,w);w.dmg=w.d-1})()`);ok('a Warden
 R(`FOE.warden.aura=x=>[0,1];enter(G.e,mk('shade1'))`);ok('an army member whose aura buffs another is kept',R(`aiKeep(G.e.bf.find(x=>isId(x,'warden')))`)==1);
 // offering order for Polyphemus: Cheese first, then Sheep, Scouts, then the Elder
 poly();R(`(()=>{for(const id of ['elder','cscout','sheep']){const u=mk(id);enter(G.e,u);u.sick=0}G.e.hand=[mk('poly'),mk('cheese')]})()`);
-await R('enemyTurn()');const left=R("cr(G.e).map(x=>x.id).join()");
+await full();const left=R("cr(G.e).map(x=>x.id).join()");
 ok('Cheese eaten, one Sheep offered, Polyphemus out; Elder and Scout stay ('+left+')',R("G.e.bf.some(x=>isId(x,'poly'))")&&left.includes('elder')&&left.includes('cscout')&&R("G.e.gy.some(x=>isId(x,'sheep'))"));
 poly();R(`(()=>{for(const id of ['elder','cscout','sheep']){const u=mk(id);enter(G.e,u);u.sick=0}G.e.hand=[mk('poly')]})()`);
-await R('enemyTurn()');const l2=R("cr(G.e).map(x=>x.id).join()");
+await full();const l2=R("cr(G.e).map(x=>x.id).join()");
 ok('no Cheese: Sheep then Scout go, the Elder stays ('+l2+')',R("G.e.bf.some(x=>isId(x,'poly'))")&&l2.includes('elder'));
 // a Sly Imp at 1 health holding your card is kept (patch_lokiimp)
 poly();R(`(()=>{const i=mk('imp');enter(G.e,i);i.dmg=i.d-1;G.imh=G.imh||[];G.imh.push({iu:i.u,c:mk('spear'),own:'p'})})()`);
