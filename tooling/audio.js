@@ -17,7 +17,7 @@ const AUD=(()=>{
  // a failed download is tried again (after 2, 4, 8 ... up to 30 s) instead of staying silent until the page is reloaded
  const miss={};
  function load(name){if(buf[name]&&buf[name]!=='fail'||!ok())return;const c=ctx();if(!c)return;if(miss[name]&&Date.now()<miss[name].at)return;buf[name]='loading';
-  fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{buf[name]=b;delete miss[name];off[name]=onset(b);if(name.startsWith('music/')){tl[name]=tail(b);setTimeout(()=>{try{tick()}catch(e){}},0)}}).catch(()=>{const n=(miss[name]?miss[name].n:0)+1;miss[name]={n,at:Date.now()+Math.min(30000,1000*2**n)};buf[name]='fail'})}
+  (typeof window.__sndBytes=='function'&&window.__sndBytes(name)||fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).then(a=>c.decodeAudioData(a)).then(b=>{buf[name]=b;delete miss[name];off[name]=onset(b);if(name.startsWith('music/')){tl[name]=tail(b);setTimeout(()=>{try{tick()}catch(e){}},0)}}).catch(()=>{const n=(miss[name]?miss[name].n:0)+1;miss[name]={n,at:Date.now()+Math.min(30000,1000*2**n)};buf[name]='fail'})}
  function onset(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
   const th=pk*.08;for(let i=0;i<d.length;i++)if(Math.abs(d[i])>th)return Math.max(0,i/b.sampleRate-.008);return 0}
  function tail(b){const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}
