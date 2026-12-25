@@ -15,7 +15,7 @@ _CI_JS=r"""
 /* ---- patch_cicones ---- */
 const CICRUN=new Set(['mraid','mskirm','mpill','chief','cbow']);
 for(const i of CICRUN)D[i][5]=D[i][5].replace('m','');
-D.cherd=['Herdsman of Ismarus',1,'C',1,1,'','When you offer it, you gain 1 extra mana.','🐑','R',2];
+D.cherd=['Herdsman of Ismarus',1,'C',1,1,'','','🐑','R',2];
 Object.assign(LORE,{cherd:'Cicone herdsman'});Object.assign(RAR,{cherd:'C'});
 try{LB.cards.cherd="The Greeks slaughtered the flocks of Ismarus on the beach. The herdsmen drove what was left up into the hills, to the neighbours."}catch(e){}
 const _ciT={
