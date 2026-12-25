@@ -22,3 +22,12 @@ Not tested: winter cap 4.
 
 Normal runs, all opponents and heroes (~1,120 fights each), before -> after playing post-combat:
 regular 59 -> 60, elites 77 -> 60 (~134 each), bosses 71 -> 62 (224 each); elites + bosses 73 -> 61 (clear of noise).
+
+## Avalanche hits the whole opposing army (after-combat AI, winter cap 3, ~490 fights each)
+| Avalanches | Player wins | Act I | Act II | Ody | Odin | Wukong | Casts per fight |
+|---|---|---|---|---|---|---|---|
+| 0 | 68% | 75 | 61 | 66 | 60 | 79 | - |
+| **1 (in the code)** | 67% | 74 | 60 | 65 | 61 | 74 | 0.22 |
+| 2 | 65% | 73 | 58 | 60 | 55 | 81 | 0.40 |
+
+In fights where it was cast the player won 49% (partly because it comes out in longer fights).
