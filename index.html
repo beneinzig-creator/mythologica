@@ -9446,6 +9446,7 @@ window.HallTable=function(root,o){
  // ---- the plainest scene: a small pile that is dealt out in one row ----
  function rowScene(list){let L=[];const n=list.length,slot=i=>{const k=Math.min(1,across(mid())*.93/(n*.315*A+(n-1)*.075*A)),w=.315*A*k,gp=.075*A*k;return {x:-(n-1)/2*(w+gp)+i*(w+gp),d:mid()+Math.sin(i*3.1)*.012,h:0,a:Math.sin(i*7.3+2)*.035,f:1,w}},pile=i=>({x:0,d:mid(),h:(n-1-i)*.006,a:(i-1.5)*.03,f:0});
   return {begin(){L=list.map((h,i)=>add(h,{...pile(i),w:slot(i).w,z:n-i}))},arrive(){L.forEach((c,i)=>{mv(c,slot(i),.12+i*.17,.62,.20,()=>{c.z=i;c.hot=1})})},layout(){L.forEach((c,i)=>{if(c.hot)Object.assign(c,slot(i))})},leave(){L.forEach((c,i)=>{c.hot=0;mv(c,pile(i),0,.38,.2)})}}}
+ const loading=()=>{try{if(typeof AL!='undefined'&&AL&&AL.on)return true}catch(e){}const l=document.getElementById('ldov');return !!l&&l.classList.contains('on')};
  const api={get on(){return on},get full(){return full},get busy(){return dir!=0},get u(){return u},preload:h=>{fetchSet(h).catch(()=>0)},
   get still(){return still},get hero(){return hero},get scene(){return scene},A,add,face,drop,mv,mid,across,pic,rowScene,now,
   // a draught over the table; and how far to each side the wood is free between the two things, at a height in the painting
@@ -9458,6 +9459,7 @@ window.HallTable=function(root,o){
   close(){if(!on||dir<0)return;if(still){this.end();return}dir=-1;T0=now();box.classList.remove('up');hov=null;unside();if(scene&&scene.leave)scene.leave()},
   end(){unside();if(scene&&scene.free)scene.free();on=false;dir=0;u=0;full=false;hov=null;scene=null;root.classList.remove('tb','tbf');cv.style.display='none';box.style.display='none';crd.innerHTML='';cards=[]},
   render(){if(!on||!g)return;const t=performance.now()/1000,dt=last?Math.min(.05,t-last):.016;last=t;
+   if(dir>0&&u==0&&loading())T0=t;   // the turn waits behind the act's loading screen, so that nobody misses it
    if(dir>0){u=cl((t-T0)/2.75);if(u>=1){dir=0;T0=t;box.classList.add('up');if(scene&&scene.arrive)scene.arrive()}}else if(dir<0){u=1-cl((t-T0-.30)/2.1);if(u<=0){this.end();return}}
    full=u>.12;root.classList.toggle('tbf',full);cv.style.opacity=full?1:ss(u/.07).toFixed(3);
    cam=camAt(u);
