@@ -32,7 +32,7 @@ html:not(.ph) #tutc .tutx{font-size:15px}
 #tutc .tutdo b{color:#ffd98a!important}
 @keyframes tutnudge{0%,100%{transform:none}20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
 #tutc.nudge{animation:tutnudge .38s ease-out}
-#tutno{position:fixed;z-index:540;pointer-events:none;translate:-50% -100%;opacity:0;padding:4px 18px;font:600 22px/1.3 var(--fb);color:#1d150b;border:9px solid #5e4520;
+#tutno{position:fixed;white-space:nowrap;z-index:540;pointer-events:none;translate:-50% -100%;opacity:0;padding:4px 18px;font:600 22px/1.3 var(--fb);color:#1d150b;border:9px solid #5e4520;
  border-image:url(art/game/frames/c.jpg) 58 round;border-radius:6px;background:#b9a273;box-shadow:0 8px 22px #000c}
 @keyframes tutno{0%{opacity:0;transform:translateY(8px)}12%,70%{opacity:1;transform:none}100%{opacity:0}}
 #tutno.on{animation:tutno 1.3s ease-out forwards}
