@@ -3,9 +3,6 @@
 # A Name Thoth can speak now shows a lapis coin with the open-mouth hieroglyph and a gold 2
 # (art/game/icons/thoth/speak_2.png, made by art/make_speak_coin.swift), in the Offer coin's place on the art (bottom right, drawn larger than the Offer coin so it reads; Ben asked for bigger),
 # instead of the "◆+2" box in the top corner. Clicking it still speaks the Name (data-z "spk:<u>").
-_o="Speak the copied Name: click its <b>◆+2</b>."
-assert out.count(_o)==1,out.count(_o)
-out=out.replace(_o,"Speak the copied Name: click the <b>blue mouth coin</b> on it for +2 mana.")
 # Ben, Dec 2026: "add a button in the bottom right that says speak the name when there's a possibility to speak the name.
 # And then if someone clicks that, then make any names that are there light up blue. And then if they get clicked, then
 # they get spoken" (for players who skipped the tutorial). The button sits above Attack in the main-phase buttons.

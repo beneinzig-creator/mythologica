@@ -27,15 +27,16 @@ const ids=JSON.parse(R('JSON.stringify(TUT.map(L=>L.id))'));
  ok(`following the guide wins every lesson${lost.length?' LOST: '+lost.join():''}`,!lost.length);
  ok(`no step is skipped${skipped.length?': '+[...new Set(skipped)].join():''}`,!skipped.length);
  ok(`the guide always names a move${open.length?', but not at: '+[...new Set(open)].join('; '):''}`,!open.length);
- // ody1, the first fight, really is one
- R("tutStart(0)");const ev=[];let hits={};for(let g=0;g<3000&&R('G.phase')!='tutend';g++){if(R('G.phase')=='blockP')hits[R('G.turn')]=JSON.parse(R("JSON.stringify(G.cmb.atk.map(u=>{const T=G.p.bf.find(x=>x.u==G.cmb.tg[u]);return T?T.id+(T.tap?':tapped':''):'you'}))"));if(R('G.phase')!='enemy')R('tutGo()');await tick()}
- ok('ody1: the enemy attacks on turns 1, 2 and 3, tapped army members included',JSON.stringify(hits)=='{"1":["corsair:tapped","you"],"2":["thess:tapped"],"3":["you","you"]}');
- ok('ody1: you lose three army members and 3 life, and win on turn 5',R("['corsair','thess','spear'].every(inGy)")&&R('G.p.life')==17&&R('G.turn')==5&&R('G.tut.won')==1);
- ok('ody1: only cards that already existed',R("!TUT[0].edeck.some(id=>['tdum','tblk','tbrute','tspear','tgiant'].includes(id))"));
+ // ody3, the long fight, really is one
+ const L3=R("TUT.findIndex(L=>L.id=='ody3')");R(`tutStart(${L3})`);const ev=[];let hits={};for(let g=0;g<3000&&R('G.phase')!='tutend';g++){if(R('G.phase')=='blockP')hits[R('G.turn')]=JSON.parse(R("JSON.stringify(G.cmb.atk.map(u=>{const T=G.p.bf.find(x=>x.u==G.cmb.tg[u]);return T?T.id+(T.tap?':tapped':''):'you'}))"));if(R('G.phase')!='enemy')R('tutGo()');await tick()}
+ ok('ody3: the enemy attacks on turns 1, 2 and 3, tapped army members included',JSON.stringify(hits)=='{"1":["corsair:tapped","you"],"2":["thess:tapped"],"3":["you","you"]}');
+ ok('ody3: you lose two army members and no life, and win on turn 5',R("['corsair','thess'].every(inGy)")&&R('G.p.life')==20&&R('G.turn')==5&&R('G.tut.won')==1);
+ ok('only cards that already existed',R("!TUT.flatMap(L=>L.edeck).some(id=>['tdum','tblk','tbrute','tspear','tgiant'].includes(id))"));
  R('tutStart(0)');ok('no undo in a lesson',!R('uOK()'));ok('the turn never ends by itself in a lesson',R('(()=>{G.p.hand=[];return !idle()})()'));
  // never trap: if the asked-for card is gone, the guide moves on instead of locking the game
  R("tutStart(0);bt('tutnext');bt('tutnext');bt('tutnext');G.p.hand=G.p.hand.filter(c=>c.id!='spear');render()");ok('a step that can\'t be done is passed over',R('tutStep().id')=='corsair');
  R("tutStart(0);G.p.deck=[];render()");ok('an empty lesson deck refills',R('G.p.deck.length')>0);
+ ok('every lesson\'s enemy plays and attacks from its first turn',R("TUT.every(L=>L.foe[1].play.length&&L.foe[1].atk.length)"));
  // runs are untouched
  R("G={...G,tut:null}");ok('outside lessons nothing is locked',R('tutWant()')===null&&R('tutFoe()')===null);
  console.log(f?'FAILS '+f:'ALL OK');process.exit(0)})();

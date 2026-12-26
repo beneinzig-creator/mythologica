@@ -70,7 +70,7 @@ function tutGo(){const w=tutWant();if(!w||!w.length)return false;const a=w[0];if
 const tutFoe=()=>{const L=G&&G.tut&&TUT[G.tut.i];return L&&L.foe?L.foe[G.turn]||{}:null};
 {const _p=aiPlays;aiPlays=async function(e,p,g,pause){const F=tutFoe();if(!F)return _p.apply(this,arguments);
  for(const id of F.play||[]){let c=e.hand.find(x=>x.id==id);if(!c){c=e.deck.find(x=>x.id==id)||mk(id);e.deck=e.deck.filter(x=>x!==c);e.hand.push(c)}
-  e.mana-=cost(c);e.hand=e.hand.filter(x=>x!==c);log(e.nm+' plays '+D[c.id][0]+'.');if(D[c.id][2]!='C'&&!await reveal(c))return;
+  e.mana=Math.max(0,e.mana-cost(c));e.hand=e.hand.filter(x=>x!==c);log(e.nm+' plays '+D[c.id][0]+'.');if(D[c.id][2]!='C'&&!await reveal(c))return;
   enter(e,c);if(ETB[c.id])ETB[c.id](e,p);sweep();if(chk())return render();if(!await pause())return}
  return 1}}
 {const _s=aiStances;aiStances=async function(){return tutFoe()?1:_s.apply(this,arguments)}}
@@ -116,5 +116,5 @@ try{let tm=0;addEventListener('pointerover',e=>{clearTimeout(tm);if(!tutOn()||e.
  tm=setTimeout(()=>{if(G===g&&tutOn()&&G.tut.s==at){G.tut.s++;coachPost()}},2600)},true)}catch(e){}
 
 /* a scripted lesson keeps its painted training ground whatever its enemy is called */
-try{SCN['Cicone Raiders']=SCN['Training Camp']}catch(e){}
+try{TUT.forEach(L=>{if(!SCN[L.ename])SCN[L.ename]=SCN['Training Camp']})}catch(e){}
 try{const st=document.createElement('style');st.id='ptg';st.textContent=TUTGCSS;document.body.appendChild(st)}catch(e){}

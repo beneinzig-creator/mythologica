@@ -7,7 +7,7 @@ const store={};const ctx=vm.createContext({console,setTimeout:()=>{},requestAnim
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{
- ok('every hero has at least 3 lessons',['ody','odin','wukong','thoth'].every(h=>R(`tutOf('${h}').length`)>=3));
+ ok('every hero has 3 lessons, the last one the longest',['ody','odin','wukong','thoth'].every(h=>R(`tutOf('${h}').length==3&&(L=>L[2].steps.length>=Math.max(L[0].steps.length,L[1].steps.length))(TUT.filter(l=>l.h=='${h}'))`)));
  ok('lesson ids are unique',R("new Set(TUT.map(L=>L.id)).size==TUT.length"));
  ok('every lesson card exists',R("TUT.every(L=>[...L.deck,...L.edeck].every(id=>D[id]))"));
  ok('every step names its action',R("TUT.every(L=>L.steps.every(s=>s.k||s.done))"));
