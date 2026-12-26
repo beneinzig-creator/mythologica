@@ -10950,6 +10950,40 @@ function fxTidy(c,L){const S=new Set();if(c.dis&&!L.some(y=>/^<b>Disintegrate</.
  addEventListener('pointerdown',hide,true);addEventListener('scroll',hide,true);document.documentElement.addEventListener('pointerleave',hide);
  new MutationObserver(()=>{if(cur&&!document.contains(cur))hide()}).observe(document.body,{childList:true,subtree:true});
  }catch(e){}})();
+/* the scroll unrolls when a hover opens and rolls up when it closes (Ben, Dec 26). The bottom roller travels with the edge
+   of the paper. Closing is played by a copy, so the next hover never waits for the last one. */
+const HSV={open:220,close:110};
+(function(){try{if(typeof document.body.animate!='function'||typeof MutationObserver=='undefined')return;
+ const off=()=>document.documentElement.classList.contains('rmo')||(typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+ const run=(el,p0,p1,ms,ease)=>{const H=el.offsetHeight,rod=parseFloat(getComputedStyle(el).borderBottomWidth)||0;if(!H)return null;el.classList.add('hsm');
+  const cut=p=>Math.max(0,(H-2*rod)*(1-p)),clip=p=>'inset(-12px -12px '+cut(p)+'px -12px)',tr=p=>'translateY('+-cut(p)+'px) scaleY('+(1+.4*(1-p))+')',o={duration:ms,easing:ease,fill:'both'};
+  const a=el.animate([{clipPath:clip(p0)},{clipPath:clip(p1)}],o),b=el.animate([{transform:tr(p0)},{transform:tr(p1)}],{...o,pseudoElement:'::after'});
+  a.at=()=>{const q=a.effect.getComputedTiming().progress;return p0+(p1-p0)*(q==null?1:q)};a.end=()=>{a.cancel();b.cancel();el.classList.remove('hsm')};return a};
+ const open=(el,p0)=>{if(el.hsa)el.hsa.end();el.hsa=null;if(off())return;const a=el.hsa=run(el,p0||0,1,HSV.open*(1-(p0||0)*.6),'cubic-bezier(.3,.55,.25,1)');if(a)a.onfinish=()=>{a.end();if(el.hsa===a)el.hsa=null}};
+ const close=(el,ghost,par)=>{const p=el.hsa?el.hsa.at():1;if(el.hsa){el.hsa.end();el.hsa=null}if(off()||p<.08||!par||!par.isConnected)return;
+  ghost.classList.remove('hsm');ghost.classList.add('hsg');ghost.setAttribute('aria-hidden','true');ghost.style.setProperty('display','block','important');par.appendChild(ghost);
+  const ms=HSV.close*Math.max(.4,p),a=run(ghost,p,0,ms,'cubic-bezier(.4,0,.8,.6)'),bye=()=>ghost.remove();if(!a)return bye();el.hsl={g:ghost,at:a.at,h:ghost.offsetHeight,css:ghost.style.cssText};
+  ghost.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:ms,fill:'both'});a.onfinish=bye;setTimeout(bye,ms*4+400)};
+ /* the boxes that float over the page */
+ const watch=(id,cls)=>{const el=document.getElementById(id);if(!el)return setTimeout(()=>watch(id,cls),300);let was=false,snap=null,html='';
+  new MutationObserver(()=>{const now=el.classList.contains(cls);if(now==!!was&&!(now&&el.innerHTML!==html))return;
+   let p0=0;const same=a=>['left','top'].every(k=>Math.abs(parseFloat(new RegExp('(?:^|[; ])'+k+': *(-?[0-9.]+)').exec(a)?.[1])-parseFloat(el.style[k]))<30);
+   if(was&&snap){const a=was.css;
+    /* new words in the same place: the scroll stays open and only changes its length */
+    if(now&&same(a))p0=Math.min(1,(el.hsa?el.hsa.at():1)*was.h/(el.offsetHeight||1));
+    else{snap.style.cssText=a;close(el,snap,document.body)}snap=null}
+   /* reopening where the last one is still rolling up: carry on from there */
+   else if(now&&el.hsl&&el.hsl.g.isConnected&&same(el.hsl.css)){p0=Math.min(1,el.hsl.at()*el.hsl.h/(el.offsetHeight||1));el.hsl.g.remove()}
+   was=now?{css:el.style.cssText,h:el.offsetHeight}:false;if(now){html=el.innerHTML;snap=el.cloneNode(true);if(p0>=.98){if(el.hsa){el.hsa.end();el.hsa=null}}else open(el,p0)}
+  }).observe(el,{attributes:true,attributeFilter:['class'],childList:true});
+  new MutationObserver(()=>{if(was&&el.classList.contains(cls))was.css=el.style.cssText}).observe(el,{attributes:true,attributeFilter:['style']})};
+ watch('kdock','vis');watch('stip','on');watch('kotip','on');
+ /* the boxes that belong to a pile or a map stop, which CSS shows on hover */
+ let cur=null;const tip=h=>h.querySelector('.tipx:not(.hsg),.tip:not(.hsg)');
+ addEventListener('pointerover',e=>{const h=e.target&&e.target.closest&&e.target.closest('.pile,.wn');if(h===cur)return;
+  if(cur){const t=tip(cur);if(t&&cur.isConnected)close(t,t.cloneNode(true),cur)}
+  cur=h;if(h){const t=tip(h);if(t&&getComputedStyle(t).display!='none')open(t)}},true);
+ }catch(e){}})();
 try{if(typeof Image!='undefined'){const im=new Image();im.src='art/game/map3d/ui/tip.webp'}}catch(e){}
 try{const st=document.createElement('style');st.id='phsc';const B='html body ',Q=['#kdock','#kotip','#stip','#tip','.tip','.wn .tipx','#insp .iinfo','#loupe .lx'],all=(p,s)=>Q.map(q=>p+q+(s||'')).join(',');st.textContent=`
 ${all('html:root:root:root body ')}{box-sizing:border-box;color:#241307!important;text-shadow:none!important;background:none!important;box-shadow:none!important;border-radius:0!important;border-style:solid!important;border-color:transparent!important;border-width:19px 34px!important;border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186 fill/19px 34px stretch!important;padding:7px 9px 8px!important;filter:brightness(.95) drop-shadow(0 6px 6px #000c)}
@@ -10962,9 +10996,12 @@ html body #insp .iinfo{width:min(340px,32vw)}html.ph body #insp .iinfo{width:min
 #stip.on{display:block}
 html body .pile.empty:hover,html body .wn:hover{opacity:1!important}
 html body .wn .tipx{width:250px}
-#kdock.vis,#stip.on,#kotip.on{animation:hsunroll .16s ease-out}
-@keyframes hsunroll{from{clip-path:inset(0 0 78% 0)}to{clip-path:inset(0 0 0 0)}}
-html.rmo #kdock.vis,html.rmo #stip.on,html.rmo #kotip.on{animation:none}
+/* opening and closing: ::after is the bottom roller on its own, riding on the edge of the paper */
+${all('html body ')}{--hsh:19px;--hsw:34px}${all('html.ph body ')}{--hsh:12px;--hsw:20px}
+${all('html:root:root:root:root body ','.hsm')}{overflow:visible!important;animation:none!important}
+.hsm::after{content:'';position:absolute;box-sizing:border-box;top:calc(-1*var(--hsh));bottom:calc(-1*var(--hsh));left:calc(-1*var(--hsw));right:calc(-1*var(--hsw));border-style:solid;border-color:transparent;border-width:var(--hsh) var(--hsw);border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186/var(--hsh) var(--hsw) stretch;clip-path:inset(calc(100% - var(--hsh)) 0 0 0);transform-origin:50% 100%;pointer-events:none}
+.hsg{pointer-events:none!important}
+html:root:root:root body .wn .tipx{animation:none!important}
 html:root:root:root body #kdock b.fxo,html:root:root:root body #insp b.fxo,html:root:root:root body #loupe b.fxo{color:#3d1f00;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
 html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:root:root:root body #loupe b.fxf{color:#7a0d05;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
 /* the game's font has no bold cut, so the bold lines are drawn with a thicker stroke */
