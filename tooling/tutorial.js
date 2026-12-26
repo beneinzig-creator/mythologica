@@ -329,7 +329,7 @@ const TUT=[
  S.end('An army member can wear one Name. If it dies, the Name is lost.',[],0,{em:'A Nile Crocodile arrives to block.'}),
  S.play('iink','<b>Glyphs</b> are written onto an army member and stay there, up to 3 on each. Ink of Seshat writes two: +1/+1 and Ruthless.','p:tmedj'),
  S.play('gfeather','An <b>amulet</b> is an item an army member wears. If the wearer dies, it goes back to your items. This one gives +1/+1.','p:tmedj'),
- S.atk(['yibis','tmedj'],'A name, two glyphs and an amulet: your guard is a flying 4/3 now. The Crocodile can\'t reach it.',{rm:'No block: 1 and 4. That is all they had left.'})]},
+ S.atk(['yibis','tmedj'],'A name, two glyphs and an amulet: your guard flies and deals 4 now. The Crocodile can\'t reach it.',{rm:'No block: 1 and 4. That is all they had left.'})]},
 {id:'th3',h:'thoth',t:'Sundered, Scribes, Names',sub:'The long fight: all three of Thoth\'s archetypes.',ename:'Servants of the Tomb',eic:'🏺',elife:17,ebg:['#1a1206','#5a4a2a'],
  deck:['yibis','tmedj','iink','tscr','dpart','ycopy','ywatch','ycopy','iwas','dpart','tmedj','tscr','tmedj'],edeck:['grob','croc','grob','croc','tdig'],
  foe:{1:{play:['grob'],atk:['grob']},2:{play:['croc'],atk:[]},3:{play:['grob'],atk:['grob']},4:{play:['croc','grob'],atk:['grob']},5:{blk:{ywatch:'@ka'}}},
@@ -341,7 +341,7 @@ const TUT=[
  S.play('iink','<b>Scribes</b>: two glyphs at once, +1/+1 and Ruthless.','p:tmedj'),
  S.play('tscr','The Temple Scribe writes a third: <b>Ward</b>. Three glyphs is the most one army member can hold.','p:tmedj'),
  S.atk(['yibis','tmedj'],'The road is open.',{rm:'No blockers. 4 damage.'}),
- S.end('The Medjay is 3/2 with Ward and Ruthless now.',[],0,{em:'A Nile Crocodile arrives to block.'}),
+ S.end('The Medjay hits for 3 now, and Ward protects it.',[],0,{em:'A Nile Crocodile arrives to block.'}),
  S.play('dpart','<b>Sundered</b>: split the Crocodile. Its Spirit dies at once, and the Body that is left can\'t attack. You draw a card too.','e:croc'),
  S.play('ycopy','<b>Names</b>: copy the Ibis\'s Name now, while the Ibis is still alive.','p:yibis'),
  S.atk(['tmedj'],'Hit them again. Keep the Ibis home to block.',{rm:'They don\'t block. 3 damage.'}),
@@ -354,7 +354,7 @@ const TUT=[
  S.end('Keep the Temple Scribe back to block.',[['tscr','grob']],0,{em:'Another Crocodile arrives, and one more Grave Robber charges in.',bm:'Block with the <b>Temple Scribe</b>. Its glyph is already written, so it can be lost.'}),
  S.play('dpart','<b>Sundered</b> again. The second Crocodile comes apart.','e:croc'),
  S.play('iwas','And the <b>Scribes</b> finish it. The Was-Sceptre gives +1/+0, and +1/+0 more for each glyph: <b>+4/+0</b>.','p:tmedj'),
- S.atk(['tmedj','ywatch'],'A flying 7/2 with Ward. Glyphs, a borrowed Name and an amulet, all on one guard.',{rm:'A Body blocks the Watcher. Nobody can reach the Medjay.'})]}
+ S.atk(['tmedj','ywatch'],'A flying guard that deals 7: glyphs, a borrowed Name and an amulet, all on one army member.',{rm:'A Body blocks the Watcher. Nobody can reach the Medjay.'})]}
 ];
 const JOURNEY=[
  {t:'A run',m:'A run is a journey through your hero\'s home realm (<b>Act I</b>), then another hero\'s realm (<b>Act II</b>), then the War in Heaven (<b>Act III</b>). Win all three acts to win the run. If your life reaches 0, the run ends.'},
@@ -404,12 +404,12 @@ function renderTutMenu(){try{const R=document.documentElement.style;R.setPropert
  const done=tutDone(),tips=lsGet(TIPK,'1')=='1',h=TUTH.includes(G.th)?G.th:'ody',Ls=tutOf(h);
  const card=(n,i,L)=>`<button class="tutl${done.includes(L.id)?' dn':''}" data-b="tut:${i}"><span class="tutn">${n}</span><span class="tutt">${L.t}</span><span class="tuts">${L.sub}</span>${done.includes(L.id)?'<span class="tutok">✓</span>':''}</button>`;
  const tab=k=>{const C=CHARS[k],all=tutOf(k).every(([L])=>done.includes(L.id));return`<button class="b gh tuttab${k==h?' on':''}" data-b="tuth:${k}">${C.ic} ${C.n.split(',')[0]}${all?' ✓':''}</button>`};
- document.getElementById('app').innerHTML=`<div class="dft tutm"><div class="ovt" style="font-size:34px">How to play</div><div class="dsub" style="font-size:15px;max-width:600px;text-align:center">Short lessons for each hero. Each fight uses a ready-made deck against a ready-made enemy, and a guide walks you through it. New to the game? Start with Odysseus: his first lesson covers the basic rules.</div>
+ document.getElementById('app').innerHTML=`<div class="dft tutm"><div class="ovt" style="font-size:34px">How to play</div><div class="dsub" style="font-size:15px;max-width:600px;text-align:center">Three lessons for each hero: two short ones, then a long fight that shows everything they can do. A guide walks you through each one. New to the game? Start with Odysseus: his first lesson covers the basic rules.</div>
  <div class="tuttabs">${TUTH.filter(k=>CHARS[k]).map(tab).join('')}</div>
  <div class="tutls">${Ls.map(([L,i],n)=>card(n+1,i,L)).join('')}<button class="tutl${done.includes('journey')?' dn':''}" data-b="tutj"><span class="tutn">${Ls.length+1}</span><span class="tutt">The journey</span><span class="tuts">How a run works: the map, drafting, upgrades and bosses.</span>${done.includes('journey')?'<span class="tutok">✓</span>':''}</button></div>
  <div class="hbt" style="margin-top:6px"><button class="b gh" data-b="tiptog">Tips during runs: ${tips?'on':'off'}</button><button class="b gh" data-b="tutback">Back</button></div></div>`}
 function renderTutEnd(){const L=TUT[G.tut.i],won=G.tut.won,Ls=tutOf(L.h||'ody').map(x=>x[1]),k=Ls.indexOf(G.tut.i),nx=k>=0&&k+1<Ls.length?Ls[k+1]:TUT.length;
- document.getElementById('app').innerHTML=`<div class="dft tutm"><div class="ovt" style="font-size:34px">${won?'Lesson complete':'Defeated'}</div><div class="dsub" style="font-size:16px;max-width:520px;text-align:center">${won?'<b>'+L.t+'</b> mastered.':'The enemy won this time. Try again: the deck and enemy are the same every time.'}</div>
+ document.getElementById('app').innerHTML=`<div class="dft tutm"><div class="ovt" style="font-size:34px">${won?'Lesson complete':'Defeated'}</div><div class="dsub" style="font-size:16px;max-width:520px;text-align:center">${won?'You finished <b>'+L.t+'</b>.':'The enemy won this time. Try again: the deck and enemy are the same every time.'}</div>
  <div class="hbt" style="margin-top:12px">${won&&nx<TUT.length?`<button class="b" data-b="tut:${nx}">Next lesson: ${TUT[nx].t}</button>`:''}${won&&nx>=TUT.length?'<button class="b" data-b="tutj">Next: The journey</button>':''}<button class="b gh" data-b="tut:${G.tut.i}">${won?'Replay':'Try again'}</button><button class="b gh" data-b="tutmenu">Lessons</button></div></div>`}
 function renderTutJourney(){const j=G.tj||0,S=JOURNEY[j],last=j>=JOURNEY.length-1,h=TUTH.includes(G.th)?G.th:'ody',C=CHARS[h];
  document.getElementById('app').innerHTML=`<div class="dft tutm"><div class="dsub" style="letter-spacing:.2em;text-transform:uppercase;opacity:.6">The journey · ${j+1} / ${JOURNEY.length}</div><div class="ovt" style="font-size:32px">${S.t}</div><div class="tutj">${typeof S.m=='function'?S.m(C):S.m}</div>
