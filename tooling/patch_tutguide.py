@@ -6,6 +6,11 @@ _o="const idle=()=>{const p=G.p;return!"
 assert out.count(_o)==1;out=out.replace(_o,"const idle=()=>{const p=G.p;return!G.tut&&!")
 _o="const uOK=()=>!!(G&&G.p"
 assert out.count(_o)==1;out=out.replace(_o,"const uOK=()=>!!(G&&!G.tut&&G.p")
+# the hover box keeps clear of the guide panel, as it does of the cards
+_o="FPEN=a=>{const o=FL.reduce("
+assert out.count(_o)==1;out=out.replace(_o,"TPN=document.documentElement.classList.contains('tutfight')&&document.getElementById('tutc'),TPR=TPN?TPN.getBoundingClientRect():null,"+_o)
+_o="+(q>0?2e5+q:0)}"
+assert out.count(_o)==1;out=out.replace(_o,"+(q>0?2e5+q:0)+(TPR&&ov(a,TPR)>0?2e6+ov(a,TPR)*10:0)}")
 _tgcss=r"""
 html.tutfight #app>.mid{display:none!important}
 html:not(.ph) #tutc{width:min(600px,43vw)!important;font-size:22px;line-height:1.42;padding:12px 18px 10px!important;border:12px solid #5e4520!important;
