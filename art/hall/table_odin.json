@@ -1,0 +1,12 @@
+{
+ "id": "table_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached picture of a table exactly as it is, same view, same perspective, same outline: the table's straight far edge, its left and right sides and its near rim stay at exactly the same places. But the table has been cleared: one giant slab of split black oak with deep fine grain, adze marks and one long old crack mended with small iron butterfly clamps; the carved knotwork rim with its iron studs stays, a little frost lies only on the outermost rim. Not one object is left on it: no candles, no cups, no tools, no cloth, no fur, no petals, nothing along the far edge or in the corners, and no smoke. Only the bare table top itself, beautifully made and finely observed, with quiet, fairly dark, even texture in the middle, so that playing cards can later be laid there. No streaks or reflections of candles on it. Soft warm light lies over the middle of the table and falls off to near-black at the picture's edges. Beyond the far edge only the floor of the dark room in deep shadow. Exactly the same place, materials, palette and hand as the attached painting: a traditional oil painting on canvas by a 1990s fantasy card illustrator, thick impasto and loose, confident bristle-brush strokes, scumbled dragged paint, dark umber underpainting showing through, dirty yellowed varnish, a little craquelure and canvas weave. Big simple shapes with soft lost edges and only a few crisp accents. Dark, grim and heavy, desaturated earth colours with a few rich glowing accents of firelight. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No people, no statues of people, no cards, no text, no letters, no writing, no signature, no border.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "table_odin.png"
+ ]
+}

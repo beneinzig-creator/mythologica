@@ -1,0 +1,10 @@
+{
+ "id": "side_thoth",
+ "model": "gpt-image-2.6-sunburst",
+ "size": "3072x1536",
+ "quality": "high",
+ "references": [
+  "room_thoth.png"
+ ],
+ "prompt": "The attached painting is one wall of a great room. Paint the SIDE WALL of the same room, as seen by someone standing in the middle who has turned a quarter turn to the right: straight-on, symmetrical, vertical lines perfectly vertical, camera at the same low height looking level. The side wall runs the whole width of the picture: an Egyptian temple library of massive painted papyrus columns, walls of shallow worn reliefs of birds and reeds, shelves of papyrus scrolls, bronze braziers, a high slot of moonlight with drifting golden dust. The left and right edges of the picture sink into near-black shadow. The polished dark floor along the bottom reflects the light. Exactly the same place, materials, palette and hand as the attached painting: a traditional oil painting on canvas by a 1990s fantasy card illustrator, thick impasto and loose, confident bristle-brush strokes, scumbled dragged paint, dark umber underpainting showing through, dirty yellowed varnish, a little craquelure and canvas weave. Big simple shapes with soft lost edges and only a few crisp accents. Dark, grim and heavy, desaturated earth colours with a few rich glowing accents of firelight. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No people, no statues of people, no cards, no text, no letters, no writing, no signature, no border."
+}

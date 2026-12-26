@@ -1,0 +1,13 @@
+{
+ "id": "ody_L",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Three fat old beeswax candles of different heights, the tallest in the middle, grown together by years of melted wax, long runs and curtains of wax over the edge of a heavy round bronze ship's dish cast with small waves and an octopus whose arms grip the rim. Each candle has a molten hollow at the top that glows warm orange from within and one short black burnt wick, unlit. A single object, cut out on a fully transparent background, the whole of it in the picture with a small even margin all round, standing upright, centred. Seen slightly from above, by someone who stands at a table and looks down at it at about 35 degrees, so that round rims show as open ellipses. No ground, no table, no cast shadow, no glow around it, no smoke, no flames. Exactly the hand of the attached painting: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting in the shadows, dirty yellowed varnish. This is the one hero object of the picture, so it is richly and lovingly observed: real weight, worn metal, chips, drips, tarnish, a clear strong silhouette. Dark, heavy, desaturated earth colours, deep shadows, a few rich warm accents. No glossy CGI look, no HDR, no plastic. No people, no text, no letters, no writing.",
+ "size": "1536x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "table_ody.png"
+ ]
+}

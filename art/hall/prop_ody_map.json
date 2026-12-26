@@ -1,0 +1,12 @@
+{
+ "id": "ody_map",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The surface of an ancient bronze globe unrolled flat into one wide rectangle: the known world of the ancient Greeks in raised worn gold-bronze land masses with engraved coasts, around a dark sea-green patinated sea with a few engraved waves, two small ships and a sea serpent, fine engraved meridian and parallel lines. The picture is filled completely from edge to edge. Perfectly even light, no highlight. Exactly the hand of the attached painting: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting in the shadows, dirty yellowed varnish. This is the one hero object of the picture, so it is richly and lovingly observed: real weight, worn metal, chips, drips, tarnish, a clear strong silhouette. Dark, heavy, desaturated earth colours, deep shadows, a few rich warm accents. No glossy CGI look, no HDR, no plastic. No people, no text, no letters, no writing.",
+ "size": "2048x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "table_ody.png"
+ ]
+}

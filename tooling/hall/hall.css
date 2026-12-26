@@ -46,13 +46,13 @@
 #hall .arr:active::after{filter:brightness(.95)}#hall .arr:disabled{opacity:0;pointer-events:none}
 #hall .arr.l{left:max(3%,env(safe-area-inset-left,0px))}#hall .arr.r{right:max(3%,env(safe-area-inset-right,0px))}
 /* sound and settings wear the same brass while the title or the hall is up */
-html.hallon:root #sndb,html.hallon:root #setb{width:52px!important;height:52px!important;top:calc(12px + env(safe-area-inset-top,0px));filter:brightness(1.1) drop-shadow(0 3px 5px #000d);transition:filter .15s,transform .15s}
-html.hallon:root #setb{right:max(14px,env(safe-area-inset-right,0px));background-image:url(art/game/hall/gear.webp)}
+html.hallon:root #sndb,html.hallon:root #setb,html.hallon:root #mnub{width:52px!important;height:52px!important;top:calc(12px + env(safe-area-inset-top,0px));filter:brightness(1.1) drop-shadow(0 3px 5px #000d);transition:filter .15s,transform .15s}
+html.hallon:root #setb,html.hallon:root #mnub{right:max(14px,env(safe-area-inset-right,0px));background-image:url(art/game/hall/gear.webp)}
 html.hallon:root #sndb{right:calc(max(14px,env(safe-area-inset-right,0px)) + 62px);background-image:url(art/game/hall/snd_on.webp)!important}
 html.hallon:root #sndb[title="Sound off"]{background-image:url(art/game/hall/snd_off.webp)!important}
 html.hallon:root #sndb:hover,html.hallon:root #setb:hover{filter:brightness(1.35) drop-shadow(0 0 9px #f0b250aa)}html.hallon:root #sndb:active,html.hallon:root #setb:active{transform:scale(.95)}
 html.hallon:root #sndb:focus-visible,html.hallon:root #setb:focus-visible{outline:2px solid #ffe2a0;outline-offset:2px}
-html.hallon:root.ph #sndb,html.hallon:root.ph #setb{width:42px!important;height:42px!important;top:calc(7px + env(safe-area-inset-top,0px))}html.hallon:root.ph #setb{right:max(8px,env(safe-area-inset-right,0px))}html.hallon:root.ph #sndb{right:calc(max(8px,env(safe-area-inset-right,0px)) + 49px)}
+html.hallon:root.ph #sndb,html.hallon:root.ph #setb,html.hallon:root.ph #mnub{width:42px!important;height:42px!important;top:calc(7px + env(safe-area-inset-top,0px))}html.hallon:root.ph #setb,html.hallon:root.ph #mnub{right:max(8px,env(safe-area-inset-right,0px))}html.hallon:root.ph #sndb{right:calc(max(8px,env(safe-area-inset-right,0px)) + 49px)}
 #hall .veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .38s}#hall.out .veil{opacity:1}
 /* phones on their side: the room is small, so the plate keeps only the name */
 #hall.small .plq .ep,#hall.small .plq .q{display:none}#hall.small .plq{height:calc(var(--H)*.1)}#hall.small .plq .n{font-size:calc(var(--H)*.052)}
@@ -65,3 +65,38 @@ html.hallon:root.ph #sndb,html.hallon:root.ph #setb{width:42px!important;height:
 #hall .sm{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:16px;width:min(250px,17vw);font-size:12.5px;line-height:1.25;color:#cdb58a;text-shadow:0 1px 2px #000,0 0 6px #000}#hall .cont.on~.sm{top:56px}
 #hall.small .sm{font-size:10px;width:24vw;top:10px}#hall.small .cont.on~.sm{top:46px}#hall.tall .sm{top:auto;bottom:74px;left:20px;right:20px;width:auto;text-align:center;font-size:12px}
 #hallfog{position:fixed;inset:0;width:100%;height:100%;z-index:215;pointer-events:none;display:none}
+
+/* the table behind you (table.js) */
+#hall canvas.tb3{display:none}
+#hall.tb .hui{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#hall .dim,#hall canvas.fx{transition:opacity .5s}#hall.tb .dim{opacity:0!important}#hall.tb canvas.fx{opacity:0}#hall.tbf .cam{visibility:hidden}
+#hall .tbl{position:absolute;inset:0;display:none;overflow:hidden}
+#hall .crd{position:absolute;inset:0}
+#hall .tc,#hall .ts{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#hall .tc{width:calc(104px*var(--z));height:calc(146px*var(--z))}
+#hall .tc .cd{zoom:var(--z);margin:0!important;top:0!important;opacity:1!important;transform:none!important;scale:1!important;translate:0 0!important;transition:none!important;box-shadow:none}
+#hall .tc::after{content:'';position:absolute;inset:0;border-radius:calc(8px*var(--z));background:#1c0e021a;pointer-events:none}#hall .tc.dn::after{background:#0a050033}
+#hall .te{position:absolute;left:0;top:0;width:104px;height:146px;transform-origin:0 0;border-radius:8px;background:linear-gradient(#8d7d5f,#a8956f 60%,#c9b68c);pointer-events:none;will-change:transform}
+#hall .tc .tcb{position:absolute;inset:0;border-radius:calc(8px*var(--z));background:#120c06 center/cover;display:none}
+#hall .tc.dn .cd{opacity:0!important}#hall .tc.dn .tcb{display:block}
+#hall .ts{width:140px;height:180px;background:center/100% 100% no-repeat;pointer-events:none}
+#hall .lite{position:absolute;inset:0;z-index:300;pointer-events:none;opacity:0;background:radial-gradient(ellipse 60% 62% at 50% 48%,#ffb45a12,#0000 60%,#0a06042b 100%)}
+#hall .tui{position:absolute;inset:0;z-index:310;pointer-events:none;opacity:0;transition:opacity .3s;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,2.4vh) 0 max(14px,2vh);box-sizing:border-box}
+#hall .tbl.up .tui{opacity:1;transition:opacity .7s .25s}#hall .tbl.up .tbk{pointer-events:auto}
+#hall .tt{text-align:center;color:#f0ddb2;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
+#hall .tt b{display:block;font:700 clamp(22px,3.7vh,38px)/1.1 var(--fd2);letter-spacing:.05em}
+#hall .tt span{font:italic clamp(15px,2.05vh,21px)/1.3 var(--fb2);color:#d9ba7c}
+#hall .crd{touch-action:none}#hall .tc:focus{outline:none}#hall .tc:focus-visible{outline:4px solid #e9c46a;outline-offset:4px;border-radius:18px}
+#hall .tct{position:absolute;left:0;top:0;text-align:center;opacity:0;transition:opacity .35s;color:#e8cf97;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 16px #000;white-space:nowrap}#hall .tbl.up .tct.on{opacity:1}
+#hall .tct b{display:block;font:700 clamp(17px,2.7vh,27px)/1.05 var(--fd2);letter-spacing:.04em}#hall .tct span{font:italic clamp(14px,1.9vh,19px)/1.2 var(--fb2);color:#d9ba7c}
+#hall .tt span b{display:inline;font:inherit;font-style:normal;color:#f0ddb2;letter-spacing:0}
+#hall.fade{opacity:0;transition:opacity .9s ease-in-out;pointer-events:none}
+html.hallon:root #mnub{color:#0000!important;background-color:#0000!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;padding:0!important}html.hallon:root #mnub:hover{filter:brightness(1.35) drop-shadow(0 0 9px #f0b250aa)}
+html.hallon:root #tutc{left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;translate:-50% 0;visibility:hidden;opacity:0;transition:opacity .5s}html.hallon.tbtip:root #tutc{visibility:visible;opacity:1}
+html.hallon:root #mnub{background-image:url(art/game/hall/gear.webp)!important}html.hallon:root #mnub>*,html.hallon:root #sndb>*{opacity:0!important}html.hallon:root #sndb{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;background-color:#0000!important}
+/* the library: piles, their names, and the ways to sort */
+#hall .tc.tpl .cd{pointer-events:none}#hall .tc .cd::before{box-shadow:0 0 4px #ffc24f2e!important}
+#hall .tlb{position:absolute;inset:0;pointer-events:none}#hall .tlb .tct{transition:opacity .3s}#hall .tbl.up .tlb.on .tct{opacity:1}
+#hall .tct .md{font-style:normal;color:#8fc6ee;margin-right:.12em}#hall .tlb .sm b{font-size:clamp(13px,1.8vh,18px)}#hall .tlb .sm span{display:none}#hall .tlb .op b{color:#ffe9b8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#hall .tsr{display:flex;gap:clamp(10px,1.5vw,24px);justify-content:center;align-items:baseline;margin-top:.35vh;font:clamp(16px,2.2vh,22px)/1.2 var(--fb2)}#hall .tsr i{color:#b89a62}
+#hall .tsb{all:unset;cursor:var(--cup);color:#cfae72;padding:4px 2px 3px;border-bottom:2px solid #0000;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 18px #000;transition:color .15s,border-color .25s}#hall .tbl.up .tsb{pointer-events:auto}#hall .tsb:hover{color:#ffe9b8}#hall .tsb.on{color:#ffe9b8;border-color:#d8a94e}#hall .tsb:focus-visible{outline:2px solid #ffe2a0;outline-offset:3px}

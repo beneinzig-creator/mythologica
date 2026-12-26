@@ -1,0 +1,10 @@
+{
+ "id": "back_wukong",
+ "model": "gpt-image-2.6-sunburst",
+ "size": "3072x1536",
+ "quality": "high",
+ "references": [
+  "room_wukong.png"
+ ],
+ "prompt": "The attached painting is one wall of a great room. Paint the OPPOSITE END of the same room, behind the viewer: straight-on, symmetrical, vertical lines perfectly vertical, camera at the same low height looking level. It is the dim end of the room, darker than the attached wall: a pair of colossal red lacquered doors with rows of gilded studs under a carved gilded lintel, one red silk lantern at each side, jade tiles, thin incense smoke. The middle of the floor is empty: no table, no furniture. The left and right edges of the picture sink into near-black shadow. The polished dark floor along the bottom reflects a little light. Exactly the same place, materials, palette and hand as the attached painting: a traditional oil painting on canvas by a 1990s fantasy card illustrator, thick impasto and loose, confident bristle-brush strokes, scumbled dragged paint, dark umber underpainting showing through, dirty yellowed varnish, a little craquelure and canvas weave. Big simple shapes with soft lost edges and only a few crisp accents. Dark, grim and heavy, desaturated earth colours with a few rich glowing accents of firelight. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No people, no statues of people, no cards, no text, no letters, no writing, no signature, no border."
+}
