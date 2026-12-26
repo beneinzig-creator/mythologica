@@ -90,7 +90,7 @@ try{(()=>{const L=TUT.find(x=>x.id=='ody3');if(!L)return;const i=L.steps.findInd
  const eBf=id=>!!(G.e&&G.e.bf.some(x=>x.id==id));
  const inf=S.info('Both Brutes are gone: time to strike back. <b>Testudo</b> lets your Phalanx in defense form attack without dropping their guard.');inf.when=()=>!eBf('tbrute');
  L.steps=L.steps.slice(0,i+1).concat([
-  S.end('Press <b>End turn</b>. When the next Brute charges, block it with your <b>unhurt Spearman</b>, then press <b>Resolve combat</b>.',[['spear','tbrute']]),
+  S.end('Press <b>End turn</b>. When the next Brute charges, block it with your <b>unhurt Spearman</b>, then press <b>Resolve combat</b>.',[['spear:fresh','tbrute']]),
   inf,
   S.play('testudo','Cast <b>Testudo</b>: your Spearmen in defense form can attack this turn with their +2/+2, and go back to defense form at the end of your turn.'),
   S.atk(['spear','spear'],'Attack with both Spearmen, then <b>Resolve combat</b>.')]);

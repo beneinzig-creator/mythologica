@@ -21,8 +21,8 @@ ok('Whetstone says 4 and deals 4',R(`D.hwhet[6]`).includes('Deal 4 damage')&&R(`
 ok('Offer value counts the altar',R(`(()=>{var c=mk('hird');G.p.bf=[c];var a=ofv(c);G.p.bf.push(mk('altar'));return ofv(c)-a})()`)==1);
 const L=R(`JSON.stringify(TUT.find(l=>l.id=='ody1').steps.map(s=>s.m))`);
 ok('battle lesson: one combat per turn',/one combat per turn/.test(L));
-ok('battle lesson: tapped enemies can\'t block and can be targeted',/can\\'t block|can't block/.test(L)&&/target<\/b> a tapped enemy/.test(L));
-ok('battle lesson: flyers',/only be blocked by other flyers/.test(L));
+ok('battle lesson: tapped enemies can\'t block and can be targeted',/can\\'t block|can't block/.test(L)&&/You can attack tapped army members/.test(L));
+ok('battle lesson: flyers',/only army members that fly \(or have Range\) can block it/.test(L));
 ok('winter log says of 2',!/of 3\)/.test(R(`FOE.rimew.die.toString()`)));
 R(`G.a2=1;G.fi=0;G.elt=0;G.rt[0]=0;fight()`);ok('Act II opponents start at 12 life or more',R('G.e.life')>=12);
 R(`G.a2=0;G.fi=0;G.phase='main';var fy=mk('fylg');G.p.bf=[fy];fy.dmg=th(fy)-1;FX.oath(G.p,G.e,fy);clean()`);
