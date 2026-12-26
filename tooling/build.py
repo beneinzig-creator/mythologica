@@ -211,9 +211,12 @@ exec(open(S+'patch_shades.py',encoding='utf-8').read())
 exec(open(S+'patch_suitors.py',encoding='utf-8').read())
 exec(open(S+'patch_hel2.py',encoding='utf-8').read())
 exec(open(S+'patch_cicones.py',encoding='utf-8').read())
+exec(open(S+'patch_jotnar.py',encoding='utf-8').read())
+exec(open(S+'patch_aiafter.py',encoding='utf-8').read())
 exec(open(S+'patch_hall.py',encoding='utf-8').read())
 exec(open(S+'patch_map3d.py',encoding='utf-8').read())
 exec(open(S+'patch_cursor.py',encoding='utf-8').read())
+exec(open(S+'patch_loading.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
