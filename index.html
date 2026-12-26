@@ -10914,9 +10914,11 @@ const FXTY={C:0,I:'cast it on your turn or during combat.',S:'cast it on your tu
 function fxHead(c,d,x){const r=RAR[c.id],a=TAG[c.id]&&ARCH[TAG[c.id]],L=[],h=[r?'<span class="rrh r'+r+'">'+RARN[r]+'</span>':'',a?'<span class="fxa">'+a+'</span>':''].filter(Boolean).join(' · ');
  if(h)L.push(h);if(FXTY[d[2]])L.push('<b>'+x[0]+'</b>: '+FXTY[d[2]]);return L}
 /* keywords something else is giving this army member right now; only on the battlefield */
+/* Penthesilea's Charge is applied as a card enters, so kw() doesn't know about it */
+const fxPent=c=>!isId(c,'pent')&&has(c,'r')&&sideOf(c).bf.some(x=>isId(x,'pent'));
 const FXKO='fpbvdhswxzyrqaluijt';
 function fxGained(c){if(!c||!c.u||!isC(c)||!G)return'';let s;try{s=sideOf(c)}catch(e){}if(!s||!s.bf||!s.bf.includes(c))return'';
- const r=c.rec||{},own=(D[c.id][5]||'')+(r.ab||'')+(r.fl?'f':'');return[...FXKO].filter(k=>KWT[k]&&!own.includes(k)&&kw(c,k)).join('')}
+ const r=c.rec||{},own=(D[c.id][5]||'')+(r.ab||'')+(r.fl?'f':'');return[...FXKO].filter(k=>KWT[k]&&!own.includes(k)&&(kw(c,k)||(k=='h'&&fxPent(c)))).join('')}
 /* "Can only defend." and "Can only attack." are already the whole rule on the card */
 function fxKeys(c,t){const K=[...new Set((c.f+fxGained(c)).split(''))].filter(k=>KWL[k]&&k!='k'&&k!='n');if(has(c,'f'))K.unshift('f');
  return[...new Set(K)].map(k=>k=='f'?'Flying: '+FXD.Flying:KWL[k]+(k=='z'&&c.rs?' (already used)':''))}
