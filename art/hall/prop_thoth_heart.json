@@ -1,0 +1,13 @@
+{
+ "id": "thoth_heart",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One ancient Egyptian heart amulet, a small smooth urn-shaped heart with two tiny side lugs and a flat collar on top, carved from dark red jasper, worn, with a thin gold band. A single flat part, cut out on a fully transparent background, seen exactly straight-on, centred, symmetrical, the whole of it in the picture with a small margin. Even, soft, neutral light with no strong highlight on either side. No ground, no cast shadow, no glow. Exactly the hand of the attached painting: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting in the shadows, dirty yellowed varnish. This is the one hero object of the picture, so it is richly and lovingly observed: real weight, worn metal, chips, drips, tarnish, a clear strong silhouette. Dark, heavy, desaturated earth colours, deep shadows, a few rich warm accents. No glossy CGI look, no HDR, no plastic. No people, no text, no letters, no writing.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "table_thoth.png"
+ ]
+}

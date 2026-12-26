@@ -8,7 +8,7 @@ _hboot=_hr('boot.js')
 for _t,_v in (('/*INFO*/0/*INFO*/',_hj.dumps(_hinfo,ensure_ascii=False)),("/*CSS*/''/*CSS*/",_hj.dumps(_hr('hall.css')+_hr('title.css'))),("/*TITLE*/''/*TITLE*/",_hj.dumps(_hr('title.html')))):
     assert _hboot.count(_t)==1,_t
     _hboot=_hboot.replace(_t,_v)
-_HJS="\n/* ===== patch_hall: title screen and the Hall of Portraits ===== */\nconst HALLDIR='art/game/hall/';\ntry{"+'\n'.join(_hr(f) for f in('wind.js','wx.js','gallery.js','title.js'))+"}catch(e){}\n/* the first showChars() runs before the later patches add their cards, so a saved run holding one was judged broken and lost its Continue button until the next visit home: draw it again now */\ntry{if(G&&G.phase=='char')render()}catch(e){}\n"+_hboot
+_HJS="\n/* ===== patch_hall: title screen and the Hall of Portraits ===== */\nconst HALLDIR='art/game/hall/';\ntry{"+'\n'.join(_hr(f) for f in('wind.js','wx.js','gallery.js','props.js','table.js','draft.js','library.js','title.js'))+"}catch(e){}\n/* the first showChars() runs before the later patches add their cards, so a saved run holding one was judged broken and lost its Continue button until the next visit home: draw it again now */\ntry{if(G&&G.phase=='char')render()}catch(e){}\n"+_hboot
 assert '</script' not in _HJS
 _i=out.rfind('</script>')
 assert _i>0

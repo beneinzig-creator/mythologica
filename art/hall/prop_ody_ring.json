@@ -1,0 +1,12 @@
+{
+ "id": "ody_ring",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A single long straight horizontal band of ancient worn bronze, filling the full width of the picture from the left edge to the right edge and the full height, seen flat and straight-on like a ruler: finely engraved with degree marks along both edges and between them a Greek wave scroll and small stars. Dark patina in the engraving, brushed worn metal, perfectly even light without any highlight, the pattern regular so that the ends would join. Exactly the hand of the attached painting: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting in the shadows, dirty yellowed varnish. This is the one hero object of the picture, so it is richly and lovingly observed: real weight, worn metal, chips, drips, tarnish, a clear strong silhouette. Dark, heavy, desaturated earth colours, deep shadows, a few rich warm accents. No glossy CGI look, no HDR, no plastic. No people, no text, no letters, no writing.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "table_ody.png"
+ ]
+}
