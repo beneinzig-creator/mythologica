@@ -11357,6 +11357,13 @@ const HSV={open:220,close:110};
   }).observe(el,{attributes:true,attributeFilter:['class'],childList:true});
   new MutationObserver(()=>{if(was&&el.classList.contains(cls))was.css=el.style.cssText}).observe(el,{attributes:true,attributeFilter:['style']})};
  watch('kdock','vis');watch('stip','on');watch('kotip','on');
+ /* the scroll beside a phone's enlarged card. Tapping from one card to the next keeps it open */
+ if(typeof showLoupe=='function'&&typeof hideLoupe=='function'){const L=document.getElementById('loupe'),_s=showLoupe,_h=hideLoupe,box=()=>L.classList.contains('on')?L.querySelector('.lx'):null;let sw=0;
+  window.showLoupe=function(){const o=box(),oh=o?(o.hsa?o.hsa.at():1)*o.offsetHeight:0;let rv;sw++;try{rv=_s.apply(this,arguments)}finally{sw--}
+   const x=box();if(x){const p=Math.min(1,oh/(x.offsetHeight||1));if(p<.98)open(x,p)}return rv};
+  window.hideLoupe=function(){const x=sw?null:box(),b=x&&x.getBoundingClientRect(),g=x&&x.cloneNode(true),rv=_h.apply(this,arguments);
+   if(x&&b.height){const w=document.createElement('div');w.id='loupe';w.style.cssText='display:block;transform:none;max-width:none;pointer-events:none;left:'+b.left+'px;top:'+b.top+'px;width:'+b.width+'px';g.style.width=b.width+'px';document.body.appendChild(w);
+    close(x,g,w);if(!g.isConnected)w.remove();else new MutationObserver(()=>{if(!w.firstChild)w.remove()}).observe(w,{childList:true})}return rv}}
  /* the boxes that belong to a pile or a map stop, which CSS shows on hover */
  let cur=null;const tip=h=>h.querySelector('.tipx:not(.hsg),.tip:not(.hsg)');
  addEventListener('pointerover',e=>{const h=e.target&&e.target.closest&&e.target.closest('.pile,.wn');if(h===cur)return;
@@ -11379,7 +11386,7 @@ html body .wn .tipx{width:250px}
 ${all('html body ')}{--hsh:19px;--hsw:34px}${all('html.ph body ')}{--hsh:12px;--hsw:20px}
 ${all('html:root:root:root:root body ','.hsm')}{overflow:visible!important;animation:none!important}
 .hsm::after{content:'';position:absolute;box-sizing:border-box;top:calc(-1*var(--hsh));bottom:calc(-1*var(--hsh));left:calc(-1*var(--hsw));right:calc(-1*var(--hsw));border-style:solid;border-color:transparent;border-width:var(--hsh) var(--hsw);border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186/var(--hsh) var(--hsw) stretch;clip-path:inset(calc(100% - var(--hsh)) 0 0 0);transform-origin:50% 100%;pointer-events:none}
-.hsg{pointer-events:none!important}
+.hsg{pointer-events:none!important}#loupe .lx{position:relative}
 html:root:root:root body .wn .tipx{animation:none!important}
 html:root:root:root body #kdock b.fxo,html:root:root:root body #insp b.fxo,html:root:root:root body #loupe b.fxo{color:#3d1f00;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
 html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:root:root:root body #loupe b.fxf{color:#7a0d05;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
