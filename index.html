@@ -9056,6 +9056,11 @@ async function aiAfter(){const g=G,e=G.e,p=G.p;
  }catch(x){console.error('aiAfter',x)}finally{g.aft=0;e._rsv=0}
  return endE()}
 
+/* ---- patch_trumpzero ---- */
+{const ids=new Set(MT);for(const h in CHARS)(CHARS[h].en||[]).forEach(f=>ids.add(f.trump||f.mt));
+ [ELITES,BOSS,A3.en,A3.el].forEach(L=>(L||[]).forEach(f=>f&&typeof f=='object'&&ids.add(f.trump||f.mt)));
+ ids.forEach(i=>{if(D[i])D[i][1]=0})}
+
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */
 const HALLDIR='art/game/hall/';
 try{/* GPU layer: draws one painted layer with wind. Each region bends from its anchor (where the branch grows)
@@ -10969,6 +10974,5 @@ html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:
 .cd .tx i.kwg{font-style:italic;font-weight:inherit}
 `;document.head.appendChild(st)}catch(e){}
 </script>
-
 
 </body></html>
