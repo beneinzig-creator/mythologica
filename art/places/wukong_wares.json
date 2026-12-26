@@ -1,0 +1,13 @@
+{
+ "id": "wukong_wares",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Wares of a Chinese night market. Six separate objects in a strict grid, three in the upper row and three in the lower row, all equally large, each alone in the middle of its own cell, none touching another, seen from slightly above as if standing on a table, warm dim light from the upper left. Upper row: 1. a small dark red lacquered chest with bronze fittings, closed; 2. a big brown medicine gourd with a red cord, standing; 3. a smith's hammer and a jade-handled chisel lying crossed on a folded dark silk cloth. Lower row: 4. a small jade fox figure, dark green; 5. a rolled painted scroll tied with a red cord; 6. a splendid peach of dull old gold with leaves, on a tiny stand. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "h_altar.png"
+ ]
+}

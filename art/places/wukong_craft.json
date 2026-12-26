@@ -1,0 +1,13 @@
+{
+ "id": "wukong_craft",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The alchemist Laozi's workshop in heaven, an ancient dark pillared hall at night. In the middle, large, stands a massive anvil whose broad flat top is completely EMPTY (no hammer on it) and seen a little from above, its top a little above the middle of the picture. To the right of it, near the viewer, reaching from the middle of the picture to its lower right, stands a huge squat ancient bronze cauldron-furnace with worked lion-head handles and trigram marks on its belly, its wide round open mouth brim-full of glowing deep orange coals, seen from above; no flames. The anvil is a massive block of dark old bronze worked with cloud scrolls, on a carved stone step. To the left near the viewer a plain low wooden block with nothing on it; gourds and jars on dark shelves. Tongs and chains hang from the beams. Behind the anvil the open side of the hall between dark red pillars: a night sea of clouds and black steep peaks with a far pagoda in a dull red glow. Dark, muted, grim, no bright colours. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_wukong_craft.png",
+  "h_craft.png"
+ ]
+}

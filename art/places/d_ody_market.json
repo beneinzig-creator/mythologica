@@ -1,0 +1,12 @@
+{
+ "id": "d_ody_market",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Turn the attached picture into its exact DEPTH MAP: a smooth greyscale image, every outline in exactly the same place, same framing. White is nearest to the viewer, black is farthest away. Each surface is a smooth clean gradient according to its distance only: the ground runs evenly from white at the bottom edge to dark at the horizon, the sky is pure black, each object has its own grey according to how far it stands. No texture, no lighting, no shadows, no brush strokes, no colour, no outlines drawn, no text.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_market.png"
+ ]
+}

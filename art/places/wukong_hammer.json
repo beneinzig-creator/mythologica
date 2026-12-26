@@ -1,0 +1,13 @@
+{
+ "id": "wukong_hammer",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One heavy ancient Chinese smith's hammer: a big scarred dark bronze block head with a worn cloud pattern, with a thick dark lacquered wooden handle bound in dull red cord, lying on its side with the head to the left and the handle going to the right, seen from slightly above, in soft warm dim light from the upper left. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "h_craft.png"
+ ]
+}

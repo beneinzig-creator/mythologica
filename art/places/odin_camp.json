@@ -1,0 +1,13 @@
+{
+ "id": "odin_camp",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Deep winter night on the shore of a fjord. In the middle of the picture, a little below the centre and large, exactly where it is in the last attached picture and equally large, is a ring of dark stones in trodden snow with a heap of charred logs in it, their undersides and cracks glowing deep ember red. The fire is NOT burning: no flames, no smoke, no sparks at all, but the snow, stones and ship around are still lit warm orange from that spot as if it burned. To the left near the viewer a round painted shield, an axe and a heap of furs in the snow. Behind to the right a dark Viking longship with a dragon prow drawn up on the shore. Black firs at the far left. The snow to the right of the fire ring, near the viewer, is empty and level. A thin dark strip of fjord water at the middle height; low dark snowy mountains behind it. The whole upper half is an immense clear night sky full of stars with one faint, dark green veil of northern light. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_odin_camp.png",
+  "h_camp.png"
+ ]
+}

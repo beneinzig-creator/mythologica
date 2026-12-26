@@ -1,0 +1,12 @@
+{
+ "id": "s_odin_camp",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached picture with everything on the ground taken away: ONLY the night sky, filling the whole picture from edge to edge and from top to bottom. The milky way, the green northern light and the brightest stars stay at exactly the same places as in the attached picture; below, where the land, the ship and the sea were, the same dark blue-black sky simply goes on, a little hazier and with fewer stars. No horizon, no land, no sea, no ship, no trees, no rocks, no fire, no light from below. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_camp.png"
+ ]
+}
