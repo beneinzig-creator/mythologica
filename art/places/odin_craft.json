@@ -1,0 +1,13 @@
+{
+ "id": "odin_craft",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. A dark Norse smithy of tarred timber, carved posts, deep night. In the middle, large, stands a massive anvil whose broad flat top is completely EMPTY (no hammer on it) and seen a little from above, its top a little above the middle of the picture. To the right of it, near the viewer, reaching from the middle of the picture to its lower right, is a wide round forge hearth built of rough stones with a thick worn rim, brim-full of glowing deep red and orange coals, seen from above; no flames. The anvil is old black iron on a huge oak stump bound with iron bands. To the left near the viewer a plain wooden block with nothing on it and big leather bellows in the dark. Tongs, chains, axe heads and a round shield hang on the dark walls. Behind the anvil the wide open door: snow falling on black mountains and a fjord in cold blue night light. Warm red light from the coals, cold blue from the door. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_odin_craft.png",
+  "h_craft.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "hammer",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": " One single thing, a cut-out object on a fully transparent background, the whole of it in the picture with a small margin, no ground, no cast shadow, no scenery. The heavy ancient smith's hammer from the attached painting: a big scarred iron block head with a thick dark wooden handle bound in leather, lying on its side with the head to the left and the handle going to the right, seen from slightly above. It is cold, dark iron in soft, warm, dim light from the upper left: no glowing edges, no halo, no light around it, crisp clean outline; everything around the hammer is completely transparent. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "r_craft.png"
+ ]
+}
