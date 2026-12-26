@@ -1,5 +1,5 @@
-# patch_places (Ben, 2026-12-26): the campfire, the crafting table and the altar as places you walk into. Sources in tooling/places/,
-# art in art/game/places/. So far painted for Odysseus's world; the other worlds keep the plain screens until theirs are painted.
+# patch_places (Ben, 2026-12-26): the campfire, the crafting table, the altar and the market as places you walk into. Sources in tooling/places/,
+# art in art/game/places/. Painted for Odysseus, Odin and Wukong; Thoth and act III keep the plain screens. Changing the market: tooling/places/MARKET.md
 import json as _pj
 _pr=lambda f:open(S+f,encoding='utf-8').read()
 # the corner buttons wear the same bronze as in the hall

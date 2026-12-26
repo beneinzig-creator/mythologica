@@ -10939,7 +10939,7 @@ window.PlaceView=function(root){
   altar:{k:2,ttl:'Altar',cam:{ox:140,z:.02},from:{z:-.16,y:.05,x:-.10},env:{sea:[.17,.375,.72,.455]},bowl:[1467,690],mir:[2483,773,198,285],lamps:[{X:1467,Y:650,r:.85,c:[.34,.17,.06]}],
    spots:[{id:'bless',b:'hupg',X:1467,Y:1195,t:'Upgrade a card',hit:[[1467,850,620,350]],lamp:[1467,760,.7]},{id:'mirror',b:'hdup',X:2490,Y:1225,t:'Duplicate a card',hit:[[2483,860,330,400]],lamp:[2483,773,.45]}]},
   // the wares lie on the counter at X, FY; pay: where what you give goes, and the line it sinks behind; face: who trades
-  market:{k:3,ttl:'Market',cam:{ox:0,oy:26,z:.02},from:{z:-.14,y:.05,x:-.10},env:{},X:[800,1536,2272],FY:1128,pay:[800,900,963],face:[800,330],lamps:[{X:800,Y:900,r:1.0,c:[.26,.14,.05]}],spots:[]}};
+  market:{k:3,ttl:'Market',cam:{ox:0,oy:26,z:.02},from:{z:-.14,y:.05,x:-.10},env:{},X:[800,2272],FY:1128,pay:[800,900,963],face:[800,330],lamps:[{X:800,Y:900,r:1.0,c:[.26,.14,.05]}],spots:[]}};
  // where things stand in the other worlds' paintings
  const RC={ody:{},odin:{
    camp:{cam:{ox:170,z:.02},env:{sea:[.33,.492,.74,.556],hz:.485},fire:[1523,1120],logs:[[2500,1262],[2660,1216]],lamps:[{X:1523,Y:1030,r:1.05,c:[.44,.19,.055]}],spots:[{X:2590,Y:1352,hit:[[1523,950,520,440],[2590,1240,330,150]],lamp:[2570,1270,.5]}]},
@@ -10979,7 +10979,8 @@ window.PlaceView=function(root){
  function putObj(o){const p=o.P?V.proj(o.P):[o.x,o.y,o.k],w=o.w*p[2]*o.q;o.e.style.width=w.toFixed(1)+'px';o.e.style.transformOrigin=`${o.cx*100}% ${o.cy*100}%`;o.e.style.transform=`translate(${(p[0]-w*o.cx).toFixed(1)}px,${(p[1]-w*(o.ar||2/3)*o.cy-(o.up||0)).toFixed(1)}px) rotate(${o.r.toFixed(2)}deg)${o.fl?' scaleX(-1)':''}`;const dm=o.lit?0:Math.round(V.cam.dim*40)/40,bl=o.lit?0:Math.round(V.cam.b*4)/4;if(dm!=o.dm||bl!=o.bl){o.dm=dm;o.bl=bl;o.e.style.filter=dm||bl?`brightness(${(.86*(1-dm)).toFixed(3)}) blur(${bl}px) drop-shadow(5px 9px 7px #000c)`:''}o.e.style.opacity=o.o;o.at=p}
  // ---- which place is it ----
  const realm=()=>{try{return RLM()}catch(e){return R.dataset.realm||''}},HAVE={ody:1,odin:1,wukong:1};
- const here=()=>{if(!G||!G.web||!G.p||G.hs||G.tut)return '';const n=G.web.nodes[G.pos];if(!n||!CFG[n.t]||!HAVE[realm()])return '';if(innerWidth<innerHeight*1.15)return '';if(n.t=='market')return G.phase=='loc'||G.phase=='mkt'&&G.mk&&!G.mk.pend?n.t:'';return G.phase=='loc'||G.phase=='remove'||G.phase=='draft'&&G.dr&&G.dr.craft?n.t:''};
+ const STEPS=['give','pick','shell','show','rem','tm','dup','upg','mast','clear'];
+ const here=()=>{if(!G||!G.web||!G.p||G.hs||G.tut)return '';const n=G.web.nodes[G.pos];if(!n||!CFG[n.t]||!HAVE[realm()])return '';if(innerWidth<innerHeight*1.15)return '';if(n.t=='market')return G.phase=='loc'||G.phase=='mkt'&&G.mk&&!G.mk.pend&&STEPS.includes(G.mk.step)?n.t:'';return G.phase=='loc'||G.phase=='remove'||G.phase=='draft'&&G.dr&&G.dr.craft?n.t:''};
  const nd=()=>G.web.nodes[G.pos],used=()=>nd().used||{};
  const say=(b,s)=>{const t=$('.phd b');if(t.textContent!=b)t.textContent=b;$('.ms').textContent=s||''};
  const stat=()=>{const n=G.act,L=G.p.life;$('.st').innerHTML=`<i class="n1"><em>${n}</em> action point${n==1?'':'s'}</i> · <i class="n2"><em>${L}</em> life</i> · <i class="n3"><em>${G.p.recs.length}</em> cards</i>`};
@@ -10987,7 +10988,7 @@ window.PlaceView=function(root){
  const btns=L=>{pbt.innerHTML='';for(const [t,fn,main,sub] of L){const b=document.createElement('button');b.className=main?'pbg':'plk';b.innerHTML=t+(sub?`<i>${sub}</i>`:'');b.onclick=e=>{e.stopPropagation();if(!busy&&!dead){try{fn()}catch(x){fail(x)}}};pbt.appendChild(b)}};
  const act=b=>{bt(b)};
  const spotState=s=>{const u=used(),n=G.act;if(s.id=='rest')return {off:n<1||(u.h||0)>=2,sub:(u.h||0)>=2?'The wood is used up':'Heal 6 life · 1 action'};if(s.id=='bless')return {off:n<1||u.u,sub:u.u?'Already used':'1 action'};if(s.d)return wareState(s);if(s.id=='mirror')return {off:n<1||u.d,sub:u.d?'Already used':'1 action, rare cards 2'};return {off:n<1,sub:'1 action'}};
- function mkSpots(){spt.innerHTML='';spots=C.spots.map(s=>{const b=document.createElement('button');b.className=s.d?'psp wr':'psp';if(s.d)b.style.width=Math.round((C.X[1]-C.X[0])*V.proj(V.world(C.X[1],C.FY))[2]*.90)+'px';b.innerHTML=`<b>${s.t}</b><i></i>`;b.onclick=e=>{e.stopPropagation();use(s.id)};b.onmouseenter=()=>{hs=q};b.onmouseleave=()=>{if(hs==q)hs=null};b.onfocus=()=>{if(b.matches(':focus-visible'))hs=q};b.onblur=()=>{if(hs==q)hs=null};spt.appendChild(b);
+ function mkSpots(){spt.innerHTML='';spots=C.spots.map(s=>{const b=document.createElement('button');b.className=s.d?'psp wr':'psp';if(s.d)b.style.width=Math.round(C.gap*V.proj(V.world(1536,C.FY))[2]*.90)+'px';b.innerHTML=`<b>${s.t}</b><i></i>`;b.onclick=e=>{e.stopPropagation();use(s.id)};b.onmouseenter=()=>{hs=q};b.onmouseleave=()=>{if(hs==q)hs=null};b.onfocus=()=>{if(b.matches(':focus-visible'))hs=q};b.onblur=()=>{if(hs==q)hs=null};spt.appendChild(b);
    const q={...s,el:b,P:V.world(s.X,s.Y),H:s.hit.map(h=>({P:V.world(h[0],h[1]),rx:h[2],ry:h[3]})),LP:V.world(s.lamp[0],s.lamp[1]),v:0};return q})}
  const paintSpots=()=>spots.forEach(s=>{const q=spotState(s);s.off=q.off;s.el.disabled=!!q.off;if(s.d)s.el.querySelector('i').innerHTML=q.sub;else s.el.querySelector('i').textContent=q.sub;s.w=s.h=0});
  function use(id){const s=spots.find(x=>x.id==id);if(!s||s.off||busy||view!='rest'||dead)return;snd('click');if(id=='rest')rest();else if(s.d)lift(s.wi);else act(s.b)}
@@ -11069,21 +11070,27 @@ window.PlaceView=function(root){
   const q=add(c,{x:m[0]+30,y:m[1],w:k.w*.70,ry:34,o:0,gl:.2,z:19,gone:1}),el=()=>{const m=M();q.clip=`ellipse(${C.mir[2]*m[2]}px ${C.mir[3]*m[2]}px at ${m[0]}px ${m[1]}px)`;return m};q.el.classList.add('mir');el();cue('mirror.wake','chime',{d:.55,pan:.35});await tw(q,{o:.85,x:m[0]},.42,'io',0,el);await wait(130);
   q.clip=null;q.z=31;V.burst(m[0],m[1],60,520,0);cue('mirror.step','slide',{d:.46,pan:.3});await tw(q,{x:V.W*.63,y:V.H*.47,w:V.H*.54/1.404,ry:0,o:1,gl:0},.46,'out',0,p=>{if(p>.12)q.el.classList.remove('mir')});
   await tw(k,{x:V.W*.37,y:V.H*.47,w:V.H*.54/1.404,ry:0},.28,'io');await wait(330);const d=deckAt();tw(k,{...d,o:.3},.34,'in');await tw(q,{...d,o:.3},.34,'in',.08);drop(k);drop(q);bump('n3');if(my!=seq)return;busy=0;act('rmyes')}
- // ---- the market: three wares on the counter; what the game asks for next is laid out over it ----
+ // ---- the market: wares on the counter; what the game asks for next is laid out over it ----
+ // Rules, prices, names and chances live in patch_market (mkDeals, mkWhy, mkPriceA, mkGetS, mkBt), never here: change them there and this follows.
+ // Any number of deals is spread over the counter. A new deal needs nothing here: it gets a chest and its MKT name.
+ //  - another object for a reward: WK (by d.rw) or WX (by d.k). Objects are art/game/places/<realm>_w<name>.webp
+ //  - a new kind of step (G.mk.step): draw it in mkt() and add its name to STEPS. Until then the game's plain screen shows that step.
+ //  - a new price: add its short form to short(), or it only shows once the ware is picked up.
+ // More in tooling/places/MARKET.md
  const WK={heal:'heal',ap:'heal',restore:'heal',upg:'craft',mastery:'craft',transmute:'odd',dup:'odd',rem:'odd',shell:'odd',path:'chart',clear:'chart',legend:'gold',bounty:'gold',double:'gold'},WX={eye:'odd',heart:'odd'};
  let lifted=-1,mkey='';
  const wpos=i=>({P:V.world(C.X[i],C.FY)});
- function shop(){C.ttl=mkInfo().nm;const D3=mkDeals(nd()),seen={};lifted=-1;mkey='';C.spots=D3.map((d,i)=>({id:'w'+i,wi:i,d,X:C.X[i],Y:1246,t:MKT[d.k],hit:[[C.X[i],C.FY-150,270,270]],lamp:[C.X[i],C.FY-110,.5]}));
-  D3.forEach((d,i)=>{let n=WX[d.k]||WK[d.rw]||'chest';if(seen[n])n=['chest','odd','heal','craft','chart'].find(x=>!seen[x]);obj['w'+i]=img('w'+n,{...wpos(i),w:d.rw=='legend'?430:470,cx:.5,cy:.90,ar:1,r:0,o:used().t&&used().w===i?0:1});seen[n]=1})}
+ function shop(){C.ttl=mkInfo().nm;const D3=mkDeals(nd()),seen={};lifted=-1;mkey='';const n=D3.length,[xa,xb]=C.X;C.X=D3.map((d,i)=>n<2?(xa+xb)/2:xa+(xb-xa)*i/(n-1));C.gap=n<2?xb-xa:(xb-xa)/(n-1);C.spots=D3.map((d,i)=>({id:'w'+i,wi:i,d,X:C.X[i],Y:1246,t:MKT[d.k]||d.k,hit:[[C.X[i],C.FY-150,Math.min(270,C.gap*.4),270]],lamp:[C.X[i],C.FY-110,.5]}));
+  D3.forEach((d,i)=>{let n=WX[d.k]||WK[d.rw]||'chest';if(seen[n])n=['chest','odd','heal','craft','chart'].find(x=>!seen[x])||n;obj['w'+i]=img('w'+n,{...wpos(i),w:Math.min(d.rw=='legend'?430:470,C.gap*.68),cx:.5,cy:.90,ar:1,r:0,o:used().t&&used().w===i?0:1});seen[n]=1})}
  // on the counter only the short of it; the full terms stand beside a ware you take up
  const pl=(n,w)=>n+' '+w+(n>1?'s':''),short=d=>[d.life&&d.life+' life',d.heart&&'up to '+d.heart+' life',d.maxl&&d.maxl+' max life',d.give&&pl(d.give,(d.gf=='good'?'Uncommon+ ':d.gf=='R'?'Rare ':d.gf=='C'?'Common ':'')+'card'),d.rw=='trojan'&&'a Common card',d.risk&&'a risk',d.debt&&'a debt',pl(d.ap||1,'action')].filter(Boolean).join(' · ');
  const priceL=d=>mkPriceA(d),wareState=s=>{const c=used().t,why=c?'':mkWhy(s.d);return {off:!!(c||why),sub:c?(used().w===s.wi?'Yours':'The market has closed'):`<u>${short(s.d)}</u><q>${mkGetS(s.d)}</q>${why?`<s>${why}</s>`:''}`}};
  // everything lies in its place again
- function wares(){const u=used();for(let i=0;i<3;i++){const o=obj['w'+i];if(!o)continue;o.lit=0;o.e.style.zIndex='';if(u.t&&u.w===i){if(o.o>0)tw(o,{o:0},.3,'in');continue}if(!o.P){const a=V.proj(V.world(C.X[i],C.FY)),y=o.y;cue('market.back','slide',{d:.30});tw(o,{x:a[0],q:1,k:a[2],r:0,o:1},.30,'io',0,k=>{const b=V.proj(V.world(C.X[i],C.FY));o.y=lerp(y,b[1],E.io(k))}).then(()=>{if(lifted<0)o.P=V.world(C.X[i],C.FY)})}}lifted=-1;mkey=''}
+ function wares(){const u=used();for(let i=0;i<C.X.length;i++){const o=obj['w'+i];if(!o)continue;o.lit=0;o.e.style.zIndex='';if(u.t&&u.w===i){if(o.o>0)tw(o,{o:0},.3,'in');continue}if(!o.P){const a=V.proj(V.world(C.X[i],C.FY)),y=o.y;cue('market.back','slide',{d:.30});tw(o,{x:a[0],q:1,k:a[2],r:0,o:1},.30,'io',0,k=>{const b=V.proj(V.world(C.X[i],C.FY));o.y=lerp(y,b[1],E.io(k))}).then(()=>{if(lifted<0)o.P=V.world(C.X[i],C.FY)})}}lifted=-1;mkey=''}
  const txt=(h,x,y,w)=>{const d=document.createElement('div');d.className='wtx';d.innerHTML=h;d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';cap.appendChild(d);return d};
  // one ware taken up and looked at
- function lift(i){const d=mkDeals(nd())[i],o=obj['w'+i],leg=d.k=='legend';lifted=i;busy=1;const my=seq;mode('ware');say(MKT[d.k],'');cap.innerHTML='';btns([]);cue('market.lift','slide',{d:.34,pan:pan(o.at[0])});const p=o.at;Object.assign(o,{P:null,x:p[0],y:p[1]-(o.up||0),k:p[2],up:0,lit:1});o.e.style.zIndex=5;V.set({...camRest(),z:.08,dim:.50,b:1.8,s:1.04});
-  const S=Math.min(V.H*.52,V.W*.32);tw(o,{x:V.W*(leg?.14:.31),y:V.H*.50+S*(leg?.22:.40),k:1,q:S*(leg?.62:1)/o.w,r:0},.40,'out').then(()=>{if(my==seq)busy=0});
+ function lift(i){const d=mkDeals(nd())[i],o=obj['w'+i],leg=d.k=='legend';lifted=i;const me=busy={},my=seq;mode('ware');say(MKT[d.k],'');cap.innerHTML='';btns([]);cue('market.lift','slide',{d:.34,pan:pan(o.at[0])});const p=o.at;Object.assign(o,{P:null,x:p[0],y:p[1]-(o.up||0),k:p[2],up:0,lit:1});o.e.style.zIndex=5;V.set({...camRest(),z:.08,dim:.50,b:1.8,s:1.04});
+  const S=Math.min(V.H*.52,V.W*.32);tw(o,{x:V.W*(leg?.14:.31),y:V.H*.50+S*(leg?.22:.40),k:1,q:S*(leg?.62:1)/o.w,r:0},.40,'out').then(()=>{if(my==seq&&busy===me)busy=0});
   if(leg){const w=V.H*.56/1.404,k=add(mk(d.leg),{x:V.W*.36,y:V.H*.60,w:w*.5,o:0,ry:-60,z:8});k.gone=0;tw(k,{y:V.H*.48,w,o:1,ry:0},.42,'out',.10).then(()=>{k.hot=1;k.up=1;k.no=true;k.fn=()=>{}})}
   const on=MKSPN[d.k]?`<em>Found only here</em>`:'';txt(`<b>You pay</b>${priceL(d).map(x=>`<p>${x}</p>`).join('')}<b>You get</b><p>${mkGetS(d)}</p>${on}`,V.W*.54,V.H*.24,Math.min(V.W*.38,560));
   btns([['Trade',()=>trade(i),1],['Put it back',()=>unlift()]])}
@@ -11102,16 +11109,17 @@ window.PlaceView=function(root){
    return tw(k,{w:S,rz:(i%2?1:-1)*5,gl:0,o:1},.42,'io',i*.10,q=>{const a=at(),e=E.io(q);k.x=lerp(x0,a[0],e);k.y=lerp(y0,a[1]-S*.80,e)-Math.sin(PI*q)*V.H*.06}).then(()=>{cue('market.give','slide',{d:.42,i,pan:pan(k.x)});if(realm()=='odin')setTimeout(()=>V.ripple(C.pay[0]+dx/V.cam.s,Y,1),V.still?0:120);const y=k.y;return tw(k,{ry:0},.42,'in',0,q=>{const a=at();k.x=a[0];k.y=lerp(y,a[1]+S*.85,E.in(q));k.clip=`inset(0 0 ${Math.max(0,V.H-a[1])}px 0)`})}).then(()=>drop(k))}));bump('n3')}
  // your cards in rows, to choose from
  function rows(id,o){say(o.t,G.hubMsg||o.s||'');cap.innerHTML='';btns(o.b);const L=G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).filter(o.f||(()=>true)),sel=o.sel||[];
-  if(mkey!=id||!cards.some(k=>!k.gone)){mkey=id;mode('deck');V.set({...camRest(),dim:.56,b:2.2,s:1.04});cards.filter(k=>!k.gone).forEach(drop);const at=grid(L.length),d=deckAt();let n=0;busy=1;const my=seq;cue('deck.out','slide',{n:L.length,d:.42+L.length*.016});
-   for(const j of [0,1,2]){const w=obj['w'+j];if(w&&!w.P)tw(w,{o:0},.25,'in')}
-   L.forEach((x,i)=>{const to=at(i),k=add(x.c,{...d,ry:-120});k.i=x.i;k.z=2+i;k.slot=to;k.big=Math.max(to.w,Math.min(V.H*.50/1.404,V.W*.30));k.no=o.no(x.r,x.i);k.el.classList.toggle('no',!!k.no);k.el.tabIndex=k.no?-1:0;k.el.setAttribute('role','button');k.el.setAttribute('aria-label',D[x.c.id][0]);tw(k,{...to,ry:0,rx:0,rz:Math.sin(i*7.3)*1.1,o:1},.42,'out',i*.016).then(()=>{k.hot=1;if(k.on)tw(k,{gl:.75,y:to.y-k.w*.10},.16,'out');if(++n==L.length&&my==seq)busy=0})});setTimeout(()=>{if(my==seq&&view=='deck')busy=0},V.still?0:450+L.length*18)}
+  if(mkey!=id||!cards.some(k=>!k.gone)){mkey=id;mode('deck');V.set({...camRest(),dim:.56,b:2.2,s:1.04});cards.filter(k=>!k.gone).forEach(drop);const at=grid(L.length),d=deckAt();let n=0;const me=busy={},my=seq;cue('deck.out','slide',{n:L.length,d:.42+L.length*.016});
+   for(let j=0;j<C.X.length;j++){const w=obj['w'+j];if(w&&!w.P)tw(w,{o:0},.25,'in')}
+   L.forEach((x,i)=>{const to=at(i),k=add(x.c,{...d,ry:-120});k.i=x.i;k.z=2+i;k.slot=to;k.big=Math.max(to.w,Math.min(V.H*.50/1.404,V.W*.30));k.no=o.no(x.r,x.i);k.el.classList.toggle('no',!!k.no);k.el.tabIndex=k.no?-1:0;k.el.setAttribute('role','button');k.el.setAttribute('aria-label',D[x.c.id][0]);tw(k,{...to,ry:0,rx:0,rz:Math.sin(i*7.3)*1.1,o:1},.42,'out',i*.016).then(()=>{k.hot=1;if(k.on)tw(k,{gl:.75,y:to.y-k.w*.10},.16,'out');if(++n==L.length&&my==seq&&busy===me)busy=0})});setTimeout(()=>{if(my==seq&&busy===me)busy=0},V.still?0:450+L.length*18)}
   cards.forEach(k=>{if(k.gone)return;k.fn=o.pick;const on=sel.includes(k.i);if(on!=!!k.on){k.on=on;if(k.hot)tw(k,{gl:on?.75:0,y:k.slot.y-(on?k.w*.10:0)},.16,'out')}k.el.setAttribute('aria-pressed',on)})}
  // cards that come out of the ware you bought
- function out_(id,L,o){if(mkey==id)return;mkey=id;mode('pick');clear();cap.innerHTML='';btns([]);say(o.t,o.s||'');busy=1;const my=seq,n=L.length,a=chestAt(),at=row(n,n>1?.47:.46,n>3?.44:.56);V.set({...camRest(),z:.08,dim:.50,b:1.8,s:1.04});V.burst(a[0],a[1],46,620);
-  return Promise.all(L.map((c,i)=>{const to=at(i),k=add(c,{x:a[0],y:a[1],w:to.w*.25,ry:o.back?180:-150,rz:(i-(n-1)/2)*12,z:20+i});k.j=i;return tw(k,{x:to.x,w:to.w,ry:o.back?180:0,rz:0},.50,'out',i*.11,q=>{if(!k.go){k.go=1;cue('market.card','slide',{d:.45,i,pan:pan(to.x)})}k.y=lerp(a[1],to.y,E.out(q))-Math.sin(PI*q)*V.H*.05}).then(()=>{k.hot=1;k.up=1;k.fn=o.pick||(()=>{});k.no=o.pick?0:true;k.el.tabIndex=0;k.el.setAttribute('role','button')})})).then(()=>{if(my!=seq)return;busy=0;if(o.shut)closeWare();btns(o.b||[])})}
+ function out_(id,L,o){if(mkey==id)return;mkey=id;mode('pick');clear();cap.innerHTML='';btns([]);say(o.t,o.s||'');const me=busy={},my=seq,n=L.length,a=chestAt(),at=row(n,n>1?.47:.46,n>3?.44:.56);V.set({...camRest(),z:.08,dim:.50,b:1.8,s:1.04});V.burst(a[0],a[1],46,620);
+  return Promise.all(L.map((c,i)=>{const to=at(i),k=add(c,{x:a[0],y:a[1],w:to.w*.25,ry:o.back?180:-150,rz:(i-(n-1)/2)*12,z:20+i});k.j=i;return tw(k,{x:to.x,w:to.w,ry:o.back?180:0,rz:0},.50,'out',i*.11,q=>{if(!k.go){k.go=1;cue('market.card','slide',{d:.45,i,pan:pan(to.x)})}k.y=lerp(a[1],to.y,E.out(q))-Math.sin(PI*q)*V.H*.05}).then(()=>{k.hot=1;k.up=1;k.fn=o.pick||(()=>{});k.no=o.pick?0:true;k.el.tabIndex=0;k.el.setAttribute('role','button')})})).then(()=>{if(my!=seq||busy!==me)return;busy=0;if(o.shut)closeWare();btns(o.b||[])})}
  const toDeck=async k=>{k.gone=1;k.hot=0;k.z=40;cue('market.done','chime');await tw(k,{x:V.W/2,y:V.H*.46,w:V.H*.60/1.404,gl:.3,ry:0},.28,'out');await wait(300);await tw(k,{...deckAt(),o:.3,gl:0},.34,'in');drop(k);bump('n3')},sinkBack=k0=>cards.filter(k=>k!=k0&&!k.gone).forEach((k,i)=>{const a=chestAt();k.gone=1;k.hot=0;tw(k,{x:a[0],y:a[1],w:k.w*.25,ry:150,o:.1},.36,'in',i*.04).then(()=>drop(k))});
  const closeWare=()=>{const o=obj['w'+lifted];if(o&&!o.P)tw(o,{y:V.H*1.5,o:0},.4,'in')};
- const run_=f=>async k=>{if(busy)return;busy=1;const my=seq;btns([]);cap.innerHTML='';try{await f(k)}catch(e){return fail(e)}if(my==seq)busy=0};
+ // busy holds a token: only the step that took it may give it back
+ const run_=f=>async k=>{if(busy)return;const me=busy={},my=seq;btns([]);cap.innerHTML='';try{await f(k)}catch(e){return fail(e)}if(my==seq&&busy===me)busy=0};
  function mkt(){const M=G.mk,n=nd(),d=M.dd||mkDeals(n)[M.i],no=['Back',()=>{snd('click');act('mkb')}],st=M.step;lifted=M.i;const once=(ok,why)=>(r,i)=>ok(r,i)?0:(why||true);
   const many=(t,s,max,lab,ok,why,b,back)=>rows(st,{t,s,sel:st=='give'?M.gave:M.sel,no:once(ok,why),pick:k=>{snd('click');act(b+k.i)},b:[...((st=='give'?M.gave:M.sel).length&&(st!='give'||M.gave.length==d.give)?[[lab,confirm_,1]]:[]),...(back?[no]:[])]});
   const confirm_=run_(async()=>{const S=st=='give'?M.gave:M.sel,L=cards.filter(k=>S.includes(k.i)&&!k.gone),R0=cards.filter(k=>!S.includes(k.i)&&!k.gone),q=deckAt();say(C.ttl,'');cue('forge.take','click');R0.forEach((k,i)=>{k.hot=0;k.gone=1;tw(k,{...q,o:.2,rz:0},.30,'in',i*.006).then(()=>drop(k))});
@@ -11382,5 +11390,6 @@ html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:
 .cd .tx i.kwg{font-style:italic;font-weight:inherit}
 `;document.head.appendChild(st)}catch(e){}
 </script>
+
 
 </body></html>
