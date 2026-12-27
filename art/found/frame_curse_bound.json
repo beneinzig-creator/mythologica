@@ -1,0 +1,12 @@
+{
+ "id": "fc_p",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached empty trading-card frame in other materials. The LAYOUT stays exactly the same, to the pixel: the same outer card edge with rounded corners, the same title bar, the same round cost seat at the top right, the same big picture window, the same type bar, the same big text box, all at exactly the same place and size, all completely empty. The picture window stays one flat pure black rectangle. The title bar, the cost seat, the type bar and the text box stay plain, flat, clear and light enough that small black print on them reads easily. Hand-painted, matte, old and worn like a printed card of the early 1990s. No letters, no numbers, no symbols, no Greek key, no laurel, nothing that belongs to one people. Flat front view. There is no number plate anywhere. The border is now heavy black iron, thick and pitted, and a real iron chain with big links is wrapped tightly all the way around the card along all four sides and riveted down at each corner with a massive square nail; the iron has bitten into the card. Dark dried red has run from the nails. No lock and no keyhole: it can never be opened. The panels are old parchment stained dull rust red, darkest at the edges, still light enough for black print in the middle.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "fr_cs.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ody_cache_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The Cave of the Nymphs on Ithaca, a sea cave in ancient Greece at night, where a treasure has been hidden. In the middle, large, near the viewer, one huge round flat stone slab, taller than a man, rough and sea-worn, with a worn old carving of waves around its rim, stands upright and leans against the dark mouth of a niche in the rock, closing it completely. Through the narrow crack along its left edge leaks a thin line of dim warm gold light, nothing more. In front of it lies a broad level floor of wet dark sand and flat rock, empty and clear, with a drag mark where the stone was once rolled. To the left stand tall ancient looms carved of stone with a few threads of sea-purple cloth still hanging on them, and big stone mixing bowls and jars; wild honeycombs hang in a cleft of the rock above. To the right the floor drops to a still black sea pool; faint green light from the water ripples on the wet cave roof. No people, no treasure to be seen, no chest, no coins, no flames. Quiet, secret, very old. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

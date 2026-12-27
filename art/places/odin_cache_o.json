@@ -1,0 +1,12 @@
+{
+ "id": "odin_cache_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the net has been hauled up out of the pool and hangs heavy, stretched and dripping from the iron hook, bulging with dull dark RED GOLD: arm rings, twisted neck rings, cups, a sword hilt, one small ring glowing a little redder than the rest. The water below is troubled with slow wide rings and a warm red-gold reflection, but EMPTY and open: nothing floats or lies in it. A few rings have slipped through the mesh and lie on the rock at the far back edge. No heap in front, no cards, no people, no flames, no sparkles.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_cache.png"
+ ]
+}

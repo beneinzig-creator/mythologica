@@ -52,3 +52,9 @@ html.plon .dlibw,html.plon .dfl,html.plnk #kdock{display:none!important}
 #plc .dct b{margin:0}#plc .dct p.sum{font:700 clamp(30px,7vh,74px)/1 var(--fd2);color:#ffe9b8}
 #plc .dent{position:absolute;z-index:41;left:12%;top:58%;width:34%;height:24%;border-radius:46% 54% 60% 40%/50% 44% 56% 50%;transform:rotate(-14deg);background:radial-gradient(ellipse at 56% 60%,#0a0603d9 0,#1a0f07a6 46%,#0000 72%);box-shadow:inset 5px 7px 12px #000c,inset -4px -5px 8px #ffdca04d,-2px -3px 5px #0009;pointer-events:none}
 #plc[data-r=wukong] .dst{filter:brightness(1.5)}
+#plc .bnd{position:absolute;left:0;top:0;transform-origin:0 50%;max-width:none;pointer-events:none;filter:brightness(.92) drop-shadow(3px 7px 5px #000d)}
+#plc .pc.crsd .fr{box-shadow:0 16px 30px #000c,0 0 calc(80px*var(--gl)) calc(14px*var(--gl)) #3b2350c0}
+#plc .fcl{font:italic clamp(14px,2.2vh,22px)/1.15 var(--fb2);color:#cbb6dc;transition:opacity .25s}#plc .fcl.ever{color:#f0a184}
+#plc .st .n2{transition:font-size .45s,color .45s}#plc .st.bigl .n2{font:700 clamp(34px,8.5vh,88px)/1.1 var(--fd2);color:#ffe9b8}
+#plc .crs em{color:#c08be6!important;text-shadow:0 0 12px #7a3ab8,0 1px 2px #000}
+#plc[data-p=fount][data-v=rest] .pbt{justify-content:center;left:0;right:0}

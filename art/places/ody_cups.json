@@ -1,0 +1,13 @@
+{
+ "id": "ody_cups",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The simple wide silver drinking cup with two handles that stands at the front left in the attached painting, twice. Two separate objects side by side, one alone in the middle of the left half, one alone in the middle of the right half, both equally large, not touching, seen from slightly above as if standing on a table, warm dim light from the upper left. Left: the cup empty, its dark inside clearly seen. Right: exactly the same cup, brim-full of clear water that glows soft pale gold. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_ody_fount.png"
+ ]
+}

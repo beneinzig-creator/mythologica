@@ -5,7 +5,7 @@ _pr=lambda f:open(S+f,encoding='utf-8').read()
 # the corner buttons wear the same bronze as in the hall
 _pc='\n'.join(l.replace('hallon','plon') for l in _pr('hall/hall.css').split('\n') if l.startswith('html.hallon') and '#tutc' not in l)
 _pb=_pr('places/places.js')
-for _k,_f in(('/*ORACLE*/','places/oracle.js'),('/*DEN*/','places/den.js')):   # the Oracle and the Gambler's den have files of their own
+for _k,_f in(('/*ORACLE*/','places/oracle.js'),('/*DEN*/','places/den.js'),('/*FINDS*/','places/finds.js')):   # the Oracle, the den and the three places of 27 Dec have files of their own
     assert _pb.count(_k)==1;_pb=_pb.replace(_k,_pr(_f))
 assert _pb.count("/*CSS*/''/*CSS*/")==1
 _PJS="\n/* ===== patch_places: the campfire, the crafting table and the altar ===== */\nconst PLDIR='art/game/places/';\ntry{"+_pr('places/scene.js')+"}catch(e){}\n"+_pb.replace("/*CSS*/''/*CSS*/",_pj.dumps(_pr('places/places.css')+'\n'+_pc))
