@@ -105,11 +105,13 @@ function tutText(s){if(s.k=='hover')return tutTouch()?s.mt:s.m;const ph=G.phase;
 {const _c=coachPost;coachPost=function(){if(typeof document==='undefined'||!document.createElement||!document.body)return _c.apply(this,arguments);
  const R=document.documentElement,on=tutOn();R.classList.toggle('tutfight',on);if(!on){const el=document.getElementById('tutc');if(el)el._h='';return _c.apply(this,arguments)}
  tutTick();const L=TUT[G.tut.i],s=tutStep();let el=document.getElementById('tutc');if(!s){if(el)el.style.display='none';return}
- if(!el){el=document.createElement('div');el.id='tutc';document.body.appendChild(el)}el.style.display='block';
+ if(!el){el=document.createElement('div');el.id='tutc';document.body.appendChild(el)}const up=el._h&&el.style.display!='none'?el.offsetHeight:0;el.style.display='block';
  const n=Math.min(G.tut.s+1,L.steps.length),d=tutDo(),nx=s.next&&G.phase=='main';
  const h=`<div class="tutch">${L.t}<span>${n} / ${L.steps.length}</span></div><i class="tutpr"><i style="width:${Math.round(n/L.steps.length*100)}%"></i></i><div class="tutcm">${tutText(s)}</div>`
   +(d?`<div class="tutdo">${d}</div>`:'')+`<div class="tutcb">${nx?'<button class="b" data-b="tutnext">Next</button>':''}<button class="tutx" data-b="tutmenu">Leave lesson</button></div>`;
- if(el._h!==h){el._h=h;el.innerHTML=h;el.classList.remove('nudge')}
+ if(el._h!==h){el._h=h;el.innerHTML=h;el.classList.remove('nudge');
+  /* it unrolls when the lesson begins; a longer text only draws it out further */
+  try{const nh=el.offsetHeight;if(window.HSC&&nh>up+4)HSC.open(el,up/nh)}catch(e){}}
  document.querySelectorAll('.tuthi').forEach(x=>x.classList.remove('tuthi'));const q=tutHi(s);if(q)try{document.querySelectorAll(q).forEach(x=>x.classList.add('tuthi'))}catch(e){}}}
 
 /* the hover step: resting the mouse on the named card is the move. The board is left alone, so the hover box stays open. */

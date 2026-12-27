@@ -11,7 +11,8 @@ const A=__dirname+'/../art/game/hall/';ok('all art is there',H.every(h=>fs.exist
 // the table behind you: its rooms, tables and the two things on each are there, and the four ways to sort leave no card out
 const PR=fs.readFileSync(__dirname+'/hall/props.js','utf8'),pn=[...new Set([...PR.matchAll(/'((?:ody|odin|wukong|thoth)_\w+)'/g)].map(m=>m[1]))];
 ok('every table has its paintings and things',H.every(h=>['side_','back_','table_'].every(k=>fs.existsSync(A+k+h+'.webp'))&&pn.filter(n=>n.startsWith(h+'_')).length>1)&&pn.every(n=>fs.existsSync(A+'prop_'+n+'.webp')));
-ok('table, draft, library and things are in the page',['HallTable','HallDraft','HallLibrary','HallProps'].every(x=>src.includes('window.'+x+'=function')));
+{const fs=require('fs'),R=__dirname+'/../art/game/hall/',ids=[...src.matchAll(/\{id:'((?:ody|odin|wk|th)\d)',h:/g)].map(m=>m[1]),miss=[...new Set(ids),...[1,2,3,4,5,6,7,8].map(i=>'j'+i)].filter(k=>!fs.existsSync(R+'les_'+k+'.webp'));ok('every lesson and journey page has its painting ('+new Set(ids).size+' lessons) '+miss,new Set(ids).size>=12&&!miss.length&&fs.existsSync(R+'seal.webp'))}
+ok('table, draft, library and things are in the page',['HallTable','HallDraft','HallLibrary','HallProps','HallLessons'].every(x=>src.includes('window.'+x+'=function')));
 ok('every card of a hero has a pile in each sort',R(`Object.keys(CHARS).every(h=>[...new Set([...CHARS[h].staples,...CHARS[h].pool])].every(id=>'CISEA'.includes(D[id][2])&&'CUR L'.includes(RAR[id]||'C')&&cost(mk(id))>=0&&cost(mk(id))<=9))`));
 ok('every button the hall presses exists',['data-b="tutmenu"','data-sx="open"','data-hs="open"','data-net="open"','data-b="cont"'].every(x=>src.split(x).length>2));
 // a saved run holding any card of the game must be offered on the first screen after loading

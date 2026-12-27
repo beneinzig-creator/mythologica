@@ -52,11 +52,12 @@ window.HallTable=function(root,o){
  let lost=false;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;o.fail&&o.fail()});
  // pictures: one hero's room at a time on the graphics card, the rest only in the browser's cache
  const SET=h=>['room_','hero_','side_','back_','table_'].map(k=>HALLDIR+k+h+'.webp');let texs=null,texH='',ld={};
- const fetchSet=h=>ld[h]||(ld[h]=Promise.all(SET(h).map(u=>{const i=new Image();i.src=u;return i.decode().then(()=>i)})).then(async a=>{if(PR)try{a.pr=await Promise.all(PR.names(h).map(n=>{const i=new Image();i.src=HALLDIR+'prop_'+n+'.webp';return i.decode().then(()=>i)}))}catch(e){}return a}).catch(e=>{delete ld[h];throw e}));
+ const pict=(u,n)=>{const i=new Image();i.src=u;return i.decode().then(()=>i,e=>{if(n)throw e;return new Promise(r=>setTimeout(r,350)).then(()=>pict(u,1))})};   // one dropped file is asked for again
+ const fetchSet=h=>ld[h]||(ld[h]=Promise.all(SET(h).map(u=>pict(u))).then(async a=>{if(PR)try{a.pr=await Promise.all(PR.names(h).map(n=>pict(HALLDIR+'prop_'+n+'.webp')))}catch(e){}return a}).catch(e=>{delete ld[h];throw e}));
  async function bind(h){if(texH==h)return;const im=await fetchSet(h),bm=await Promise.all(im.map(i=>createImageBitmap(i)));if(texs)texs.forEach(t=>gl.deleteTexture(t));if(PR&&im.pr)PR.bind(h,im.pr);
   texs=bm.map((b,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);b.close();return t});texH=h}
  // ---- the camera ----
- const box=document.createElement('div');box.className='tbl';box.innerHTML='<div class="crd"></div><div class="lite"></div><div class="tui"><div class="tt"></div><button class="beg tbk"></button></div>';root.insertBefore(box,root.querySelector('.veil'));
+ const box=document.createElement('div');box.className='tbl';box.innerHTML='<div class="crd"></div><div class="lite"></div><div class="tui"><div class="tt"></div><div class="trw"><span class="tbx"></span><button class="beg tbk"></button></div></div><div class="nit"></div>';root.insertBefore(box,root.querySelector('.veil'));
  const crd=box.querySelector('.crd'),lite=box.querySelector('.lite');
  // one soft shadow, blurred once and shared: a live blur under every card is too slow when 86 of them fly
  try{const k=document.createElement('canvas');k.width=140;k.height=180;const x=k.getContext('2d');x.shadowColor='#000';x.shadowBlur=15;x.shadowOffsetX=400;x.fillRect(-400+22,22,96,136);const st=document.createElement('style');st.textContent='#hall .ts{background-image:url('+k.toDataURL()+')!important}';document.head.appendChild(st)}catch(e){}
@@ -85,7 +86,7 @@ window.HallTable=function(root,o){
   const I=[(f*k-i*h),-(b*k-c*h),(b*i-c*f),-(d*k-i*e),(a*k-c*e),-(a*i-c*d),(d*h-f*e),-(a*h-b*e),(a*f-b*d)].map(v=>v/D);qm=new Float32Array([I[0],I[3],I[6],I[1],I[4],I[7],I[2],I[5],I[8]])}
  // ---- cards ----
  const CW=104,CH=146,THK=.022,now=()=>performance.now()/1000;let scene=null,ptr=null,hov=null;
- const KEYS=['x','d','h','a','f','w'];
+ const KEYS=['x','d','h','a','f','w','l'];   // l: how far it is raised towards you, standing on its near edge
  // the corners of a card on screen: middle at x,d; h up; turned by a; f 0 face down .. 1 face up; leaning towards you by k
  function corners(x,d,h,a,f,w,k){const hh=w*CH/CW/2,hw=w/2,ca=Math.cos(a),sa=Math.sin(a),ph=PI*(1-f),cf=Math.cos(ph),sf=Math.sin(ph),ck=Math.cos(k),sk=Math.sin(k),P=[];
   for(const [i,j] of [[-1,1],[1,1],[1,-1],[-1,-1]]){const lx=i*hw*cf,lz=Math.abs(sf)*hw*(1+i*Math.sign(sf||1))*.9,ly=j*hh,y1=ly*ck,z1=lz+(ly+hh)*sk*.9,p=proj(at(x+lx*ca+y1*sa,d-lx*sa+y1*ca,h+z1+.004));if(!p)return null;P.push([p[0],p[1]])}return P}
@@ -93,7 +94,7 @@ window.HallTable=function(root,o){
  function edge(c,x,d,h,a,f,w,k){const t=w*THK,hh=w*CH/CW/2,hw=w/2,ca=Math.cos(a),sa=Math.sin(a),ph=PI*(1-f),cf=Math.cos(ph),sf=Math.sin(ph),sg=Math.sign(sf||1);let nx=-Math.abs(sf)*.9*sg,nz=cf;if(nz<0){nx=-nx;nz=-nz}const nl=Math.hypot(nx,nz);nx/=nl;nz/=nl;const on=Math.abs(cf)<.2,ck=Math.cos(k),sk=Math.sin(k),P=[];
   for(const [i,j] of [[-1,1],[1,1],[1,-1],[-1,-1]]){const q=on?sg:i,o=on?(i>0?0:t):t,lx=q*hw*cf-nx*o,lz=Math.abs(sf)*hw*(1+q*sg)*.9-nz*o,ly=j*hh,y1=ly*ck+(on?0:o*sk*nz),z1=lz+(ly+hh)*sk*.9,p=proj(at(x+lx*ca+y1*sa,d-lx*sa+y1*ca,h+z1+.004));if(!p)return null;P.push([p[0],p[1]])}return P}
  function place(c){const v=c.hv,b=c.big?lerp(c.w,c.big,v):c.w,gx=(b-c.w)/2,sx=c.big?Math.max(-gx*.8,Math.min(gx*.8,-c.x*.12))*v:-c.x*.10*v,d=c.d+(c.big?(mid()-c.d)*.35*v:.01*v),h=c.h+v*(c.big?.06:.20)*(c.up1||1),lim=c.big&&v?Math.max(0,across(d-b*.7)*.5*(1-h/A)-b*.53):9,x=c.x+sx+(Math.max(-lim,Math.min(lim,c.x+sx))-c.x-sx)*v,   // an enlarged card stays inside the window
-  a=c.a*(1-v),f=c.f,w=b,k=v*(c.big?.05:.10),P=corners(x,d,h,a,f,w,k);
+  a=c.a*(1-v),f=c.f,w=b,k=v*(c.big?.05:.10)+c.l,P=corners(x,d,h,a,f,w,k);
   if(!P){c.el.style.display=c.eg.style.display='none';c.sh.style.display='none';return}
   if(c.cov!=c.cv0){c.cv0=c.cov;c.el.style.visibility=c.cov?'hidden':''}if(c.cov){c.el.style.display='';c.sh.style.display=c.eg.style.display='none';return}
   const up=f>.5;if(up!=c.up){c.up=up;c.el.classList.toggle('dn',!up)}const Q=up?P:[P[1],P[0],P[3],P[2]];
@@ -104,7 +105,7 @@ window.HallTable=function(root,o){
   c.sh.style.display='';c.sh.style.transform=o.homog(100,140,S)+' translate(-20px,-20px)';c.sh.style.opacity=cl(.78-h*1.1).toFixed(3)}
  // a new card; html '' is a bare back
  function add(html,st,Z){const e=document.createElement('div'),s=document.createElement('div'),eg=document.createElement('div');eg.className='te';e.className='tc dn';s.className='ts';e.style.setProperty('--z',Z||2.3);e.innerHTML=html+`<i class="tcb" style="background-image:url(art/game/back/back_${hero}.jpg)"></i>`;crd.append(s,eg,e);
-  const c=Object.assign({el:e,sh:s,eg,Z:Z||2.3,x:0,d:0,h:0,a:0,f:0,w:.3,hv:0,z:0,A:null,hot:0,up:false},st);cards.push(c);return c}
+  const c=Object.assign({el:e,sh:s,eg,Z:Z||2.3,x:0,d:0,h:0,a:0,f:0,w:.3,l:0,hv:0,z:0,A:null,hot:0,up:false},st);cards.push(c);return c}
  const face=(c,html)=>c.el.insertAdjacentHTML('afterbegin',html);
  const drop=c=>{c.el.remove();c.eg.remove();c.sh.remove();cards=cards.filter(k=>k!=c);if(hov==c)hov=null};
  // send a card somewhere: after `wait`, over `dur` seconds, rising by `lift` on the way
@@ -114,7 +115,7 @@ window.HallTable=function(root,o){
   side();if(scene&&scene.tick)scene.tick(t)}
  // which card the pointer is on: where a card lies counts first, so a lifted one never hides its neighbours
  const inQ=(P,x,y)=>{if(!P)return false;let s=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4],k=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(k*s<0)return false;s=k||s}return true};
- function aim(){if(!ptr||!on||dir!=0||!cam){hov=null;return}let b=null;for(const c of cards)if(c.hot&&!c.A&&inQ(corners(c.x,c.d,c.h,c.a,c.f,c.w,0),...ptr)&&(!b||c.z>b.z))b=c;if(!b&&hov&&hov.hot&&!hov.A){const r=hov.el.getBoundingClientRect();if(ptr[0]>r.left&&ptr[0]<r.right&&ptr[1]>r.top&&ptr[1]<r.bottom)b=hov}hov=b}
+ function aim(){if(!ptr||!on||dir!=0||!cam){hov=null;return}let b=null;for(const c of cards)if(c.hot&&!c.A&&inQ(corners(c.x,c.d,c.h,c.a,c.f,c.w,c.l),...ptr)&&(!b||c.z>b.z))b=c;if(!b&&hov&&hov.hot&&!hov.A){const r=hov.el.getBoundingClientRect();if(ptr[0]>r.left&&ptr[0]<r.right&&ptr[1]>r.top&&ptr[1]<r.bottom)b=hov}hov=b}
  crd.addEventListener('pointermove',e=>{ptr=[e.clientX,e.clientY];aim()});crd.addEventListener('pointerleave',()=>{ptr=null;hov=null});
  // on a touch screen the first tap lifts a card, the second one takes it
  let armed=null,tch=false;crd.addEventListener('pointerdown',e=>{tch=e.pointerType=='touch';ptr=[e.clientX,e.clientY];aim()});
@@ -132,19 +133,27 @@ window.HallTable=function(root,o){
  function rowScene(list){let L=[];const n=list.length,slot=i=>{const k=Math.min(1,across(mid())*.93/(n*.315*A+(n-1)*.075*A)),w=.315*A*k,gp=.075*A*k;return {x:-(n-1)/2*(w+gp)+i*(w+gp),d:mid()+Math.sin(i*3.1)*.012,h:0,a:Math.sin(i*7.3+2)*.035,f:1,w}},pile=i=>({x:0,d:mid(),h:(n-1-i)*.006,a:(i-1.5)*.03,f:0});
   return {begin(){L=list.map((h,i)=>add(h,{...pile(i),w:slot(i).w,z:n-i}))},arrive(){L.forEach((c,i)=>{mv(c,slot(i),.12+i*.17,.62,.20,()=>{c.z=i;c.hot=1})})},layout(){L.forEach((c,i)=>{if(c.hot)Object.assign(c,slot(i))})},leave(){L.forEach((c,i)=>{c.hot=0;mv(c,pile(i),0,.38,.2)})}}}
  const loading=()=>{try{if(typeof AL!='undefined'&&AL&&AL.on)return true}catch(e){}const l=document.getElementById('ldov');return !!l&&l.classList.contains('on')};
+ const nit=box.querySelector('.nit'),wait=ms=>new Promise(r=>setTimeout(r,ms));let pend=0;   // nit: the dark between two tables
  const api={get on(){return on},get full(){return full},get busy(){return dir!=0},get u(){return u},preload:h=>{fetchSet(h).catch(()=>0)},
   get still(){return still},get hero(){return hero},get scene(){return scene},A,add,face,drop,mv,mid,across,pic,rowScene,now,
   // a draught over the table; and how far to each side the wood is free between the two things, at a height in the painting
   gust:s=>{if(PR&&!still)PR.gust(s)},props:()=>PR&&PL?{PR,PL}:null,free:Y=>PL?Math.min(IW/2-PL[0].X-PL[0].W*.46,PL[1].X-PL[1].W*.46-IW/2)*g.at(Y)[1]:1e9,
   // where a spot on the table is on the screen right now
   spot:(x,d,h)=>cam&&g?proj(at(x,d,h||0)):null,
-  info(i){box.querySelector('.tt').innerHTML=i.title;const b=box.querySelector('.tbk');b.style.display=i.back?'':'none';if(i.back)o.text(b,i.back)},box,
-  async open(h,sc,rs){if(on||lost)return false;on=true;hero=h;still=rs;try{await Promise.race([bind(h),new Promise((_,r)=>setTimeout(()=>r(Error('slow')),9000))])}catch(e){on=false;return false}
-   g=geo(h);stand();quad(o.quad(h));crd.innerHTML='';cards=[];hov=ptr=null;scene=sc;u=still?1:0;if(sc.begin()===false){on=false;scene=null;return false}dir=still?0:1;T0=now();last=0;pcam=null;full=false;root.classList.add('tb');cv.style.display='block';box.style.display='block';box.classList.toggle('up',still);if(still&&sc.arrive)sc.arrive();return true},
+  info(i){box.querySelector('.tt').innerHTML=i.title;const b=box.querySelector('.tbk');b.style.display=i.back?'':'none';if(i.back)o.text(b,i.back);const x=box.querySelector('.tbx');x.innerHTML='';for(const n of i.btn||[])if(n){const e=document.createElement('button');e.className=n[2]?'beg':'lk';e.dataset.tb=n[1];o.text(e,n[0]);x.appendChild(e)}},box,
+  warm:h=>{if(!ld[h])SET(h).concat(PR?PR.names(h).map(n=>HALLDIR+'prop_'+n+'.webp'):[]).forEach(u=>{new Image().src=u})},
+  // another hero's table in the same place: a draught, the candles go out; in the dark the room is changed (fn puts the new cards down); they light again
+  async swap(h,fn){const f=nit;let ok=true;if(!still){this.gust(2.4);PR&&PR.snuff&&PR.snuff(0);await wait(90)}f.style.transition=still?'none':'opacity .30s ease-in';f.style.opacity=1;const t=wait(still?0:310);try{await Promise.race([fetchSet(h),new Promise((_,r)=>setTimeout(()=>r(Error('slow')),9000))]);await t;await bind(h)}catch(e){ok=false;await t}
+   if(!on||dir!=0)return ok;if(ok){hero=h;g=geo(h);stand();quad(o.quad(h));fn&&fn()}await wait(still?0:40);PR&&PR.snuff&&PR.snuff(1);f.style.transition=still?'none':'opacity .55s ease-out';f.style.opacity=0;return ok},
+  // the next thing to do at the same table
+  next(sc){if(!on||dir!=0)return false;unside();if(scene&&scene.free)scene.free();crd.innerHTML='';cards=[];hov=null;scene=sc;if(sc.begin()===false){this.end();return false}pend=1;return true},
+  async open(h,sc,rs,here){if(on||lost)return false;on=true;hero=h;still=rs;try{await Promise.race([bind(h),new Promise((_,r)=>setTimeout(()=>r(Error('slow')),9000))])}catch(e){on=false;return false}
+   g=geo(h);stand();quad(o.quad(h));crd.innerHTML='';cards=[];hov=ptr=null;scene=sc;u=still||here?1:0;pend=0;if(sc.begin()===false){on=false;scene=null;return false}dir=still||here?0:1;T0=now();last=0;nit.style.transition='none';nit.style.opacity=0;PR&&PR.snuff&&PR.snuff(1);pcam=null;full=false;root.classList.add('tb');cv.style.display='block';box.style.display='block';box.classList.toggle('up',u==1);if(u==1)pend=1;return true},
   close(){if(!on||dir<0)return;if(still){this.end();return}dir=-1;T0=now();box.classList.remove('up');hov=null;unside();if(scene&&scene.leave)scene.leave()},
   end(){unside();if(scene&&scene.free)scene.free();on=false;dir=0;u=0;full=false;hov=null;scene=null;root.classList.remove('tb','tbf');cv.style.display='none';box.style.display='none';crd.innerHTML='';cards=[]},
   render(){if(!on||!g)return;const t=performance.now()/1000,dt=last?Math.min(.05,t-last):.016;last=t;
    if(dir>0&&u==0&&loading())T0=t;   // the turn waits behind the act's loading screen, so that nobody misses it
+   if(pend&&!loading()){pend=0;if(scene&&scene.arrive)scene.arrive()}
    if(dir>0){u=cl((t-T0)/2.75);if(u>=1){dir=0;T0=t;box.classList.add('up');if(scene&&scene.arrive)scene.arrive()}}else if(dir<0){u=1-cl((t-T0-.30)/2.1);if(u<=0){this.end();return}}
    full=u>.12;root.classList.toggle('tbf',full);cv.style.opacity=full?1:ss(u/.07).toFixed(3);
    cam=camAt(u);
