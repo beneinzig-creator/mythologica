@@ -1,0 +1,60 @@
+// ut85_events: special spots drawn from a pool (patch_events)
+const vm=require('vm'),fs=require('fs');
+let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
+const store={};
+const el=()=>({style:{},dataset:{},classList:{add(){},remove(){},contains:()=>false,toggle(){}},appendChild(){},setAttribute(){},addEventListener(){}});
+const ctx=vm.createContext({innerWidth:1280,innerHeight:720,sendBeacon:()=>0,fetch:()=>Promise.resolve({}),window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=v},removeItem:k=>{delete store[k]}},
+ document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],createElement:el,head:{appendChild:()=>{}},body:{appendChild:()=>{}},addEventListener:()=>{},documentElement:{classList:{add(){},remove(){},contains:()=>false,toggle(){}},style:{setProperty(){}},dataset:{}}}});
+vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
+
+// 1. placement
+const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
+R(`function tally(h,a3){const o={n:0,near:0,inner:0,edge:0,orc:0,twin:0,miss:0,cnt:0,rep:0,el:0,link:0,k:{},hop:{}};let last=[];for(let i=0;i<400;i++){const w=genWeb();G={ch:h,web:w,p:side([],20),a3:a3?1:0,trail:{},pos:0};const N=w.nodes,H=evHops(N),e=N.filter(n=>EV[n.t]);o.n++;if(e.length!=3||new Set(e.map(n=>n.t)).size!=3||N.length!=26)o.cnt++;
+ e.forEach(n=>{o.k[n.t]=(o.k[n.t]||0)+1;o.hop[H[n.id]]=(o.hop[H[n.id]]||0)+1;if(H[n.id]<2)o.near++;if(n.id<6)o.inner++;if(EV[n.t].edge==1&&n.id<14)o.edge++;if(n.t=='oracle'&&n.id>13)o.orc++;if(n.o!=null||n.el)o.link++});
+ const f=N.filter(n=>n.t=='fight'&&!n.el),c={};f.forEach(n=>c[n.o]=(c[n.o]||0)+1);if(Object.values(c).some(v=>v>2))o.twin++;if(EN.some((x,i)=>!c[i]))o.miss++;if(N.filter(n=>n.el).length!=2)o.el++;if(f.length!=9)o.cnt++;
+ if(i&&last.join()==w.ev.join())o.rep++;last=w.ev}return o}`);
+for(const h of ['ody','odin','wukong','thoth','act3']){const o=J(`(()=>{setChar('${h=='act3'?'ody':h}');G=null;newRun();${h=='act3'?'applyA3();G.a3=1;':''}return tally('${h=='act3'?'ody':h}',${h=='act3'})})()`);
+ ok(h+': 26 stops, 3 different special spots, 9 regular fights',o.cnt==0);ok(h+': none next to the start or on the first ring',o.near==0&&o.inner==0);ok(h+': treasure, grave and gambler only on the outer ring',o.edge==0);ok(h+': oracle never on the outer ring',o.orc==0);
+ ok(h+': no foe more than twice, none missing, 2 elites, no leftovers',o.twin==0&&(h=='act3'||o.miss==0)&&o.el==0&&o.link==0);ok(h+': all 5 turn up, never the same three twice running',Object.keys(o.k).length==5&&o.rep==0);console.log('   ',JSON.stringify(o.k),'roads from the start',JSON.stringify(o.hop),h=='act3'?'maps missing a foe '+o.miss:'')}
+// 2. play each one
+const at=(t,life=20,act=3)=>R(`setChar('ody');G=null;do{newRun()}while(!G.web.ev.includes('${t}'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};G.act=${act};var ND=G.web.nodes.find(n=>n.t=='${t}');G.pos=ND.id;G.phase='loc';render();var L0=G.p.recs.length`);
+at('host',10);R(`bt('evsrest')`);ok('hosts: rest heals 8',R('G.p.life')==18&&R('ND.used.t')==1);R(`bt('evsgift')`);ok('hosts: only one choice',R('G.act')==3);R(`bt('hdone')`);ok('hosts: used up after leaving',R('ND.done')==1&&R('G.phase')=='map');
+at('host',18);R(`bt('evsrest')`);ok('hosts: healing stops at the maximum',R('G.p.life')==20);
+at('host');R(`bt('evsgift')`);ok('hosts: gift is 2 action points',R('G.act')==5);
+let win=0,lose=0,bad=0;for(let i=0;i<60;i++){at('host');R(`bt('evsgames');var A=evArmy().sort((a,b)=>b.c.a-a.c.a)[0],PW=A.c.a;bt('evc'+A.i)`);const m=R('G.evs.msg'),v=+m.match(/rival had power (\d)/)[1],w=R('PW')>=v;if(!!R('G.evs.win')!=w)bad++;R(`bt('evb')`);if(R('G.evs.k')!='show')bad++;R(`bt('evk')`);
+ if(w){win++;if(R('G.evs.k')!='pick'||R(`evOff(ND,'games').length`)!=3)bad++;R(`bt('evb')`);if(R('G.phase')!='evt')bad++;R(`bt('evp1')`);if(R('G.p.recs.length')!=R('L0')+1)bad++}else{lose++;if(R('G.p.recs.length')!=R('L0'))bad++}if(!R('ND.used.t')||R('G.phase')!='loc')bad++}
+ok(`hosts: games follow the power shown (${win} won, ${lose} lost)`,bad==0&&win>3&&lose>3);
+at('oracle');ok('oracle: tells nothing before you ask',!R('evSeen()')&&!R(`nodeTip(G.web.nodes[0]).includes(BOSS[evGuards()[0]].n.split(',')[0])`));R(`bt('evsswap')`);ok('oracle: no change before you ask',R('G.act')==3&&!R('ND.used.t'));R(`bt('evsask')`);ok('oracle: names the 1 guardian, free',R('evGuards().length')==1&&R('G.act')==3&&R('G.web.orc')==R('ND.id')&&!R('ND.used.t'));ok('oracle: map tips carry the name',R(`nodeTip(G.web.nodes[0]).includes(BOSS[G.web.gd[0]].n.split(',')[0])`));
+R(`var GD0=G.web.gd[0];bt('evsswap');var NW=G.web.gd[0]`);ok('oracle: changing the guardian is free',R('GD0!=NW')&&R('G.act')==3);ok('oracle: nothing names the new guardian',R(`![G.hubMsg,nodeTip(ND),nodeTip(G.web.nodes[0]),evSeen()].join().includes(BOSS[NW].n.split(',')[0])`));R(`bt('evsswap')`);ok('oracle: only once',R('G.web.gd[0]')==R('NW')&&R('G.act')==3);
+R(`otgOffer()`);ok('oracle: that guardian alone waits at the end',R('G.bs.length')==1&&R('G.bs[0]')==R('NW')&&R('G.phase')=='bossp');R(`bossPick(NW)`);ok('the boss fight starts',R('G.boss')==1&&R('G.bi')==R('NW'));
+at('oracle');R(`bt('evsfog')`);ok('oracle: no fog to lift on a flat map',R('G.web.lit')==null&&!R('ND.used.t'));R(`window.__m3={fog:1};bt('evsfog')`);ok('oracle: lifting the fog is free and uses her up',R('G.web.lit')==R('ND.id')&&R('G.act')==3&&R('ND.used.t')==1);R(`bt('evsask')`);ok('oracle: fog or guardian, not both',!R('ND.used.see')&&!R('evSeen()'));
+at('oracle');R(`bt('evsask');bt('evsfog')`);ok('oracle: guardian or fog, not both',R('G.web.lit')==null);R(`window.__m3=0`);
+at('oracle',20,0);R(`var g0=evGuards()[0];bt('evsask')`);ok('oracle: no action points needed',R('evSeen()')!='');R(`bt('hdone')`);ok('oracle: can come back later',!R('ND.done'));
+at('cache');R(`bt('evsdig');var O1=evOff(ND).join();bt('evb');bt('hdone')`);ok('treasure: leaving without digging keeps it',!R('ND.done')&&R('G.phase')=='map');R(`G.phase='loc';bt('evsdig')`);ok('treasure: same 2 Rares on coming back',R('evOff(ND).join()')==R('O1')&&R(`ND.off.every(x=>RAR[x]=='R')`));
+R(`bt('evp0')`);ok('treasure: 1 Rare joins, once',R('G.p.recs.length')==R('L0')+1&&R('ND.used.t')==1);R(`bt('evsdig')`);ok('treasure: cannot dig twice',R('G.phase')=='loc');
+at('grave');R(`bt('evsrob');bt('evp0')`);ok('grave: an upgraded Rare and a Grave Curse',R('G.p.recs.length')==R('L0')+2&&R(`G.p.recs.some(r=>RAR[r.id]=='R'&&r.k==1)`)&&R(`G.p.recs.at(-1).id`)=='gcurse');
+ok('curse: cannot be traded, wagered, upgraded or drafted',R(`!mkOkGive({give:1},{id:'gcurse'})&&!denOk('cups',{id:'gcurse'})&&!mkUpgable(nrMk('gcurse'))&&!POOL.includes('gcurse')`));
+R(`G.act=1;G.pos=G.web.nodes.find(n=>n.t=='craft').id;G.phase='loc';bt('hrem');G.rm=G.p.recs.findIndex(r=>r.id=='gcurse');bt('rmyes')`);ok('curse: a crafting table removes it',!R(`G.p.recs.some(r=>r.id=='gcurse')`));
+R(`G.fi=0;G.rt[0]=0;G.elt=0;G.boss=0;fight();G.phase='main';var gc=mk('gcurse');G.p.hand=[gc];G.p.mana=5;G.p.life=12;cast(gc)`);ok('curse: costs 2 mana and 2 life, draws a card',R('G.p.life')==10&&R('G.p.mana')==3&&R('G.p.hand.length')==1&&R('G.p.hand[0]!==gc'));
+// the den
+{const c={};for(let i=0;i<120;i++){at('oracle');const a=R(`bt('evsask');G.web.gd[0]`);R(`bt('evsswap')`);const b=R('G.web.gd[0]');c[(b-a+3)%3]=(c[(b-a+3)%3]||0)+1}ok('oracle: either of the other two can come '+JSON.stringify(c),!c[0]&&c[1]>25&&c[2]>25)}
+const den=(g,life=14,act=0)=>{at('den',life,act);R(`G.p.recs.push(nrMk(mkPoolR('U')[0]));ND.used={gm:['${g}','pot','wheel'],co:3};G.hubMsg='';L0=G.p.recs.length;render()`)};
+at('den',14,0);ok('den: 3 coins, 3 different games, no action points needed',R('ND.used.co')==3&&R('new Set(ND.used.gm).size')==3);
+{const seen={};for(let i=0;i<200;i++)R('var u={used:{}};denInit(u);u.used.gm')&&JSON.parse(R('JSON.stringify(u.used.gm)')).forEach(k=>seen[k]=1);ok('den: all 7 games come up',Object.keys(seen).length==7)}
+const tl={};let db=0;const many=(g,N,f)=>{for(let i=0;i<N;i++){den(g);f()}};
+{const c={};many('wheel',300,()=>{const m=R('G.p.max');R(`bt('evswheel')`);const d=R('G.p.max')-m;c[d]=(c[d]||0)+1;if(R('ND.used.co')!=2||R('G.p.life')!=14+Math.max(0,d)||R('DWH[G.evs.s]')!=d)db++});ok('wheel: every slot, life follows, picture matches '+JSON.stringify(c),db==0&&Object.keys(c).length==4);db=0}
+{let w=0,l=0,t=0;many('dice',300,()=>{R(`bt('evsdice')`);const d=R('G.p.life')-14;d==6?w++:d==-4?l++:d==0?t++:db++});ok(`bones: ${w} won, ${l} lost, ${t} tied`,db==0&&w>90&&l>90&&t>10)}
+{let w=0,h=0;many('anvil',250,()=>{R(`bt('evsanvil');var I=G.p.recs.findIndex(mkUpgable),R0=JSON.stringify(G.p.recs[I]);bt('evc'+I)`);if(R('G.evs.k')=='du'){R(`bt('evb')`);if(R('G.evs.k')!='du')db++;R(`bt('evu0')`);w++;if(R('G.p.recs[I].k')!=1)db++}else{h++;if(R('JSON.stringify(G.p.recs[I])')==R('R0'))db++;if(R(`mk(G.p.recs[I].id,G.p.recs[I]).d`)<1&&R(`isC(mk(G.p.recs[I].id))`))db++}});ok(`anvil: ${w} upgraded, ${h} damaged`,db==0&&w>105&&w<170&&h>75)}
+R(`var cc=mk('spear',Object.assign(nrMk('spear'),{c:-1}))`);ok('anvil: a damaged card really costs 1 more',R('cost(cc)')==R(`cost(mk('spear'))`)+1);
+{let w=0,h=0;many('cut',250,()=>{R(`bt('evscut');bt('evc0')`);const d=R('G.p.recs.length')-R('L0');d==-1?w++:d==1?h++:db++});ok(`cut the deck: ${w} removed, ${h} added`,db==0&&w>105&&w<170&&h>75)}
+{let w=0,h=0;many('cups',250,()=>{R(`bt('evscups');bt('evc'+(L0-1));bt('evb')`);if(R('G.evs.k')!='cups')db++;R(`bt('evt1')`);const d=R('G.p.recs.length')-R('L0');d==1?w++:d==-1?h++:db++});ok(`two cups: ${w} copied, ${h} lost`,db==0&&w>105&&w<170&&h>75)}
+{let c={},f1=0;for(let i=0;i<600;i++){den('pot',14,1);R(`bt('evspot')`);if(R('G.act')!=0||R('ND.used.co')!=2)db++;if(R('G.evs.k')=='pot'){f1++;if(R('G.evs.n')!=2)db++;R(`bt('evt1')`)}const d=R('G.act');c[d]=(c[d]||0)+1}ok('double or nothing: stakes your own point, '+f1+' of 600 first flips won, then 0 or 4 '+JSON.stringify(c),db==0&&Object.keys(c).join()=='0,4'&&f1>285&&f1<375&&c[4]>135);
+ let g=0;for(let i=0;i<60;i++){den('pot',14,1);R(`bt('evspot')`);if(R('G.evs.k')!='pot')continue;g++;R(`bt('evt0')`);if(R('G.act')!=2)db++}ok('double or nothing: stopping after one win turns 1 into 2',db==0&&g>5);den('pot',14,0);R(`bt('evspot')`);ok('double or nothing: closed without an action point',R('G.phase')=='loc'&&R('ND.used.co')==3)}
+{let c={};many('hilo',250,()=>{R(`bt('evshilo');var a=denCost(G.evs.q[0]),b=denCost(G.evs.q[1]);bt(b>=a?'evt0':'evt1')`);if(R('G.evs.n')!=1)db++;R(`bt('evt2')`);if(R('G.p.life')!=17)db++});den('hilo');R(`bt('evshilo');for(let k=0;k<3;k++){const a=denCost(G.evs.q[k]),b=denCost(G.evs.q[k+1]);bt(b>=a?'evt0':'evt1')}`);ok('high or low: 1 right heals 3, 3 right gives a Rare',db==0&&R(`RAR[G.p.recs.at(-1).id]`)=='R'&&R('G.p.recs.length')==R('L0')+1);
+ den('hilo');R(`G.p.recs=G.p.recs.slice(0,3).map(()=>nrMk('spear')).concat(nrMk('spear'),nrMk('spear'),nrMk(POOL.find(x=>D[x][1]>=4)));bt('evshilo');G.evs.q=[0,5,1,2];bt('evt1')`);ok('high or low: a mistake pays nothing',R('G.evs.ttl')=='Wrong')}
+den('wheel');for(let i=0;i<3;i++)R(`bt('evswheel');bt('evk')`);ok('den: closes when the coins are spent',R('ND.used.t')==1&&R('G.phase')=='loc');R(`bt('evswheel')`);ok('den: no fourth game',R('G.phase')=='loc');
+den('wheel');R(`bt('evswheel');bt('evk');bt('hdone')`);ok('den: leftover coins wait for you',!R('ND.done')&&R('ND.used.co')==2);
+// 3. saving in the middle of a choice
+at('grave');R(`bt('evsrob');var OF=ND.off.join();if(typeof saveRun=='function')saveRun();G=null;loadRun()`);ok('save and load keeps the open choice',R('G.phase')=='evt'&&R('mkNode().off.join()')==R('OF'));
+console.log(f?f+' FAILED':'ALL OK',n);process.exit(f?1:0);

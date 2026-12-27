@@ -296,7 +296,7 @@ const JOURNEY=[
  {t:'The map',m:'Each act is a web of places. Moving costs <b>action points</b> (⚡). Winning a fight earns a <b>victory point</b> (🏆) and more action points. Gold-starred fights are <b>elites</b>: harder, with better rewards. You can see how strong the next opponent will be before you go.'},
  {t:'Places to visit',m:'<b>Campfires</b> heal you. <b>Crafting tables</b> let you draft a new card or remove a weak one. <b>Altars</b> let you duplicate or upgrade a card. Each costs action points, so plan your route.'},
  {t:'Prestige',m:'After a win, every army member of yours that survived earns <b>Prestige</b>: a permanent upgrade, such as more power, health or a lower cost. Keeping your army alive makes your deck stronger.'},
- {t:'The guardian',m:'After 4 victory points, return to the centre of the map and make your offering at the altar. Two <b>guardians</b> answer: choose which boss to face. Each boss has a <b>trump</b>, a rule-bending card it casts on its first turn.'},
+ {t:'The guardian',m:'After 4 victory points, return to the centre of the map and make your offering at the altar. A <b>guardian</b> answers: the boss that ends the act. It has a <b>trump</b>, a rule-bending card it casts on its first turn.'},
  {t:'Act II',m:'Beat the guardian and you travel to a random other hero\'s realm with your deck, healed by 10. Its enemies were built for another hero, so expect surprises.'},
  {t:'Ready',m:'That\'s the whole loop: draft, travel, fight, upgrade, defeat the guardian. Tips will appear the first time you reach each screen in a run. You can switch them off in How to play.'}
 ];
@@ -311,7 +311,7 @@ const TIPS={
  'main:thoth':'<b>Your first fight.</b> You get 2 mana a turn. Sunder splits an army member into its Spirit (all its power) and Body (all its health); its Name goes to its owner\'s items. Click a Name or an amulet in your items to put it on an army member, or speak a spare Name (◆+2) once a turn for mana.',
  main:'<b>Your first fight.</b> You get 2 mana a turn. Offer army members (click 💀) for more. Click a card\'s form label to switch between attack and defense form. Damage stays on army members between turns.',
  kleos:'<b>Prestige.</b> Each of your surviving army members earns a permanent upgrade. Pick one for each.',
- bossp:'<b>The guardian.</b> Choose which boss to face. Each boss casts its trump on its first turn: a card that changes the rules of the fight.',
+ bossp:'<b>The guardian.</b> This is the boss that ends the act. It casts its trump on its first turn: a card that changes the rules of the fight.',
  a2:'<b>Act II.</b> You\'re in another hero\'s realm now. These enemies were built for a different hero, so read their trumps carefully.'
 };
 /* v108: the turn-start message names the hero's own mana source (every hero can still offer) */

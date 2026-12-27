@@ -427,12 +427,13 @@ function botMkVal(id){return RATE[id]==null?5:RATE[id]}
 function botRv(r){return botMkVal(r.id)+r.k}
 function botMkPick(d){const p=G.p;return p.recs.map((r,i)=>i).filter(i=>mkOkGive(d,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,d.give)}
 // The bot takes a deal when it looks worth it, preferring the ones higher in MKORD. BOTMK limits it to one deal (sims).
-const MKORD=['legend','bounty','double','transmute','foreign','mastery','path','clear','eye','vital','tyrian','credit','tradeup','bulk','stall','two','smith','trojan','swap','shell','crate','mirror','blood','heart','clean','restore','sell','hands'];
-function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),wk=p.recs.map(botRv).sort((a,b)=>a-b),safe=x=>p.life-x>=Math.min(14,p.max-2);
+const MKORD=['legend','parcel','hunt','bounty','double','transmute','foreign','mastery','path','clear','eye','vital','tyrian','credit','tradeup','bulk','stall','two','smith','trojan','swap','shell','crate','heart','clean','restore','sell','hands'];
+function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),wk=p.recs.map(botRv).sort((a,b)=>a-b);
  const nC=p.recs.filter(r=>RAR[r.id]=='C').length,minR=Math.min(99,...p.recs.filter(r=>RAR[r.id]=='R').map(botRv)),bestCU=Math.max(0,...p.recs.filter(r=>['C','U'].includes(RAR[r.id])).map(botRv));
- let want=d=>({eye:p.max-d.maxl>=16,vital:p.max-d.maxl>=16,tyrian:p.max-d.maxl>=16,credit:true,tradeup:minR<=5.5,bulk:nC>=3&&p.recs.length>=10,stall:safe(d.life),
-  two:p.recs.length>=12&&wk[1]<=4,smith:wk[0]<=4.5&&p.recs.length>=8,trojan:nC>=1,swap:wk[0]<=4.5,shell:wk[0]<=4.5,crate:wk[0]<=4.5,mirror:safe(d.life)&&bestCU>=6,
-  blood:safe(d.life),heart:p.life*2>=p.max||safe(d.heart),clean:safe(d.life)&&p.recs.length>=10&&wk[1]<=4,restore:G.act>=3,legend:p.max-d.maxl>=14,bounty:G.web.nodes.some(n=>n.t=='fight'&&n.el&&!n.cleared),double:minR<=6,transmute:nC>=3&&p.max-d.maxl>=16,foreign:wk[1]<=4.5,mastery:mkMastIds().length>0&&safe(d.life),path:G.act>=1,clear:p.life<p.max*.6,sell:p.life<=p.max-8&&p.recs.length>=9&&wk[0]<=4.5,hands:p.recs.length>=12&&wk[1]<=3.5})[d.k];
+ const gd=p.recs.filter(mkGood).map(botRv).sort((a,b)=>a-b);
+ let want=d=>({parcel:true,hunt:true,eye:gd[1]<=6,vital:gd[0]<=5.5,tyrian:wk[0]<=4.5,credit:true,tradeup:minR<=5.5,bulk:nC>=3&&p.recs.length>=10,stall:wk[0]<=4.5,
+  two:p.recs.length>=12&&wk[1]<=4,smith:wk[0]<=4.5&&p.recs.length>=8,trojan:nC>=1,swap:wk[0]<=4.5,shell:wk[0]<=4.5,crate:wk[0]<=4.5,
+  heart:wk[0]<=4.5,clean:p.recs.length>=10&&wk[1]<=4,restore:G.act>=3,legend:gd[2]<=6.5,bounty:G.web.nodes.some(n=>n.t=='fight'&&n.el&&!n.cleared),double:minR<=6,transmute:nC>=3,foreign:wk[1]<=4.5,mastery:mkMastIds().length>0,path:G.act>=1,clear:p.life<p.max*.6,sell:p.life<=p.max-8&&p.recs.length>=9&&wk[0]<=4.5,hands:p.recs.length>=12&&wk[1]<=3.5})[d.k];
  if(typeof BOTMK!='undefined'){const w0=want;want=d=>d.k==BOTMK&&(typeof BOTALW!='undefined'||w0(d))}
  const d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>MKORD.indexOf(a.k)-MKORD.indexOf(b.k))[0];
  if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));
@@ -511,3 +512,19 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 {const _bm=botMain;botMain=function(){try{if(typeof FBSET!=='undefined')['testudo','bastion','plunder','ossuary','doct','wall','shield','hearth'].forEach(i=>FBSET.delete(i))}catch(e){}return _bm.apply(this,arguments)}}
 /* Testudo: first put the ready Phalanx into defense form, so the whole line advances under the shield-roof */
 {const _ex=exec;exec=function(c,pl){try{if(c&&c.id=='testudo'&&G.ch==='ody'&&!G.atkd)cr(G.p).filter(x=>has(x,'p')&&!x.def&&!x.sw&&!x.tap&&!x.sick&&!has(x,'k')).forEach(x=>hd('s:'+x.u))}catch(e){}return _ex.apply(this,arguments)}}
+
+/* ===== special spots (patch_events) ===== */
+RATE.gcurse=-2;
+function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
+ for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
+  if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
+  else if(nd.t=='oracle')break;else if(nd.t=='cache')bt('evsdig');else if(nd.t=='grave')bt('evsrob');
+  else{botDen(nd);break}
+  for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}
+ nd.skip=1;if(G.phase=='evt'){G.evs=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
+{const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];return nd&&typeof EV!='undefined'&&EV[nd.t]?botEvent():_bl.apply(this,arguments)}}
+{const _bs=botScore;botScore=function(n){if(typeof EV!='undefined'&&EV[n.t])return n.done||n.skip?0:n.t=='den'?(G.act>=1?6:0):n.t=='oracle'?3:10;return _bs.apply(this,arguments)}}
+{const _bs=botScore;botScore=function(n){if(G.mkParcel&&n.id==G.mkParcel.to)return 14;return _bs.apply(this,arguments)}}
+function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','anvil','cut','dice','wheel','cups'].find(k=>u.gm.includes(k)&&!DEN[k][3](p)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
+ const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
+ else{const i=p.recs.map((r,i)=>i).filter(i=>denOk(S.g,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b]))[0];bt('evc'+i)}}}

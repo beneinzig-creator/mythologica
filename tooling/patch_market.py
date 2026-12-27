@@ -1,18 +1,9 @@
-# patch_market: the barter market, a new map spot (Ben, Dec 2026). There is no gold in the game, so the merchant
-# trades life or cards.
-# - genWeb adds exactly 1 market to every act map (Ben: one per act). It is placed in a free spot on the
-#   map (never closer than 84 to another spot) and linked to its 2 nearest spots without crossing an existing route.
-# - Visiting is free; making a deal costs 1 action point, like a campfire or altar, on top of the deal's price. One deal
-#   per market, then it closes. Walking away is free (the market closes too, like the other rest stops).
-# - Each market shows 3 deals, drawn from the realm's mix (Mímir wants blood, the Night Market wants cards...):
-#     swap    give up 1 card              -> choose 1 of 3 cards (Common/Uncommon, Rare now and then)
-#     two     give up 2 cards             -> choose 1 of 3 Uncommon/Rare cards (half Rares)
-#     blood   pay 4 life                  -> upgrade any card (not Legendary)
-#     vital   pay 2 max life for good     -> choose 1 of 3 Rare cards
-#     legend  (only 1 market in 8)  pay 6 max life for good AND give up 2 Uncommon-or-better cards -> one named
-#             Legendary, shown up front. Ben's rule: Legendaries must be a hard decision, never easy.
-#   Max life is a real, permanent cost: outside fights your life can't be healed above it (instCap). A deal never
-#   takes max life below 10. Realm prices: Norse life prices -1; Act III every life and max-life price +1.
+# patch_market: the barter market, a map spot (Ben, Dec 2026). There is no gold in the game: the merchant trades in cards and
+# action points and hands out side quests. Ben, Dec 26: nothing here costs life or max life.
+# - 2 markets per map, dealt with the other stops (patch_bigmap). Visiting is free; a deal costs action points (1 unless it
+#   says more) on top of its price. One deal per market, then it closes. Walking away closes it too.
+# - Each market shows 3 deals from the realm's mix. Legendaries must be a hard decision, never easy (Ben).
+# - Quests: parcel (carry it to the other market, which is marked on the map), hunt (beat a named regular foe), bounty (beat an elite).
 # - The cards on offer are hidden until you pay (like the crafting table's draft); the Legendary is shown.
 # - Sims can turn markets off with MKTN=0 and read every deal from G.mkLog.
 
@@ -31,13 +22,13 @@ function mktAdd(W){try{if(!W||!W.nodes||!MKTN)return W;const N=W.nodes,E=W.edges
 {const g0=genWeb;genWeb=function(){return mktAdd(g0.apply(this,arguments))}}
 function mkRlm(){try{return RLM()}catch(e){return 'ody'}}
 const MKR={
- ody:{nm:'Phoenician Trader',line:"A Phoenician ship's master has spread his wares on the beach. He takes no coin, only offerings: a card from your deck, or your own strength.",w:{trade:3,supply:3,tradein:2,crate:2},lm:0,sp:'trojan'},
- odin:{nm:"Mímir's Well",line:"Mímir's head keeps the well of wisdom. Odin paid him an eye for one drink. He takes blood more gladly than cards.",w:{upg:3,rare:3,deck:3,supply:2},lm:-1,sp:'eye'},
- wukong:{nm:'Night Market',line:'Lanterns sway over a ghost market on the road west. The fox-spirit stallkeepers love to haggle over cards.',w:{trade:3,crate:3,tradein:3},lm:0,sp:'shell'},
- thoth:{nm:'Bazaar of the Nile',line:"A scribe weighs every trade on the scales of Ma'at: your heart against a feather.",w:{upg:3,deck:3,trade:2},lm:0,sp:'heart'},
- act3:{nm:'Merchants of Tyre',line:'The traders of Tyre still deal in the shadow of the war in heaven. Their prices have grown with their pride.',w:{rare:3,trade:2,tradein:2,upg:2},lm:1,mm:1,sp:'tyrian'}};
+ ody:{nm:'Phoenician Trader',line:"A Phoenician ship's master has spread his wares on the beach. He takes no coin, only cards from your deck.",w:{trade:3,supply:3,tradein:2,crate:2},sp:'trojan'},
+ odin:{nm:"Mímir's Well",line:"Mímir's head keeps the well of wisdom. Odin paid him an eye for one drink. He asks less than an eye of you, but he asks for good cards.",w:{upg:3,rare:3,deck:3,supply:2},sp:'eye'},
+ wukong:{nm:'Night Market',line:'Lanterns sway over a ghost market on the road west. The fox-spirit stallkeepers love to haggle over cards.',w:{trade:3,crate:3,tradein:3},sp:'shell'},
+ thoth:{nm:'Bazaar of the Nile',line:"A scribe weighs every trade on the scales of Ma'at: your heart against a feather.",w:{upg:3,deck:3,trade:2},sp:'heart'},
+ act3:{nm:'Merchants of Tyre',line:'The traders of Tyre still deal in the shadow of the war in heaven. Pride is the one thing they never sell.',w:{rare:3,trade:2,tradein:2,upg:2},sp:'tyrian'}};
 // Ben (Dec 14): similar deals share one slot on the wheel; when that slot comes up, each deal in it is equally likely.
-const MKFAM={trade:['swap','two','stall'],rare:['vital','credit'],tradein:['tradeup','bulk'],upg:['blood','smith'],deck:['clean','mirror'],supply:['sell','hands','restore'],crate:['crate']};
+const MKFAM={trade:['swap','two','stall'],rare:['vital','credit'],tradein:['tradeup','bulk'],upg:['smith'],deck:['clean'],supply:['sell','hands','restore'],crate:['crate'],quest:['parcel','hunt']};
 const MKBIG={foreign:['foreign'],transmute:['transmute'],mastery:['mastery'],chart:['path','clear']};
 const MKLEG=['legend','bounty','double'];
 const MKALL=[].concat(...Object.values(MKFAM),...Object.values(MKBIG),MKLEG);
@@ -45,29 +36,34 @@ const MKSPN={trojan:'ody',eye:'odin',shell:'wukong',heart:'thoth',tyrian:'act3'}
 var MKSP=.35,MKFORCE='',MKBG=.5;
 const MKW={swap:{C:5,U:4,R:.7,L:0},two:{C:0,U:3,R:3,L:0},vital:{C:0,U:0,R:1,L:0},stall:{C:3,U:3,R:2,L:0}};
 function mkInfo(){return MKR[mkRlm()]||MKR.ody}
-function mkMake(k){const R=mkInfo(),lm=R.lm||0,mm=R.mm||0;return {
- swap:{give:1,rw:'pick',W:'swap'},two:{give:2,rw:'pick',W:'two'},blood:{life:4+lm,rw:'upg',n:1},vital:{maxl:2+mm,rw:'pick',W:'vital'},
- sell:{give:1,rw:'heal',amt:8},hands:{give:2,rw:'ap',amt:2},mirror:{life:5+lm,rw:'dup'},clean:{life:3+lm,rw:'rem',n:2},crate:{give:1,rw:'crate'},
+/* Ben, Dec 26: nothing in the market costs life or max life; health is the Occultist's price */
+function mkMake(k){return {
+ swap:{give:1,rw:'pick',W:'swap'},two:{give:2,rw:'pick',W:'two'},vital:{give:1,gf:'good',ap:2,rw:'pick',W:'vital'},
+ sell:{give:1,rw:'heal',amt:8},hands:{give:2,rw:'ap',amt:2},clean:{rw:'rem',n:2},crate:{give:1,rw:'crate'},
  smith:{give:1,rw:'upg',n:2,diff:1},tradeup:{give:1,gf:'R',rw:'pick',W:'vital'},bulk:{give:3,gf:'C',rw:'pick',W:'vital'},credit:{debt:2,rw:'pick',W:'vital'},
- restore:{ap:2,rw:'restore',amt:3},stall:{life:6+lm,rw:'pick',W:'stall',n:5},
- foreign:{give:2,rw:'foreign'},transmute:{maxl:3+mm,rw:'transmute',n:3},mastery:{life:6+lm,rw:'mastery'},path:{life:3+lm,rw:'path'},clear:{give:1,rw:'clear'},
- bounty:{risk:5+mm,rw:'bounty'},double:{give:1,gf:'R',rw:'double'},
- trojan:{rw:'trojan'},eye:{maxl:4+mm,rw:'pick',W:'vital',n:5,up:1},shell:{give:1,rw:'shell'},heart:{heart:5+lm,rw:'upg',n:1},tyrian:{maxl:3+mm,rw:'upg',n:2,same:1},
- legend:{maxl:6+mm,give:2,gf:'good',rw:'legend'}}[k]}
+ restore:{ap:2,rw:'restore',amt:3},stall:{give:1,ap:2,rw:'pick',W:'stall',n:5},
+ parcel:{rw:'parcel'},hunt:{rw:'hunt'},
+ foreign:{give:2,rw:'foreign'},transmute:{ap:2,rw:'transmute',n:3},mastery:{ap:3,rw:'mastery'},path:{ap:2,rw:'path'},clear:{give:1,rw:'clear'},
+ bounty:{risk:1,rw:'bounty'},double:{give:1,gf:'R',rw:'double'},
+ trojan:{rw:'trojan'},eye:{give:2,gf:'good',rw:'pick',W:'vital',n:5,up:1},shell:{give:1,rw:'shell'},heart:{give:1,rw:'upg',n:2,same:1},tyrian:{give:1,ap:2,rw:'upg',n:2,same:1},
+ legend:{give:3,ap:2,gf:'good',rw:'legend'}}[k]}
 function mkD(k){const d=mkMake(k);d.k=k;return d}
 const mkAny=a=>a[Math.random()*a.length|0];
 function mkSpin(w){const tot=Object.values(w).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const k in w){r-=w[k];if(r<0)return k}return Object.keys(w).slice(-1)[0]}
 function mkLegOf(){const L=POOL.filter(x=>RAR[x]=='L');return mkAny(L)}
-function mkDeals(nd){if(nd.deals)return nd.deals;const R=mkInfo(),w={};for(const f in MKFAM)w[f]=R.w[f]||1;const ks=[];
+function mkDeals(nd){if(nd.deals)return nd.deals;const R=mkInfo(),w={};for(const f in MKFAM)w[f]=R.w[f]||(f=='quest'?3:1);const ks=[];
  // slots 1 and 2: everyday deals from two different families; slot 3: a big deal half the time
  for(let i=0;i<3;i++){if(i==2&&Math.random()<MKBG){ks.push(mkAny(MKBIG[mkSpin({foreign:1,transmute:1,mastery:1,chart:1})]));break}const f=mkSpin(w);delete w[f];ks.push(mkAny(MKFAM[f]))}
  const D2=ks.map(mkD);
  if(R.sp&&Math.random()<MKSP)D2[1]=mkD(R.sp);
  if(Math.random()<MKL)D2[2]=mkD(mkAny(MKLEG));
  if(MKFORCE&&!D2.some(d=>d.k==MKFORCE))D2[0]=mkD(MKFORCE);
- D2.forEach(d=>{if(d.k=='legend')d.leg=mkLegOf()});
+ D2.forEach(d=>{if(d.k=='legend')d.leg=mkLegOf();if(d.k=='hunt'){const a=mkHuntable();d.tg=a.length?mkAny(a).o:-1}});
  return nd.deals=D2}
-const MKT={swap:'Swap',two:'Two for one',blood:'Blood for craft',vital:'Strength for power',sell:'Sell for supplies',hands:'Hired hands',mirror:'Blood mirror',clean:'Clean slate',crate:'Sealed crate',smith:'Master smith',tradeup:'Trade up',bulk:'Bulk lot',credit:'On credit',restore:'Restore strength',stall:'Pick of the stall',trojan:'The Trojan gift',foreign:'Foreign wares',transmute:'Transmutation',mastery:'Mastery',path:'Hidden path',clear:'Bribed guards',bounty:"The merchant's bounty",double:'Double or nothing',eye:'An eye for wisdom',shell:"The fox's shell game",heart:'Weighing of the heart',tyrian:'Tyrian purple',legend:'Legendary price'};
+const MKT={parcel:'Deliver a parcel',hunt:'The hunt',swap:'Swap',two:'Two for one',blood:'Blood for craft',vital:'Quality for power',sell:'Sell for supplies',hands:'Hired hands',mirror:'Blood mirror',clean:'Clean slate',crate:'Sealed crate',smith:'Master smith',tradeup:'Trade up',bulk:'Bulk lot',credit:'On credit',restore:'Restore strength',stall:'Pick of the stall',trojan:'The Trojan gift',foreign:'Foreign wares',transmute:'Transmutation',mastery:'Mastery',path:'Hidden path',clear:'Bribed guards',bounty:"The merchant's bounty",double:'Double or nothing',eye:'An eye for wisdom',shell:"The fox's shell game",heart:'Weighing of the heart',tyrian:'Tyrian purple',legend:'Legendary price'};
+function mkHuntable(){try{return G.web.nodes.filter(n=>n.t=='fight'&&!n.el&&!n.cleared)}catch(e){return []}}
+function mkTg(d){try{return d.tg>=0?fo(d.tg).n:'a foe'}catch(e){return 'a foe'}}
+const mkOther=()=>G.web.nodes.find(n=>n.t=='market'&&n.id!=G.pos);
 function mkGood(r){return ['U','R','L'].includes(RAR[r.id])}
 function mkOkGive(d,r){return d.gf=='good'?mkGood(r):d.gf=='R'?RAR[r.id]=='R':d.gf=='C'?RAR[r.id]=='C':true}
 function mkUpgable(r){try{return RAR[r.id]!='L'&&upgOpts(r).length>0}catch(e){return false}}
@@ -80,28 +76,32 @@ function mkWhy(d){const p=G.p,ap=d.ap||1;if(G.act<ap)return 'You need '+ap+' act
  if(d.give){const ok=p.recs.filter(r=>mkOkGive(d,r)).length;if(ok<d.give)return d.gf=='good'?'You need '+d.give+' Uncommon or better cards.':d.gf=='R'?'You need a Rare card to trade.':d.gf=='C'?'You need '+d.give+' Common cards.':'Not enough cards.'}
  if(p.recs.length-(d.give||0)+mkGain(d)<6)return 'Your library is too small.';
  if(d.rw=='rem'&&p.recs.length<7)return 'Your library is too small.';
- if(d.rw=='upg'&&p.recs.filter(mkUpgable).length<(d.diff?d.n+(d.give||0):1))return 'No card here can be upgraded.';
+ if(d.rw=='upg'&&p.recs.filter(mkUpgable).length<((d.diff?d.n:1)+(d.give||0)))return 'No card here can be upgraded.';
  if(d.rw=='dup'&&!p.recs.some(r=>['C','U'].includes(RAR[r.id])))return 'You have no Common or Uncommon card.';
  if(d.rw=='trojan'&&!p.recs.some(r=>RAR[r.id]=='C'))return 'You have no Common card.';
  if(d.rw=='transmute'&&!p.recs.some(r=>RAR[r.id]=='C'))return 'You have no Common card.';
  if(d.rw=='mastery'&&!mkMastIds().length)return 'You need 2 copies of a card that can be upgraded.';
  if(d.rw=='path'&&!mkPathTo())return 'No elite fight is left to reach.';
  if(d.rw=='clear'&&!mkClearable().length)return G.fi>=FLOORS-1?'You must win your last fight yourself.':'No regular fight is left.';
+ if(d.rw=='parcel'&&G.mkParcel)return 'You already carry a parcel.';
+ if(d.rw=='parcel'&&!mkOther())return 'There is no other market on this map.';
+ if(d.rw=='hunt'&&G.mkHunt)return 'You are already on a hunt.';
+ if(d.rw=='hunt'&&!mkHuntable().some(n=>n.o==d.tg))return 'That foe is already beaten.';
  if(d.rw=='bounty'&&G.mkBounty)return 'You already hold a bounty.';
  if(d.rw=='bounty'&&!G.web.nodes.some(n=>n.t=='fight'&&n.el&&!n.cleared))return 'No elite fight is left on this map.';
  if(d.rw=='double'&&G.mkStake)return 'You already have a stake riding.';
  return ''}
 function mkPriceA(d){const a=[];if(d.life)a.push(d.life+' life');if(d.heart)a.push('Nothing if your life is at least half your max; otherwise '+d.heart+' life');if(d.maxl)a.push(d.maxl+' max life, for good');
  if(d.give)a.push(d.give+(d.gf=='good'?' Uncommon-or-better':d.gf=='R'?' Rare':d.gf=='C'?' Common':'')+' card'+(d.give>1?'s':'')+' from your deck');
- if(d.rw=='trojan')a.push('A random Common card from your deck');if(d.risk)a.push('If you fail: '+d.risk+' max life');if(d.debt)a.push('Later: your next '+d.debt+' victories give no action points');
+ if(d.rw=='trojan')a.push('A random Common card from your deck');if(d.risk)a.push('If you fail: a random Uncommon-or-better card from your deck');if(d.debt)a.push('Later: your next '+d.debt+' victories give no action points');
  a.push((d.ap||1)+' action point'+((d.ap||1)>1?'s':''));return a}
 function mkPriceL(d){return mkPriceA(d).map(x=>'<div>'+x+'</div>').join('')}
 function mkPrice(d){const s=mkPriceA(d).join(', ');return s[0].toUpperCase()+s.slice(1)}
-function mkGetS(d){return {swap:'Choose 1 of 3 cards (mostly Common and Uncommon)',two:'Choose 1 of 3 Uncommon or Rare cards',blood:'Upgrade any card except a Legendary',vital:'Choose 1 of 3 Rare cards',
+function mkGetS(d){return {parcel:'Carry a parcel to the other market (marked on your map) before this act ends: choose 1 of 3 Rare cards',hunt:'Beat <b>'+mkTg(d)+'</b> before this act ends: choose 1 of 3 Uncommon or Rare cards',swap:'Choose 1 of 3 cards (mostly Common and Uncommon)',two:'Choose 1 of 3 Uncommon or Rare cards',blood:'Upgrade any card except a Legendary',vital:'Choose 1 of 3 Rare cards',
  sell:'Heal '+d.amt+' life',hands:d.amt+' action points',mirror:'Copy a Common or Uncommon card',clean:'Remove up to '+d.n+' cards from your deck',crate:'1 random card, unseen until opened: 1 in 4 is a Rare',
  smith:'Upgrade 2 different cards',tradeup:'Choose 1 of 3 Rare cards',bulk:'Choose 1 of 3 Rare cards',credit:'Choose 1 of 3 Rare cards now',restore:'+'+d.amt+' max life (and '+d.amt+' life)',
  stall:'Choose 1 of 5 cards of any rarity except Legendary',trojan:'A random Rare card',eye:'Choose 1 of 5 Rare cards; it arrives upgraded',shell:'Pick 1 of 3 face-down cards: one Rare, two Commons',
- heart:'Upgrade any card except a Legendary',tyrian:'Upgrade 1 card twice',
+ heart:'Upgrade 1 card twice',tyrian:'Upgrade 1 card twice',
  foreign:"Choose 1 of 3 Uncommon or Rare cards from another hero's set",transmute:'Choose up to 3 Common cards: each becomes a random Uncommon of the same kind (army member or spell)',mastery:'Every copy of one card gets the upgrade you pick',
  path:'A new path from this market to an elite fight',clear:'Choose a regular fight: it counts as won, without a battle (no reward, no action points)',
  bounty:'Beat an elite before this act ends: choose 1 of 2 Legendaries',double:'Win your next fight losing 5 life or less: choose 1 of 2 Legendaries. Lose more: your Rare is gone',legend:'The Legendary <b>'+(d.leg?D[d.leg][0]:'')+'</b>'}[d.k]}
@@ -114,13 +114,13 @@ function mkNode(){return G.web.nodes[G.pos]}
 function mkForeign(){const me=(G&&G.ch)||CH,ids=[];for(const h of ['ody','odin','wukong','thoth'])if(h!=me&&CHARS[h])CHARS[h].pool.forEach(x=>{if(['U','R'].includes(RAR[x])&&!ids.includes(x))ids.push(x)});return ids}
 function mkMastIds(){const c={};G.p.recs.forEach(r=>{if(mkUpgable(r))c[r.id]=(c[r.id]||0)+1});return Object.keys(c).filter(k=>c[k]>=2)}
 function mkPathTo(){const me=mkNode(),N=G.web.nodes;return N.filter(n=>n.t=='fight'&&n.el&&!n.cleared&&!me.adj.includes(n.id)).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0]}
-function mkClearable(){if(G.fi>=FLOORS-1)return [];const seen={};return G.web.nodes.filter(n=>{if(n.t!='fight'||n.el||n.cleared||seen[n.o])return false;seen[n.o]=1;return true})}
+function mkClearable(){if(G.fi>=FLOORS-1)return [];const seen={};return G.web.nodes.filter(n=>{if(n.t!='fight'||n.el||n.cleared||seen[n.o]||G.mkHunt&&G.mkHunt.o==n.o)return false;seen[n.o]=1;return true})}
 function mkLeg2(){const L=POOL.filter(x=>RAR[x]=='L');return sh(L.slice()).slice(0,2)}
 const nrMk=id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0});
 function mkPay(d){const p=G.p;G.act-=(d.ap||1);if(d.life)p.life-=d.life;if(d.heart&&p.life*2<p.max)p.life-=d.heart;if(d.maxl){p.max-=d.maxl;if(p.life>p.max)p.life=p.max}if(d.debt)G.mkDebt=(G.mkDebt||0)+d.debt;
  if(G.mk&&G.mk.gave&&G.mk.gave.length){const gv=G.mk.gave.slice().sort((a,b)=>b-a);G.mk.lost=gv.map(i=>p.recs[i].id);gv.forEach(i=>p.recs.splice(i,1))}
  const nd=mkNode();nd.used=nd.used||{};nd.used.t=1;(G.mkLog=G.mkLog||[]).push({k:d.k,act:G.a3?3:G.a2?2:1,leg:d.leg||0,lost:(G.mk&&G.mk.lost)||[]})}
-function mkDone(msg){const pd=G.mk&&G.mk.pend;G.mk=0;G.phase=pd?'map':'loc';G.lib=0;G.hubMsg=msg||'The trade is done.';if(pd)G.msg=G.hubMsg;render()}
+function mkDone(msg){const pd=G.mk&&G.mk.pend,bk=pd&&G.mk.back;G.mk=0;G.phase=pd&&!bk?'map':'loc';G.lib=0;G.hubMsg=msg||'The trade is done.';if(pd)G.msg=G.hubMsg;render()}
 function mkReward(d){const p=G.p,M=G.mk;
  if(d.rw=='pick'){M.off=mkOffers(MKW[d.W],d.n);M.step='pick';return render()}
  if(d.rw=='heal'){const b=p.life,cap=p.max;p.life=Math.min(cap,p.life+d.amt);return mkDone('You heal '+(p.life-b)+' life.')}
@@ -138,6 +138,8 @@ function mkReward(d){const p=G.p,M=G.mk;
  if(d.rw=='mastery'){M.step='mast';M.rm=-1;return render()}
  if(d.rw=='path'){const e=mkPathTo(),me=mkNode();me.adj.push(e.id);e.adj.push(me.id);G.web.edges.push([me.id,e.id]);return mkDone('A hidden path now leads from here to '+fo(e.o).n+', an elite fight.')}
  if(d.rw=='clear'){M.step='clear';return render()}
+ if(d.rw=='parcel'){const o=mkOther();G.mkParcel={to:o.id};G.web.mark=o.id;return mkDone('The parcel is yours to carry. The other market is marked on your map.')}
+ if(d.rw=='hunt'){G.mkHunt={o:d.tg};return mkDone('The hunt is on: beat '+mkTg(d)+' before this act ends.')}
  if(d.rw=='bounty'){G.mkBounty={act:G.a3?3:G.a2?2:1,risk:d.risk};return mkDone('The bounty is set. Beat an elite before this act ends.')}
  if(d.rw=='double'){G.mkStake={id:G.mk.lost[0],l0:null};return mkDone('Your '+D[G.mk.lost[0]][0]+' is staked on your next fight.')}}
 function mkStart(i){const nd=mkNode(),d=mkDeals(nd)[i];if(!d||(nd.used&&nd.used.t)||mkWhy(d))return render();
@@ -168,14 +170,17 @@ function mkBt(b){const nd=mkNode(),M=G.mk,d=M&&(M.dd||mkDeals(nd)[M.i]),p=G.p;if
 // Legendary wagers settle after a fight (called from the victory code) and at the end of an act.
 function mkWin(){const p=G.p;
  if(G.mkStake&&G.mkStake.l0!=null){const lost=G.mkStake.l0-p.life,id=G.mkStake.id;G.mkStake=0;(G.mkPend=G.mkPend||[]).push(lost<=5?{off:mkLeg2(),msg:'You won the wager (you lost '+Math.max(0,lost)+' life). Choose your Legendary.'}:{note:'You lost '+lost+' life in that fight. The merchant keeps your '+D[id][0]+'.'})}
+ {const nd=mkNode();if(G.mkHunt&&!G.elt&&nd&&nd.o==G.mkHunt.o){G.mkHunt=0;(G.mkPend=G.mkPend||[]).push({off:mkOffers(MKW.two),ttl:'The hunt is over',msg:'The merchant keeps their word. Choose your reward.'})}}
  if(G.elt&&G.mkBounty){G.mkBounty=0;(G.mkPend=G.mkPend||[]).push({off:mkLeg2(),msg:'The bounty is yours. Choose your Legendary.'})}}
-function mkActEnd(){const p=G.p;let m='';if(G.mkBounty){const k=G.mkBounty.risk||5;G.mkBounty=0;p.max=Math.max(10,p.max-k);if(p.life>p.max)p.life=p.max;m='You failed the merchant\'s bounty: '+k+' max life is gone. '}return m}
+function mkActEnd(){let m='';G.mkParcel=0;G.mkHunt=0;if(G.mkBounty){G.mkBounty=0;const a=G.p.recs.map((r,i)=>i).filter(i=>mkGood(G.p.recs[i]));if(a.length&&G.p.recs.length>6){const i=mkAny(a),id=G.p.recs[i].id;G.p.recs.splice(i,1);m='You failed the merchant\'s bounty: '+D[id][0]+' is gone. '}else m='You failed the merchant\'s bounty, but you had nothing worth taking. '}return m}
 {const f0=fight;fight=function(){if(G&&G.mkStake&&G.mkStake.l0==null)G.mkStake.l0=G.p.life;return f0.apply(this,arguments)}}
 {const f0=startAct2;startAct2=function(){const m=mkActEnd();const r=f0.apply(this,arguments);if(m){G.hubMsg=m+(G.hubMsg||'');G.msg=G.hubMsg}return r}}
 {const f0=startAct3;startAct3=function(){const m=mkActEnd();const r=f0.apply(this,arguments);if(m){G.hubMsg=m+(G.hubMsg||'');G.msg=G.hubMsg}return r}}
+/* the parcel arrives: the reward opens at once, then the market itself */
+{const _g=goNode;goNode=function(){const r=_g.apply(this,arguments);try{if(G&&G.mkParcel&&G.pos==G.mkParcel.to&&(G.phase=='map'||G.phase=='loc')){G.mkParcel=0;G.web.mark=null;(G.mkPend=G.mkPend||[]).push({off:mkOffers(MKW.vital),ttl:'The parcel is delivered',msg:'Choose your reward.',back:G.phase=='loc'?1:0});G.phase='map';render()}}catch(e){}return r}}
 function mkPendOpen(){const q=G.mkPend.shift();if(!G.mkPend.length)G.mkPend=0;
  if(typeof botMarket=='function'){if(q.off){const id=q.off.sort((a,b)=>botMkVal(b)-botMkVal(a))[0];G.p.recs.push(nrMk(id))}return}
- G.mk=q.off?{pend:1,step:'pick',off:q.off,msg:q.msg,dd:{k:'pend',rw:'pick'},gave:[],rm:-1}:{pend:1,step:'show',show:[],msg:q.note,dd:{k:'pend',rw:'note'}};G.hubMsg='';G.phase='mkt'}
+ G.mk=q.off?{pend:1,back:q.back||0,ttl:q.ttl||'',step:'pick',off:q.off,msg:q.msg,dd:{k:'pend',rw:'pick'},gave:[],rm:-1}:{pend:1,step:'show',show:[],msg:q.note,dd:{k:'pend',rw:'note'}};G.hubMsg='';G.phase='mkt'}
 function renderMktLoc(){const p=G.p,n=G.act,nd=mkNode(),u=nd.used||(nd.used={}),R=mkInfo(),ds=mkDeals(nd);
  const deal=(d,i)=>{const why=u.t?'':mkWhy(d);return `<div class="mkdeal${d.k=='legend'?' leg':''}${MKSPN[d.k]?' sp':''}"><div class="mkk">${MKT[d.k]}</div>${MKSPN[d.k]?`<div class="mkonly">Only at ${(MKR[MKSPN[d.k]]||R).nm}</div>`:''}<div class="mkp"><span>You pay</span>${mkPriceL(d)}</div><div class="mkg"><span>You get</span>${mkGetS(d)}</div><button class="b" data-b="mkd${i}"${u.t||why?' disabled':''}>${u.t?'Market closed':'Trade'}</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`};
  const lg=ds.find(d=>d.k=='legend');
@@ -185,7 +190,7 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=M.dd||mkDeals(nd)[M.i];let
  const bk=`<div class="mkfd" style="background-image:url(art/game/back/back_${typeof CH!='undefined'&&['ody','odin','wukong','thoth'].includes(CH)?CH:'ody'}.jpg)"></div>`;
  if(M.step=='give'){ttl=`Give up ${d.give}${d.gf=='good'?' Uncommon-or-better':d.gf=='R'?' Rare':d.gf=='C'?' Common':''} card${d.give>1?'s':''}`;h=L.map(x=>`<div class="rmw mkw${M.gave.includes(x.i)?' on':''}" data-b="mkg${x.i}"${mkOkGive(d,x.r)?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('');
   btn=`<button class="b" data-b="mkc"${M.gave.length==d.give?'':' disabled'}>Confirm trade (${M.gave.length}/${d.give})</button><button class="b" data-b="mkb">Back</button>`;sub=mkPrice(d)+'.'}
- else if(M.step=='pick'){ttl=M.pend?'A Legendary, as promised':'Choose one card';sub=M.pend?(M.msg||''):'The trade is paid. Take one card'+(d.up?'; it arrives upgraded':'')+'.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mkp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else if(M.step=='pick'){ttl=M.pend?(M.ttl||'A Legendary, as promised'):'Choose one card';sub=M.pend?(M.msg||''):'The trade is paid. Take one card'+(d.up?'; it arrives upgraded':'')+'.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mkp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(M.step=='upg'){const X=M.rm>=0?L.find(x=>x.i==M.rm):0;const of=d.n>1?` (${d.n-M.left+1} of ${d.n})`:'';
   if(X){ttl='Upgrade '+D[X.r.id][0]+of;h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+(d.same&&M.done.length?'':'<button class="b" data-b="mkb">Back</button>')}
   else{ttl=(d.diff&&M.done.length?'Upgrade a different card':'Upgrade one card')+of;sub='The trade is paid. Choose the card to upgrade.';h=L.map(x=>`<div class="rmw mkw" data-b="mkr${x.i}"${!mkUpgable(x.r)||(d.diff&&M.done.includes(x.i))?dim:''}>${card(x.c,'v:'+x.i)}</div>`).join('')}}
@@ -202,7 +207,7 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=M.dd||mkDeals(nd)[M.i];let
 {const _r=renderLoc;renderLoc=function(){try{if(G&&G.web&&mkNode().t=='market')return renderMktLoc()}catch(e){}return _r.apply(this,arguments)}}
 {const _r=render0;render0=function(){try{if(G&&G.phase=='map'&&G.mkPend&&G.mkPend.length)mkPendOpen()}catch(e){}if(G&&G.phase=='mkt'&&G.mk)return renderMkt();return _r.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web){if(b.startsWith('mkd')&&G.phase=='loc')return mkStart(+b.slice(3));if(/^mk(b|g|c|p|r|u|x|s|ok)/.test(b)&&G.phase=='mkt')return mkBt(b)}return _b.apply(this,arguments)}}
-{const _t=nodeTip;nodeTip=function(n){if(n&&n.t=='market'){const R=mkInfo();return `<b>${R.nm}</b><br>A barter market. Spend action points and pay life or cards for one of 3 deals: new cards, upgrades, healing, now and then a Rare.${n.done?'<br><i>This market has closed.</i>':''}`}return _t.apply(this,arguments)}}
+{const _t=nodeTip;nodeTip=function(n){if(n&&n.t=='market'){const R=mkInfo();return `<b>${R.nm}</b><br>A barter market. Spend action points and cards for one of 3 deals: new cards, upgrades, supplies, and now and then a quest.${n.done?'<br><i>This market has closed.</i>':''}`}return _t.apply(this,arguments)}}
 try{const st=document.createElement('style');st.id='pmkt';st.textContent=`
 .loc-market .mkline{max-width:640px;font-style:italic;opacity:.9}
 .mkdeals{display:flex;gap:22px;flex-wrap:nowrap;justify-content:center;max-width:96vw}
