@@ -102,11 +102,12 @@ while(G.phase==='draft'){const dr=G.dr,off=dr.off,crN=(dr.mode==='reward'?G.p.re
  const sc=i=>(RATE[off[i].id]==null?5:RATE[off[i].id])+fb(off[i].id)+.35*(TAG[off[i].id]||'').split('').reduce((n,k)=>n+(cn[k]||0),0)-dupp(off[i].id);
  idx.sort((a,b)=>sc(b)-sc(a));pickDraft(idx[0])}}
 
-function botRemove(){let bi=0,bv=99;G.p.recs.forEach((r,i)=>{const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});G.rm=bi;bt('rmyes')}
+function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
+function botRemove(){let bi=-1,bv=99;G.p.recs.forEach((r,i)=>{if(botNo(r))return;const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});if(bi<0){G.rm=-1;return bt('hubback')}G.rm=bi;bt('rmyes');if(G.phase=='remove'){G.rm=-1;bt('hubback')}}
 
 function recVal(r){const c=mk(r.id,r);return(RATE[r.id]==null?5:RATE[r.id])+(isC(c)?1:0)-r.k*1.5}
 function botUpg(){bt('hupg');const idx=G.p.recs.map((r,i)=>i).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));for(const i of idx){G.rm=i;G.uo=0;render();if(G.uo&&G.uo.length){const c=mk(G.p.recs[i].id,G.p.recs[i]),o=koBest(c,G.uo);return bt('upg'+G.uo.indexOf(o))}}G.rm=-1;bt('hubback')}
-function botDup(){bt('hdup');if(G.phase!=='remove')return;const idx=G.p.recs.map((r,i)=>i).filter(i=>RAR[G.p.recs[i].id]!=='R'||G.act>=2).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));if(!idx.length){G.rm=-1;return bt('hubback')}G.rm=idx[0];bt('rmyes')}
+function botDup(){bt('hdup');if(G.phase!=='remove')return;const idx=G.p.recs.map((r,i)=>i).filter(i=>!botNo(G.p.recs[i])).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));if(!idx.length){G.rm=-1;return bt('hubback')}G.rm=idx[0];bt('rmyes')}
 function botCraft(){const p=G.p,w=p.recs.map((r,i)=>({i,v:(RATE[r.id]==null?5:RATE[r.id])+r.k*.5})).sort((a,b)=>a.v-b.v)[0];
  if(p.recs.length>9&&w&&w.v<=3.5){bt('hrem');if(G.phase==='remove'){G.rm=w.i;return bt('rmyes')}}
  bt('hdraft');botDraft()}
@@ -515,10 +516,13 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 
 /* ===== special spots (patch_events) ===== */
 /* the two curses that never leave the deck are rated high only so the bot never wastes a removal on them */
-Object.assign(RATE,{gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:5,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:7,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6});
+Object.assign(RATE,{gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:5,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:7,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:7,dhung:8});
 const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
 {const _pl=plan;plan=function(c){const p=G.p,id=c.id,n=cr(p).length;
  if(id=='gweight'||id=='ggrudge'||id=='gdebt'||id=='gbones')return null;if(id=='bmap')return p.deck.length?{}:null;if(id=='bjar'||id=='bspell'||id=='bcoins')return{};
+ if(c.rec&&c.rec.bl&&p.life<=5)return null;
+ if(id=='lword')return null;if(id=='lknow')return p.deck.length?{}:null;if(id=='lburn')return p.hand.length<=3?{}:null;if(id=='lnames')return p.gy.length>=2?{}:null;if(id=='llast')return p.xlU?null:{};
+ if(id=='ddemon'||id=='dfam'||id=='dhung')return n<AM()?{}:null;if(id=='lsil'){const t=thBestFoe(cr(G.e),x=>!x.id.startsWith('nm'));return t?{t:'e:'+t.u}:null}
  if(id=='gcurse')return p.life>10&&p.hand.length<5?{}:null;if(id=='gwhisp')return p.hand.length<=2?{}:null;
  if(id=='glast')return n<AM()&&p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)&&x.a+x.d>=4)?{}:null;if(id=='gshade'||id=='ghorse'||id=='bsailor')return n<AM()?{}:null;if(id=='bidol')return p.bf.some(x=>x.id=='bidol')?null:{};if(id=='bchest'||id=='bbottle')return{};
  if(id=='banchor'){const t=thBestFoe(cr(G.e),x=>!x.tap)||thBestFoe(cr(G.e));return t?{t:'e:'+t.u}:null}
@@ -526,15 +530,22 @@ const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
  if(id=='goath')return n>=2&&cr(G.e).length>=2?{}:null;
  if(EVX.includes(id)||EVG.includes(id)){const t=thBestOwn(cr(p),x=>!amOf(x).some(a=>a.id==id));return t?{t:'p:'+t.u}:null}
  return _pl.apply(this,arguments)}}
-function botTorn(){for(let k=0;k<3&&evAsks();k++){const v=G.tpk.map(u=>G.p.deck.find(x=>x.u==u)),j=v.map((x,j)=>j).sort((a,b)=>(RATE[v[b].id]==null?5:RATE[v[b].id])-(RATE[v[a].id]==null?5:RATE[v[a].id]))[0];bt('tpk'+j)}}
+function botTorn(){for(let k=0;k<3&&evAsks();k++){const v=G.tpk.map(u=>evZone().find(x=>x.u==u)),j=v.map((x,j)=>j).sort((a,b)=>(RATE[v[b].id]==null?5:RATE[v[b].id])-(RATE[v[a].id]==null?5:RATE[v[a].id]))[0];bt('tpk'+j)}}
 {const _ex=exec;exec=function(){const r=_ex.apply(this,arguments);botTorn();return r}}
 {const _bm=botMain;botMain=function(){botTorn();return _bm.apply(this,arguments)}}
 {const _bm=botMain;botMain=function(){try{G.p.bf.filter(x=>x.id=='bcoins'&&!x.tap&&(x.n3||0)<3).forEach(x=>hd('p:'+x.u))}catch(e){}return _bm.apply(this,arguments)}}
+function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if(G.phase!='loc'||ritWhy(nd,k))continue;if(RIT[k].life&&p.life-RIT[k].life<p.max*.6)continue;if(RIT[k].max&&p.max<18)continue;
+  const L=p.recs.map((r,i)=>i).filter(i=>RIT[k].ok(p.recs[i])),v=i=>botRv(p.recs[i]);L.sort((a,b)=>v(a)-v(b));if(k=='unb'&&!p.recs.some(r=>LORE[r.id]=='Curse'))continue;bt('evs'+k);
+  if(k=='dem')bt('evp0');else if(k=='unb'){const c=p.recs.map((r,i)=>i).filter(i=>LORE[p.recs[i].id]=='Curse').slice(0,2);c.forEach(i=>bt('evc'+i));bt('evk')}
+  else if(k=='soul'){bt('evc'+L[0]);bt('evc'+L[L.length-1])}else{bt('evc'+(k=='pact'?L.slice().sort((a,b)=>cost(mk(p.recs[b].id,p.recs[b]))-cost(mk(p.recs[a].id,p.recs[a])))[0]:L[L.length-1]));for(let q=0;q<2&&G.phase=='evt';q++)bt('evu0')}
+  if(G.phase=='evt')bt('evb')}}
 function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r.id]==null?5:RATE[x.r.id])+(RAR[x.r.id]=='L'?2:0)+x.r.k*.5;if(v-(x.cu?EVBAD[x.cu]:0)>=5)bt('evst'+i)})}
 function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
  for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
   if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
   else if(nd.t=='fount')bt(p.life<=p.max-8&&p.life<p.max*.6?'evsbathe':'evsdrink');
+  else if(nd.t=='library'){for(let k=0;k<6&&!u.t;k++){const r=evPages(nd)[u.pg||0];bt((RATE[r.id]==null?5:RATE[r.id])+(RAR[r.id]=='L'?2:0)>=8?'evstake':(u.pg||0)>=4?'evstake':'evsturn')}}
+  else if(nd.t=='occult'){botRit(nd);break}
   else if(nd.t=='oracle')break;else if(nd.t=='cache'||nd.t=='grave'){botLoot(nd);break}
   else{botDen(nd);break}
   for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}
