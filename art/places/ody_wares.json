@@ -1,0 +1,13 @@
+{
+ "id": "ody_wares",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Wares of a Phoenician trader. Six separate objects in a strict grid, three in the upper row and three in the lower row, all equally large, each alone in the middle of its own cell, none touching another, seen from slightly above as if standing on a table, warm dim light from the upper left. Upper row: 1. a small heavy sealed cedar chest with bronze bands, closed; 2. a clay wine amphora with a wax seal, on a small stand; 3. a smith's bronze hammer and chisel lying crossed on a folded leather roll. Lower row: 4. a small dark bronze idol of a sphinx; 5. a rolled sea chart of old parchment tied with a purple cord; 6. a splendid golden Mycenaean death mask, dull old gold. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "h_altar.png"
+ ]
+}

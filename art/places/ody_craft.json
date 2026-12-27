@@ -1,0 +1,12 @@
+{
+ "id": "craft",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting as a very wide panorama (twice as wide as high), the same place at the same hour, seen from the height of a standing person's chest, with more of the place to the left and right. In the middle, large, stands the colossal ancient iron anvil on its stone step, its broad flat top completely EMPTY (no hammer on it) and seen a little from above so that the top is a clear flat surface. To the right of it, near the viewer, is a wide round stone pit with a thick worn rim, brim-full of glowing molten lava with a dark cracked crust. To the left, near the viewer, a plain heavy wooden block with nothing on it. Tongs, chains and tools hang on the dark cave walls at both edges. Through the cave mouth behind the anvil, the lava fall and the ruined bronze-age aqueduct in red haze. The anvil itself is dark iron, no lava runs over it. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_craft.png"
+ ]
+}

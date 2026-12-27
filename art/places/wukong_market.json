@@ -1,0 +1,13 @@
+{
+ "id": "wukong_market",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. A ghostly night market on a mountain road in old China. The surface is the long counter of a stall, dark worn lacquered wood with a dark red cloth hanging down in front. All across the lower middle, near the viewer, runs one long, broad, level surface seen a little from above, its top completely EMPTY and clear from edge to edge at three quarters of the picture's height: nothing at all stands or lies on it, so that wares can be laid out there later. Its front, below, is plain and dark. Behind the counter, a little left of the middle, stands the stallkeeper, a fox spirit: a slender woman with the ears and the narrow sly face of a red fox, in a dark patterned robe, hands folded in her sleeves, watching the viewer. At both edges dark red posts, each with one large dim red paper lantern. Behind, the road with a few far, tiny, dim lanterns goes into the mist, black steep mountains, a pagoda, a pale half-veiled moon. Dark, muted, grim: no bright colours. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_wukong_market.png",
+  "h_altar.png"
+ ]
+}

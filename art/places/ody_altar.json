@@ -1,0 +1,12 @@
+{
+ "id": "altar",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting as a very wide panorama (twice as wide as high), the same place at the same hour, seen from the height of a standing person's chest, with more of the place to the left and right. In the middle, large, stands the weathered white stone altar with the carved laurel wreath, on its low steps, its broad top seen a little from above; on the middle of the top stands one wide shallow bronze offering bowl, empty and unlit: no flame and no smoke anywhere. To the right of the altar, near the viewer and nearly as tall as the altar, a great round mirror of polished dark bronze stands upright on a carved stone foot, turned a little towards the altar, its rim worked with leaves, its face plain, dark and blank, reflecting nothing but a dim glow of the sunset. To the left the old olive tree. Behind, broken temple columns, cypresses, a dark sea and the last band of a deep red sunset under heavy violet clouds. It is later and darker than in the attached picture, nearly night. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_altar.png"
+ ]
+}

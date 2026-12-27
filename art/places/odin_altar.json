@@ -1,0 +1,13 @@
+{
+ "id": "odin_altar",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. A Norse sacred grove in snow, the last band of deep red sunset under heavy clouds, nearly night. In the middle, large, stands an altar: a massive block of rough grey stone carved with a knotwork world tree, on low snowy steps, its broad top seen a little from above, a little below the middle of the picture; on the middle of the top stands one wide shallow iron offering bowl, empty and unlit: no flame and no smoke anywhere. To the right of the altar, near the viewer and nearly as tall as the altar, exactly where the round mirror is in the last attached picture and of the same size and shape, stands upright a tall oval mirror of polished black ice held in a ring of twisted ancient roots on a stone foot, turned a little towards the altar, its face plain, dark and blank with a dim glow of the sunset. To the left a huge gnarled ash tree. Behind, standing stones with worn carvings, black firs, a dark fjord. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_odin_altar.png",
+  "h_altar.png"
+ ]
+}
