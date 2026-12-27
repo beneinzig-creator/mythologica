@@ -11903,8 +11903,11 @@ window.PlaceView=function(root){
 const AL=(()=>{
  if(typeof window=='undefined'||typeof location=='undefined'||!/^https?:$/.test(location.protocol)||typeof fetch!='function'||typeof Image!='function')return null;
  const NMDIR={ody:'',odin:'odin/',wukong:'wukong/',thoth:'thoth/',act3:'act3/'},SCP={ody:'',odin:'odin_',wukong:'wk_',thoth:'th_',act3:'a3_'},MUS={ody:'greek',odin:'norse',thoth:'egypt',wukong:'china',act3:'heaven'};
- let man=null;const manP=fetch('assets.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.f||null}).catch(()=>{});
- if(navigator.serviceWorker&&(location.protocol=='https:'||/[?&]sw=1/.test(location.search)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ let man=null;
+ // the file list: tried a few times, because without it nothing on the map can be loaded ahead
+ const manP=(async()=>{for(let i=0;i<4&&!man;i++){if(i)await new Promise(r=>setTimeout(r,300*i));try{const r=await fetch('assets.json');if(r.status==404)return;if(r.ok)man=(await r.json()).f||null}catch(e){}}})();
+ // sw.js starts only once the list is here: taking over the page cancels a request that is still waiting (first visit, slow line)
+ manP.then(()=>{if(navigator.serviceWorker&&(location.protocol=='https:'||/[?&]sw=1/.test(location.search)))navigator.serviceWorker.register('sw.js').catch(()=>{})});
  const held=new Map(),bytes=new Map();                      // url -> promise; the Image / sound bytes themselves
  const has=u=>held.has(u)&&held.get(u).done;
  function get(u,low){if(held.has(u))return held.get(u).p;const h={done:false};held.set(u,h);
@@ -11962,6 +11965,8 @@ const AL=(()=>{
  function check(){const k=key();if(!k){if(G&&(G.phase=='char'||G.tut||G.hs||G.sbx)&&ready){ready='';tok++;if(on){on=false;if(box){box.remove();box=null}_show(false)}}return}if(k!==ready)gate(k)}
  return {check,list,later,has,held,get on(){return on},get ready(){return ready},get man(){return man}}})();
 if(AL){
+ // a picture that isn't in the file list doesn't exist: never wait for it
+ {const _l=ldUrls,b=location.origin+'/';ldUrls=function(){const L=_l.apply(this,arguments),m=AL.man;return m?L.filter(u=>{const p=u.startsWith(b)?decodeURIComponent(u.slice(b.length).split(/[?#]/)[0]):'';return!/^art\/game\//.test(p)||m[p]}):L}}
  {const _a=a2Realm;a2Realm=function(){const r=G&&G.n2;return r&&r!=G.ch&&CHARS[r]&&CHARS[r].en&&CHARS[r].en.length?r:_a()}}
  {const _r=render;render=function(){const x=_r.apply(this,arguments);try{AL.check()}catch(e){try{console.warn('loading',e)}catch(_){}}return x}}
 }
