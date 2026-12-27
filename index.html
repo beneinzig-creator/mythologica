@@ -11640,6 +11640,16 @@ try{let tm=0;addEventListener('pointerover',e=>{clearTimeout(tm);if(!tutOn()||e.
  const c=e.target.closest&&e.target.closest('.hand .cd');if(!c||c.dataset.z!='h:'+handU(s.id))return;const g=G,at=G.tut.s;
  tm=setTimeout(()=>{if(G===g&&tutOn()&&G.tut.s==at){G.tut.s++;coachPost()}},2600)},true)}catch(e){}
 
+/* the last blow is seen on the battlefield: nothing is redrawn while the enemy crumbles (or gloats), and only then does the
+   lesson table or the end screen come */
+{const _r=render;render=function(){const t=G&&G.phase=='tutend'&&G.tut;if(!t||t.hold==2)return _r.apply(this,arguments);if(t.hold==1)return;
+ let A=null,ok=false;try{A=document.getElementById('app');ok=GSOK()&&!!A.querySelector('.eh')&&!document.hidden}catch(e){}
+ if(!ok){t.hold=2;return _r.apply(this,arguments)}
+ t.hold=1;A.inert=true;const g=G,t0=Date.now(),R=document.documentElement;
+ try{const h=A.querySelector(t.won?'.eh .hp':'.fp .hp'),w=h&&document.createTreeWalker(h,4);for(let n;w&&(n=w.nextNode());)if(/\d/.test(n.data)){n.data=n.data.replace(/-?\d+/,'0');break}}catch(e){}
+ try{const el=document.getElementById('tutc');if(el)el.style.display='none';document.querySelectorAll('.tuthi').forEach(x=>x.classList.remove('tuthi'));const on=R.classList.contains('ffon');juPost();if(on)R.classList.add('ffon')}catch(e){}
+ const go=()=>{if(G!==g)return;const q=Date.now()-t0;if(q<700||q<4500&&JU.dying)return setTimeout(go,80);t.hold=2;A.inert=false;render()};setTimeout(go,300)}}
+
 /* a scripted lesson keeps its painted training ground whatever its enemy is called */
 try{TUT.forEach(L=>{if(!SCN[L.ename])SCN[L.ename]=SCN['Training Camp']})}catch(e){}
 try{const st=document.createElement('style');st.id='ptg';st.textContent=TUTGCSS;document.body.appendChild(st)}catch(e){}
