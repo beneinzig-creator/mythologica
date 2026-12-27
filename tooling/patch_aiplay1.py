@@ -48,12 +48,7 @@ _oc("function clkBadge(){if(!clkOn()||", "function clkBadge(){if(!clkOn()||['vic
 _oc("""<div class="lr">${b.lore}</div><button class="b" data-b="bpick""", """${b.trump&&D[b.trump]?`<div class="dsub" style="opacity:.95;margin:4px 0"><b>${D[b.trump][0]}:</b> ${(typeof TXT!='undefined'&&TXT[b.trump])||D[b.trump][6]}</div>`:''}<div class="lr">${b.lore}</div><button class="b" data-b="bpick""")
 
 # --- battle lesson: one combat per turn, tapped enemies, flyers ---
-_oc("S.info('The Sailor is tired: army members can\\'t attack the turn they arrive unless they have Charge.'),",
-    "S.info('The Sailor is tired: army members can\\'t attack the turn they arrive unless they have Charge.'),\n S.info('You get <b>one combat per turn</b>: choose all your attackers first, then resolve. After that nothing else can attack this turn, not even an army member with Charge that you play afterward.'),")
-_oc("S.info('Your Spearman held. <b>Damage stays</b>",
-    "S.info('The Brute attacked, so it stays <b>tapped</b> (turned sideways) until its next turn. Tapped army members <b>can\\'t block</b>. Your attackers can also <b>target</b> a tapped enemy: select an attacker, then click the tapped enemy, and it hits that army member instead of their life.','.fe .cd'),\n S.info('Your Spearman held. <b>Damage stays</b>")
-_oc("S.play('thess','Play <b>Thessalian Rider</b> (Charge).'),",
-    "S.play('thess','Play <b>Thessalian Rider</b> (Charge).'),\n S.info('One more rule: an army member with <b>Flying</b> can only be blocked by other flyers. Check an enemy\\'s keywords before you plan your blocks.'),")
+# (one combat per turn, tapped enemies and flyers are now part of ody1 itself in tutorial.js)
 
 i = out.rindex("\n</script>")
 out = out[:i] + r"""

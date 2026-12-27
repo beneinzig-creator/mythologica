@@ -4,7 +4,7 @@
 
 /* --- Flow: the first time each turn your Momentum reaches WKFLOW, draw a card --- */
 var WKFLOW=3;
-{const _m=wkMom;wkMom=function(p){const r=_m.apply(this,arguments);try{if(p===G.p&&G.ch==='wukong'&&!G.tut&&!p.flw&&(p.mo||0)>=WKFLOW){p.flw=1;draw(p,1);log('Flow: your Momentum reaches '+WKFLOW+', and you draw a card.')}}catch(e){}return r}}
+{const _m=wkMom;wkMom=function(p){const r=_m.apply(this,arguments);try{if(p===G.p&&G.ch==='wukong'&&!p.flw&&(p.mo||0)>=WKFLOW){p.flw=1;draw(p,1);log('Flow: your Momentum reaches '+WKFLOW+', and you draw a card.')}}catch(e){}return r}}
 {const _u=wkUp;wkUp=function(s){const r=_u.apply(this,arguments);try{if(s===G.p)s.flw=0}catch(e){}return r}}
 wkBar=function(){const p=G.p;if(!p||G.ch!='wukong')return'';const mo=p.mo||0,fl=!!p.flw;let pips='';for(let i=1;i<=WKFLOW;i++)pips+=`<i class="${fl||mo>=i?'on':''}"></i>`;return`<span class="cn wkb${fl?' fl':''}" title="Momentum rises each time you play a card of a different type (Strike, Trick, Leap) than the card before it. The first time each turn it reaches ${WKFLOW}, you draw a card. It resets every turn."><span class="wkm"><img class="tki" src="art/game/icons/wukong/momentum.png" alt="Momentum" title="Momentum" draggable="false">Momentum <b>${mo}</b><span class="wkp">${pips}</span></span><span class="wks"><span>${fl?'Card drawn':'Draw at '+WKFLOW}</span><span>${p.cp||0} played</span>${p.lt?`<span>Last: ${WTN[p.lt]}</span>`:''}</span></span>`};
 try{const st=document.createElement('style');st.id='wkhud';st.textContent=`

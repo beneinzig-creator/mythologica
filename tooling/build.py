@@ -220,6 +220,8 @@ exec(open(S+'patch_places.py',encoding='utf-8').read())
 exec(open(S+'patch_cursor.py',encoding='utf-8').read())
 exec(open(S+'patch_loading.py',encoding='utf-8').read())
 exec(open(S+'patch_hoverscroll.py',encoding='utf-8').read())
+exec(open(S+'patch_spearman.py',encoding='utf-8').read())
+exec(open(S+'patch_tutguide.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]

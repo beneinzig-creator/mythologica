@@ -1,3 +1,5 @@
+# NOTE (Dec 26 2026): Ben reversed point 1 and 5 below. Lessons now allow only the guide's next move ("Not now"), see
+# patch_tutguide.py. What is left of this patch is the safety net under it: skip a step that can't be done, refill the deck.
 # patch_tutsafe: lessons can never trap the player (Ben, Dec 2026: "if you don't follow exactly what it tells you to do,
 # the tutorial gets confused and you end up stuck").
 # Before: each step waited for one exact action, and End turn was refused until it happened. Play the Corsair before the
@@ -52,17 +54,6 @@ _b3("/* ---------- screens ---------- */",
     " return m}\n"
     # endless cards: an empty lesson deck is shuffled back in
     "function tutRefill(){const p=G.p,L=TUT[G.tut.i];if(!p||!L||p.deck.length)return;p.deck=L.deck.map(id=>mk(id)).reverse();log('Your lesson deck is shuffled back in.')}\n"
-    # steps that describe what just happened only show when it did
-    "(()=>{const W=(id,start,f)=>{const L=TUT.find(x=>x.id==id);const s=L&&L.steps.find(x=>x.k=='info'&&x.m.startsWith(start));if(s)s.when=f};\n"
-    " const eGy=id=>!!(G.e&&G.e.gy&&G.e.gy.some(x=>x.id==id)),eBf=id=>!!(G.e&&G.e.bf.some(x=>x.id==id));\n"
-    " W('ody1','The Sailor is tired',()=>G.p.bf.some(c=>c.id=='sailor'&&c.sick));\n"
-    " W('ody1','Your Spearman held',()=>onBf('spear'));\n"
-    " W('ody3','In defense form the Spearman hits',()=>eGy('tbrute')&&onBf('spear'));\n"
-    " W('ody3','Quick spells like Testudo',()=>!eBf('tbrute'));\n"
-    " W('odin2','The Housecarl fell',()=>inGy('huscl')&&eGy('tspear'));\n"
-    " W('odin2','The Thegn died',()=>inGy('thegn'));\n"
-    " W('th1','Your Medjay is back as an',()=>cr(G.p).some(c=>c.akh&&!D[c.id][0].startsWith('Nameless')));\n"
-    " W('th1','Your Medjay came back',()=>cr(G.p).some(c=>c.akh&&D[c.id][0].startsWith('Nameless')))})();\n"
     "/* ---------- screens ---------- */")
 
 # guide panel: adapted hint, a note when the guide skipped ahead, Skip step and Play freely

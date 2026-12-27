@@ -89,6 +89,8 @@ html.hallon:root.ph #sndb,html.hallon:root.ph #setb,html.hallon:root.ph #mnub{wi
 #hall .crd{touch-action:none}#hall .tc:focus{outline:none}#hall .tc:focus-visible{outline:4px solid #e9c46a;outline-offset:4px;border-radius:18px}
 #hall .tct{position:absolute;left:0;top:0;text-align:center;opacity:0;transition:opacity .35s;color:#e8cf97;text-shadow:0 1px 2px #000,0 0 8px #000,0 0 16px #000;white-space:nowrap}#hall .tbl.up .tct.on{opacity:1}
 #hall .tct b{display:block;font:700 clamp(17px,2.7vh,27px)/1.05 var(--fd2);letter-spacing:.04em}#hall .tct span{font:italic clamp(14px,1.9vh,19px)/1.2 var(--fb2);color:#d9ba7c}
+#hall .nit{position:absolute;inset:0;z-index:305;background:#060302;opacity:0;pointer-events:none}
+#hall .trw{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.4vw,40px)}#hall .tbx{display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)}#hall .tbx:empty{display:none}#hall .tbx .lk{color:#ffeec6!important;opacity:1!important;background:radial-gradient(closest-side,#080402e6 35%,#08040299 70%,#0000);padding:10px 26px!important;text-shadow:0 1px 2px #000,0 0 6px #000!important}#hall .tbl.up .tbx button{pointer-events:auto}
 #hall .tt span b{display:inline;font:inherit;font-style:normal;color:#f0ddb2;letter-spacing:0}
 #hall.fade{opacity:0;transition:opacity .9s ease-in-out;pointer-events:none}
 html.hallon:root #mnub{color:#0000!important;background-color:#0000!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;padding:0!important}html.hallon:root #mnub:hover{filter:brightness(1.35) drop-shadow(0 0 9px #f0b250aa)}
@@ -100,3 +102,22 @@ html.hallon:root #mnub{background-image:url(art/game/hall/gear.webp)!important}h
 #hall .tct .md{font-style:normal;color:#8fc6ee;margin-right:.12em}#hall .tlb .sm b{font-size:clamp(13px,1.8vh,18px)}#hall .tlb .sm span{display:none}#hall .tlb .op b{color:#ffe9b8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 #hall .tsr{display:flex;gap:clamp(10px,1.5vw,24px);justify-content:center;align-items:baseline;margin-top:.35vh;font:clamp(16px,2.2vh,22px)/1.2 var(--fb2)}#hall .tsr i{color:#b89a62}
 #hall .tsb{all:unset;cursor:var(--cup);color:#cfae72;padding:4px 2px 3px;border-bottom:2px solid #0000;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 18px #000;transition:color .15s,border-color .25s}#hall .tbl.up .tsb{pointer-events:auto}#hall .tsb:hover{color:#ffe9b8}#hall .tsb.on{color:#ffe9b8;border-color:#d8a94e}#hall .tsb:focus-visible{outline:2px solid #ffe2a0;outline-offset:3px}
+/* the lessons: painted cards, their wax seals, and the pages of the journey */
+#hall .lsn{position:absolute;inset:0;zoom:var(--z);width:104px;height:146px;box-sizing:border-box;border:5px solid #5e4520;border-image:none 58 round;border-radius:8px;background:#0d0906;overflow:hidden;pointer-events:none}
+#hall .tc.dn .lsn{opacity:0}
+#hall .lsn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:brightness(1.32) contrast(1.03)}
+#hall .lsn::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(#0a060400,#0a0604d9 46%,#0a0604f2)}
+#hall .lsn b,#hall .lsn span{position:absolute;left:4px;right:4px;z-index:1;text-align:center}
+#hall .lsn b{bottom:33px;font:700 9.4px/1.05 var(--fd2);color:#f0ddb2;letter-spacing:.02em;text-shadow:0 .5px 1px #000}
+#hall .lsn span{top:104px;font:7px/1.14 var(--fb2);color:#dcc594}
+#hall .lsn .seal{position:absolute;right:3px;top:3px;width:32px;height:32px;z-index:2;background:url(art/game/hall/seal.webp) center/contain no-repeat;opacity:0;filter:drop-shadow(.6px 1px .8px #000c);rotate:-14deg}
+#hall .sld .seal{opacity:1}#hall .sld.new .seal{animation:hseal .30s cubic-bezier(.5,0,.9,.6) both}
+@keyframes hseal{0%{opacity:0;transform:scale(2.7)}35%{opacity:1}78%{transform:scale(.93)}100%{opacity:1;transform:scale(1)}}
+#hall .pge{background:radial-gradient(ellipse at 50% 45%,#c2ab7d,#ad9466 62%,#8c7349)}#hall .pge::after{display:none}
+#hall .pge>img{height:57px;object-position:50% 40%;border-bottom:1px solid #4a3416}#hall .pge p img,#hall .pge p svg{height:1.15em!important;width:auto!important;vertical-align:-.2em;margin:0 .05em}
+#hall .pge b{top:59px;bottom:auto;font-size:8.6px;color:#2b1608;text-shadow:none}
+#hall .pge b.lg{font-size:6.7px;top:60.5px;white-space:nowrap}#hall .pge p{position:absolute;left:4px;right:4px;top:70px;margin:0;font:6.1px/1.16 var(--fb2);color:#1d150b;text-align:center}#hall .pge p b{position:static;font:inherit;color:#7a2210;letter-spacing:0}
+#hall .tsb.dn::after{content:'';display:inline-block;width:.95em;height:.95em;margin-left:.3em;vertical-align:-.1em;background:url(art/game/hall/seal.webp) center/contain no-repeat}
+/* while a lesson opens under the fading table: no "you were hit" flash for a lesson that starts on less life, and the guide waits its turn */
+html.lesin #juf,html.lesin #juh,html.lesin #juv{visibility:hidden!important}html.lesin:root #tutc{visibility:hidden!important}html.lesout #tutc{animation:hfin .45s ease-out both}
+#hall.fin{animation:hfin .6s ease-out both}@keyframes hfin{from{opacity:0}}
