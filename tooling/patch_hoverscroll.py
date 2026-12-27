@@ -127,6 +127,7 @@ const HSV={open:220,close:110};
   ghost.classList.remove('hsm');ghost.classList.add('hsg');ghost.setAttribute('aria-hidden','true');ghost.style.setProperty('display','block','important');par.appendChild(ghost);
   const ms=HSV.close*Math.max(.4,p),a=run(ghost,p,0,ms,'cubic-bezier(.4,0,.8,.6)'),bye=()=>ghost.remove();if(!a)return bye();el.hsl={g:ghost,at:a.at,h:ghost.offsetHeight,css:ghost.style.cssText};
   ghost.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:ms,fill:'both'});a.onfinish=bye;setTimeout(bye,ms*4+400)};
+ window.HSC={open};   // the tutorial's guide is the same scroll (tutguide.js)
  /* the boxes that float over the page */
  const watch=(id,cls)=>{const el=document.getElementById(id);if(!el)return setTimeout(()=>watch(id,cls),300);let was=false,snap=null,html='';
   new MutationObserver(()=>{const now=el.classList.contains(cls);if(now&&id=='kdock'&&window.kdFit)try{kdFit(el)}catch(e){}if(now==!!was&&!(now&&el.innerHTML!==html))return;
