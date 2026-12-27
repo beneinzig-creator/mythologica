@@ -11858,7 +11858,7 @@ window.PlaceView=function(root){
   await tw(f,{y:V.H*1.75},.30,'in');f.o=0;await wait(160);if(my!=seq)return;tw(V.om,{face:0},1.0,'io');V.set(camRest());for(const n of['cup','cupf']){obj[n].e.remove();delete obj[n]}cupBack();spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsdrink')}
  // the empty cup stands on the rim again
  const cupBack=()=>{const c=C.cup;obj.cup=img('fcup',{P:V.world(c[0],c[1]),w:c[2],cx:.5,cy:.97,ar:C.car,r:0,o:0});tw(obj.cup,{o:1},.5,'io')};
- async function bathe(){const me=busy={},my=seq,p=G.p,to=Math.min(p.max,p.life+10);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
+ async function bathe(){const me=busy={},my=seq,p=G.p,to=p.life+Math.min(10,p.max-p.life);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
   cue('fount.rise','smoke',{d:.9});await tw(V.fd.X,{3:1},.80,'io');cue('fount.heal','chime',{d:.8});$('.st').classList.add('bigl');count('.n2 em',p.life,to,.80);wait(100).then(()=>bump('n2'));await wait(920);if(my!=seq)return;V.set(camRest());tw(V.om,{face:0},1.2,'io');tw(obj.cup,{o:1},.6,'io',.5);await tw(V.fd.X,{3:0},.85,'io');V.ripple(C.dip[0],C.dip[1],1);if(my!=seq)return;spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsbathe')}
 
  // ---- pointer ----
