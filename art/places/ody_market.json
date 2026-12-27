@@ -1,0 +1,13 @@
+{
+ "id": "ody_market",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Dusk on a Greek beach: a Phoenician trader's stall. The surface is a long counter of worn ship's planks with a dark purple cloth hanging down in front. All across the lower middle, near the viewer, runs one long, broad, level surface seen a little from above, its top completely EMPTY and clear from edge to edge at three quarters of the picture's height: nothing at all stands or lies on it, so that wares can be laid out there later. Its front, below, is plain and dark. Behind the counter, a little left of the middle, stands the Phoenician ship's master, a heavy bearded man with a pointed cap and a dark purple robe, his hands resting on the edge at the back, his watchful face lit warm from below. At both edges the poles of the awning with a bronze oil lamp hanging unlit; amphorae and bales in the dark at the far left and right. To the right of him, behind, his black beached ship with a horse-head prow, a dark sea with the last red light of the sun on it, a headland with a temple. No flames anywhere. The FIRST attached picture shows the place and what is in it; the LAST attached picture shows the hand to paint it in: repaint the place completely in that hand. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "r_market.png",
+  "h_altar.png"
+ ]
+}

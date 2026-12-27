@@ -1,0 +1,13 @@
+{
+ "id": "log",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": " One single thing, a cut-out object on a fully transparent background, the whole of it in the picture with a small margin, no ground, no cast shadow, no scenery. One short thick split log of old olive wood with rough bark, lying level from left to right, seen from slightly above, lit warm orange by a fire on its left side, the right side nearly black. Crisp clean outline, no halo and no light around it. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "r_camp.png"
+ ]
+}
