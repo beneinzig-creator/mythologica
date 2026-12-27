@@ -1,0 +1,13 @@
+{
+ "id": "ody_den_o",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Things for a gambling table in a Greek camp. Six separate objects in a strict grid, three in the upper row and three in the lower row, all equally large, each alone in the middle of its own cell, none touching another, warm dim light from the upper left, no numbers and no letters on anything. Upper row: 1. a small heavy table anvil of old bronze, seen slightly from above; 2. one leather dice cup lying on its side, empty; 3. a short Greek bronze knife with a bone handle, lying level, blade to the left. Lower row: 4. one plain clay wine cup standing upside down, dark red with a worn wave band; 5. one old thick silver coin seen exactly from the front, a standing owl on it; 6. the back of the same silver coin seen exactly from the front, a ship's prow on it. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "h_altar.png"
+ ]
+}

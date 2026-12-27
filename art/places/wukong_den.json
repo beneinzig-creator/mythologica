@@ -1,0 +1,13 @@
+{
+ "id": "wukong_den",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Night on a high cloud terrace in the mountains of old China: a gambling table, seen from the player's own seat. The whole lower half of the picture is the table top, near the viewer and seen well from above. It is completely EMPTY from edge to edge: no dice, no coins, no cups, no cards, no lamps, nothing at all lies or stands on it. The table is one huge heavy slab of old dark stone with worn cloud scrolls along the edges and a worn dark green silk cloth over its middle. Behind it sit the three hosts side by side, three smiling immortal Taoist masters, dignified and mischievous: in the middle, largest, a stout one of fifty with a black beard in an open dark rust-red robe, leaning forward with one open hand held out in invitation over the table, looking straight at the viewer with a broad friendly smile and very clever eyes; on the left a tall thin old one with a long white beard and a horsetail whisk in a dark blue robe; on the right a younger one with a topknot in a dark ochre robe, hiding a grin behind a wide sleeve and a wine gourd. Two dim bronze lanterns hang from pine branches, one left, one right, high up, giving low warm light. Behind them old twisted pines, one white crane standing on a rock, a night sea of clouds with black steep peaks, a pale veiled moon. Muted, dark, no bright colours. The first attached picture shows the hand to paint it in and how the picture is arranged (how large the main figure and the main object are, and where they stand); take none of its people, objects, clothes or places. The second attached picture shows the colours and light of this world. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_den_b.png",
+  "q_wukong_altar.png"
+ ]
+}

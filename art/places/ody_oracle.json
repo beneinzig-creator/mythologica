@@ -1,0 +1,13 @@
+{
+ "id": "oracle_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The oracle of Delphi in ancient Greece: a low, rough, very old chamber cut in the rock under the temple. In the middle, large, near the viewer, stands the seeing-bowl: one very wide, shallow, round bronze bowl, dark and green with age, on a low block of rough stone, seen clearly from above so that its water shows as a big wide oval in the lower middle of the picture. The water is black, still and completely EMPTY, only a faint dull gleam on it. Directly behind the bowl, in the middle, sits the Pythia on a tall three-legged bronze stool: a gaunt grown woman in heavy dark layered robes, a long thin veil over her head and half her face, a laurel twig in one hand, the other hand held flat above the water, her head bowed and listening; solemn and frightening. To the left a jagged black crack in the rock floor, dark, nothing rising from it. At both edges big rough stone blocks with bundles of laurel branches, a few old offerings, a tall unlit bronze lamp. The left and right thirds are calm and dark. One single narrow shaft of pale dusty daylight falls steeply from a hole in the roof onto her veil and the rim of the bowl; everything else sinks into brown black. No smoke, no vapour, no flames. The Pythia is seen from the front. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_market.png",
+  "h_altar.png"
+ ]
+}

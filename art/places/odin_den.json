@@ -1,0 +1,13 @@
+{
+ "id": "odin_den",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Night in a low Norse turf hall by the sea in a storm: a gambling table, seen from the player's own seat. The whole lower half of the picture is the table top, near the viewer and seen well from above. It is completely EMPTY from edge to edge: no dice, no coins, no cups, no cards, no lamps, nothing at all lies or stands on it. The table is one huge heavy slab of old tarred oak with worn knotwork along the edges and a worn grey seal skin stretched over its middle. Directly behind it, in the middle, sits the host: a big old island king of sixty, one ear missing with an old scar, a grey braided beard, a heavy wolf fur over a dark red tunic, a plain gold ring round his neck, leaning over the table with one big open hand held out in invitation over it, a sly gap-toothed grin and hard eyes looking straight at the viewer. Behind him in the half dark four or five weathered Norse men and women with drinking horns, watching and grinning. Carved posts, round shields, dried fish and nets on the turf walls. Two iron bowls with whale-oil flames hang on chains, one left, one right, high up, giving low warm light. Behind, the open door: black storm sea, white surf, rain, a dragon ship pulled ashore. The first attached picture shows the hand to paint it in and how the picture is arranged (how large the main figure and the main object are, and where they stand); take none of its people, objects, clothes or places. The second attached picture shows the colours and light of this world. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_den_b.png",
+  "q_odin_craft.png"
+ ]
+}
