@@ -13,6 +13,8 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
 (async()=>{
  if(!fs.existsSync(path.join(ROOT,'assets.json')))require('./assets.js');await new Promise(r=>srv.listen(0,r));const base='http://localhost:'+srv.address().port+'/';
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'myth-'));const cp=spawn(CH,['--headless=new','--remote-debugging-port=0','--user-data-dir='+dir,'--no-first-run','--window-size=1440,900','--autoplay-policy=no-user-gesture-required','--use-angle='+(process.env.ANGLE||(process.platform=='darwin'?'metal':'swiftshader')),'--enable-unsafe-swiftshader','about:blank'],{stdio:['ignore','ignore','pipe']});
+ // however this test ends (done, error, Ctrl-C, cut off by a time limit), its hidden Chrome goes with it
+ process.on('exit',()=>{try{cp.kill('SIGKILL')}catch(e){}try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50})}catch(e){}});for(const g of ['SIGINT','SIGTERM','SIGHUP'])process.on(g,()=>process.exit(1));
  let e='';const ws0=await new Promise(r=>cp.stderr.on('data',d=>{e+=d;const m=e.match(/ws:\/\/\S+/);if(m)r(m[0])}));
  const port=ws0.match(/:(\d+)\//)[1],tab=(await(await fetch('http://127.0.0.1:'+port+'/json')).json()).find(t=>t.type=='page');
  const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const P=new Map(),errs=[];
@@ -58,4 +60,4 @@ const idle=`typeof AL!='undefined'&&!!AL&&!document.getElementById('ldov').class
   await R(`setChar('wukong');newRun();1`);await wait(15800);ok('Play now appears after 15 s',await R(`!!document.querySelector('#ldov.on .alg:not([hidden])')`));await shot('playnow');
   await R(`document.querySelector('#ldov .alg').click();1`);await wait(300);ok('Play now closes the act loading screen',!(await R('AL.on')))}
  ok('no page errors',!errs.length,errs.slice(0,3).join(' | '));
- console.log(f?'FAILS '+f:'ALL OK');ws.close();cp.kill();srv.close();setTimeout(()=>{try{fs.rmSync(dir,{recursive:true,force:true})}catch(e){}process.exit(f?1:0)},800)})().catch(e=>{console.log('FAIL',e);process.exit(1)});
+ console.log(f?'FAILS '+f:'ALL OK');ws.close();cp.kill();srv.close();setTimeout(()=>process.exit(f?1:0),800)})().catch(e=>{console.log('FAIL',e);process.exit(1)});
