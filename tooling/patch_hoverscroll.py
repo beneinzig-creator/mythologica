@@ -129,7 +129,7 @@ const HSV={open:220,close:110};
   ghost.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:ms,fill:'both'});a.onfinish=bye;setTimeout(bye,ms*4+400)};
  /* the boxes that float over the page */
  const watch=(id,cls)=>{const el=document.getElementById(id);if(!el)return setTimeout(()=>watch(id,cls),300);let was=false,snap=null,html='';
-  new MutationObserver(()=>{const now=el.classList.contains(cls);if(now==!!was&&!(now&&el.innerHTML!==html))return;
+  new MutationObserver(()=>{const now=el.classList.contains(cls);if(now&&id=='kdock'&&window.kdFit)try{kdFit(el)}catch(e){}if(now==!!was&&!(now&&el.innerHTML!==html))return;
    let p0=0;const same=a=>['left','top'].every(k=>Math.abs(parseFloat(new RegExp('(?:^|[; ])'+k+': *(-?[0-9.]+)').exec(a)?.[1])-parseFloat(el.style[k]))<30);
    if(was&&snap){const a=was.css;
     /* new words in the same place: the scroll stays open and only changes its length */
