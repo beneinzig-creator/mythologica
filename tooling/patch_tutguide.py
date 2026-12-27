@@ -36,7 +36,8 @@ html:not(.ph) #tutc .tutx{font-size:15px}
  border-image:url(art/game/frames/c.jpg) 58 round;border-radius:6px;background:#b9a273;box-shadow:0 8px 22px #000c}
 @keyframes tutno{0%{opacity:0;transform:translateY(8px)}12%,70%{opacity:1;transform:none}100%{opacity:0}}
 #tutno.on{animation:tutno 1.3s ease-out forwards}
-html.ph #tutc{font-size:13px!important}html.ph #tutno{font-size:15px;border-width:6px}
+/* phone: the panel sits at the top, so the items under it (Names, Runes, the Staff) can still be tapped */
+html.ph #tutc{font-size:13px!important;top:42px!important;bottom:auto!important}html.ph #tutno{font-size:15px;border-width:6px}
 @media (prefers-reduced-motion:reduce){#tutc.nudge{animation:none}}
 """
 _i=out.rindex('</script>')

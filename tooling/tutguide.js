@@ -26,7 +26,7 @@ function tutWant(){if(!tutOn())return null;const p=G.p,e=G.e;if(G.rv)return['b:o
   case'stance':w=z('s',tutFind('p',s.id).filter(c=>!!c.def!=!!s.want));break;
   case'bp':w=['b:bp'];break;
   case'end':w=['b:end'];break;
-  case'speak':{const L=p.bf.filter(c=>canSpeak(c));w=z('spk',L);if(w.length)w.push(...(G.spkm?z('p',L):['b:spkm']));break}
+  case'speak':{const L=p.bf.filter(c=>canSpeak(c));w=z('spk',L);if(w.length)w.push(...(G.spkm?z('p',L):['b:spkm']));if(typeof PHON!='undefined'&&PHON&&w.length)w=[...w.filter(a=>!a.startsWith('spk:')),...w.filter(a=>a.startsWith('spk:'))];break}
   case'equip':w=z('p',p.bf.filter(c=>tMatch(c,s.id)&&!c.on));break;
   case'atk':w=tutWantAtk(s);break}
  return w.length?w:null}
@@ -89,9 +89,11 @@ function tutWantSel(a){const i=a.indexOf(':'),k=a.slice(0,i<0?9:i),v=a.slice(i+1
 /* one plain line for the next click */
 function tutDo(){const w=tutWant();if(!w||!w.length)return'';const a=w[0],i=a.indexOf(':'),k=a.slice(0,i<0?9:i),u=+a.slice(i+1);
  const c=[...G.p.hand,...G.p.bf,...G.e.bf].find(x=>x.u==u),n=c?'<b>'+D[c.id][0]+'</b>':'';
- if(k=='b'){const v=a.slice(2);return({atk:'Press <b>Attack</b>.',atkall:'Press <b>Attack with all</b>.',res:'Press <b>Resolve combat</b>.',end:'Press <b>End turn</b>.',bp:'Press <b>Blood price</b>.',ok:'Press <b>OK</b>.'})[v]||''}
+ if(k=='b'){const v=a.slice(2);return({atk:'Press <b>Attack</b>.',atkall:'Press <b>Attack with all</b>.',res:'Press <b>Resolve combat</b>.',end:'Press <b>End turn</b>.',bp:'Press <b>Blood price</b>.',ok:'Press <b>OK</b>.',spkm:'Press <b>Speak the Name</b>.'})[v]||''}
  if(a=='ef')return'Click the enemy\'s life, top left.';
- if(k=='h')return'Click '+n+' in your hand.';if(k=='o')return'Click the <b>offering coin</b> on your '+n+'.';
+ const ph=typeof PHON!='undefined'&&PHON;if(k=='h')return'Click '+n+' in your hand.';
+ if(ph&&k=='o')return'Tap your '+n+', then <b>Offer for mana</b>.';if(ph&&k=='s')return'Tap your '+n+', then <b>Switch to '+(c.def?'Attack':'Defense')+'</b>.';
+ if(k=='o')return'Click the <b>offering coin</b> on your '+n+'.';
  if(k=='s')return'Click the <b>'+(c.def?'shield':'crossed swords')+'</b> under your '+n+'.';if(k=='spk')return'Click the <b>coin</b> on the Name in your items.';
  if(k=='e')return G.phase=='main'&&!G.mode&&!G.pend?'Now click the tapped '+n+(c.dmg?' that is hurt.':'.'):'Now click the enemy '+n+'.';
  return'Click your '+n+'.'}
