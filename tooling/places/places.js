@@ -120,7 +120,7 @@
  // ---- your deck, laid out ----
  function grid(n){const W=V.W*.90,H=V.H*.70,g=1.09;let b={w:0};for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min(W/(c*g),H/(r*1.404*g),V.H*.30);if(w>b.w)b={w,c,r}}return i=>{const r=Math.floor(i/b.c),inr=r<b.r-1?b.c:n-b.c*(b.r-1);return {x:V.W/2+(i%b.c-(inr-1)/2)*b.w*g,y:V.H*.51+(r-(b.r-1)/2)*b.w*1.404*g,w:b.w}}}
  const WHAT={rem:['Burn a card','Choose a card to burn. It leaves your deck for good.'],dup:['Duplicate a card','Choose a card to duplicate'],upg:['Upgrade a card','Choose a card to upgrade']};
- const barred=r=>G.rmMode!='rem'&&RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2;
+ const barred=r=>(G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse')||G.rmMode!='rem'&&RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2;
  function deck(){const md=G.rmMode,M=WHAT[md],back=[['Back',()=>{snd('click');act('hubback')}]];say(M[0],G.hubMsg||M[1]);cap.innerHTML='';btns(back);
   if(view=='deck'&&cards.some(k=>!k.gone))return;const from=view;mode('deck');V.set({...camRest(),dim:.52,b:2.2,s:1.04,ox:C.cam.ox+(md=='rem'?160:md=='dup'?120:0)});if(place=='craft')pit(.3);
   const L=G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)),at=grid(L.length),d=deckAt(),old=from=='one'?cards.filter(k=>!k.gone):[];let n=0;busy=1;const my=seq;
@@ -205,7 +205,7 @@
    else{await hand(L);if(st=='give'){const o=obj['w'+M.i];if(o){if(o.P){const p=o.at||V.proj(o.P);Object.assign(o,{x:p[0],y:p[1],k:p[2],P:null,lit:1})}else{o.lit=1}o.e.style.zIndex=5;await pay(d);if(o.o<.5){const p=V.proj(V.world(C.X[M.i],C.FY));Object.assign(o,{x:p[0],y:p[1],k:p[2],q:1});await tw(o,{o:1},.12)}await gain_(d,M.i)}n.used=n.used||{};n.used.w=M.i}}
    mkey='';busy=0;act('mkc')});
   if(st=='give')return many(`Give up ${d.give}${d.gf=='good'?' Uncommon or better':d.gf=='R'?' Rare':d.gf=='C'?' Common':''} card${d.give>1?'s':''}`,'For this you get: '+mkGet(d),d.give,'Give '+(d.give>1?'them':'it'),r=>mkOkGive(d,r),d.gf=='good'?'Uncommon or better cards only':d.gf=='R'?'Rare cards only':'Common cards only','mkg',1);
-  if(st=='rem'){const mx=Math.min(d.n,G.p.recs.length-6);return many(`Remove up to ${mx} card${mx>1?'s':''}`,'They leave your deck for good',mx,'Remove '+M.sel.length,()=>1,'','mkx')}
+  if(st=='rem'){const mx=Math.min(d.n,G.p.recs.length-6);return many(`Remove up to ${mx} card${mx>1?'s':''}`,'They leave your deck for good',mx,'Remove '+M.sel.length,r=>!evBound(r),"This curse can't be removed",'mkx')}
   if(st=='tm')return many('Transmute up to '+d.n+' Common cards','Each becomes a random Uncommon of the same kind',d.n,'Transmute '+M.sel.length,r=>RAR[r.id]=='C','Common cards only','mkx');
   if(st=='pick'){return out_('pick'+M.off.join(),M.off.map(id=>mk(id)),{t:'Choose one card',s:d.up?'It arrives upgraded':'',pick:run_(async k=>{sinkBack(k);closeWare();await toDeck(k);busy=0;act('mkp'+k.j)})})}
   if(st=='shell'){return out_('shell',M.off.map(id=>mk(id)),{t:'Pick a card',s:'One of these is a Rare. The other two are Common.',back:1,pick:run_(async k=>{cards.forEach(x=>{x.hot=0});cue('market.turn','slide',{d:.30,pan:pan(k.x)});await tw(k,{ry:0,gl:.5,w:k.w*1.06},.34,'io');await wait(260);await Promise.all(cards.filter(x=>x!=k).map((x,i)=>tw(x,{ry:0},.30,'io',i*.08).then(()=>x.el.classList.add('no'))));mkey='show';busy=0;act('mks'+k.j)})})}

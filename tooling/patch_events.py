@@ -13,23 +13,116 @@ for _a,_b in (("${G.a3?'Two generals answer':'Two guardians answer'}","${B.lengt
     assert out.count(_a)>=1,_a;out=out.replace(_a,_b)
 _ev('<div class="seam"></div><div class="vs">OR</div>','${B.length>1?\'<div class="seam"></div><div class="vs">OR</div>\':\'\'}')
 _ev('innerHTML=`<div class="bsx">${B.map(','innerHTML=`<div class="bsx${B.length>1?\'\':\' one\'}">${B.map(')
+# the found cards' hooks in the base rules
+_ev("const c=s.deck.pop();s.hand.push(c);try{flyIn(c,s)}catch(e){}}};","const c=s.deck.pop();s.hand.push(c);evDrawn(s,c);try{flyIn(c,s)}catch(e){}}};")
+_ev("const i=s.bf.indexOf(t);if(i<0)return;s.bf.splice(i,1);bury(s,t);log(D[t.id][0]+' is destroyed.')};","if(!s.bf.includes(t)||evNoKill(s,t))return;s.bf.splice(s.bf.indexOf(t),1);bury(s,t);log(D[t.id][0]+' is destroyed.')};")
+_ev("if(c.tap)return msg(D[c.id][0]+' is tapped.');if(!['main','blockP','dmgP'].includes(G.phase))return;const A=TAPA[c.id];","if(TAPA[c.id].no&&TAPA[c.id].no(c))return msg(TAPA[c.id].no(c));if(c.tap)return msg(D[c.id][0]+' is tapped.');if(!['main','blockP','dmgP'].includes(G.phase))return;const A=TAPA[c.id];")
+_ev("c.tap=1;A.fn(p);chk();","c.tap=1;A.fn(p,c);chk();")
 _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* edge: 1 = outer ring only, 0 = anywhere past the first ring, 2 = the middle ring if possible */
-const EV={host:{n:'Friendly hosts',edge:0},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Fallen hero's grave",edge:1},den:{n:"Gambler's den",edge:1}};
+const EV={host:{n:'Friendly hosts',edge:0},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Cursed hero's gravesite",edge:1},den:{n:"Gambler's den",edge:1},fount:{n:'Fountain of youth',edge:1}};
 var EVK=3; /* how many a map gets; 6 leaves no repeated regular foe (sims: 0 turns them off) */
-Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Fallen hero's grave"],den:['🎲',"Gambler's den"]});try{SAFE.push('evt')}catch(e){}
+Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth']});try{SAFE.push('evt')}catch(e){}
 const EVR={
  host:{ody:['The Phaeacians','King Alcinous seats every stranger at his table before asking a name.'],odin:["Ægir's Hall",'The sea-giant brews ale for the gods, and tonight there is a place on the bench for you.'],wukong:['Gao Village','Old Squire Gao has not forgotten who rid his house of a demon son-in-law.'],thoth:['House of the Feast','The doors stand open for the festival. No one asks who you are.'],act3:['The Tents of Mamre','Here a stranger is fed first and questioned later, for some have hosted angels unawares.']},
  oracle:{ody:['The Oracle of Delphi','The Pythia breathes the smoke and speaks. Her words are true, though seldom kind.'],odin:["The Seeress's Mound",'Odin himself woke a dead seeress to learn how it all ends.'],wukong:['The Fortune-Teller of Changan','Yuan Shoucheng once told the Dragon King the hour of the rain, to the drop.'],thoth:['The Oracle of Siwa','Far out in the sand, the god Amun answers kings with a nod.'],act3:['The Medium of Endor','She called a prophet up from his grave for a frightened king. She can look ahead for you.']},
  cache:{ody:['The Cave of the Nymphs','Someone hid their gifts here behind a great stone, and never came back.'],odin:["Andvari's Hoard",'Gold under the waterfall, taken from a dwarf who was in no mood to give it.'],wukong:["The Dragon King's Vault",'The Eastern Sea keeps its old weapons here, and has lost count of them.'],thoth:['The Sealed Chamber','The seal on the door is whole. No robber has ever come this far.'],act3:['The Hidden Vessels','The treasures of the Temple were carried off and buried, and the place was forgotten.']},
+ fount:{ody:['The Spring of Kanathos','Hera bathes here once a year and walks out young.'],odin:["Idunn's Spring",'It rises among the roots of her apple trees. The gods come here when they feel old.'],wukong:['The Jade Pool','The Queen Mother of the West keeps this water for her guests. You were not invited.'],thoth:['The Pool of the Phoenix','The sun washes here every morning before it rises, and is never a day older.'],act3:['The Pool of Bethesda','An angel stirs the water, and whoever steps in first is made whole.']},
  grave:{ody:['The Grave of Ajax','He died angry, and his armour lies with him.'],odin:["A Warrior's Barrow",'The dead man still sits upright in the dark, his hand on his sword.'],wukong:['The Lost Pilgrim','Nine pilgrims came this way before you. This one still holds what he carried.'],thoth:['The Forgotten General','Even the curse carved over the door has begun to fade. Only begun.'],act3:['The Grave of a Giant','One of the mighty men of old lies here, with his weapons under his head.']},
  den:{ody:["Palamedes' Dice",'The man who invented dice taught them to the whole army. The army has been poorer since.'],odin:['The Dice of Hising','Two kings once threw dice for this island. The board is still out.'],wukong:["The Immortals' Wager",'Three smiling Taoists will bet on anything, and with anyone.'],thoth:["Khonsu's Game",'Thoth once won five days from the moon at this table.'],act3:['The Casting of Lots','The lot is cast into the lap, and no one here says who decides it.']}};
 function evInfo(t){return EVR[t][mkRlm()]||EVR[t].ody}
 const EVCU='gcurse';
 D[EVCU]=['Grave Curse',2,'S',0,0,'','You lose 2 life. Draw a card.','⚰️','N'];FX[EVCU]=s=>{s.life-=2;draw(s,1)};
-{const _k=kOpts;kOpts=function(c){return c&&c.id==EVCU?[]:_k.apply(this,arguments)}}
-{const _g=mkOkGive;mkOkGive=function(d,r){return r&&r.id==EVCU?false:_g.apply(this,arguments)}}
+/* ===== found cards and curses (Ben, Dec 26-27): only buried treasure and the Cursed Hero's Gravesite give them, to any hero. None is in a draft or a market ===== */
+const EVX=['bspell','bmap','bjar','bcrown','bknife','bshield','bcoins','bidol','bchest','bcloak','banchor','bsailor','bbottle'],EVG=['gsword','gmask','gshade','glast','garmor','ghorse','grise','gpyre','grobd','goath'];
+/* these always bring a curse that never leaves the deck */
+const EVTOP=['glast','garmor','grobd','goath'];
+/* EVSOFT can be removed like any card; EVHARD never leave the deck */
+const EVSOFT=['gcurse','gweight','gwhisp','gbones'],EVHARD=['gdebt','ggrudge'];
+Object.assign(D,{
+bspell:['Waterlogged Spellbook',2,'S',0,0,'','Draw 2 cards. They cost 1 less this turn.','📖','N'],
+bmap:['Torn Map',0,'S',0,0,'','Look at the top 3 cards of your deck. Put one into your hand.','🗺️','N'],
+bjar:['Sealed Jar',1,'S',0,0,'','Gain 2 mana. Draw a card.','🏺','N'],
+bcrown:['Rusted Crown',1,'A',0,0,'',"Equip ◆1: the army member wearing it gets +2/+2 and can't be destroyed by spells.",'👑','N'],
+bknife:["Diver's Knife",1,'A',0,0,'','Equip ◆0: the army member wearing it gets +2/+0.','🔪','N'],
+bshield:['Barnacled Shield',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +0/+4.','🛡️','N'],
+bcoins:['Bag of Old Coins',1,'A',0,0,'','Tap: gain 1 mana. Works 3 times each fight.','💰','N'],
+gsword:["The Hero's Broken Sword",1,'A',0,0,'','Equip ◆1: the army member wearing it gets +4/+1 and Bulldoze.','🗡️','N'],
+gmask:['Burial Mask',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +2/+2. The first time it would die each fight, it is fully healed instead.','🎭','N'],
+gshade:["Hero's Shade",2,'C',5,5,'n','','👤','N',2],
+glast:['Last Stand',1,'S',0,0,'','Return your strongest army member from the graveyard to the battlefield with Charge.','⚔️','N'],
+bidol:['Sunken Idol',1,'E',0,0,'','The first card you play each turn costs 1 less.','🗿','N'],
+bchest:['Locked Chest',0,'A',0,0,'','At the start of your second turn after this, it opens: draw 3 cards.','🧰','N'],
+bcloak:['Feathered Cloak',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +2/+1 and Flying.','🪶','N'],
+banchor:['Anchor Chain',1,'S',0,0,'',"Tap target opposing army member. It doesn't untap on its next turn. Draw a card.",'⚓','N'],
+bsailor:['Drowned Sailor',2,'C',3,4,'','When it enters, return a random spell or item from your graveyard to your hand (never a curse).','🧟','N',1],
+bbottle:['Message in a Bottle',0,'I',0,0,'','Draw a card. If you are at half life or less, draw 2 instead.','🍾','N'],
+garmor:["The Hero's Armor",1,'A',0,0,'','Equip ◆0: the army member wearing it gets +3/+3.','🦺','N'],
+ghorse:["The Hero's Horse",2,'C',4,3,'h','When it dies, return it to your hand.','🐎','N',1],
+grise:['The Dead Rise',2,'S',0,0,'','Create a 2/2 Skeleton for each army member in your graveyard (up to 3).','☠️','N'],
+gpyre:['Funeral Pyre',2,'S',0,0,'','Deal 3 damage to each opposing army member.','🔥','N'],
+grobd:['Robbing the Dead',0,'S',0,0,'','Draw 3 cards. Lose 3 life.','⛏️','N'],
+goath:['Final Oath',1,'I',0,0,'',"Your army members can't die this turn. They stay with 1 health instead.",'🤝','N'],
+gweight:['Dead Weight',3,'S',0,0,'','Does nothing.','🪨','N'],
+gwhisp:['Whispers',1,'S',0,0,'','Discard a random card. Draw a card.','👂','N'],
+gbones:['Restless Bones',1,'S',0,0,'','Your opponent gets a 2/2 Skeleton.','🦴','N'],
+gdebt:['Blood Debt',0,'S',0,0,'',"When you draw this, lose 1 life. It can't be removed from your deck.",'🩸','N'],
+ggrudge:["The Hero's Grudge",9,'S',0,0,'',"It can't be played. While it is in your hand, your other cards cost 1 more. It can't be removed from your deck.",'😠','N'],
+gskel:['Skeleton',0,'C',2,2,'','','💀','N',1]});
+TOKE.push('gskel');
+Object.assign(AMU,{bcrown:{eq:1,p:2,h:2},bknife:{eq:0,p:2},bshield:{eq:1,h:4},gsword:{eq:1,p:4,h:1,k:'b'},gmask:{eq:1,p:2,h:2},bcloak:{eq:1,p:2,h:1,k:'f'},garmor:{eq:0,p:3,h:3}});
+Object.assign(RAR,{bspell:'U',bmap:'U',bjar:'U',bknife:'U',bshield:'U',bcoins:'U',bcrown:'R',gsword:'R',gmask:'R',gshade:'R',glast:'R',bidol:'R',bchest:'U',bcloak:'U',banchor:'U',bsailor:'U',bbottle:'U',garmor:'R',ghorse:'R',grise:'R',gpyre:'R',grobd:'R',goath:'R'});TS.banchor='x';
+[...EVX,...EVG].forEach(k=>LORE[k]=D[k][2]=='A'?'Item':'SI'.includes(D[k][2])?'Spell':D[k][2]=='E'?'Modifier':k=='ghorse'?'Steed':k=='bsailor'?'Drowned':'Shade');[...EVSOFT,...EVHARD].forEach(k=>LORE[k]='Curse');LORE.gskel='Token';
+const evBound=r=>!!r&&EVHARD.includes(r.id);
+function evWorn(s,c,id){return s&&s.bf?s.bf.find(a=>a.on===c.u&&isId(a,id)):null}
+/* stays at 1 health, or (full) is fully healed, whatever it was that would have killed it */
+function evKeep1(c,full){c.vn=0;if(th(c)<=0)c.pd+=1-th(c);c.dmg=full?0:Math.max(0,th(c)-1)}
+let evSp=0;/* above 0 while a spell takes effect */
+function evSpare(s,c){if(s.oathT&&s.oathT===hfTk()){log('The Final Oath holds: '+D[c.id][0]+' stays standing.');return 3}if(evSp&&evWorn(s,c,'bcrown')){log('The Rusted Crown keeps '+D[c.id][0]+' standing.');return 2}
+ const m=evWorn(s,c,'gmask');if(m&&!m.mu){m.mu=1;log('The Burial Mask takes the blow: '+D[c.id][0]+' is whole again.');return 1}return 0}
+{const _s=scarabSave;scarabSave=function(s,c){const k=evSpare(s,c);if(k){evKeep1(c,k==1);return true}return _s.apply(this,arguments)}}
+/* outright destruction (called from destroyIt) */
+function evNoKill(s,c){if(!isC(c))return 0;const k=evSpare(s,c);if(k!=2&&k)evKeep1(c,k==1);return k}
+{const _o=offer;offer=function(s,c){c.gof=1;return _o.apply(this,arguments)}}
+/* what the opponent does with a spell can kill in many ways: whoever wears the crown is looked at before and after */
+function evSpells(){for(const id in FX){const f=FX[id];if(typeof f!='function'||f.ev1||!D[id]||!'SI'.includes(D[id][2]))continue;
+ const g=FX[id]=function(){const W=[];try{for(const s of [G.p,G.e])if(s&&s.bf)for(const a of s.bf)if(a.on&&isId(a,'bcrown')){const c=s.bf.find(x=>x.u===a.on);if(c)W.push({s,a,c,d:c.dmg,i:s.bf.indexOf(c)})}}catch(e){}
+  if(!W.length)return f.apply(this,arguments);evSp++;let r;try{r=f.apply(this,arguments)}finally{evSp--;
+   for(const w of W){const {s,a,c}=w,j=s.gy.indexOf(c);if(j>=0&&!c.gof){s.gy.splice(j,1);s.bf.splice(Math.min(w.i,s.bf.length),0,c);c.dmg=w.d;if(s.bf.includes(a))a.on=c.u;log('The Rusted Crown keeps '+D[c.id][0]+' standing.')}
+    else if(s.bf.includes(c)&&(c.vn||th(c)<=0||c.dmg>=th(c))){evKeep1(c);log('The Rusted Crown keeps '+D[c.id][0]+' standing.')}}}return r};g.ev1=1}}
+Object.assign(TAPA,{bcoins:{no:c=>(c.n3||0)>=3?'The bag is empty until the next fight.':'',fn:(p,c)=>{c.n3=(c.n3||0)+1;p.mana+=1;log('An old coin: +1 mana'+(c.n3>=3?'. The bag is empty.':'.'))}}});
+function evTop(s,c){s.deck.splice(s.deck.indexOf(c),1);s.hand.push(c);try{flyIn(c,s)}catch(e){}}
+Object.assign(FX,{
+bspell:s=>{const h=s.hand.slice();draw(s,2);s.hand.forEach(c=>{if(!h.includes(c))c.tl=G.turn})},
+bmap:s=>{const L=s.deck.slice(-3).reverse();if(!L.length)return;if(s!==G.p||L.length<2)evTop(s,L[0]);else if(G.tpk)G.tpm=(G.tpm||0)+1;else G.tpk=L.map(c=>c.u)},
+bjar:s=>{s.mana+=2;draw(s,1)},
+glast:s=>{const L=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id));if(!L.length||cr(s).length>=AM())return;const c=L.sort((a,b)=>(b.a+b.pa+b.d+b.pd)-(a.a+a.pa+a.d+a.pd)||(b.a+b.pa)-(a.a+a.pa))[0];s.gy.splice(s.gy.indexOf(c),1);if(!c.f.includes('h'))c.f+='h';enter(s,c);c.sick=0;log(D[c.id][0]+' stands up once more.')},
+banchor:(s,o,t)=>{if(t){t.tap=1;t.frz=1}draw(s,1)},
+bbottle:s=>draw(s,s.life*2<=s.max?2:1),
+grise:s=>{const n=Math.min(3,s.gy.filter(isC).length,AM()-cr(s).length);for(let i=0;i<n;i++)enter(s,mk('gskel'))},
+gpyre:(s,o)=>cr(o).forEach(c=>{c.dmg+=3}),
+grobd:s=>{draw(s,3);s.life-=3},
+goath:s=>{s.oathT=hfTk()},
+gweight:()=>{},ggrudge:()=>{},gdebt:()=>{},
+gwhisp:s=>{if(s.hand.length){const c=mkAny(s.hand);s.hand=s.hand.filter(x=>x!==c);bury(s,c);log((s===G.p?'You discard ':'They discard ')+D[c.id][0]+'.')}draw(s,1)},
+gbones:s=>{const o=oppOf(s);if(cr(o).length<AM())enter(o,mk('gskel'))}});
+ETB.bsailor=s=>{const L=s.gy.filter(x=>'SIA'.includes(D[x.id][2])&&LORE[x.id]!='Curse');if(!L.length)return;const c=mkAny(L);s.gy.splice(s.gy.indexOf(c),1);const n=mk(c.id,c.rec);s.hand.push(n);log('The Drowned Sailor brings back '+D[n.id][0]+'.')};
+DEATH.ghorse={p:0,fn:(s,o,c)=>{const i=s.gy.indexOf(c);if(i<0)return;s.gy.splice(i,1);s.hand.push(mk(c.id,c.rec));log("The Hero's Horse finds its way back to "+(s===G.p?'your':'their')+' hand.')}};
+/* the chest counts its owner's turns */
+{const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments);try{for(const c of s.bf.filter(x=>x.id=='bchest')){c.n3=(c.n3||0)+1;if(c.n3>=2){s.bf.splice(s.bf.indexOf(c),1);bury(s,c);log('The Locked Chest opens: 3 cards.');draw(s,3)}}}catch(e){}return r}}
+{const _c=cast;cast=function(c){const p=G.p,inH=p&&p.hand.includes(c),k=inH?hfTk():0,r=_c.apply(this,arguments);if(inH&&!p.hand.includes(c))p.evT=k;return r}}
+function evDrawn(s,c){if(c&&c.id=='gdebt'){s.life-=1;log('Blood Debt: '+(s===G.p?'you lose':'they lose')+' 1 life.')}}
+{const _e=ecx;ecx=function(c){let r=_e.apply(this,arguments);try{const p=G.p;if(p&&p.hand&&p.hand.includes(c)){if(c.tl&&c.tl===G.turn)r-=1;if(p.evT!==hfTk())r-=p.bf.filter(x=>x.id=='bidol').length;if(c.id!='ggrudge')r+=p.hand.filter(x=>x.id=='ggrudge').length}}catch(e){}return r}}
+/* the Torn Map asks before anything else may happen */
+/* playing the map can itself draw a card (Momentum): what is offered is always the top of the deck as it is now */
+function evAsks(){if(!G||!G.tpk||!['main','blockP','dmgP','enemy'].includes(G.phase))return false;const d=G.p.deck;
+ if(!G.tpk.every(u=>d.some(c=>c.u==u)))G.tpk=d.slice(-3).reverse().map(c=>c.u);if(!G.tpk.length){G.tpk=0;return false}return true}
+{const _f=fight;fight=function(){if(G){G.tpk=G.tpm=0;if(G.p)G.p.evT=G.p.oathT=0}return _f.apply(this,arguments)}}
+{const _h=hd0;hd0=function(z){if(evAsks())return;const m=/^h:(.+)$/.exec(z||'');if(m&&G.p&&G.phase=='main'){const c=G.p.hand.find(x=>x.u==m[1]);if(c&&c.id=='ggrudge'&&!G.mode&&!G.pend&&!G.hq)return msg("The Hero's Grudge can't be played.");if(c&&c.id=='glast'){if(!G.p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)))return msg('No army member lies in your graveyard.');if(cr(G.p).length>=AM())return msg('Your army is full.')}if(c&&c.id=='grise'){if(!G.p.gy.some(isC))return msg('No army member lies in your graveyard.');if(cr(G.p).length>=AM())return msg('Your army is full.')}}return _h.apply(this,arguments)}}
+function evMapHtml(){return `<div class="ov rmv mkov evmap"><div class="ovb"><div class="ovt">The Torn Map</div><div class="lib">${G.tpk.map(u=>G.p.deck.find(c=>c.u==u)).filter(Boolean).map((c,j)=>`<div class="rmw mkw" data-b="tpk${G.tpk.indexOf(c.u)}">${card(c,'v:'+j)}</div>`).join('')}</div><div class="dsub">Put one into your hand. The others stay on top of your deck.</div></div></div>`}
+{const _k=kOpts;kOpts=function(c){return c&&(EVSOFT.includes(c.id)||EVHARD.includes(c.id))?[]:_k.apply(this,arguments)}}
+{const _g=mkOkGive;mkOkGive=function(d,r){return r&&(EVSOFT.includes(r.id)||evBound(r))?false:_g.apply(this,arguments)}}
 function evHops(N){const h=N.map(()=>99),q=[0];h[0]=0;while(q.length){const x=q.shift();for(const y of N[x].adj)if(h[y]>h[x]+1){h[y]=h[x]+1;q.push(y)}}return h}
 /* deal the special spots: unseen ones first (not on the map just left), each swapped in for a second copy of a regular foe */
 function evAdd(W){try{if(!EVK)return W;const N=W.nodes,h=evHops(N),old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV),pick=sh(K.filter(k=>!old.includes(k))).concat(sh(K.filter(k=>old.includes(k)))).slice(0,EVK),got=[];
@@ -45,13 +138,23 @@ function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}
 function evGuards(){const W=G.web;return W.gd||(W.gd=sh(evBosses().slice()).slice(0,1))}
 function evSeen(){const W=G&&G.web;return W&&W.orc!=null&&W.gd&&!W.osw?W.gd.map(i=>BOSS[i].n.split(',')[0]).join(' and '):''}
 function evTag(n){const q=G.mkParcel&&n.id==G.mkParcel.to?'Deliver here':G.mkHunt&&n.t=='fight'&&!n.el&&!n.cleared&&n.o==G.mkHunt.o?'Hunted':'';if(q)return `<i class="evtag qu${n.x<90?' l':n.x>910?' r':''}">${q}</i>`;return n&&EV[n.t]?`<i class="evtag${n.done?' off':''}${n.x<90?' l':n.x>910?' r':''}">${EV[n.t].n}</i>`:''}
-function evOff(nd,k){nd.off=nd.off||(k=='games'?mkOffers({C:0,U:3,R:3,L:0},3):mkOffers({C:0,U:0,R:1,L:0},2));return nd.off}
+function evOff(nd){nd.off=nd.off||mkOffers({C:0,U:3,R:3,L:0},3);return nd.off}
+/* what lies in the treasure or the grave: each thing is {r: the card, cu: the curse that comes with it, tk: taken} */
+const EVLEG=.2,EVGLEG=.35;/* how often the treasure's main card is a Legendary; how often the grave holds one */
+function evLoot(nd){if(nd.loot)return nd.loot;const up=r=>{const o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}return r},rare=()=>mkRandOf('R');
+ if(nd.t=='cache')return nd.loot=[{r:nrMk(Math.random()<EVLEG?mkLegOf():rare())},...sh(EVX.slice()).slice(0,Math.random()<.5?1:2).map(id=>({r:nrMk(id)}))];
+ /* one card found only here, one upgraded Rare, and one that may be a Legendary; the strongest carry a curse that never leaves */
+ const S=sh(EVSOFT.slice()),H=sh(EVHARD.slice()),X=sh(EVG.slice()),a=rare();let b=rare();for(let i=0;i<20&&b==a;i++)b=rare();
+ const T=[{r:nrMk(X[0])},{r:up(nrMk(a))}];T.push(Math.random()<EVGLEG?{r:nrMk(mkLegOf())}:Math.random()<.5?{r:nrMk(X[1])}:{r:up(nrMk(b))});
+ T.forEach(x=>x.cu=RAR[x.r.id]=='L'||EVTOP.includes(x.r.id)?H.pop():S.pop());return nd.loot=sh(T)}
+function evTake(nd,i){const L=evLoot(nd),x=L[i];if(!x||x.tk||nd.used.t)return render();x.tk=1;G.p.recs.push(x.r);if(x.cu)G.p.recs.push(nrMk(x.cu));if(L.every(y=>y.tk))nd.used.t=1;
+ G.hubMsg=D[x.r.id][0]+(x.cu?' and '+D[x.cu][0]+' join':' joins')+' your deck.';render()}
+function evLootHtml(nd){const g=nd.t=='grave';return `<div class="evloot${g?' gr':''}">${evLoot(nd).map((x,i)=>`<div class="evit${x.tk?' tk':''}"><div class="evc1">${card(mk(x.r.id,x.r),'v:'+i)}</div>${g?`<div class="evcu">${card(mk(x.cu),'v:'+(i+5))}<div class="evo">${evBound({id:x.cu})?'Comes with it, forever':'Comes with it'}</div></div>`:''}<button class="b" data-b="evst${i}"${x.tk?' disabled':''}>${x.tk?'Taken':g?'Take both':'Take it'}</button></div>`).join('')}</div>`}
 function evArmy(){return G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).filter(x=>isC(x.c))}
 const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
+ if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+4 max life','']);x.push(['bathe','Bathe','Nothing','Heal 10 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 action points','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
- if(nd.t=='cache')x.push(['dig','Dig','Nothing','Choose 1 of 2 Rare cards','']);
- if(nd.t=='grave')x.push(['rob','Open the grave','A <b>Grave Curse</b> joins your deck (2 mana: you lose 2 life, draw a card)','Choose 1 of 2 Rare cards; it arrives upgraded','']);
  return x}
 function evEnd(m){mkNode().used.t=1;G.evs=0;G.phase='loc';G.lib=0;G.hubMsg=m;render()}
 function evGo(s){G.evs=s;G.phase='evt';G.lib=0;G.hubMsg='';render()}
@@ -61,32 +164,30 @@ function evFog(){try{return !!(window.__m3&&window.__m3.fog)}catch(e){return fal
 function evLift(){const nd=mkNode(),u=nd.used;if(u.t||u.see||!evFog())return render();G.web.lit=nd.id;evEnd('The fog draws back for a long way around.')}
 function evAsk(){const u=mkNode().used;if(u.t||u.see)return render();evGuards();u.see=1;G.web.orc=mkNode().id;render()}
 function evSwap(){const u=mkNode().used,cur=evGuards()[0],o=evBosses().filter(i=>i!=cur);if(u.t||!u.see||!o.length)return render();G.web.gd=[mkAny(o)];G.web.osw=1;evEnd('It is done. Someone else waits for you now.')}
-function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='oracle')return k=='fog'?evLift():k=='ask'?evAsk():k=='swap'?evSwap():0;if(nd.t=='den')return denPlay(k);const o=evOpts(nd).find(x=>x[0]==k);if(!o||u.t||o[4])return render();
+function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='oracle')return k=='fog'?evLift():k=='ask'?evAsk():k=='swap'?evSwap():0;if(nd.t=='den')return denPlay(k);if(nd.t=='cache'||nd.t=='grave')return evTake(nd,+k.slice(1));const o=evOpts(nd).find(x=>x[0]==k);if(!o||u.t||o[4])return render();
  if(k=='rest'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+8);return evEnd('You heal '+(p.life-b)+' life.')}
+ if(k=='drink'){p.max+=4;p.life+=4;return evEnd('You gain 4 max life. You now have '+p.life+'/'+p.max+' life.')}
+ if(k=='bathe'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+10);return evEnd('You heal '+(p.life-b)+' life.')}
  if(k=='gift'){G.act+=2;return evEnd('You gain 2 action points.')}
  if(k=='games')return evGo({k:'champ'});
- if(k=='dig')return evGo({k:'pick',w:'dig'});
- if(k=='rob')return evGo({k:'pick',w:'rob'});
 }
 function evBt(b){const S=G.evs,nd=mkNode(),p=G.p,i=+b.slice(3);if(!S)return;
- if(b=='evb'){if(S.k=='champ'||S.k=='dc'||(S.k=='pick'&&S.w!='games')){G.evs=0;G.phase='loc';return render()}return}
+ if(b=='evb'){if(S.k=='champ'||S.k=='dc'){G.evs=0;G.phase='loc';return render()}return}
  if(nd.t=='den')return denBt(b,S,i);
  if(b=='evk'){if(S.k!='show')return;if(S.win)return evGo({k:'pick',w:'games'});return evEnd(S.msg)}
  if(b.startsWith('evc')&&S.k=='champ'){const r=p.recs[i];if(!r||!isC(mk(r.id)))return;const a=mk(r.id,r).a,v=1+(Math.random()*6|0),w=a>=v;nd.used.g=1;
   return evGo({k:'show',ttl:w?'Your champion wins':'Your champion is beaten',show:r,win:w?1:0,msg:D[r.id][0]+' has power '+a+'. The rival had power '+v+'. '+(w?'Choose your prize.':'No prize this time, but no harm done.')})}
- if(b.startsWith('evp')&&S.k=='pick'){const id=evOff(nd,S.w)[i];if(!id)return;const r=nrMk(id);let m=D[id][0]+' joins your deck';
-  if(S.w=='rob'){const o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++;m+=', upgraded'}p.recs.push(r,nrMk(EVCU));return evEnd(m+'. So does a Grave Curse.')}
-  p.recs.push(r);return evEnd(m+'.')}}
+ if(b.startsWith('evp')&&S.k=='pick'){const id=evOff(nd)[i];if(!id)return;p.recs.push(nrMk(id));return evEnd(D[id][0]+' joins your deck.')}}
 function renderEvLoc(){try{otgInit()}catch(e){}const p=G.p,n=G.act,nd=mkNode(),u=nd.used||(nd.used={}),I=evInfo(nd.t);
  const box=([k,t,pay,get,why])=>`<div class="mkdeal"><div class="mkk">${t}</div><div class="mkp"><span>You pay</span><div>${pay}</div></div><div class="mkg"><span>You get</span>${get}</div><button class="b" data-b="evs${k}"${why?' disabled':''}>Choose</button>${why?`<div class="mkwhy">${why}</div>`:''}</div>`;
  if(nd.t=='den')denInit(nd);let gd='';
  if(nd.t=='oracle'){const b=BOSS[evGuards()[0]],bt=(k,t)=>`<button class="b" data-b="evs${k}">${t}</button>`;
   gd=u.t?`<div class="evorb off"></div>`:!u.see?`<div class="evorb"></div><div class="evask">${evFog()?bt('fog','Lift the fog'):''}${bt('ask','See who waits at the end')}</div>`:`<div class="bsp evgd"><div class="bsc"><div class="ic">${b.ic}</div><div class="nm2">${b.n}</div>${b.trump&&D[b.trump]?`<div class="dsub"><b>${D[b.trump][0]}:</b> ${(typeof TXT!='undefined'&&TXT[b.trump])||D[b.trump][6]}</div>`:''}<div class="evme">Waits at the end of this act</div></div></div>${bt('swap','Change who waits')}`;gd=`<div class="evora">${gd}</div>`}
- document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(#2a3a40,#0b1820)"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${EV[nd.t].n}. ${I[1]}</div><div class="dsub mkstat">${n} action point${n==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div>${gd}<div class="mkdeals">${u.t?'':nd.t=='den'?denBox(nd):evOpts(nd).map(box).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(nd.t=='den'&&!u.t?'The house gives you 3 free coins. Each game takes 1.':nd.t=='oracle'&&!u.t?(u.see?'You can change it once. You will not be told who comes instead.':evFog()?'She will do one of these for you.':'Asking is free.'):evOpts(nd).length>1&&!u.t?'Choose one.':'')}</div></div>`}
+ document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(#2a3a40,#0b1820)"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${EV[nd.t].n}. ${I[1]}</div><div class="dsub mkstat">${n} action point${n==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div>${gd}<div class="mkdeals">${nd.t=='cache'||nd.t=='grave'?evLootHtml(nd):u.t?'':nd.t=='den'?denBox(nd):evOpts(nd).map(box).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(nd.t=='den'&&!u.t?'The house gives you 3 free coins. Each game takes 1.':nd.t=='oracle'&&!u.t?(u.see?'You can change it once. You will not be told who comes instead.':evFog()?'She will do one of these for you.':'Asking is free.'):nd.t=='cache'?'Take what you like. It costs nothing.':nd.t=='grave'?'Take as many as you like. Each card brings its own curse into your deck.':evOpts(nd).length>1&&!u.t?'Choose one.':'')}</div></div>`}
 function renderEvt(){if(mkNode().t=='den')return renderDen();const S=G.evs,nd=mkNode(),dim=' style="opacity:.35"';let ttl='',sub='',h='',btn='<button class="b" data-b="evb">Back</button>';
  const lib=a=>a.sort((x,y)=>rsort(x.c,y.c));
  if(S.k=='champ'){ttl='Choose your champion';sub='The rival has power 1 to 6, each as likely. You win if your army member is at least as strong. It comes home either way.';h=lib(evArmy()).map(x=>`<div class="rmw mkw evw" data-b="evc${x.i}">${card(x.c,'v:'+x.i)}<div class="evo">Wins ${evOdds(x.c.a)} in 6</div></div>`).join('')}
- else if(S.k=='pick'){ttl='Choose one card';sub=S.w=='rob'?'It arrives upgraded. A Grave Curse joins your deck with it.':S.w=='games'?'Your prize from the games.':'';if(S.w=='games')btn='';h=evOff(nd,S.w).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')+(S.w=='rob'?`<div class="rmw mkw evc2">${card(mk(EVCU),'v:9')}<div class="evo">Comes with it</div></div>`:'')}
+ else if(S.k=='pick'){ttl='Choose one card';sub='Your prize from the games.';btn='';h=evOff(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else{ttl=S.ttl;sub=S.msg;h=`<div class="big"${S.lost?dim:''}>${card(mk(S.show.id,S.show),'v:0')}</div>`;btn='<button class="b" data-b="evk">Continue</button>'}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}</div></div></div>`}
 
@@ -115,15 +216,15 @@ function denPlay(g){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;denInit(nd);
  return evGo({k:'dc',g})}
 /* Double or Nothing: the stake is the player's own action point, so the first flip comes straight away */
 function denFlip(n){if(Math.random()>=DWIN)return denRes('pot','The pot is lost','The coin falls the wrong way. You lose '+(n>1?'the pot, and ':'')+'your action point.',{fl:1});n*=2;if(n>=4){G.act+=n;return denRes('pot','The pot is full','You take '+n+' action points.',{fl:1,n})}evGo({k:'pot',n,won:1})}
-function denOk(g,r){return g=='anvil'?mkUpgable(r):g=='cups'?['C','U','R'].includes(RAR[r.id]):true}
+function denOk(g,r){return g=='cut'?!evBound(r):g=='anvil'?mkUpgable(r):g=='cups'?['C','U','R'].includes(RAR[r.id]):true}
 /* the Anvil's damage: whatever the card has to lose */
-function denHurt(r){const c=mk(r.id,r),o=[];if(D[r.id][1]>0&&r.c>-2)o.push(['costs 1 more',()=>r.c--]);if(isC(c)&&c.a>0)o.push(['loses 1 power',()=>r.a--]);if(isC(c)&&c.d>1)o.push(['loses 1 health',()=>r.d--]);if(!o.length)return 'comes off with only a scratch';const x=mkAny(o);x[1]();return x[0]}
+function denHurt(r){const c=mk(r.id,r),o=[];if(D[r.id][1]>0&&r.c>-2)o.push(['costs 1 more',()=>r.c--]);if(isC(c)&&c.a>0)o.push(['loses 1 power',()=>r.a--]);if(isC(c)&&c.d>1)o.push(['loses 1 health',()=>r.d--]);if(!o.length)return '';const x=mkAny(o);x[1]();return x[0]}
 const denCost=i=>{const r=G.p.recs[i];return cost(mk(r.id,r))};
 function denBack(m){const u=mkNode().used;if(u.co<1)return evEnd((m?m+' ':'')+'Your coins are spent.');G.evs=0;G.phase='loc';G.hubMsg=m||'';render()}
 function denBt(b,S,i){const p=G.p;
  if(b=='evk'&&S.k=='dr')return denBack('');
  if(b.startsWith('evc')&&S.k=='dc'){const r=p.recs[i];if(!r||!denOk(S.g,r)||DEN[S.g][3](p))return;const nm=D[r.id][0];denCoin();
-  if(S.g=='anvil'){if(Math.random()<DWIN)return evGo({k:'du',i,o:sh(upgOpts(r)).slice(0,2)});const h=denHurt(r);return denRes('anvil','The hammer slips',nm+' '+h+', for good.',{show:{...r}})}
+  if(S.g=='anvil'){if(Math.random()<DWIN)return evGo({k:'du',i,o:sh(upgOpts(r)).slice(0,2)});const h=denHurt(r);return denRes('anvil','The hammer slips',h?nm+' '+h+', for good.':nm+' comes off with only a scratch.',{show:{...r}})}
   if(S.g=='cut'){if(Math.random()<DWIN){p.recs.splice(i,1);return denRes('cut','A clean cut',nm+' leaves your deck.',{show:r,lost:1})}const n=nrMk(mkRandOf('C'));p.recs.push(n);return denRes('cut','The house deals you in',nm+' stays, and '+D[n.id][0]+' joins your deck.',{show:n})}
   return evGo({k:'cups',i})}
  if(b.startsWith('evu')&&S.k=='du'){const o=S.o[i],r=p.recs[S.i];if(o==null)return;KO[o][1](r);r.k++;return denRes('anvil','The metal holds',D[r.id][0]+' is upgraded.',{show:{...r}})}
@@ -143,12 +244,15 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
   else if(S.g=='dice')h=`<div class="ddice"><div><span>You</span>${S.a.map(x=>`<i>${x}</i>`).join('')}</div><div><span>The house</span>${S.b.map(x=>`<i>${x}</i>`).join('')}</div></div>`;else if(S.show)h=big(S.show,S.lost)}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov denov${S.g=='wheel'&&S.k=='dr'?' spin':''}"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub"><span>${sub}</span> ${btn}<br>${denCoins(mkNode().used.co)}</div></div></div>`}
 {const _r=renderLoc;renderLoc=function(){if(G&&G.web&&EV[mkNode().t])return renderEvLoc();return _r.apply(this,arguments)}}
-{const _r=render0;render0=function(){if(G&&G.phase=='evt'&&G.evs)return renderEvt();return _r.apply(this,arguments)}}
+{const _r=render0;render0=function(){if(G&&G.phase=='evt'&&G.evs)return renderEvt();const r=_r.apply(this,arguments);if(evAsks()){const a=document.getElementById('app');if(a&&a.insertAdjacentHTML)a.insertAdjacentHTML('beforeend',evMapHtml())}return r}}
+{const _b=bt0;bt0=function(b){if(evAsks()){const m=/^tpk(\d)$/.exec(b);if(!m)return;const c=G.p.deck.find(x=>x.u==G.tpk[+m[1]]);if(!c)return;G.tpk=0;evTop(G.p,c);if(G.tpm){G.tpm--;FX.bmap(G.p,G.e)}return render()}
+ if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
-const EVTIP={host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. Choose 1 of 2 Rare cards.',grave:'Choose 1 of 2 Rare cards, already upgraded. A curse card joins your deck with it.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
+const EVTIP={fount:'Free. Drink for +4 max life, or bathe to heal 10 life.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
 {const _t=nodeTip;nodeTip=function(n){if(n&&EV[n.t]){const s=evSeen();return `<b>${evInfo(n.t)[0]}</b><br><i>${EV[n.t].n}</i><br>${n.t=='oracle'&&G.web.osw?'The guardian was changed. No one will say to whom.':n.t=='oracle'&&s?'The guardian is '+s+'. You may still change it, but you will not learn to whom.':EVTIP[n.t]+(n.done?'<br><i>You have already used this place.</i>':'')}`}
  const r=_t.apply(this,arguments);if(n&&n.t=='start'){const s=evSeen();if(s)return r+'<br><i>The Oracle named '+s+'.</i>'}return r}}
+evSpells();
 try{const st=document.createElement('style');st.id='pevt';st.textContent=`
 .wn .evtag{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 var(--fd);font-style:normal;color:#f6e7bd;background:#1a1108e0;border:1px solid #a8813f;border-radius:4px;padding:4px 7px;pointer-events:none;z-index:3}
 .wn .evtag.off{opacity:.45}
@@ -166,7 +270,7 @@ html:not(.ph) .mkov .big{padding:48px 90px}html:not(.ph) .mkov .lib:has(>.big){o
 .dpot{width:150px;height:150px;margin:26px auto;border-radius:50%;font:700 76px/150px var(--fd);text-align:center;color:#3a2206;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c8922e 62%,#7a5214)}
 html.ph .dwheel{width:170px;height:170px;margin:14px auto 4px}html.ph .dwheel b{font-size:14px;transform:translate(-50%,-50%) rotate(var(--r)) translateY(-56px)}html.ph .dpot{width:80px;height:80px;font-size:40px;line-height:80px;margin:8px auto}
 .evw{position:relative}.evo{text-align:center;font:700 14px var(--fd);color:#f3e2b0;margin-top:4px}
-.evc2{cursor:default}
+.evloot{display:flex;gap:44px;justify-content:center;align-items:flex-start}.evit{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}.evit.tk .evc1,.evit.tk .evcu{opacity:.3}.evcu{zoom:.62;text-align:center}.evcu .evo{font-size:22px}html.ph .evloot{gap:14px}html.ph .evit{gap:5px}html.ph .evloot.gr .evit{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;gap:5px 8px}html.ph .evloot.gr .evit>.b{grid-column:1/3}html.ph .evcu .evo{max-width:110px;line-height:1.1}@media (max-height:480px){.evloot{gap:14px}.evit{gap:5px}.evloot.gr .evit{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;gap:5px 8px}.evloot.gr .evit>.b{grid-column:1/3}.evcu .evo{max-width:110px;line-height:1.1}}
 html.ph .wn .evtag{font-size:10px;padding:2px 4px;bottom:-14px}
 `;document.body.appendChild(st)}catch(e){}
 """
