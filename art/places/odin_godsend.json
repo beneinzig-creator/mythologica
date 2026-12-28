@@ -1,0 +1,13 @@
+{
+ "id": "odin_godsend",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE ORCHARD OF THE GODS in late winter dusk. A small old apple orchard high on a bare northern mountain, snow on the ground trodden into a path that comes from far off between low walls of piled field stone straight towards us. On the right one great ancient crooked APPLE TREE, bare and mossy but still carrying a handful of dull golden apples. Far behind, the dark roofs of a huge timber hall with dragon gables under heavy cloud, with one low band of cold yellow light behind the mountains. Near the viewer in the middle, across the lower part of the picture, a long low flat boulder like a natural bench, waist-low, snow brushed off, and over it is spread a worn woven woollen BLANKET in faded madder red and grey, wide, with soft folds and lying almost flat, seen a little from above; it is EMPTY, nothing lies on it. The path behind the blanket is empty: no people, no animals. A leaning weathered post at the left. Quiet, cold, everyday, nothing magical. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_cache.png",
+  "q_odin_grave.png"
+ ]
+}

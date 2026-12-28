@@ -1,0 +1,13 @@
+{
+ "id": "odin_fates",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE THREE NORNS at the foot of the world tree. Across the whole width of the picture, in the lower part, lies one HUGE ROOT of Yggdrasil, thick as a ship, level like a long wall, half its bark stripped away: its front, facing us squarely, is a long, broad, smooth band of pale old bare wood, EMPTY, with no marks and no carving, running level from the left edge to the right edge between 58 and 78 percent of the way down the picture. Behind the root sit three grown Norse women, seen from the waist up, side by side, fully dressed in heavy dark wool, hides and hoods, with iron brooches, hoar frost on their shoulders. All three look down at the root before them. On the LEFT Urd, very old, one eye white and blind, her hand resting open on top of the root. In the MIDDLE Verdandi, broad and strong, about forty, ash-smeared, grey braids, both forearms laid on top of the root, hands empty. On the RIGHT Skuld, gaunt, her face half hidden in a deep hood, one hand on top of the root. Between and behind them the round black WELL of fate, edged with rough stones, gives off a faint cold blue-green light from below that lights them from behind. Above, the immense trunk goes up into darkness, roots hang down like ropes, a little snow sifts in. Below the root dark frozen earth. No knives, no tools, no runes, no thread. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_cache.png",
+  "q_odin_grave.png"
+ ]
+}

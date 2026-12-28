@@ -40,8 +40,8 @@ const AL=(()=>{
   L.push(...dir('art/game/scenes/',new RegExp('^s_'+SCP[r]+(r=='ody'?'(?!odin_|wk_|th_|a3_)':'')+'(?!tut)')));
   L.push(...cards([...C.staples,...C.pool,...(recs||[]).map(x=>x&&x.id||x)]),...dir('art/game/cards/'+h+'/'));
   L.push(...dir('art/game/first/',new RegExp('^'+h+'_')));
-  if(web&&web.nodes.some(n=>n.ch))L.push(...dir('art/game/places/',/^ch_/));
-  if(web&&web.nodes.some(n=>n.t=='armory'||n.t=='godsend'))L.push(...dir('art/game/places/',/^it_/));
+  if(web&&web.nodes.some(n=>n.t=='chest'))L.push(...dir('art/game/places/',r=='odin'||r=='wukong'?new RegExp('^'+r+'_ch_'):/^ch_/));
+  if(web&&web.nodes.some(n=>n.t=='armory'||n.t=='godsend'))L.push(...dir('art/game/places/',{odin:/^it_n(ar|dv)/,wukong:/^it_w(ar|dv)/}[r]||/^it_(ar|dv)/));
   if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}

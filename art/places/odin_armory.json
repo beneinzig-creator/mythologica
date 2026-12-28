@@ -1,0 +1,13 @@
+{
+ "id": "odin_armory",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE FORGE OF THE DWARVES BROKK AND SINDRI, deep under a mountain: a low, wide, crooked cavern smithy held up by thick black timbers with old carved dragon heads. Near the viewer a long, low, massive workbench of one split oak trunk bound with iron, whose bare flat top runs across the whole width of the picture. Behind it, in the middle, stands SINDRI, a broad grown dwarf of great age, bald, a plaited rust-red and grey beard tucked into his belt, bare thick scarred forearms, a scorched leather apron, both fists planted on the bench, looking at us sourly under bushy brows, proud of his work. Right behind him the wide round stone mouth of the furnace glows deep red and gives the light. To the right of the furnace, a little further back, his brother BROKK, black-bearded, leans with his whole weight on a giant bellows of ox hide, turned to the fire. To the left in the middle distance a great square black anvil on a tree stump. In the shadows on both sides hang finished northern arms: round painted wooden shields, axes, iron helmets with eye guards, mail shirts, dim. The top of the bench is completely EMPTY, wide and level, seen a little from above, and fills the lower quarter of the picture from edge to edge. No swords in the foreground, no sparks flying, no runes. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_cache.png",
+  "q_odin_grave.png"
+ ]
+}

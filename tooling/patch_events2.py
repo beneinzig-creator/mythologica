@@ -1,5 +1,7 @@
 # patch_events2 (Ben, 2026-12-28): the Fates (change who goes first), the Armory (an item bound to one army member), the Godsend (one-use cards) and the
-# small chest (a bonus beside an ordinary stop, never a spot of its own). Runs after patch_events and patch_monster; needs patch_firstturn.
+# small chest (a little extra stop halfway along a long road, never counted among the map's places).
+# TO BALANCE: change the item and gift rows (D), AMU, FX, evOpts, CHSTN and CHSTW below. Odin's and Wukong's items and gifts (EVOWN) only have their own names and
+# pictures and read everything else from Odysseus's row, so one change does all three heroes. Runs after patch_events and patch_monster; needs patch_firstturn.
 # Screens: fates-armory-godsend-chest-screens.md. Test: ut93_events2.js.
 def _e2(a,b):
     global out
@@ -7,6 +9,8 @@ def _e2(a,b):
 _e2("const bury=(s,c)=>{if(boneBack(s,c))return;","const bury=(s,c)=>{if(c.burn)return;if(boneBack(s,c))return;")
 _e2("{if(a.ren){s.bf.splice(s.bf.indexOf(a),1);log(D[a.id][0]+' is lost with its wearer.');continue}","{if(a.ren||a.bd){s.bf.splice(s.bf.indexOf(a),1);log(D[a.id][0]+(a.bd?' leaves with its wearer.':' is lost with its wearer.'));continue}")
 _e2("function thWear(a,t,s,free){if(!a||!t||!s)return 'Cancelled.';","function thWear(a,t,s,free){if(!a||!t||!s)return 'Cancelled.';if(a.bd)return D[a.id][0]+' was made for its wearer.';")
+# a small chest opens over the map: that is not a change of screen (chest.js keeps the map's window and background)
+_e2("const anGrp=ph=>","const anGrp=ph=>ph=='evt'&&G&&G.evs&&G.evs.k=='chest'?anGrp('map'):")
 _JSE2=r"""
 /* ===== patch_events2: the Fates, the Armory, the Godsend, the small chest ===== */
 const ARMO=['arsand','arshld','arplat','arspr','arblad','arveno'],GODS=['dvbolt','dvamb','dvins','dvfury','dvwave','dvhorn'];
@@ -24,7 +28,7 @@ dvfury:['Divine Fury',0,'S',0,0,'','Your army members get +3/+3 this turn. Leave
 dvwave:['The Great Wave',0,'S',0,0,'',"Return all opposing army members to their owner's hand. Leaves your deck for good when played.",'🌊','N'],
 dvhorn:['Horn of Plenty',0,'S',0,0,'','Gain 3 mana. Draw 2 cards. Leaves your deck for good when played.','📯','N']});
 Object.assign(AMU,{arsand:{eq:0,p:1,h:1,k:'h'},arshld:{eq:0,h:4,k:'w'},arplat:{eq:0,p:2,h:3},arspr:{eq:0,p:3,h:1},arblad:{eq:0,p:2,h:1,k:'d'},arveno:{eq:0,p:1,h:1,k:'v'}});
-ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Godsend'});TS.dvbolt='x';
+ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Godsend'});TS.dvbolt='x';const ARM0=ARMO.slice(),GOD0=GODS.slice();
 /* one use: the card is noted when played and taken out of the deck once the fight is over. During the fight only G knows, so Undo gives it back */
 const god1=f=>(s,o,t)=>{const c=CUR;f(s,o,t);if(c&&!c.burn){c.burn=1;const i=c.rec&&G.p.recs?G.p.recs.indexOf(c.rec):-1;if(i>=0)(G.gone=G.gone||[]).push(i);log(D[c.id][0]+' is spent, and gone for good.');try{window.godFx&&window.godFx(c)}catch(e){}}};
 Object.assign(FX,{
@@ -34,6 +38,16 @@ dvins:god1(s=>draw(s,4)),
 dvfury:god1(s=>cr(s).forEach(c=>{c.ta+=3;c.td+=3})),
 dvwave:god1((s,o)=>cr(o).slice().forEach(c=>bounce(c))),
 dvhorn:god1(s=>{s.mana+=3;draw(s,2)})});
+/* the same twelve under other names: id of the hero's own = EVPRE + Odysseus's id. Cost, words, numbers and effect all come from his */
+const EVOWN={
+odin:{arsand:["Loki's Shoes",'👢'],arshld:['Linden Shield','🛡️'],arplat:['Ring Mail','🥋'],arspr:['Ash Spear','🔱'],arblad:['Dainsleif','🗡️'],arveno:["Serpent's Tooth",'🐍'],
+ dvbolt:['Mistletoe Dart','🌿'],dvamb:['Apple of Youth','🍎'],dvins:["Mimir's Horn",'📯'],dvfury:['Bear Shirt','🐻'],dvwave:["Hraesvelg's Wind",'🪶'],dvhorn:["Freyja's Tears",'💧']},
+wukong:{arsand:['Cloud-Stepping Boots','👢'],arshld:['Tiger Shield','🛡️'],arplat:['Lamellar Coat','🥋'],arspr:['Garrison Halberd','🔱'],arblad:['Thirsty Saber','🗡️'],arveno:["Scorpion's Sting",'🦂'],
+ dvbolt:['Thunder Wedge','⚡'],dvamb:['Sweet Dew','💧'],dvins:['Three Saving Hairs','🐒'],dvfury:['Immortal Wine','🍶'],dvwave:['Plantain Leaf Fan','🍃'],dvhorn:['Gourd of Golden Pills','⚱️']}},EVBASE={},EVPRE={odin:'n',wukong:'w'};
+const evBase=id=>EVBASE[id]||id;
+for(const h in EVOWN)for(const b in EVOWN[h]){const id=EVPRE[h]+b,L=ARM0.includes(b)?ARMO:GODS;EVBASE[id]=b;D[id]=D[b].slice();D[id][0]=EVOWN[h][b][0];D[id][7]=EVOWN[h][b][1];if(AMU[b])AMU[id]=AMU[b];if(FX[b])FX[id]=FX[b];if(TS[b])TS[id]=TS[b];RAR[id]=RAR[b];LORE[id]=LORE[b];L.push(id)}
+/* which twelve this place offers: the land's own, and in Act III the hero's own */
+function evSet(L){const r=mkRlm(),h=EVOWN[r]?r:r=='act3'&&EVOWN[G.ch]?G.ch:'';return h?L.map(b=>EVPRE[h]+b):L.slice()}
 function godBurn(){if(G&&G.gone&&G.gone.length&&G.p&&G.p.recs){const g=G.gone;G.gone=0;G.p.recs=G.p.recs.filter((r,i)=>!(g.includes(i)&&GODS.includes(r.id)))}}
 {const _f=fight;fight=function(){godBurn();return _f.apply(this,arguments)}}
 {const _k=kOpts;kOpts=function(c){return c&&GODS.includes(c.id)?[]:_k.apply(this,arguments)}}
@@ -50,14 +64,18 @@ armory:{ody:['The Forge of Hephaestus','The lame smith does not look up. Three p
 godsend:{ody:['Hermes on the Road','A young man with a staff, where no one stood a moment ago. He has brought you something.'],odin:["Idunn's Basket",'The gods stay young on what she carries. She can spare one gift.'],wukong:["Guanyin's Mercy",'She once gave him three hairs that would save his life. She has come to do it again.'],thoth:['The Mercy of Isis','She has tricked a god for less. Take one, and use it well.'],act3:['Bread from Heaven','It lies on the ground at dawn, and will not keep.']}});
 Object.assign(EVTIP,{fates:'Free. Change your chance to go first, or sell some of it for a Rare card.',armory:'Free. Choose 1 of 3 items for one of your army members, who always enters play wearing it.',godsend:'Free. Choose 1 of 3 powerful cards. Each can be played only once, ever.'});
 const FTEV=['fates','armory','godsend'];
-function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(ARMO.slice()).slice(0,3):nd.t=='godsend'?sh(GODS.slice()).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
+function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(evSet(ARM0)).slice(0,3):nd.t=='godsend'?sh(evSet(GOD0)).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
+/* what the three choices are called, and what is said when it is done */
+const FTW={ody:{tight:['Pull it tight','The thread is pulled tight.'],weave:['Weave it in','A gold strand is woven in.'],sell:['Sell it']},
+odin:{tight:['Cut it deep','The runes are cut deep.'],weave:['Carve one more','New runes are carved.'],sell:['Scrape it away']},
+wukong:{tight:['Ring your name','Your name is ringed in red.'],weave:['Write in a line','A line is written in.'],sell:['Strike it out']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
 const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
 {const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'';
- return [['tight','Pull it tight','Nothing','You are certain to go first in your next 2 fights',full],['weave','Weave it in','Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell','Sell it','-20% to go first for the rest of this act ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
+ return [['tight',ftW('tight',0),'Nothing','You are certain to go first in your next 2 fights',full],['weave',ftW('weave',0),'Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell',ftW('sell',0),'-20% to go first for the rest of this act ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
 {const _s=evStart;evStart=function(k){const nd=mkNode(),u=nd.used||(nd.used={});if(!FTEV.includes(nd.t))return _s.apply(this,arguments);if(u.t)return render();const nm=evInfo(nd.t)[0];
  if(nd.t=='fates'){const o=evOpts(nd).find(x=>x[0]==k);if(!o||o[4])return render();
-  if(k=='tight'){ftAdd('fates',100,{fights:2,t:nm});return evEnd('The thread is pulled tight. You go first in your next 2 fights.')}
-  if(k=='weave')return evEnd('A gold strand is woven in. You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
+  if(k=='tight'){ftAdd('fates',100,{fights:2,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 2 fights.')}
+  if(k=='weave')return evEnd(ftW('weave',1)+' You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
   ftAdd('fates',-20,{act:1,t:nm});u.sold=1;return evGo({k:'fp'})}
  const i=+k.slice(1),id=evThree(nd)[i];if(!id)return render();
  if(nd.t=='godsend'){G.p.recs.push(nrMk(id));u.got=id;return evEnd(D[id][0]+' joins your deck. It can be played only once.')}
@@ -71,29 +89,40 @@ const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
  if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time until this act ends.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub}</div></div></div>`}}
-/* ---- the small chest: n.ch=1 on an ordinary stop. It opens by itself when you stand there with nothing else going on ---- */
+/* ---- the small chest: a little stop of its own (t:'chest') halfway along a long road. It is extra: it takes no place's spot and is not counted. It opens when you arrive,
+   costs nothing, and afterwards you just walk past it ---- */
 const CHSTN=[.2,.45,.35],CHSTW={act:30,heal:25,card:20,up:15,rare:10};/* how often a map has 0, 1 or 2 chests; what is inside, in percent */
-{const _a=evAdd;evAdd=function(){const W=_a.apply(this,arguments);try{if(EVK){let r=Math.random(),n=0;while(n<2&&(r-=CHSTN[n])>=0)n++;sh(W.nodes.filter(x=>x.t!='start'&&x.id>5&&!EV[x.t])).slice(0,n).forEach(x=>x.ch=1)}}catch(e){}return W}}
+const CHROAD=130;/* a road shorter than this never gets one */
+LOCN.chest=['🧰','Small chest'];
+function chAdd(W,want){try{if(!W||!W.nodes||!EVK||W.nodes.some(n=>n.t=='chest'))return W;const N=W.nodes,E=W.edges;let n=want;if(n==null){let r=Math.random();n=0;while(n<2&&(r-=CHSTN[n])>=0)n++}
+ const len=([a,b])=>Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y),near=(x,y,e)=>Math.min(...N.map(q=>e.includes(q.id)?99:Math.hypot(q.x-x,q.y-y)));
+ for(let k=0;k<n;k++){const L=E.filter(e=>!e.includes(0)&&!e.some(i=>N[i].t=='chest')&&len(e)>=CHROAD).filter(([a,b])=>near((N[a].x+N[b].x)/2,(N[a].y+N[b].y)/2,[a,b])>=58).sort((a,b)=>len(b)-len(a));if(!L.length)break;
+  /* one of the longest roads; the second chest well away from the first */
+  const old=N.filter(q=>q.t=='chest'),far=([a,b])=>Math.min(1e3,...old.map(q=>Math.hypot(q.x-(N[a].x+N[b].x)/2,q.y-(N[a].y+N[b].y)/2))),C=L.slice(0,Math.max(3,Math.ceil(L.length*.35))),e=old.length?C.sort((p,q)=>far(q)-far(p))[0]:C[Math.floor(Math.random()*C.length)],[a,b]=e;
+  const c={id:N.length,t:'chest',x:(N[a].x+N[b].x)/2,y:(N[a].y+N[b].y)/2,adj:[a,b],used:{},on:[a,b]};N[a].adj[N[a].adj.indexOf(b)]=c.id;N[b].adj[N[b].adj.indexOf(a)]=c.id;N.push(c);E.splice(E.indexOf(e),1,[a,c.id],[c.id,b])}
+ }catch(e){}return W}
+{const _g=genWeb;genWeb=function(){return chAdd(_g.apply(this,arguments))}}
 function chRoll(){let x=Math.random()*100;for(const k in CHSTW){x-=CHSTW[k];if(x<0)return k}return 'act'}
-function chOpen(k){const nd=mkNode(),p=G.p,back=G.phase;nd.ch=0;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
+function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
  if(k=='act'){G.act++;S.ttl='1 action'}
  if(k=='heal'){const b=p.life;p.life=Math.min(healCapX(p),b+5);S.ttl='You heal '+(p.life-b)+' life'}
  if(k=='up'){const r=mkAny(U),o=sh(upgOpts(r))[0];S.how=koLabel(o,mk(r.id,r));KO[o][1](r);r.k++;S.r={...r};S.ttl=D[r.id][0]+' is upgraded'}
  if(k=='card'||k=='rare'){S.r=nrMk(mkRandOf(k=='rare'?'R':'U'));S.tk=1;S.ttl=D[S.r.id][0]}
- if(typeof botMarket=='function'){if(S.tk&&botMkVal(S.r.id)>=6)p.recs.push(S.r);return}
+ if(typeof botMarket=='function'){if(S.tk&&botMkVal(S.r.id)>=6)p.recs.push(S.r);G.phase=back;return}
  G.evs=S;G.phase='evt';G.lib=0}
 function chBt(b){const S=G.evs;if(b!='evk'&&b!='evb'||b=='evb'&&!S.tk)return;if(S.tk&&b=='evk')G.p.recs.push(S.r);G.evs=0;G.phase=S.back;G.hubMsg='';render()}
 function chRender(){const S=G.evs;document.getElementById('app').innerHTML=`<div class="ov rmv mkov chov"><div class="ovb"><div class="dsub">A small chest</div><div class="ovt">${S.ttl}</div><div class="lib">${S.r?`<div class="big">${card(mk(S.r.id,S.r),'v:0')}</div>`:`<div class="chb">${S.w=='act'?'⚡':'❤️'}</div>`}</div><div class="dsub">${S.how?S.how+'. ':''}<button class="b" data-b="evk">${S.tk?'Take it':'Continue'}</button>${S.tk?' <button class="b" data-b="evb">Leave it</button>':''}</div></div></div>`}
 {const _r=render0;render0=function(){if(G&&G.p&&G.web){if(['map','loc','draft','bossp','otg','remove','evt','mkt'].includes(G.phase))godBurn();
-  if((G.phase=='map'||G.phase=='loc')&&!G.evs&&!G.mkPend&&!G.tut){const nd=mkNode();if(nd&&nd.ch&&!(nd.t=='fight'&&!nd.cleared))chOpen()}
+  if((G.phase=='map'||G.phase=='loc')&&!G.evs&&!G.mkPend&&!G.tut){const nd=mkNode();if(nd&&nd.t=='chest'){if(!nd.done)chOpen();else G.phase='map'}}
   if(G.phase=='evt'&&G.evs&&G.evs.k=='chest')return chRender()}
  return _r.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(G&&G.phase=='evt'&&G.evs&&G.evs.k=='chest')return chBt(b);return _b.apply(this,arguments)}}
-{const _t=evTag;evTag=function(n){return _t.apply(this,arguments)+(n&&n.ch?'<i class="evch">Chest</i>':'')}}
-{const _t=nodeTip;nodeTip=function(n){return _t.apply(this,arguments)+(n&&n.ch?'<br><i>A small chest lies here.</i>':'')}}
+{const _t=nodeTip;nodeTip=function(n){return n&&n.t=='chest'?'<b>Small chest</b><br>'+(n.done?'It is empty.':'It holds one small gift. Opening it costs nothing.'):_t.apply(this,arguments)}}
+{const _n=NMED;NMED=function(n){return n&&n.t=='chest'?`<img class="ico med nmed nchest" src="art/game/places/${chPic()}${n.done?'open':'all'}.webp" alt="Small chest" draggable="false" onerror="ldErr(this)">`:_n.apply(this,arguments)}}
+/* each hero's land has its own chest */
+function chPic(){const r=mkRlm();return EVOWN[r]?r+'_ch_':'ch_'}
 try{const st=document.createElement('style');st.id='pevt2';st.textContent=`
-.wn .evch{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font:700 12px/1 var(--fd);font-style:normal;color:#2a1a08;background:linear-gradient(#f3d58a,#c8922e);border:1px solid #6b4a16;border-radius:4px;padding:3px 7px;pointer-events:none;z-index:3}
-html.ph .wn .evch{font-size:9px;padding:2px 4px;top:-11px}
+.wn .nchest{width:74%!important;height:auto!important}
 .evthree{zoom:1.5}html.ph .evthree{zoom:1}@media (max-height:620px){.evthree{zoom:1}}
 .chb{font-size:96px;line-height:1.4;text-align:center;width:100%}html.ph .chb{font-size:50px}
 `;document.body.appendChild(st)}catch(e){}

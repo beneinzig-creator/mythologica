@@ -1,0 +1,13 @@
+{
+ "id": "wukong_fates",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE HALL OF THE BOOK OF LIFE AND DEATH in the Chinese underworld. A dark high office hall of black lacquered pillars and endless shelves of bundled scrolls going back into the gloom, a few dull green ghost lanterns. In the middle foreground, on a low heavy carved desk, stands an ENORMOUS OLD OPEN LEDGER on a slanted reading stand, tilted up so that its two open pages face us squarely, almost as if hung on a wall: two very large pages of thick yellowed stained paper, completely BLANK, with no writing and no lines, the open book taking up the middle of the picture, from 28 to 72 percent of the width and from 38 to 84 percent of the height, its upper edge level. Behind the book, seen from the chest up above its top edge, stands the clerk of the dead, JUDGE CUI: a tall grown man of about sixty with a severe long face, long thin black beard, a black gauze official's hat with two stiff side wings and a dark faded crimson robe; he looks down at the page with one eyebrow raised, wary, as at a guest who once made trouble here. Both his hands rest on the top edge of the book, empty. On the desk at the left a big black ink stone with wet ink and one small oil lamp with a warm flame. On both sides, half lost in the dark, stand two motionless demon guards, one with an ox's head, one with a horse's head, in old armour, only their edges lit. No brush, no writing, no letters anywhere. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_cache.png",
+  "q_wukong_grave.png"
+ ]
+}

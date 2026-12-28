@@ -10,7 +10,7 @@ vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInConte
 
 // 1. placement
 const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
-R(`function tally(h,a3){const o={n:0,near:0,inner:0,edge:0,orc:0,twin:0,miss:0,cnt:0,rep:0,el:0,link:0,k:{},hop:{}};let last=[];for(let i=0;i<400;i++){const w=genWeb();G={ch:h,web:w,p:side([],20),a3:a3?1:0,trail:{},pos:0};const N=w.nodes,H=evHops(N),e=N.filter(n=>EV[n.t]);o.n++;if(e.length!=6||new Set(e.map(n=>n.t)).size!=6||N.length!=26)o.cnt++;
+R(`function tally(h,a3){const o={n:0,near:0,inner:0,edge:0,orc:0,twin:0,miss:0,cnt:0,rep:0,el:0,link:0,k:{},hop:{}};let last=[];for(let i=0;i<400;i++){const w=genWeb();G={ch:h,web:w,p:side([],20),a3:a3?1:0,trail:{},pos:0};const N=w.nodes,H=evHops(N),e=N.filter(n=>EV[n.t]);o.n++;if(e.length!=6||new Set(e.map(n=>n.t)).size!=6||N.filter(n=>n.t!='chest').length!=26)o.cnt++;
  e.forEach(n=>{o.k[n.t]=(o.k[n.t]||0)+1;o.hop[H[n.id]]=(o.hop[H[n.id]]||0)+1;if(H[n.id]<2)o.near++;if(n.id<6)o.inner++;if(EV[n.t].edge==1&&n.id<14)o.edge++;if(n.t=='oracle'&&n.id>13)o.orc++;if(n.o!=null||n.el)o.link++});
  const f=N.filter(n=>n.t=='fight'&&!n.el),c={};f.forEach(n=>c[n.o]=(c[n.o]||0)+1);if(Object.values(c).some(v=>v>1))o.twin++;if(EN.some((x,i)=>!c[i]))o.miss++;if(N.filter(n=>n.el).length!=2)o.el++;if(f.length!=6)o.cnt++;
  if(i&&last.join()==w.ev.join())o.rep++;last=w.ev}return o}`);

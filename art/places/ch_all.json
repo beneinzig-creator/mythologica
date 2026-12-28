@@ -1,0 +1,13 @@
+{
+ "id": "chest",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A SMALL, poor, old traveller's CHEST of grey-brown planks with a low rounded lid, two rusty iron bands, a simple iron hasp, dented, dusty, CLOSED. Take only the manner of painting from the attached pictures, not their things. Exactly from the front, level, symmetrical in place, the eye clearly above it so that one looks a little down on it. Painted exactly in the rough hand of the attached picture: thick crusted oil paint, big worn brushes and knife, broad wet strokes laid once and left, muddy earth colours, dull and matte, a little lopsided, nothing smooth, nothing shiny, no fine detail, no glow. ONE single thing, a cut-out on a fully transparent background, the whole of it in the picture with transparent space around it: no ground, no table, no cast shadow, no hands, no scenery, no halo, firm outer edge. Seen from the front and a little from above. Dim light from the upper left. No text.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "c_arshld.png",
+  "c_arspr.png"
+ ]
+}

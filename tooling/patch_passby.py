@@ -5,7 +5,7 @@ def _pb1(a,b,n=1):
     global out
     assert out.count(a)==n,(out.count(a),a[:90]);out=out.replace(a,b)
 _pb1("if(nd.t!='fight'&&nd.t!='start'&&!nd.done){G.phase='loc';G.lib=0;return render()}\nrender()}",
-     "if(pbAsk(nd)){G.ask=1;G.lib=0;return render()}\nrender()}\nconst pbAsk=n=>!!n&&n.t!='fight'&&n.t!='start'&&!n.done,PBC={camp:1,craft:1,altar:1,market:1};/* these four close once you leave them */\n")
+     "if(pbAsk(nd)){G.ask=1;G.lib=0;return render()}\nrender()}\nconst pbAsk=n=>!!n&&n.t!='fight'&&n.t!='start'&&n.t!='chest'/* a small chest is free and simply opens */&&!n.done,PBC={camp:1,craft:1,altar:1,market:1};/* these four close once you leave them */\n")
 _pb1("function goNode(id){const W=G.web,nd=W.nodes[id],cu=W.nodes[G.pos];","function goNode(id){const W=G.web,nd=W.nodes[id],cu=W.nodes[G.pos];if(G.phase=='map'&&id==G.pos&&pbAsk(nd)){G.ask=1;return render()}")
 _pb1("G.pos=id;G.hubMsg='';\nif(nd.t=='fight'","G.pos=id;G.ask=0;G.hubMsg='';\nif(nd.t=='fight'")
 # the place you stand at can be pressed

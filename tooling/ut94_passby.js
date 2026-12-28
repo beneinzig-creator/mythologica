@@ -23,5 +23,5 @@ for(const h of ['ody','odin','wukong','thoth']){fresh(h);
  R(`goNode(NI);bt('askin');bt('hdone')`);ok(h+': the campfire closes after you leave it',R(`ND.done==1&&G.phase=='map'&&!G.ask`));R(`goNode(NI)`);ok(h+': and then no longer asks',R('!G.ask'));
  for(const el of [0,1]){fresh(h);R(`{const n=G.web.nodes.find(n=>n.t=='fight'&&!n.cleared&&!!n.el==${!!el});G.pos=n.adj[0];G.phase='map';goNode(n.id)}`);ok(h+(el?': an elite':': a fight')+' starts without asking',R(`!G.ask&&G.phase!='map'&&G.phase!='loc'`))}
  // a small chest at the same stop opens first, the question comes after it
- fresh(h);put('camp','n.ch=1;');R('render()');ok(h+': a chest there opens first',R(`G.phase=='evt'&&G.evs.k=='chest'`));R(`G.evs.k=='chest'&&bt('evk')`);ok(h+': then the question',R(`G.phase=='map'&&G.ask==1`))}
+ R(`G.web.nodes=G.web.nodes.filter(n=>n.t!='chest');do{G.web=genWeb()}while(!G.web.nodes.some(n=>n.t=='chest'));G.phase='map';G.evs=0;G.ask=0;ND=G.web.nodes.find(n=>n.t=='chest');NI=ND.id;G.pos=ND.adj[0];goNode(NI)`);ok(h+': a small chest opens at once, without asking',R(`G.phase=='evt'&&G.evs.k=='chest'&&!G.ask`));R(`bt(G.evs.tk?'evb':'evk');goNode(NI)`);ok(h+': and never asks afterwards',R(`G.phase=='map'&&!G.ask`));}
 console.log(f?f+' FAILED':'ALL OK '+n);process.exit(f?1:0);

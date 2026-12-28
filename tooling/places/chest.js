@@ -1,14 +1,16 @@
-/* ===== the small chest: a painted one beside its stop on the map, and one second in which it opens over the map; the mark of a bound item on its card; a
+/* ===== the small chest: one second in which it opens over the map; the mark of a bound item on its card; a
    godsend that is spent burns up in gold. Part of patch_places. The rules are in patch_events2 (chOpen, chBt, armOf, god1). ===== */
 try{(()=>{
- const PD='art/game/places/',CH=(c)=>`<span class="chx ${c||''}"><img src="${PD}ch_box.webp" class="xb" alt="" draggable="false"><img src="${PD}ch_up.webp" class="xu" alt="" draggable="false"><img src="${PD}ch_lid.webp" class="xl" alt="" draggable="false"></span>`;
+ const PD='art/game/places/',CP=()=>{try{return chPic()}catch(e){return 'ch_'}},CH=(c)=>`<span class="chx ${CP()} ${c||''}"><img src="${PD+CP()}box.webp" class="xb" alt="" draggable="false"><img src="${PD+CP()}up.webp" class="xu" alt="" draggable="false"><img src="${PD+CP()}lid.webp" class="xl" alt="" draggable="false"></span>`;
  const reduced=()=>{try{return typeof RMO=='function'&&RMO()||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
  const snd=n=>{try{if(!SFX.muted)SFX.play(n)}catch(e){}},cue=(n,old,o)=>{try{if(window.SCUE&&window.SCUE('place.'+n,Object.assign({place:'chest'},o)))return}catch(e){}if(old)snd(old)};
  const fit=e=>{if(!e)return;const h=e.offsetHeight;if(h)e.style.zoom=Math.min(innerHeight*.52,540)/h};
  let from=null;
- {const _t=evTag;evTag=function(n){return _t.apply(this,arguments).replace('<i class="evch">Chest</i>',`<i class="evch chp" title="">${CH('sm')}</i>`)}}
  // where the little one stands is where the big one comes from
- {const _o=chOpen;chOpen=function(){try{const e=document.querySelector('.wn .evch.chp'),all=[...document.querySelectorAll('.wn .evch.chp')],w=G.web.nodes[G.pos],i=all.find(x=>x.closest('.wn')&&(x.closest('.wn').dataset.b==w.id||x.closest('.wn').querySelector('[data-b$="'+w.id+'"]')))||e;from=i&&i.getBoundingClientRect().width?i.getBoundingClientRect():null}catch(e){from=null}return _o.apply(this,arguments)}}
+ {const _o=chOpen;chOpen=function(){try{const e=document.querySelector('.wn.cur'),r=e&&e.getBoundingClientRect(),w=r&&Math.max(40,r.width*.8);from=r&&r.width?{left:r.left+r.width/2-w/2,top:r.top+r.height/2-w*.4,width:w,height:w*.8}:null}catch(e){from=null}return _o.apply(this,arguments)}}
+ // while it is open you are still on the map: no change of screen, the full window and its background stay
+ const onMap=()=>G&&G.phase=='evt'&&G.evs&&G.evs.k=='chest';
+ {const _s=scrBg;scrBg=function(){if(!onMap())return _s();G.phase='map';try{return _s()}finally{G.phase='evt'}}}
  const plain=chRender;
  chRender=function(){const S=G.evs;try{
   // the map stays where it is, behind it
@@ -23,8 +25,7 @@ try{(()=>{
  // a godsend played for the only time
  window.godFx=c=>{try{if(typeof document=='undefined'||typeof botMarket=='function'||reduced())return;const d=document.createElement('div');d.className='gdb';d.innerHTML=`<div class="gdc">${card(c,'v:0')}<i></i></div>`;document.body.appendChild(d);fit(d.querySelector('.cd'));cue('god.burn','smoke',{d:1.0});setTimeout(()=>d.remove(),1450)}catch(e){}};
  const st=document.createElement('style');st.id='pchest';st.textContent=`
-.chx{position:relative;display:block;aspect-ratio:1/.8028;width:100%}.chx img{position:absolute;left:0;width:100%;display:block;max-width:none}.chx .xb{bottom:0}.chx .xu{top:0;transform-origin:50% 100%;transform:scaleY(0)}.chx .xl{width:101%;left:-.5%;top:28.5%;transform-origin:50% 42%}
-.wn .evch.chp{position:absolute;left:auto;right:-36%;bottom:-6%;top:auto;width:70%;transform:none;background:none;border:0;padding:0;filter:sepia(.65) saturate(1.9) brightness(1.3) drop-shadow(0 2px 2px #000c);pointer-events:none;z-index:3;margin:0}
+.chx{position:relative;display:block;aspect-ratio:1/.8028;width:100%}.chx img{position:absolute;left:0;width:100%;display:block;max-width:none}.chx .xb{bottom:0}.chx .xu{top:0;transform-origin:50% 100%;transform:scaleY(0)}.chx .xl{width:101%;left:-.5%;top:28.5%;transform-origin:50% 42%}.chx.odin_ch_{aspect-ratio:1/.8653}.chx.odin_ch_ .xl{top:30.5%}.chx.wukong_ch_{aspect-ratio:1/.8212}.chx.wukong_ch_ .xl{top:28.6%}
 .cho{position:fixed;inset:0;z-index:180;background:radial-gradient(ellipse at 50% 52%,#0a060490,#040302d8 80%);display:block;overflow:hidden;font-family:'IM Fell English','Palatino Linotype',Georgia,serif;color:#f6e7c4;text-align:center}
 .cho .chs{position:absolute;left:50%;top:64%;width:min(38vw,54vh);transform:translate(-50%,-50%);filter:sepia(.42) saturate(1.35) brightness(.86) drop-shadow(0 16px 18px #000d)}
 .cho .chx .xu{transform:none}.cho .chx .xl{transform:scaleY(0)}

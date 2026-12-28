@@ -1,0 +1,13 @@
+{
+ "id": "wukong_godsend",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. A LONELY MOUNTAIN PATH in China at the last light of the day. A narrow trodden path with worn stone steps comes from far off along a ridge above a sea of clouds, between crooked black pines and thin bamboo, straight towards us and broadens in the middle foreground. Far behind, steep needle mountains stand out of the mist, one low band of dull orange light. Near the viewer in the middle, across the lower part of the picture, a long low flat boulder like a natural bench, waist-low, and over it is spread a wanderer's worn, faded saffron yellow monk's CLOTH, wide, with soft folds and lying almost flat, seen a little from above; it is EMPTY, nothing lies on it. The path behind the cloth is empty: no people, no animals. A small weathered stone lantern, unlit, at the left; a big old pine leaning in from the right. Quiet, everyday, nothing magical. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_cache.png",
+  "q_wukong_grave.png"
+ ]
+}
