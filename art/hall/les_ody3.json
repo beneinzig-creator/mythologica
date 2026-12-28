@@ -1,0 +1,12 @@
+{
+ "id": "ody3",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A Greek phalanx seen straight from the front: a solid wall of overlapping round bronze shields, a row of level spear points coming at the viewer, dark eye slits of helmets above the rims, rain. The main subject stands in the upper two thirds; the lowest third sinks into quiet, near-black shadow with almost nothing in it. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, desaturated earth colours with a few rich glowing accents. One bold simple composition that reads at the size of a playing card, with a strong silhouette and few, richly observed things. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no writing, no signature.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "hero_ody.webp"
+ ]
+}

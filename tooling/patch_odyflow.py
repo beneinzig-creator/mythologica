@@ -85,18 +85,6 @@ HX('hearth',{t:'At the start of your turn, if you have a Phalanx army member in 
 /* Rallying Cry: replaces itself */
 {const f0=FX.rally;FX.rally=(s,o,t)=>{f0(s,o,t);draw(s,1)};}
 HX('rally',{t:'Your army members get +1/+1 until end of turn. Draw a card.'});
-/* ===== Tutorial: the Phalanx lesson teaches the new Testudo; the Raiders lesson says "Ruthless" ===== */
-try{(()=>{const L=TUT.find(x=>x.id=='ody3');if(!L)return;const i=L.steps.findIndex(x=>x.k=='info'&&x.m.startsWith('In defense form the Spearman hits'));if(i<0)return;
- const eBf=id=>!!(G.e&&G.e.bf.some(x=>x.id==id));
- const inf=S.info('Both Brutes are gone: time to strike back. <b>Testudo</b> lets your Phalanx in defense form attack without dropping their guard.');inf.when=()=>!eBf('tbrute');
- L.steps=L.steps.slice(0,i+1).concat([
-  S.end('Press <b>End turn</b>. When the next Brute charges, block it with your <b>unhurt Spearman</b>, then press <b>Resolve combat</b>.',[['spear','tbrute']]),
-  inf,
-  S.play('testudo','Cast <b>Testudo</b>: your Spearmen in defense form can attack this turn with their +2/+2, and go back to defense form at the end of your turn.'),
-  S.atk(['spear','spear'],'Attack with both Spearmen, then <b>Resolve combat</b>.')]);
- const R=TUT.find(x=>x.id=='ody4'||x.steps.some(s=>s.k=='play'&&s.id=='spoils'));
- for(const T of TUT)for(const st of T.steps)if(st.k=='play'&&st.id=='spoils')st.m='Some spells count your army members with <b>Ruthless</b>. Cast <b>Spoils of War</b>: 1 damage to the enemy for each of them, and draw a card.';
-})()}catch(e){try{console.warn('odyflow tutorial',e)}catch(_){}}
 
 """
 i = out.rindex("\n</script>")

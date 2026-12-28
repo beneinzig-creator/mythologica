@@ -149,8 +149,6 @@ html.ph .me .wkb.hxr .wks>span+span{display:none}
 .me .wkb.hxr .hxs{display:none}
 html.ph .me .wkb.hxr .hxl{display:none}
 html.ph .me .wkb.hxr .hxs{display:inline}
-html.ph .ctl:has(> .b:nth-of-type(4)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100vw - 170px)!important;max-width:calc(100vw - 170px)!important;right:6px!important}
-html.ph .ctl:has(> .b:nth-of-type(4)) .b{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box;min-height:30px!important;height:auto!important;padding:6px 4px!important;font-size:11px!important;white-space:normal!important}
 `;document.head.appendChild(st)}catch(e){}
 
 /* ================= DRAFT: Legendary cards a little more often ================= */
