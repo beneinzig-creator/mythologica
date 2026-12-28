@@ -27,11 +27,6 @@ html.m3on .mapfull .wn .ptokw{left:24px;bottom:-14px}
 html.m3on .mapfull .wn.oto{box-shadow:none;animation:none}
 
 /* the title is written on an unrolled scroll, the hover text on a hanging one */
-html.m3on:not(.ph) .mapfull .mhd{background:none;border:0;box-shadow:none;margin-top:32px;padding:7px 34px 10px;max-width:min(640px,calc(100vw - 320px));filter:none}
-html.m3on:not(.ph) .mapfull .mhd::before{content:'';position:absolute;inset:-30px -54px -28px;z-index:-1;border-style:solid;border-width:44px 62px;border-image:url(art/game/map3d/ui/title.webp) 170 172 170 172 fill/44px 62px stretch;filter:brightness(.86) saturate(.92) drop-shadow(0 7px 7px #000c)}
-html.m3on:not(.ph) .mapfull .mhd .ovt{color:#2a1508;text-shadow:0 1px 0 #f1d9a366,0 0 1px #2a1508}
-html.m3on:not(.ph) .mapfull .mhd .dsub{color:#2e1a0b!important}
-html.m3on:not(.ph) .mapfull .mhd .dsub+.dsub{color:#4a2b12!important;border-top:1px solid #5a351888}
 html.m3on:not(.ph) .mapfull .wn .tipx{box-sizing:border-box;width:250px;padding:5px 2px 6px;color:#241307!important;background:none!important;box-shadow:none!important;border-radius:0;border-style:solid!important;border-width:19px 34px!important;border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186 fill/19px 34px stretch!important;filter:brightness(.93) drop-shadow(0 6px 6px #000c);animation:m3unroll .2s ease-out}
 html.m3on:not(.ph) .mapfull .wn .tipx b{color:#6a1a0a}
 html.m3on:not(.ph) .mapfull .wn .tipx .flore{color:#4a3018;opacity:1}
@@ -39,8 +34,6 @@ html.m3on:not(.ph) .mapfull .wn .tipx .flore{color:#4a3018;opacity:1}
 html.rmo.m3on .mapfull .wn .tipx{animation:none!important}
 html.m3on:not(.ph) .mapfull .wn .tipx .flore+br{display:none}
 html.m3on:not(.ph) .mapfull .wn .tipx .flore{margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #5a351855}
-html.m3on:not(.ph) .mapfull .mhd .ovt .m3ttl{display:block;width:clamp(250px,24vw,370px);aspect-ratio:1476/282;height:auto;margin:1px auto -2px;max-width:none;filter:contrast(1.12)}
-html.m3on:not(.ph) .mapfull .mhd .ovt .m3act{display:block;font:italic 16px/1 var(--fb);letter-spacing:.04em;margin-bottom:7px;color:#6a1a0a}
 html.m3on:not(.ph) .mapfull .mhd .ico{width:1.75em!important;height:1.75em!important;object-fit:contain;vertical-align:-.5em;margin:0 1px 0 3px;filter:drop-shadow(0 1px 1px #2a150899)}
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/ui/action.webp)}
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory.webp)}
@@ -48,12 +41,6 @@ html.m3on:not(.ph) .mapfull .mhd .ico[src*="life"]{content:url(art/game/map3d/ui
 html.m3on:not(.ph) .mapfull .mhd .ico[src*="gift"]{content:url(art/game/map3d/ui/gift.webp)}
 
 /* Odin's realm: a carved, iron-bound sign-board instead of the parchment scroll, written in dark ink, with his own emblems */
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd::before{inset:-34px -48px -24px;border-width:40px 50px 26px;border-image:url(art/game/map3d/ui/title_odin.webp) 135 175 90 175 fill/40px 50px 26px stretch;filter:brightness(.80) saturate(.8) drop-shadow(0 7px 7px #000c)}
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt{color:#dfe3e8;text-shadow:0 1px 2px #000,0 0 6px #000c}
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .dsub{color:#d3d8df!important;text-shadow:0 1px 2px #000,0 0 5px #000b}
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .dsub+.dsub{color:#c4cad2!important;border-top-color:#c4cad244}
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt .m3ttl{aspect-ratio:1487/365;filter:brightness(.72) saturate(.62) contrast(1.08)}
-html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ovt .m3act{color:#7a1a0e}
 html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico{filter:drop-shadow(0 1px 1px #0008)}
 html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/ui/action_odin.webp)}
 html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory_odin.webp)}
@@ -61,12 +48,6 @@ html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="life"]{content:url(ar
 html.m3on[data-m3r=odin]:not(.ph) .mapfull .mhd .ico[src*="gift"]{content:url(art/game/map3d/ui/gift_odin.webp)}
 
 /* Wukong's realm: an old red-lacquered temple name-board, brush lettering, his own emblems */
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd::before{inset:-34px -48px -24px;border-width:40px 50px 26px;border-image:url(art/game/map3d/ui/title_wukong.webp) 135 175 90 175 fill/40px 50px 26px stretch;filter:brightness(.80) saturate(.8) drop-shadow(0 7px 7px #000c)}
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ovt{color:#dfe3e8;text-shadow:0 1px 2px #000,0 0 6px #000c}
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .dsub{color:#d3d8df!important;text-shadow:0 1px 2px #000,0 0 5px #000b}
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .dsub+.dsub{color:#c4cad2!important;border-top-color:#c4cad244}
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ovt .m3ttl{aspect-ratio:1508/462;filter:brightness(.72) saturate(.62) contrast(1.08)}
-html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ovt .m3act{color:#7a1a0e}
 html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ico{filter:drop-shadow(0 1px 1px #0008)}
 html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ico[src*="action"]{content:url(art/game/map3d/ui/action_wukong.webp)}
 html.m3on[data-m3r=wukong]:not(.ph) .mapfull .mhd .ico[src*="victory"]{content:url(art/game/map3d/ui/victory_wukong.webp)}
@@ -91,8 +72,15 @@ html.m3on:is([data-m3r=ody],[data-m3r=odin],[data-m3r=wukong]) .mapfull .wn .hit
 .m3edge:hover{filter:brightness(1.5) drop-shadow(0 3px 4px #000)}
 
 /* the board gives way to the land */
-html.m3on:is([data-m3r=ody],[data-m3r=odin],[data-m3r=wukong]):not(.ph) .mapfull .mhd{zoom:.74;margin-top:26px}
 html[data-m3r=wukong] .m3nav button{background-image:url(art/game/map3d/ui/title_wukong.webp);color:#ead9b4;border-color:#1c0f0a;box-shadow:inset 0 0 0 1px #8a5a3488,inset 0 0 12px #000a,0 4px 7px #000c}
 html[data-m3r=wukong] .m3nav button i{border-color:#ead9b4;outline-color:#ead9b4}
 html[data-m3r=ody] .m3nav button{background-image:url(art/game/map3d/ui/title.webp);color:#4a1a0c;text-shadow:0 1px 0 #e8d3a066;border-color:#1c140c;box-shadow:inset 0 0 0 1px #6b542f88,inset 0 0 12px #2a1a0a99,0 4px 7px #000c}
 html[data-m3r=ody] .m3nav button i{border-color:#4a1a0c;outline-color:#4a1a0c;box-shadow:none}
+
+/* header in the lettering of the painted places (tooling/places/places.css .phd): no plaque, gold title, italic line */
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd{pointer-events:none;background:none;border:0;box-shadow:none;filter:none;margin-top:0;padding:max(14px,2.2vh) 0 0;gap:0;max-width:calc(100vw - 220px)}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd::before{content:'';position:absolute;z-index:-1;inset:0 -16vw -7vh;background:radial-gradient(ellipse 50% 100% at 50% 0,#000000d9,#0009 42%,#0000);pointer-events:none}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd .ovt{font:700 clamp(22px,3.9vh,40px)/1.1 'Cinzel Decorative',Georgia,serif!important;letter-spacing:.05em;color:#f0ddb2;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub{font:italic clamp(15px,2.15vh,22px)/1.35 'IM Fell English','Palatino Linotype',Georgia,serif!important;color:#d9ba7c!important;border:0;padding:0;margin:0;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub b{color:#ffe9b8!important}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd :is(button,a,.b){pointer-events:auto}

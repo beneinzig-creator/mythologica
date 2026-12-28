@@ -421,7 +421,9 @@ void main(){vec2 p=v*uR;float gust=smoothstep(.42,.68,fb(vec2(p.x*.0042-uT*.30,p
  const go=()=>{if(!raf&&!dead)raf=requestAnimationFrame(n=>{last=n;tick(n)})};
  const want=()=>!dead&&G&&G.web&&G.phase=='map'&&innerWidth>=760&&!document.documentElement.classList.contains('ph')&&!!RKEY()&&!/[?&]oldmap/.test(location.search);
  // the words on the scroll are lettered by hand; an act's name goes above them in plain type
- function title(hd){const t=hd&&hd.querySelector('.ovt');if(!t)return;{const o=t.querySelector('.m3ttl');if(o){if(o.src.includes(AR=='ody'?'chart.webp':'chart_'+AR))return;t.textContent=(t.querySelector('.m3act')?t.querySelector('.m3act').textContent+' · ':'')+'Chart your course'}}const m=/^(?:(Act [IV]+) · )?Chart your course$/.exec(t.textContent.trim());if(!m)return;t.innerHTML=(m[1]?'<span class="m3act">'+m[1]+'</span>':'')+'<img class="m3ttl" src="art/game/map3d/ui/chart'+(AR=='ody'?'':'_'+AR)+'.webp" alt="Chart your course" draggable="false">'}
+ /* the header is lettered like the painted places: gold title, one italic line under it, no plaque */
+ function title(hd){const t=hd&&hd.querySelector('.ovt');if(!t)return;const m=/^(?:(Act [IV]+) · )?Chart your course$/.exec(t.textContent.trim()),d=hd.querySelector('.dsub');if(!m||t.dataset.lt)return;t.dataset.lt=1;t.textContent='Chart your course';
+  if(d){d.classList.add('m3st');d.querySelectorAll('.ico').forEach(e=>e.remove());d.textContent=(m[1]?m[1]+' · ':'')+d.textContent.replace(/[\u26A1\u2764\uFE0F]|\uD83C\uDFC6/g,'').replace(/\s+/g,' ').replace(/· *(\d+\/\d+) *·/,'· $1 life ·').trim()}}
  // a different realm's map: drop this one's canvas and textures and fetch the other land
  function swap(rk){try{if(raf)cancelAnimationFrame(raf);raf=0;if(cv)cv.remove()}catch(e){}still0();if(introd)introd.kill();introd=null;rf=null;sfb=null;cv=null;gl=null;tex={};buf={};pr=null;art=null;state=0;webRef=null;T=null;nodes=[];for(const k in TOP)delete TOP[k];for(const k in ACT)delete ACT[k];actq=0;AR=rk;DIR='art/game/map3d/'+rk+'/';SPRITES=SPRA[rk];PL=PLA[rk];ICP=ICPA[rk];WET=WETA[rk];FK=FKA[rk];rigs(rk)}
  function pre(rk){if(!SPRA[rk]||!PLA[rk])return;if(rk!==AR)swap(rk);load()}
