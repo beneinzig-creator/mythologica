@@ -1,0 +1,13 @@
+{
+ "id": "wukong_grave_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The bank of the Flowing Sand River in the far west of old China, a pale dead light under a heavy dust-yellow and brown sky. In the middle, large, near the viewer, sits the dead body of a pilgrim monk, long ago dried out, upright, cross-legged, half buried in a drift of pale sand that covers him up to the chest; his head is bowed and hidden under a wide torn straw hat, so that no face is seen; his faded patched dark ochre robe is stiff with dust. Before him, half sunk in the sand, stands his big closed travelling pack: a bamboo carrying frame bound with cords and covered with a grey cloth, both his dry brown hands resting on it. In front of this a broad level strip of bare sand, empty and clear. To the left a broken iron-ringed pilgrim's staff stands crooked in the ground. A string of nine old skulls, pale and worn smooth like prayer beads, hangs from a dead crooked tree at the right down to the ground. Behind, wide, slow and heavy, the grey-brown river of sand flows without waves, on the far bank low dead hills. No living people, no monsters, no ghost, no blood, no flames. Lonely, patient, sorrowful. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

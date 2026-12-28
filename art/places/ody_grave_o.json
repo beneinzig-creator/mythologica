@@ -1,0 +1,12 @@
+{
+ "id": "ody_grave_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the heavy gravestone has been dragged off and lies tilted against the mound at the lower left, half out of the picture. Where it lay, the grave is open: a wide, long, shallow pit lined with rough dark stones, seen clearly from above, black at its edges. In it, at the back, lies the dead hero Ajax, a huge long shape wrapped from head to foot in a dark blood-red war cloak, with a battered bronze breastplate laid on top; only one hand is seen, dry, dark and bony, closed around the hilt of a great bronze sword that lies on his chest. No face is seen. In front of him, nearer to the viewer, the floor of the grave is a broad level EMPTY strip of dark earth from left to right, clear for grave goods to be laid out later. The helmet on the shield has turned a little to look down into the grave. A thin cold mist lies along the stones. No blood, no flames, no glowing eyes, no ghost, no cards.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_grave.png"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "lion_n",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same framing, the same wall, landscape, moss, water jet and water, the same light and brushwork, everything not named here stays exactly where it is. Only the carved stone lion head is made better: the same size, in the same place, with its open mouth at exactly the same spot and the same water jet falling out of it. It is now a masterful ancient Greek marble lion mask in perfect symmetry, seen straight from the front: strong level brow, two clear, deep-set, evenly placed eyes with crisp lids, a broad straight nose, broad muzzle with whisker pads, noble and calm, the mane in thick carved locks all round. No crack in the face, no missing pieces, no human features, softly weathered stone. Exactly the brushwork, darkness and depth of the last attached painting, with the colours of the place itself: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_lion.png"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "andv_rope",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is: the iron hook under the beam, the waterfall, the pool, the glow in the deep, the fish skeleton, the anvil. Only this has changed: the fishing net is completely gone. In its place ONE single thick, old, wet, dark hemp rope is tied to the point of the same hook and hangs down perfectly straight, vertical and tight, pulled by a great weight, right down into the black pool, where small rings spread around it. Behind the rope only the waterfall and the pool, with no trace of the net.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_cache.png"
+ ]
+}

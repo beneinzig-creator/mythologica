@@ -1,0 +1,13 @@
+{
+ "id": "wukong_oracle",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. A small fortune-teller's shop in the old Chinese city of Changan at dusk, Tang dynasty, rain outside. In the middle, near the viewer, behind a low dark lacquered table sits the fortune-teller Yuan Shoucheng: a thin, calm old scholar with a long white beard and a black gauze scholar's cap, in a worn dark grey-blue robe, his eyes half closed, a small amused smile, one sleeve-covered hand held flat above the object before him, the other holding a closed fan. In front of him on the table, exactly in the lower middle of the picture and very large, as wide as his shoulders, stands one great perfectly round pearl on a carved dark wood stand, its inside only plain milky mist with nothing to be seen in it, faintly glowing from within with pale cool light that falls on his hands, beard and face. Beside it small and dark an old tortoise shell and three bronze coins. The left and right thirds are calm and dark: shelves with rolled scrolls, hanging charts with only faint worn drawings of stars and lines (no writing), a bronze incense bowl, unlit. One small dim oil lamp far left. To the right behind him the open shop front: rain falling from dark eaves, wet street, a few far dim red lanterns, blue dusk. No smoke. The first attached picture shows the hand to paint it in and how the picture is arranged (how large the main figure and the main object are, and where they stand); take none of its people, objects, clothes or places. The second attached picture shows the colours and light of this world. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_wukong_market.png"
+ ]
+}

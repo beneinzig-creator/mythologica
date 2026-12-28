@@ -1882,6 +1882,160 @@
 18.07,
 5.27
 ]
+},
+"nc": {
+"art": [
+8.79,
+11.26,
+82.42,
+44.08
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+88.96,
+7.65,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"pt": [
+77.34,
+89.06,
+17.58,
+5.66
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"ncs": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"vr": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"vp": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
 }
 },
 "cards": {
@@ -2711,7 +2865,37 @@
 "cherd": "c",
 "modg": "or",
 "sickb": "ocs",
-"famine": "ous"
+"famine": "ous",
+"bspell": "ncs",
+"bmap": "ncs",
+"bjar": "ncs",
+"bcrown": "ncs",
+"bknife": "ncs",
+"bshield": "ncs",
+"bcoins": "ncs",
+"bidol": "ncs",
+"bchest": "ncs",
+"bcloak": "ncs",
+"banchor": "ncs",
+"bsailor": "nc",
+"bbottle": "ncs",
+"gsword": "ncs",
+"gmask": "ncs",
+"gshade": "nc",
+"glast": "ncs",
+"garmor": "ncs",
+"ghorse": "nc",
+"grise": "ncs",
+"gpyre": "ncs",
+"grobd": "ncs",
+"goath": "ncs",
+"gcurse": "vr",
+"gweight": "vr",
+"gwhisp": "vr",
+"gbones": "vr",
+"gdebt": "vp",
+"ggrudge": "vp",
+"gskel": "nc"
 },
 "hero": {
 "odin": {
@@ -3443,8 +3627,38 @@
 "sambush": "An ambush at sea: a fast black Greek ship full of armed suitors with spears lurking in the shadow of rocky islet cliffs at dusk, waiting to catch another ship sailing past on the open sea.",
 "sfeast": "The endless feast in Odysseus's stolen hall: a long table running away into the smoky dark, piled impossibly high with roast oxen, whole sheep, goats on spits and overflowing wine kraters, dozens of arrogant young nobles in fine cloaks gorging and toasting, servants carrying in still more.",
 "cherd": "A herdsman of Ismarus drives his last few sheep up the hill at dusk and looks back at the smoke rising over the coast.",
-"modg": "Modgud raises her hand at the head of the gold-roofed bridge over the river Gjöll, while a line of the dead passes silently across.",
+"modg": "Modgud raises her hand at the head of the gold-roofed bridge over the river Gj\u00f6ll, while a line of the dead passes silently across.",
 "sickb": "A feverish old warrior lies under his furs in the longhouse, reaching for a sword that hangs too far away, as a cold pallor creeps up the bed.",
-"famine": "Famine, the knife of Hel's table: a starved, screaming face carved in its bone handle, venom dripping from its toothed black blade, her empty dish behind it."
+"famine": "Famine, the knife of Hel's table: a starved, screaming face carved in its bone handle, venom dripping from its toothed black blade, her empty dish behind it.",
+"bspell": "A spellbook left too long in the sea. The ink runs from its pages, and some of the spells still work.",
+"bmap": "Half of a sea chart on old hide, held up to a lantern. The torn edge runs right through the way there.",
+"bjar": "A clay jar sealed with black wax and cord. Something inside presses its light out through the cracks.",
+"bcrown": "An iron crown eaten by rust in the silt. A crab sits in it now, and rules as well as the last king did.",
+"bknife": "A pearl diver going down with a bronze knife between the teeth.",
+"bshield": "A bronze shield on the sea floor, grown over with barnacles. The octopus on its rim will not give it up.",
+"bcoins": "A split purse of worn silver and gold. The dead hand on the string has not let go.",
+"bidol": "A nameless god cut from one black boulder, older than any people who might have prayed to it.",
+"bchest": "A sea chest behind one great crusted lock. Something looks out from under the lid, and waits.",
+"bcloak": "A cloak of falcon feathers rising into the wind with no one inside it.",
+"banchor": "An anchor chain bursts from the waves, closes around a warrior and drags them down.",
+"bsailor": "A sailor of the sea floor climbs back over the rail, to hand back something that was lost.",
+"bbottle": "A few words in a green bottle, still dry on top of the storm.",
+"gsword": "A dead hero's sword, broken in the last fight. The hand still holds it.",
+"gmask": "A golden mask laid over a dead face. Its eyes were closed when it was buried.",
+"gshade": "What is left of a champion: old armor, smoke and rage, and no way to go but forward.",
+"glast": "One warrior rises again on a heap of broken shields as the spears close in.",
+"garmor": "A dead hero's armor standing in its tomb, with the hole of the spear that ended them.",
+"ghorse": "A dead war horse breaking out of the grave mist, still looking for its rider.",
+"grise": "An old battlefield gives back its dead, each one pulling up the next.",
+"gpyre": "A hero's pyre on a dark shore. The wind bends the fire toward the enemy.",
+"grobd": "A thief pulls the ring from a dead hand, and does not see the other one closing.",
+"goath": "Warriors bound wrist to wrist around one sword, sworn not to fall today.",
+"gcurse": "The gravestone cracks, and what was under it screams at whoever broke it.",
+"gweight": "A traveler sinking under a burden far too large to carry, and unable to set it down.",
+"gwhisp": "Hands without bodies cup themselves around a sleeper's ear, and voices lean in.",
+"gbones": "A heap of bones pulls itself together and looks to see who woke it.",
+"gdebt": "A mark in the palm, and a red thread that is always pulled tight.",
+"ggrudge": "A dead king keeps one hand on your shoulder. He will not let go.",
+"gskel": "A dead foot soldier, still on guard and no longer sure of what."
 }
 }

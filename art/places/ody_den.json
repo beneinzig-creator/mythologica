@@ -1,0 +1,13 @@
+{
+ "id": "den_b",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Night inside a big army tent in the Greek camp before Troy: a gambling table, seen from the player's own seat. The whole lower half of the picture is the table top, near the viewer and seen well from above: one huge, heavy table of old scarred ship's timber with a worn dark red ox hide stretched over its middle. The table top is completely EMPTY from edge to edge: no dice, no coins, no cups, no cards, no lamps, nothing at all lies or stands on it. Directly behind the table, in the middle, sits the host Palamedes: a lean, clever Greek nobleman of forty with a short trimmed dark beard, in a dark blue cloak with a bronze brooch, leaning forward on his elbows on the far edge, fingers laced, with a far too friendly smile and cold watchful eyes looking straight at the viewer. Behind him in the half dark stand three or four Greek soldiers in worn bronze and leather, watching, some grinning. Shields and spears lean at the far left and right. Two bronze oil lamps hang from the tent poles, one left, one right, high up, giving low warm light from above. Behind, the tent opening shows a strip of night beach, small far campfires and black ships. He sits a little further back, so that his whole upper body is seen, one hand open in invitation over the table. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_market.png",
+  "h_altar.png"
+ ]
+}
