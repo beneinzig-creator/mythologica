@@ -12982,7 +12982,7 @@ const AL=(()=>{
   if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
-  if(h=='ody'){const TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones'},Q=F.filter(o=>TB[o.n]);if(Q.length)L.push(...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
+  if(h=='ody'){const TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades'},Q=F.filter(o=>TB[o.n]);if(Q.length)L.push(...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
   for(const n of snd){const p=n.split('/');if(p[0]=='sfx'||p[0]=='hero'&&p[1]==h||p[0]=='foe'&&fg.has(p[1])||p[0]=='music'&&(p[1].startsWith(MUS[r]+'-')||[...fg].some(f=>p[1].startsWith('foe-'+f+'-'))))L.push('audio/'+n+'.mp3')}
   return[...new Set(L)].filter(u=>!man||man[u])}
  // not needed until well into the act: the fight music, and everything only a guardian uses
@@ -13406,7 +13406,8 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  FOES={Polyphemus:{id:'poly',back:'polyphemus',big:'poly',a:'He attacks!',b:'He blocks.'},
  'Circe, Witch of Aeaea':{id:'circe',back:'circe',big:'circe',a:'She attacks!',b:'She blocks.'},
  'The Sirens':{id:'sirens',back:'sirens',big:'bonesir',a:'They attack!',b:'They block.'},
- 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
+ 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'},
+ 'The Shades of Hades':{id:'shades',back:'shades',big:'shagam',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202,wax:1.0731};
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
 const still=()=>typeof RMO=='function'&&RMO()||H.classList.contains('rmo');
@@ -13767,6 +13768,5 @@ try{const st=document.createElement('style');st.id='ftwc';st.textContent=`
 `;document.head.appendChild(st)}catch(e){}
 }
 </script>
-
 
 </body></html>

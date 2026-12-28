@@ -8,7 +8,8 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  FOES={Polyphemus:{id:'poly',back:'polyphemus',big:'poly',a:'He attacks!',b:'He blocks.'},
  'Circe, Witch of Aeaea':{id:'circe',back:'circe',big:'circe',a:'She attacks!',b:'She blocks.'},
  'The Sirens':{id:'sirens',back:'sirens',big:'bonesir',a:'They attack!',b:'They block.'},
- 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
+ 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'},
+ 'The Shades of Hades':{id:'shades',back:'shades',big:'shagam',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202,wax:1.0731};
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
 const still=()=>typeof RMO=='function'&&RMO()||H.classList.contains('rmo');

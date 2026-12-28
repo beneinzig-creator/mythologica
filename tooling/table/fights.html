@@ -14,7 +14,7 @@ h1{font-size:clamp(20px,4vh,38px);font-weight:600;margin:0;letter-spacing:.04em}
 </style>
 <div id="pick"><h1>Choose your fight</h1><div id="g"></div></div><button id="back">Choose another fight</button><iframe></iframe>
 <script>
-const F=[['Polyphemus','Polyphemus','poly'],['Circe','Circe, Witch of Aeaea','circe'],['The Sirens','The Sirens','sirens'],['The Cicones','The Cicones','cicones']],f=document.querySelector('iframe'),B=document.body;let t=0;
+const F=[['Polyphemus','Polyphemus','poly'],['Circe','Circe, Witch of Aeaea','circe'],['The Sirens','The Sirens','sirens'],['The Cicones','The Cicones','cicones'],['The Shades of Hades','The Shades of Hades','shades']],f=document.querySelector('iframe'),B=document.body;let t=0;
 for(const[l,n,id]of F){const b=document.createElement('button');b.dataset.n=n;b.style.backgroundImage=`url(../../art/game/table/${id}/grin.webp)`;b.innerHTML=`<span>${l}</span>`;b.onclick=()=>go(n);document.querySelector('#g').append(b)}
 function go(who){clearInterval(t);B.className='on';f.onload=()=>{const w=f.contentWindow;if(!/index\.html/.test(w.location.href))return;t=setInterval(()=>{if(!w.eval("typeof newRun=='function'&&typeof TFT!='undefined'"))return;clearInterval(t);
  w.eval('lsSet(TIPK,"0");setChar("ody");newRun();for(let i=0;i<40&&G.phase=="draft";i++)pickDraft(Math.random()*3|0);const N='+JSON.stringify(who)+';G.fi=1;G.elt=ELITES.findIndex(e=>e.n==N)+1;if(!G.elt)G.rt[1]=EN.findIndex(e=>e.n==N);G.boss=0;G.phase="main";fight()');f.focus()},100)};f.src='../../index.html?notitle&'+Date.now()}
