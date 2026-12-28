@@ -31,6 +31,6 @@ Calling `ftAdd` twice with the same name stacks. Both calls return the new odds.
 - For testing, set `FTF='e'` or `FTF='p'` in the console before a fight.
 
 ## The wheel
-Built in `patch_firstwheel.py` (see FIRST-WHEEL.md). Ben, Dec 28: use the current wheels for now, with this rule, in feat/big-map.
+Built in `patch_firstwheel.py` (see FIRST-WHEEL.md); fights at the table use the bronze roulette in `patch_roulette.py` (see roulette/ROULETTE.md). Ben, Dec 28: use the current wheels for now, with this rule, in feat/big-map.
 
-Define `ftSpin(odds, winner)` and return a promise. The rule calls it after the intro is clicked away and before anyone's first turn, for both results, and waits for it (12 seconds at most, so a broken wheel can't trap a fight). It must only show the result. Until it exists, a line of text says who starts.
+Define `ftSpin(odds, winner)` and return a promise. The rule calls it after the intro is clicked away and before anyone's first turn, for both results, and waits for it (20 seconds at most, so a broken wheel can't trap a fight). It must only show the result. Until it exists, a line of text says who starts.

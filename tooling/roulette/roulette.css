@@ -1,0 +1,28 @@
+/* the wheel has a layer of its own over the table's frame, which cuts everything off at 16:9 */
+#tt .rfit{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;pointer-events:none}
+#tt .rcam{position:absolute;inset:0;transform-origin:0 0}
+#tt.rl .b0{clip-path:inset(232px 0 0 0)}
+#tt.rl .cam>*{transform-origin:0 0}
+#tt .rfoe{position:absolute;inset:0;background:center/100% 100%;clip-path:inset(0 0 667px 0);transform-origin:0 0;pointer-events:none}
+#tt .rdk{position:absolute;inset:0;background:radial-gradient(ellipse 62% 78% at 50% 50%,#0000 45%,#040201c4 88%);opacity:0;pointer-events:none}
+#tt .rstage{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 450px;pointer-events:none}
+#tt .rplane{position:absolute;left:800px;top:232px;width:0;height:0;transform-origin:0 0;transform-style:preserve-3d}
+#tt .rw{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+#tt .rw>*{position:absolute;left:0;top:0;width:1000px;height:1000px;max-width:none;border-radius:50%;backface-visibility:hidden}
+#tt .rsh{position:absolute;left:0;top:0;width:1040px;height:1040px;border-radius:50%;background:radial-gradient(#000 60%,#000b 66%,#0000 71%)}
+#tt .red{background:#2a1809;box-shadow:inset 0 0 0 5px #5b3a1a;width:990px!important;height:990px!important;-webkit-mask:radial-gradient(closest-side,#0000 60%,#000 61%);mask:radial-gradient(closest-side,#0000 60%,#000 61%)}
+#tt .rfl{background:#0a0502;width:560px!important;height:560px!important}
+#tt .rli{width:545px!important;height:545px!important;background:linear-gradient(160deg,#ffd9971f,#0000 42%,#0000003d);}
+#tt .rbs{width:545px!important;height:545px!important;box-shadow:inset 0 16px 26px #000d,inset 0 0 14px 5px #000c}
+#tt .rba{width:66px!important;height:66px!important}
+#tt .rtx{position:absolute;inset:0;pointer-events:none;opacity:0;text-align:center;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
+#tt .rtx>div{position:absolute;top:318px;width:380px;transition:opacity .35s}#tt .ry{left:14px}#tt .rf{right:14px}
+#tt .rtx>div::before{content:'';position:absolute;inset:-70px -60px;background:radial-gradient(closest-side,#050301e6,#050301a6 55%,#0000);z-index:-1}
+#tt .rtx b{display:block;font:700 34px/1.12 'Cinzel Decorative',Cinzel,serif;color:#f0ddb2;text-shadow:0 2px 6px #000}
+#tt .rtx i{display:inline-block;margin-top:14px;font:700 64px/1 'Cinzel Decorative',Cinzel,serif;font-style:normal;text-shadow:0 2px 3px #000,0 0 18px #000}
+#tt .ry i{color:#8fb0e6}#tt .rf i{color:#e0624a}
+#tt .rtx s{display:block;text-decoration:none;min-height:40px;margin-top:16px;font:italic 400 26px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}
+#tt .rtx .won s{font:700 34px/1.1 'Cinzel Decorative',Cinzel,serif;color:#ffe6a8}
+#tt .rtx .lost b,#tt .rtx .lost i{opacity:.45}
+#tt .rtx p{margin:8px 0 0;font:italic 400 23px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}
+#tt .rtx p b{display:inline;font:inherit;font-style:normal;opacity:1!important}#tt .rtx p .up{color:#ffd98a}#tt .rtx p .dn{color:#f0a897}
