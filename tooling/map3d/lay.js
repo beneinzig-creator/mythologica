@@ -16,10 +16,10 @@ const M3L=(()=>{
  const off=(p,A,B)=>{const vx=B.x-A.x,vy=B.y-A.y,t=Math.max(0,Math.min(1,((p.x-A.x)*vx+(p.y-A.y)*vy)/(vx*vx+vy*vy)));return [p.x-A.x-vx*t,p.y-A.y-vy*t]};
  // how much road runs side by side with another road, in steps of a sixth of a road
  const beside=(q,E)=>{let n=0;for(const [a,b] of E)for(const [c,d] of E){if(a==c&&b==d)continue;const A=q[a],B=q[b],C=q[c],Q=q[d],j=a==c||a==d?a:b==c||b==d?b:-1;if(j>=0){const u=q[a==j?b:a],v=q[c==j?d:c],J=q[j];if((u.x-J.x)*(v.x-J.x)+(u.y-J.y)*(v.y-J.y)<0)continue}const l=Math.hypot(B.x-A.x,B.y-A.y),m=Math.hypot(Q.x-C.x,Q.y-C.y);if(Math.abs((B.x-A.x)*(Q.x-C.x)+(B.y-A.y)*(Q.y-C.y))/l/m<.87)continue;for(let i=1;i<6;i++){const o=off({x:A.x+(B.x-A.x)*i/6,y:A.y+(B.y-A.y)*i/6},C,Q);if(Math.hypot(...o)<50)n++}}return n};
- function relax(q,E,L,adj,fl){const mine=q.map((_,i)=>E.filter(e=>e[0]==i||e[1]==i)),cnt=i=>{let n=0;for(const [a,b] of mine[i])for(const [c,d] of E)if(a!=c&&a!=d&&b!=c&&b!=d&&X(q[a],q[b],q[c],q[d]))n++;return n};
+ function relax(q,E,L,adj,fl,LG=[]){const lg=(i,j)=>LG.some(e=>e[0]==i&&e[1]==j||e[1]==i&&e[0]==j);const mine=q.map((_,i)=>E.filter(e=>e[0]==i||e[1]==i)),cnt=i=>{let n=0;for(const [a,b] of mine[i])for(const [c,d] of E)if(a!=c&&a!=d&&b!=c&&b!=d&&X(q[a],q[b],q[c],q[d]))n++;return n};
   const B=BITE[L].map(([x,y,a,b])=>[fl<0?1000-x:x,y,a,b]);
-  for(let it=0;it<260;it++){const D=it<200?140:128;for(let i=0;i<q.length;i++){const p=q[i];let fx=0,fy=0;
-    for(let j=0;j<q.length;j++)if(j!=i){const dx=p.x-q[j].x,dy=(p.y-q[j].y)*1.12,d=Math.hypot(dx,dy)||1;if(d<D){const f=(D-d)/d*.30;fx+=dx*f;fy+=dy*f*.9}else if(d>200&&adj[i].includes(j)){const f=(d-200)/d*.05;fx-=dx*f;fy-=dy*f}}
+  for(let it=0;it<260;it++){const D0=it<200?140:128;for(let i=0;i<q.length;i++){const p=q[i];let fx=0,fy=0;
+    for(let j=0;j<q.length;j++)if(j!=i){const dx=p.x-q[j].x,dy=(p.y-q[j].y)*1.12,d=Math.hypot(dx,dy)||1,D=LG.length&&lg(i,j)?236:D0;if(d<D){const f=(D-d)/d*.30;fx+=dx*f;fy+=dy*f*.9}else if(d>(D==D0?200:270)&&adj[i].includes(j)){const f=(d-200)/d*.05;fx-=dx*f;fy-=dy*f}}
     // keep well off other people's roads
     for(const [a,b] of E)if(a!=i&&b!=i){const [dx,dy]=off(p,q[a],q[b]),d=Math.hypot(dx,dy)||1;if(d<70){const f=(70-d)/d*.14;fx+=dx*f;fy+=dy*f}}
     // two roads leaving one stop open out like a fork, they don't run on together
@@ -28,9 +28,12 @@ const M3L=(()=>{
     const m=Math.hypot(fx,fy);if(m>14){fx*=14/m;fy*=14/m}const ox=p.x,oy=p.y,c0=cnt(i);p.x=ox+fx;p.y=oy+fy;box(p);if(cnt(i)>c0){p.x=ox;p.y=oy}}}
   return q}
  // best of several tries: no crossing roads, stops well apart, as few roads side by side as can be
- function shape(web,L,sd){const R=rng(sd),adj=web.nodes.map(n=>n.adj);let best=null,bs=-1e9;
-  for(let t=0;t<8;t++){const fl=L&&R()<.5?-1:1,q=relax(bend(web,L,R),web.edges,L,adj,fl),c=crossings(q,web.edges),n=near(q),bd=beside(q,web.edges),s=Math.min(n,112)-c*60-bd*5;if(s>bs){bs=s;best=q;best.c=c;best.n=n;best.b=bd}if(!c&&n>=108&&!bd)break}
-  if(best.c&&L)return shape(web,0,sd);best.L=L;return best}
+ // a chest is only a little thing halfway along a road (n.on = the two stops it lies between): the land is laid out without it, with that road kept long
+ function shape(web,L,sd){const ch=web.nodes.filter(n=>n.on);if(!ch.length)return shape0(web,L,sd);const c0=web.nodes.length-ch.length,E=web.edges.filter(e=>e[0]<c0&&e[1]<c0).concat(ch.map(n=>n.on)),N=web.nodes.slice(0,c0).map((n,i)=>({x:n.x,y:n.y,adj:n.adj.map(j=>{const c=web.nodes[j];return c.on?c.on[c.on[0]==i?1:0]:j})})),q=shape0({nodes:N,edges:E,long:ch.map(n=>n.on)},L,sd);
+  for(const n of ch){const [a,b]=n.on;q.push({x:(q[a].x+q[b].x)/2,y:(q[a].y+q[b].y)/2})}return q}
+ function shape0(web,L,sd){const R=rng(sd),adj=web.nodes.map(n=>n.adj);let best=null,bs=-1e9;
+  for(let t=0;t<8;t++){const fl=L&&R()<.5?-1:1,q=relax(bend(web,L,R),web.edges,L,adj,fl,web.long),c=crossings(q,web.edges),n=near(q),bd=beside(q,web.edges),s=Math.min(n,112)-c*60-bd*5;if(s>bs){bs=s;best=q;best.c=c;best.n=n;best.b=bd}if(!c&&n>=108&&!bd)break}
+  if(best.c&&L)return shape0(web,0,sd);best.L=L;return best}
  // which land this run gets: from the run's own web, never the same one twice running; kept with the save
  function pick(web){const f=/[?&]land=([0-3])/.exec(location.search);if(f)return web.lay=+f[1];if(web.lay>=0)return web.lay;let l=hash(web)%4;try{if(localStorage.getItem('myth_land')===String(l))l=(l+1+(hash(web)>>>8)%3)%4;localStorage.setItem('myth_land',l)}catch(e){}return web.lay=l}
  return {NAMES,hash,shape,pick,near,crossings,beside}})();

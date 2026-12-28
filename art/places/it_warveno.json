@@ -1,0 +1,12 @@
+{
+ "id": "warveno",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Only the huge ridged black-brown hooked scorpion sting, dark green towards the point, set in its grip of old brass, lying level, point to the right. Painted exactly in the rough hand of the attached picture: thick crusted oil paint, big worn brushes and knife, broad wet strokes laid once and left, muddy earth colours, dull and matte, a little lopsided, nothing smooth, nothing shiny, no fine detail, no glow. ONE single thing, a cut-out on a fully transparent background, the whole of it in the picture with transparent space around it: no ground, no table, no cast shadow, no hands, no scenery, no halo, firm outer edge. Seen from the front and a little from above. Dim light from the upper left. No text.",
+ "size": "1536x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "c_warveno.png"
+ ]
+}

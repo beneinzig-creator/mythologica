@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 // Dec 2026 climb pass (Acts I-II, regular fights and elites; bosses untouched)
 ok('Act I ramp climbs -4/-2/+1/+3 life',JSON.stringify(R('SCL.slice(0,4)'))=='[[-4,0,0],[-2,0,0],[1,0,0],[3,0,0]]');
 ok('Act II ramp climbs through army stats, life near printed',JSON.stringify(R('SCL.slice(4,8)'))=='[[-1,0,1],[3,0,1],[-2,1,1],[0,1,1]]');

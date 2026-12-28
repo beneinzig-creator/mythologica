@@ -2,7 +2,7 @@
 const vm=require('vm'),fs=require('fs');const html=fs.readFileSync(process.argv[2]||__dirname+'/n1.html','utf8');
 let src=html.match(/<script>([\s\S]*)<\/script>/)[1];let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[]}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);
 ok('without a browser the game still loads on the home phase',R("G.phase")=='char');
 const I=JSON.parse(fs.readFileSync(__dirname+'/hall/heroes.json','utf8')),H=Object.keys(I);
 ok('every hero in the game has a room',R('Object.keys(CHARS).join()')==H.join());

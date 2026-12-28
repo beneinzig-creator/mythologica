@@ -2,7 +2,7 @@
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 const store={};const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[]}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const A3=()=>R("setChar('ody');newRun();G.p.recs=[...'spear,spear,sailor,sailor,peltast,peltast,hopl,hopl,thess,thess,ox,ox,camp,argus,charon'.split(',')].map(id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0}));G.a2='odin';A2R='odin';G.p.life=10;startAct3()");
 const reg=(name)=>R(`(()=>{const i=A3.en.findIndex(x=>x.n==${JSON.stringify(name)});G.rt[G.fi]=i;G.elt=0;G.boss=0;fight();G.e.bf.push(mk(A3.en[i].mt));return i})()`);
 const elite=(name)=>R(`(()=>{const k=ELITES.findIndex(x=>x.n==${JSON.stringify(name)});G.elt=k+1;G.boss=0;fight();G.e.bf.push(mk(ELITES[k].mt));return k})()`);
@@ -11,7 +11,7 @@ const boss=(k)=>R(`G.boss=1;G.bi=A3.bo[${k}];G.elt=0;fight();{const t=G.e.hand.f
 A3();ok('startAct3: Act III flag, 10 regular decks, life healed by 10',R('G.a3')==1&&R('EN.length')==10&&R('G.p.life')==20&&R('G.phase')=='map');
 ok('the Act III map has 2 elites from the Act III pool',R('G.web.nodes.filter(n=>n.el).length')==2&&R('G.web.nodes.filter(n=>n.el).every(n=>A3.el.includes(n.el-1))'));
 ok('Act III fights use the Act III ramp (SCL 8+)',R('SCL.length')>=12&&R("(()=>{G.fi=0;G.rt[0]=0;G.elt=0;G.boss=0;fight();return G.e.max})()")==R('A3.en[0].l+SCL[8][0]'));
-R('G.fi=4;otgOffer()');ok('the altar offers 2 of the 3 generals',R('G.phase')=='bossp'&&R('G.bs.length')==2&&R('G.bs.every(i=>A3.bo.includes(i))'));
+R('G.fi=4;otgOffer()');ok('the altar brings 1 of the 3 generals',R('G.phase')=='bossp'&&R('G.bs.length')==1&&R('G.bs.every(i=>A3.bo.includes(i))'));
 // --- regular decks ---
 A3();reg('Legion');R("G.p.bf=[];enter(G.p,mk('spear'));enter(G.p,mk('charon'));enter(G.e,mk('xger'));egUp(G.e,G.p)");ok('Legion: a Gerasene Demon possesses your cheapest army member',R("G.e.bf.some(x=>x.id=='spear'&&x.poss)")&&R("G.p.bf.some(x=>x.id=='charon')"));
 R("enter(G.e,mk('xswn'));const q=G.e.bf.find(x=>x.poss);q.dmg=9;sweep()");ok('Legion: a possessed unit dies into your graveyard and the Swine grow',R("G.p.gy.some(x=>x.id=='spear')")&&R("G.e.bf.find(x=>x.id=='xswn').pd")==1);

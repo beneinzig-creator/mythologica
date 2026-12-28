@@ -87,6 +87,13 @@ void main(){vec2 e=1./vec2(textureSize(s0,0));float z=texture(s1,v).r;gl_FragDep
  vec3 col=sm/sw;vec2 p=v*uR;vec2 bp=vec2(dot(p,X),dot(p,Y));float br=fb(vec2(bp.x*.035,bp.y*.55))-.5,b2=fb(vec2(bp.x*.05+9.,bp.y*1.1))-.5;float th=smoothstep(.02,.30,dot(col,w));col*=1.+(br*.20+b2*.13)*mix(.5,1.,th)*(1.-.6*smoothstep(.35,.7,z));
  float em=dot(T(v-e*1.4),w)-dot(T(v+e*1.4),w);col*=1.+clamp(em*-.9,-.12,.14);vec3 cc=clamp(col*1.10,0.,1.);cc=mix(cc,cc*cc*(3.-2.*cc)*1.22,.55);float gl=dot(cc,w);cc=mix(vec3(gl),cc,1.16);o=vec4(cc,1.);}`],
  rib:[COM+`in vec3 a;in vec2 b;out vec2 v;out vec2 q;void main(){v=b;q=a.xz;gl_Position=put(prj(a+vec3(0,1.5,0),uA),16.);}`,0],
+ // fog of war: the land you have not come near lies under slow cloud, laid over the finished picture at the height the eye is looking at
+ fow:[COM+`in vec2 a;out vec2 v;void main(){v=a;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0.,1.);}`,COM+HD+`in vec2 v;uniform sampler2D s0;
+void main(){vec2 s=v*uR;float sp=sin(uA.y),cp=cos(uA.y),ca=cos(uA.x),sa=sin(uA.x),DD=D+uM.z,q=(s.y-uC.z)/uC.x,den=sp+q*cp,z1=q*DD/max(den,.03),x1=(s.x-uC.y)/uC.x*(DD-z1*cp);vec2 p=vec2(x1*ca+z1*sa,z1*ca-x1*sa)+uM.xy;
+ float n1=fb(p*.0030+vec2(uT*.030,-uT*.011)),n2=fb(p*.0085+vec2(-uT*.045,uT*.020)+n1*2.),n3=fb(p*.024+vec2(uT*.06,uT*.03)+n2*2.);
+ vec2 u=luv(p),w=min(u,1.-u)*vec2(2.*uWd.x,uWd.z-uWd.y);/* the rim of the world is always under cloud */float m=texture(s0,u).r*smoothstep(60.,430.,min(w.x,w.y))+((n1-.5)*.85+(n2-.5)*.45+(n3-.5)*.16)*.62,a=1.-smoothstep(.20,.66,m);
+ // banks of cloud: lit tops, dark hollows, a paler rim where it thins out over known land
+ float b=smoothstep(.30,.70,n1*.50+n2*.36+n3*.14),e=a*(1.-a)*4.;vec3 c=mix(vec3(@W1@),vec3(@W2@),b*.72+e*.16)*(1.+uF*1.4);a*=mix(.965,.88,e);a*=smoothstep(.03,.16,den);o=vec4(c*a,a);}`],
  // dark things close to the eye, out in front of everything
  frm:[COM+`in vec2 a;out vec2 v;uniform vec4 uB,uU;void main(){v=mix(uU.xy,uU.zw,a);gl_Position=clip(uB.xy+a*uB.zw);}`,COM+HD+`in vec2 v;uniform sampler2D s0;uniform vec4 uU;
 void main(){vec2 t=(v-uU.xy)/(uU.zw-uU.xy);float sway=(sin(uT*.8+t.y*3.)+.5*sin(uT*1.7+t.y*7.))*.0040*(1.-t.y)*step(uU.x,.2);vec2 p=v+vec2(sway,0.);vec4 c=textureLod(s0,p,1.);vec3 u=c.rgb/max(c.a,.02);u=mix(u*u*1.7,u,.42)*vec3(@FT@);u*=.50+.62*smoothstep(1.,.15,t.y);u+=u*vec3(1.4,1.7,2.4)*uF;o=vec4(u*c.a,c.a);}`]};

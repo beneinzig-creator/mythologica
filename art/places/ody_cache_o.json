@@ -1,0 +1,12 @@
+{
+ "id": "ody_cache_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the huge round stone slab has been rolled aside along its drag mark to the right: it now stands on its edge at the right of the niche, leaning on the rock between the niche and the black pool, half of it in shadow. Where it stood, the round-topped mouth of the niche is open: a deep rock chamber lit from within by a dim warm gold glow. Inside, pushed back against its left, right and rear walls, stands the hidden treasure of the Phaeacians: tall bronze tripods, dark cauldrons, wrapped cloth bundles tied with cord, a few old wine jars, dull worn gold gleaming here and there in the shadow. The middle of the chamber floor and the flat sand in front of it are level, EMPTY and clear, lit by the soft gold light falling out of the opening. No loose coins, no heap of gold, no cards, no people, no flames, no rays of light, no sparkles.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_cache.png"
+ ]
+}

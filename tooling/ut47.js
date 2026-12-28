@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>{(globalThis.RVL=globalThis.RVL||[]).push([D[c.id][0],G.rvt||'']);return Promise.resolve(1)};");
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
-ctx.globalThis=ctx;vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+ctx.globalThis=ctx;vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 (async()=>{
 const setup=(fi)=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=3;G.rt[0]=102;G.fi=${fi};fight();G.phase='main';G.p.life=20;G.p.mana=9`);
 // text accuracy

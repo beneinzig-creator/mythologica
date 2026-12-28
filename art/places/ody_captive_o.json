@@ -1,0 +1,13 @@
+{
+ "id": "cap_ody_e",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last pole and footprint. Only this has changed: the whole front door of the cage is gone: all its upright poles, its lower and side rails, both iron hinges, the chain and the padlock; and the man is gone too. The two thick corner posts, the roof beam with its rope and the torn sailcloth still stand as they were. Through the wide open front we see the empty inside: the rear poles with the dull evening sky behind them, and on the dark sand floor only the hollow where he sat. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "cap_ody.png"
+ ]
+}

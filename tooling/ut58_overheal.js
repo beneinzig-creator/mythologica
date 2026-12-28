@@ -8,7 +8,7 @@ const app=el();
 const ctx=vm.createContext({window:{},console,localStorage,setTimeout:()=>{},clearTimeout:()=>{},requestAnimationFrame:()=>{},
  MutationObserver:function(){this.observe=()=>{}},
  document:{getElementById:id=>id=='app'?app:null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:el,body:el(),head:el(),documentElement:el()}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
 R(`G={p:{life:20,max:20,ovr:0},e:{life:30,max:30,ovr:0}}`);
 ok('no cap for you',R(`healCapX(G.p)`)===Infinity);
 ok('opponent capped at its maximum',R(`healCapX(G.e)`)===30);

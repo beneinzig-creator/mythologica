@@ -1,0 +1,13 @@
+{
+ "id": "cap_ody_door",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single object alone in the middle of the picture, on a completely flat, even, pure light grey background with no shadow on it. Take the hand, the light and the materials from the attached painting: dark rustic oil on canvas, matte, thick old brushwork, dim warm evening light from the right. No letters, no numbers, no ground, nothing else. The object: the DOOR of the cage in the attached painting, taken out, whole, closed-looking, seen exactly straight from the front: about seven upright rough driftwood poles with wide gaps, tied with old rope to one level rail along the bottom and one level rail along the top, the same two rusty iron strap hinges at its left edge. The gaps between the poles are open: the same flat grey background is seen through them. No padlock, no chain, no man, no posts, no roof. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "cap_ody.png"
+ ]
+}

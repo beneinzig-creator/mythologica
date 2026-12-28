@@ -4,7 +4,7 @@ const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const store={};const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[]}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const setup=()=>R("setChar('thoth');newRun();G.p.recs='tmedj,tmedj,tscr,tscr,tsun,tsun,dcut,dcut,iink,iink,tscar,tmedj'.split(',').map(id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0}));G.fi=0;G.boss=0;G.elt=0;G.rt[0]=0;fight();G.phase='main';G.e.bf=[];G.p.bf=[];G.p.hand=[];G.p.mana=9;G.e.mana=0");
 const big=(side,id)=>R(`(()=>{const c=mk('${id}');c.a=5;c.d=5;c.f='fr';c.sick=0;G.${side}.bf.push(c);return c.u})()`);
 // 1. even split

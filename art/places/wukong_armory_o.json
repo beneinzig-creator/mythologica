@@ -1,0 +1,12 @@
+{
+ "id": "wukong_armory_o",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: exactly the same hall, same framing, every pillar, beam, rack, weapon, anvil, bellows, banner and the counter in exactly the same place, but hours later, the work is done. The armourer is GONE; where he stood one sees the whole great round moon-shaped opening, its fire burnt out: only a low bed of dull dark-red embers at its bottom, a thin thread of smoke. The whole hall is very dark, nearly black, only faint edges of wood and iron. The counter is empty. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "wukong_armory.png"
+ ]
+}

@@ -9,7 +9,7 @@ const el=()=>({style:{setProperty(){},removeProperty(){}},classList:{add(){},rem
 const app=el(),inp=el();
 const ctx=vm.createContext({window:{},console,localStorage,setTimeout:()=>{},clearTimeout:()=>{},requestAnimationFrame:()=>{},MutationObserver:function(){this.observe=()=>{}},
  document:{getElementById:id=>id=='app'?app:id=='sbxadq'?inp:null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:el,body:el(),head:el(),documentElement:el()}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
 store.myth_mute='1';
 R(`SBX.on=1;sbxRestore();SBX.hero='ody';SBX.pool=10`);
 // hero detection

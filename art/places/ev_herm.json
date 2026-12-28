@@ -1,0 +1,14 @@
+{
+ "id": "hermes",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "HERMES, the messenger god, as a young traveller of the road, a grown man of about twenty-five, seen from the front, whole figure from hat to feet, standing at ease with his weight on one leg, one hand open and held out low in front of him, palm up, as if to say 'help yourself', the other hand holding a slender olive-wood staff with two snakes carved round its top, resting on his shoulder. Short curly dark hair, a clever sunburnt face with natural proportions, an amused crooked half-smile, looking straight at us. A low broad-brimmed felt traveller's hat with two small feathers wings, a short belted grey-brown wool tunic to the knee, a leather satchel, bare arms, dusty laced sandals with small real feathered brown-white wings at the heels. Low warm evening light from behind right gives a thin rim on hat, shoulder and staff. Handsome but ordinary, dusty, believable, no shining, no gold armour. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No text, no letters, no numbers.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_ody_cache.png",
+  "q_ody_grave.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "cap_wukong_man",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Take ONE thing out of the attached painting and give it alone on a fully transparent background, in exactly the same place, at exactly the same size and in the same light as in the attached painting, the picture frame being the same, so that it could be laid back over the painting and fit. Everything else is empty and transparent. The thing: the MAN as far as he is seen: head, hair, beard, shoulders, both arms and hands lying in front of him. No boulder, no ground, no flowers, no glow round him. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "cap_wukong2.png"
+ ]
+}

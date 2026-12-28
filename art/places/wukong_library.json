@@ -1,0 +1,14 @@
+{
+ "id": "lib_wukong2",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the FIRST attached painting: the same picture, the same framing, hall, light, lamp, page rest, bundle and brushwork, everything stays as it is, only the zigzag folded book is gone from the table. In the middle of the table, exactly where it lay, now lies ONE very large open BOUND BOOK instead: opened in its middle at a sewn spine that runs straight away from us exactly in the middle of the picture, two equally large broad pages, left and right, lying nearly flat with a gentle natural swell towards the spine, a thick block of many old leaves under each, their worn edges well seen at the front. Both pages are completely EMPTY. The book reaches from a fifth to four fifths of the width of the picture, exactly as large and seen exactly from the same angle as the open book in the second attached picture (that picture only shows size, angle and place of the book, not its look). It is an old Chinese book: pages of thick soft cream-grey mulberry paper, slightly wavy, with faint empty ruled columns, stitched at the spine with dark silk thread, covers of faded indigo cloth that show a little beyond the pages, a faded red silk ribbon lying over the front edge. No letters, no numbers, no signs that can be read, no frame, no border. Nothing polished, nothing glossy, nothing bright. Everything believable, solid, heavy, old, with real depth from near to far. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "lib_wukong.png",
+  "lib_odin.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "armory",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE FORGE OF HEPHAESTUS inside the volcano, a vast dark hall of black rock and huge bronze columns, much grander than any smithy of men. In the middle behind a long, low, massive ledge of dark stone, whose bare flat top runs across the whole width of the picture near the viewer, stands the god himself, HEPHAESTUS: a huge broad grown man of about fifty, thick grey-black beard, heavy scarred arms, a leather apron over a dark tunic, a felt cap, one shoulder lower than the other, leaning his weight on a bronze crutch under his left arm because one leg is lame; he looks at us from under heavy brows, gruff, weary, not unfriendly. Right behind him the great round mouth of the furnace glows deep red and throws the light. To the left of him, in the middle distance, an enormous black anvil on a stone foot. In the shadows on both sides, half lost in the dark, stand two of his golden handmaidens, tall women of dull old gold metal, fully robed, motionless, only an edge of them catching the fire. On the walls far behind hang finished arms: great round shields, helmets, breastplates, rows of spears, dim bronze. Chains and a big leather bellows in the dark. The top of the stone ledge in front is completely EMPTY, wide and level, seen a little from above, and fills the lower quarter of the picture from edge to edge. No swords in the foreground, no sparks flying. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_cache.png",
+  "q_ody_grave.png"
+ ]
+}

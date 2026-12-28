@@ -1,0 +1,13 @@
+{
+ "id": "brush",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "ONE old big Chinese writing brush: a thick dark bamboo shaft worn smooth, a horn collar, a full soft tuft of grey-brown hair, wet and black with ink, drawn to a point. It stands upright with the POINT OF THE TUFT AT THE BOTTOM and the shaft at the top. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No text, no letters, no numbers.",
+ "size": "1024x1536",
+ "quality": "medium",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wukong_fates.png"
+ ]
+}

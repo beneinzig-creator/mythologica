@@ -1,0 +1,13 @@
+{
+ "id": "cap_odin_e",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last pole and footprint. Only this has changed: the man is gone and all ropes and knots are gone. Only the bare trunk of the ash tree stands there; where he stood the bark is a little worn and dark and free of snow, and at the foot of the tree the snow is trodden down where his feet were. The painting is opaque and reaches fully painted to all four edges and corners: no fading, no vignette, no empty or dark border. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "opaque",
+ "references": [
+  "cap_odin.png"
+ ]
+}

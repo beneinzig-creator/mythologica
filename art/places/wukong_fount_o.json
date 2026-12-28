@@ -1,0 +1,12 @@
+{
+ "id": "wukong_fountx_glow",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the white jade cup at the front left is gone. Where it stood there is only the bare, empty, worn stone, painted as the stone around it, with no trace, no ring and no shadow of the white jade cup.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_fc_glow.png"
+ ]
+}

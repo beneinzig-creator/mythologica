@@ -1,0 +1,12 @@
+{
+ "id": "ob_seal",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single object alone in the middle of the picture, filling about two thirds of it, lying or standing on nothing, on a completely flat, even, pure light grey background with no shadow on it. Seen from the front and clearly from above, as it would look lying on a table before us. Take the hand, the light and the material from the attached painting: dark rustic oil, matte, old, filthy, rusted, stained with dried and fresh dark blood, warm dim light from the upper left. No letters, no numbers, no table, nothing else. The object: one round seal of thick dark red sealing wax mixed with blood, pressed flat, with uneven run-out edges and two small drips at the bottom, seen exactly from the front, its middle a wide, smooth, plain, completely EMPTY round dent with a raised rim. Simple bold shape that still reads when very small.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_occ_ody2.png"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "lib_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match exactly their dark rustic oil painting, matte, thick old brushwork, deep warm shadows, small low light, real worn materials. Paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing in the room, camera level and a little above the table. The last attached picture shows only how the view is arranged: table across the front, the open reading in the middle, a small lamp at the left, a deep hall behind. SAGA'S HALL: the library of the Norse goddess Saga, a great timber hall that stands under the cold sea. It is clearly a LIBRARY first of all: shelf above shelf to the ceiling, full, in long orderly rows, ladders, reading places. It has been forgotten and is dusty and dark, with cobwebs, but it is still whole: no ruins, no rubble, no holes in roof or walls, no fallen beams. In the middle near the front a broad reading table stands across the whole picture. No living people. The upper edge of the picture is calm and dark. The table is thick dark oak with carved edges; on it in the middle lies ONE very large open book made of two wide flat old wooden leaves joined by leather thongs, the surfaces smooth, dark, worn and completely EMPTY, well seen; to the left stands a small iron whale-oil lamp with a tiny, nearly spent flame, the only warm light; at the right two empty silver drinking cups side by side. Behind: tall timber shelves between carved posts with interlaced beasts, packed with stacks of wooden rune-leaves tied in bundles, whalebone and rolled hides, a ladder, a gallery, a high carved chair with a fur; between the shelves tall narrow windows of thick old greenish glass, and behind them black deep sea water with a faint cold light from above and the shadow of a big fish; drops of water run down the wall beneath. No letters, no numbers, no signs that can be read, no frame, no border. Nothing polished, nothing glossy, nothing bright, no glow effects, no fantasy magic light. Everything believable, solid, heavy, old, with real depth from near to far.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_grave.png",
+  "q_odin_oracle.png",
+  "q_lib_ody.png"
+ ]
+}

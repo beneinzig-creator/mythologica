@@ -1,0 +1,13 @@
+{
+ "id": "d_lib_ody3",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Turn the attached picture into its exact DEPTH MAP: a smooth greyscale image, every outline in exactly the same place, same framing. White is nearest to the viewer, black is farthest away. Each surface is a smooth clean gradient according to its distance only: the ground, floor or table top runs evenly from white at the bottom edge to grey at its far edge, people behind it are darker grey, far background and sky are pure black, each object has its own grey according to how far it stands. No texture, no lighting, no shadows, no brush strokes, no colour, no outlines drawn, no text. The open book is as light as the table it lies on, its pages one smooth even plane. The painting is opaque and reaches fully painted to all four edges and corners: no fading, no vignette, no empty or dark border. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "opaque",
+ "references": [
+  "lib_ody3.png"
+ ]
+}

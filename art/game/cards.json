@@ -1882,6 +1882,160 @@
 18.07,
 5.27
 ]
+},
+"nc": {
+"art": [
+8.79,
+11.26,
+82.42,
+44.08
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+88.96,
+7.65,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"pt": [
+77.34,
+89.06,
+17.58,
+5.66
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"ncs": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"vr": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
+},
+"vp": {
+"art": [
+8.79,
+11.33,
+82.42,
+44.01
+],
+"cost": [
+83.79,
+4.04,
+10.74,
+6.9
+],
+"costc": [
+89.06,
+7.58,
+8.84
+],
+"name": [
+6.84,
+5.08,
+76.95,
+5.01
+],
+"text": [
+8.4,
+62.63,
+83.4,
+29.82
+],
+"type": [
+7.62,
+56.51,
+84.96,
+5.01
+]
 }
 },
 "cards": {
@@ -2711,7 +2865,86 @@
 "cherd": "c",
 "modg": "or",
 "sickb": "ocs",
-"famine": "ous"
+"famine": "ous",
+"bspell": "ncs",
+"bmap": "ncs",
+"bjar": "ncs",
+"bcrown": "ncs",
+"bknife": "ncs",
+"bshield": "ncs",
+"bcoins": "ncs",
+"bidol": "ncs",
+"bchest": "ncs",
+"bcloak": "ncs",
+"banchor": "ncs",
+"bsailor": "nc",
+"bbottle": "ncs",
+"gsword": "ncs",
+"gmask": "ncs",
+"gshade": "nc",
+"glast": "ncs",
+"lknow": "ncs",
+"lburn": "ncs",
+"lnames": "ncs",
+"lsil": "ncs",
+"lword": "ncs",
+"llast": "ncs",
+"ddemon": "nc",
+"dfam": "nc",
+"dhung": "nc",
+"garmor": "ncs",
+"ghorse": "nc",
+"grise": "ncs",
+"gpyre": "ncs",
+"grobd": "ncs",
+"goath": "ncs",
+"gcurse": "vr",
+"gweight": "vr",
+"gwhisp": "vr",
+"gbones": "vr",
+"gdebt": "vp",
+"ggrudge": "vp",
+"gskel": "nc",
+"cdrag": "u",
+"cgold": "us",
+"cfleece": "us",
+"csown": "u",
+"arsand": "ncs",
+"arshld": "ncs",
+"arplat": "ncs",
+"arspr": "ncs",
+"arblad": "ncs",
+"arveno": "ncs",
+"dvbolt": "ncs",
+"dvamb": "ncs",
+"dvins": "ncs",
+"dvfury": "ncs",
+"dvwave": "ncs",
+"dvhorn": "ncs",
+"ndvhorn": "ncs",
+"warblad": "ncs",
+"narsand": "ncs",
+"narshld": "ncs",
+"narplat": "ncs",
+"narspr": "ncs",
+"narblad": "ncs",
+"narveno": "ncs",
+"ndvbolt": "ncs",
+"ndvamb": "ncs",
+"ndvins": "ncs",
+"ndvfury": "ncs",
+"ndvwave": "ncs",
+"warsand": "ncs",
+"warshld": "ncs",
+"warplat": "ncs",
+"warspr": "ncs",
+"warveno": "ncs",
+"wdvbolt": "ncs",
+"wdvamb": "ncs",
+"wdvins": "ncs",
+"wdvfury": "ncs",
+"wdvwave": "ncs",
+"wdvhorn": "ncs"
 },
 "hero": {
 "odin": {
@@ -2786,7 +3019,7 @@
 "bland": "Scorched earth: a burnt Norse farmstead, charred longhouse frames and blackened fields smoking under a red sky, embers drifting.",
 "bldr": "A blood rite: a bowl of blood held up over a stone altar by a priest's hands, the blood splashed across a carved runestone and running into the snow.",
 "blod": "A blood-drinker berserker: a gaunt warrior with blood smeared across his mouth and chest, drinking from a horn of blood before battle, wild eyes, a bearskin over his shoulders.",
-"blot": "A bl\u00f3t bowl: a heavy bronze sacrificial bowl full of dark blood standing on a stone altar, a bundle of fir twigs lying in it for sprinkling the blood, carved knotwork on its rim, firelight from a temple hall behind.",
+"blot": "A blót bowl: a heavy bronze sacrificial bowl full of dark blood standing on a stone altar, a bundle of fir twigs lying in it for sprinkling the blood, carved knotwork on its rim, firelight from a temple hall behind.",
 "bodvar": "Bodvar Bjarki, the bear-spirit hero of Hrolf Kraki's saga: a huge, calm warrior sitting as if asleep while the great spirit of a red-brown bear rises from his body behind him, the bear towering and roaring.",
 "bone": "The corpse-shedding form: an empty discarded human body lying on a mountain path while a ghostly white skeleton figure drifts away from it in the mist.",
 "bow": "The great bow of Odysseus that none of the suitors could string, drawn at last in his hall, an arrow flying through the line of twelve axe-heads.",
@@ -3397,13 +3630,13 @@
 "lwager": "Loki's wager: Loki bet his head with a dwarf smith and lost, but kept it on a technicality: the dwarf had won the head, not the neck.",
 "dbomb": "A dwarf bomber charges out of the forge glow, a fizzing iron bomb in his arms and more strapped across his chest.",
 "dhelm": "A gold-chased dwarven war helm, engraved with runes, cooling on a black anvil.",
-"dmjol": "Mj\u00f6lnir fresh from the anvil: a great square hammer with a handle too short, already crackling with lightning.",
+"dmjol": "Mjölnir fresh from the anvil: a great square hammer with a handle too short, already crackling with lightning.",
 "dkeg": "A rune-stamped oak keg bursts open, and sealed dwarven fire jets out of it.",
 "maul": "One of Fenrir's brood comes out of the storm and drives a warrior and his shield into the frozen ground.",
 "fgnt": "A frost giant of Jotunheim, born of Ymir's sweat, batters down a fortress gate with an ice-crusted ram.",
-"naglf": "Naglfar, the ship of the dead, built from the uncut fingernails of the dead, rises on the flood of Ragnar\u00f6k with Hel's host along its rails.",
+"naglf": "Naglfar, the ship of the dead, built from the uncut fingernails of the dead, rises on the flood of Ragnarök with Hel's host along its rails.",
 "hel": "Hel, queen of the dead and Loki's daughter, on her throne of bones in Eljudnir: half a living woman, half a blue-black corpse.",
-"garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnar\u00f6k.",
+"garm": "Garm, the blood-stained hound chained before Gnipahellir at Hel's gate, bays to begin Ragnarök.",
 "wtithe": "The frost giants gather up the long winter's frost like a hoard of silver, and the ice grows thin wherever they take it.",
 "stoke": "Fire giants shovel the ashes and broken arms of the fallen into Muspelheim's furnace: every life that burns out feeds the next flame.",
 "spark": "Sparks stream out of Muspelheim across the black void of Ginnungagap; where one lands, the fire giants find a way through.",
@@ -3445,6 +3678,45 @@
 "cherd": "A herdsman of Ismarus drives his last few sheep up the hill at dusk and looks back at the smoke rising over the coast.",
 "modg": "Modgud raises her hand at the head of the gold-roofed bridge over the river Gjöll, while a line of the dead passes silently across.",
 "sickb": "A feverish old warrior lies under his furs in the longhouse, reaching for a sword that hangs too far away, as a cold pallor creeps up the bed.",
-"famine": "Famine, the knife of Hel's table: a starved, screaming face carved in its bone handle, venom dripping from its toothed black blade, her empty dish behind it."
+"famine": "Famine, the knife of Hel's table: a starved, screaming face carved in its bone handle, venom dripping from its toothed black blade, her empty dish behind it.",
+"bspell": "A spellbook left too long in the sea. The ink runs from its pages, and some of the spells still work.",
+"bmap": "Half of a sea chart on old hide, held up to a lantern. The torn edge runs right through the way there.",
+"bjar": "A clay jar sealed with black wax and cord. Something inside presses its light out through the cracks.",
+"bcrown": "An iron crown eaten by rust in the silt. A crab sits in it now, and rules as well as the last king did.",
+"bknife": "A pearl diver going down with a bronze knife between the teeth.",
+"bshield": "A bronze shield on the sea floor, grown over with barnacles. The octopus on its rim will not give it up.",
+"bcoins": "A split purse of worn silver and gold. The dead hand on the string has not let go.",
+"bidol": "A nameless god cut from one black boulder, older than any people who might have prayed to it.",
+"bchest": "A sea chest behind one great crusted lock. Something looks out from under the lid, and waits.",
+"bcloak": "A cloak of falcon feathers rising into the wind with no one inside it.",
+"banchor": "An anchor chain bursts from the waves, closes around a warrior and drags them down.",
+"bsailor": "A sailor of the sea floor climbs back over the rail, to hand back something that was lost.",
+"bbottle": "A few words in a green bottle, still dry on top of the storm.",
+"gsword": "A dead hero's sword, broken in the last fight. The hand still holds it.",
+"gmask": "A golden mask laid over a dead face. Its eyes were closed when it was buried.",
+"gshade": "What is left of a champion: old armor, smoke and rage, and no way to go but forward.",
+"glast": "One warrior rises again on a heap of broken shields as the spears close in.",
+"lknow": "What he reads runs out of his eyes again as ink.",
+"lburn": "One torch is enough for every book ever written.",
+"lnames": "The dead press up through the scroll their names are written on.",
+"lsil": "Strips of blank page, wound over a mouth that was about to speak.",
+"lword": "A face and a hand push up through a page with nothing written on it.",
+"llast": "Someone cuts one more page out of the end, and the sand runs on.",
+"ddemon": "The chains go through its flesh. It drinks from whoever holds them.",
+"dfam": "It laps from the bowl and never takes its eyes off you.",
+"dhung": "The swords of those it ate still stand in its back.",
+"garmor": "A dead hero's armor standing in its tomb, with the hole of the spear that ended them.",
+"ghorse": "A dead war horse breaking out of the grave mist, still looking for its rider.",
+"grise": "An old battlefield gives back its dead, each one pulling up the next.",
+"gpyre": "A hero's pyre on a dark shore. The wind bends the fire toward the enemy.",
+"grobd": "A thief pulls the ring from a dead hand, and does not see the other one closing.",
+"goath": "Warriors bound wrist to wrist around one sword, sworn not to fall today.",
+"gcurse": "The gravestone cracks, and what was under it screams at whoever broke it.",
+"gweight": "A traveler sinking under a burden far too large to carry, and unable to set it down.",
+"gwhisp": "Hands without bodies cup themselves around a sleeper's ear, and voices lean in.",
+"gbones": "A heap of bones pulls itself together and looks to see who woke it.",
+"gdebt": "A mark in the palm, and a red thread that is always pulled tight.",
+"ggrudge": "A dead king keeps one hand on your shoulder. He will not let go.",
+"gskel": "A dead foot soldier, still on guard and no longer sure of what."
 }
 }

@@ -1,0 +1,13 @@
+{
+ "id": "odin_oracle",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Inside an opened Norse burial mound at night. In the middle, near the viewer, sits a dead seeress, woken against her will: a tall ancient woman, skin grey and dried over the bones but dignified, in a dark blue-black hooded cloak set with dull stones, the hood shading her face, her pale eyes just open, unwilling and cold. In the crook of one arm leans a tall iron staff with a basket-shaped knob. With both hands in her lap she holds out towards the viewer one very big ball of cloudy rock crystal, as wide as her shoulders, exactly in the lower middle of the picture: round, whole, its inside only plain milky mist with nothing to be seen in it, faintly lit from within by cold blue-green light that falls on her hands and face from below. Around her in the dark, grave goods: a broken wagon wheel, a carved bed post with a beast head, bronze cauldrons, a horse skull, old furs. Walls of big rough stones and roots, a low roof of slabs. To the right the broken-open entrance: blue snow light, drifted snow on the threshold, stars. The left and right thirds are calm and dark. No water, no flames, no smoke. The first attached picture shows the hand to paint it in and how the picture is arranged (how large the main figure and the main object are, and where they stand); take none of its people, objects, clothes or places. The second attached picture shows the colours and light of this world. Exactly the brushwork, darkness and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_odin_altar.png"
+ ]
+}

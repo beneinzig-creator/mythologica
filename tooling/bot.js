@@ -79,6 +79,8 @@ function botBlock(){trk();botHades();const p=G.p,c=G.cmb,A=c.atk.map(u=>G.e.bf.f
   let b=bl.filter(x=>pwr(x)>=ah&&th(x)-x.dmg>pwr(a)).sort((x,y)=>cost(x)-cost(y))[0]||bl.filter(x=>th(x)-x.dmg>pwr(a)).sort((x,y)=>cost(x)-cost(y))[0]||bl.filter(x=>pwr(x)>=ah&&val(x)<=val(a)).sort((x,y)=>val(x)-val(y))[0];
   const tg=c.tg&&c.tg[a.u]?p.bf.find(x=>x.u==c.tg[a.u]):null;
   if(!b&&(tot>=p.life-4||(tg&&th(tg)-tg.dmg<=cdmg(a)&&val(tg)>=6)))b=bl.sort((x,y)=>val(x)-val(y))[0];
+  /* a monster hits every single turn: put the cheapest body in front once two more hits would be deadly */
+  if(!b&&G.mon&&a===G.mon.c&&!tg&&p.life<=pwr(a)*3)b=bl.sort((x,y)=>val(x)-val(y))[0];
   if(b){used.add(b.u);hd('p:'+b.u);hd('e:'+a.u)}}
  if(G.ch==='odin')odinBlockTricks(used);
  if(G.ch==='wukong')wkBlockTricks(used);
@@ -102,11 +104,12 @@ while(G.phase==='draft'){const dr=G.dr,off=dr.off,crN=(dr.mode==='reward'?G.p.re
  const sc=i=>(RATE[off[i].id]==null?5:RATE[off[i].id])+fb(off[i].id)+.35*(TAG[off[i].id]||'').split('').reduce((n,k)=>n+(cn[k]||0),0)-dupp(off[i].id);
  idx.sort((a,b)=>sc(b)-sc(a));pickDraft(idx[0])}}
 
-function botRemove(){let bi=0,bv=99;G.p.recs.forEach((r,i)=>{const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});G.rm=bi;bt('rmyes')}
+function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
+function botRemove(){let bi=-1,bv=99;G.p.recs.forEach((r,i)=>{if(botNo(r))return;const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});if(bi<0){G.rm=-1;return bt('hubback')}G.rm=bi;bt('rmyes');if(G.phase=='remove'){G.rm=-1;bt('hubback')}}
 
 function recVal(r){const c=mk(r.id,r);return(RATE[r.id]==null?5:RATE[r.id])+(isC(c)?1:0)-r.k*1.5}
 function botUpg(){bt('hupg');const idx=G.p.recs.map((r,i)=>i).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));for(const i of idx){G.rm=i;G.uo=0;render();if(G.uo&&G.uo.length){const c=mk(G.p.recs[i].id,G.p.recs[i]),o=koBest(c,G.uo);return bt('upg'+G.uo.indexOf(o))}}G.rm=-1;bt('hubback')}
-function botDup(){bt('hdup');if(G.phase!=='remove')return;const idx=G.p.recs.map((r,i)=>i).filter(i=>RAR[G.p.recs[i].id]!=='R'||G.act>=2).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));if(!idx.length){G.rm=-1;return bt('hubback')}G.rm=idx[0];bt('rmyes')}
+function botDup(){bt('hdup');if(G.phase!=='remove')return;const idx=G.p.recs.map((r,i)=>i).filter(i=>!botNo(G.p.recs[i])).sort((a,b)=>recVal(G.p.recs[b])-recVal(G.p.recs[a]));if(!idx.length){G.rm=-1;return bt('hubback')}G.rm=idx[0];bt('rmyes')}
 function botCraft(){const p=G.p,w=p.recs.map((r,i)=>({i,v:(RATE[r.id]==null?5:RATE[r.id])+r.k*.5})).sort((a,b)=>a.v-b.v)[0];
  if(p.recs.length>9&&w&&w.v<=3.5){bt('hrem');if(G.phase==='remove'){G.rm=w.i;return bt('rmyes')}}
  bt('hdraft');botDraft()}
@@ -118,13 +121,14 @@ function botLoc(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
   break}
  if(G.phase==='loc')bt('hdone')}
 var OPPD=[0,0,0,0,0,0];
-function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
+function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared||G.fi>=FLOORS?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
  if(n.t=='altar')return 10;if(n.t=='craft')return 8;if(n.t=='camp')return p.life<=p.max-6?9:(p.life<=p.max-4?4:0);return 0}
 var FOSET=0;
 function botMap(){const W=G.web,N=W.nodes;if(typeof FOPP!=='undefined'&&FOPP>=200&&!FOSET){FOSET=1;G.boss=1;G.bi=FOPP-200;G.phase='main';fight();return}if(typeof FOPP!=='undefined'&&FOPP>=0&&!FOSET){FOSET=1;N.forEach(n=>{if(n.t=='fight'){n.o=FOPP;n.el=FOPP>=100?FOPP-99:0}})}
  const dist=N.map(()=>1e9),prev=N.map(()=>-1),done=N.map(()=>false);dist[G.pos]=0;
  for(let k=0;k<N.length;k++){let a=-1;N.forEach((n,i)=>{if(!done[i]&&(a<0||dist[i]<dist[a]))a=i});if(a<0||dist[a]>=1e9)break;done[a]=true;N[a].adj.forEach(b=>{const c=dist[a]+1+(N[b].t=='fight'&&!N[b].cleared?4:0);if(c<dist[b]){dist[b]=c;prev[b]=a}})}
  let best=-1,bs=-1e9;N.forEach((n,i)=>{const s=botScore(n);if(i==G.pos||s<=0||dist[i]>=1e9)return;const real=dist[i]-(n.t=='fight'&&!n.cleared?4:0),v=s-1.2*real+Math.random()*.5;if(v>bs){bs=v;best=i}});
+ if(best<0&&G.fi>=FLOORS&&!G.spent&&dist[0]<1e9){if(G.pos==0)return bt('go0');best=0}/* enough wins: home to the altar, the fights left over stay open */
  if(best<0){const adj=N[G.pos].adj;best=adj[Math.random()*adj.length|0];return bt('go'+best)}
  let st=best;while(prev[st]!=G.pos&&prev[st]>=0)st=prev[st];bt('go'+st)}
 
@@ -427,12 +431,13 @@ function botMkVal(id){return RATE[id]==null?5:RATE[id]}
 function botRv(r){return botMkVal(r.id)+r.k}
 function botMkPick(d){const p=G.p;return p.recs.map((r,i)=>i).filter(i=>mkOkGive(d,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,d.give)}
 // The bot takes a deal when it looks worth it, preferring the ones higher in MKORD. BOTMK limits it to one deal (sims).
-const MKORD=['legend','bounty','double','transmute','foreign','mastery','path','clear','eye','vital','tyrian','credit','tradeup','bulk','stall','two','smith','trojan','swap','shell','crate','mirror','blood','heart','clean','restore','sell','hands'];
-function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),wk=p.recs.map(botRv).sort((a,b)=>a-b),safe=x=>p.life-x>=Math.min(14,p.max-2);
+const MKORD=['legend','parcel','hunt','bounty','double','transmute','foreign','mastery','path','clear','eye','vital','tyrian','credit','tradeup','bulk','stall','two','smith','trojan','swap','shell','crate','heart','clean','restore','sell','hands'];
+function botMarket(){const p=G.p,nd=G.web.nodes[G.pos],ds=mkDeals(nd),ok=d=>!mkWhy(d),wk=p.recs.map(botRv).sort((a,b)=>a-b);
  const nC=p.recs.filter(r=>RAR[r.id]=='C').length,minR=Math.min(99,...p.recs.filter(r=>RAR[r.id]=='R').map(botRv)),bestCU=Math.max(0,...p.recs.filter(r=>['C','U'].includes(RAR[r.id])).map(botRv));
- let want=d=>({eye:p.max-d.maxl>=16,vital:p.max-d.maxl>=16,tyrian:p.max-d.maxl>=16,credit:true,tradeup:minR<=5.5,bulk:nC>=3&&p.recs.length>=10,stall:safe(d.life),
-  two:p.recs.length>=12&&wk[1]<=4,smith:wk[0]<=4.5&&p.recs.length>=8,trojan:nC>=1,swap:wk[0]<=4.5,shell:wk[0]<=4.5,crate:wk[0]<=4.5,mirror:safe(d.life)&&bestCU>=6,
-  blood:safe(d.life),heart:p.life*2>=p.max||safe(d.heart),clean:safe(d.life)&&p.recs.length>=10&&wk[1]<=4,restore:G.act>=3,legend:p.max-d.maxl>=14,bounty:G.web.nodes.some(n=>n.t=='fight'&&n.el&&!n.cleared),double:minR<=6,transmute:nC>=3&&p.max-d.maxl>=16,foreign:wk[1]<=4.5,mastery:mkMastIds().length>0&&safe(d.life),path:G.act>=1,clear:p.life<p.max*.6,sell:p.life<=p.max-8&&p.recs.length>=9&&wk[0]<=4.5,hands:p.recs.length>=12&&wk[1]<=3.5})[d.k];
+ const gd=p.recs.filter(mkGood).map(botRv).sort((a,b)=>a-b);
+ let want=d=>({parcel:true,hunt:true,eye:gd[1]<=6,vital:gd[0]<=5.5,tyrian:wk[0]<=4.5,credit:true,tradeup:minR<=5.5,bulk:nC>=3&&p.recs.length>=10,stall:wk[0]<=4.5,
+  two:p.recs.length>=12&&wk[1]<=4,smith:wk[0]<=4.5&&p.recs.length>=8,trojan:nC>=1,swap:wk[0]<=4.5,shell:wk[0]<=4.5,crate:wk[0]<=4.5,
+  heart:wk[0]<=4.5,clean:p.recs.length>=10&&wk[1]<=4,restore:G.act>=3,legend:gd[2]<=6.5,bounty:G.web.nodes.some(n=>n.t=='fight'&&n.el&&!n.cleared),double:minR<=6,transmute:nC>=3,foreign:wk[1]<=4.5,mastery:mkMastIds().length>0,path:G.act>=1,clear:p.life<p.max*.6,sell:p.life<=p.max-8&&p.recs.length>=9&&wk[0]<=4.5,hands:p.recs.length>=12&&wk[1]<=3.5})[d.k];
  if(typeof BOTMK!='undefined'){const w0=want;want=d=>d.k==BOTMK&&(typeof BOTALW!='undefined'||w0(d))}
  const d=ds.filter(x=>ok(x)&&want(x)).sort((a,b)=>MKORD.indexOf(a.k)-MKORD.indexOf(b.k))[0];
  if(!d||(nd.used&&nd.used.t))return bt('hdone');bt('mkd'+ds.indexOf(d));
@@ -511,3 +516,58 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 {const _bm=botMain;botMain=function(){try{if(typeof FBSET!=='undefined')['testudo','bastion','plunder','ossuary','doct','wall','shield','hearth'].forEach(i=>FBSET.delete(i))}catch(e){}return _bm.apply(this,arguments)}}
 /* Testudo: first put the ready Phalanx into defense form, so the whole line advances under the shield-roof */
 {const _ex=exec;exec=function(c,pl){try{if(c&&c.id=='testudo'&&G.ch==='ody'&&!G.atkd)cr(G.p).filter(x=>has(x,'p')&&!x.def&&!x.sw&&!x.tap&&!x.sick&&!has(x,'k')).forEach(x=>hd('s:'+x.u))}catch(e){}return _ex.apply(this,arguments)}}
+
+/* ===== special spots (patch_events) ===== */
+/* the two curses that never leave the deck are rated high only so the bot never wastes a removal on them */
+Object.assign(RATE,{gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:5,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:7,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:7,dhung:8});
+const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
+{const _pl=plan;plan=function(c){const p=G.p,id=c.id,n=cr(p).length;
+ if(id=='gweight'||id=='ggrudge'||id=='gdebt'||id=='gbones')return null;if(id=='bmap')return p.deck.length?{}:null;if(id=='bjar'||id=='bspell'||id=='bcoins')return{};
+ if(c.rec&&c.rec.bl&&p.life<=5)return null;
+ if(id=='lword')return null;if(id=='lknow')return p.deck.length?{}:null;if(id=='lburn')return p.hand.length<=3?{}:null;if(id=='lnames')return p.gy.length>=2?{}:null;if(id=='llast')return p.xlU?null:{};
+ if(id=='ddemon'||id=='dfam'||id=='dhung')return n<AM()?{}:null;if(id=='lsil'){const t=thBestFoe(cr(G.e),x=>!x.id.startsWith('nm'));return t?{t:'e:'+t.u}:null}
+ if(id=='gcurse')return p.life>10&&p.hand.length<5?{}:null;if(id=='gwhisp')return p.hand.length<=2?{}:null;
+ if(id=='glast')return n<AM()&&p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)&&x.a+x.d>=4)?{}:null;if(id=='gshade'||id=='ghorse'||id=='bsailor')return n<AM()?{}:null;if(id=='bidol')return p.bf.some(x=>x.id=='bidol')?null:{};if(id=='bchest'||id=='bbottle')return{};
+ if(id=='banchor'){const t=thBestFoe(cr(G.e),x=>!x.tap)||thBestFoe(cr(G.e));return t?{t:'e:'+t.u}:null}
+ if(id=='grise')return p.gy.filter(isC).length>=2&&AM()-n>=2?{}:null;if(id=='gpyre')return cr(G.e).length?{}:null;if(id=='grobd')return p.life>8&&p.hand.length<=5?{}:null;
+ if(id=='goath')return n>=2&&cr(G.e).length>=2?{}:null;
+ if(EVX.includes(id)||EVG.includes(id)){const t=thBestOwn(cr(p),x=>!amOf(x).some(a=>a.id==id));return t?{t:'p:'+t.u}:null}
+ return _pl.apply(this,arguments)}}
+/* one-use cards (patch_events2): kept until they are worth it */
+Object.assign(RATE,{arsand:7,arshld:7,arplat:8,arspr:7.5,arblad:8,arveno:7,dvbolt:9,dvamb:7,dvins:9,dvfury:8,dvwave:8,dvhorn:8});
+{const _pl=plan;plan=function(c){const p=G.p,id=c.id;if(typeof GODS=='undefined'||!GODS.includes(id))return _pl.apply(this,arguments);const E=cr(G.e),hard=G.boss||G.elt||p.life<=p.max/2;
+ if(id=='dvbolt'){const t=thBestFoe(E,x=>!has(x,'w'));return t&&(hard?t.a+t.d>=5:t.a+t.d>=8)?{t:'e:'+t.u}:null}
+ if(id=='dvamb')return p.life<=p.max-12&&p.life<=p.max/2?{}:null;if(id=='dvins'||id=='dvhorn')return hard&&p.hand.length<=4&&p.deck.length>=3?{}:null;
+ if(id=='dvfury')return hard&&cr(p).filter(x=>!x.tap&&!x.sick).length>=2?{}:null;return hard&&E.length>=3?{}:null}}
+function botTorn(){for(let k=0;k<3&&evAsks();k++){const v=G.tpk.map(u=>evZone().find(x=>x.u==u)),j=v.map((x,j)=>j).sort((a,b)=>(RATE[v[b].id]==null?5:RATE[v[b].id])-(RATE[v[a].id]==null?5:RATE[v[a].id]))[0];bt('tpk'+j)}}
+{const _ex=exec;exec=function(){const r=_ex.apply(this,arguments);botTorn();return r}}
+{const _bm=botMain;botMain=function(){botTorn();return _bm.apply(this,arguments)}}
+{const _bm=botMain;botMain=function(){try{G.p.bf.filter(x=>x.id=='bcoins'&&!x.tap&&(x.n3||0)<3).forEach(x=>hd('p:'+x.u))}catch(e){}return _bm.apply(this,arguments)}}
+function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if(G.phase!='loc'||ritWhy(nd,k))continue;if(RIT[k].life&&p.life-RIT[k].life<p.max*.6)continue;if(RIT[k].max&&p.max<18)continue;
+  const L=p.recs.map((r,i)=>i).filter(i=>RIT[k].ok(p.recs[i])),v=i=>botRv(p.recs[i]);L.sort((a,b)=>v(a)-v(b));if(k=='unb'&&!p.recs.some(r=>LORE[r.id]=='Curse'))continue;bt('evs'+k);
+  if(k=='dem')bt('evp0');else if(k=='unb'){const c=p.recs.map((r,i)=>i).filter(i=>LORE[p.recs[i].id]=='Curse').slice(0,2);c.forEach(i=>bt('evc'+i));bt('evk')}
+  else if(k=='soul'){bt('evc'+L[0]);bt('evc'+L[L.length-1])}else{bt('evc'+(k=='pact'?L.slice().sort((a,b)=>cost(mk(p.recs[b].id,p.recs[b]))-cost(mk(p.recs[a].id,p.recs[a])))[0]:L[L.length-1]));for(let q=0;q<2&&G.phase=='evt';q++)bt('evu0')}
+  if(G.phase=='evt')bt('evb')}}
+function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r.id]==null?5:RATE[x.r.id])+(RAR[x.r.id]=='L'?2:0)+x.r.k*.5;if(v-(x.cu?EVBAD[x.cu]:0)>=5)bt('evst'+i)})}
+function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
+ for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
+  if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
+  else if(nd.t=='fount')bt(p.life<=p.max-8&&p.life<p.max*.6?'evsbathe':'evsdrink');
+  else if(nd.t=='captive'){if(p.life>5)bt('evsfree');else break}
+  else if(nd.t=='library'){for(let k=0;k<6&&!u.t;k++){const r=evPages(nd)[u.pg||0];bt((RATE[r.id]==null?5:RATE[r.id])+(RAR[r.id]=='L'?2:0)>=8?'evstake':(u.pg||0)>=4?'evstake':'evsturn')}}
+  else if(nd.t=='occult'){botRit(nd);break}
+  else if(nd.t=='fates')bt('evsweave');
+  else if(nd.t=='godsend'||nd.t=='armory'){const L=evThree(nd),j=L.map((x,j)=>j).sort((a,b)=>botMkVal(L[b])-botMkVal(L[a]))[0];bt('evst'+j);if(G.phase=='evt'){const w=evArmy().sort((a,b)=>b.c.a+b.c.d-a.c.a-a.c.d)[0];if(w)bt('evc'+w.i)}if(!u.t)break}
+  else if(nd.t=='oracle')break;else if(nd.t=='cache'||nd.t=='grave'){botLoot(nd);break}
+  else{botDen(nd);break}
+  for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}
+ nd.skip=1;if(G.phase=='evt'){G.evs=0;G.phase='loc'}if(G.phase=='loc')bt('hdone')}
+{const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];return nd&&typeof EV!='undefined'&&EV[nd.t]?botEvent():_bl.apply(this,arguments)}}
+{const _bs=botScore;botScore=function(n){if(typeof EV!='undefined'&&EV[n.t])return n.done||n.skip?0:n.t=='den'?(G.act>=1?6:0):n.t=='oracle'?3:10;return _bs.apply(this,arguments)}}
+{const _bs=botScore;botScore=function(n){if(G.mkParcel&&n.id==G.mkParcel.to)return 14;return _bs.apply(this,arguments)}}
+function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','anvil','cut','dice','wheel','cups'].find(k=>u.gm.includes(k)&&!DEN[k][3](p)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
+ const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
+ else{const i=p.recs.map((r,i)=>i).filter(i=>denOk(S.g,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b]))[0];bt('evc'+i)}}}
+
+/* a place that is not a fight asks first (patch_passby): stop where there is something to gain, otherwise pass and leave it for later */
+{const _bm=botMap;botMap=function(){if(G.ask)return bt(botScore(G.web.nodes[G.pos])>0?'askin':'askby');return _bm.apply(this,arguments)}}

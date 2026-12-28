@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const ctx=vm.createContext({window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const setupE=(ch,el)=>R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.elt=${el+1};G.rt[0]=${100+el};G.fi=0;fight();G.phase='main';G.p.life=20;G.p.mana=9;G.p.bf=[]`);
 // map
 for(const ch of['ody','odin']){R(`setChar('${ch}');newRun()`);ok(ch+' map has 2 elite nodes',R(`G.web.nodes.filter(n=>n.el).length`)==2);
@@ -11,7 +11,7 @@ for(const ch of['ody','odin']){R(`setChar('${ch}');newRun()`);ok(ch+' map has 2 
  ok(ch+' tooltip mentions Elite',R(`nodeTip(G.web.nodes.find(n=>n.el))`).includes('Elite'));
  R('for(let i=0;i<11;i++)pickDraft(0);G.phase="map"');try{R('renderMap()');ok(ch+' renderMap ok',true)}catch(e){ok(ch+' renderMap '+e.message,false)}}
 // fights start with trump in hand (elite life: base life plus the visible fight-1 ramp, SCL[0], from the v103 balance pass)
-for(const [ch,el,t] of[['ody',0,'cup'],['ody',1,'sacril'],['odin',2,'fate'],['odin',3,'hoard']]){setupE(ch,el);ok(ch+' elite '+el+' trump in hand, hand 4, not on field, life = base + the fight-1 ramp + the Act I elite extra',R(`G.e.hand.some(c=>c.id=='${t}')&&!G.e.bf.some(c=>c.id=='${t}')&&G.e.hand.length==4&&G.e.max==ELITES[${el}].l+SCL[0][0]+ELX[1][0]`));}
+for(const [ch,el,t] of[['ody',0,'cup'],['ody',1,'sacril'],['odin',2,'fate'],['odin',3,'hoard']]){setupE(ch,el);ok(ch+' elite '+el+' trump in hand, hand 5, not on field, life = base + the fight-1 ramp + the Act I elite extra',R(`G.e.hand.some(c=>c.id=='${t}')&&!G.e.bf.some(c=>c.id=='${t}')&&G.e.hand.length==5&&G.e.max==ELITES[${el}].l+SCL[0][0]+ELX[1][0]`));}
 // Circe
 setupE('ody',0);R(`G.e.bf.push(mk('cup'));G.e.bf.push(mk('cwolf'));var a=mk('hird'),b=mk('sold');var big=mk('brute')||0;`);
 R(`var A=mk('brute');A.sick=0;var B=mk('hird');G.p.bf=[A,B];circeStart()`);

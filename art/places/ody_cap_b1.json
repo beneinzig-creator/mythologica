@@ -1,0 +1,14 @@
+{
+ "id": "bd_ody",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A model sheet for an animation: exactly THREE full figures of THE SAME MAN side by side in one row, clearly apart from each other with wide empty space between them, none touching or overlapping, all at exactly the same scale, all standing on the same level line near the bottom, tops of the heads near the top, every figure whole from hair to feet, seen straight from the front at chest height. The hand, light and materials are those of the attached painting: dark rustic oil on canvas, matte, thick old brushwork, dim light. In EVERY figure his face looks straight at us, the head is held upright, NOT tilted, and both eyes lie on exactly the same horizontal line. Face, age, hair, beard, build, clothes and colours are exactly the same in all figures. He is an adult, unhurt, fully clothed, no wounds, no blood, no weapon. No ground, no shadow on a ground, no letters, no numbers. The man is exactly the man of the attached pictures: about fifty, lean, weather-beaten, long tangled grey-black hair and beard, dark brown eyes, worn dark sailor's tunic with ragged hem to the knee, ragged dark red-brown cloak over his left shoulder, bare feet. From left to right: 1. he has drawn himself together to spring: knees bent, shoulders low, right arm drawn back, brow low, mouth shut, eyes hard. 2. he springs at us: body thrown forward and low, right arm with grabbing fingers half reaching out, cloak lifting behind him, teeth bared. 3. he lunges with his whole weight, right hand with spread fingers thrust far forward at us, huge in front, cloak flying wide behind him, teeth bared, eyes cold. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "cap_ody_st.png",
+  "cap_ody.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "wukong_cache_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The forgotten treasury of the Dragon King of the Eastern Sea, on the sea floor, under water: everything lies in deep dark blue-green water with slow drifting shafts of faint light from far above. In the middle, large, near the viewer, on a low broad stone step stands one huge old Chinese chest of dark red lacquer bound in heavy green bronze with a round bronze lock plate in the shape of a dragon's face with a ring in its mouth, its lid tightly CLOSED, taller than a man's waist, seen a little from above. In front of it a broad level floor of pale sand, empty and clear. Left and right stand great dark-red and bone-white coral pillars holding up the carved beams of a drowned palace roof, and between them racks of forgotten weapons, halberds, broad blades and maces grown over with weed. A few small dark fish far off. At the back in the gloom the huge carved coil of a stone dragon. No people, no living dragon, no gold lying about, no air bubbles. Silent, rich, drowned. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

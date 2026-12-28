@@ -1,0 +1,12 @@
+{
+ "id": "chest_o",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same small chest as in the attached picture, the body the same size and in exactly the same place, seen from the same height, but now OPEN: the lid is swung up on its hinges at the back and stands upright behind the body, we look at its rough bare inside; in front of it one looks down into the open box: bare old boards, a worn dull red cloth crumpled at the bottom, dark, EMPTY. The front of the box as before. Painted exactly in the rough hand of the attached picture: thick crusted oil paint, big worn brushes and knife, broad wet strokes laid once and left, muddy earth colours, dull and matte, a little lopsided, nothing smooth, nothing shiny, no fine detail, no glow. ONE single thing, a cut-out on a fully transparent background, the whole of it in the picture with transparent space around it: no ground, no table, no cast shadow, no hands, no scenery, no halo, firm outer edge. Seen from the front and a little from above. Dim light from the upper left. No text.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "chest.png"
+ ]
+}

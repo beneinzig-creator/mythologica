@@ -1,0 +1,12 @@
+{
+ "id": "odin_grave_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the heavy blocking stone has been heaved aside and leans against the right upright stone, half in shadow. The low doorway is open: inside, in warm orange torchlight, an ancient dead Norse warrior sits UPRIGHT on a high-backed dark oak seat, facing the viewer, a tall gaunt shape in rusted ring mail, a heavy fur cloak white with frost, an iron helmet with eye guards whose eye holes are black, a long grey plaited beard, dry leathery hands: the right hand lies on the hilt of a long sword laid across his knees. He is dead and still. The floor in front of him, before the doorway, stays a broad level EMPTY strip of frozen earth, lit warm. No blood, no glowing eyes, no blue or green light, no cards, no women.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_grave.png"
+ ]
+}

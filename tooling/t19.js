@@ -4,8 +4,8 @@ src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=m
 let html='';const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,document:{getElementById:()=>({set innerHTML(v){html=v}}),querySelector:()=>null}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 let degs=[],bad=0;
-for(let i=0;i<300;i++){const w=R('genWeb()');const n=w.nodes;if(n.length!=25)bad++;const c={};n.forEach(x=>c[x.t]=(c[x.t]||0)+1);if(c.fight!=15||c.camp!=3||c.craft!=3||c.altar!=3||c.start!=1)bad++;
- const seen=new Set([0]),q=[0];while(q.length){const a=q.shift();n[a].adj.forEach(b=>{if(!seen.has(b)){seen.add(b);q.push(b)}})}if(seen.size!=25)bad++;degs.push(w.edges.length);if(n[0].adj.length<2)bad++}
+for(let i=0;i<300;i++){const w=R('genWeb()');const n=w.nodes;if(n.length!=26)bad++;const c={};n.forEach(x=>c[x.t]=(c[x.t]||0)+1);if(c.fight!=11||c.market!=2||c.camp!=3||c.craft!=3||c.altar!=3||c.start!=1)bad++;
+ const seen=new Set([0]),q=[0];while(q.length){const a=q.shift();n[a].adj.forEach(b=>{if(!seen.has(b)){seen.add(b);q.push(b)}})}if(seen.size!=26)bad++;degs.push(w.edges.length);if(n[0].adj.length<2)bad++}
 ok('300 webs: 25 nodes, 15/3/3/3, connected, start deg>=2',bad==0);console.log('edges avg',degs.reduce((a,b)=>a+b)/degs.length,'min',Math.min(...degs),'max',Math.max(...degs));
 R(`newRun();for(let i=0;i<11;i++)pickDraft(0)`);ok('map after draft',R('G.phase')=='map'&&R('G.act')==2&&R('G.fi')==0);
 // walk to a fight neighbor

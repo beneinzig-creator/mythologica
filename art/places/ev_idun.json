@@ -1,0 +1,14 @@
+{
+ "id": "idunn",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "IDUNN, the keeper of the apples of youth, as a real grown Norse woman of about thirty-five, seen from the front, whole figure from head to feet, standing calmly: a warm, weather-worn, kind and shrewd face with natural proportions, long thick wheat-blond braids, a faint smile, looking straight at us. A heavy floor-length dress of dull moss green wool, high at the neck, with long sleeves, under an old grey cloak trimmed with worn fur and held by a bronze brooch, sturdy leather boots. On her left arm hangs a big old ash-wood basket covered with a cloth; her right hand is held out low in front of her, open, palm up, as if to say 'help yourself'. Cold evening light from behind right gives a thin rim on braids and shoulder. Handsome but ordinary, believable, no shining, no jewels, no wings. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No text, no letters, no numbers.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_odin_cache.png",
+  "q_odin_grave.png"
+ ]
+}

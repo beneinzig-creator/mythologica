@@ -3,7 +3,7 @@ let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const store={};
 const ctx=vm.createContext({innerWidth:1280,innerHeight:720,sendBeacon:()=>0,fetch:()=>Promise.resolve({}),window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=v},removeItem:k=>{delete store[k]}},document:{getElementById:()=>({}),querySelector:()=>null,createElement:()=>({style:{},dataset:{}}),head:{appendChild:()=>{}},body:{appendChild:()=>{}},addEventListener:()=>{}}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 for(const [ch,realm] of [['ody','odin'],['ody','wukong'],['odin','ody'],['odin','wukong'],['wukong','odin'],['wukong','ody']]){
  R(`a2Realm=()=>'${realm}'`);R(`setChar('${ch}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.p.life=9;G.fi=4;G.boss=1;G.phase='victory';persist()`);
  ok(ch+': act 1 victory saves the run',!!store['mythologica_run_v1']);

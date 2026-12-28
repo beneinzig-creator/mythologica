@@ -1,0 +1,14 @@
+{
+ "id": "w3_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single figure alone, whole from hair to feet, on an empty transparent background. Repaint the FIRST attached picture: keep exactly its size, its place, its step, which leg is in front and which is behind, and the swing of the skirt and arms. But that picture is a mirror image, so his clothes are the wrong way round: dress him exactly like the FIRST man from the left on the second attached sheet: the cloak, its folds, the collar, the shoulder it lies on, the parting of the hair, everything on the same side of the picture as there, in the same colours and light. Same face, head upright, both eyes on one level, looking straight at us. Unhurt, fully clothed, no weapon, no ground, no shadow. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "mi_odin.png",
+  "wk_odin.png"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "oe_wukong",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, light and brushwork, every other thing stays exactly where it is and as it is. Only this changes: the three objects on the table (the bowl with its pen, the mirror, the chain) are completely gone. Where they lay there is only the bare table top, with the same material and the same dried and fresh blood stains, drips and smears going on naturally. The table is empty from edge to edge except for the man's own hand. Nothing else changes, not his face, not his hands, not the room. No letters, no numbers, no signs that can be read, no frame, no border. Nothing polished, nothing glossy, nothing bright, no glow effects, no fantasy magic light. Everything believable, solid, heavy, old, with real depth from near to far.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_occ_wukong3.png"
+ ]
+}

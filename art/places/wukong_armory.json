@@ -1,0 +1,13 @@
+{
+ "id": "wukong_armory",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the light and the world this belongs to: match their dark rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE OLD ARMORY OF AOLAI, a Chinese city arsenal that has been plundered: a deep dark hall of thick red-brown timber pillars and bracketed beams, long weapon racks on both sides that stand mostly EMPTY, a few halberds, tasselled spears, rattan shields and an old lamellar coat still left on them. Near the viewer a long, low, massive counter of dark worn wood with iron corners whose bare flat top runs across the whole width of the picture. Behind it, in the middle, stands the old ARMOURER of the garrison: a stout weather-beaten grown man of about sixty-five, thin grey moustache and beard, a cloth wrapped round his head, bare strong forearms, a scorched leather apron over a dull blue padded coat, one hand flat on the counter, the other on his hip; he looks at us with tired suspicion, as at someone who has robbed him before. Right behind him a great round moon-shaped opening of brick frames the forge fire, glowing deep red, which gives the light. To the left in the middle distance a heavy black anvil on a log, to the right a big wooden box bellows. A torn banner without any sign hangs from a beam. The top of the counter is completely EMPTY, wide and level, seen a little from above, and fills the lower quarter of the picture from edge to edge. No swords in the foreground, no sparks flying, no writing. Exactly the hand and palette of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich accents. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signs that can be read, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_cache.png",
+  "q_wukong_grave.png"
+ ]
+}

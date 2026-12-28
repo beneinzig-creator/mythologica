@@ -1,0 +1,9 @@
+{
+ "id": "c_wdvfury",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Rough oil sketch for a painting, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge, forms suggested and not described. Muddy earth colours with one deep muted accent. Lopsided, unposed, seen as if by chance. Matte, dusty, old. No glow, no aura, no rim light, no light rays, no sparkles, no ornament, no ink lines, no fine detail, no smooth blending, no fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no frame, no signature.\n\nA big round old clay wine jar, its paper seal torn open, tilted by two hairy grown monkey's hands, dark red wine slopping over the lip, a dull red ember colour deep in its mouth. Below, very small, a dark crowd of banners and spears. Close. A gift of the bodhisattva: behind it a torn opening in heavy evening clouds over far needle mountains lets in one patch of dull old-gold light, laid on thickly with the knife like tarnished gold leaf; that gold is the only bright colour.",
+ "size": "1536x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "n": 1
+}

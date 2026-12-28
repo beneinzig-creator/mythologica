@@ -1,0 +1,9 @@
+{
+ "id": "c_arveno",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Rough oil sketch for a painting, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge, forms suggested and not described. Muddy earth colours with one deep muted accent. Lopsided, unposed, seen as if by chance. Matte, dusty, old. No glow, no aura, no rim light, no light rays, no sparkles, no ornament, no ink lines, no fine detail, no smooth blending, no fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no frame, no signature.\n\nA huge curved yellowed fang, long as a forearm, cracked and stained dark green towards the point, set into a grip of blackened bronze scales, held up in an old man's scarred fist against the dark; a dull oily green wetness in its groove. Behind it, only guessed at in the dark, thick scaled coils. Accent: dark bottle green and a little tarnished gold.",
+ "size": "1536x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "n": 1
+}
