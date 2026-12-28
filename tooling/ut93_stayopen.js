@@ -7,8 +7,9 @@ const ctx=vm.createContext({innerWidth:1280,innerHeight:720,sendBeacon:()=>0,fet
  document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],createElement:el,head:{appendChild:()=>{}},body:{appendChild:()=>{}},addEventListener:()=>{},documentElement:{classList:{add(){},remove(){},contains:()=>false,toggle(){}},style:{setProperty(){}},dataset:{}}}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
 
+R(`if(typeof FTF!='undefined')FTF='p'`);/* the player always goes first here: fights are ended at once, before an opening enemy turn could play */
 // the fights left over stay on the map after the fourth victory (patch_stayopen)
-const start=(h,act)=>R(`setChar('${h}');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);${act>1?'startAct2();':''}${act>2?'startAct3();':''}`);
+const start=(h,act)=>R(`setChar('${h}');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);${act>1?'startAct2();':''}${act>2?'startAct3();':''}G.web.nodes.forEach(n=>{delete n.ch});/* no small chests: one can open after a win, before the map */`);
 const next=el=>R(`G.web.nodes.findIndex(n=>n.t=='fight'&&!n.cleared&&${el?'n.el':'!n.el'})`);
 const go=i=>R(`{const n=G.web.nodes[${i}];if(!n.adj.includes(G.pos)){G.pos=n.adj[0]}G.phase='map';goNode(${i})}`);
 const win=()=>R(`startReward();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0)`);
