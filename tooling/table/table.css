@@ -1,0 +1,55 @@
+html.tfon #app>*:not(.ov),html.tfon #app>*:not(.ov) *,html.tfon #app>.ov:has([data-b="ok"]),html.tfon #app>.ov:has([data-b="ok"]) *,html.tfon #app>.ov:has([data-b="qx"]),html.tfon #app>.ov:has([data-b="qx"]) *,html.tfon #ffp,html.tfon #ffp *{visibility:hidden!important;pointer-events:none!important}
+html.tfon #fxp,html.tfon #fxl,html.tfon #juh,html.tfon #juv,html.tfon #juf{display:none!important}
+#tt{position:fixed;inset:0;z-index:5;background:#050302;overflow:hidden;user-select:none;-webkit-user-select:none}
+#tt .bgx{position:absolute;inset:-40px;background:center/cover;filter:blur(18px) brightness(.4)}
+#tt .fit{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;overflow:hidden}
+#tt.bars .fit{-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000)}
+#tt.barsv .fit{-webkit-mask:linear-gradient(#0000,#000 3%,#000 98%,#000);mask:linear-gradient(#0000,#000 3%,#000 98%,#000)}
+#tt .cam{position:absolute;inset:0;transform-origin:0 0}
+#tt .bg{position:absolute;inset:0;background:center/100% 100%;pointer-events:none}
+#tt .fc{opacity:0;visibility:hidden;-webkit-mask:linear-gradient(#000 26.5%,#0000 31%);mask:linear-gradient(#000 26.5%,#0000 31%)}
+#tt .felt{position:absolute;inset:0}
+#tt .stage{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 450px;pointer-events:none}
+#tt .plane{position:absolute;left:800px;top:232px;width:0;height:0;transform-origin:0 0;transform:rotateX(32deg);transform-style:preserve-3d}
+#tt .pc{position:absolute;left:0;top:0;width:270.4px;height:379.6px;margin:-189.8px 0 0 -135.2px;transform-style:preserve-3d;pointer-events:none}
+#tt .pc.hot{pointer-events:auto;cursor:var(--cup,pointer)}
+#tt .fr,#tt .bak{position:absolute;inset:0;backface-visibility:hidden;border-radius:21px}
+#tt .bak{overflow:hidden;transform:rotateY(180deg);background:#120c06 center/cover;box-shadow:inset 0 0 0 3px #0008}
+#tt .pc .cd{zoom:2.6;margin:0!important;top:0!important;left:0;opacity:1!important;transform:none!important;rotate:none!important;scale:1!important;translate:0 0!important;transition:none!important;box-shadow:none!important;filter:none!important;outline:none!important;animation:none!important}
+#tt .fr::after{content:'';position:absolute;inset:0;border-radius:21px;pointer-events:none;background:linear-gradient(165deg,#ffb86a1c,#0000 40%,#0a040055);box-shadow:inset 0 0 0 2px #0009,inset 0 3px 5px #ffdca033}
+#tt .em{position:absolute;inset:0;border-radius:21px;background:radial-gradient(ellipse at 50% 80%,#ffd27a,#ff7a1e 40%,#7a1a06 75%,#1a0502);mix-blend-mode:screen;opacity:0;pointer-events:none}
+#tt .bd{position:absolute;width:50px;filter:drop-shadow(3px 7px 4px #000c) brightness(1.35);pointer-events:none}
+#tt .sh{position:absolute;left:0;top:0;width:270.4px;height:379.6px;margin:-189.8px 0 0 -135.2px;border-radius:30px;background:#000;box-shadow:0 0 22px 9px #000;pointer-events:none}
+#tt .ly1{position:absolute;transform-style:preserve-3d}#tt .ly1 i{position:absolute;left:-52px;top:-73px;width:104px;height:146px;border-radius:8px;background:#5b3a22 center/cover;box-shadow:inset 0 0 0 1px #0009}
+#tt .o{position:absolute;left:0;top:0;transform-origin:50% 50%;filter:drop-shadow(4px 8px 6px #000d) brightness(1.06);pointer-events:none}
+#tt .o img{position:absolute;left:0;top:0;width:100%;display:block}
+#tt .o.use{pointer-events:auto;cursor:var(--cup,pointer);filter:drop-shadow(4px 8px 6px #000d) drop-shadow(0 0 1.5px #ffcf86) drop-shadow(0 0 13px #ff9a3caa) brightness(1.3)}
+#tt .o.use:hover{filter:drop-shadow(4px 8px 6px #000d) drop-shadow(0 0 2px #ffe2ad) drop-shadow(0 0 18px #ffae50) brightness(1.5)}
+#tt .o.off{filter:drop-shadow(4px 8px 6px #000d) brightness(.72)}
+#tt .objs,#tt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tt .zn{position:absolute;pointer-events:auto}#tt .zn[data-z]{cursor:var(--cup,pointer)}#tt .zn.aim{border-radius:50%;box-shadow:0 0 0 2px #ffcf86aa,0 0 26px #ff9a3c99}
+#tt .wax{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:center;pointer-events:none;font:400 18px/1.14 "IM Fell English","Palatino Linotype",Georgia,serif;color:#efc793;text-shadow:0 -1px 0 #230403,0 1px 1px #ffcf9a33;transform:rotate(-1.2deg);text-wrap:balance}
+#tt .wax a{pointer-events:auto;cursor:var(--cup,pointer);color:#ffdfae;border-bottom:1.5px solid #ffcf8a99;padding:1px 2px;align-self:center}#tt .wax a:hover{color:#fff1d2;border-color:#ffe6bd}
+#tt .vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 86% at 50% 48%,#0000 58%,#0006 88%,#000a)}
+#tt .dk{position:absolute;inset:0;pointer-events:none;background:linear-gradient(8deg,#020106 0,#04020acc 26%,#0000 62%);opacity:0}
+#tt .cv{position:absolute;inset:0;background:#030201;pointer-events:none;opacity:0}
+#tt.holds .pc,#tt.holds .zn,#tt.holds .o{pointer-events:none!important}
+#tt.holds{cursor:var(--cup,pointer)}
+#tt .pc .cd{border-radius:8px}
+/* the stance badge: cut from the card frame's own ring, crossed swords in red ink or a shield in blue (its look comes from patch_stancebadge.py, by way of patch_table.py); here only its size and place. Cards without a painted frame get the same signs on a plain bone disc */
+#tt .fr .cd>.sb{position:absolute!important;top:auto!important;right:auto!important;left:50%!important;bottom:-17px!important;width:32px;height:32px;padding:0!important;margin:0 0 0 -16px;transform:none!important;display:block;z-index:4}
+#tt .fr .cd:not([class*=" af-"])>.sb{box-shadow:0 2px 4px #000c,inset 0 0 0 2px #6b5433,inset 0 0 6px #6b5433aa}
+/* a card without a painting yet keeps to the same size and tone */
+#tt .pc .cd:not(.af){box-sizing:border-box;width:104px!important;height:146px!important;background:#c9b48a;border:2px solid #2c1f12;color:#1c120a}
+
+/* what a card is doing is seen from across the room: attacking = burning rim, guarding = a bronze-blue rim, blocking = pale rim; a tired one lies on its side, darker */
+/* the rims lie outside the card, under its counter; the card itself hides anything drawn beneath it, so beads and the burning glow lie above */
+#tt .pc .cd{z-index:1!important}#tt .em{z-index:2}#tt .bd{z-index:3}
+#tt .fr .cd.tap>.sb{transform:rotate(-90deg)!important}#tt .pc.up .fr .cd.tap>.sb{transform:none!important}
+#tt .pc.t-can .fr::after{box-shadow:0 0 0 3px #c98f3e99,0 0 16px 4px #ffb75a44}
+#tt .pc.s-def .fr::after{box-shadow:0 0 0 7px #4d8fd8,0 0 18px 9px #3f86cc77}
+#tt .pc.s-blk .fr::after{box-shadow:0 0 0 7px #bcd9ee,0 0 30px 12px #6fb0e0aa}
+#tt .pc.s-atk .fr::after{box-shadow:0 0 0 7px #f0683a,0 0 34px 14px #ff5a1ecc}
+#tt .pc.t-pick .fr::after{box-shadow:0 0 0 7px #ffd591,0 0 30px 12px #ffb14fbb}
+#tt .pc.t-mark .fr::after{box-shadow:0 0 0 7px #d2422a,0 0 34px 14px #ff5a2e99}
+#tt .pc.t-dim .cd{filter:grayscale(.6) brightness(.6)!important}
