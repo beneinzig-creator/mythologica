@@ -464,7 +464,7 @@ function finishDraft(){const dr=G.dr,nr=id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0});G.li
 const ODH=4;function startReward(){if(G.ch=='odin'&&G.p)G.p.life=Math.min(healCapX(G.p),G.p.life+ODH);{const cn=G.web.nodes[G.pos];cn.cleared=1;G.web.nodes.forEach(n=>{if(n.t=='fight'&&n.o==cn.o&&!n.cleared){n.cleared=1;n.neutral=1}})}G.fi++;try{mkWin()}catch(e){}if(G.mkDebt>0)G.mkDebt--;else G.act+=2+(G.elt?1:0);if(G.fi>=FLOORS&&!G.gift){G.gift=1;G.act+=2}G.hubMsg='';G.phase='map';G.lib=0;if(G.elt){G.elt=0;G.dr={mode:'reward',elite:1,rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';dealDraft()}render()}
 function hubNext(){if(G.act<=0){G.fi++;G.phase='map'}render()}
 function renderHub(){const p=G.p,n=G.act,u=G.used;document.getElementById('app').innerHTML=`<div class="dft"><div class="ovt" style="font-size:28px">Spoils of victory</div><div class="dsub">${n} action${n==1?'':'s'} remaining · ${CHN()} ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="hub">
-<button class="b" data-b="hheal"${u.h?' disabled':''}>Heal 6 life${u.h?' (used)':' (once)'}</button>
+<button class="b" data-b="hheal"${u.h||p.life>=p.max?' disabled':''}>Heal 6 life${u.h?' (used)':' (once)'}</button>
 <button class="b" data-b="hdraft">Draft a card</button>
 <button class="b" data-b="hrem">Remove a card</button>
 <button class="b" data-b="hdup"${u.d?' disabled':''}>Duplicate a card${u.d?' (used)':' (once)'}</button>
@@ -615,7 +615,7 @@ function hqd(u){const p=G.p,c=p.hand.find(x=>x.u==u);if(!c||!G.hdisc)return;p.ha
 function bt0(b){if(typeof tutBt=='function'&&tutBt(b))return;const p=G.p;if(b=='bp')return bloodPrice();if(G.hq&&b=='hqy'&&!G.hdisc){if(p.deck.length){draw(p,1);G.hdisc=1}else G.hq--;return render()}if(G.hq&&b=='hqn'&&!G.hdisc){G.hq--;return render()}
 if(b.startsWith('go')&&b!='go'){return goNode(+b.slice(2))}
 if(G.phase=='loc'||G.phase=='remove'||G.phase=='draft'){const nd=G.web&&G.web.nodes[G.pos],u=nd&&(nd.used||(nd.used={}));
-if(b=='hheal'&&G.phase=='loc'){if(nd.t!='camp'||G.act<1||(u.h||0)>=2)return;p.life=Math.min(healCapX(p),p.life+6);u.h=(u.h||0)+1;G.act--;return render()}
+if(b=='hheal'&&G.phase=='loc'){if(nd.t!='camp'||G.act<1||(u.h||0)>=2||p.life>=p.max)return;p.life=Math.min(healCapX(p),p.life+6);u.h=(u.h||0)+1;G.act--;return render()}
 if(b=='hdraft'&&G.phase=='loc'){if(nd.t!='craft'||G.act<1)return;G.dr={mode:'reward',craft:1,rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';G.lib=0;dealDraft();return render()}
 if(b=='hrem'&&G.phase=='loc'){if(nd.t!='craft'||G.act<1)return;if(p.recs.length<=5){G.hubMsg='Your library is too small to remove from.';return render()}G.rmMode='rem';G.phase='remove';G.rm=-1;G.hubMsg='';return render()}
 if(b=='hdup'&&G.phase=='loc'){if(nd.t!='altar'||u.d||G.act<1)return;G.rmMode='dup';G.phase='remove';G.rm=-1;G.hubMsg='';return render()}
@@ -628,7 +628,7 @@ if(b.startsWith('hsel:')){const k=b.slice(5);G.hs=G.hs==k?'':k;return render()}i
 if(b=='new')return showChars();
 if(b=='next')return startReward();
 if(b.startsWith('node')){const l=+b.slice(4);if(G.phase!='map'||!mapOk(l))return;G.rt[G.fi]=G.map[G.fi][l];G.lanes[G.fi]=l;G.hubMsg='';return fight()}
-if(b=='hheal'){if(G.used.h)return;p.life=Math.min(healCapX(p),p.life+6);G.used.h=1;G.act--;return hubNext()}
+if(b=='hheal'){if(G.used.h||p.life>=p.max)return;p.life=Math.min(healCapX(p),p.life+6);G.used.h=1;G.act--;return hubNext()}
 if(b=='hdraft'){G.dr={mode:'reward',rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';G.lib=0;dealDraft();return render()}
 if(b=='hrem'){if(p.recs.length<=5){G.hubMsg='Your library is too small to remove from.';return render()}G.rmMode='rem';G.phase='remove';G.rm=-1;return render()}
 if(b=='hdup'){if(G.used.d)return;G.rmMode='dup';G.phase='remove';G.rm=-1;return render()}
@@ -724,7 +724,7 @@ nd+=`<button class="wn${n.t=='start'&&G.fi>=FLOORS&&!G.spent?' oto':''}${n.el?' 
 const iw=typeof innerWidth=="undefined"?1400:innerWidth,ih=typeof innerHeight=="undefined"?900:innerHeight,s=(typeof PHON!="undefined"&&PHON)?Math.max(.3,Math.min((iw-236)/WEBW,(ih-12)/WEBH)):Math.max(.3,Math.min(1.25,(iw-24)/WEBW,(ih-300)/WEBH));
 document.getElementById('app').innerHTML=`<div class="dft mapscr"><div class="ovt" style="font-size:28px">${G.a3?'Act III · ':G.a2?'Act II · ':''}Chart your course</div><div class="dsub" style="font-size:20px;opacity:1">⚡ ${G.act} action${G.act==1?'':'s'} · 🏆 ${vicN()} victory points · ❤ ${p.life}/${p.max} · ${p.recs.length} cards</div>${G.fi>=FLOORS&&!G.spent?GIFTB:''}<div class="tmap" style="width:${WEBW}px;height:${WEBH}px;zoom:${s.toFixed(3)}"><svg width="${WEBW}" height="${WEBH}"><g transform="translate(${WEBW-52},${WEBH-50})"><circle r="26" fill="none" stroke="#6b4a1f" stroke-width="1.5"/><path d="M0-32L6-6 32 0 6 6 0 32-6 6-32 0-6-6Z" fill="#8b5a24" opacity=".75"/><path d="M0-32L6-6 0 0Z M32 0L6 6 0 0Z M0 32L-6 6 0 0Z M-32 0L-6-6 0 0Z" fill="#3b2a14"/><text y="-37" text-anchor="middle" font-size="12" fill="#3b2a14" font-family="var(--fb)">N</text></g>${ln}</svg>${nd}</div></div>`}
 function renderLoc(){const p=G.p,n=G.act,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={}),t=nd.t,no=n<1?' disabled':'';let h='',ttl='';
-if(t=='camp'){ttl='🔥 Campfire';h=`<button class="b" data-b="hheal"${no||(u.h||0)>=2?' disabled':''}>Rest: heal 6 life (1 action) · used ${u.h||0}/2</button>`}
+if(t=='camp'){ttl='🔥 Campfire';h=`<button class="b" data-b="hheal"${no||(u.h||0)>=2||p.life>=p.max?' disabled':''}>Rest: heal 6 life (1 action) · used ${u.h||0}/2</button>`}
 else if(t=='altar'){ttl='🏛️ Altar';h=`<button class="b" data-b="hdup"${no||u.d?' disabled':''}>Duplicate a card (1 action; costs 2 actions to duplicate a rare)${u.d?' · used':''}</button><button class="b" data-b="hupg"${no||u.u?' disabled':''}>Upgrade a card (1 action)${u.u?' · used':''}</button><div class="dsub">Legendary cards cannot be duplicated or upgraded here. Legendary army members can still be upgraded after surviving a fight.</div>`}
 else{ttl='🔨 Crafting table';h=`<button class="b" data-b="hdraft"${no}>Draft a card (1 action)</button><button class="b" data-b="hrem"${no}>Remove a card (1 action)</button>`}
 document.getElementById('app').innerHTML=`<div class="dft locscr loc-${t}"><div class="ovt locttl" style="font-size:28px">${ttl}</div><div class="dsub">⚡ ${n} action${n==1?'':'s'} · 🏆 ${vicN()} · ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="hub">${h}<button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">Leave (this place can't be used again)</button></div><div class="dsub">${G.hubMsg||(n<1?'You have no actions. Defeat enemies to earn more.':'')}</div></div>`}
@@ -6886,7 +6886,7 @@ html{--ffs:96px}
 }
 
 /* ===== patch_overheal ===== */
-function healCapX(s){return (typeof G!='undefined'&&G&&s===G.p)?Infinity:s.max}
+function healCapX(s){return s.max}
 /* ===== patch_fightspace: battlefield higher, bigger cards, hover box off the battlefield ===== */
 try{const st=document.createElement('style');st.id='pfs';st.textContent='\n#kdock,#kdock *,#tip,.fld .cd .fxp{pointer-events:none!important}\n@media (min-width:561px){\n html:not(.ph) .board{margin-top:calc(-100px * var(--zr,1));grid-template-rows:auto 1fr auto}\n html:not(.ph) body .eHand .cb{zoom:calc(1.2 * 1.12)}\n html:not(.ph) body .kc>.cd{zoom:calc(var(--czf,1) / 1.1 * 1.2)}\n}\n@media (hover:hover) and (min-width:561px){\n html:not(.ph) body .fld.fe .cd:hover{transform-origin:50% 100%}\n}\n#kdock.kdw{width:min(640px,calc(100vw - 40px))!important;column-count:2;column-gap:20px}#kdock.kdw p{break-inside:avoid}\nhtml.ph #kdock.kdw{box-sizing:border-box;width:calc(100vw - 150px)!important;column-count:3;column-gap:12px;font-size:10.5px!important;line-height:1.2!important;padding:4px 8px!important;border-width:5px!important}\nhtml.ph #kdock.kdw p{margin:0 0 2px!important}\nhtml.fcmb:not(.ph) body .fld .cd:hover{scale:1!important;translate:none!important}\nhtml.ph .board{margin-top:-24px;margin-bottom:10px;grid-template-rows:auto 1fr auto}\nhtml.ph .board .fld.fe,html.ph .board .fld.fp{padding-top:8px}\nhtml.ph .fld .lys .cd,html.ph .fld .itc>.cd{zoom:1.1}\nhtml.ph .hand .cd{zoom:1.05}\nhtml.ph .eHand .cb{zoom:1.12}\nhtml.ph .fld.fp .lys .cd>.sb,html.ph .fld.fp .lys .cd.tap>.sb{top:auto!important;bottom:3px!important;left:50%!important;transform:translateX(-50%)!important}\n';document.body.appendChild(st)}catch(e){}
 {const r0=render;render=function(){const o=r0.apply(this,arguments);try{document.documentElement.classList.toggle('fcmb',!!(G&&['blockP','dmgP'].includes(G.phase)))}catch(e){}return o}}
@@ -9145,7 +9145,7 @@ function ftGo(){const foe=G.fst=='e',wheel=typeof ftSpin=='function'&&!G.tut;
  G.phase='enemy';G.p.mana=0;G.atkd=0;G.tg={};if(foe)G.msg=G.e.nm+': first turn. You start with an extra card.';render();ftRun(G,G.e,foe,wheel)}
 async function ftRun(g,e,foe,wheel){const ok=()=>g===G&&G.e===e&&G.phase=='enemy'&&!G.turn;await null;
  while(ok()&&FXH.on)await wait(100);if(!ok())return;
- if(wheel){try{await Promise.race([ftSpin(G.fto,G.fst),wait(12000)])}catch(x){}}else await wait(1500);
+ if(wheel){try{await Promise.race([ftSpin(G.fto,G.fst),wait(20000)])}catch(x){}}else await wait(1500);
  if(ok())foe?enemyTurn():startP()}
 
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */
@@ -11550,7 +11550,7 @@ function chAdd(W,want){try{if(!W||!W.nodes||!EVK||W.nodes.some(n=>n.t=='chest'))
  }catch(e){}return W}
 {const _g=genWeb;genWeb=function(){return chAdd(_g.apply(this,arguments))}}
 function chRoll(){let x=Math.random()*100;for(const k in CHSTW){x-=CHSTW[k];if(x<0)return k}return 'act'}
-function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
+function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length||k=='heal'&&p.life>=p.max)k='act';const S={k:'chest',w:k,back};
  if(k=='act'){G.act++;S.ttl='1 action'}
  if(k=='heal'){const b=p.life;p.life=Math.min(healCapX(p),b+5);S.ttl='You heal '+(p.life-b)+' life'}
  if(k=='up'){const r=mkAny(U),o=sh(upgOpts(r))[0];S.how=koLabel(o,mk(r.id,r));KO[o][1](r);r.k++;S.r={...r};S.ttl=D[r.id][0]+' is upgraded'}
@@ -11962,7 +11962,7 @@ window.PlaceView=function(root){
  const bump=q=>{if(q=='n3')cue('deck.in');const e=$('.'+q);if(e){e.classList.remove('bp');void e.offsetWidth;e.classList.add('bp')}};
  const btns=L=>{pbt.innerHTML='';for(const [t,fn,main,sub] of L){const b=document.createElement('button');b.className=main?'pbg':'plk';b.innerHTML=t+(sub?`<i>${sub}</i>`:'');b.onclick=e=>{e.stopPropagation();if(!busy&&!dead){try{fn()}catch(x){fail(x)}}};pbt.appendChild(b)}};
  const act=b=>{bt(b)};
- const spotState=s=>{if(s.evn)return evnState(s);if(s.ora)return {off:0,sub:s.ora};if(s.den)return denState(s);if(s.fin)return finState(s);if(s.rit)return ritState(s);if(s.cap)return capState();const u=used(),n=G.act;if(s.id=='rest')return {off:n<1||(u.h||0)>=2,sub:(u.h||0)>=2?'The wood is used up':'Heal 6 life · 1 action'};if(s.id=='bless')return {off:n<1||u.u,sub:u.u?'Already used':'1 action'};if(s.d)return wareState(s);if(s.id=='mirror')return {off:n<1||u.d,sub:u.d?'Already used':'1 action, rare cards 2'};return {off:n<1,sub:'1 action'}};
+ const spotState=s=>{if(s.evn)return evnState(s);if(s.ora)return {off:0,sub:s.ora};if(s.den)return denState(s);if(s.fin)return finState(s);if(s.rit)return ritState(s);if(s.cap)return capState();const u=used(),n=G.act;if(s.id=='rest'){const full=G.p.life>=G.p.max;return {off:n<1||(u.h||0)>=2||full,sub:(u.h||0)>=2?'The wood is used up':full?'You are at full life':'Heal 6 life · 1 action'}};if(s.id=='bless')return {off:n<1||u.u,sub:u.u?'Already used':'1 action'};if(s.d)return wareState(s);if(s.id=='mirror')return {off:n<1||u.d,sub:u.d?'Already used':'1 action, rare cards 2'};return {off:n<1,sub:'1 action'}};
  function mkSpots(){spt.innerHTML='';spots=C.spots.map(s=>{const b=document.createElement('button');b.className=s.evn?'psp wr evn':s.d||s.den||s.rit?'psp wr':'psp';if(s.d||s.den||s.rit||s.evn)b.style.width=Math.round(C.gap*V.proj(V.world(1536,C.FY))[2]*.90)+'px';b.innerHTML=`<b>${s.t}</b><i></i>`;b.onclick=e=>{e.stopPropagation();use(s.id)};b.onmouseenter=()=>{hs=q};b.onmouseleave=()=>{if(hs==q)hs=null};b.onfocus=()=>{if(b.matches(':focus-visible'))hs=q};b.onblur=()=>{if(hs==q)hs=null};spt.appendChild(b);
    const q={...s,el:b,P:V.world(s.X,s.Y),H:s.hit.map(h=>({P:V.world(h[0],h[1]),rx:h[2],ry:h[3]})),LP:V.world(s.lamp[0],s.lamp[1]),v:0};return q})}
  const paintSpots=()=>spots.forEach(s=>{const q=spotState(s);s.off=q.off;s.el.disabled=!!q.off;if(s.d||s.den||s.rit||s.evn)s.el.querySelector('i').innerHTML=q.sub;else s.el.querySelector('i').textContent=q.sub;s.w=s.h=0});
@@ -12982,7 +12982,11 @@ const AL=(()=>{
   if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
+<<<<<<< HEAD
   if(h=='ody'){const TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades'},Q=F.filter(o=>TB[o.n]);if(Q.length)L.push(...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
+=======
+  if(h=='ody'){const TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones'},Q=F.filter(o=>TB[o.n]);if(Q.length)L.push(...dir('art/game/roulette/',/^ody_/),...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
+>>>>>>> origin/main
   for(const n of snd){const p=n.split('/');if(p[0]=='sfx'||p[0]=='hero'&&p[1]==h||p[0]=='foe'&&fg.has(p[1])||p[0]=='music'&&(p[1].startsWith(MUS[r]+'-')||[...fg].some(f=>p[1].startsWith('foe-'+f+'-'))))L.push('audio/'+n+'.mp3')}
   return[...new Set(L)].filter(u=>!man||man[u])}
  // not needed until well into the act: the fight music, and everything only a guardian uses
@@ -13629,8 +13633,8 @@ function strike(P,S,t){const cb=P.cmb,by=cb.by,dir=by=='p'?-1:1,A=cb.atk.map(u=>
  return t+.08}
 /* ---------- the beginning and the end ---------- */
 function open(S){opened=false;const cv=$('.cv');for(const d of[DI.p,DI.e,JR.p,JR.e]){d.ev=[];d.v=0}lowSig='';gsap.set(cv,{opacity:0});Object.values(moods).forEach(m=>gsap.set(m,{opacity:0}));stone.im[0].style.opacity=1;stone.im[1].style.opacity=0;thick(deckP,S.d+S.order.ph.length);thick(deckE,S.ed+S.order.eh.length);
- if(!still()){Object.assign(cam,{k:1.9,x:-720,y:0});dark.v=.7;to(cam,.35,1.25,{k:1,x:0,y:0},'power3.inOut');to(dark,.5,1,{v:0});T.sl=1}
- life('e',S.el,.95,1);life('p',S.pl,1.15,1);boom(1.2,4);boom(1.42,5);let t=1.55;
+ const e1=G.fst=='e'&&!G.turn;stone.im[0].style.opacity=e1?0:1;stone.im[1].style.opacity=e1?1:0;const rl=T.rl?.85:0;if(T.rl)T.rl=0;else if(!still()){Object.assign(cam,{k:1.9,x:-720,y:0});dark.v=.7;to(cam,.35,1.25,{k:1,x:0,y:0},'power3.inOut');to(dark,.5,1,{v:0});T.sl=1}
+ life('e',S.el,.95-rl,1);life('p',S.pl,1.15-rl,1);boom(1.2-rl,4);boom(1.42-rl,5);let t=1.55-rl;
  for(const zn of['eh','ph'])S.order[zn].forEach((u,i)=>{const it=S.z.get(u),m=zn=='ph',d=m?DP:DE,k=mkCard(u,it.side);Object.assign(k,{x:d.x,s:d.s,z:20,w:d.w,o:0});dress(k,it);const r=rest(u,S),a=t+i*.1+(m?.12:0);setHome(k,r);to(k,a,.02,{o:1});if(m)to(k,a+.02,.48,r);else mv(k,a+.02,.44,r,60);call(a,()=>snd('slide'))});
  t+=.12+S.order.ph.length*.1+.3;for(const u of[...S.order.pb,...S.order.eb]){const it=S.z.get(u),k=mkCard(u,it.side),r=rest(u,S);Object.assign(k,{x:r.x,s:r.s,z:150,ry:0,w:r.w,o:0});dress(k,it);setHome(k,r);to(k,t,.05,{o:1});to(k,t,.3,{...r},'power3.in');if(!it.fl)boom(t+.28,3)}
  mana('p',S.mn,t);mana('e',S.emn,t);call(t+.05,()=>{opened=true;thick(deckP,S.d);thick(deckE,S.ed)});return t+.1}
@@ -13641,7 +13645,7 @@ function finish(P,S){let t=.1;const mood=(n,at,h,d)=>call(at,()=>{for(const m in
 /* ---------- the runner: steps play one after another, faster if several are waiting ---------- */
 const waitT=(s,my)=>new Promise(r=>{if(s<=0||still())return r();const end=clock+s,lim=performance.now()+s*1000/ts+1500,f=()=>{if(my!==tok||clock>=end||performance.now()>lim){gsap.ticker.remove(f);r()}};gsap.ticker.add(f)});
 async function go(){if(run)return;run=1;const my=tok;try{while(Q.length&&my===tok){const S=Q.shift();ts=Q.length>2?2.2:Q.length?1.35:1;
-  if(!last){while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;clock+=.01}
+  if(!last){while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;if(G.fst&&!G.turn&&typeof RLT!='undefined'){T.rl=1;wake(12);await RLT.play(G.fto,G.fst,G.e.nm,()=>my===tok&&T.on);if(my!==tok)return}clock+=.01}
   TL=gsap.timeline();TL.timeScale(ts);let t=0;const P=last;
   if(!P)t=open(S);else if(S.end){if(P.cmb)t=strike(P,S,0);const t1=t;const o=TL;TL=gsap.timeline({delay:t1/ts});TL.timeScale(ts);wake(t1+4);t=t1+finish(P,S)}else t=step(P,S);
   last=S;TL=null;
@@ -13767,6 +13771,128 @@ try{const st=document.createElement('style');st.id='ftwc';st.textContent=`
 @media(max-height:560px){#ftw{flex-direction:row;gap:5vw;--z:min(74vh,46vw)}#ftw.fwnd{--z:min(88vh,46vw)}#ftw .fwtx2{text-align:left;width:34vw;min-height:0}}
 `;document.head.appendChild(st)}catch(e){}
 }
+
+/* ===== patch_roulette ===== */
+/* The marble: really rolled, not played back. Radii are parts of the wheel's radius, angles in radians, time in seconds.
+   All pockets are the same to the marble. So the roll is made first, and the colours are then laid round the wheel so that it lies in one of the winner's. */
+const RSIM=(()=>{const N=20,ST=1/480,RT=.755,RD=.597,RO=.478,RI=.315,RP=.405,PW=Math.PI*2/N,TAU=Math.PI*2,mod=(a,b)=>((a%b)+b)%b;
+const rotor=t=>-(1.55*t-.10*t*t);// it turns against the marble and slows a little
+const rotorV=t=>-(1.55-.20*t);
+function roll(rnd){let r=RT,a=rnd()*TAU,w=11.5+rnd()*1.6,vr=0,z=0,vz=0,t=0,still=0,hits=[],P=[],n=0,inP=false;
+ for(;t<6;t+=ST,n++){if(n%4==0)P.push([r,a,z]);
+  const air=z>.002;
+  if(!inP){// on the running track the turning holds it out; when it slows it comes down the slope
+   w-=(.30+.052*w*w)*ST*(air?.2:1);let ac=w*w*r-24;if(r>=RT&&ac>0){r=RT;vr=0}else{vr+=ac*ST;vr-=vr*1.5*ST}
+   const r0=r;r=Math.min(RT,r+vr*ST);w-=w*(r-r0)/r*1.1;
+   if(r0>RD&&r<=RD&&!air){const d=mod(a+Math.PI/8,Math.PI/4)-Math.PI/8;if(Math.abs(d)<.13){vr=.25+rnd()*.35;vz=.42+rnd()*.25;w*=.55+rnd()*.25;hits.push([t,1])}}
+   if(r<RO-.012){inP=true}}
+  else{let v=w-rotorV(t),q=mod(a-rotor(t),PW);
+   const nq=q+v*ST;if((nq>=PW||nq<0)&&z<.045){const s=Math.abs(v);if(s>1.7){vz=.26+s*.045+rnd()*.25;v*=.68+rnd()*.16}else{v*=-(.34+rnd()*.12);vz=Math.max(vz,Math.min(.32,s*.1));a-=0}hits.push([t,Math.min(1,.25+s*.2)]);if(s<=1.7){// thrown back into the pocket it is in
+      const e=.02;a=rotor(t)+Math.floor((a-rotor(t))/PW)*PW+(nq>=PW?PW-e:e)}vr+=(rnd()-.5)*.5}
+   if(z<=.002)v-=v*2.6*ST;
+   // near the partitions the side of the ball already touches
+   const m=.034/r,qq=mod(a-rotor(t),PW);if(z<.03&&Math.abs(v)<3){if(qq<m)v+=60*(m-qq)*ST*20;else if(qq>PW-m)v-=60*(qq-PW+m)*ST*20}
+   w=v+rotorV(t);vr+=((RP-r)*70-vr*7)*ST;r+=vr*ST;if(r>RO-.03){r=RO-.03;vr=-Math.abs(vr)*.4}if(r<RI+.03){r=RI+.03;vr=Math.abs(vr)*.4}
+   if(z<=.002&&Math.abs(v)<.12&&Math.abs(vr)<.03){if(++still>40)break}else still=0}
+  if(z>0||vz>0){vz-=7.5*ST;z+=vz*ST;if(z<=0){z=0;vz=vz<-.18?-vz*.38:0}}
+  a+=w*ST}
+ return{P,hits,t,pocket:Math.floor(mod(a-rotor(t),TAU)/PW),q:mod(a-rotor(t),PW)/PW,r,ok:t<5.9}}
+// a roll of a good length
+function good(rnd,lo,hi){let b=null;for(let i=0;i<60;i++){const s=roll(rnd);if(!s.ok)continue;if(s.t>=lo&&s.t<=hi&&s.hits.length>3)return s;const e=Math.abs(s.t-(lo+hi)/2);if(!b||e<b.e){b=s;b.e=e}}return b}
+// n pockets in all, k of them the foe's, spread as evenly as they go
+const lay=k=>Array.from({length:N},(_,i)=>Math.floor((i+1)*k/N)>Math.floor(i*k/N));
+return{N,PW,TAU,roll,good,lay,rotor,rotorV,mod,HZ:120,RT,RO,RI,RP}})();
+/* Who goes first, on the fight table: the camera looks at the foe, tips over the table, a bronze roulette wheel is set down,
+   and a marble decides. It only shows the result it is given (patch_firstturn.py decides). See ROULETTE.md. */
+const RLT=(()=>{const DIR='art/game/roulette/',D0=1000,Y0=232,TH=32*Math.PI/180,MID=307,sin=Math.sin,cos=Math.cos,PI=Math.PI;
+const SZ=1000,RAD=254,SC=RAD*2/SZ,ROT=.545;// the wheel is drawn SZ wide and lies on the table with radius RAD; ROT: the turning part
+const SPEED=1.12,X={busy:false};let im=null,el=null,skip=0;
+const still=()=>typeof RMO=='function'&&RMO()||document.documentElement.classList.contains('rmo');
+const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
+const load=()=>im||(im=Promise.all(['bowl','hub','ball','you','foe','bar'].map(async n=>{const i=new Image();i.src=DIR+'ody_'+n+'.webp';await i.decode();return[n,i]})).then(Object.fromEntries).catch(e=>{im=null;throw e}));
+X.load=load;
+/* ---- the camera: u=0 is the painting as it is, u=1 looks straight down on the table ---- */
+const mul=(a,b)=>[0,1,2].map(r=>[0,1,2].map(c=>a[r][0]*b[0][c]+a[r][1]*b[1][c]+a[r][2]*b[2][c]));
+const css=m=>{const k=m[2][2];const q=m.map(r=>r.map(v=>v/k));return`matrix3d(${q[0][0]},${q[1][0]},0,${q[2][0]},${q[0][1]},${q[1][1]},0,${q[2][1]},0,0,1,0,${q[0][2]},${q[1][2]},0,${q[2][2]})`};
+const view=u=>({th:TH*(1-u),y:(Y0-450+MID*cos(TH))*(1-u),z:MID*sin(TH)*(1-u)+(1000-1000/1.5)*u});
+// where a point (X, along, up) of the table goes: a homogeneous column for X, for `along` and for 1, given as a line p0 + s*(dy,dz)
+const proj=(sy,sz,y0,z0)=>[[D0,-800*sz,800*(D0-z0)],[0,D0*sy-450*sz,D0*y0+450*(D0-z0)],[0,-sz,D0-z0]];
+const UN=[[D0*cos(TH)+(Y0-450)*sin(TH),0,-800*(D0*cos(TH)+(Y0-450)*sin(TH))],[0,D0,-Y0*D0],[0,sin(TH),D0*cos(TH)-450*sin(TH)]];// picture -> table
+function look(u,zoom){const v=view(u),s=sin(v.th),c=cos(v.th),y0=v.y-MID*c,z0=v.z-MID*s;
+ const top=css(mul(proj(c,s,y0,z0),UN));
+ // the foe and his room stand at the far edge and tip away with it
+ const b=TH-v.th,h=proj(cos(b),-sin(b),y0,z0),foe=css(mul(h,[[1,0,-800],[0,1,-Y0],[0,0,1]]));
+ for(const e of el.flat)e.style.transform=u?top:'';el.foe.style.transform=u?foe:'';
+ const pl=`translate3d(0,${y0+450-Y0}px,${z0}px) rotateX(${v.th*180/PI}deg)`;el.plane.style.transform=u?pl:'';el.rp.style.transform=pl;
+ el.cam.style.scale=zoom==1?'':zoom;el.cam.style.translate=zoom==1?'':`${-800*(zoom-1)}px ${-60*(zoom-1)}px`;
+ // the wheel's own layer follows the table's frame and camera
+ el.ov.style.transform=el.fit.style.transform;for(const p of['transform','scale','translate'])el.oc.style[p]=el.cam.style[p]}
+/* ---- the wheel ---- */
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;return c};
+// the turning part: as many of the foe's pockets as the odds say, painted with the den wheel's own colours
+function rotor(I,red){const S=Math.round(SZ*ROT*1.5),c=cv(S),g=c.getContext('2d'),R=S/2,q=R/ROT,ro=RSIM.RO*q,ri=RSIM.RI*q,N=RSIM.N;g.translate(R,R);
+ g.save();g.beginPath();g.arc(0,0,R,0,7);g.clip();g.drawImage(I.hub,-R,-R,S,S);g.restore();
+ for(let i=0;i<N;i++){g.save();g.rotate(i*RSIM.PW);g.beginPath();g.arc(0,0,ro,0,RSIM.PW);g.arc(0,0,ri,RSIM.PW,0,true);g.closePath();g.clip();g.rotate(RSIM.PW/2+PI/2);const p=red[i]?I.foe:I.you,w=ro*RSIM.PW*1.1,h=(ro-ri)*1.12;if(i%2)g.scale(-1,1);if(i%3==1){g.translate(0,-(ro+ri));g.scale(1,-1)}
+  g.filter=red[i]?'brightness(1.35) saturate(1.15)':'brightness(1.6) saturate(1.35)';g.drawImage(p,i*3%20,i*7%50,110,125,-w/2,-ro*1.02,w,h);g.restore();
+  // it is a hollow: dark along the partitions and at the ends
+  g.save();g.rotate(i*RSIM.PW);g.beginPath();g.arc(0,0,ro,0,RSIM.PW);g.arc(0,0,ri,RSIM.PW,0,true);g.closePath();g.clip();g.lineWidth=q*.026;g.strokeStyle='#0009';g.filter=`blur(${q*.008}px)`;g.stroke();g.filter=`blur(${q*.012}px)`;g.lineWidth=q*.05;g.strokeStyle='#0008';g.beginPath();g.arc(0,0,ro,0,RSIM.PW);g.stroke();g.restore()}
+ for(let i=0;i<N;i++){g.save();g.rotate(i*RSIM.PW+PI/2);const w=q*.0165;g.shadowColor='#000c';g.shadowBlur=q*.012;g.filter='brightness(1.35)';g.drawImage(I.bar,-w/2,-ro-q*.004,w,ro-ri+q*.008);g.restore()}
+ const ring=(r,w)=>{const a=g.createRadialGradient(0,0,r-w/2,0,0,r+w/2);a.addColorStop(0,'#2a1707');a.addColorStop(.35,'#8a5c2a');a.addColorStop(.55,'#c08a48');a.addColorStop(1,'#241306');g.strokeStyle=a;g.lineWidth=w;g.beginPath();g.arc(0,0,r,0,7);g.stroke()};ring(ro+q*.004,q*.013);
+ // the owl turret stands on the middle
+ g.save();g.shadowColor='#000';g.shadowBlur=q*.05;g.fillStyle='#120a04';g.beginPath();g.arc(0,0,ri,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(0,0,ri,0,7);g.clip();g.filter='brightness(1.12)';g.drawImage(I.hub,-ri*1.008,-ri*1.008,ri*2.016,ri*2.016);g.restore();return c}
+function build(I,odds,foe,red){const tt=document.getElementById('tt'),q=s=>tt.querySelector(s),cam=q('.cam');el={tt,cam,plane:q('.stage>.plane'),flat:['.b0','.felt','canvas.low','.objs','.wax'].map(q)};
+ const mk=(c,p,h)=>{const d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;p.appendChild(d);return d};
+ el.foe=document.createElement('div');el.foe.className='rfoe';el.foe.style.backgroundImage=q('.b0').style.backgroundImage;q('.b0').after(el.foe);
+ el.dk=mk('rdk',cam);el.fit=q('.fit');el.ov=document.createElement('div');el.ov.className='rfit';el.fit.after(el.ov);el.oc=mk('rcam',el.ov);el.st=mk('rstage',el.oc);el.rp=mk('rplane',el.st);el.w=mk('rw',el.rp);
+ const lay=(e,z,s=1)=>{e.style.transform=`translate(-50%,-50%) translateZ(${z}px) scale(${SC*s})`;e.z=z;e.s=s;el.w.appendChild(e);return e};
+ el.sh=mk('rsh',el.rp);for(let i=0;i<7;i++)lay(Object.assign(document.createElement('div'),{className:'red'}),i*4);
+ el.floor=lay(Object.assign(document.createElement('div'),{className:'rfl'}),9);
+ const rc=rotor(I,red);rc.className='rro';rc.style.width=rc.style.height=SZ*ROT+'px';el.ro=lay(rc,16);
+ el.li=lay(Object.assign(document.createElement('div'),{className:'rli'}),16.5);
+ el.bs=lay(Object.assign(document.createElement('div'),{className:'rbs'}),17);
+ el.gh=[];for(let i=5;i>=0;i--){const b=I.ball.cloneNode();b.className='rba';b.style.opacity=i?.2-.028*i:1;lay(b,20);el.gh.unshift(b)}
+ const b=I.bowl.cloneNode();b.className='rbo';el.bo=lay(b,28);
+ // the marble on the running track lies above the bowl's picture, in a pocket below its edge
+ const mods=(G.ftu||[]).filter(x=>x.t).slice(-3).map(x=>`<p><b class="${x.n<0?'dn':'up'}">${x.n<0?'\u2212':'+'}${Math.abs(x.n)}</b> ${String(x.t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p>`).join('');
+ el.txt=mk('rtx',el.oc,`<div class="ry"><b>You</b><i>${odds}%</i><s></s>${mods}</div><div class="rf"><b>${foe.split(',')[0]}</b><i>${100-odds}%</i><s></s></div>`);return el}
+function unbuild(){if(!el)return;for(const e of[...el.flat,el.plane])e.style.transform='';for(const e of el.flat)e.style.opacity='';for(const e of[el.foe,el.dk,el.ov])e.remove();el.cam.style.scale=el.cam.style.translate='';el.tt.classList.remove('rl');el=null}
+const io=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2,cl=x=>x<0?0:x>1?1:x;
+/* ---- one spin: resolves when the table lies as it did ---- */
+X.play=async(odds,win,foe,alive,rnd=Math.random)=>{if(X.busy)return;X.busy=true;skip=0;let off=()=>{};
+ try{const I=await load();if(!alive())return;const N=RSIM.N;let k=Math.round((100-odds)/100*N);if(odds<100&&!k)k=1;if(odds>0&&k==N)k=N-1;if(win=='e'&&!k)k=1;if(win=='p'&&k==N)k=N-1;
+  const many=/^The .*s$/.test(foe);const S=RSIM.good(rnd,3.5,4.1),lay=RSIM.lay(k),mine=lay.map((r,i)=>[r,i]).filter(x=>x[0]==(win=='e')).map(x=>x[1]),pick=mine[Math.floor(rnd()*mine.length)%mine.length],red=lay.map((_,i)=>lay[RSIM.mod(i-S.pocket+pick,N)]);
+  build(I,odds,foe,red);el.tt.classList.add('rl');X.last={odds,win,red,pocket:S.pocket,t:S.t};
+  const click=e=>{if(e.type=='keydown'&&!['Enter',' ','Escape'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();skip++};
+  for(const n of['click','keydown'])addEventListener(n,click,true);off=()=>{for(const n of['click','keydown'])removeEventListener(n,click,true)};
+  const R=S.t/SPEED,A={tilt:[.55,.95],down:[.95,.5],go:1.5};A.end=A.go+R;A.lift=A.end+1.55;A.back=[A.lift+.12,.75];A.done=A.lift+.87;const RM=still();
+  let t=RM?A.end:0,was=performance.now(),land=0,said=0,hi=0,shown=0;
+  const frame=()=>{const n=performance.now(),dt=Math.min(.05,(n-was)/1000);was=n;t+=dt;if(skip==1&&t<A.end){t=A.end;hi=S.hits.length;land=1}else if(skip>1&&t<A.lift)t=A.lift;if(RM&&t>A.lift)t=A.done;
+   const u=RM?1:io((t-A.tilt[0])/A.tilt[1])-io((t-A.back[0])/A.back[1]);look(u,RM?1:1+.34*(1-io(t/1.15)));
+   // set down on the cloth, and taken up again
+   const d=cl((t-A.down[0])/A.down[1]),up=cl((t-A.lift)/.42),h=RM?0:(1-d*d*d)*190+up*(2-up)*150,al=RM?0:Math.pow(1-d,2)*620+up*up*700,o=RM?1:cl(d*4)*(1-up);
+   el.w.style.transform=`translate3d(0,${MID+al}px,${h}px)`;for(const e of el.w.children)e.style.opacity=e.classList.contains('rba')?e.style.opacity:o;el.sh.style.opacity=o*(1-h/700);el.sh.style.transform=`translate(-50%,-50%) translate3d(${14+h*.08}px,${MID+al+18+h*.2}px,1px) scale(${SC*(1+h*.0006)})`;
+   el.dk.style.opacity=o;for(const e of el.flat)if(e.matches('.objs,.wax'))e.style.opacity=o?1-.8*o:'';el.txt.style.opacity=RM?1:cl((t-A.go+.15)/.3)*(1-cl((t-A.lift)/.2));
+   if(!land&&t>=A.down[0]+A.down[1]){land=1;snd('impact');snd('crack');if(!RM)gsap.fromTo(el.st,{y:5},{y:0,duration:.25,ease:'elastic.out(1,.4)'})}
+   const s=Math.max(0,(t-A.go)*SPEED),rs=Math.min(s,S.t)+(s>S.t?(s-S.t)*.45:0),rt=(t-A.go)*SPEED<0?(t-A.go)*SPEED:0,ra=RSIM.rotor(Math.min(s,S.t))+(s>S.t?RSIM.rotorV(S.t)*(1-Math.exp(-(s-S.t)*1.1))/1.1:0)-1.55*rt;
+   el.ro.style.transform=`translate(-50%,-50%) translateZ(${el.ro.z}px) rotate(${ra}rad) scale(${SC})`;
+   const live=t>=A.go-.12;el.gh.forEach((b,i)=>{const at=Math.max(0,s-i*.011);let r,a,z;if(at>=S.t){const e=S.P[S.P.length-1];r=e[0];a=e[1]-RSIM.rotor(S.t)+ra;z=0}else{const f=at*RSIM.HZ,j=Math.min(S.P.length-1,f|0),p=S.P[j],m=S.P[Math.min(S.P.length-1,j+1)],w=f-j;r=p[0]+(m[0]-p[0])*w;a=p[1]+(m[1]-p[1])*w;z=p[2]+(m[2]-p[2])*w}
+    const drop=cl((A.go-t)/.12),slope=cl((r-RSIM.RO)/(RSIM.RT-RSIM.RO)),lz=r>RSIM.RO-.03?29+slope*3:19;
+    b.style.transform=`translate(-50%,-50%) translate3d(${Math.cos(a)*r*RAD}px,${Math.sin(a)*r*RAD}px,${lz+z*90+drop*60}px) scale(${SC*(1+z*2.2)})`;b.style.opacity=!live||o<1?(i?0:live?o:0):i?(s<S.t?.24-.035*i:0):1;b.style.filter=i?'':`drop-shadow(${3+z*90}px ${5+z*150}px ${4+z*50}px #000d)`});
+   while(hi<S.hits.length&&s>=S.hits[hi][0]){snd('click',S.hits[hi][1]);hi++}
+   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first':many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start':'Starts')+' with an extra card':'You start with an extra card';snd('chime')}
+   X.t=t;return t<A.done};
+  X.marks=A;
+  await new Promise(ok=>{const f=()=>{let more=false;try{more=alive()&&frame()}catch(e){try{console.warn('roulette',e)}catch(_){}}if(!more){gsap.ticker.remove(f);ok()}};gsap.ticker.add(f);f()})}
+ catch(e){try{console.warn('roulette',e)}catch(_){}}finally{off();unbuild();X.busy=false}};
+return X})();
+/* the rule asks for the wheel through ftSpin. On the table this wheel has its turn before the cards are dealt, so here it only waits for that.
+   Fights on the old screen, and a table whose roulette pictures did not load, show the painted wheel of patch_firstwheel.py */
+{const _old=typeof ftSpin=='function'?ftSpin:null;
+window.ftSpin=async function(odds,win){const g=G,e=G.e,tab=()=>typeof TFT!='undefined'&&TFT.on&&!TFT.dead;
+ if(tab()){while(g===G&&G.e===e&&tab()&&(!TFT.state().opened||TFT.busy))await wait(80);if(g!==G||G.e!==e||RLT.shown===e)return}
+ if(_old)return _old(odds,win);if(win=='e')await wait(1500)}}
+
+try{const st=document.createElement('style');st.id='prl';st.textContent="/* the wheel has a layer of its own over the table's frame, which cuts everything off at 16:9 */\n#tt .rfit{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;pointer-events:none}\n#tt .rcam{position:absolute;inset:0;transform-origin:0 0}\n#tt.rl .b0{clip-path:inset(232px 0 0 0)}\n#tt.rl .cam>*{transform-origin:0 0}\n#tt .rfoe{position:absolute;inset:0;background:center/100% 100%;clip-path:inset(0 0 667px 0);transform-origin:0 0;pointer-events:none}\n#tt .rdk{position:absolute;inset:0;background:radial-gradient(ellipse 62% 78% at 50% 50%,#0000 45%,#040201c4 88%);opacity:0;pointer-events:none}\n#tt .rstage{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 450px;pointer-events:none}\n#tt .rplane{position:absolute;left:800px;top:232px;width:0;height:0;transform-origin:0 0;transform-style:preserve-3d}\n#tt .rw{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}\n#tt .rw>*{position:absolute;left:0;top:0;width:1000px;height:1000px;max-width:none;border-radius:50%;backface-visibility:hidden}\n#tt .rsh{position:absolute;left:0;top:0;width:1040px;height:1040px;border-radius:50%;background:radial-gradient(#000 60%,#000b 66%,#0000 71%)}\n#tt .red{background:#2a1809;box-shadow:inset 0 0 0 5px #5b3a1a;width:990px!important;height:990px!important;-webkit-mask:radial-gradient(closest-side,#0000 60%,#000 61%);mask:radial-gradient(closest-side,#0000 60%,#000 61%)}\n#tt .rfl{background:#0a0502;width:560px!important;height:560px!important}\n#tt .rli{width:545px!important;height:545px!important;background:linear-gradient(160deg,#ffd9971f,#0000 42%,#0000003d);}\n#tt .rbs{width:545px!important;height:545px!important;box-shadow:inset 0 16px 26px #000d,inset 0 0 14px 5px #000c}\n#tt .rba{width:66px!important;height:66px!important}\n#tt .rtx{position:absolute;inset:0;pointer-events:none;opacity:0;text-align:center;font-feature-settings:\"liga\" 0,\"clig\" 0,\"dlig\" 0}\n#tt .rtx>div{position:absolute;top:318px;width:380px;transition:opacity .35s}#tt .ry{left:14px}#tt .rf{right:14px}\n#tt .rtx>div::before{content:'';position:absolute;inset:-70px -60px;background:radial-gradient(closest-side,#050301e6,#050301a6 55%,#0000);z-index:-1}\n#tt .rtx b{display:block;font:700 34px/1.12 'Cinzel Decorative',Cinzel,serif;color:#f0ddb2;text-shadow:0 2px 6px #000}\n#tt .rtx i{display:inline-block;margin-top:14px;font:700 64px/1 'Cinzel Decorative',Cinzel,serif;font-style:normal;text-shadow:0 2px 3px #000,0 0 18px #000}\n#tt .ry i{color:#8fb0e6}#tt .rf i{color:#e0624a}\n#tt .rtx s{display:block;text-decoration:none;min-height:40px;margin-top:16px;font:italic 400 26px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}\n#tt .rtx .won s{font:700 34px/1.1 'Cinzel Decorative',Cinzel,serif;color:#ffe6a8}\n#tt .rtx .lost b,#tt .rtx .lost i{opacity:.45}\n#tt .rtx p{margin:8px 0 0;font:italic 400 23px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}\n#tt .rtx p b{display:inline;font:inherit;font-style:normal;opacity:1!important}#tt .rtx p .up{color:#ffd98a}#tt .rtx p .dn{color:#f0a897}\n";document.head.appendChild(st)}catch(e){}
 </script>
 
 </body></html>
