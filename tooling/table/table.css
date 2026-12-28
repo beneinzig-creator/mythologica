@@ -53,3 +53,5 @@ html.tfon #fxp,html.tfon #fxl,html.tfon #juh,html.tfon #juv,html.tfon #juf{displ
 #tt .pc.t-pick .fr::after{box-shadow:0 0 0 7px #ffd591,0 0 30px 12px #ffb14fbb}
 #tt .pc.t-mark .fr::after{box-shadow:0 0 0 7px #d2422a,0 0 34px 14px #ff5a2e99}
 #tt .pc.t-dim .cd{filter:grayscale(.6) brightness(.6)!important}
+/* a guardian falls: the victory page waits until he has gone down at the table */
+html.tfon #vico{visibility:hidden!important;pointer-events:none!important}

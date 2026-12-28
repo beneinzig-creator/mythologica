@@ -16,8 +16,8 @@ Stance badges: the ones from patch_stancebadge.py (cut from each card's own fram
 Hover scroll (`#kdock`): `T.dock()` lays it beside the card pointed at, never on it. Held cards (`held()`, hand and hovered items) must keep a depth of about 290 or more, or shadows on the table are painted across them. Anything drawn on a card needs a z-index above the card's (1); rims lie outside the card.
 
 ## More foes at the table
-`FOES` in `table.js` lists who gets the table: Polyphemus, Circe (an elite), the Sirens, the Cicones, the Shades of Hades; everyone else keeps the old screen.
-To add one: five paintings, 2560x1440, in `art/game/table/<id>/` (`bg` calm, `grin`, `roar`, `wince`, `dead`), a line in `FOES` (id, card back, big card, the words for attacking and blocking), a button in `fights.html`, and the names in `ut93_table.js`.
+`FOES` in `table.js` lists who gets the table: Polyphemus, Circe (an elite), the Sirens, the Cicones, the Shades of Hades, the Lotus-Eaters, the Suitors, the Cattle of the Sun and his guardians Hector, Scylla and Charybdis (all of Odysseus's realm); everyone else keeps the old screen.
+To add one: five paintings, 2560x1440, in `art/game/table/<id>/` (`bg` calm, `grin`, `roar`, `wince`, `dead`), a line in `TB` in `loading.js`, a line in `FOES` (id, card back, big card, the words for attacking and blocking), a button in `fights.html`, and the names in `ut93_table.js`.
 The far edge of the table must lie 400 px from the top of all five: only the part above it changes with the mood. Paint the calm one first, then edit that one for the other four. Give a finished table (e.g. `cicones/bg`) as the camera picture: the edge then lands at 400 px first time and no repair painting is needed.
 Then compare with the old fight screen: trump coins, counters, tokens, flyers.
 

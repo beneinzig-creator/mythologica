@@ -5,7 +5,8 @@
 // Run from the repo root:  swift art/make_counter_stacks.swift
 // Writes art/game/icons/counter/<name>_tilt.png (W x H px, transparent).
 import AppKit
-let names = ["winter", "nails", "venom", "guilt", "rage", "blood", "dawn", "tower", "ledger", "heralds", "river", "souls", "pups", "corpses"]
+let names = ["winter", "nails", "venom", "guilt", "rage", "blood", "dawn", "tower", "ledger", "heralds", "river", "souls", "pups", "corpses", "drowned", "guests"]
+// Since the number is gone, a coin may have a face of its own with its emblem big and in colour (<name>_face.png); it wins over the blank.
 let W = 192, FACE = 0.56, THICK = 0.085          // face height and edge thickness, as fractions of the width
 func load(_ p: String) -> CGImage {
     let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: p) as CFURL, nil)!
@@ -18,7 +19,8 @@ func save(_ img: CGImage, _ p: String) {
 let w = CGFloat(W), fh = (w * CGFloat(FACE)).rounded(), th = (w * CGFloat(THICK)).rounded()
 let H = Int(fh + th)
 for name in names {
-    let coin = load("art/icons/counter/\(name)_blank.png")
+    let face = "art/icons/counter/\(name)_face.png"
+    let coin = load(FileManager.default.fileExists(atPath: face) ? face : "art/icons/counter/\(name)_blank.png")
     let ctx = CGContext(data: nil, width: W, height: H, bitsPerComponent: 8, bytesPerRow: 0,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     ctx.interpolationQuality = .high

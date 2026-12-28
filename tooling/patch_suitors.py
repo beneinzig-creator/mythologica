@@ -36,7 +36,7 @@ const suBite=s=>Math.floor(suTable(s)/2);
 F('sfeast',{t:'Ward. At the start of your turn, your opponent loses 1 life for every 2 army members you have.',
  ai:()=>({s:200})/* the plan hangs on it: always first */,
  up:(s,o)=>{const n=suBite(s);if(n<=0)return;o.life-=n;log('The suitors feast on: '+(o===G.p?'you lose ':G.e.nm+' lose ')+n+' life.')}});
-TRC.sfeast=s=>'At the table: '+suTable(s)+'. The next feast takes '+suBite(s)+' life.';try{TRCN.sfeast='at the table'}catch(e){}
+TRC.sfeast=s=>'At the table: '+suTable(s)+'. The next feast takes '+suBite(s)+' life.';try{TRCN.sfeast='guests'}catch(e){}
 F('ysuit',{tag:'suit'});
 F('slord',{tag:'suit',ev:3,t:'At the start of your turn, a Young Suitor (1/1) joins your army.',up:s=>{if(fSum(s,'ysuit',1))log('Another suitor joins the feast.')}});
 F('santin',{tag:'suit',ev:2,t:'Whenever another army member joins your army, he gets +1/+1 permanently.',allyEnter:(s,o,c)=>{c.pa++;c.pd++;log('Antinous grows bolder: +1/+1.')}});

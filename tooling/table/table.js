@@ -9,12 +9,19 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  'Circe, Witch of Aeaea':{id:'circe',back:'circe',big:'circe',a:'She attacks!',b:'She blocks.'},
  'The Sirens':{id:'sirens',back:'sirens',big:'bonesir',a:'They attack!',b:'They block.'},
  'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'},
- 'The Shades of Hades':{id:'shades',back:'shades',big:'shagam',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
+ 'The Shades of Hades':{id:'shades',back:'shades',big:'shagam',a:'They attack!',b:'They block.'},
+ 'The Lotus-Eaters':{id:'lotus',back:'lotus',big:'titan',a:'They attack!',b:'They block.'},
+ 'The Suitors':{id:'suitors',back:'suitors',big:'santin',a:'They attack!',b:'They block.'},
+ 'Cattle of the Sun':{id:'cattle',back:'cattle',big:'helios',a:'They attack!',b:'They block.'},
+ // his three guardians
+ 'Hector, Tamer of Horses':{id:'hector',back:'hector',big:'hector',a:'He attacks!',b:'He blocks.'},
+ Scylla:{id:'scylla',back:'scylla',big:'scyl',a:'She attacks!',b:'She blocks.'},
+ Charybdis:{id:'charybdis',back:'charybdis',big:'chary',a:'She attacks!',b:'She blocks.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202,wax:1.0731};
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
 const still=()=>typeof RMO=='function'&&RMO()||H.classList.contains('rmo');
 const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
-T.want=()=>{try{return !T.dead&&!!(G&&G.p&&G.e&&G.e.bf&&FOES[G.e.nm]&&(G.ch||CH)=='ody'&&!G.tut&&!G.hs&&!G.netw&&!G.boss&&!H.classList.contains('ph')&&FIGHT.includes(G.phase))}catch(e){return false}};
+T.want=()=>{try{return !T.dead&&!!(G&&G.p&&G.e&&G.e.bf&&FOES[G.e.nm]&&(G.ch||CH)=='ody'&&!G.tut&&!G.hs&&!G.netw&&!H.classList.contains('ph')&&FIGHT.includes(G.phase))}catch(e){return false}};
 /* ---------- pictures ---------- */
 const im={};let mats=null,ready=null;const imgs=new Map();
 // each painting is fetched once and that copy is used everywhere: a browser remembers a failed picture for as long as the page is open, so one lost request must never decide
@@ -23,6 +30,7 @@ const pic=u=>{if(!imgs.has(u))imgs.set(u,(async()=>{for(let n=0;;n++)try{const s
 const put=(e,u)=>{pic(u).then(i=>{e.src=i.src}).catch(()=>{});return e},paper=(e,u)=>{e.dataset.pic=u;pic(u).then(i=>{if(e.dataset.pic==u)e.style.backgroundImage=`url(${i.src})`}).catch(()=>{})};
 const list=f=>[...['bg','grin','roar','wince','dead'].map(n=>DIR+f.id+'/'+n+'.webp'),'art/game/back/back_ody.jpg','art/game/back/en/'+f.back+'.jpg',...['horn','bell','ship','eye','wax','slab','bead','jar0','jar1','m_bronze','m_bone'].map(n=>DIR+n+'.webp')];
 T.near=()=>[...new Set(G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared).map(n=>(n.o>=100?ELITES[n.o-100]:EN[n.o])||{}).map(o=>o.n).filter(n=>FOES[n]))];
+T.gods=()=>(G.bs||[]).map(i=>(BOSS[i]||{}).n).filter(n=>FOES[n]);
 T.load=nm=>{const f=FOES[nm];if(!f)return null;return f.ready||(f.ready=Promise.all(list(f).map(pic)).then(async()=>{for(const n of['m_bronze','m_bone','jar0','jar1'])im[n]=await pic(DIR+n+'.webp');if(!mats)mats={p:DICE.make(im.m_bronze,'bronze'),e:DICE.make(im.m_bone,'bone')};return 1}))};
 /* ---------- where things are ---------- */
 const scr=(x,s,z=0)=>{const y=s*cos-z*sin,zz=s*sin+z*cos,k=D0/(D0-zz);return[800+x*k,450+(Y0-450+y)*k,k]};
@@ -258,7 +266,7 @@ function clear(){tok++;run=0;Q=[];last=null;EV=[];ending=false;hov=null;for(cons
 function leave(again){if(!T.on)return;T.on=false;clear();tickOff();cur=null;H.classList.remove('tfon');if(R)R.style.display='none';
  try{FXS.ph='main';FXS.field=null;AN.eRef=null;if(G&&G.e&&typeof JU!='undefined'){JU.e=null}}catch(e){}if(again)try{render()}catch(e){}}
 T.leave=leave;
-T.before=()=>{if(T.on){if(T.want()&&G.e!==cur){leave();T.enter()}else if(!T.want()&&!(G&&G.e===cur&&['kleos','lost'].includes(G.phase)&&!T.dead))leave()}else if(T.want())T.enter()};
+T.before=()=>{if(T.on){if(T.want()&&G.e!==cur){leave();T.enter()}else if(!T.want()&&!(G&&G.e===cur&&['kleos','lost','victory'].includes(G.phase)&&!T.dead))leave()}else if(T.want())T.enter()};
 T.after=()=>{if(!T.on||ending)return;const ph=G.phase;if(!FIGHT.includes(ph)){ending=true;const s=note(ph);s.end=ph=='lost'?'lost':'won';if(s.end=='won'){const L=Q[Q.length-1]||last;if(L)for(const [u,it] of L.z)if(!s.z.has(u)&&it.zone=='eb'){s.z.set(u,it);s.order.eb.push(u)}}else s.pl=0;if(!last&&!Q.length){leave(1);return}Q.push(s)}else Q.push(note(ph));go()};
 T.ev=(...a)=>{if(T.on)EV.push(a)};
 /* ---------- the hover scroll ---------- */
@@ -284,5 +292,5 @@ if(TFT.want&&TFT.load){
  {const _f=fxRun;fxRun=function(p,c,t){TFT.ev('spell',c&&c.u,t&&typeof t=='object'?t.u:0);return _f.apply(this,arguments)}}
  {const _r=render;render=function(){try{TFT.before()}catch(e){TFT.dead=true;TFT.on=false;document.documentElement.classList.remove('tfon')}const r=_r.apply(this,arguments);try{TFT.after()}catch(e){try{console.warn('table',e)}catch(_){}TFT.dead=true;TFT.leave(1)}
   // the paintings come quietly while you walk the map, for whoever waits next on it
-  try{if(!TFT.on&&G&&G.phase=='map'&&(G.ch||CH)=='ody'&&!G.a2&&!G.a3&&G.web){const L=TFT.near(),k=L.join();if(L.length&&TFT.pre!==k){TFT.pre=k;setTimeout(async()=>{for(const n of L)try{await TFT.load(n)}catch(e){}},1500)}}}catch(e){}return r}}
+  try{if(!TFT.on&&G&&(G.phase=='map'&&!G.a2&&!G.a3&&G.web||G.phase=='bossp')&&(G.ch||CH)=='ody'){const L=G.phase=='bossp'?TFT.gods():TFT.near(),k=L.join();if(L.length&&TFT.pre!==k){TFT.pre=k;setTimeout(async()=>{for(const n of L)try{await TFT.load(n)}catch(e){}},1500)}}}catch(e){}return r}}
 }

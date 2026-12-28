@@ -35,7 +35,7 @@ F('dirge',{c:3,t:'Your army members with Flying get +1 power for each army membe
   /* Dec 20: tried singing for any +2 swing: easier (Odysseus 61% -> 65%) because the Dirge got spent before the big
      turn; 2 Dirges without Lure was easier still (74%). So it waits for the real swing. */
   if(hit>=o.life)return{s:95};if(n*R.length>=6&&hit>=o.life*.5)return{s:25};return null}});
-TRC.canto=s=>{const n=sirFallen();return 'Died in combat this fight: '+n+'. Dirge of the Deep would give each flier +'+n+' power.'};try{TRCN.canto='the drowned'}catch(e){}
+TRC.canto=s=>{const n=sirFallen();return 'Died in combat this fight: '+n+'. Dirge of the Deep would give each flier +'+n+' power.'};try{TRCN.canto='drowned'}catch(e){}
 D.lyre[1]=2;
 DK('The Sirens',{hint:'The Sirens look harmless. Every army member that dies in combat, theirs or yours, swells their Dirge: when they sing it, all their fliers strike at once.'});
 /* Ben, Dec 19 round 2: Eel 1/4 (Venomous does the work), Song-Caller back to 3/3, Chorus +1/+1, Salvage wording */
