@@ -119,13 +119,14 @@ function botLoc(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
   break}
  if(G.phase==='loc')bt('hdone')}
 var OPPD=[0,0,0,0,0,0];
-function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
+function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared||G.fi>=FLOORS?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
  if(n.t=='altar')return 10;if(n.t=='craft')return 8;if(n.t=='camp')return p.life<=p.max-6?9:(p.life<=p.max-4?4:0);return 0}
 var FOSET=0;
 function botMap(){const W=G.web,N=W.nodes;if(typeof FOPP!=='undefined'&&FOPP>=200&&!FOSET){FOSET=1;G.boss=1;G.bi=FOPP-200;G.phase='main';fight();return}if(typeof FOPP!=='undefined'&&FOPP>=0&&!FOSET){FOSET=1;N.forEach(n=>{if(n.t=='fight'){n.o=FOPP;n.el=FOPP>=100?FOPP-99:0}})}
  const dist=N.map(()=>1e9),prev=N.map(()=>-1),done=N.map(()=>false);dist[G.pos]=0;
  for(let k=0;k<N.length;k++){let a=-1;N.forEach((n,i)=>{if(!done[i]&&(a<0||dist[i]<dist[a]))a=i});if(a<0||dist[a]>=1e9)break;done[a]=true;N[a].adj.forEach(b=>{const c=dist[a]+1+(N[b].t=='fight'&&!N[b].cleared?4:0);if(c<dist[b]){dist[b]=c;prev[b]=a}})}
  let best=-1,bs=-1e9;N.forEach((n,i)=>{const s=botScore(n);if(i==G.pos||s<=0||dist[i]>=1e9)return;const real=dist[i]-(n.t=='fight'&&!n.cleared?4:0),v=s-1.2*real+Math.random()*.5;if(v>bs){bs=v;best=i}});
+ if(best<0&&G.fi>=FLOORS&&!G.spent&&dist[0]<1e9){if(G.pos==0)return bt('go0');best=0}/* enough wins: home to the altar, the fights left over stay open */
  if(best<0){const adj=N[G.pos].adj;best=adj[Math.random()*adj.length|0];return bt('go'+best)}
  let st=best;while(prev[st]!=G.pos&&prev[st]>=0)st=prev[st];bt('go'+st)}
 
