@@ -463,7 +463,7 @@ function finishDraft(){const dr=G.dr,nr=id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0});G.li
 const ODH=4;function startReward(){if(G.ch=='odin'&&G.p)G.p.life=Math.min(healCapX(G.p),G.p.life+ODH);{const cn=G.web.nodes[G.pos];cn.cleared=1;G.web.nodes.forEach(n=>{if(n.t=='fight'&&n.o==cn.o&&!n.cleared){n.cleared=1;n.neutral=1}})}G.fi++;try{mkWin()}catch(e){}if(G.mkDebt>0)G.mkDebt--;else G.act+=2+(G.elt?1:0);if(G.fi>=FLOORS&&!G.gift){G.gift=1;G.act+=2}G.hubMsg='';G.phase='map';G.lib=0;if(G.elt){G.elt=0;G.dr={mode:'reward',elite:1,rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';dealDraft()}render()}
 function hubNext(){if(G.act<=0){G.fi++;G.phase='map'}render()}
 function renderHub(){const p=G.p,n=G.act,u=G.used;document.getElementById('app').innerHTML=`<div class="dft"><div class="ovt" style="font-size:28px">Spoils of victory</div><div class="dsub">${n} action${n==1?'':'s'} remaining · ${CHN()} ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="hub">
-<button class="b" data-b="hheal"${u.h?' disabled':''}>Heal 6 life${u.h?' (used)':' (once)'}</button>
+<button class="b" data-b="hheal"${u.h||p.life>=p.max?' disabled':''}>Heal 6 life${u.h?' (used)':' (once)'}</button>
 <button class="b" data-b="hdraft">Draft a card</button>
 <button class="b" data-b="hrem">Remove a card</button>
 <button class="b" data-b="hdup"${u.d?' disabled':''}>Duplicate a card${u.d?' (used)':' (once)'}</button>
@@ -614,7 +614,7 @@ function hqd(u){const p=G.p,c=p.hand.find(x=>x.u==u);if(!c||!G.hdisc)return;p.ha
 function bt0(b){if(typeof tutBt=='function'&&tutBt(b))return;const p=G.p;if(b=='bp')return bloodPrice();if(G.hq&&b=='hqy'&&!G.hdisc){if(p.deck.length){draw(p,1);G.hdisc=1}else G.hq--;return render()}if(G.hq&&b=='hqn'&&!G.hdisc){G.hq--;return render()}
 if(b.startsWith('go')&&b!='go'){return goNode(+b.slice(2))}
 if(G.phase=='loc'||G.phase=='remove'||G.phase=='draft'){const nd=G.web&&G.web.nodes[G.pos],u=nd&&(nd.used||(nd.used={}));
-if(b=='hheal'&&G.phase=='loc'){if(nd.t!='camp'||G.act<1||(u.h||0)>=2)return;p.life=Math.min(healCapX(p),p.life+6);u.h=(u.h||0)+1;G.act--;return render()}
+if(b=='hheal'&&G.phase=='loc'){if(nd.t!='camp'||G.act<1||(u.h||0)>=2||p.life>=p.max)return;p.life=Math.min(healCapX(p),p.life+6);u.h=(u.h||0)+1;G.act--;return render()}
 if(b=='hdraft'&&G.phase=='loc'){if(nd.t!='craft'||G.act<1)return;G.dr={mode:'reward',craft:1,rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';G.lib=0;dealDraft();return render()}
 if(b=='hrem'&&G.phase=='loc'){if(nd.t!='craft'||G.act<1)return;if(p.recs.length<=5){G.hubMsg='Your library is too small to remove from.';return render()}G.rmMode='rem';G.phase='remove';G.rm=-1;G.hubMsg='';return render()}
 if(b=='hdup'&&G.phase=='loc'){if(nd.t!='altar'||u.d||G.act<1)return;G.rmMode='dup';G.phase='remove';G.rm=-1;G.hubMsg='';return render()}
@@ -627,7 +627,7 @@ if(b.startsWith('hsel:')){const k=b.slice(5);G.hs=G.hs==k?'':k;return render()}i
 if(b=='new')return showChars();
 if(b=='next')return startReward();
 if(b.startsWith('node')){const l=+b.slice(4);if(G.phase!='map'||!mapOk(l))return;G.rt[G.fi]=G.map[G.fi][l];G.lanes[G.fi]=l;G.hubMsg='';return fight()}
-if(b=='hheal'){if(G.used.h)return;p.life=Math.min(healCapX(p),p.life+6);G.used.h=1;G.act--;return hubNext()}
+if(b=='hheal'){if(G.used.h||p.life>=p.max)return;p.life=Math.min(healCapX(p),p.life+6);G.used.h=1;G.act--;return hubNext()}
 if(b=='hdraft'){G.dr={mode:'reward',rounds:1,n:0,picks:[],off:[],busy:0,pause:0};G.phase='draft';G.lib=0;dealDraft();return render()}
 if(b=='hrem'){if(p.recs.length<=5){G.hubMsg='Your library is too small to remove from.';return render()}G.rmMode='rem';G.phase='remove';G.rm=-1;return render()}
 if(b=='hdup'){if(G.used.d)return;G.rmMode='dup';G.phase='remove';G.rm=-1;return render()}
@@ -723,7 +723,7 @@ nd+=`<button class="wn${n.t=='start'&&G.fi>=FLOORS&&!G.spent?' oto':''}${n.el?' 
 const iw=typeof innerWidth=="undefined"?1400:innerWidth,ih=typeof innerHeight=="undefined"?900:innerHeight,s=(typeof PHON!="undefined"&&PHON)?Math.max(.3,Math.min((iw-236)/WEBW,(ih-12)/WEBH)):Math.max(.3,Math.min(1.25,(iw-24)/WEBW,(ih-300)/WEBH));
 document.getElementById('app').innerHTML=`<div class="dft mapscr"><div class="ovt" style="font-size:28px">${G.a3?'Act III · ':G.a2?'Act II · ':''}Chart your course</div><div class="dsub" style="font-size:20px;opacity:1">⚡ ${G.act} action${G.act==1?'':'s'} · 🏆 ${vicN()} victory points · ❤ ${p.life}/${p.max} · ${p.recs.length} cards</div>${G.fi>=FLOORS&&!G.spent?GIFTB:''}<div class="tmap" style="width:${WEBW}px;height:${WEBH}px;zoom:${s.toFixed(3)}"><svg width="${WEBW}" height="${WEBH}"><g transform="translate(${WEBW-52},${WEBH-50})"><circle r="26" fill="none" stroke="#6b4a1f" stroke-width="1.5"/><path d="M0-32L6-6 32 0 6 6 0 32-6 6-32 0-6-6Z" fill="#8b5a24" opacity=".75"/><path d="M0-32L6-6 0 0Z M32 0L6 6 0 0Z M0 32L-6 6 0 0Z M-32 0L-6-6 0 0Z" fill="#3b2a14"/><text y="-37" text-anchor="middle" font-size="12" fill="#3b2a14" font-family="var(--fb)">N</text></g>${ln}</svg>${nd}</div></div>`}
 function renderLoc(){const p=G.p,n=G.act,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={}),t=nd.t,no=n<1?' disabled':'';let h='',ttl='';
-if(t=='camp'){ttl='🔥 Campfire';h=`<button class="b" data-b="hheal"${no||(u.h||0)>=2?' disabled':''}>Rest: heal 6 life (1 action) · used ${u.h||0}/2</button>`}
+if(t=='camp'){ttl='🔥 Campfire';h=`<button class="b" data-b="hheal"${no||(u.h||0)>=2||p.life>=p.max?' disabled':''}>Rest: heal 6 life (1 action) · used ${u.h||0}/2</button>`}
 else if(t=='altar'){ttl='🏛️ Altar';h=`<button class="b" data-b="hdup"${no||u.d?' disabled':''}>Duplicate a card (1 action; costs 2 actions to duplicate a rare)${u.d?' · used':''}</button><button class="b" data-b="hupg"${no||u.u?' disabled':''}>Upgrade a card (1 action)${u.u?' · used':''}</button><div class="dsub">Legendary cards cannot be duplicated or upgraded here. Legendary army members can still be upgraded after surviving a fight.</div>`}
 else{ttl='🔨 Crafting table';h=`<button class="b" data-b="hdraft"${no}>Draft a card (1 action)</button><button class="b" data-b="hrem"${no}>Remove a card (1 action)</button>`}
 document.getElementById('app').innerHTML=`<div class="dft locscr loc-${t}"><div class="ovt locttl" style="font-size:28px">${ttl}</div><div class="dsub">⚡ ${n} action${n==1?'':'s'} · 🏆 ${vicN()} · ❤ ${p.life}/${p.max} · ${p.recs.length} cards in your library</div><div class="hub">${h}<button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">Leave (this place can't be used again)</button></div><div class="dsub">${G.hubMsg||(n<1?'You have no actions. Defeat enemies to earn more.':'')}</div></div>`}
@@ -6885,7 +6885,7 @@ html{--ffs:96px}
 }
 
 /* ===== patch_overheal ===== */
-function healCapX(s){return (typeof G!='undefined'&&G&&s===G.p)?Infinity:s.max}
+function healCapX(s){return s.max}
 /* ===== patch_fightspace: battlefield higher, bigger cards, hover box off the battlefield ===== */
 try{const st=document.createElement('style');st.id='pfs';st.textContent='\n#kdock,#kdock *,#tip,.fld .cd .fxp{pointer-events:none!important}\n@media (min-width:561px){\n html:not(.ph) .board{margin-top:calc(-100px * var(--zr,1));grid-template-rows:auto 1fr auto}\n html:not(.ph) body .eHand .cb{zoom:calc(1.2 * 1.12)}\n html:not(.ph) body .kc>.cd{zoom:calc(var(--czf,1) / 1.1 * 1.2)}\n}\n@media (hover:hover) and (min-width:561px){\n html:not(.ph) body .fld.fe .cd:hover{transform-origin:50% 100%}\n}\n#kdock.kdw{width:min(640px,calc(100vw - 40px))!important;column-count:2;column-gap:20px}#kdock.kdw p{break-inside:avoid}\nhtml.ph #kdock.kdw{box-sizing:border-box;width:calc(100vw - 150px)!important;column-count:3;column-gap:12px;font-size:10.5px!important;line-height:1.2!important;padding:4px 8px!important;border-width:5px!important}\nhtml.ph #kdock.kdw p{margin:0 0 2px!important}\nhtml.fcmb:not(.ph) body .fld .cd:hover{scale:1!important;translate:none!important}\nhtml.ph .board{margin-top:-24px;margin-bottom:10px;grid-template-rows:auto 1fr auto}\nhtml.ph .board .fld.fe,html.ph .board .fld.fp{padding-top:8px}\nhtml.ph .fld .lys .cd,html.ph .fld .itc>.cd{zoom:1.1}\nhtml.ph .hand .cd{zoom:1.05}\nhtml.ph .eHand .cb{zoom:1.12}\nhtml.ph .fld.fp .lys .cd>.sb,html.ph .fld.fp .lys .cd.tap>.sb{top:auto!important;bottom:3px!important;left:50%!important;transform:translateX(-50%)!important}\n';document.body.appendChild(st)}catch(e){}
 {const r0=render;render=function(){const o=r0.apply(this,arguments);try{document.documentElement.classList.toggle('fcmb',!!(G&&['blockP','dmgP'].includes(G.phase)))}catch(e){}return o}}
@@ -11549,7 +11549,7 @@ function chAdd(W,want){try{if(!W||!W.nodes||!EVK||W.nodes.some(n=>n.t=='chest'))
  }catch(e){}return W}
 {const _g=genWeb;genWeb=function(){return chAdd(_g.apply(this,arguments))}}
 function chRoll(){let x=Math.random()*100;for(const k in CHSTW){x-=CHSTW[k];if(x<0)return k}return 'act'}
-function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
+function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length||k=='heal'&&p.life>=p.max)k='act';const S={k:'chest',w:k,back};
  if(k=='act'){G.act++;S.ttl='1 action'}
  if(k=='heal'){const b=p.life;p.life=Math.min(healCapX(p),b+5);S.ttl='You heal '+(p.life-b)+' life'}
  if(k=='up'){const r=mkAny(U),o=sh(upgOpts(r))[0];S.how=koLabel(o,mk(r.id,r));KO[o][1](r);r.k++;S.r={...r};S.ttl=D[r.id][0]+' is upgraded'}
@@ -11961,7 +11961,7 @@ window.PlaceView=function(root){
  const bump=q=>{if(q=='n3')cue('deck.in');const e=$('.'+q);if(e){e.classList.remove('bp');void e.offsetWidth;e.classList.add('bp')}};
  const btns=L=>{pbt.innerHTML='';for(const [t,fn,main,sub] of L){const b=document.createElement('button');b.className=main?'pbg':'plk';b.innerHTML=t+(sub?`<i>${sub}</i>`:'');b.onclick=e=>{e.stopPropagation();if(!busy&&!dead){try{fn()}catch(x){fail(x)}}};pbt.appendChild(b)}};
  const act=b=>{bt(b)};
- const spotState=s=>{if(s.evn)return evnState(s);if(s.ora)return {off:0,sub:s.ora};if(s.den)return denState(s);if(s.fin)return finState(s);if(s.rit)return ritState(s);if(s.cap)return capState();const u=used(),n=G.act;if(s.id=='rest')return {off:n<1||(u.h||0)>=2,sub:(u.h||0)>=2?'The wood is used up':'Heal 6 life · 1 action'};if(s.id=='bless')return {off:n<1||u.u,sub:u.u?'Already used':'1 action'};if(s.d)return wareState(s);if(s.id=='mirror')return {off:n<1||u.d,sub:u.d?'Already used':'1 action, rare cards 2'};return {off:n<1,sub:'1 action'}};
+ const spotState=s=>{if(s.evn)return evnState(s);if(s.ora)return {off:0,sub:s.ora};if(s.den)return denState(s);if(s.fin)return finState(s);if(s.rit)return ritState(s);if(s.cap)return capState();const u=used(),n=G.act;if(s.id=='rest'){const full=G.p.life>=G.p.max;return {off:n<1||(u.h||0)>=2||full,sub:(u.h||0)>=2?'The wood is used up':full?'You are at full life':'Heal 6 life · 1 action'}};if(s.id=='bless')return {off:n<1||u.u,sub:u.u?'Already used':'1 action'};if(s.d)return wareState(s);if(s.id=='mirror')return {off:n<1||u.d,sub:u.d?'Already used':'1 action, rare cards 2'};return {off:n<1,sub:'1 action'}};
  function mkSpots(){spt.innerHTML='';spots=C.spots.map(s=>{const b=document.createElement('button');b.className=s.evn?'psp wr evn':s.d||s.den||s.rit?'psp wr':'psp';if(s.d||s.den||s.rit||s.evn)b.style.width=Math.round(C.gap*V.proj(V.world(1536,C.FY))[2]*.90)+'px';b.innerHTML=`<b>${s.t}</b><i></i>`;b.onclick=e=>{e.stopPropagation();use(s.id)};b.onmouseenter=()=>{hs=q};b.onmouseleave=()=>{if(hs==q)hs=null};b.onfocus=()=>{if(b.matches(':focus-visible'))hs=q};b.onblur=()=>{if(hs==q)hs=null};spt.appendChild(b);
    const q={...s,el:b,P:V.world(s.X,s.Y),H:s.hit.map(h=>({P:V.world(h[0],h[1]),rx:h[2],ry:h[3]})),LP:V.world(s.lamp[0],s.lamp[1]),v:0};return q})}
  const paintSpots=()=>spots.forEach(s=>{const q=spotState(s);s.off=q.off;s.el.disabled=!!q.off;if(s.d||s.den||s.rit||s.evn)s.el.querySelector('i').innerHTML=q.sub;else s.el.querySelector('i').textContent=q.sub;s.w=s.h=0});

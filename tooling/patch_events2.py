@@ -103,7 +103,7 @@ function chAdd(W,want){try{if(!W||!W.nodes||!EVK||W.nodes.some(n=>n.t=='chest'))
  }catch(e){}return W}
 {const _g=genWeb;genWeb=function(){return chAdd(_g.apply(this,arguments))}}
 function chRoll(){let x=Math.random()*100;for(const k in CHSTW){x-=CHSTW[k];if(x<0)return k}return 'act'}
-function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
+function chOpen(k){const nd=mkNode(),p=G.p,back='map';nd.done=1;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length||k=='heal'&&p.life>=p.max)k='act';const S={k:'chest',w:k,back};
  if(k=='act'){G.act++;S.ttl='1 action'}
  if(k=='heal'){const b=p.life;p.life=Math.min(healCapX(p),b+5);S.ttl='You heal '+(p.life-b)+' life'}
  if(k=='up'){const r=mkAny(U),o=sh(upgOpts(r))[0];S.how=koLabel(o,mk(r.id,r));KO[o][1](r);r.k++;S.r={...r};S.ttl=D[r.id][0]+' is upgraded'}
