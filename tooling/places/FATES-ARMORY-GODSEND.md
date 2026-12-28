@@ -20,3 +20,5 @@ Everything is at the top of `patch_events2.py`. Odin's and Wukong's items and gi
 - The cards are in `art/game/cards/`, their loose objects `it_<id>`. Prompts in `art/found/` and `art/places/`.
 
 Tests: `ut93_events2.js`, `ut85_events.js`.
+
+Odin's Fates are called **The Rune Carvers** (Ben, 2026-12-28): The Norns are already one of Odin's fights, so the event may not use that name. The runes are cut into the painting's own wood (`cut()` in fates2.js, put back with `V.mend`), never drawn on top.

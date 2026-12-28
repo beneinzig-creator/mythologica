@@ -1,0 +1,12 @@
+// patch_table: without a page the table stays out of the way, and the pictures it needs exist.
+const vm=require('vm'),fs=require('fs'),path=require('path');
+const html=fs.readFileSync(process.argv[2]||'n1.html','utf8'),src=html.match(/<script>([\s\S]*)<\/script>/)[1];
+const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:undefined});
+let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+const t=fs.readFileSync(path.join(__dirname,'table/table.js'),'utf8');
+ok('the build carries the table',src.includes('patch_table: the Polyphemus fight'));
+const A=path.join(__dirname,'../art/game/table/');
+for(const n of['horn','bell','ship','eye','wax','slab','bead','jar0','jar1','m_bronze','m_bone',...['poly','circe','sirens','cicones'].flatMap(f=>['bg','grin','roar','wince','dead'].map(m=>f+'/'+m))])ok('picture '+n,fs.existsSync(A+n+'.webp'));
+for(const n of['Polyphemus','Circe, Witch of Aeaea','The Sirens','The Cicones'])ok('the foe exists by that name: '+n,src.includes("n:'"+n+"'"));
+const cut=t.slice(0,t.indexOf('\nif(TFT.want'));ok('no page: off, and wants nothing',vm.runInContext('(()=>{'+cut+';return TFT.on===false&&TFT.want()===false&&!TFT.load})()',ctx));
+console.log(f?'FAILS '+f:'ALL OK');process.exit(f?1:0);

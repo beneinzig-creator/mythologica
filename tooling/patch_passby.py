@@ -14,17 +14,23 @@ _PBJ=r"""
 /* ===== patch_passby: stop here, or pass by ===== */
 {const _b=bt0;bt0=function(b){if(b=='askin'||b=='askby'){if(!G||G.phase!='map'||!G.ask)return;G.ask=0;if(b=='askin'&&pbAsk(G.web.nodes[G.pos])){G.phase='loc';G.lib=0;G.hubMsg=''}return render()}return _b.apply(this,arguments)}}
 {const _t=nodeTip;nodeTip=function(n){return _t.apply(this,arguments)+(G&&G.web&&G.phase=='map'&&!G.ask&&n&&n.id==G.pos&&pbAsk(n)?'<br><i>You are here. Click to stop.</i>':'')}}
-function pbHtml(){const n=G.web.nodes[G.pos];return `<div class="pby"><div class="pbt">${nodeTip(n)}${PBC[n.t]?'<br><i>If you stop, it closes when you leave.</i>':''}</div><div class="pbb"><button class="b" data-b="askin">Stop here</button><button class="b pbn" data-b="askby">Pass by<small>You can come back later</small></button></div></div>`}
+/* the lettering of the painted places: gold title, italic line, words you can press, no box */
+function pbHtml(){const n=G.web.nodes[G.pos],m=/^\s*<b>([\s\S]*?)<\/b>(?:<br>)?([\s\S]*)$/.exec(nodeTip(n))||[0,'',nodeTip(n)],t=m[2].replace(/^<i>[^<]*<\/i><br>/,'')/* what kind of place it is already stands under it on the map */;
+return `<div class="pby"><div class="pbt"><b>${m[1]}</b><span>${t}</span></div><div class="pbb"><button class="pbg" data-b="askin">Stop here${PBC[n.t]?'<small>It closes when you leave</small>':''}</button><button class="pbg pbn" data-b="askby">Pass by<small>You can come back later</small></button></div></div>`}
 {const _r=render0;render0=function(){const r=_r.apply(this,arguments);try{if(G&&G.phase=='map'&&G.ask&&G.web&&!G.mkPend&&!G.lib){if(!pbAsk(G.web.nodes[G.pos]))G.ask=0;else document.getElementById('app').insertAdjacentHTML('beforeend',pbHtml())}}catch(e){}return r}}
 try{const st=document.createElement('style');st.textContent=`
-.pby{position:fixed;left:50%;bottom:max(16px,3vh);transform:translateX(-50%);z-index:170;box-sizing:border-box;width:min(600px,94vw);padding:18px 26px 16px;text-align:center;color:#f6e7c4;font:19px/1.35 'IM Fell English','Palatino Linotype',Georgia,serif;background:linear-gradient(#241709f5,#120b05f8);border:1px solid #c89a4a;box-shadow:inset 0 0 0 3px #0008,inset 0 0 0 4px #8a642c,0 10px 34px #000d;animation:pbin .22s ease-out}
-@keyframes pbin{from{opacity:0;transform:translate(-50%,14px)}}html.rmo .pby{animation:none}
-.pby .pbt b:first-child{display:inline-block;font:700 26px/1.2 'Cinzel Decorative',Georgia,serif;color:#ffe9b8;margin-bottom:2px}.pby .pbt i{color:#d9c08d}
-.pby .pbb{display:flex;gap:16px;justify-content:center;align-items:stretch;margin-top:13px}
-.pby .pbb .b{flex:1 1 0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 20px/1.15 'Cinzel Decorative',Georgia,serif;color:#ffe9b8;padding:9px 12px;border:1px solid #c89a4a;border-radius:0;background:linear-gradient(#5a3715,#2c1a0a)!important;box-shadow:inset 0 0 0 3px #0008,inset 0 0 0 4px #8a642c;text-shadow:0 1px 2px #000}
-.pby .pbb .pbn{background:linear-gradient(#2a1d10,#170e06)!important;color:#e2c68c}.pby .pbb .b:hover{filter:brightness(1.25)}
-.pby .pbb small{font:italic 14px/1.2 'IM Fell English',Georgia,serif;letter-spacing:0;text-transform:none;margin-top:2px}
-@media (max-height:480px){.pby{bottom:6px;padding:9px 14px 8px;font-size:14px;line-height:1.2}.pby .pbt b:first-child{font-size:17px}.pby .pbb{margin-top:6px}.pby .pbb .b{font-size:15px;padding:5px 8px}.pby .pbb small{font-size:11px}}
+.pby{position:fixed;left:0;right:0;bottom:0;z-index:170;pointer-events:none;box-sizing:border-box;padding:0 max(90px,8vw) max(18px,2.8vh);text-align:center;color:#ffe9b8;animation:pbin .24s ease-out}
+.pby::before{content:'';position:absolute;z-index:-1;inset:-11vh 0 0;background:radial-gradient(ellipse 46% 100% at 50% 100%,#000000eb,#000000c4 46%,#0000)}
+@keyframes pbin{from{opacity:0;transform:translateY(12px)}}html.rmo .pby{animation:none}
+.pby .pbt b:first-child{display:block;font:700 clamp(22px,3.7vh,38px)/1.1 'Cinzel Decorative',Georgia,serif;letter-spacing:.05em;color:#f0ddb2}
+.pby .pbt b:first-child,.pby .pbg{font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0}
+.pby,.pby *{text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
+.pby .pbt>span{display:block;max-width:min(760px,100%);margin:3px auto 0;font:italic clamp(15px,2.15vh,22px)/1.35 'IM Fell English','Palatino Linotype',Georgia,serif;color:#e6cf9c;text-wrap:balance}
+.pby .pbb{display:flex;gap:clamp(40px,6vw,104px);justify-content:center;align-items:flex-start;margin-top:max(10px,1.7vh)}
+.pby .pbb .pbg{pointer-events:auto;margin:0;padding:6px 12px;min-width:190px;border:0;border-radius:0;background:none;box-shadow:none;cursor:var(--cup,pointer);font:700 clamp(18px,2.8vh,28px)/1.15 'Cinzel Decorative',Georgia,serif;letter-spacing:.04em;color:#f0ddb2;transition:color .15s}
+.pby .pbb .pbn{color:#cdb383}.pby .pbb small{display:block;font:italic clamp(13px,1.85vh,18px)/1.3 'IM Fell English','Palatino Linotype',Georgia,serif;letter-spacing:0;text-transform:none;color:#d9ba7c;margin-top:1px}
+.pby .pbb .pbg:hover,.pby .pbb .pbg:focus-visible{color:#fff6dc;text-shadow:0 1px 2px #000,0 0 14px #e09a46cc,0 0 26px #000;outline:0}
+@media (max-height:520px){.pby{padding-bottom:6px}.pby .pbt b:first-child{font-size:19px}.pby .pbt>span{font-size:13px;line-height:1.2;margin-top:0}.pby .pbb{margin-top:2px}.pby .pbb .pbg{font-size:16px;padding:4px 10px;min-width:150px}.pby .pbb small{font-size:12px}}
 `;document.head.appendChild(st)}catch(e){}
 """
 _i=out.rfind('</script>');assert _i>0;out=out[:_i]+_PBJ+out[_i:]

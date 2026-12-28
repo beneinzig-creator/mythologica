@@ -231,6 +231,7 @@ exec(open(S+'patch_lettering.py',encoding='utf-8').read())
 exec(open(S+'patch_spearman.py',encoding='utf-8').read())
 exec(open(S+'patch_tutguide.py',encoding='utf-8').read())
 exec(open(S+'patch_cardtext.py',encoding='utf-8').read())
+exec(open(S+'patch_table.py',encoding='utf-8').read())
 exec(open(S+'patch_firstwheel.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
