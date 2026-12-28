@@ -1,0 +1,12 @@
+{
+ "id": "ody_land",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A wide lonely land seen from high up in the air, as an eagle sees it, looking down at a slant: a winding pale road goes from the lower middle through the land into the distance and past a few small far-off places. The whole land fills the picture to every edge, only a narrow strip of sky at the top. No people, no animals, no birds, no clouds or fog over the land. Ancient Greek islands and capes in a dark wine-coloured sea at dusk: dry hills, olive trees, a small ruined temple, a walled town, a harbour with one ship. Painted in the hand of the attached picture, but take none of its things. Exactly the hand and palette of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_oracle.png"
+ ]
+}

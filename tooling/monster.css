@@ -1,0 +1,25 @@
+.monloc{position:fixed;inset:0;overflow:hidden;background:#0b0805;color:#efe3c6;display:flex;flex-direction:column;justify-content:space-between;text-align:center;z-index:5}
+.monbg{position:absolute;inset:0;background-size:cover;background-position:38% 60%;transform:scale(var(--z));transform-origin:38% 72%;transition:transform 1.4s ease;animation:monbr 5.4s ease-in-out infinite}
+.monloc:after{content:'';position:absolute;inset:0;background:linear-gradient(#0009,#0000 26%,#0000 58%,#000c);pointer-events:none}
+.monloc.wake .monbg{animation:monwk .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes monbr{0%,100%{scale:1 1}45%{scale:1.004 1.016}}@keyframes monwk{from{scale:.9;filter:brightness(.2)}to{scale:1;filter:brightness(1)}}
+.monui,.monft{position:relative;z-index:2;padding:22px 20px;text-shadow:0 2px 6px #000,0 0 14px #000}.monft{padding-bottom:30px}
+.monrow{display:flex;justify-content:center;gap:54px;align-items:flex-start;margin-top:12px}.monrow>div{width:270px}.mond{margin-top:8px;font-size:17px;line-height:1.3}.monmsg{font-size:20px;min-height:26px}.monlib{justify-content:center}
+html.ph .monrow{gap:14px}html.ph .monrow>div{width:31%}html.ph .mond{font-size:11px}html.ph .monmsg{font-size:13px;min-height:16px}
+.board .fe .cd.mdr{width:438px!important;height:232px!important;min-width:438px;max-width:none!important;margin:-26px 26px 0!important;top:0!important;padding:0!important;border-radius:14px;background:url(art/game/cards/cdrag.jpg) 40% 42%/cover!important;border:3px solid #7d5a22!important;border-image:none!important;box-shadow:0 0 0 2px #1a1006,0 0 44px 6px #000c,0 18px 40px #000!important;transform:none!important;overflow:visible}
+.cd.mdr:before,.cd.mdr:after{display:none!important}.cd.mdr>.ar,.cd.mdr>.ty,.cd.mdr>.tx,.cd.mdr .nm i{display:none!important}
+.cd.mdr>.nm{display:none!important}.cd.mdr>.mdn{position:absolute;left:14px;bottom:9px;font:700 18px var(--fd);color:#f3dfae;text-shadow:0 2px 4px #000,0 0 12px #000,0 0 20px #000}
+.cd.mdr>.pt{position:absolute!important;inset:auto 10px 8px auto!important;width:auto!important;height:auto!important;padding:3px 12px!important;zoom:1.7;border-radius:6px}
+.mon .cd.mdr{animation:mdrb 4.6s ease-in-out infinite}@keyframes mdrb{0%,100%{scale:1}50%{scale:1.012}}
+.mon .cd.mdr.rg{border-color:#c4381a!important;box-shadow:0 0 0 2px #2a0803,0 0 60px 10px #b32a0a99,0 18px 40px #000!important}
+.monx{position:fixed;left:50%;top:calc(var(--mony,322px));transform:translate(-50%,-50%);z-index:30;display:flex;align-items:center;gap:14px;padding:7px 20px;background:linear-gradient(90deg,#0000,#120b04ee 12%,#120b04ee 88%,#0000);color:#efe3c6;font-size:17px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}
+.monx .monk{color:#b99a5c;font-size:14px;letter-spacing:.08em}.monx .monn{font:700 20px var(--fd);color:#f0c96a}.monx.now .monn{color:#ff9a6a}.monx .monn img,.monx .monn i{display:none}
+.monx .monf{color:#e8cf8a;border-left:1px solid #7d5a2288;padding-left:14px}.monx .mone{color:#ffb08a;border-left:1px solid #7d5a2288;padding-left:14px}
+html.ph .monx{font-size:10px;gap:7px;padding:3px 10px}html.ph .monx .monn{font-size:12px}html.ph .monx .monk{font-size:9px}
+html.ph .board .fe .cd.mdr{width:230px!important;min-width:230px;height:118px!important;margin:-8px 10px 0!important}html.ph .cd.mdr>.nm b{font-size:12px!important}html.ph .cd.mdr>.pt{zoom:1}
+.cd.flc{box-shadow:0 0 0 3px #f2c14e,0 0 30px 6px #f2b83aaa!important}
+.cd.flc>.flt{position:absolute;left:0;right:0;top:14%;background:linear-gradient(90deg,#3a2606,#6b4a10,#3a2606);color:#ffe08a;border:solid #d9a63a;border-width:1px 0;text-align:center;font:700 13px/20px var(--fd);z-index:4}
+html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-size:12px;left:8px;bottom:6px}
+.monx{max-width:96vw}.monx .mont,.monx .monf,.monx .mone{font-size:clamp(12px,1.25vw,17px)}
+.cd.mdr>.pt .dg{height:1.05em!important}.cd.mdr>.pt{min-height:1.5em;font-size:15px!important}
+.cd.mdr>.pt{zoom:1.45!important}

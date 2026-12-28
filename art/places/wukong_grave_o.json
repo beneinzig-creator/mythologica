@@ -1,0 +1,13 @@
+{
+ "id": "wukong_grave_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the first attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is: the bowed figure with the straw hat and the dark hood, his two open hands, the bamboo frame of the pack, the skulls, the tree, the staff, the sky. Only this has changed: the grey cloth no longer hangs over the left and right side of the pack. Instead the whole front of the pack is ONE large cloth flap that has been untied and let down FORWARD like a drawbridge: it hangs from the bottom bamboo rail of the frame and lies flat on the sand in front of the pack, as wide as the frame at the rail and a little wider toward us, its straight lower edge a short way in front, its inner side up: old dark red lining with a worn grey hem. The loose ends of the cords lie beside it. The inside of the pack stays a deep, dark, EMPTY hollow lined with old red cloth. No blood, no glow, no cards, no writing.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wg_open.png",
+  "q_wukong_grave.png"
+ ]
+}

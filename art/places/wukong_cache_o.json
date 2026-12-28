@@ -1,0 +1,12 @@
+{
+ "id": "wukong_cache_open",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is. Only this has changed: the lid of the great chest stands wide OPEN, tipped back on its hinges, its inside lined with worn dark gold brocade. From the chest a soft dim warm gold light falls out onto the sand; along its back edge inside one sees the tops of old treasures: a jade tablet, a phoenix crown, sword hilts, strings of pearls, a coral branch, dull gold vessels. The front half of the chest and the pale sand before it are EMPTY and clear. The dragon-face lock hangs open. A little sand drifts up in the water. No heap on the floor, no cards, no people, no bubbles, no rays, no sparkles.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_cache.png"
+ ]
+}

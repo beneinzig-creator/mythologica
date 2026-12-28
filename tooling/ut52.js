@@ -2,7 +2,7 @@
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[]}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 R("tutStart(TUT.findIndex(L=>L.id=='odin1'));delete G.tut;G.p.life=60;G.p.max=60");
 const paid=[];for(let i=0;i<7;i++){R("G.p.life=40;G.p.bp=0;bt('bp')");paid.push(40-R('G.p.life'))}
 ok('price stays at 2: '+paid.join(','),paid.join()=='2,2,2,2,2,2,2');

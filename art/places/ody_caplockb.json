@@ -1,0 +1,13 @@
+{
+ "id": "cap_ody_lock2",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single object alone in the middle of the picture, on a completely flat, even, pure light grey background with no shadow on it. Take the hand, the light and the materials from the attached painting: dark rustic oil on canvas, matte, thick old brushwork, dim warm evening light from the right. No letters, no numbers, no ground, nothing else. The object: the big old rusty iron PADLOCK of the attached painting, broken open: its bow torn out of the body on one side and standing wide, the body dented and cracked, a short end of heavy chain with a burst link still hanging from the bow, seen from the front, large. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "cap_ody.png"
+ ]
+}

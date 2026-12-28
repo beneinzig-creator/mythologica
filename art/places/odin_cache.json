@@ -1,0 +1,13 @@
+{
+ "id": "odin_cache_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Andvari's hiding place in the Norse mountains: seen from INSIDE a black wet cave behind a waterfall. Behind, across the whole middle of the background, the waterfall comes down as one broad torn curtain of falling water, cold pale grey daylight glimmering through it. In the middle, large, near the viewer, seen clearly from above, lies one shallow round rock pool of dark clear water, a wide oval in the lower middle of the picture. Deep under its surface, blurred and half hidden, a dull red-gold glimmer, nothing clearly to be seen. A heavy old fishing net of tarred rope hangs down from a crooked iron hook and a wooden beam above the pool and dips slack into the water. Left and right of the pool level wet black rock, bare and clear. At the far left the skeleton of a big pike hangs on the wall, at the far right a small old dwarf's anvil and tongs furred with rust. Ice at the edges. No people, no dwarf, no flames, no coins lying about. Cold, greedy, secret. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

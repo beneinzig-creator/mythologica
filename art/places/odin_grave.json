@@ -1,0 +1,13 @@
+{
+ "id": "odin_grave_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. Inside a Norse warrior's burial mound, a low long chamber built of huge rough dark stones and black oak beams, frost on every edge. In the middle, near the viewer, large, a broad low doorway of two upright stones and a massive lintel is closed by one heavy flat blocking stone, rough, dark, bare, with no writing and no carving, standing upright; it is a little too narrow, and through the gap along its left edge warm torchlight falls in a thin orange strip. On the ground in front of it, a level floor of frozen earth, empty and clear. To the left on a stone ledge lies the long skull of a horse and its bridle; the bones of the horse lie in the shadow. To the right stands a splintered round shield, a spear leaning beside it. Through the gap over the top of the blocking stone one sees, dim in the warm light, only the crest of an old iron helmet of someone sitting upright inside. One torch in an iron ring on the left wall, burning low and warm. No blue or green light, no women, no ghost, no blood. Heavy, silent, watched. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

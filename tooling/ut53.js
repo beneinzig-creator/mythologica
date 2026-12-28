@@ -2,7 +2,7 @@
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 const store={};const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[]}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e.replace(/\bconst /g,"var "),ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const A3=()=>R("setChar('ody');newRun();G.p.recs=[...'spear,spear,sailor,sailor,peltast,peltast,hopl,hopl,thess,thess,ox,ox,camp,argus,charon'.split(',')].map(id=>({id,a:0,d:0,c:0,s:0,k:0,fl:0}));G.a2='odin';A2R='odin';G.p.life=10;startAct3()");
 const reg=(name)=>R(`(()=>{const i=A3.en.findIndex(x=>x.n==${JSON.stringify(name)});G.rt[G.fi]=i;G.elt=0;G.boss=0;fight();G.e.bf.push(mk(A3.en[i].mt));return i})()`);
 const elite=(name)=>R(`(()=>{const k=ELITES.findIndex(x=>x.n==${JSON.stringify(name)});G.elt=k+1;G.boss=0;fight();G.e.bf.push(mk(ELITES[k].mt));return k})()`);

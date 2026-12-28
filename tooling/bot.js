@@ -79,6 +79,8 @@ function botBlock(){trk();botHades();const p=G.p,c=G.cmb,A=c.atk.map(u=>G.e.bf.f
   let b=bl.filter(x=>pwr(x)>=ah&&th(x)-x.dmg>pwr(a)).sort((x,y)=>cost(x)-cost(y))[0]||bl.filter(x=>th(x)-x.dmg>pwr(a)).sort((x,y)=>cost(x)-cost(y))[0]||bl.filter(x=>pwr(x)>=ah&&val(x)<=val(a)).sort((x,y)=>val(x)-val(y))[0];
   const tg=c.tg&&c.tg[a.u]?p.bf.find(x=>x.u==c.tg[a.u]):null;
   if(!b&&(tot>=p.life-4||(tg&&th(tg)-tg.dmg<=cdmg(a)&&val(tg)>=6)))b=bl.sort((x,y)=>val(x)-val(y))[0];
+  /* a monster hits every single turn: put the cheapest body in front once two more hits would be deadly */
+  if(!b&&G.mon&&a===G.mon.c&&!tg&&p.life<=pwr(a)*3)b=bl.sort((x,y)=>val(x)-val(y))[0];
   if(b){used.add(b.u);hd('p:'+b.u);hd('e:'+a.u)}}
  if(G.ch==='odin')odinBlockTricks(used);
  if(G.ch==='wukong')wkBlockTricks(used);
@@ -119,13 +121,14 @@ function botLoc(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
   break}
  if(G.phase==='loc')bt('hdone')}
 var OPPD=[0,0,0,0,0,0];
-function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
+function botScore(n){const p=G.p;if(n.t=='fight')return n.cleared||G.fi>=FLOORS?0:3;if(n.done||n.t=='start'||G.act<1)return 0;
  if(n.t=='altar')return 10;if(n.t=='craft')return 8;if(n.t=='camp')return p.life<=p.max-6?9:(p.life<=p.max-4?4:0);return 0}
 var FOSET=0;
 function botMap(){const W=G.web,N=W.nodes;if(typeof FOPP!=='undefined'&&FOPP>=200&&!FOSET){FOSET=1;G.boss=1;G.bi=FOPP-200;G.phase='main';fight();return}if(typeof FOPP!=='undefined'&&FOPP>=0&&!FOSET){FOSET=1;N.forEach(n=>{if(n.t=='fight'){n.o=FOPP;n.el=FOPP>=100?FOPP-99:0}})}
  const dist=N.map(()=>1e9),prev=N.map(()=>-1),done=N.map(()=>false);dist[G.pos]=0;
  for(let k=0;k<N.length;k++){let a=-1;N.forEach((n,i)=>{if(!done[i]&&(a<0||dist[i]<dist[a]))a=i});if(a<0||dist[a]>=1e9)break;done[a]=true;N[a].adj.forEach(b=>{const c=dist[a]+1+(N[b].t=='fight'&&!N[b].cleared?4:0);if(c<dist[b]){dist[b]=c;prev[b]=a}})}
  let best=-1,bs=-1e9;N.forEach((n,i)=>{const s=botScore(n);if(i==G.pos||s<=0||dist[i]>=1e9)return;const real=dist[i]-(n.t=='fight'&&!n.cleared?4:0),v=s-1.2*real+Math.random()*.5;if(v>bs){bs=v;best=i}});
+ if(best<0&&G.fi>=FLOORS&&!G.spent&&dist[0]<1e9){if(G.pos==0)return bt('go0');best=0}/* enough wins: home to the altar, the fights left over stay open */
  if(best<0){const adj=N[G.pos].adj;best=adj[Math.random()*adj.length|0];return bt('go'+best)}
  let st=best;while(prev[st]!=G.pos&&prev[st]>=0)st=prev[st];bt('go'+st)}
 
@@ -530,6 +533,12 @@ const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
  if(id=='goath')return n>=2&&cr(G.e).length>=2?{}:null;
  if(EVX.includes(id)||EVG.includes(id)){const t=thBestOwn(cr(p),x=>!amOf(x).some(a=>a.id==id));return t?{t:'p:'+t.u}:null}
  return _pl.apply(this,arguments)}}
+/* one-use cards (patch_events2): kept until they are worth it */
+Object.assign(RATE,{arsand:7,arshld:7,arplat:8,arspr:7.5,arblad:8,arveno:7,dvbolt:9,dvamb:7,dvins:9,dvfury:8,dvwave:8,dvhorn:8});
+{const _pl=plan;plan=function(c){const p=G.p,id=c.id;if(typeof GODS=='undefined'||!GODS.includes(id))return _pl.apply(this,arguments);const E=cr(G.e),hard=G.boss||G.elt||p.life<=p.max/2;
+ if(id=='dvbolt'){const t=thBestFoe(E,x=>!has(x,'w'));return t&&(hard?t.a+t.d>=5:t.a+t.d>=8)?{t:'e:'+t.u}:null}
+ if(id=='dvamb')return p.life<=p.max-12&&p.life<=p.max/2?{}:null;if(id=='dvins'||id=='dvhorn')return hard&&p.hand.length<=4&&p.deck.length>=3?{}:null;
+ if(id=='dvfury')return hard&&cr(p).filter(x=>!x.tap&&!x.sick).length>=2?{}:null;return hard&&E.length>=3?{}:null}}
 function botTorn(){for(let k=0;k<3&&evAsks();k++){const v=G.tpk.map(u=>evZone().find(x=>x.u==u)),j=v.map((x,j)=>j).sort((a,b)=>(RATE[v[b].id]==null?5:RATE[v[b].id])-(RATE[v[a].id]==null?5:RATE[v[a].id]))[0];bt('tpk'+j)}}
 {const _ex=exec;exec=function(){const r=_ex.apply(this,arguments);botTorn();return r}}
 {const _bm=botMain;botMain=function(){botTorn();return _bm.apply(this,arguments)}}
@@ -544,8 +553,11 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
  for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
   if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
   else if(nd.t=='fount')bt(p.life<=p.max-8&&p.life<p.max*.6?'evsbathe':'evsdrink');
+  else if(nd.t=='captive'){if(p.life>5)bt('evsfree');else break}
   else if(nd.t=='library'){for(let k=0;k<6&&!u.t;k++){const r=evPages(nd)[u.pg||0];bt((RATE[r.id]==null?5:RATE[r.id])+(RAR[r.id]=='L'?2:0)>=8?'evstake':(u.pg||0)>=4?'evstake':'evsturn')}}
   else if(nd.t=='occult'){botRit(nd);break}
+  else if(nd.t=='fates')bt('evsweave');
+  else if(nd.t=='godsend'||nd.t=='armory'){const L=evThree(nd),j=L.map((x,j)=>j).sort((a,b)=>botMkVal(L[b])-botMkVal(L[a]))[0];bt('evst'+j);if(G.phase=='evt'){const w=evArmy().sort((a,b)=>b.c.a+b.c.d-a.c.a-a.c.d)[0];if(w)bt('evc'+w.i)}if(!u.t)break}
   else if(nd.t=='oracle')break;else if(nd.t=='cache'||nd.t=='grave'){botLoot(nd);break}
   else{botDen(nd);break}
   for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}
@@ -556,3 +568,6 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
 function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','anvil','cut','dice','wheel','cups'].find(k=>u.gm.includes(k)&&!DEN[k][3](p)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
  const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
  else{const i=p.recs.map((r,i)=>i).filter(i=>denOk(S.g,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b]))[0];bt('evc'+i)}}}
+
+/* a place that is not a fight asks first (patch_passby): stop where there is something to gain, otherwise pass and leave it for later */
+{const _bm=botMap;botMap=function(){if(G.ask)return bt(botScore(G.web.nodes[G.pos])>0?'askin':'askby');return _bm.apply(this,arguments)}}

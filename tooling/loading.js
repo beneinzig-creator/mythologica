@@ -29,7 +29,7 @@ const AL=(()=>{
  const cards=ids=>{const L=[];for(const id of ids){if(!id||!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}return L};
  const dir=(d,re)=>man?Object.keys(man).filter(p=>p.startsWith(d)&&!p.slice(d.length).includes('/')&&(!re||re.test(p.slice(d.length)))):[];
  function realmFoes(r,web){const S=r=='act3'?A3:CHARS[r],F=[];
-  if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}}
+  if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}else if(n.t=='sleep')F.push(ELITES[MONI])}
   else F.push(...S.en,...(S.el||[]).map(i=>ELITES[i]));
   F.push(...(S.bo||[]).map(i=>BOSS[i]));if(r=='act3'&&S.fin>=0)F.push(BOSS[S.fin]);return[...new Set(F.filter(Boolean))]}
  function list(r,h,web,recs){const L=[],C=CHARS[h];
@@ -39,6 +39,10 @@ const AL=(()=>{
   L.push(...dir('art/game/map3d/'+r+'/'),...dir('art/game/map3d/ui/',r=='ody'?/^[a-z]+\.webp$/:new RegExp('^(tip|[a-z]+_'+r+')\\.webp$')));
   L.push(...dir('art/game/scenes/',new RegExp('^s_'+SCP[r]+(r=='ody'?'(?!odin_|wk_|th_|a3_)':'')+'(?!tut)')));
   L.push(...cards([...C.staples,...C.pool,...(recs||[]).map(x=>x&&x.id||x)]),...dir('art/game/cards/'+h+'/'));
+  L.push(...dir('art/game/first/',new RegExp('^'+h+'_')));
+  if(web&&web.nodes.some(n=>n.ch))L.push(...dir('art/game/places/',/^ch_/));
+  if(web&&web.nodes.some(n=>n.t=='armory'||n.t=='godsend'))L.push(...dir('art/game/places/',/^it_/));
+  if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
   for(const n of snd){const p=n.split('/');if(p[0]=='sfx'||p[0]=='hero'&&p[1]==h||p[0]=='foe'&&fg.has(p[1])||p[0]=='music'&&(p[1].startsWith(MUS[r]+'-')||[...fg].some(f=>p[1].startsWith('foe-'+f+'-'))))L.push('audio/'+n+'.mp3')}

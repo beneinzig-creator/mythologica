@@ -1,0 +1,13 @@
+{
+ "id": "odin_dice",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Parts for painted game dice. Six separate things in a strict grid, three in the upper row and three in the lower row, all equally large, each alone in the middle of its own cell, none touching another, even soft dim light. Things 1, 2, 3, 4 and 5: five plain square plates, each one face of a big old die seen exactly from the front, flat, perfectly square, with only slightly rounded worn corners, of old grey-brown elk antler with fine grain and dark worn edges, each a little differently worn, completely blank: no dots, no marks, no numbers, no letters. Thing 6, lower right: one single carved ring with a dot in its middle, burnt dark brown into antler, seen exactly from the front, round. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "h_altar.png"
+ ]
+}

@@ -8,7 +8,7 @@ const el=()=>({style:{setProperty(){},removeProperty(){}},classList:{add(){},rem
 const app=el();
 const ctx=vm.createContext({window:{},console,localStorage,setTimeout:()=>{},clearTimeout:()=>{},requestAnimationFrame:()=>{},MutationObserver:function(){this.observe=()=>{}},
  document:{getElementById:id=>id=='app'?app:null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:el,body:el(),head:el(),documentElement:el()}});
-vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
+vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
 const fresh=()=>R("tutStart(TUT.findIndex(L=>L.id=='odin1'));delete G.tut;G.ch='wukong';CH='wukong';G.p.bf=[];G.e.bf=[];G.phase='main';G.cmb=0;G.pend=0;wkUp(G.p);G.p.mana=20;G.p.deck=Array.from({length:10},()=>mk('wmonk'))");
 const play=(id,tgt)=>{R(`G.p.hand.push(mk('${id}'))`);const u=R('G.p.hand[G.p.hand.length-1].u');R(`hd0('h:${u}')`);if(tgt&&R('!!G.mode'))R(`hd0('${tgt}')`)};
 const foe=()=>{R("G.e.bf=[mk('wgate')];G.e.bf[0].dmg=0");return 'e:'+R('G.e.bf[0].u')};

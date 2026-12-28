@@ -1,0 +1,13 @@
+{
+ "id": "ody_grave_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A very wide panorama (twice as wide as high), seen from the height of a standing person's chest. The grave of the hero Ajax on the empty shore at Troy, the last dull red of dusk under heavy violet-black clouds. In the middle, large, near the viewer, lies a low long burial mound of dark earth and rough stones, its front closed by one heavy, long, flat gravestone lying at a slight slant towards the viewer, cracked, grey, bare, with no writing. At the head of the grave, behind the slab and rising above it, stands his colossal tower shield, taller than a man, seven layers of ox hide faced with dark battered bronze, planted upright like a tombstone; on top of it hangs his bronze Corinthian helmet with a torn black horsehair crest, its eye holes black and empty, tilted down as if it watches whoever comes near. Dead, dry flowers and a broken spear lie at the foot. The slab itself is bare and clear. Left and right the lonely beach, thin dead grass bent by the wind, black ships far off on the dark sea, far away the burnt broken walls of Troy. No living people, no body to be seen, no flames, no ghost. Heavy, angry, sorrowful, a little wrong. Both attached pictures only show the hand to paint it in, not what to paint: take none of their objects, people or places. Exactly the brushwork and depth of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_oracle_a.png",
+  "q_den_b.png"
+ ]
+}

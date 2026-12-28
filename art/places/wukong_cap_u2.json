@@ -1,0 +1,14 @@
+{
+ "id": "up_wukong",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A model sheet for an animation: exactly TWO full figures of THE SAME MAN side by side, clearly apart, on an empty transparent background, at the same scale, on the same ground line, seen straight from the front: the man of the first attached sheet, same face, robe, light and brushwork, eyes level, looking at us. Left: he is just getting up, on one knee, both hands pressed on the other knee, back bent, head raised. Right: he is half risen, legs still bent, one hand on his thigh, shoulders low, head raised. Unhurt, fully clothed, no ground, no shadow, no other things. Every object is a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wk_wukong.png",
+  "cap_wukong2.png"
+ ]
+}

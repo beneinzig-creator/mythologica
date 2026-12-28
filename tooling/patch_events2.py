@@ -1,0 +1,101 @@
+# patch_events2 (Ben, 2026-12-28): the Fates (change who goes first), the Armory (an item bound to one army member), the Godsend (one-use cards) and the
+# small chest (a bonus beside an ordinary stop, never a spot of its own). Runs after patch_events and patch_monster; needs patch_firstturn.
+# Screens: fates-armory-godsend-chest-screens.md. Test: ut93_events2.js.
+def _e2(a,b):
+    global out
+    assert out.count(a)==1,('patch_events2',out.count(a),a[:80]);out=out.replace(a,b)
+_e2("const bury=(s,c)=>{if(boneBack(s,c))return;","const bury=(s,c)=>{if(c.burn)return;if(boneBack(s,c))return;")
+_e2("{if(a.ren){s.bf.splice(s.bf.indexOf(a),1);log(D[a.id][0]+' is lost with its wearer.');continue}","{if(a.ren||a.bd){s.bf.splice(s.bf.indexOf(a),1);log(D[a.id][0]+(a.bd?' leaves with its wearer.':' is lost with its wearer.'));continue}")
+_e2("function thWear(a,t,s,free){if(!a||!t||!s)return 'Cancelled.';","function thWear(a,t,s,free){if(!a||!t||!s)return 'Cancelled.';if(a.bd)return D[a.id][0]+' was made for its wearer.';")
+_JSE2=r"""
+/* ===== patch_events2: the Fates, the Armory, the Godsend, the small chest ===== */
+const ARMO=['arsand','arshld','arplat','arspr','arblad','arveno'],GODS=['dvbolt','dvamb','dvins','dvfury','dvwave','dvhorn'];
+Object.assign(D,{
+arsand:['Winged Sandals',1,'A',0,0,'','The army member wearing it gets +1/+1 and Charge.','👡','N'],
+arshld:['Tower Shield',1,'A',0,0,'','The army member wearing it gets +0/+4 and Ward.','🛡️','N'],
+arplat:['Bronze Breastplate',1,'A',0,0,'','The army member wearing it gets +2/+3.','🦺','N'],
+arspr:['Long Spear',1,'A',0,0,'','The army member wearing it gets +3/+1.','🔱','N'],
+arblad:['Thirsty Blade',1,'A',0,0,'','The army member wearing it gets +2/+1 and Draining.','🗡️','N'],
+arveno:["Hydra's Fang",1,'A',0,0,'','The army member wearing it gets +1/+1 and Venomous.','🐍','N'],
+dvbolt:['Thunderbolt',0,'S',0,0,'','Destroy target opposing army member. Leaves your deck for good when played.','⚡','N'],
+dvamb:['Ambrosia',0,'S',0,0,'','Heal 12 life. Leaves your deck for good when played.','🍯','N'],
+dvins:['Divine Insight',0,'S',0,0,'','Draw 4 cards. Leaves your deck for good when played.','👁️','N'],
+dvfury:['Divine Fury',0,'S',0,0,'','Your army members get +3/+3 this turn. Leaves your deck for good when played.','🔥','N'],
+dvwave:['The Great Wave',0,'S',0,0,'',"Return all opposing army members to their owner's hand. Leaves your deck for good when played.",'🌊','N'],
+dvhorn:['Horn of Plenty',0,'S',0,0,'','Gain 3 mana. Draw 2 cards. Leaves your deck for good when played.','📯','N']});
+Object.assign(AMU,{arsand:{eq:0,p:1,h:1,k:'h'},arshld:{eq:0,h:4,k:'w'},arplat:{eq:0,p:2,h:3},arspr:{eq:0,p:3,h:1},arblad:{eq:0,p:2,h:1,k:'d'},arveno:{eq:0,p:1,h:1,k:'v'}});
+ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Godsend'});TS.dvbolt='x';
+/* one use: the card is noted when played and taken out of the deck once the fight is over. During the fight only G knows, so Undo gives it back */
+const god1=f=>(s,o,t)=>{const c=CUR;f(s,o,t);if(c&&!c.burn){c.burn=1;const i=c.rec&&G.p.recs?G.p.recs.indexOf(c.rec):-1;if(i>=0)(G.gone=G.gone||[]).push(i);log(D[c.id][0]+' is spent, and gone for good.');try{window.godFx&&window.godFx(c)}catch(e){}}};
+Object.assign(FX,{
+dvbolt:god1((s,o,t)=>{if(t&&typeof t=='object')destroyIt(o,t)}),
+dvamb:god1(s=>{s.life=Math.min(healCapX(s),s.life+12)}),
+dvins:god1(s=>draw(s,4)),
+dvfury:god1(s=>cr(s).forEach(c=>{c.ta+=3;c.td+=3})),
+dvwave:god1((s,o)=>cr(o).slice().forEach(c=>bounce(c))),
+dvhorn:god1(s=>{s.mana+=3;draw(s,2)})});
+function godBurn(){if(G&&G.gone&&G.gone.length&&G.p&&G.p.recs){const g=G.gone;G.gone=0;G.p.recs=G.p.recs.filter((r,i)=>!(g.includes(i)&&GODS.includes(r.id)))}}
+{const _f=fight;fight=function(){godBurn();return _f.apply(this,arguments)}}
+{const _k=kOpts;kOpts=function(c){return c&&GODS.includes(c.id)?[]:_k.apply(this,arguments)}}
+/* the Armory: r.arm lists the items bound to a card in the deck ('arsand,arspr'); each enters play with it, free and already worn */
+const armOf=r=>r&&r.arm?String(r.arm).split(','):[];
+{const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(G&&s===G.p&&isC(c)&&s.bf.includes(c))for(const id of armOf(c.rec)){if(s.bf.some(a=>a.bd&&a.on===c.u&&a.id==id))continue;const a=mk(id);a.bd=1;a.on=c.u;a.sick=0;s.bf.push(a);if((AMU[id].k||'').includes('h'))c.sick=0}}catch(e){}return r}}
+{const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.arm&&!(sideOf(c)))armOf(c.rec).forEach(id=>L.push('<b>Always wears '+D[id][0]+'</b>: '+D[id][6]));return _t.apply(this,arguments)}}
+/* ---- the three places ---- */
+Object.assign(EV,{fates:{n:'The Fates',edge:0},armory:{n:'Armory',edge:1},godsend:{n:'Godsend',edge:0}});
+Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['✨','Godsend']});
+Object.assign(EVR,{
+fates:{ody:['The Three Fates','Clotho spins, Lachesis measures, Atropos holds the shears. One of these threads is yours.'],odin:['The Norns','At the well under Yggdrasil, three women carve what will be. They have left a little room.'],wukong:['The Book of Life and Death','He once struck his own name from these pages. The clerk has not forgotten, and slides you the brush.'],thoth:['The Seven Hathors','They stand at every cradle and name the fate that waits. Tonight they will hear you out.'],act3:['The Casting of Lots','The lot is cast into the lap. This once, you may choose how it is thrown.']},
+armory:{ody:['The Forge of Hephaestus','The lame smith does not look up. Three pieces lie finished beside the anvil.'],odin:['The Forge of Brokk and Sindri','Two dwarves made the hammer of Thor here, and it came out a little short in the handle.'],wukong:['The Armory of Aolai','He emptied it once to arm his monkeys. A few good pieces were overlooked.'],thoth:['The Arsenal of Neith','The goddess who weaves the world also keeps its arrows.'],act3:['The House of the Forest','King Solomon hung his golden shields here. Some still hang.']},
+godsend:{ody:['Hermes on the Road','A young man with a staff, where no one stood a moment ago. He has brought you something.'],odin:["Idunn's Basket",'The gods stay young on what she carries. She can spare one gift.'],wukong:["Guanyin's Mercy",'She once gave him three hairs that would save his life. She has come to do it again.'],thoth:['The Mercy of Isis','She has tricked a god for less. Take one, and use it well.'],act3:['Bread from Heaven','It lies on the ground at dawn, and will not keep.']}});
+Object.assign(EVTIP,{fates:'Free. Change your chance to go first, or sell some of it for a Rare card.',armory:'Free. Choose 1 of 3 items for one of your army members, who always enters play wearing it.',godsend:'Free. Choose 1 of 3 powerful cards. Each can be played only once, ever.'});
+const FTEV=['fates','armory','godsend'];
+function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(ARMO.slice()).slice(0,3):nd.t=='godsend'?sh(GODS.slice()).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
+const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
+{const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'';
+ return [['tight','Pull it tight','Nothing','You are certain to go first in your next 2 fights',full],['weave','Weave it in','Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell','Sell it','-20% to go first for the rest of this act ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
+{const _s=evStart;evStart=function(k){const nd=mkNode(),u=nd.used||(nd.used={});if(!FTEV.includes(nd.t))return _s.apply(this,arguments);if(u.t)return render();const nm=evInfo(nd.t)[0];
+ if(nd.t=='fates'){const o=evOpts(nd).find(x=>x[0]==k);if(!o||o[4])return render();
+  if(k=='tight'){ftAdd('fates',100,{fights:2,t:nm});return evEnd('The thread is pulled tight. You go first in your next 2 fights.')}
+  if(k=='weave')return evEnd('A gold strand is woven in. You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
+  ftAdd('fates',-20,{act:1,t:nm});u.sold=1;return evGo({k:'fp'})}
+ const i=+k.slice(1),id=evThree(nd)[i];if(!id)return render();
+ if(nd.t=='godsend'){G.p.recs.push(nrMk(id));u.got=id;return evEnd(D[id][0]+' joins your deck. It can be played only once.')}
+ if(!evArmy().length){G.hubMsg='You have no army member to wear it.';return render()}return evGo({k:'aw',i})}}
+{const _b=evBt;evBt=function(b){const S=G.evs,nd=mkNode(),p=G.p;if(!FTEV.includes(nd.t))return _b.apply(this,arguments);if(!S)return;const i=+b.slice(3);
+ if(S.k=='fp'&&b.startsWith('evp')){const id=evThree(nd)[i];if(!id)return;p.recs.push(nrMk(id));nd.used.got=id;return evEnd(D[id][0]+' joins your deck.')}
+ if(S.k=='aw'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}const r=p.recs[i],id=evThree(nd)[S.i];if(!b.startsWith('evc')||!r||!isC(mk(r.id))||armOf(r).includes(id))return;r.arm=armOf(r).concat(id).join();nd.used.got=id;return evEnd(D[r.id][0]+' will always enter play wearing '+D[id][0]+'.')}}}
+{const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t!='armory'&&nd.t!='godsend')return _r.apply(this,arguments);try{otgInit()}catch(e){}const I=evInfo(nd.t),L=u.t?[]:evThree(nd);
+ document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(${nd.t=='armory'?'#4a2412,#120805':'#5a4a1e,#14100a'})"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div><div class="evloot evthree">${u.t?(u.got?`<div class="evlc">${card(mk(u.got),'v:0')}</div>`:''):L.map((id,i)=>`<div class="evit"><div class="evc1">${card(mk(id),'v:'+i)}</div><button class="b" data-b="evst${i}">Choose</button></div>`).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(u.t?'You have already used this place.':nd.t=='armory'?'Choose one, then choose who wears it. It costs no mana.':'Choose one. It costs nothing to play, and it is gone once played.')}</div></div>`}}
+{const _r=renderEvt;renderEvt=function(){const nd=mkNode(),S=G.evs;if(S.k=='chest')return chRender();if(!FTEV.includes(nd.t))return _r.apply(this,arguments);let ttl,sub,h;
+ if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time until this act ends.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
+ document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub}</div></div></div>`}}
+/* ---- the small chest: n.ch=1 on an ordinary stop. It opens by itself when you stand there with nothing else going on ---- */
+const CHSTN=[.2,.45,.35],CHSTW={act:30,heal:25,card:20,up:15,rare:10};/* how often a map has 0, 1 or 2 chests; what is inside, in percent */
+{const _a=evAdd;evAdd=function(){const W=_a.apply(this,arguments);try{if(EVK){let r=Math.random(),n=0;while(n<2&&(r-=CHSTN[n])>=0)n++;sh(W.nodes.filter(x=>x.t!='start'&&x.id>5&&!EV[x.t])).slice(0,n).forEach(x=>x.ch=1)}}catch(e){}return W}}
+function chRoll(){let x=Math.random()*100;for(const k in CHSTW){x-=CHSTW[k];if(x<0)return k}return 'act'}
+function chOpen(k){const nd=mkNode(),p=G.p,back=G.phase;nd.ch=0;k=k||chRoll();const U=p.recs.filter(mkUpgable);if(k=='up'&&!U.length)k='act';const S={k:'chest',w:k,back};
+ if(k=='act'){G.act++;S.ttl='1 action'}
+ if(k=='heal'){const b=p.life;p.life=Math.min(healCapX(p),b+5);S.ttl='You heal '+(p.life-b)+' life'}
+ if(k=='up'){const r=mkAny(U),o=sh(upgOpts(r))[0];S.how=koLabel(o,mk(r.id,r));KO[o][1](r);r.k++;S.r={...r};S.ttl=D[r.id][0]+' is upgraded'}
+ if(k=='card'||k=='rare'){S.r=nrMk(mkRandOf(k=='rare'?'R':'U'));S.tk=1;S.ttl=D[S.r.id][0]}
+ if(typeof botMarket=='function'){if(S.tk&&botMkVal(S.r.id)>=6)p.recs.push(S.r);return}
+ G.evs=S;G.phase='evt';G.lib=0}
+function chBt(b){const S=G.evs;if(b!='evk'&&b!='evb'||b=='evb'&&!S.tk)return;if(S.tk&&b=='evk')G.p.recs.push(S.r);G.evs=0;G.phase=S.back;G.hubMsg='';render()}
+function chRender(){const S=G.evs;document.getElementById('app').innerHTML=`<div class="ov rmv mkov chov"><div class="ovb"><div class="dsub">A small chest</div><div class="ovt">${S.ttl}</div><div class="lib">${S.r?`<div class="big">${card(mk(S.r.id,S.r),'v:0')}</div>`:`<div class="chb">${S.w=='act'?'⚡':'❤️'}</div>`}</div><div class="dsub">${S.how?S.how+'. ':''}<button class="b" data-b="evk">${S.tk?'Take it':'Continue'}</button>${S.tk?' <button class="b" data-b="evb">Leave it</button>':''}</div></div></div>`}
+{const _r=render0;render0=function(){if(G&&G.p&&G.web){if(['map','loc','draft','bossp','otg','remove','evt','mkt'].includes(G.phase))godBurn();
+  if((G.phase=='map'||G.phase=='loc')&&!G.evs&&!G.mkPend&&!G.tut){const nd=mkNode();if(nd&&nd.ch&&!(nd.t=='fight'&&!nd.cleared))chOpen()}
+  if(G.phase=='evt'&&G.evs&&G.evs.k=='chest')return chRender()}
+ return _r.apply(this,arguments)}}
+{const _b=bt0;bt0=function(b){if(G&&G.phase=='evt'&&G.evs&&G.evs.k=='chest')return chBt(b);return _b.apply(this,arguments)}}
+{const _t=evTag;evTag=function(n){return _t.apply(this,arguments)+(n&&n.ch?'<i class="evch">Chest</i>':'')}}
+{const _t=nodeTip;nodeTip=function(n){return _t.apply(this,arguments)+(n&&n.ch?'<br><i>A small chest lies here.</i>':'')}}
+try{const st=document.createElement('style');st.id='pevt2';st.textContent=`
+.wn .evch{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font:700 12px/1 var(--fd);font-style:normal;color:#2a1a08;background:linear-gradient(#f3d58a,#c8922e);border:1px solid #6b4a16;border-radius:4px;padding:3px 7px;pointer-events:none;z-index:3}
+html.ph .wn .evch{font-size:9px;padding:2px 4px;top:-11px}
+.evthree{zoom:1.5}html.ph .evthree{zoom:1}@media (max-height:620px){.evthree{zoom:1}}
+.chb{font-size:96px;line-height:1.4;text-align:center;width:100%}html.ph .chb{font-size:50px}
+`;document.body.appendChild(st)}catch(e){}
+"""
+out = out[:out.rindex("</script>")] + _JSE2 + "\n</script>" + out[out.rindex("</script>")+9:]
