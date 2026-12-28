@@ -17,4 +17,9 @@ R(`fGain(G.e,5)`);ok('fGain leaves a full opponent at 30',R(`G.e.life`)===30);
 R(`G.p.life=8`);ok("Odin's Rage-safe heal gives the full amount",R(`hcap(G.p,5)`)===5);
 ok('no heal clamp to max left for you in the code',!/Math\.min\((?:G\.)?p\.max,/.test(src));
 ok('Rest / Heal buttons no longer disabled at full life',!/\|\|p\.life>=p\.max/.test(src));
+// in a real run: at a campfire, in a fight, and after Undo's restore (instCap once held life at the maximum)
+R(`setChar('ody');G=null;newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=18;var CN=G.web.nodes.find(n=>n.t=='camp');CN.used={};CN.done=0;G.pos=CN.id;G.phase='loc';G.act=2;instCap();bt('hheal')`);
+ok('campfire: 18 + 6 = 24',R('G.p.life')===24&&R('G.act')===1);
+R(`G.phase='map';G.elt=0;G.boss=0;G.rt[G.fi]=1;fight()`);ok('the 24 is kept when a fight starts',R('G.p.life')===24);
+R(`G.p.life+=5;chk()`);ok('healing in a fight goes on above it',R('G.p.life')===29);R(`G.p.life-=4;chk()`);ok('damage comes off the real total',R('G.p.life')===25);
 console.log(f?'FAILED '+f:'ALL OK ('+n+' checks)');

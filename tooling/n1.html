@@ -706,7 +706,7 @@ function nodeTip(n){const o=n.t=='fight'?fo(n.o):0,u=n.used||{};
 if(n.closed)return`<b>${o.n}</b><br>The way is closed. Four victories are enough: return to the altar where you set out.`;if(n.neutral)return`<b>Neutral space</b><br>${o.n} has already been defeated, so nothing is left here.`;if(n.t=='fight')return n.cleared?`<b>${o.n}</b><br>Defeated.`:`<b>${o.n}</b>${foeLore(o)?`<br><span class="flore">${sent1(foeLore(o))}</span>`:''}<br>${o.hint}<br><i>${n.el?'Elite. Victory: +1 victory point, +3 action points and a free draft with better odds of rare cards.':'Victory: +1 victory point, +2 action points.'}</i>`;
 if(n.t=='start')return G.fi>=FLOORS&&!G.spent?'<b>Altar to the One True God</b><br>Offer your four victory points here to face a guardian of '+RWORD()+'.':'All journeys must begin somewhere';
 const dn=n.done?'<br><i>You have already used this place.</i>':'';
-if(n.t=='camp')return'<b>Campfire</b><br>Spend 1 action point to heal 6 life (never above your maximum). Up to 2 times.'+dn;
+if(n.t=='camp')return'<b>Campfire</b><br>Spend 1 action point to heal 6 life, even above your maximum. Up to 2 times.'+dn;
 if(n.t=='craft')return'<b>Crafting table</b><br>Spend 1 action point to draft a card or remove a card.'+dn;
 return'<b>Altar</b><br>Spend 1 action point to duplicate a card (once) and 1 to upgrade any card (once). Legendary cards cannot be duplicated or upgraded here.'+dn}
 const NMD={ody:'',odin:'odin/',wukong:'wukong/',thoth:'thoth/',act3:'act3/'};function NMED(n){try{if(!n||n.t=='fight'||!LOCN[n.t])return '';const ga=n.t=='start'&&G.fi>=FLOORS&&!G.spent,t=ga?'greataltar':n.t,d=NMD[typeof RLM=='function'?RLM():'ody'];if(d==null)return '';return '<img class="ico med nmed" src="art/game/icons/'+d+'node_'+t+'.png" alt="'+(ga?'Great altar':LOCN[n.t][1])+'" draggable="false" onerror="ldErr(this)">'}catch(e){return ''}}function renderMap(){try{const R=document.documentElement.style;R.setProperty('--b1','#0b1820');R.setProperty('--b2','#1d4452')}catch(e){}
@@ -880,7 +880,7 @@ D.warden[5]+='a';D.phguard[5]+='a';D.hspr[5]+='a';D.sh3[5]+='a';D.cspa[5]+='a';
 EN[0].d.push(...ids('lbow:2,nshade'));EN[3].d.push('curse');EN[4].d.push('trident');EN[5].d.push(...ids('cbow:2,javel'));
 D.hurl[6]=D.javel[6]='Deal damage to target army member (opposing casters add more as the run goes on).';
 /* life cap */
-function instCap(){const p=G&&G.p;if(!p)return;const d=Object.getOwnPropertyDescriptor(p,'life');if(!d||d.get)return;let v=d.value;Object.defineProperty(p,'life',{get:()=>v,set:x=>{v=(x>v&&x>p.max)?Math.max(v,p.max):x},enumerable:true,configurable:true});if(v>p.max)v=p.max}
+function instCap(){}
 /* undo */
 let UND=null,UD=0;
 const UNDO_ON=typeof window!=='undefined';

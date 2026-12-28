@@ -16,4 +16,14 @@ for _nm in ('head', 'mid', 'tail', 'A', 'B'):
     _OH_n += _k1 + _k2
     print('overheal', _nm, _k1, _k2)
 assert _OH_n >= 15, _OH_n
+# Dec 2026: patch32's instCap() (from before this patch) still held your life at the maximum, so none of the above showed in play. It now does
+# nothing: life is a plain number again. The campfire's hover text says so too.
+def _ohs(pat, rep):
+    n = 0
+    for _nm in ('head', 'mid', 'tail', 'A', 'B'):
+        k = globals()[_nm].count(pat); n += k
+        globals()[_nm] = globals()[_nm].replace(pat, rep)
+    assert n == 1, (n, pat[:60])
+_ohs("function instCap(){const p=G&&G.p;if(!p)return;const d=Object.getOwnPropertyDescriptor(p,'life');if(!d||d.get)return;let v=d.value;Object.defineProperty(p,'life',{get:()=>v,set:x=>{v=(x>v&&x>p.max)?Math.max(v,p.max):x},enumerable:true,configurable:true});if(v>p.max)v=p.max}", "function instCap(){}")
+_ohs("to heal 6 life (never above your maximum). Up to 2 times.", "to heal 6 life, even above your maximum. Up to 2 times.")
 _b3("showChars();\n</script>", "/* ===== patch_overheal ===== */\nfunction healCapX(s){return (typeof G!='undefined'&&G&&s===G.p)?Infinity:s.max}\nshowChars();\n</script>")
