@@ -78,8 +78,9 @@ html[data-m3r=ody] .m3nav button{background-image:url(art/game/map3d/ui/title.we
 html[data-m3r=ody] .m3nav button i{border-color:#4a1a0c;outline-color:#4a1a0c;box-shadow:none}
 
 /* header in the lettering of the painted places (tooling/places/places.css .phd): no plaque, gold title, italic line */
-html.m3on[data-m3r]:not(.ph) .mapfull .mhd{background:none;border:0;box-shadow:none;filter:none;margin-top:0;padding:max(14px,2.2vh) 0 0;gap:0;max-width:calc(100vw - 220px)}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd{pointer-events:none;background:none;border:0;box-shadow:none;filter:none;margin-top:0;padding:max(14px,2.2vh) 0 0;gap:0;max-width:calc(100vw - 220px)}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd::before{content:'';position:absolute;z-index:-1;inset:0 -16vw -7vh;background:radial-gradient(ellipse 50% 100% at 50% 0,#000000d9,#0009 42%,#0000);pointer-events:none}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd .ovt{font:700 clamp(22px,3.9vh,40px)/1.1 'Cinzel Decorative',Georgia,serif!important;letter-spacing:.05em;color:#f0ddb2;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub{font:italic clamp(15px,2.15vh,22px)/1.35 'IM Fell English','Palatino Linotype',Georgia,serif!important;color:#d9ba7c!important;border:0;padding:0;margin:0;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub b{color:#ffe9b8!important}
+html.m3on[data-m3r]:not(.ph) .mapfull .mhd :is(button,a,.b){pointer-events:auto}
