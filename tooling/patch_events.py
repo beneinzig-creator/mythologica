@@ -28,8 +28,9 @@ _ev("if(isId(x.c,'sigur')){","if(isId(x.c,'dhung')&&x.s.bf.includes(x.c)){const 
 _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* edge: 1 = outer ring only, 0 = anywhere past the first ring, 2 = the middle ring if possible */
-const EV={host:{n:'Friendly hosts',edge:0},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Cursed hero's gravesite",edge:1},den:{n:"Gambler's den",edge:1},fount:{n:'Fountain of youth',edge:1},library:{n:'Forgotten library',edge:0},occult:{n:'Occultist',edge:1},captive:{n:'Prisoner',edge:0}};
-var EVK=3; /* how many a map gets; 6 leaves no repeated regular foe (sims: 0 turns them off) */
+var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
+const EV={host:{n:'Friendly hosts',edge:0,ok:()=>!!HOSTON},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Cursed hero's gravesite",edge:1},den:{n:"Gambler's den",edge:1},fount:{n:'Fountain of youth',edge:1},library:{n:'Forgotten library',edge:0},occult:{n:'Occultist',edge:1},captive:{n:'Prisoner',edge:0}};
+var EVK=6; /* how many a map gets (Ben, Dec 28): one for each of the 6 repeated regular foes, so no foe comes twice (sims: 0 turns them off) */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
  host:{ody:['The Phaeacians','King Alcinous seats every stranger at his table before asking a name.'],odin:["Ægir's Hall",'The sea-giant brews ale for the gods, and tonight there is a place on the bench for you.'],wukong:['Gao Village','Old Squire Gao has not forgotten who rid his house of a demon son-in-law.'],thoth:['House of the Feast','The doors stand open for the festival. No one asks who you are.'],act3:['The Tents of Mamre','Here a stranger is fed first and questioned later, for some have hosted angels unawares.']},
@@ -236,7 +237,7 @@ function evOpts(nd){const u=nd.used,x=[];
  return x}
 /* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
    (a fixed clue would end up in a guide). Weights add up to 100: 70 good, 30 bad. The result stays in nd.used.out={k,good,r?,n?} for the screen */
-const CAPT={join:[20,1],gift:[20,1],heal:[15,1],acts:[15,1],steal:[14,0],stab:[12,0],rob:[4,0]};
+const CAPT={join:[17,1],gift:[17,1],heal:[13,1],acts:[13,1],steal:[19,0],stab:[16,0],rob:[5,0]}/* 60 good, 40 bad (Ben, Dec 28) */;
 function capRoll(){let x=Math.random()*100;for(const k in CAPT){x-=CAPT[k][0];if(x<0)return k}return 'stab'}
 const capLoot=p=>p.recs.filter(r=>['C','U','R'].includes(RAR[r.id])&&LORE[r.id]!='Curse'&&!evBound(r));
 function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t)return render();k=k||capRoll();

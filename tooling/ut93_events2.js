@@ -42,7 +42,7 @@ gs('dvwave',`G.e.bf=[mk('hopl'),mk('spear')]`);R('pl(c)');ok('The Great Wave: al
 gs('dvbolt',`G.e.bf=[mk('gshade'),mk('spear')];var TT0=G.e.bf[0].u`);R(`pl(c);hd('e:'+TT0)`);ok('Thunderbolt: destroys its target',R('G.e.bf.length==1&&G.e.bf[0].id=="spear"&&!G.p.hand.length'));
 gs('dvins');R(`G.phase='map';G.gone=0;const k=kOpts(mk('dvins'))`);ok('godsend: nothing to upgrade',R(`kOpts(mk('dvins')).length`)==0);
 // the chest
-{const c={0:0,1:0,2:0};let bad=0,ev=0;for(let i=0;i<300;i++){R(`setChar('${['ody','odin','wukong','thoth'][i%4]}');G=null;newRun()`);const r=J('(()=>{const L=G.web.nodes.filter(n=>n.ch);return{n:L.length,b:L.filter(n=>n.t=="start"||n.id<6||EV[n.t]).length,e:G.web.ev.length}})()');c[r.n]++;bad+=r.b;if(r.e!=3)ev++}
+{const c={0:0,1:0,2:0};let bad=0,ev=0;for(let i=0;i<300;i++){R(`setChar('${['ody','odin','wukong','thoth'][i%4]}');G=null;newRun()`);const r=J('(()=>{const L=G.web.nodes.filter(n=>n.ch);return{n:L.length,b:L.filter(n=>n.t=="start"||n.id<6||EV[n.t]).length,e:G.web.ev.length}})()');c[r.n]++;bad+=r.b;if(r.e!=6)ev++}
  ok('chest: 0 to 2 on a map, beside ordinary stops only '+JSON.stringify(c),c[0]>30&&c[1]>90&&c[2]>60&&!bad);ok('chest: never costs a special spot',!ev)}
 const chest=(k,life=10)=>{at('fates',life);R(`G.phase='map';G.hubMsg='';ND=G.web.nodes.find(n=>n.t=='camp');G.pos=ND.id;ND.ch=1;chOpen('${k}');render()`)};
 at('fates');R(`ND=G.web.nodes.find(n=>n.t=='camp');ND.ch=1;G.pos=ND.id;G.phase='loc';render()`);ok('chest: opens on arrival',R('G.phase')=='evt'&&R('G.evs.k')=='chest'&&!R('ND.ch'));R(`bt(G.evs.tk?'evb':'evk')`);ok('chest: then the stop itself',R('G.phase')=='loc');

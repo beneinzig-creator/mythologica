@@ -25,6 +25,6 @@ for(const h of ['ody','odin','wukong','thoth'])for(const act of [1,2,3]){const t
  const e=next(1);if(e>=0){const a1=R('G.act'),c=R('G.p.recs.length');go(e);win();ok(t+'an extra elite pays 3 and a card',R('G.act')==a1+3&&R('G.p.recs.length')==c+1)}else ok(t+'an elite is left',false);
  let g=0;while(next()>=0&&g++<20){go(next());win()}while(next(1)>=0&&g++<20){go(next(1));win()}ok(t+'every fight can be fought',next()<0&&next(1)<0&&g<20);
  R(`G.pos=0;G.phase='map';goNode(0)`);ok(t+'then the altar',R('G.phase')=='otg');R(`bt('otgn')`);ok(t+'and back to the map',R('G.phase')=='map');R('otgOffer();bossPick(G.bs[0])');ok(t+'the guardian fight starts',R('G.boss')==1)}
-start('ody',1);R(`G.fi=4;G.gift=1;G.web.nodes.forEach(n=>{if(n.t=='fight'&&!n.cleared){n.cleared=1;n.neutral=1;n.closed=1}});render()`);ok('an old save gets its closed fights back',R(`G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared&&!n.closed&&!n.neutral).length`)>8);
+start('ody',1);R(`G.fi=4;G.gift=1;G.web.nodes.forEach(n=>{if(n.t=='fight'&&!n.cleared){n.cleared=1;n.neutral=1;n.closed=1}});render()`);ok('an old save gets its closed fights back',R(`G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared&&!n.closed&&!n.neutral).length`)==8);
 R(`G.fi=6`);ok('names',R('fgtN(7)')=='Extra fight 3'&&R('fgtN(4)')=='Fight 4 of 4');
 console.log(f?f+' FAILED':'ALL OK',n);process.exit(f?1:0);
