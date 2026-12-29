@@ -10,13 +10,14 @@ vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInConte
 
 // 1. placement
 const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
+const slp=h=>R("MONRDY").includes(h);
 R(`function tally(h,a3){const o={n:0,near:0,inner:0,edge:0,orc:0,twin:0,miss:0,cnt:0,rep:0,el:0,link:0,k:{},hop:{}};let last=[];for(let i=0;i<400;i++){const w=genWeb();G={ch:h,web:w,p:side([],20),a3:a3?1:0,trail:{},pos:0};const N=w.nodes,H=evHops(N),e=N.filter(n=>EV[n.t]);o.n++;if(e.length!=6||new Set(e.map(n=>n.t)).size!=6||N.filter(n=>n.t!='chest').length!=26)o.cnt++;
  e.forEach(n=>{o.k[n.t]=(o.k[n.t]||0)+1;o.hop[H[n.id]]=(o.hop[H[n.id]]||0)+1;if(H[n.id]<2)o.near++;if(n.id<6)o.inner++;if(EV[n.t].edge==1&&n.id<14)o.edge++;if(n.t=='oracle'&&n.id>13)o.orc++;if(n.o!=null||n.el)o.link++});
  const f=N.filter(n=>n.t=='fight'&&!n.el),c={};f.forEach(n=>c[n.o]=(c[n.o]||0)+1);if(Object.values(c).some(v=>v>1))o.twin++;if(EN.some((x,i)=>!c[i]))o.miss++;if(N.filter(n=>n.el).length!=2)o.el++;if(f.length!=6)o.cnt++;
  if(i&&last.join()==w.ev.join())o.rep++;last=w.ev}return o}`);
 for(const h of ['ody','odin','wukong','thoth','act3']){const o=J(`(()=>{setChar('${h=='act3'?'ody':h}');G=null;newRun();${h=='act3'?'applyA3();G.a3=1;':''}return tally('${h=='act3'?'ody':h}',${h=='act3'})})()`);
  ok(h+': 26 stops, 6 different special spots, 6 regular fights',o.cnt==0);ok(h+': none next to the start or on the first ring',o.near==0&&o.inner==0);ok(h+': treasure, grave and gambler only on the outer ring',o.edge==0);ok(h+': oracle never on the outer ring',o.orc==0);
- ok(h+': no foe twice, none missing, 2 elites, no leftovers',o.twin==0&&(h=='act3'||o.miss==0)&&o.el==0&&o.link==0);ok(h+': all of them turn up (hosts and sleeping monster are set aside), never the same six twice running',Object.keys(o.k).length==11&&!o.k.host&&!o.k.sleep&&o.rep==0);console.log('   ',JSON.stringify(o.k),'roads from the start',JSON.stringify(o.hop),h=='act3'?'maps missing a foe '+o.miss:'')}
+ ok(h+': no foe twice, none missing, 2 elites, no leftovers',o.twin==0&&(h=='act3'||o.miss==0)&&o.el==0&&o.link==0);ok(h+': all of them turn up (hosts are set aside; the sleeper only where it is painted), never the same six twice running',Object.keys(o.k).length==(slp(h)?12:11)&&!o.k.host&&!!o.k.sleep==slp(h)&&o.rep==0);console.log('   ',JSON.stringify(o.k),'roads from the start',JSON.stringify(o.hop),h=='act3'?'maps missing a foe '+o.miss:'')}
 // 2. play each one (the hosts too, though no map draws them for now)
 R('HOSTON=1');
 const at=(t,life=20,act=3)=>R(`setChar('ody');G=null;do{newRun()}while(!G.web.ev.includes('${t}'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};G.act=${act};var ND=G.web.nodes.find(n=>n.t=='${t}');G.pos=ND.id;G.phase='loc';render();var L0=G.p.recs.length`);

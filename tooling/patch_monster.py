@@ -1,4 +1,6 @@
-# patch_monster (Ben, 2026-12-27): the Sleeping Monster spot and its first fight, the Dragon of Colchis (realm of Odysseus only for now).
+# patch_monster (Ben, 2026-12-27, reworked Dec 29): the Sleeping Monster spot (realms of Odysseus, Odin and Wukong; table MONR). You creep closer in 3 steps for an upgraded Common, an
+# upgraded Rare and the realm's own Legendary (fleece, skglove, pgrelic: Ben's numbers). What you take is yours once you slip away; if the Dragon wakes, you lose what you took here and nothing else.
+# There is NO fight at the spot. The fight below (cdrag, monFight) was built first and set aside; no map leads to it, only ut92 plays it.
 # A monster IS the opponent: one huge army member, there from the first turn. Its health is the opponent's life, it has no hand or deck, it makes one
 # move each turn that is shown ahead, and it rages at half health. Test: ut92_monster.js. Runs right after patch_events.
 def _mo(a,b):
@@ -9,6 +11,8 @@ _mo("const canAtk=c=>{if(G&&G.aft","const canAtk=c=>{if(c.coil)return false;if(G
 _mo("return msg(has(c,'k')?'Sentinels can only defend.'","return msg(c.coil?'Crushed in the coils: it can\\'t attack this turn.':has(c,'k')?'Sentinels can only defend.'")
 _mo("if(!canBlock(b,a))return msg('Only flyers can block a flyer.');","if(!canBlock(b,a))return msg(a.swp&&pwr(b)<=2?'The tail sweeps it aside: only army members with 3 or more power can block this turn.':'Only flyers can block a flyer.');")
 _mo("K=Object.keys(EV),pick=","K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),pick=")
+# the Pagoda Relic costs 0: say so on the card (other free modifiers are trumps, which show no cost)
+_mo("cc||d[2]!='E'||d[1]>0?`","cc||d[2]!='E'||d[1]>0||c.id=='pgrelic'?`")
 _JSMO=r"""
 /* ===== patch_monster: monsters that are the whole fight ===== */
 const MONID='cdrag',MONB=4,MONT=6;/* damage when something would remove it; damage in one turn that wins the Fleece */
@@ -16,8 +20,22 @@ Object.assign(D,{
 cdrag:['The Dragon of Colchis',0,'C',4,30,'s',"Steadfast. It doesn't attack on its first turn. Its health is your opponent's life: when it dies, you win. It is too big to tap, destroy, steal or return to a hand: that deals 4 damage to it instead. Its power can't drop below 3.",'🐉','N'],
 cgold:['The Golden Fleece',0,'E',0,0,'w','Ward. The Dragon heals 1 at the start of its turn. Deal 6 or more damage to it in one turn, and the attacker that dealt the most takes the Fleece.','🐏','N'],
 cfleece:['The Golden Fleece',0,'A',0,0,'','The army member wearing it gets +2/+2, and you heal 2 life at the start of your turn. The Dragon always attacks it. If it leaves the battlefield, the Dragon takes the Fleece back.','🐏','N'],
-csown:['Sown Warrior',0,'C',3,3,'','','⚔️','N',1]});
+csown:['Sown Warrior',0,'C',3,3,'','','⚔️','N',1],
+fleece:['The Golden Fleece',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +2/+2, and you heal 2 life at the start of your turn.','🐏','N'],
+skglove:["Skrýmir's Glove",0,'A',0,0,'','Equip ◆1: the army member wearing it gets +2/+2, and takes 2 less damage each time it is damaged.','🧤','N'],
+pgrelic:['The Pagoda Relic',0,'E',0,0,'','At the start of your turn, gain 1 mana.','🪔','N']});
 TOKE.push('csown');AMU.cfleece={eq:0,p:2,h:2};LORE.cdrag='Dragon';LORE.cgold='Treasure';LORE.cfleece='Treasure';LORE.csown='Token';
+/* the last prizes of the three sleepers: in no draft or market */
+AMU.fleece={eq:1,p:2,h:2};RAR.fleece='L';LORE.fleece='Item';AMU.skglove={eq:1,p:2,h:2};RAR.skglove=RAR.pgrelic='L';LORE.skglove='Item';
+{const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments);for(const f of s.bf.filter(x=>x.id=='fleece'&&s.bf.some(y=>y.u===x.on&&isC(y)))){const b=s.life;s.life=Math.max(b,Math.min(healCapX(s),b+2));if(s.life>b)log('The Golden Fleece heals '+(s.life-b)+' life.')}return r}}
+{const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments),n=s.bf.filter(x=>x.id=='pgrelic').length;if(n){s.mana+=n;log('The Pagoda Relic glows: +'+n+' mana.')}return r}}
+/* the Glove: damage is added to c.dmg in well over a hundred places, so the wearer's own dmg takes 2 off every increase. Copies (undo, reload) are plain again and get it back here */
+const glvOn=c=>!!G&&[G.p,G.e].some(s=>s&&s.bf&&s.bf.includes(c)&&s.bf.some(a=>a.id=='skglove'&&a.on===c.u));
+function glvArm(){if(!G)return;for(const s of[G.p,G.e])if(s&&s.bf)for(const a of s.bf)if(a.id=='skglove'&&a.on){const c=s.bf.find(x=>x.u===a.on);if(!c||(Object.getOwnPropertyDescriptor(c,'dmg')||{}).set)continue;let v=c.dmg||0;
+ Object.defineProperty(c,'dmg',{enumerable:true,configurable:true,get:()=>v,set:n=>{v=n>v&&glvOn(c)?Math.max(v,n-2):n}})}}
+{const _s=sweep;sweep=function(){glvArm();const r=_s.apply(this,arguments);glvArm();return r}}
+{const _r=resolve;resolve=function(){glvArm();return _r.apply(this,arguments)}}
+{const _r=render0;render0=function(){glvArm();return _r.apply(this,arguments)}}
 const MONM={
  coil:{n:'Coil',ic:'➰',t:"Your strongest army member takes 3 damage and can't attack next turn."},
  breath:{n:'Venom Breath',ic:'☠️',t:'2 damage to each of your army members.'},
@@ -75,30 +93,37 @@ async function monTurn(){const g=G,e=G.e,p=G.p,M=G.mon,c=M.c;G.phase='enemy';G.s
 /* the prize: a Legendary of your choice takes the place of an elite's draft */
 {const _w=mkWin;mkWin=function(){const nd=mkNode(),r=_w.apply(this,arguments);if(nd&&nd.mon&&G.elt){(G.mkPend=G.mkPend||[]).push({off:mkLeg2(),ttl:'The Dragon is dead',msg:'Its treasure is yours. Choose your Legendary.'});G.elt=0;G.act++}G.mon=0;return r}}
 
-/* ===== the Sleeping Monster spot: creep closer for better prizes, or wake it ===== */
-const MONW=[.15,.35,.60];
-var MONON=0; /* Ben, Dec 28: set aside for later, so no map draws this spot; 1 brings it back */
-EV.sleep={n:'Sleeping monster',edge:1,ok:()=>!!MONON&&((typeof A2R!='undefined'&&A2R)||CH)=='ody'&&!(typeof G!='undefined'&&G&&G.a3)};
-LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.']};
-EVTIP.sleep='Creep past it for a prize, or wake it and fight it for a Legendary of your choice. Each step closer is better paid and more likely to wake it.';
-const monPc=st=>Math.round(MONW[st]*100)+'%',MONP=['an upgraded Uncommon card','1 of 2 Rare cards','a random Legendary card'];
-function monWake(){evGo({k:'mw'})}
-function monStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t||G.fi>=FLOORS)return render();if(k=='wake')return monWake();if(k!='creep')return;
- const st=u.st||0;if(st>=3)return render();if(Math.random()<MONW[st])return monWake();u.st=st+1;
- if(st==0){const r=nrMk(mkRandOf('U')),o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}p.recs.push(r);G.hubMsg='It sleeps on. You take '+D[r.id][0]+', already upgraded.';return render()}
- if(st==1){const L=sh(mkPoolR('R').slice()).slice(0,2);return evGo({k:'mp',off:L})}
- const id=mkLegOf();p.recs.push(nrMk(id));return evEnd('It never woke. '+D[id][0]+' is yours, and the grove lets you go.')}
+/* ===== the Sleeping Monster spot: creep closer for better prizes, slip away with them, or wake it and lose them ===== */
+const MONW=[.15,.35,.60];/* chance that each step wakes it */
+var MONON=1;/* 0 takes the spot off every map */
+var MONRDY=['ody'];/* realms whose sleeper is painted; add 'odin' and 'wukong' once <realm>_mon_a, _s, _w and the prize's card picture are in */
+/* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; Thoth's is tabled until his own pass */
+const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon'},odin:{im:'odin_mon',id:'skglove',nm:'The giant'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast'}},monR=()=>MONR[mkRlm()]||MONR.ody;
+EV.sleep={n:'Sleeping monster',edge:1,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
+LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
+ odin:['Skrýmir','That is not a hill. Thor struck him three times with the hammer, and he only asked if a leaf had fallen.'],
+ wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};
+const monNm=()=>D[monR().id][0].replace(/^The /,'the ');
+Object.defineProperty(EVTIP,'sleep',{enumerable:true,configurable:true,get:()=>'Free. Creep closer for better prizes, up to '+monNm()+'. Each step is more likely to wake '+monR().nm.replace('The','the')+', and then you lose what you took here.'});
+const monPc=st=>Math.round(MONW[st]*100)+'%',monP=st=>['an upgraded Common card','an upgraded Rare card',monNm()][st];
+/* nd.used: st = steps taken, loot = card records taken but not yet yours, t = over, woke = it woke */
+function monPrize(st){if(st==2)return nrMk(monR().id);const cls=st?'R':'C',L=mkPoolR(cls).filter(id=>mkUpgable(nrMk(id))),r=nrMk(L.length?mkAny(L):mkRandOf(cls)),o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}return r}
+function monKeep(u){G.p.recs.push(...u.loot);u.t=1}
+function monStart(k){const u=mkNode().used||(mkNode().used={}),st=u.st||0;if(u.t||k!='creep'||st>2)return render();u.loot=u.loot||[];
+ if(Math.random()<MONW[st]){const n=u.loot.length;u.loot=[];u.woke=1;u.t=1;return evGo({k:'mw',n})}
+ const r=monPrize(st);u.loot.push(r);u.st=st+1;if(st==2){monKeep(u);return evEnd(monR().nm+' never woke. '+D[monR().id][0]+' is yours, and so is everything else you took.')}
+ G.hubMsg='It sleeps on. You take '+D[r.id][0]+'.';render()}
 function monFight(){const nd=mkNode();nd.t='fight';nd.mon=1;nd.o=100+MONI;nd.el=MONI+1;G.evs=0;G.phase='map';G.hubMsg='';G.rt[G.fi]=nd.o;G.elt=nd.el;return fight()}
 {const _s=evStart;evStart=function(k){return mkNode().t=='sleep'?monStart(k):_s.apply(this,arguments)}}
-{const _b=evBt;evBt=function(b){const S=G.evs;if(mkNode().t!='sleep')return _b.apply(this,arguments);if(!S)return;
- if(S.k=='mw'&&b=='evk')return monFight();if(S.k=='mp'&&b.startsWith('evp')){const id=S.off[+b.slice(3)];if(!id)return;G.p.recs.push(nrMk(id));G.evs=0;G.phase='loc';G.hubMsg='It stirs, and sleeps on. '+D[id][0]+' is yours.';return render()}}}
+{const _b=evBt;evBt=function(b){if(mkNode().t!='sleep')return _b.apply(this,arguments);if(G.evs&&G.evs.k=='mw'&&b=='evk'){G.evs=0;G.phase='loc';return bt0('hdone')}}}
+/* slipping away makes the loot yours and ends the visit; with nothing taken yet you can come back */
+{const _b=bt0;bt0=function(b){if(b=='hdone'&&G&&G.phase=='loc'&&G.web&&mkNode().t=='sleep'){const u=mkNode().used||{};if(!u.t&&u.loot&&u.loot.length)monKeep(u)}return _b.apply(this,arguments)}}
 const MONBG=(im,z)=>`<div class="monbg" style="background-image:url(art/game/places/${im}.webp);--z:${z}"></div>`;
-{const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode();if(nd.t!='sleep')return _r.apply(this,arguments);const u=nd.used||(nd.used={}),st=u.st||0,I=evInfo('sleep'),shut=G.fi>=FLOORS,p=G.p;
- const bt=(k,t,d)=>`<button class="b" data-b="evs${k}">${t}</button><div class="mond">${d}</div>`;
- document.getElementById('app').innerHTML=`<div class="monloc">${MONBG(st>=2?'ody_mon_s':'ody_mon_a',1+st*.22)}<div class="monui"><div class="ovt locttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action point${G.act==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div></div><div class="monft"><div class="dsub monmsg">${G.hubMsg||(u.t?'You have already been here.':shut?'You have your four victories. Let it sleep.':'')}</div><div class="monrow">${u.t||shut?'':`<div>${bt('creep',st?'Creep closer':'Creep past it',`Prize: ${MONP[st]}. ${monPc(st)} chance that it wakes.`)}</div><div>${bt('wake','Wake it',`Fight it. Win, and choose 1 of 2 Legendaries.`)}</div>`}<div><button class="b" data-b="hdone">${u.t||shut?'Leave':'Slip away'}</button><div class="mond">${u.t||shut?'':'Keep what you have.'}</div></div></div></div></div>`}}
-{const _r=renderEvt;renderEvt=function(){if(mkNode().t!='sleep')return _r.apply(this,arguments);const S=G.evs;
- if(S.k=='mw')document.getElementById('app').innerHTML=`<div class="monloc wake">${MONBG('ody_mon_w',1.5)}<div class="monft"><div class="ovt">It is awake</div><div class="dsub monmsg">One eye opens, and finds you.</div><div class="monrow"><div><button class="b" data-b="evk">Fight</button></div></div></div></div>`;
- else document.getElementById('app').innerHTML=`<div class="monloc">${MONBG('ody_mon_s',1.3)}<div class="monft"><div class="ovt">It sleeps on. Take one</div><div class="lib monlib">${S.off.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}</div></div></div>`}}
+{const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode();if(nd.t!='sleep')return _r.apply(this,arguments);const u=nd.used||(nd.used={}),st=u.st||0,L=u.loot||[],I=evInfo('sleep'),p=G.p;
+ const bt=(k,t,d)=>`<div><button class="b" data-b="${k}">${t}</button><div class="mond">${d}</div></div>`;
+ document.getElementById('app').innerHTML=`<div class="monloc">${MONBG(monR().im+(st>=2?'_s':'_a'),1+Math.min(st,2)*.1)}<div class="monui"><div class="ovt locttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action point${G.act==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div></div>${L.length?`<div class="monloot">${L.map((r,j)=>`<div class="monlc">${card(mk(r.id,r),'v:'+j)}</div>`).join('')}</div>`:''}<div class="monft"><div class="dsub monmsg">${G.hubMsg||(u.t?'You have already been here.':'')}</div><div class="monrow">${u.t?bt('hdone','Leave',''):bt('evscreep',st?'Creep closer':'Creep past it',`Prize: ${monP(st)}. ${monPc(st)} chance that it wakes${L.length?' and you lose what you took':''}.`)+bt('hdone','Slip away',L.length?`Keep the ${L.length>1?'cards':'card'} you took.`:'You can come back.')}</div></div></div>`}}
+{const _r=renderEvt;renderEvt=function(){if(mkNode().t!='sleep')return _r.apply(this,arguments);const n=G.evs.n;
+ document.getElementById('app').innerHTML=`<div class="monloc wake">${MONBG(monR().im+'_w',1.5)}<div class="monft"><div class="ovt">It is awake</div><div class="dsub monmsg">${n?`You drop the ${n>1?'cards':'card'} you took here, and run.`:'You run, with nothing to show for it.'}</div><div class="monrow"><div><button class="b" data-b="evk">Run</button></div></div></div></div>`}}
 /* what it does next, beside the Dragon */
 function monPlace(){try{const f=document.querySelector('.fld.fp'),x=document.querySelector('.monx'),b=document.querySelector('.fld.fe');if(!f||!x)return;const z=x.getBoundingClientRect().height/(x.offsetHeight||1)||1,m=document.querySelector('.mdr'),t=f.getBoundingClientRect().top,q=m?m.getBoundingClientRect().bottom:t-60;x.style.setProperty('--mony',(t-40)/z+'px')}catch(e){}}
 function monHtml(){const M=G.mon,k=M.now||M.next,m=MONM[k],now=!!M.now;return `<div class="monx${M.rage?' rage':''}${now?' now':''}"><div class="monk">${now?'This turn':'Its next move'}</div><div class="monn"><i>${m.ic}</i>${m.n}</div><div class="mont">${m.t}</div>${M.eye&&!now?'<div class="mone">Eye open: next spell fails</div>':''}${M.fl?'':`<div class="monf">${Math.min(M.dt,MONT)} of ${MONT} damage for the Fleece</div>`}</div>`}
