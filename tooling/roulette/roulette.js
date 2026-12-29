@@ -2,10 +2,11 @@
    and a marble decides. It only shows the result it is given (patch_firstturn.py decides). See ROULETTE.md. */
 const RLT=(()=>{const DIR='art/game/roulette/',D0=1000,Y0=232,TH=32*Math.PI/180,MID=307,sin=Math.sin,cos=Math.cos,PI=Math.PI;
 const SZ=1000,RAD=254,SC=RAD*2/SZ,ROT=.545;// the wheel is drawn SZ wide and lies on the table with radius RAD; ROT: the turning part
-const SPEED=1.12,X={busy:false};let im=null,el=null,skip=0;
+const SPEED=1.12,X={busy:false};let im=null,imh='',el=null,skip=0;
 const still=()=>typeof RMO=='function'&&RMO()||document.documentElement.classList.contains('rmo');
 const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
-const load=()=>im||(im=Promise.all(['bowl','hub','ball','you','foe','bar'].map(async n=>{const i=new Image();i.src=DIR+'ody_'+n+'.webp';await i.decode();return[n,i]})).then(Object.fromEntries).catch(e=>{im=null;throw e}));
+const own={odin:['hub']},who=()=>typeof G!='undefined'&&G&&G.ch||'ody';// what a hero has of his own; the rest is Odysseus's
+const load=()=>im&&imh==who()?im:(imh=who(),im=Promise.all(['bowl','hub','ball','you','foe','bar'].map(async n=>{const i=new Image();i.src=DIR+((own[imh]||[]).includes(n)?imh:'ody')+'_'+n+'.webp';await i.decode();return[n,i]})).then(Object.fromEntries).catch(e=>{im=null;throw e}));
 X.load=load;
 /* ---- the camera: u=0 is the painting as it is, u=1 looks straight down on the table ---- */
 const mul=(a,b)=>[0,1,2].map(r=>[0,1,2].map(c=>a[r][0]*b[0][c]+a[r][1]*b[1][c]+a[r][2]*b[2][c]));
