@@ -1,0 +1,13 @@
+{
+ "id": "coin_dawn",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint this exact coin, seen straight-on on a fully transparent background, in the same hand-painted trading-card style. Keep its stone, rim, chips, wear, size and lighting exactly. Take the small emblem at the top away and put ONE very big emblem in the exact centre of the face, in bold deep relief, filling about three quarters of the coin's width: a half sun with thick rays rising over a straight horizon, exactly the same design as the small emblem on it now, inlaid in worn deep orange gold enamel. It must be recognised at once even when the coin is as small as a fingernail: one simple massive shape, thick, few details, strong dark outline cut deep into the stone, strong contrast against the pale stone. No text, no letters, no numbers. The coin perfectly round and filling the frame.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "dawn_blank.png"
+ ]
+}

@@ -8,20 +8,29 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  FOES={Polyphemus:{id:'poly',back:'polyphemus',big:'poly',a:'He attacks!',b:'He blocks.'},
  'Circe, Witch of Aeaea':{id:'circe',back:'circe',big:'circe',a:'She attacks!',b:'She blocks.'},
  'The Sirens':{id:'sirens',back:'sirens',big:'bonesir',a:'They attack!',b:'They block.'},
- 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
-const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202,wax:1.0731};
+ 'The Cicones':{id:'cicones',back:'cicones',big:'chief',a:'They attack!',b:'They block.'},
+ 'The Shades of Hades':{id:'shades',back:'shades',big:'shagam',a:'They attack!',b:'They block.'},
+ 'The Lotus-Eaters':{id:'lotus',back:'lotus',big:'titan',a:'They attack!',b:'They block.'},
+ 'The Suitors':{id:'suitors',back:'suitors',big:'santin',a:'They attack!',b:'They block.'},
+ 'Cattle of the Sun':{id:'cattle',back:'cattle',big:'helios',a:'They attack!',b:'They block.'},
+ // his three guardians
+ 'Hector, Tamer of Horses':{id:'hector',back:'hector',big:'hector',a:'He attacks!',b:'He blocks.'},
+ Scylla:{id:'scylla',back:'scylla',big:'scyl',a:'She attacks!',b:'She blocks.'},
+ Charybdis:{id:'charybdis',back:'charybdis',big:'chary',a:'She attacks!',b:'She blocks.'}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
+const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202};
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
 const still=()=>typeof RMO=='function'&&RMO()||H.classList.contains('rmo');
 const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
-T.want=()=>{try{return !T.dead&&!!(G&&G.p&&G.e&&G.e.bf&&FOES[G.e.nm]&&(G.ch||CH)=='ody'&&!G.tut&&!G.hs&&!G.netw&&!G.boss&&!H.classList.contains('ph')&&FIGHT.includes(G.phase))}catch(e){return false}};
+T.want=()=>{try{return !T.dead&&!!(G&&G.p&&G.e&&G.e.bf&&FOES[G.e.nm]&&(G.ch||CH)=='ody'&&!G.tut&&!G.hs&&!G.netw&&!H.classList.contains('ph')&&FIGHT.includes(G.phase))}catch(e){return false}};
 /* ---------- pictures ---------- */
 const im={};let mats=null,ready=null;const imgs=new Map();
 // each painting is fetched once and that copy is used everywhere: a browser remembers a failed picture for as long as the page is open, so one lost request must never decide
 const pic=u=>{if(!imgs.has(u))imgs.set(u,(async()=>{for(let n=0;;n++)try{const src=/^file/.test(location.protocol)?u:await fetch(u,n?{cache:'reload'}:{}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b));
  const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=src});try{await i.decode()}catch(e){}return i}catch(e){if(n>5){imgs.delete(u);throw new Error(u)}await new Promise(k=>setTimeout(k,250*(n+1)))}})());return imgs.get(u)};
 const put=(e,u)=>{pic(u).then(i=>{e.src=i.src}).catch(()=>{});return e},paper=(e,u)=>{e.dataset.pic=u;pic(u).then(i=>{if(e.dataset.pic==u)e.style.backgroundImage=`url(${i.src})`}).catch(()=>{})};
-const list=f=>[...['bg','grin','roar','wince','dead'].map(n=>DIR+f.id+'/'+n+'.webp'),'art/game/back/back_ody.jpg','art/game/back/en/'+f.back+'.jpg',...['horn','bell','ship','eye','wax','slab','bead','jar0','jar1','m_bronze','m_bone'].map(n=>DIR+n+'.webp')];
+const list=f=>[...['bg','grin','roar','wince','dead'].map(n=>DIR+f.id+'/'+n+'.webp'),'art/game/back/back_ody.jpg','art/game/back/en/'+f.back+'.jpg',...['horn','bell','ship','eye','ledger','slab','bead','jar0','jar1','m_bronze','m_bone'].map(n=>DIR+n+'.webp')];
 T.near=()=>[...new Set(G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared).map(n=>(n.o>=100?ELITES[n.o-100]:EN[n.o])||{}).map(o=>o.n).filter(n=>FOES[n]))];
+T.gods=()=>(G.bs||[]).map(i=>(BOSS[i]||{}).n).filter(n=>FOES[n]);
 T.load=nm=>{const f=FOES[nm];if(!f)return null;return f.ready||(f.ready=Promise.all(list(f).map(pic)).then(async()=>{for(const n of['m_bronze','m_bone','jar0','jar1'])im[n]=await pic(DIR+n+'.webp');if(!mats)mats={p:DICE.make(im.m_bronze,'bronze'),e:DICE.make(im.m_bone,'bone')};return 1}))};
 /* ---------- where things are ---------- */
 const scr=(x,s,z=0)=>{const y=s*cos-z*sin,zz=s*sin+z*cos,k=D0/(D0-zz);return[800+x*k,450+(Y0-450+y)*k,k]};
@@ -30,13 +39,13 @@ const held=(X,Y,zw)=>{const k=D0/(D0-zw),yw=(Y-450)/k+450-Y0;return{x:(X-800)/k,
 const tab=(X,Y)=>{const v=((Y-Y0)*D0)/(cos*D0+(Y-450)*sin);return{x:(X-800)*(D0-v*sin)/D0,s:v,k:D0/(D0-v*sin)}};
 /* left edge: dice and jars. right edge: the piles, the tablet between them, the horn and the bell. all between is for cards */
 const DI={p:{x:72,y:642,r:52,k2:[176,626],ev:[],sd:1},e:{x:62,y:304,r:37,k2:[62,392],ev:[],sd:2}},JR={p:{x:104,y:886,w:128,ev:[]},e:{x:148,y:340,w:62,ev:[]}};
-const DP={...tab(1364,654),z:22,w:74},GP=tab(1500,654),DE={...tab(1378,312),z:26,w:64},GE=tab(1484,312),GW={p:74,e:64},WX={x:1432,y:480,w:188},HOLD={...held(800,455,330),rx:-32,rz:-1.5,ry:0,w:197};
+const DP={...tab(1364,654),z:22,w:74},GP=tab(1500,654),DE={...tab(1378,312),z:26,w:64},GE=tab(1484,312),GW={p:74,e:64},WX={x:1440,y:470,w:248},HOLD={...held(800,455,330),rx:-32,rz:-1.5,ry:0,w:197};
 const LX=362,RX=1238,FY={e:350,p:546},fk={e:tab(800,FY.e),p:tab(800,FY.p)};
 // cards held up to you must be nearer than anything lying on the table (up to about 260 at the front edge), or its shadows are painted across their tops
 const HX=(i,n)=>{const a=i-(n-1)/2,w=Math.min(166,1040/Math.max(1,n)-6);return{...held(800+a*(w+6),778+a*a*.7,290+i*.5),rx:-32,ry:0,rz:a*.8,w:w*.71,so:0}};
 const HE=(i,n)=>{const a=i-(n-1)/2;return{x:118+a*Math.min(22,120/n),s:13+Math.abs(a)*2,z:2+i*1.6,rx:0,ry:180,rz:180-a*7,w:47,so:.6}};
 /* ---------- the things ---------- */
-let $,plane,objs,low,g,cam,shake,dark,fx=[],moods={},stone,horn,bell,deckE,deckP,wax,hot,zE,zP,felt,res=1;
+let $,plane,objs,low,g,cam,shake,dark,fx=[],moods={},stone,horn,bell,deckE,deckP,led,wr,hot,zE,zP,felt,res=1;
 // ---- life: a big d20 each (a second joins it above 20). mana: one jar each, the liquid sinks as it is spent
 const JAR={y0:166,y1:512,row:y=>{const h=211*Math.sqrt(Math.max(.02,1-((y-324)/205)**2));return[231-h,231+h]},plate:[.497,.55,.2]};
 const ez=u=>u<0?0:u>1?1:1-Math.pow(1-u,2.6);
@@ -61,11 +70,12 @@ function jar(s,t){const j=JR[s];let a=0,b=0,at=-9;for(const e of j.ev)if(e[0]<=t
    const [px,py,pr]=JAR.plate;low.save();low.beginPath();low.arc(x+px*j.w,y+py*h,pr*j.w,0,7);low.clip();low.drawImage(im.jar1,x,y,j.w,h);low.restore()}}
  const [px,py,pr]=JAR.plate,v=String(Math.round(u<.18?a:b)),X=x+px*j.w,Y=y+py*h;low.textAlign='center';low.textBaseline='middle';low.font=`700 ${pr*j.w*1.35}px Palatino,"Times New Roman",serif`;const o=j.w/130;low.fillStyle='#ffe2a477';low.fillText(v,X+o,Y+o*1.4+1);low.fillStyle='#160a03';low.fillText(v,X,Y+1)}
 function build(){if(R)return;R=document.createElement('div');R.id='tt';
- R.innerHTML='<div class="bgx"></div><div class="fit"><div class="cam"><div class="bg b0"></div>'+['grin','roar','wince','dead'].map(f=>'<div class="bg fc" data-f="'+f+'"></div>').join('')+'<div class="felt"></div><canvas class="low"></canvas><div class="objs"></div><div class="stage"><div class="plane"></div></div><canvas class="fx"></canvas><div class="wax"></div><div class="hot"></div></div><div class="dk"></div><div class="vg"></div><div class="cv"></div></div>';
- document.body.appendChild(R);$=s=>R.querySelector(s);plane=$('.plane');objs=$('.objs');wax=$('.wax');hot=$('.hot');felt=$('.felt');low=$('canvas.low').getContext('2d');g=$('canvas.fx').getContext('2d');cam={k:1,x:0,y:0};shake={v:0};dark={v:0};
+ R.innerHTML='<div class="bgx"></div><div class="fit"><div class="cam"><div class="bg b0"></div>'+['grin','roar','wince','dead'].map(f=>'<div class="bg fc" data-f="'+f+'"></div>').join('')+'<div class="felt"></div><canvas class="low"></canvas><div class="objs"></div><div class="stage"><div class="plane"></div></div><canvas class="fx"></canvas><div class="hot"></div></div><div class="dk"></div><div class="vg"></div><div class="cv"></div></div>';
+ document.body.appendChild(R);$=s=>R.querySelector(s);plane=$('.plane');objs=$('.objs');hot=$('.hot');felt=$('.felt');low=$('canvas.low').getContext('2d');g=$('canvas.fx').getContext('2d');cam={k:1,x:0,y:0};shake={v:0};dark={v:0};
  R.querySelectorAll('.fc').forEach(m=>moods[m.dataset.f]=m);
  for(const [d,w] of[[GE,GW.e],[GP,GW.p]]){const i=document.createElement('img'),W=w*1.36,h=w*1.74;put(i,DIR+'slab.webp');i.draggable=false;i.style.cssText=`position:absolute;max-width:none;left:${d.x-W/2}px;top:${d.s-h/2}px;width:${W}px;height:${h}px;filter:brightness(1.12) drop-shadow(3px 5px 5px #000c)`;plane.appendChild(i)}
- spr(WX.x,WX.y,WX.w,['wax']);{const q=WX.w/226;wax.style.cssText=`left:${WX.x-WX.w/2+30*q}px;top:${WX.y-WX.w*AR.wax/2+30*q}px;width:${168*q}px;height:${166*q}px`}
+ led=document.createElement('div');led.className='led';led.innerHTML='<img draggable="false"><div class="wr" role="log" aria-label="What has happened in this fight"></div>';put(led.firstChild,DIR+'ledger.webp');wr=led.lastChild;plane.appendChild(led);lift(0);
+ {const d=document.createElement('div');d.className='zn lz';d.style.cssText=`left:${WX.x-112}px;top:${WX.y-92}px;width:224px;height:184px`;hot.appendChild(d);d.addEventListener('pointerenter',()=>lift(1));d.addEventListener('pointerleave',()=>lift(0));d.addEventListener('click',()=>{lift(!led.classList.contains('up'))})}
  stone=spr(1288,480,60,['ship','eye']);
  horn=spr(1407,822,116,['horn']);bell=spr(1530,808,76,['bell']);
  deckE=pile(DE,'e');deckP=pile(DP,'p');
@@ -127,17 +137,41 @@ function note(ph){const p=G.p,e=G.e,cu=G.cmb,s={ph,turn:G.turn,pl:p.life,el:e.li
  p.bf.forEach(c=>put('pb',c,'p','p:'+c.u,1));e.bf.forEach(c=>put('eb',c,'e','e:'+c.u,1));if(s.rv)put('rv',G.rv.c,'e','v:0',1);
  if(s.qp)for(const u of s.order.ph){const i=s.z.get(u);i.cls=D[i.id][2]=='I'&&cost(i.c)<=p.mana?'pick':'dim'}
  s.bt=[...document.querySelectorAll('#app .ctl [data-b],#app .ov [data-b="qx"]')].map(b=>({b:b.dataset.b,off:b.disabled,t:txt(b.innerHTML)}));s.msg=txt(G.msg);s.log=(G.log||[]).map(txt);s.nm=e.nm;s.rvn=s.rv?D[G.rv.c.id][0]:'';s.rvt=G.rvt;return s}
-/* ---------- what the wax tablet says ---------- */
+/* ---------- the ledger: a papyrus on the table ---------- */
+// every deed is one short line, the newest lowest; what you are asked to do now stands under them. Pointed at, it is held up and shows the whole fight
+const LOG=[];let ask='',askB=[];
+function lift(on){if(!led)return;const a=tab(WX.x,WX.y),h=held(1330,440,330);led.classList.toggle('up',!!on);led.style.transform=on?`translate3d(${h.x}px,${h.s}px,${h.z}px) rotateX(-32deg) scale(${490/560/scr(h.x,h.s,h.z)[2]})`:`translate3d(${a.x}px,${a.s}px,1px) rotateZ(1.6deg) scale(${WX.w/560/a.k})`;write()}
+const foeNm=n=>n.split(',')[0],nmOf=it=>it&&it.id&&D[it.id]?D[it.id][0]:'';
+const and=L=>{const M=new Map();L.forEach(n=>M.set(n,(M.get(n)||0)+1));const A=[...M].map(([n,k])=>k>1?n+' ×'+k:n);return A.length<2?A[0]||'':A.length<4?A.slice(0,-1).join(', ')+' and '+A[A.length-1]:L.length+' of the army'};
+const theirs=s=>s.ph=='enemy'||s.ph=='blockP';
+// the one you play is named, never "you" (Ben, 28 Dec 2026)
+const heroNm=()=>{const c=CHARS[G&&G.ch||CH];return c&&c.n?foeNm(c.n):'You'};
+function record(P,S){const me_=heroNm(),add=(c,t)=>{if(t)LOG.push([c,t])},own=s=>theirs(s)?'e':'p',tab_=z=>z=='pb'||z=='eb',gy=z=>z=='pg'||z=='eg',head=()=>{if(!S.end&&(!P||own(P)!=own(S)))add('h '+own(S),theirs(S)?foeNm(S.nm):me_)};
+ if(!P){LOG.length=0;head();return}
+ const hurt=()=>{const a=S.el-P.el,b=S.pl-P.pl,by=P.cmb&&!S.cmb?P.cmb.by:'';if(a)add(a<0?'p':'e',a>0?'They gain '+a+' life':by=='p'?me_+' strikes for '+-a:'They lose '+-a+' life');if(b)add(b<0?'e':'p',b>0?me_+' gains '+b+' life':by=='e'?'They strike for '+-b:me_+' loses '+-b+' life')};
+ const dead=()=>{for(const sd of['p','e']){const L=[];for(const [u,it] of S.z){const w=P.z.get(u);if(gy(it.zone)&&it.side==sd&&w&&tab_(w.zone)&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))L.push(nmOf(it))}if(L.length)add('x',and(L)+(L.length>1?' are lost':' is lost'))}};
+ const blow=P.cmb&&!S.cmb;if(blow){hurt();dead()}head();
+ for(const e of S.ev)if(e[0]=='offer'){const it=S.z.get(e[1])||P.z.get(e[1]);if(it)add(it.side,(it.side=='p'?me_+' offers ':'They offer ')+nmOf(it))}
+ const came={p:[],e:[]};
+ for(const [u,it] of S.z){const w=P.z.get(u),z=w&&w.zone,me=it.side=='p',who=me?me_+' ':'They ',vs=me?'s ':' ',held_=z=='ph'||z=='eh'||z=='rv'||record.rv==u;
+  if(tab_(it.zone)&&!tab_(z)){if(held_)add(it.side,who+'play'+vs+nmOf(it));else came[it.side].push(nmOf(it))}
+  else if(gy(it.zone)&&!gy(z)&&!tab_(z)&&held_&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))add(it.side,who+('SI'.includes(D[it.id][2])?'cast':'discard')+vs+nmOf(it))}
+ for(const sd of['p','e'])if(came[sd].length)add(sd,and(came[sd])+(came[sd].length>1?' join ':' joins ')+(sd=='p'?me_:'them'));
+ if(S.cmb&&!P.cmb){const A=S.cmb.atk.map(u=>nmOf(S.z.get(u))),me=S.cmb.by=='p';add(me?'p':'e',(me?me_+' attacks with ':'They attack with ')+and(A))}
+ if(!blow){dead();hurt()}
+ if(S.rv)record.rv=S.rv;if(LOG.length>120)LOG.splice(0,LOG.length-120)}
+function write(){if(!wr)return;const up=led.classList.contains('up'),L=LOG.slice(up?-60:-9);wr.innerHTML='';const past=document.createElement('div');past.className='past';
+ L.forEach(([c,t],i)=>{const d=document.createElement('div');d.className='l '+c;d.textContent=t;if(!up)d.style.opacity=Math.max(.62,1-(L.length-1-i)*.07);past.appendChild(d)});wr.appendChild(past);
+ if(ask||askB.length){const n=ask.length+askB.reduce((a,b)=>a+b.t.length+8,0),k=document.createElement('div');k.className='ask';k.style.fontSize=(up?25:n<50?40:n<85?35:n<120?31:27)+'px';if(ask){const d=document.createElement('div');d.textContent=ask;k.appendChild(d)}for(const b of askB){const a=document.createElement('a');a.dataset.b=b.b;a.setAttribute('role','button');a.textContent=b.t;k.appendChild(a)}wr.appendChild(k)}
+ const z=hot&&hot.querySelector('.lz');if(z)z.style.pointerEvents=askB.length?'none':''}
 function say(s){const q=s.bt.filter(b=>!s.end&&!s.rv&&!b.off&&!['atk','atkall','res','end','ok'].includes(b.b));let m=s.msg;
  if(s.end)m='';else if(s.rv)m=(s.rvt?s.rvt+' ':s.nm+' plays ')+s.rvn+'. Click to go on.';
  else if(s.qp&&!s.mode)m=s.nm+' waits. Cast a quick spell.';
  else if(/^They attack!/.test(m))m=foe.a+' Click your defender, then its attacker. Blow the horn when you are ready.';
  else if(/^Blocks are set/.test(m))m=Object.keys(s.cmb&&s.cmb.blk||{}).length?foe.b+' Blow the horn to strike.':'Nobody blocks. Blow the horn to strike.';
- else if(/Mana refills/.test(m))m='Your turn.';
- else if(s.ph=='enemy')m=s.log[s.log.length-1]||m;
- if(!m&&!s.end&&s.ph=='main')m='Your turn.';
- const n=m.length+q.reduce((a,b)=>a+b.t.length+8,0);wax.style.fontSize=(n<30?23:n<50?19:n<85?16.5:n<120?15:n<170?13:11.5)+'px';
- wax.innerHTML='';if(m){const d=document.createElement('div');d.textContent=m;wax.appendChild(d)}for(const b of q){const a=document.createElement('a');a.dataset.b=b.b;a.setAttribute('role','button');a.textContent=b.t;wax.appendChild(a)}}
+ else if(/Mana refills/.test(m))m='';
+ else if(s.ph=='enemy')m='';
+ ask=m;askB=q;if(q.length)led.classList.contains('up')&&lift(0);write()}
 function props(s){R.classList.toggle('holds',!!s.rv||!!s.end);if(s.rv||s.end)noScroll();const B=n=>s.bt.find(b=>b.b==n&&!b.off),h=B('res')||B('atk')||B('atkall'),n=B('end'),set=(o,b,t)=>{o.e.classList.toggle('use',!!b);o.e.classList.toggle('off',!b);if(b){o.e.dataset.b=b.b;o.e.dataset.stip=t;o.e.setAttribute('role','button');o.e.setAttribute('aria-label',t)}else{delete o.e.dataset.b;delete o.e.dataset.stip}};
  set(horn,h,h&&(h.b=='res'?'Resolve combat':h.b=='atk'?h.t:'Attack with all'));set(bell,n,'End turn');
  const xf=s.mode&&(s.mode.t=='xf'||s.mode.t===2),aim=s.ph=='main'&&s.sel.length;zE.classList.toggle('aim',!!xf);zP.classList.toggle('aim',s.mode&&s.mode.t===2);for(const z of[zE,T.zF,zP])z.style.pointerEvents=xf||aim&&z!==zP?'auto':'none';
@@ -242,29 +276,29 @@ function finish(P,S){let t=.1;const mood=(n,at,h,d)=>call(at,()=>{for(const m in
 /* ---------- the runner: steps play one after another, faster if several are waiting ---------- */
 const waitT=(s,my)=>new Promise(r=>{if(s<=0||still())return r();const end=clock+s,lim=performance.now()+s*1000/ts+1500,f=()=>{if(my!==tok||clock>=end||performance.now()>lim){gsap.ticker.remove(f);r()}};gsap.ticker.add(f)});
 async function go(){if(run)return;run=1;const my=tok;try{while(Q.length&&my===tok){const S=Q.shift();ts=Q.length>2?2.2:Q.length?1.35:1;
-  if(!last){while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;clock+=.01}
+  if(!last){if(typeof ldReady!='undefined')await ldReady;while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;clock+=.01}
   TL=gsap.timeline();TL.timeScale(ts);let t=0;const P=last;
   if(!P)t=open(S);else if(S.end){if(P.cmb)t=strike(P,S,0);const t1=t;const o=TL;TL=gsap.timeline({delay:t1/ts});TL.timeScale(ts);wake(t1+4);t=t1+finish(P,S)}else t=step(P,S);
   last=S;TL=null;
-  // the tablet, horn and bell speak only once the blow or the shown card has landed
-  const blow=P&&!S.end&&t>.3&&(P.cmb&&!S.cmb||P.rv&&!S.rv);if(blow&&!still()){wax.innerHTML='';for(const o of[horn,bell]){o.e.classList.remove('use');o.e.classList.add('off');delete o.e.dataset.b}gsap.delayedCall(Math.max(0,t-.2)/ts,()=>{if(my===tok&&last===S){say(S);props(S)}})}else{say(S);props(S)}
+  // the ledger, horn and bell speak only once the blow or the shown card has landed
+  const blow=P&&!S.end&&t>.3&&(P.cmb&&!S.cmb||P.rv&&!S.rv);if(blow&&!still()){ask='';askB=[];write();for(const o of[horn,bell]){o.e.classList.remove('use');o.e.classList.add('off');delete o.e.dataset.b}gsap.delayedCall(Math.max(0,t-.2)/ts,()=>{if(my===tok){record(P,S);if(last===S){say(S);props(S)}else write()}})}else{record(P,S);say(S);props(S)}
   wake(t+.8);await waitT(t,my);if(my!==tok)return;if(S.end){leave(1);return}}}catch(e){fail(e)}finally{if(my===tok){run=0;ts=1;if(last&&T.on&&!Q.length)try{if(hov&&!C.has(hov.u))hov=null;settle(last,.2)}catch(e){}}}}
 const fail=e=>{try{console.warn('table',e)}catch(_){}T.dead=true;leave(1)};
 /* ---------- in and out ---------- */
 T.enter=()=>{foe=FOES[G.e.nm];const nm=G.e.nm;T.load(nm).catch(fail);build();clear();cur=G.e;T.on=true;H.classList.add('tfon');R.style.display='';for(const q of['.b0','.bgx'])paper($(q),DIR+foe.id+'/bg.webp');for(const n in moods)paper(moods[n],DIR+foe.id+'/'+n+'.webp');
  deckP.forEach(l=>paper(l.firstChild,OB()));deckE.forEach(l=>paper(l.firstChild,EB()));gsap.set($('.cv'),{opacity:0});size();tickOn()};
-function clear(){tok++;run=0;Q=[];last=null;EV=[];ending=false;hov=null;for(const k of[...C.values()]){gsap.killTweensOf(k);k.e.remove();k.sh.remove()}C.clear();fx=[];if(wax)wax.innerHTML='';for(const o of obl){gsap.killTweensOf(o);Object.assign(o,{r:0,q:1,sx:1,dy:0})}for(const o of[cam,shake,dark,...Object.values(moods)])if(o)gsap.killTweensOf(o);if(shake){shake.v=0;dark.v=0;Object.assign(cam,{k:1,x:0,y:0})}}
+function clear(){tok++;run=0;Q=[];last=null;EV=[];ending=false;hov=null;for(const k of[...C.values()]){gsap.killTweensOf(k);k.e.remove();k.sh.remove()}C.clear();fx=[];LOG.length=0;ask='';askB=[];record.rv=0;if(wr)wr.innerHTML='';for(const o of obl){gsap.killTweensOf(o);Object.assign(o,{r:0,q:1,sx:1,dy:0})}for(const o of[cam,shake,dark,...Object.values(moods)])if(o)gsap.killTweensOf(o);if(shake){shake.v=0;dark.v=0;Object.assign(cam,{k:1,x:0,y:0})}}
 function leave(again){if(!T.on)return;T.on=false;clear();tickOff();cur=null;H.classList.remove('tfon');if(R)R.style.display='none';
  try{FXS.ph='main';FXS.field=null;AN.eRef=null;if(G&&G.e&&typeof JU!='undefined'){JU.e=null}}catch(e){}if(again)try{render()}catch(e){}}
 T.leave=leave;
-T.before=()=>{if(T.on){if(T.want()&&G.e!==cur){leave();T.enter()}else if(!T.want()&&!(G&&G.e===cur&&['kleos','lost'].includes(G.phase)&&!T.dead))leave()}else if(T.want())T.enter()};
+T.before=()=>{if(T.on){if(T.want()&&G.e!==cur){leave();T.enter()}else if(!T.want()&&!(G&&G.e===cur&&['kleos','lost','victory'].includes(G.phase)&&!T.dead))leave()}else if(T.want())T.enter()};
 T.after=()=>{if(!T.on||ending)return;const ph=G.phase;if(!FIGHT.includes(ph)){ending=true;const s=note(ph);s.end=ph=='lost'?'lost':'won';if(s.end=='won'){const L=Q[Q.length-1]||last;if(L)for(const [u,it] of L.z)if(!s.z.has(u)&&it.zone=='eb'){s.z.set(u,it);s.order.eb.push(u)}}else s.pl=0;if(!last&&!Q.length){leave(1);return}Q.push(s)}else Q.push(note(ph));go()};
 T.ev=(...a)=>{if(T.on)EV.push(a)};
 /* ---------- the hover scroll ---------- */
 // it lies right beside the card that is pointed at (where that card will come to rest), never on it, and on as little of the others as possible
 const seen=r=>{const a=Math.abs(r.rz)*Math.PI/180,c=Math.abs(Math.cos(a)),q=Math.abs(Math.sin(a)),w=(c+q*1.404)*r.w/2,h=(q+c*1.404)*r.w/2,m=scr(r.x,r.s,r.z);if(r.rx)return[m[0]-w*m[2],m[1]-h*m[2],m[0]+w*m[2],m[1]+h*m[2]];const t=scr(r.x,r.s-h,r.z),b=scr(r.x,r.s+h,r.z),x=Math.max(t[2],b[2])*w;return[m[0]-x,t[1],m[0]+x,b[1]]};
 T.dock=(cd,dk)=>{const k=cd.closest('.pc').K;if(!k||!last)return false;const F=$('.fit').getBoundingClientRect(),q=F.width/1600,px=a=>[F.left+a[0]*q,F.top+a[1]*q,F.left+a[2]*q,F.top+a[3]*q],me=rest(k.u,last);if(!me)return false;const R0=px(seen(me)),g=10,m=8,W=innerWidth,Hh=innerHeight,O=[];if(k.zone=='pb')R0[3]+=16*q;
- for(const u of[...last.order.ph,...last.order.pb,...last.order.eb])if(u!=k.u){const r=rest(u,last);if(r)O.push([...px(seen(r)),1])}O.push([...px([WX.x-WX.w/2,WX.y-100,WX.x+WX.w/2,WX.y+100]),.6]);
+ for(const u of[...last.order.ph,...last.order.pb,...last.order.eb])if(u!=k.u){const r=rest(u,last);if(r)O.push([...px(seen(r)),1])}O.push([...px([WX.x-WX.w/2,WX.y-106,WX.x+WX.w/2,WX.y+106]),.6]);
  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));let best=null;
  for(const wide of[0,1]){dk.classList.toggle('kdw',!!wide);const w=dk.offsetWidth,h=dk.offsetHeight,cx=(R0[0]+R0[2])/2,cy=(R0[1]+R0[3])/2,L=R0[0]-g-w,Rr=R0[2]+g,c=[];
   for(const [x,n] of[[Rr,0],[L,8]])for(const [y,p] of[[R0[1],0],[cy-h/2,6],[R0[3]-h,12]])c.push([x,y,n+p]);
@@ -283,5 +317,5 @@ if(TFT.want&&TFT.load){
  {const _f=fxRun;fxRun=function(p,c,t){TFT.ev('spell',c&&c.u,t&&typeof t=='object'?t.u:0);return _f.apply(this,arguments)}}
  {const _r=render;render=function(){try{TFT.before()}catch(e){TFT.dead=true;TFT.on=false;document.documentElement.classList.remove('tfon')}const r=_r.apply(this,arguments);try{TFT.after()}catch(e){try{console.warn('table',e)}catch(_){}TFT.dead=true;TFT.leave(1)}
   // the paintings come quietly while you walk the map, for whoever waits next on it
-  try{if(!TFT.on&&G&&G.phase=='map'&&(G.ch||CH)=='ody'&&!G.a2&&!G.a3&&G.web){const L=TFT.near(),k=L.join();if(L.length&&TFT.pre!==k){TFT.pre=k;setTimeout(async()=>{for(const n of L)try{await TFT.load(n)}catch(e){}},1500)}}}catch(e){}return r}}
+  try{if(!TFT.on&&G&&(G.phase=='map'&&!G.a2&&!G.a3&&G.web||G.phase=='bossp')&&(G.ch||CH)=='ody'){const L=G.phase=='bossp'?TFT.gods():TFT.near(),k=L.join();if(L.length&&TFT.pre!==k){TFT.pre=k;setTimeout(async()=>{for(const n of L)try{await TFT.load(n)}catch(e){}},1500)}}}catch(e){}return r}}
 }

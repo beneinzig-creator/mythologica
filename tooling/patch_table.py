@@ -1,5 +1,5 @@
 # patch_table (Ben, 2026-12-28): the Polyphemus fight played on a real table across from him (tooling/table/, art in art/game/table/).
-# Everything is a thing on the table: life = two big d20s, mana = a jar each, attack = the war horn, end turn = the bell, messages = a wax tablet.
+# Everything is a thing on the table: life = two big d20s, mana = a jar each, attack = the war horn, end turn = the bell, messages = a papyrus ledger.
 # Odysseus only, computer and tablet screens; every other fight, and phones, keep the old screen. See tooling/table/TABLE.md
 import json as _tj
 _tr=lambda f:open(S+'table/'+f,encoding='utf-8').read()
