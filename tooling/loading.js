@@ -46,7 +46,7 @@ const AL=(()=>{
   L.push(...dir('art/game/first/',new RegExp('^'+h+'_')));
   if(!web||web.nodes.some(n=>n.t=='chest'))L.push(...dir('art/game/places/',r=='odin'||r=='wukong'?new RegExp('^'+r+'_ch_'):/^ch_/));
   if(!web||web.nodes.some(n=>n.t=='armory'||n.t=='godsend'))L.push(...dir('art/game/places/',{odin:/^it_n(ar|dv)/,wukong:/^it_w(ar|dv)/}[r]||/^it_(ar|dv)/));
-  if(web&&web.nodes.some(n=>n.t=='sleep'))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['fleece']));
+  if(web&&web.nodes.some(n=>n.t=='sleep'))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards([MONR[r]?MONR[r].id:'']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
   {const Q=F.filter(o=>TB[o.n]&&TBH(o.n)==h);if(Q.length)L.push(...dir('art/game/roulette/',new RegExp('^(ody|'+h+')_')),...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)

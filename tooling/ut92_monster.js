@@ -14,9 +14,10 @@ const hit=async(sel)=>{R(`G.phase='main';G.sel=${sel}.map(i=>cr(G.p)[i].u);G.sel
 const tick=()=>new Promise(r=>setImmediate(r));
 const turn=async(mv)=>{R(`G.mon.next='${mv}';G.phase='main';enemyTurn()`);for(let k=0;k<4000&&R('G.phase')=='enemy';k++)await tick()};
 (async()=>{
+ok('every realm that is switched on has its pictures',R('MONRDY').every(r=>['_a','_s','_w'].every(x=>fs.existsSync('../art/game/places/'+R(`MONR['${r}'].im`)+x+'.webp'))&&fs.existsSync('../art/game/cards/'+R(`MONR['${r}'].id`)+'.jpg')));R(`MONRDY=['ody','odin','wukong']`);
 // 1. the spot: three steps, slip away with the loot, or wake it and lose the loot
 {let c=0,bad=0;for(let i=0;i<60;i++){R(`setChar('ody');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`G.web.nodes.find(n=>n.t=='sleep').id`)<14)bad++}}ok(`spot: on ${c} of 60 maps, always on the outer ring`,c>5&&!bad)}
-{let c=0;for(const h of['odin','wukong','thoth'])for(let i=0;i<30;i++){R(`setChar('${h}');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`))c++}ok('spot: only in the realm of Odysseus until the others are built',c==0)}
+for(const h of['odin','wukong','thoth']){let c=0,bad=0;for(let i=0;i<40;i++){R(`setChar('${h}');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`G.web.nodes.find(n=>n.t=='sleep').id`)<14)bad++}}ok(`spot: ${h} ${c} of 40 maps`,h=='thoth'?c==0:c>5&&!bad)}
 R(`var RND=Math.random;var NU=()=>ND.used,seq=a=>{let i=0;Math.random=()=>i++==0?a:RND()}`);
 at();R(`seq(.99);bt('evscreep')`);ok('step 1: an upgraded Common, not yet in the deck',R(`G.phase=='loc'&&NU().st==1&&NU().loot.length==1&&RAR[NU().loot[0].id]=='C'&&NU().loot[0].k==1&&G.p.recs.length==L0`)&&/chance that it wakes and you lose/.test(app.innerHTML));
 R(`seq(.99);bt('evscreep')`);ok('step 2: an upgraded Rare',R(`NU().st==2&&NU().loot.length==2&&RAR[NU().loot[1].id]=='R'&&NU().loot[1].k==1&&G.p.recs.length==L0`));
@@ -32,6 +33,19 @@ at();R(`G.fi=FLOORS;seq(.99);bt('evscreep')`);ok('it still works after four vict
 R(`G=null;setChar('ody');newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.elt=0;G.rt=[0,1,2,3,4,5];fight();var P=G.p,F=mk('fleece'),AX=mk('ajax');AX.sick=0;P.bf=[AX,F];P.max=20;P.life=10;upkeep(P,G.e)`);ok('Fleece: no healing while nobody wears it',R(`P.life==10`));
 R(`var A0=pwr(AX),T0=th(AX);F.on=AX.u;upkeep(P,G.e)`);ok('Fleece: +2/+2 and heal 2 at the start of your turn',R(`P.life==12&&pwr(AX)==A0+2&&th(AX)==T0+2`));R(`P.life=19;upkeep(P,G.e)`);ok('Fleece: never above maximum life',R(`P.life==20`));
 ok('Fleece: 1 mana, 1 to equip, Legendary, in no draft or market',R(`cost(mk('fleece'))==1&&eqCost(F,P)==1&&RAR.fleece=='L'&&!POOL.includes('fleece')&&!mkUpgable(nrMk('fleece'))`));
+// Odin's and Wukong's sleepers: the same rules, their own names, pictures and prize
+for(const[h,id,nm,im]of[['odin','skglove','Skrýmir','odin_mon'],['wukong','pgrelic','The Nine-Headed Beast','wukong_mon']]){R(`Math.random=RND;setChar('${h}');G=null;do{newRun()}while(!G.web.ev.includes('sleep'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);ND=G.web.nodes.find(n=>n.t=='sleep');G.pos=ND.id;G.phase='loc';render();var L0=G.p.recs.length`);
+ ok(h+': name and picture',app.innerHTML.includes(nm)&&app.innerHTML.includes(im+'_a.webp')&&!/Fleece|Dragon/.test(app.innerHTML+R(`nodeTip(ND)`))&&R(`nodeTip(ND)`).includes(R(`monNm()`)));
+ R(`seq(.99);bt('evscreep');seq(.99);bt('evscreep')`);ok(h+': stirs, and names the last prize',app.innerHTML.includes(im+'_s.webp')&&app.innerHTML.includes('Prize: '+R('monNm()')));R(`var SV=JSON.stringify(G);seq(.99);bt('evscreep')`);ok(h+': the last prize',R(`G.p.recs.length==L0+3&&G.p.recs.at(-1).id=='${id}'`));
+ R(`G=JSON.parse(SV);ND=G.web.nodes[G.pos];seq(0);bt('evscreep')`);ok(h+': awake',app.innerHTML.includes(im+'_w.webp'));R(`bt('evk')`);ok(h+': only the loot is lost',R(`G.phase=='map'&&G.p.recs.length==L0&&G.p.life==G.p.max`))}
+R(`Math.random=RND;G=null;setChar('odin');newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.elt=0;G.rt=[0,1,2,3,4,5];fight();P=G.p;var WA1=mk('hopl'),WA2=mk('hopl'),GLV=mk('skglove');WA1.sick=WA2.sick=0;P.bf=[WA1,WA2,GLV];P.max=P.life=20;WA1.rs=0`);
+ok('Glove and Relic: cost 0, Glove 1 to equip, Legendary, in no draft or market',R(`cost(mk('skglove'))==0&&cost(mk('pgrelic'))==0&&eqCost(GLV,P)==1&&['skglove','pgrelic'].every(k=>RAR[k]=='L'&&!POOL.includes(k)&&!mkUpgable(nrMk(k)))`)&&/>0</.test(R(`card(mk('pgrelic'),'h:1')`)));
+R(`var a0=pwr(WA1),t0=th(WA1);GLV.on=WA1.u;sweep()`);ok('Glove: +2/+2',R(`pwr(WA1)==a0+2&&th(WA1)==t0+2`));
+R(`WA1.dmg+=3;WA2.dmg+=3`);ok('Glove: 3 damage becomes 1, only for the wearer',R(`WA1.dmg==1&&WA2.dmg==3`));R(`WA1.dmg+=2;WA1.dmg+=1`);ok('Glove: 2 or less does nothing',R(`WA1.dmg==1`));R(`WA1.dmg+=3;heal(WA1,1)`);ok('Glove: healing is not reduced',R(`WA1.dmg==1`));
+R(`G=JSON.parse(JSON.stringify(G));P=G.p;WA1=P.bf[0];WA2=P.bf[1];GLV=P.bf[2];render();WA1.dmg+=3`);ok('Glove: still works after a reload or undo',R(`WA1.dmg==2`));
+R(`var F1=mk('ajax'),F2=mk('ajax');F1.sick=F2.sick=0;F1.f=F2.f='';G.e.bf=[F1,F2];WA1.dmg=0;WA1.f='';WA1.a=1;WA1.d=20;G.cmb=launch(G.e,[F1],{});G.cmb.blk={[F1.u]:WA1.u};var pf=pwr(F1);G.phase='dmgP';resolve()`);ok('Glove: takes 2 less in combat',R(`WA1.dmg==Math.max(0,pf-2)`));
+R(`WA1.dmg=0;GLV.on=WA2.u;WA2.dmg=0;sweep();WA1.dmg+=3;WA2.dmg+=3`);ok('Glove: moving it moves the protection',R(`WA1.dmg==3&&WA2.dmg==1`));
+R(`G.e.bf=[];P.bf=[WA1];P.mana=0;upkeep(P,G.e);var m1=P.mana;P.mana=0;P.bf.push(mk('pgrelic'));upkeep(P,G.e)`);ok('Relic: 1 extra mana at the start of your turn',R(`P.mana==m1+1`));R(`G.e.bf.push(mk('hopl'));var m2=G.e.mana;G.e.mana=0;P.mana=0;upkeep(G.e,P)`);ok('Relic: not on the opponent\'s turn',R(`P.mana==0`));
 // 2. the fight: one truth for its health
 fight(['hopl','hopl']);ok('the Dragon and the Fleece are there from the start, no hand, no deck',R(`G.e.bf.map(x=>x.id).join()=='cdrag,cgold'&&!G.e.hand.length&&!G.e.deck.length&&G.e.life==MONS.hp&&th(DR)==MONS.hp`));
 R(`DR.dmg+=3;sweep();chk()`);ok('damage on the card is damage to the opponent',R(`G.e.life==MONS.hp-3&&M.hp==G.e.life`));R(`G.e.life-=2;sweep();chk()`);ok('and the other way round',R(`DR.dmg==5&&M.hp==MONS.hp-5`));R(`G.e.life+=50;sweep()`);ok('never above its maximum',R(`G.e.life==MONS.hp&&DR.dmg==0`));
