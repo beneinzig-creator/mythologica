@@ -5,7 +5,7 @@ const SZ=1000,RAD=254,SC=RAD*2/SZ,ROT=.545;// the wheel is drawn SZ wide and lie
 const SPEED=1.12,X={busy:false};let im=null,imh='',el=null,skip=0;
 const still=()=>typeof RMO=='function'&&RMO()||document.documentElement.classList.contains('rmo');
 const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
-const own={odin:['hub']},who=()=>typeof G!='undefined'&&G&&G.ch||'ody';// what a hero has of his own; the rest is Odysseus's
+const own={odin:['hub'],wukong:['hub']},who=()=>typeof G!='undefined'&&G&&G.ch||'ody';// what a hero has of his own; the rest is Odysseus's
 const load=()=>im&&imh==who()?im:(imh=who(),im=Promise.all(['bowl','hub','ball','you','foe','bar'].map(async n=>{const i=new Image();i.src=DIR+((own[imh]||[]).includes(n)?imh:'ody')+'_'+n+'.webp';await i.decode();return[n,i]})).then(Object.fromEntries).catch(e=>{im=null;throw e}));
 X.load=load;
 /* ---- the camera: u=0 is the painting as it is, u=1 looks straight down on the table ---- */

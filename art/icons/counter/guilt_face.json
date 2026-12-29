@@ -1,0 +1,13 @@
+{
+ "id": "coin_guilt",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint this exact coin, seen straight-on on a fully transparent background, in the same hand-painted trading-card style. Keep its stone, rim, chips, wear, size and lighting exactly. Take the small emblem at the top away and put ONE very big emblem in the exact centre of the face, in bold deep relief, filling about three quarters of the coin's width: one large old bone lying slantwise, cracked through the middle by a jagged black crack, in ivory bone white enamel with a bold black outline and a dark red stain at the crack, taken from the small bone emblem at the top of the coin, which moves to the middle and becomes large. No number, no digit, no zero anywhere It must be recognised at once even when the coin is as small as a fingernail: one simple massive shape, thick, few details, strong dark outline cut deep into the stone, strong contrast against the pale stone. No text, no letters, no numbers. The coin perfectly round and filling the frame.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "guilt_blank.png"
+ ]
+}

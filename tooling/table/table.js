@@ -28,9 +28,13 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  "Fáfnir, the Hoard-Dragon":{h:'odin',id:'fafnir',back:'fafnir',big:'fafn',a:'He attacks!',b:'He blocks.'},
  "Jörmungandr, the World Serpent":{h:'odin',id:'jormungandr',back:'jormungandr',big:'jorm',a:'It attacks!',b:'It blocks.'},
  "The Wild Hunt":{h:'odin',id:'wildhunt',back:'wildhunt',big:'hmst',a:'They attack!',b:'They block.'},
- "Hrungnir, the Stone-Hearted":{h:'odin',id:'hrungnir',back:'hrungnir',big:'hrung',a:'He attacks!',b:'He blocks.'}},
+ "Hrungnir, the Stone-Hearted":{h:'odin',id:'hrungnir',back:'hrungnir',big:'hrung',a:'He attacks!',b:'He blocks.'},
+ // Sun Wukong's realm
+ "The Spider Cave":{h:'wukong',id:'spider',back:'spider',big:'spdq',a:'She attacks!',b:'She blocks.'},
+ "The White Bone Spirit":{h:'wukong',id:'whitebone',back:'whitebone',big:'bsp',a:'She attacks!',b:'She blocks.'},
+ "The Yellow Wind Ridge":{h:'wukong',id:'yellowwind',back:'yellowwind',big:'ygen',a:'They attack!',b:'They block.'}},
  // what lies on the table for the hero you play: the two sides of the turn stone, and the things only he has
- KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
+ KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife'],rod:['stave0','stave1']},wukong:{you:'monkey',foe:'demon',own:['staff0','staff1','seal_st','seal_tr','seal_lp'],rod:['staff0','staff1']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202};
 const hero=()=>G&&G.ch||CH,fits=n=>FOES[n]&&(FOES[n].h||'ody')==hero();
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
@@ -60,7 +64,7 @@ const LX=362,RX=1238,FY={e:350,p:546},fk={e:tab(800,FY.e),p:tab(800,FY.p)};
 const HX=(i,n)=>{const a=i-(n-1)/2,w=Math.min(166,1040/Math.max(1,n)-6);return{...held(800+a*(w+6),778+a*a*.7,290+i*.5),rx:-32,ry:0,rz:a*.8,w:w*.71,so:0}};
 const HE=(i,n)=>{const a=i-(n-1)/2;return{x:a*Math.min(22,120/n),s:13+Math.abs(a)*2,z:2+i*1.6,rx:0,ry:180,rz:180-a*7,w:47,so:.6}};
 /* ---------- the things ---------- */
-let $,plane,objs,low,g,cam,shake,dark,fx=[],moods={},stone,horn,bell,deckE,deckP,led,wr,stv,kni,hot,zE,zP,felt,res=1;
+let $,plane,objs,low,g,cam,shake,dark,fx=[],moods={},stone,horn,bell,deckE,deckP,led,wr,stv,kni,sea,hot,zE,zP,felt,res=1;
 // ---- life: a big d20 each (a second joins it above 20). mana: one jar each, the liquid sinks as it is spent
 const JAR={y0:166,y1:512,row:y=>{const h=211*Math.sqrt(Math.max(.02,1-((y-324)/205)**2));return[231-h,231+h]},plate:[.497,.55,.2]};
 const ez=u=>u<0?0:u>1?1:1-Math.pow(1-u,2.6);
@@ -96,7 +100,8 @@ function build(){if(R)return;R=document.createElement('div');R.id='tt';
  {const a=tab(SV.x,SV.y);stv=document.createElement('div');stv.className='stv';stv.innerHTML='<img draggable="false"><img class="lit" draggable="false"><b></b>';stv.style.transform=`translate3d(${a.x}px,${a.s}px,1px) rotateZ(${SV.r}deg) scale(${SV.h/600/a.k})`;plane.appendChild(stv);
   const k=tab(KN.x,KN.y);kni=document.createElement('div');kni.className='kni';kni.innerHTML='<img draggable="false">';kni.style.transform=`translate3d(${k.x}px,${k.s}px,1px) rotateZ(${KN.r}deg) scale(${KN.h/600/k.k})`;plane.appendChild(kni);
   const z=(c,X,Y,W,Hh)=>{const d=document.createElement('div');d.className='zn '+c;d.style.cssText=`left:${X-W/2}px;top:${Y-Hh/2}px;width:${W}px;height:${Hh}px`;hot.appendChild(d);return d};
-  stv.z=z('own',SV.x,SV.y,64,SV.h*.9);kni.z=z('own',KN.x,KN.y,KN.h*.92,54);kni.z.addEventListener('pointerenter',()=>kni.classList.add('hov'));kni.z.addEventListener('pointerleave',()=>kni.classList.remove('hov'))}
+  sea=[['st',145],['tr',191],['lp',237]].map(([t,x])=>{const a=tab(x,640),e=document.createElement('div');e.className='sea';e.dataset.t=t;e.innerHTML='<img draggable="false">';e.style.transform=`translate3d(${a.x}px,${a.s}px,1px) rotateZ(4deg) scale(${42/200/a.k})`;plane.appendChild(e);return e});sea.z=z('own wk',191,640,142,50);
+  stv.z=z('own',SV.x,SV.y,64,SV.h*.9);kni.z=z('own od',KN.x,KN.y,KN.h*.92,54);kni.z.addEventListener('pointerenter',()=>kni.classList.add('hov'));kni.z.addEventListener('pointerleave',()=>kni.classList.remove('hov'))}
  horn=spr(1407,822,116,['horn']);bell=spr(1530,808,76,['bell']);
  deckE=pile(DE,'e');deckP=pile(DP,'p');
  zone('ef',DI.e.x,DI.e.y,96,92);zE=hot.lastChild;zone('pf',DI.p.x,DI.p.y,130,126);zP=hot.lastChild;zone('ef',800,128,470,238);T.zF=hot.lastChild;
@@ -157,7 +162,8 @@ function note(ph){const p=G.p,e=G.e,cu=G.cmb,s={ph,turn:G.turn,pl:p.life,el:e.li
  p.bf.forEach(c=>put('pb',c,'p','p:'+c.u,1));e.bf.forEach(c=>put('eb',c,'e','e:'+c.u,1));if(s.rv)put('rv',G.rv.c,'e','v:0',1);
  if(s.qp)for(const u of s.order.ph){const i=s.z.get(u);i.cls=D[i.id][2]=='I'&&cost(i.c)<=p.mana?'pick':'dim'}
  s.bt=[...document.querySelectorAll('#app .ctl [data-b],#app .ov [data-b="qx"]')].map(b=>({b:b.dataset.b,off:b.disabled,t:txt(b.innerHTML)}));s.msg=txt(G.msg);s.log=(G.log||[]).map(txt);s.nm=e.nm;s.rvn=s.rv?D[G.rv.c.id][0]:'';s.rvt=G.rvt;
- if(hero()=='odin'){s.rage=p.rage||0;s.bp=p.bp||0;try{s.bpc=bpc();s.bpl=bpMax()-s.bp}catch(e){}}return s}
+ if(hero()=='odin'){s.rage=p.rage||0;s.bp=p.bp||0;try{s.bpc=bpc();s.bpl=bpMax()-s.bp}catch(e){}}
+ if(hero()=='wukong'){s.mo=p.mo||0;s.flw=!!p.flw;s.lt=p.lt||'';s.cp=p.cp||0}return s}
 /* ---------- the ledger: a papyrus on the table ---------- */
 // every deed is one short line, the newest lowest; what you are asked to do now stands under them. Pointed at, it is held up and shows the whole fight
 const LOG=[];let ask='',askB=[];
@@ -237,6 +243,12 @@ const rage=(n,at)=>{if(n==null)return;call(at,()=>{const o=stv.n;if(o===n)return
  if(o!=null&&n>o){if(!still()){gsap.fromTo(stv.children[1],{filter:'brightness(2.4)'},{filter:'brightness(1)',duration:.7,clearProps:'filter'});const g=n>=3&&o<3||n>=6&&o<6;if(g){const c=[SV.x,SV.y];fx.push({t:clock,d:.9,n:26,x:c[0],y:c[1],v:70,up:50,f:110});wake(1.1)}}snd('smoke')}})};
 // how far down from the top of the stave the fire of 1..6 runes reaches (percent)
 const STV=[100,62.4,55,41.8,33.2,23.8,2];
+// Wukong's staff: a golden ring burns for each point of Momentum (three = Flow, a card is drawn); the seal of the type he played last glows
+const chain=(S,at)=>{if(S.mo==null)return;call(at,()=>{const n=S.mo,o=stv.n,k=S.flw?3:Math.min(3,n);if(o!==n||stv.k!==k){stv.children[1].style.clipPath=`inset(${[100,64,42,20][k]}% 0 0 0)`;stv.lastChild.textContent=n;stv.classList.toggle('w',k>0);stv.classList.toggle('f',S.flw);
+  if(o!=null&&n>o){if(!still()){gsap.fromTo(stv.children[1],{filter:'brightness(2.2)'},{filter:'brightness(1)',duration:.6,clearProps:'filter'});if(k==3&&stv.k<3){fx.push({t:clock,d:.9,n:26,x:SV.x,y:SV.y,v:70,up:50,f:110});wake(1.1)}}snd('smoke')}stv.n=n;stv.k=k}
+ const W={st:'Strike',tr:'Trick',lp:'Leap'},L=S.lt;for(const e of sea){const on=e.dataset.t===L;if(on&&!e.classList.contains('on')&&!still())gsap.fromTo(e.firstChild,{y:-26},{y:0,duration:.22,ease:'power3.in',clearProps:'transform'});e.classList.toggle('on',on)}
+ stv.z.dataset.stip=`Momentum: +1 each time you play a card of a different type than the card before it. The first time each turn it reaches ${WKFLOW}, you draw a card${S.flw?' (drawn this turn)':''}. It resets every turn. Cards played this turn: ${S.cp}.`;
+ sea.z.dataset.stip=L?`Last played: ${W[L]}. Play a ${Object.keys(W).filter(x=>x!=L).map(x=>W[x]).join(' or a ')} next for +1 Momentum.`:'Strike, Trick, Leap: the seal of the card type you played last glows here.'})};
 const cut=at=>{if(still())return;call(at,()=>{gsap.fromTo(kni.firstChild,{y:0,rotation:0},{y:-70,rotation:-10,duration:.13,yoyo:true,repeat:1,ease:'power2.out',clearProps:'transform'});snd('swing')})};
 const dress=(k,it)=>{k.zone=it.zone;const ho=it.on&&C.get(it.on);k.fl=it.fl||!!(ho&&ho.fl);k.ph=it.on||k.u;k.low=ho?ho.low:it.tap;if(k.st!==it.st){k.st=it.st;for(const c of['atk','blk','def'])k.e.classList.toggle('s-'+c,it.st==c)}if(it.html)face(k,it.html,it.cls);const h=!!it.html&&(it.zone=='ph'||it.zone=='pb'||it.zone=='eb');if(k.hot!==h){k.hot=h;k.e.classList.toggle('hot',h)}if(it.cr&&it.zone!='ph')beads(k,it.zone=='pg'||it.zone=='eg'?0:it.dmg)};
 const goto_=(k,r,at,d)=>{const h=[r.x,r.s,r.z,r.rx,r.ry,r.rz,r.w,(r.br||1)*9].map(v=>(v||0).toFixed(1)).join();if(k.home===h)return 0;const f=!k.home;k.home=h;to(k,at,f?.001:d,{x:r.x,s:r.s,z:r.z,rx:r.rx||0,ry:r.ry||0,rz:r.rz||0,w:r.w,so:r.so==null?.7:r.so,o:1,br:r.br||1});return 1};
@@ -278,7 +290,7 @@ function step(P,S){let t=0;const cards=()=>[...C.values()];
  call(t,()=>{for(const [u,it] of S.z){const k=C.get(u);if(k&&it.zone!='pg'&&it.zone!='eg')dress(k,it)}});
  for(const [u,it] of S.z){const k=C.get(u);if(!k||k.busy||it.zone=='pg'||it.zone=='eg')continue;const r=rest(u,S);if(it.zone=='rv'&&k.zone!='rv'){k.zone='rv';dress(k,it);setHome(k,r);const f=S.z.get(u);to(k,t,.42,{...r,o:1,br:1});call(t,()=>{T.rvAt=clock;snd('slide');noScroll()});t+=.2;continue}goto_(k,r,t,.32)}
  for(const k of cards()){k.busy=0;if(S.z.get(k.u))k.limbo=0}
- if(P&&S.bp>P.bp)cut(t);life('p',S.pl,t);life('e',S.el,t);mana('p',S.mn,t);mana('e',S.emn,t);rage(S.rage,t);
+ if(P&&S.bp>P.bp)cut(t);life('p',S.pl,t);life('e',S.el,t);mana('p',S.mn,t);mana('e',S.emn,t);rage(S.rage,t);chain(S,t);
  if(P&&S.el<P.el&&!(P.cmb&&!S.cmb))mood(P.el-S.el>4?'roar':'wince',t,1.1,.1);
  return t}
 const gone=(k,at)=>{if(k.gone)return;k.gone=k.busy=1;k.zone='';k.e.classList.remove('hot');C.delete(k.u);const z={e:k.e,sh:k.sh};C.set('x'+k.u+'_'+(gz+=.01),k);const key=[...C.entries()].find(x=>x[1]===k)[0];to(k,at,.32,{gl:.8,z:50});to(k,at+.3,.3,{o:0});call(at+.65,()=>{gsap.killTweensOf(k);z.e.remove();z.sh.remove();C.delete(key)})};
@@ -297,7 +309,7 @@ function open(S){opened=false;const cv=$('.cv');for(const d of[DI.p,DI.e,JR.p,JR
  life('e',S.el,.95,1);life('p',S.pl,1.15,1);boom(1.2,4);boom(1.42,5);let t=1.55;
  for(const zn of['eh','ph'])S.order[zn].forEach((u,i)=>{const it=S.z.get(u),m=zn=='ph',d=m?DP:DE,k=mkCard(u,it.side);Object.assign(k,{x:d.x,s:d.s,z:20,w:d.w,o:0});dress(k,it);const r=rest(u,S),a=t+i*.1+(m?.12:0);setHome(k,r);to(k,a,.02,{o:1});if(m)to(k,a+.02,.48,r);else mv(k,a+.02,.44,r,60);call(a,()=>snd('slide'))});
  t+=.12+S.order.ph.length*.1+.3;for(const u of[...S.order.pb,...S.order.eb]){const it=S.z.get(u),k=mkCard(u,it.side),r=rest(u,S);Object.assign(k,{x:r.x,s:r.s,z:150,ry:0,w:r.w,o:0});dress(k,it);setHome(k,r);to(k,t,.05,{o:1});to(k,t,.3,{...r},'power3.in');if(!it.fl)boom(t+.28,3)}
- mana('p',S.mn,t);mana('e',S.emn,t);rage(S.rage,t);call(t+.05,()=>{opened=true;thick(deckP,S.d);thick(deckE,S.ed)});return t+.1}
+ mana('p',S.mn,t);mana('e',S.emn,t);rage(S.rage,t);chain(S,t);call(t+.05,()=>{opened=true;thick(deckP,S.d);thick(deckE,S.ed)});return t+.1}
 function finish(P,S){let t=.1;const mood=(n,at,h,d)=>call(at,()=>{for(const m in moods){gsap.killTweensOf(moods[m]);if(m!=n)gsap.to(moods[m],{opacity:0,duration:.5})}gsap.to(moods[n],{opacity:1,duration:d})});const h=[...C.values()];
  if(S.end=='won'){for(const k of h)if(k.zone=='eh')to(k,t+.1,.5,{o:0});// his cards go with him: nothing hides the fallen face
   mood('wince',t,0,.2);life('e',0,t);t+=.75;mood('dead',t,0,.45);boom(t+.42,20);t+=.75;for(const k of h)if(k.side=='e'&&k.zone!='eg')to(k,t-.2,.9,{br:.35});to(dark,t,1,{v:.2});t+=1.15}
@@ -315,7 +327,7 @@ async function go(){if(run)return;run=1;const my=tok;try{while(Q.length&&my===to
   wake(t+.8);await waitT(t,my);if(my!==tok)return;if(S.end){leave(1);return}}}catch(e){fail(e)}finally{if(my===tok){run=0;ts=1;if(last&&T.on&&!Q.length)try{if(hov&&!C.has(hov.u))hov=null;settle(last,.2)}catch(e){}}}}
 const fail=e=>{try{console.warn('table',e)}catch(_){}T.dead=true;leave(1)};
 /* ---------- in and out ---------- */
-T.enter=()=>{foe=FOES[G.e.nm];const nm=G.e.nm;T.load(nm).catch(fail);build();clear();cur=G.e;T.on=true;{const K=KIT[hero()];put(stone.im[0],DIR+K.you+'.webp');put(stone.im[1],DIR+K.foe+'.webp');R.dataset.h=hero();if(K.own.length){put(stv.children[0],DIR+'stave0.webp');put(stv.children[1],DIR+'stave1.webp');put(kni.firstChild,DIR+'knife.webp')}stv.n=null;stv.children[1].style.clipPath='inset(100% 0 0 0)';stv.lastChild.textContent='0';stv.classList.remove('w','f')}H.classList.add('tfon');R.style.display='';for(const q of['.b0','.bgx'])paper($(q),DIR+foe.id+'/bg.webp');for(const n in moods)paper(moods[n],DIR+foe.id+'/'+n+'.webp');
+T.enter=()=>{foe=FOES[G.e.nm];const nm=G.e.nm;T.load(nm).catch(fail);build();clear();cur=G.e;T.on=true;{const K=KIT[hero()];put(stone.im[0],DIR+K.you+'.webp');put(stone.im[1],DIR+K.foe+'.webp');R.dataset.h=hero();if(K.rod){put(stv.children[0],DIR+K.rod[0]+'.webp');put(stv.children[1],DIR+K.rod[1]+'.webp')}if(K.own.includes('knife'))put(kni.firstChild,DIR+'knife.webp');if(K.own.includes('seal_st'))for(const e of sea){put(e.firstChild,DIR+'seal_'+e.dataset.t+'.webp');e.classList.remove('on')}stv.n=null;stv.k=0;stv.children[1].style.clipPath='inset(100% 0 0 0)';stv.lastChild.textContent='0';stv.classList.remove('w','f')}H.classList.add('tfon');R.style.display='';for(const q of['.b0','.bgx'])paper($(q),DIR+foe.id+'/bg.webp');for(const n in moods)paper(moods[n],DIR+foe.id+'/'+n+'.webp');
  deckP.forEach(l=>paper(l.firstChild,OB()));deckE.forEach(l=>paper(l.firstChild,EB()));gsap.set($('.cv'),{opacity:0});size();tickOn()};
 function clear(){tok++;run=0;Q=[];last=null;EV=[];ending=false;hov=null;for(const k of[...C.values()]){gsap.killTweensOf(k);k.e.remove();k.sh.remove()}C.clear();fx=[];LOG.length=0;ask='';askB=[];record.rv=0;if(wr)wr.innerHTML='';for(const o of obl){gsap.killTweensOf(o);Object.assign(o,{r:0,q:1,sx:1,dy:0})}for(const o of[cam,shake,dark,...Object.values(moods)])if(o)gsap.killTweensOf(o);if(shake){shake.v=0;dark.v=0;Object.assign(cam,{k:1,x:0,y:0})}}
 function leave(again){if(!T.on)return;T.on=false;clear();tickOff();cur=null;H.classList.remove('tfon');if(R)R.style.display='none';
