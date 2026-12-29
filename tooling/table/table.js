@@ -18,7 +18,17 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  Scylla:{id:'scylla',back:'scylla',big:'scyl',a:'She attacks!',b:'She blocks.'},
  Charybdis:{id:'charybdis',back:'charybdis',big:'chary',a:'She attacks!',b:'She blocks.'},
  // Odin's realm (h: whose table it is; without it, Odysseus's)
- "Fenrir's Brood":{h:'odin',id:'fenrir',back:'fenrir',big:'fenr',a:'They attack!',b:'They block.'}},
+ "Fenrir's Brood":{h:'odin',id:'fenrir',back:'fenrir',big:'fenr',a:'They attack!',b:'They block.'},
+ "The Jotnar":{h:'odin',id:'jotnar',back:'jotnar',big:'fgnt',a:'They attack!',b:'They block.'},
+ "The Dwarven Forge":{h:'odin',id:'forge',back:'forge',big:'brokk',a:'They attack!',b:'They block.'},
+ "Muspelheim":{h:'odin',id:'muspelheim',back:'muspelheim',big:'surtr',a:'They attack!',b:'They block.'},
+ "Hel's Legion":{h:'odin',id:'hel',back:'hel',big:'hel',a:'They attack!',b:'They block.'},
+ "Loki's Court":{h:'odin',id:'loki',back:'loki',big:'lokis',a:'They attack!',b:'They block.'},
+ "The Norns":{h:'odin',id:'norns',back:'norns',big:'skuld',a:'They attack!',b:'They block.'},
+ "Fáfnir, the Hoard-Dragon":{h:'odin',id:'fafnir',back:'fafnir',big:'fafn',a:'He attacks!',b:'He blocks.'},
+ "Jörmungandr, the World Serpent":{h:'odin',id:'jormungandr',back:'jormungandr',big:'jorm',a:'It attacks!',b:'It blocks.'},
+ "The Wild Hunt":{h:'odin',id:'wildhunt',back:'wildhunt',big:'hmst',a:'They attack!',b:'They block.'},
+ "Hrungnir, the Stone-Hearted":{h:'odin',id:'hrungnir',back:'hrungnir',big:'hrung',a:'He attacks!',b:'He blocks.'}},
  // what lies on the table for the hero you play: the two sides of the turn stone, and the things only he has
  KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.8422,bell:1.6289,ship:1.0312,eye:1.0202};
@@ -48,7 +58,7 @@ const DP={...tab(1364,654),z:22,w:74},GP=tab(1500,654),DE={...tab(1378,312),z:26
 const LX=362,RX=1238,FY={e:350,p:546},fk={e:tab(800,FY.e),p:tab(800,FY.p)};
 // cards held up to you must be nearer than anything lying on the table (up to about 260 at the front edge), or its shadows are painted across their tops
 const HX=(i,n)=>{const a=i-(n-1)/2,w=Math.min(166,1040/Math.max(1,n)-6);return{...held(800+a*(w+6),778+a*a*.7,290+i*.5),rx:-32,ry:0,rz:a*.8,w:w*.71,so:0}};
-const HE=(i,n)=>{const a=i-(n-1)/2;return{x:118+a*Math.min(22,120/n),s:13+Math.abs(a)*2,z:2+i*1.6,rx:0,ry:180,rz:180-a*7,w:47,so:.6}};
+const HE=(i,n)=>{const a=i-(n-1)/2;return{x:a*Math.min(22,120/n),s:13+Math.abs(a)*2,z:2+i*1.6,rx:0,ry:180,rz:180-a*7,w:47,so:.6}};
 /* ---------- the things ---------- */
 let $,plane,objs,low,g,cam,shake,dark,fx=[],moods={},stone,horn,bell,deckE,deckP,led,wr,stv,kni,hot,zE,zP,felt,res=1;
 // ---- life: a big d20 each (a second joins it above 20). mana: one jar each, the liquid sinks as it is spent
@@ -176,7 +186,7 @@ function write(){if(!wr)return;const up=led.classList.contains('up'),L=LOG.slice
  if(ask||askB.length){const n=ask.length+askB.reduce((a,b)=>a+b.t.length+8,0),k=document.createElement('div');k.className='ask';k.style.fontSize=(up?25:n<50?40:n<85?35:n<120?31:27)+'px';if(ask){const d=document.createElement('div');d.textContent=ask;k.appendChild(d)}for(const b of askB){const a=document.createElement('a');a.dataset.b=b.b;a.setAttribute('role','button');a.textContent=b.t;k.appendChild(a)}wr.appendChild(k)}
  const z=hot&&hot.querySelector('.lz');if(z)z.style.pointerEvents=askB.length?'none':''}
 function say(s){const q=s.bt.filter(b=>!s.end&&!s.rv&&!b.off&&!['atk','atkall','res','end','ok','bp'].includes(b.b));let m=s.msg;
- if(s.end)m='';else if(s.rv)m=(s.rvt?s.rvt+' ':s.nm+' plays ')+s.rvn+'. Click to go on.';
+ if(s.end)m='';else if(s.rv)m=(s.rvt?s.rvt+(/pass$/.test(s.rvt)?': ':' '):s.nm+(/^The (Cicones|Sirens|Shades|Lotus|Suitors|Jotnar|Norns)|^Cattle/.test(s.nm)?' play ':' plays '))+s.rvn+'. Click to go on.';
  else if(s.qp&&!s.mode)m=s.nm+' waits. Cast a quick spell.';
  else if(/^They attack!/.test(m))m=foe.a+' Click your defender, then its attacker. Blow the horn when you are ready.';
  else if(/^Blocks are set/.test(m))m=Object.keys(s.cmb&&s.cmb.blk||{}).length?foe.b+' Blow the horn to strike.':'Nobody blocks. Blow the horn to strike.';
@@ -289,7 +299,8 @@ function open(S){opened=false;const cv=$('.cv');for(const d of[DI.p,DI.e,JR.p,JR
  t+=.12+S.order.ph.length*.1+.3;for(const u of[...S.order.pb,...S.order.eb]){const it=S.z.get(u),k=mkCard(u,it.side),r=rest(u,S);Object.assign(k,{x:r.x,s:r.s,z:150,ry:0,w:r.w,o:0});dress(k,it);setHome(k,r);to(k,t,.05,{o:1});to(k,t,.3,{...r},'power3.in');if(!it.fl)boom(t+.28,3)}
  mana('p',S.mn,t);mana('e',S.emn,t);rage(S.rage,t);call(t+.05,()=>{opened=true;thick(deckP,S.d);thick(deckE,S.ed)});return t+.1}
 function finish(P,S){let t=.1;const mood=(n,at,h,d)=>call(at,()=>{for(const m in moods){gsap.killTweensOf(moods[m]);if(m!=n)gsap.to(moods[m],{opacity:0,duration:.5})}gsap.to(moods[n],{opacity:1,duration:d})});const h=[...C.values()];
- if(S.end=='won'){mood('wince',t,0,.2);life('e',0,t);t+=.75;mood('dead',t,0,.45);boom(t+.42,20);t+=.75;for(const k of h)if(k.side=='e'&&k.zone!='eg')to(k,t-.2,.9,{br:.35});to(dark,t,1,{v:.2});t+=1.15}
+ if(S.end=='won'){for(const k of h)if(k.zone=='eh')to(k,t+.1,.5,{o:0});// his cards go with him: nothing hides the fallen face
+  mood('wince',t,0,.2);life('e',0,t);t+=.75;mood('dead',t,0,.45);boom(t+.42,20);t+=.75;for(const k of h)if(k.side=='e'&&k.zone!='eg')to(k,t-.2,.9,{br:.35});to(dark,t,1,{v:.2});t+=1.15}
  else{mood('grin',t,0,.25);life('p',0,t+.1);to(dark,t+.4,1.3,{v:1});for(const k of h)if(k.side=='p')to(k,t+.3,1.1,{br:.3});t+=1.9}
  to($('.cv'),t,.45,{opacity:1},'power1.in');return t+.5}
 /* ---------- the runner: steps play one after another, faster if several are waiting ---------- */
