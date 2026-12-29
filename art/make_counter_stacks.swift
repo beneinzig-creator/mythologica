@@ -5,7 +5,7 @@
 // Run from the repo root:  swift art/make_counter_stacks.swift
 // Writes art/game/icons/counter/<name>_tilt.png (W x H px, transparent).
 import AppKit
-let names = ["winter", "nails", "venom", "guilt", "rage", "blood", "dawn", "tower", "ledger", "heralds", "river", "souls", "pups", "corpses", "drowned", "guests"]
+let names = ["winter", "nails", "venom", "guilt", "rage", "blood", "dawn", "tower", "ledger", "heralds", "river", "souls", "pups", "corpses", "drowned", "guests", "hoard"]
 // Since the number is gone, a coin may have a face of its own with its emblem big and in colour (<name>_face.png); it wins over the blank.
 let W = 192, FACE = 0.56, THICK = 0.085          // face height and edge thickness, as fractions of the width
 func load(_ p: String) -> CGImage {
