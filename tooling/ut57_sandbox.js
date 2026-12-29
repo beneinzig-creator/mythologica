@@ -99,6 +99,6 @@ ok('the normal run save is untouched',store.mythologica_run_v1===RUN);
 ok('other keys are untouched',store.myth_mute==='1');
 R(`G.p.life=0;chk();render()`);ok('still untouched after a lost fight',store.mythologica_run_v1===RUN);
 // leaving the Sandbox switches the guards off again
-R(`sbxExit()`);ok('back home, Sandbox is off',R('SBX.on')==0&&R('G.phase')=='char'&&R('sbxMenuTx(0)')=='End run');
+R(`sbxExit()`);ok('back home, Sandbox is off',R('SBX.on')==0&&R('G.phase')=='char'&&R('sbxMenuTx(0)')=='End journey');
 ok('the home screen offers the Sandbox',/data-sx="open"/.test(R('savedInfo()')));
 console.log(f?('FAILS '+f+' of '+n):('ALL OK ('+n+' checks)'));

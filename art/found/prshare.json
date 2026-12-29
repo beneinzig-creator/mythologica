@@ -1,0 +1,10 @@
+{
+ "id": "prshare",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1536x1024",
+ "refs": [
+  "cards/narshld.jpg"
+ ],
+ "prompt": "Rough oil painting for a trading card, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge. The faces and hands are firmly drawn and readable at a small size, everything else is suggested and not described. Lopsided, unposed, seen as if by chance. Matte, dusty, old. The subject is large, close and unmistakable at a glance, its focal point near the centre, the background simple and dark. No aura, no rim light, no light rays, no sparkles, no fine detail, no smooth blending, no glossy fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no frame, no signature.\n\nWorld: Homer's Greece, faithful to the old stories: linen, wool, bronze, black ships. Muddy earth colours. The last attached picture shows only the rough paint handling to use; ignore its subject.\n\nThe raiders' share: loot being split on a beach at night beside the black curved hull of a ship drawn up on the sand. Rough hands and forearms of several raiders reach in from every side into the low firelight, over a heap of bronze cups, a tripod bowl, dull ingots and folded dyed cloth on a spread hide; one hand grips a cup, another drags cloth away. Faces only half seen in the dark above. Accent: dull ember orange on the bronze, with a fold of deep sea purple cloth."
+}

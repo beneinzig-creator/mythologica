@@ -1,0 +1,10 @@
+{
+ "id": "prseal",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1536x1024",
+ "refs": [
+  "cards/warshld.jpg"
+ ],
+ "prompt": "Rough oil painting for a trading card, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge. The faces and hands are firmly drawn and readable at a small size, everything else is suggested and not described. Lopsided, unposed, seen as if by chance. Matte, dusty, old. The subject is large, close and unmistakable at a glance, its focal point near the centre, the background simple and dark. No aura, no rim light, no light rays, no sparkles, no fine detail, no smooth blending, no glossy fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no frame, no signature.\n\nWorld: Journey to the West, old China: worn robes, misty peaks, twisted pines. Not Japanese. The last attached picture shows only the rough paint handling to use; ignore its subject.\n\nThe peeled seal: one long strip of old yellow paper, a talisman, pasted on a black wet rock face and peeling away by itself from the top corner down, curling towards us, very large and close. On it only a few broken smeared vermilion brush marks that suggest a seal and are no real characters. Where the paper has come away, a crack in the rock behind it lets out a warm golden light that falls on the back of the paper and the nearest stone, painted as thick yellow paint, not as rays. Accent: cinnabar red and dull gold."
+}

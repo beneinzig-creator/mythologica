@@ -18,20 +18,22 @@ Neither place costs action points up front.
 
 ### 1.1 What it does
 - Someone is locked up or tied up. You set them free, or you walk on **(Ben)**.
-- What they do once they are free is chance. It is more often good than bad **(Ben)**: 70 to 30.
+- What they do once they are free is chance, and the odds are against you **(Ben, Dec 29)**: 35 good to 65 bad. The prizes are big, the harm is mostly small.
 - Walk on and they are still there if you come back. It works once.
 
 | Key | Good or bad | Chance | What happens |
 |---|---|---|---|
-| `join` | good | 20 | A Rare army member joins your deck |
-| `gift` | good | 20 | They give you a Rare spell or item |
-| `heal` | good | 15 | You heal 8 life |
-| `acts` | good | 15 | You gain 2 action points |
-| `steal` | bad | 14 | They steal a random card, never a Legendary **(stealing a card: Ben)** |
-| `stab` | bad | 12 | You lose 4 life; it can't kill you **(dealing damage: Ben)** |
-| `rob` | bad | 4 | You lose 1 action point |
+| `card` | good | 15 | One of his two cards for this hero, take it or leave it. They exist nowhere else |
+| `bone` | good | 8 | The Crooked Knucklebone: once each fight, you may spin again to decide who goes first |
+| `trim` | good | 6 | Up to 3 cards of your choice leave your deck |
+| `owe` | good | 6 | He owes you a life: the first time you would drop to 0 this journey, you stay at 1. A wooden carving stands on the fight table until then |
+| `stab` | bad | 26 | You lose 3 life; it can't kill you |
+| `rob` | bad | 22 | You lose 1 action (3 life if you have none) |
+| `steal` | bad | 10 | A random Rare is stolen (an Uncommon if you have none, never a Legendary) |
+| `maul` | bad | 7 | You lose half your life; it can't kill you |
 
-### 1.2 The one rule that matters
+The cards (tooling/patch_prisoner.py, `PRC`): Autolycus, Prince of Thieves and The Raiders' Share (Odysseus); Vargr, the Outlaw and The Careful Knots (Odin); The One Under the Rock and The Peeled Seal (Wukong). Thoth has none yet: he gets the removal instead.
+
 **Nothing on the screen may give the outcome away before it happens.** No shifty eyes for a bad one, no kinder light for a good one, no different sound. Ben turned down the Riddle Keeper because the answers would end up in a guide, and a clue here would do the same. One prisoner, one painting, one manner, whatever comes next.
 
 ### 1.3 Moments to stage
@@ -39,7 +41,7 @@ Neither place costs action points up front.
 2. **Choosing.** Click the lock, rope or rock to set them free. Walking on is just as easy to find.
 3. **Setting them free.** The hero does it by hand: the lock breaks, the knots are cut, the rock is lifted. Then a held breath: they stand up, and for a second nothing happens. That pause is the beat to remember.
 4. **What they do.**
-   - *Good:* they come towards you. The card is put into your hand, a wound is bound, or they point out a road.
+   - *Good:* they come towards you. They hold something out, a card, the knucklebone or a small carving, and wait for your answer; or they make cards of yours disappear.
    - *Bad:* it is quick. Your card is pulled away and they are gone, or a blow comes out of the dark. The stolen card must be seen, so the player knows what is lost.
 5. **Used up.** An open cage, cut ropes, a hollow under the rock. Nobody there.
 
