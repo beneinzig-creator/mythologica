@@ -519,7 +519,7 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 
 /* ===== special spots (patch_events) ===== */
 /* the two curses that never leave the deck are rated high only so the bot never wastes a removal on them */
-Object.assign(RATE,{gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:7,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:7,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:7,dhung:8});
+Object.assign(RATE,{gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:8,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:6,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:7,dhung:8});
 const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
 {const _pl=plan;plan=function(c){const p=G.p,id=c.id,n=cr(p).length;
  if(id=='gweight'||id=='ggrudge'||id=='gdebt'||id=='gbones')return null;if(id=='bmap')return p.deck.length?{}:null;if(id=='bjar'||id=='bspell'||id=='bcoins')return{};
@@ -528,7 +528,7 @@ const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
  if(id=='ddemon'||id=='dfam'||id=='dhung')return n<AM()?{}:null;if(id=='lsil'){const t=thBestFoe(cr(G.e),x=>!x.id.startsWith('nm'));return t?{t:'e:'+t.u}:null}
  if(id=='gcurse')return p.life>10&&p.hand.length<5?{}:null;if(id=='gwhisp')return p.hand.length<=2?{}:null;
  if(id=='glast')return n<AM()&&p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)&&x.a+x.d>=4)?{}:null;if(id=='gshade'||id=='ghorse'||id=='bsailor')return n<AM()?{}:null;if(id=='bidol'||id=='bbell')return p.bf.some(x=>x.id==id)?null:{};if(id=='bchest'||id=='bbottle')return{};
- if(id=='bharp'){const t=thBestFoe(cr(G.e),x=>!has(x,'w')&&th(x)-x.dmg<=3)||thBestFoe(cr(G.e),x=>!has(x,'w'));return t?{t:'e:'+t.u}:null}
+ if(id=='bharp'){const t=thBestFoe(cr(G.e),x=>!has(x,'w')&&th(x)-x.dmg<=4)||thBestFoe(cr(G.e),x=>!has(x,'w'));return t?{t:'e:'+t.u}:null}
  if(id=='banchor'){const t=thBestFoe(cr(G.e),x=>!x.tap)||thBestFoe(cr(G.e));return t?{t:'e:'+t.u}:null}
  if(id=='grise')return p.gy.filter(isC).length>=2&&AM()-n>=2?{}:null;if(id=='gpyre')return cr(G.e).length?{}:null;if(id=='grobd')return p.life>8&&p.hand.length<=5?{}:null;
  if(id=='goath')return n>=2&&cr(G.e).length>=2?{}:null;

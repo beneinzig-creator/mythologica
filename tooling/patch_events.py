@@ -67,9 +67,9 @@ bidol:['Sunken Idol',1,'E',0,0,'','The first card you play each turn costs 1 les
 bchest:['Locked Chest',0,'A',0,0,'','At the start of your turn, put a counter on this. At 2 counters, it opens: draw 3 cards.','🧰','N'],
 bcloak:['Feathered Cloak',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +3/+1 and Flying.','🪶','N'],
 banchor:['Anchor Chain',1,'S',0,0,'',"Tap target opposing army member. It doesn't untap on its next 2 turns.",'⚓','N'],
-bsailor:['Drowned Skeleton',2,'C',3,4,'v','When it enters, return a random spell or item from your graveyard to your hand (never a curse).','🧟','N',1],
+bsailor:['Giant Eel',2,'C',1,5,'v','','🐍','N',1],
 bbottle:['Message in a Bottle',0,'I',0,0,'','Draw a card. At the start of your next turn, draw an extra card.','🍾','N'],
-bharp:['Old Harpoon',1,'S',0,0,'','Deal 3 damage to target opposing army member.','🔱','N'],
+bharp:['Old Harpoon',1,'S',0,0,'','Deal 4 damage to target opposing army member.','🔱','N'],
 bbell:["Ship's Bell",1,'E',0,0,'','The first army member you play each turn has Charge.','🔔','N'],
 garmor:["The Hero's Armor",1,'A',0,0,'','Equip ◆0: the army member wearing it gets +3/+3.','🦺','N'],
 ghorse:["The Hero's Horse",2,'C',4,3,'h','When it dies, return it to your hand.','🐎','N',1],
@@ -86,7 +86,7 @@ gskel:['Skeleton',0,'C',2,2,'','','💀','N',1]});
 TOKE.push('gskel');
 Object.assign(AMU,{bcrown:{eq:1,p:2,h:2,k:'w'},bknife:{eq:0,p:2},bshield:{eq:1,h:5},gsword:{eq:1,p:4,h:1,k:'b'},gmask:{eq:1,p:2,h:2},bcloak:{eq:1,p:3,h:1,k:'f'},garmor:{eq:0,p:3,h:3}});
 Object.assign(RAR,{bspell:'U',bmap:'U',bjar:'U',bknife:'U',bshield:'U',bcoins:'U',bcrown:'R',gsword:'R',gmask:'R',gshade:'R',glast:'R',bidol:'R',bchest:'U',bcloak:'U',banchor:'U',bsailor:'U',bbottle:'U',bharp:'U',bbell:'R',garmor:'R',ghorse:'R',grise:'R',gpyre:'R',grobd:'R',goath:'R'});TS.banchor=TS.bharp='x';
-[...EVX,...EVG].forEach(k=>LORE[k]=D[k][2]=='A'?'Item':'SI'.includes(D[k][2])?'Spell':D[k][2]=='E'?'Modifier':k=='ghorse'?'Steed':k=='bsailor'?'Skeleton':'Shade');[...EVSOFT,...EVHARD].forEach(k=>LORE[k]='Curse');LORE.gskel='Token';
+[...EVX,...EVG].forEach(k=>LORE[k]=D[k][2]=='A'?'Item':'SI'.includes(D[k][2])?'Spell':D[k][2]=='E'?'Modifier':k=='ghorse'?'Steed':k=='bsailor'?'Sea beast':'Shade');[...EVSOFT,...EVHARD].forEach(k=>LORE[k]='Curse');LORE.gskel='Token';
 /* the library's own spells; the occultist's demons */
 const EVL=['lknow','lburn','lnames','lsil','lword','llast'],EVD=['ddemon','dfam','dhung'];
 Object.assign(D,{
@@ -132,7 +132,7 @@ lword:()=>{},llast:s=>{s.xt=1;s.xtL=1;s.xlU=1},
 bjar:s=>{s.mana+=2},
 glast:s=>{const L=s.gy.filter(x=>isC(x)&&!TOKE.includes(x.id));if(!L.length||cr(s).length>=AM())return;const c=L.sort((a,b)=>(b.a+b.pa+b.d+b.pd)-(a.a+a.pa+a.d+a.pd)||(b.a+b.pa)-(a.a+a.pa))[0];s.gy.splice(s.gy.indexOf(c),1);if(!c.f.includes('h'))c.f+='h';enter(s,c);c.sick=0;log(D[c.id][0]+' stands up once more.')},
 banchor:(s,o,t)=>{if(t){t.tap=1;t.frz=Math.max(t.frz||0,2)}},
-bharp:(s,o,t)=>{if(t)t.dmg+=3},
+bharp:(s,o,t)=>{if(t)t.dmg+=4},
 bbottle:s=>{draw(s,1);s.btl=(s.btl||0)+1},
 grise:s=>{const n=Math.min(3,s.gy.filter(isC).length,AM()-cr(s).length);for(let i=0;i<n;i++)enter(s,mk('gskel'))},
 gpyre:(s,o)=>cr(o).forEach(c=>{c.dmg+=3}),
@@ -141,7 +141,6 @@ goath:s=>{s.oathT=hfTk()},
 gweight:()=>{},ggrudge:()=>{},gdebt:()=>{},
 gwhisp:s=>{if(s.hand.length){const c=mkAny(s.hand);s.hand=s.hand.filter(x=>x!==c);bury(s,c);log((s===G.p?'You discard ':'They discard ')+D[c.id][0]+'.')}draw(s,1)},
 gbones:s=>{const o=oppOf(s);if(cr(o).length<AM())enter(o,mk('gskel'))}});
-ETB.bsailor=s=>{const L=s.gy.filter(x=>'SIA'.includes(D[x.id][2])&&LORE[x.id]!='Curse');if(!L.length)return;const c=mkAny(L);s.gy.splice(s.gy.indexOf(c),1);const n=mk(c.id,c.rec);s.hand.push(n);log('The Drowned Skeleton brings back '+D[n.id][0]+'.')};
 DEATH.ghorse={p:0,fn:(s,o,c)=>{const i=s.gy.indexOf(c);if(i<0)return;s.gy.splice(i,1);s.hand.push(mk(c.id,c.rec));log("The Hero's Horse finds its way back to "+(s===G.p?'your':'their')+' hand.')}};
 /* the chest counts its owner's turns */
 {const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments);try{const dn=s.bf.filter(x=>isId(x,'ddemon')).length;if(dn){s.life-=dn;log('The Bound Demon takes its due: '+dn+' life.')}for(const c of s.bf.filter(x=>x.id=='bchest')){c.n3=(c.n3||0)+1;if(c.n3>=2){s.bf.splice(s.bf.indexOf(c),1);bury(s,c);log('The Locked Chest opens: 3 cards.');draw(s,3)}}if(s.btl){const n=s.btl;s.btl=0;log('The message in the bottle: '+(n>1?n+' extra cards':'an extra card')+'.');draw(s,n)}}catch(e){}return r}}
