@@ -9134,9 +9134,11 @@ const ftAct=()=>G.a3?3:G.a2?2:1;
 const ftMods=()=>((G&&G.ftm)||[]).filter(m=>(m.f==null||m.f>0)&&(!m.a||m.a==ftAct()));
 function ftOdds(){return Math.max(0,Math.min(100,Math.round(ftMods().reduce((n,m)=>n+m.n,FTB))))}
 function ftAdd(k,n,o){o=o||{};const m={k,n};if(o.fights)m.f=o.fights;if(o.act)m.a=ftAct();if(o.t)m.t=o.t;(G.ftm=G.ftm||[]).push(m);return ftOdds()}
-/* lasting gifts of the Fates, G.ftk={spin,mana,hands}: more cards or mana whenever you go second, no extra card for an opponent who does */
+/* lasting gifts of the Fates, G.ftk={spin,mana,hands,bow}: more cards or mana whenever you go second, no extra card for an opponent who does;
+   bow: fights left in which going first gives 1 extra mana (G.fbo: this fight is one of them) */
 const ftPk=k=>(G&&!G.hs&&!G.tut&&G.ftk&&G.ftk[k])||0;
-const ftCards=win=>win=='p'?(ftPk('hands')?0:1):1+ftPk('spin'),ftMana=()=>G.fst=='e'&&G.turn==1?ftPk('mana'):0;
+const ftCards=win=>win=='p'?(ftPk('hands')?0:1):1+ftPk('spin'),ftBow=()=>G.fbo&&!G.hs&&!G.tut?1:0,ftMana=()=>G.turn!=1?0:G.fst=='e'?ftPk('mana'):ftBow();
+const ftBowT=()=>ftBow()?' with 1 extra mana':'';
 /* what the side that goes second starts with: "with an extra card" */
 function ftXt(win){const n=ftCards(win),m=win=='p'?0:ftPk('mana');return 'with '+(n>1?n+' extra cards':n?'an extra card':'no extra card')+(m?' and '+m+' extra mana':'')}
 function ftDrop(k){G.ftm=(G.ftm||[]).filter(m=>m.k!=k);return ftOdds()}
@@ -9146,12 +9148,12 @@ function ftRoll(){const s=ftSeed()+'|'+ftAct()+'|'+G.fi+'|'+(G.boss?1:0)+'|'+(G.
  h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296*100}
 {const _p=persist;persist=function(){try{if(G&&G.phase&&!G.tut&&!G.hs&&!G.sbx)ftSeed()}catch(e){}return _p.apply(this,arguments)}}
 /* during the opening deal: decide, and give whoever goes second one more card. Lessons always start with you, with no extra cards */
-function ftDeal(){G.ftu=[];if(G.tut){G.fst='p';G.fto=100;return}
+function ftDeal(){G.ftu=[];G.fbo=ftPk('bow')?1:0;if(G.fbo)G.ftk.bow--;if(G.tut){G.fst='p';G.fto=100;return}
  G.fto=ftOdds();G.ftu=ftMods().map(m=>({k:m.k,n:m.n,t:m.t}));G.fst=FTF||(ftRoll()<G.fto?'p':'e');if(G.ftm)G.ftm=G.ftm.filter(m=>m.f==null||--m.f>0);
  const n=ftCards(G.fst);if(n)draw(G.fst=='p'?G.e:G.p,n)}
 /* the wheel, once it exists: ftSpin(odds, winner) returns a promise. It only shows the result; without it the fight just begins */
 function ftGo(){const foe=G.fst=='e',wheel=typeof ftSpin=='function'&&!G.tut;
- if(!G.tut)log(foe?G.e.nm+': first turn ('+(100-G.fto)+'% chance). You start '+ftXt('e')+'.':'You take the first turn ('+G.fto+'% chance). '+G.e.nm+' starts '+ftXt('p')+'.');
+ if(!G.tut)log(foe?G.e.nm+': first turn ('+(100-G.fto)+'% chance). You start '+ftXt('e')+'.':'You take the first turn'+ftBowT()+' ('+G.fto+'% chance). '+G.e.nm+' starts '+ftXt('p')+'.');
  if(!foe&&!wheel)return startP();
  G.phase='enemy';G.p.mana=0;G.atkd=0;G.tg={};if(foe)G.msg=G.e.nm+': first turn. You start '+ftXt('e')+'.';render();ftRun(G,G.e,foe,wheel)}
 async function ftRun(g,e,foe,wheel){const ok=()=>g===G&&G.e===e&&G.phase=='enemy'&&!G.turn;await null;
@@ -11548,17 +11550,18 @@ godsend:{ody:['Hermes on the Road','A young man with a staff, where no one stood
 Object.assign(EVTIP,{fates:'Free. Choose 1 of 3: change how often you go first, or what going first or second is worth.',armory:'Free. Choose 1 of 3 items for one of your army members, who always enters play wearing it.',godsend:'Free. Choose 1 of 3 powerful cards. Each can be played only once, ever.'});
 const FTEV=['fates','armory','godsend'];
 function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(evSet(ARM0)).slice(0,3):nd.t=='godsend'?sh(evSet(GOD0)).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
-/* ---- the Fates (Ben, Dec 29): 8 options at 3 seats. Each visit offers one of each seat (nd.fo); the painted screens have one gesture per seat ---- */
-const FTO={tight:['tight','hands'],weave:['weave','spin','mana'],sell:['sell','slip','snip']},ftSeat=k=>Object.keys(FTO).find(s=>FTO[s].includes(k))||'';
+/* ---- the Fates (Ben, Dec 29): 9 options at 3 seats. Each visit offers one of each seat (nd.fo); the painted screens have one gesture per seat ---- */
+const FTO={tight:['tight','hands','bow'],weave:['weave','spin','mana'],sell:['sell','slip','snip']},ftSeat=k=>Object.keys(FTO).find(s=>FTO[s].includes(k))||'';
 /* what the choices are called, and what is said when it is done */
-const FTW={ody:{tight:['Pull it tight','The thread is pulled tight.'],hands:['Tie their hands','The thread is knotted around their wrists.'],weave:['Weave it in','A gold strand is woven in.'],spin:['Spin it longer','The thread is spun longer.'],mana:['Braid in starlight','Starlight glints in the thread.'],sell:['Sell it'],slip:['Let it slip'],snip:['Snip the ends','The loose ends are gone.']},
-odin:{tight:['Cut it deep','The runes are cut deep.'],hands:['Carve a binding','The runes hold them fast.'],weave:['Carve one more','New runes are carved.'],spin:['Carve it longer','The line of runes grows longer.'],mana:['Redden the runes','The runes are stained red.'],sell:['Scrape it away'],slip:['Let it wear away'],snip:['Shave it smooth','The rough edges are gone.']},
-wukong:{tight:['Ring your name','Your name is ringed in red.'],hands:['Seal the page','The page is sealed against them.'],weave:['Write in a line','A line is written in.'],spin:['Add to your years','More years are written in.'],mana:['Write in a blessing','A blessing is written in.'],sell:['Strike it out'],slip:['Blot it out'],snip:['Strike out two names','The names are struck out.']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
+const FTW={ody:{tight:['Pull it tight','The thread is pulled tight.'],bow:['String the bow','The thread is strung, and it sings.'],hands:['Tie their hands','The thread is knotted around their wrists.'],weave:['Weave it in','A gold strand is woven in.'],spin:['Spin it longer','The thread is spun longer.'],mana:['Braid in starlight','Starlight glints in the thread.'],sell:['Sell it'],slip:['Let it slip'],snip:['Snip the ends','The loose ends are gone.']},
+odin:{tight:['Cut it deep','The runes are cut deep.'],bow:['Wake the spear-rune','The spear-rune wakes.'],hands:['Carve a binding','The runes hold them fast.'],weave:['Carve one more','New runes are carved.'],spin:['Carve it longer','The line of runes grows longer.'],mana:['Redden the runes','The runes are stained red.'],sell:['Scrape it away'],slip:['Let it wear away'],snip:['Shave it smooth','The rough edges are gone.']},
+wukong:{tight:['Ring your name','Your name is ringed in red.'],bow:['Lead the vanguard','Your name leads the vanguard.'],hands:['Seal the page','The page is sealed against them.'],weave:['Write in a line','A line is written in.'],spin:['Add to your years','More years are written in.'],mana:['Write in a blessing','A blessing is written in.'],sell:['Strike it out'],slip:['Blot it out'],snip:['Strike out two names','The names are struck out.']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
 const ftPl=n=>Math.max(0,Math.min(100,ftMods().reduce((a,m)=>a+m.n,FTB)+n));/* the odds after a change of n */
 function ftShown(nd){if(!nd.fo)nd.fo=Object.values(FTO).map(L=>mkAny(L.filter(k=>k!='hands'||!ftPk('hands'))));return nd.fo}
 {const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'',low=o<20?'You have too little luck left to sell.':'',to=n=>' ('+o+'% becomes '+ftPl(n)+'%)',c=1+ftPk('spin');
  const T={tight:['Nothing','You are certain to go first in your next 3 fights',full],
  hands:['Nothing',"If you go first, your opponent doesn't get the extra card for the rest of the journey",ftPk('hands')?'Your opponents already get no extra card.':''],
+ bow:['Nothing','In your next '+(4+ftPk('bow'))+' fights, if you go first, you start with 1 extra mana',''],
  weave:['Nothing','+10% to go first for the rest of the journey'+to(10),full],
  spin:['Nothing','For the rest of the journey, whenever you go second, you start with 1 more extra card ('+(c+1)+' instead of '+c+')',''],
  mana:['Nothing','For the rest of the journey, whenever you go second, you start with 1 extra mana',''],
@@ -11574,6 +11577,7 @@ function ftOffer(nd){if(nd.ofr)return nd.ofr;const up=nd.used.fk=='slip',L=up?sh
   const sure=()=>{G.ftm=(G.ftm||[]).filter(m=>Math.abs(m.n)<100)};/* the last certainty counts */
   if(k=='tight'){sure();ftAdd('fates',100,{fights:3,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 3 fights.')}
   if(k=='hands'){(G.ftk=G.ftk||{}).hands=1;return evEnd(ftW(k,1)+' If you go first, your opponent gets no extra card.')}
+  if(k=='bow'){const f=G.ftk=G.ftk||{};f.bow=(f.bow||0)+4;return evEnd(ftW(k,1)+' In your next '+f.bow+' fights, if you go first, you start with 1 extra mana.')}
   if(k=='spin'||k=='mana'){const f=G.ftk=G.ftk||{};f[k]=(f[k]||0)+1;return evEnd(ftW(k,1)+' Whenever you go second, you start '+(k=='spin'?'with '+(1+f.spin)+' extra cards.':'with '+f.mana+' extra mana.'))}
   if(k=='weave')return evEnd(ftW('weave',1)+' You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
   u.sold=1;u.fk=k;if(k=='slip'){sure();ftAdd('fates',-200,{fights:3,t:nm})}else ftAdd('fates',-20,{fights:k=='snip'?2:4,t:nm});
@@ -12791,10 +12795,10 @@ window.PlaceView=function(root){
  // ================= the Fates =================
  // where the thread runs, in the painting: wool, the fingers of the first, both hands of the second, the fingers of the third. Between them it hangs (sag)
  const FSH={weave:['','+10% for the rest of the journey'],tight:['','You go first in your next 3 fights'],sell:['-20% in your next 4 fights','Choose 1 of 3 Rare cards'],
-  hands:['',"If you go first, your opponent doesn't get the extra card for the rest of the journey"],spin:['','Whenever you go second, 1 more extra card for the rest of the journey'],mana:['','Whenever you go second, start with 1 extra mana for the rest of the journey'],
+  bow:['','In your next 4 fights, if you go first, you start with 1 extra mana'],hands:['',"If you go first, your opponent doesn't get the extra card for the rest of the journey"],spin:['','Whenever you go second, 1 more extra card for the rest of the journey'],mana:['','Whenever you go second, start with 1 extra mana for the rest of the journey'],
   slip:['You go second in your next 3 fights','Choose 1 of 3 Rare cards; it arrives upgraded'],snip:['-20% in your next 2 fights','Remove up to 2 cards from your deck']};
  // what the odds line says while the choice sinks in: the odds count to their new number, or the promise is spelled out
- const FBIG={tight:()=>'You go first in your next <em>3</em> fights',slip:()=>'You go second in your next <em>3</em> fights',hands:()=>'<em>No</em> extra card for your opponent',spin:()=>`Go second: <em>${2+ftPk('spin')}</em> extra cards`,mana:()=>`Go second: <em>+${1+ftPk('mana')}</em> mana`},FODD={weave:10,sell:-20,snip:-20};
+ const FBIG={tight:()=>'You go first in your next <em>3</em> fights',slip:()=>'You go second in your next <em>3</em> fights',hands:()=>'<em>No</em> extra card for your opponent',bow:()=>'Go first: <em>+1</em> mana for <em>4</em> fights',spin:()=>`Go second: <em>${2+ftPk('spin')}</em> extra cards`,mana:()=>`Go second: <em>+${1+ftPk('mana')}</em> mana`},FODD={weave:10,sell:-20,snip:-20};
  async function fatSay(k,a){if(FBIG[k]){$('.st').innerHTML=`<i class="n1">${FBIG[k]()}</i>`+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}else{await luck(a,ftPl(FODD[k]),.8);await wait(k=='weave'?700:520)}}
  const FP=[[556,430],[722,536],[1353,562],[1851,562],[2700,560]],FSG=[10,58,7,84],FCUT=.70;let thr=null,tcv=null,FZ=[];
  function fatSet(){const o=evOpts(nd()),S=(q,X,h)=>{const e=o.find(x=>ftSeat(x[0])==q);return {id:e[0],seat:q,evn:1,t:e[1],X,Y:1130,hit:[h],lamp:[X,620,.42]}};C.gap=850;C.FY=1200;
@@ -13989,7 +13993,7 @@ window.ftSpin=async function(odds,win){
      vel+=(-bend*900-vel*34)*dt;bend=Math.max(-9,Math.min(3,bend+vel*dt));draw(a);requestAnimationFrame(step)};requestAnimationFrame(step)})}}
   if(G!==g)return;bend=0;draw(end);snd_('stop','thud');
   el.classList.add('fwdone',win=='p'?'wp':'we');q('.fwno').style.background=both?`conic-gradient(from ${S}deg,${win=='p'?'#0000':'#000a'} ${A}deg,${win=='p'?'#000a':'#0000'} ${A}deg)`:'none';
-  q('h2').textContent=win=='p'?'You go first':'First turn: '+(g.e&&g.e.nm||'your opponent');q('.fwsb').insertAdjacentHTML('afterbegin',`<p class="fwxc">${win=='p'?'Your opponent starts':'You start'} ${ftXt(win)}</p>`);
+  q('h2').textContent=win=='p'?'You go first'+ftBowT():'First turn: '+(g.e&&g.e.nm||'your opponent');q('.fwsb').insertAdjacentHTML('afterbegin',`<p class="fwxc">${win=='p'?'Your opponent starts':'You start'} ${ftXt(win)}</p>`);
   const n=skip;await pause(FWD.hold+(still?500:0),n);
   if(!still){await el.animate([{opacity:1},{opacity:0}],{duration:FWD.out,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})}
  }finally{removeEventListener('keydown',key,true);el.remove()}
@@ -14129,7 +14133,7 @@ X.play=async(odds,win,foe,alive,rnd=Math.random)=>{if(X.busy)return;X.busy=true;
     const drop=cl((A.go-t)/.12),slope=cl((r-RSIM.RO)/(RSIM.RT-RSIM.RO)),lz=r>RSIM.RO-.03?29+slope*3:19;
     b.style.transform=`translate(-50%,-50%) translate3d(${Math.cos(a)*r*RAD}px,${Math.sin(a)*r*RAD}px,${lz+z*90+drop*60}px) scale(${SC*(1+z*2.2)})`;b.style.opacity=!live||o<1?(i?0:live?o:0):i?(s<S.t?.24-.035*i:0):1;b.style.filter=i?'':`drop-shadow(${3+z*90}px ${5+z*150}px ${4+z*50}px #000d)`});
    while(hi<S.hits.length&&s>=S.hits[hi][0]){snd('click',S.hits[hi][1]);hi++}
-   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first':many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
+   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first'+ftBowT():many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
    X.t=t;return t<A.done};
   X.marks=A;
   await new Promise(ok=>{const f=()=>{let more=false;try{more=alive()&&frame()}catch(e){try{console.warn('roulette',e)}catch(_){}}if(!more){gsap.ticker.remove(f);ok()}};gsap.ticker.add(f);f()})}

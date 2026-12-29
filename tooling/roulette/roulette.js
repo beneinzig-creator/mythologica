@@ -76,7 +76,7 @@ X.play=async(odds,win,foe,alive,rnd=Math.random)=>{if(X.busy)return;X.busy=true;
     const drop=cl((A.go-t)/.12),slope=cl((r-RSIM.RO)/(RSIM.RT-RSIM.RO)),lz=r>RSIM.RO-.03?29+slope*3:19;
     b.style.transform=`translate(-50%,-50%) translate3d(${Math.cos(a)*r*RAD}px,${Math.sin(a)*r*RAD}px,${lz+z*90+drop*60}px) scale(${SC*(1+z*2.2)})`;b.style.opacity=!live||o<1?(i?0:live?o:0):i?(s<S.t?.24-.035*i:0):1;b.style.filter=i?'':`drop-shadow(${3+z*90}px ${5+z*150}px ${4+z*50}px #000d)`});
    while(hi<S.hits.length&&s>=S.hits[hi][0]){snd('click',S.hits[hi][1]);hi++}
-   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first':many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
+   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first'+ftBowT():many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
    X.t=t;return t<A.done};
   X.marks=A;
   await new Promise(ok=>{const f=()=>{let more=false;try{more=alive()&&frame()}catch(e){try{console.warn('roulette',e)}catch(_){}}if(!more){gsap.ticker.remove(f);ok()}};gsap.ticker.add(f);f()})}

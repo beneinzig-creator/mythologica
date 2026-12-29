@@ -50,7 +50,7 @@ window.ftSpin=async function(odds,win){
      vel+=(-bend*900-vel*34)*dt;bend=Math.max(-9,Math.min(3,bend+vel*dt));draw(a);requestAnimationFrame(step)};requestAnimationFrame(step)})}}
   if(G!==g)return;bend=0;draw(end);snd_('stop','thud');
   el.classList.add('fwdone',win=='p'?'wp':'we');q('.fwno').style.background=both?`conic-gradient(from ${S}deg,${win=='p'?'#0000':'#000a'} ${A}deg,${win=='p'?'#000a':'#0000'} ${A}deg)`:'none';
-  q('h2').textContent=win=='p'?'You go first':'First turn: '+(g.e&&g.e.nm||'your opponent');q('.fwsb').insertAdjacentHTML('afterbegin',`<p class="fwxc">${win=='p'?'Your opponent starts':'You start'} ${ftXt(win)}</p>`);
+  q('h2').textContent=win=='p'?'You go first'+ftBowT():'First turn: '+(g.e&&g.e.nm||'your opponent');q('.fwsb').insertAdjacentHTML('afterbegin',`<p class="fwxc">${win=='p'?'Your opponent starts':'You start'} ${ftXt(win)}</p>`);
   const n=skip;await pause(FWD.hold+(still?500:0),n);
   if(!still){await el.animate([{opacity:1},{opacity:0}],{duration:FWD.out,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})}
  }finally{removeEventListener('keydown',key,true);el.remove()}

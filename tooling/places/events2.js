@@ -37,10 +37,10 @@
  // ================= the Fates =================
  // where the thread runs, in the painting: wool, the fingers of the first, both hands of the second, the fingers of the third. Between them it hangs (sag)
  const FSH={weave:['','+10% for the rest of the run'],tight:['','You go first in your next 3 fights'],sell:['-20% in your next 4 fights','Choose 1 of 3 Rare cards'],
-  hands:['',"If you go first, your opponent doesn't get the extra card for the rest of the journey"],spin:['','Whenever you go second, 1 more extra card for the rest of the run'],mana:['','Whenever you go second, start with 1 extra mana for the rest of the run'],
+  bow:['','In your next 4 fights, if you go first, you start with 1 extra mana'],hands:['',"If you go first, your opponent doesn't get the extra card for the rest of the journey"],spin:['','Whenever you go second, 1 more extra card for the rest of the run'],mana:['','Whenever you go second, start with 1 extra mana for the rest of the run'],
   slip:['You go second in your next 3 fights','Choose 1 of 3 Rare cards; it arrives upgraded'],snip:['-20% in your next 2 fights','Remove up to 2 cards from your deck']};
  // what the odds line says while the choice sinks in: the odds count to their new number, or the promise is spelled out
- const FBIG={tight:()=>'You go first in your next <em>3</em> fights',slip:()=>'You go second in your next <em>3</em> fights',hands:()=>'<em>No</em> extra card for your opponent',spin:()=>`Go second: <em>${2+ftPk('spin')}</em> extra cards`,mana:()=>`Go second: <em>+${1+ftPk('mana')}</em> mana`},FODD={weave:10,sell:-20,snip:-20};
+ const FBIG={tight:()=>'You go first in your next <em>3</em> fights',slip:()=>'You go second in your next <em>3</em> fights',hands:()=>'<em>No</em> extra card for your opponent',bow:()=>'Go first: <em>+1</em> mana for <em>4</em> fights',spin:()=>`Go second: <em>${2+ftPk('spin')}</em> extra cards`,mana:()=>`Go second: <em>+${1+ftPk('mana')}</em> mana`},FODD={weave:10,sell:-20,snip:-20};
  async function fatSay(k,a){if(FBIG[k]){$('.st').innerHTML=`<i class="n1">${FBIG[k]()}</i>`+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}else{await luck(a,ftPl(FODD[k]),.8);await wait(k=='weave'?700:520)}}
  const FP=[[556,430],[722,536],[1353,562],[1851,562],[2700,560]],FSG=[10,58,7,84],FCUT=.70;let thr=null,tcv=null,FZ=[];
  function fatSet(){const o=evOpts(nd()),S=(q,X,h)=>{const e=o.find(x=>ftSeat(x[0])==q);return {id:e[0],seat:q,evn:1,t:e[1],X,Y:1130,hit:[h],lamp:[X,620,.42]}};C.gap=850;C.FY=1200;

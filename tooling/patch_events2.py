@@ -65,17 +65,18 @@ godsend:{ody:['Hermes on the Road','A young man with a staff, where no one stood
 Object.assign(EVTIP,{fates:'Free. Choose 1 of 3: change how often you go first, or what going first or second is worth.',armory:'Free. Choose 1 of 3 items for one of your army members, who always enters play wearing it.',godsend:'Free. Choose 1 of 3 powerful cards. Each can be played only once, ever.'});
 const FTEV=['fates','armory','godsend'];
 function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(evSet(ARM0)).slice(0,3):nd.t=='godsend'?sh(evSet(GOD0)).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
-/* ---- the Fates (Ben, Dec 29): 8 options at 3 seats. Each visit offers one of each seat (nd.fo); the painted screens have one gesture per seat ---- */
-const FTO={tight:['tight','hands'],weave:['weave','spin','mana'],sell:['sell','slip','snip']},ftSeat=k=>Object.keys(FTO).find(s=>FTO[s].includes(k))||'';
+/* ---- the Fates (Ben, Dec 29): 9 options at 3 seats. Each visit offers one of each seat (nd.fo); the painted screens have one gesture per seat ---- */
+const FTO={tight:['tight','hands','bow'],weave:['weave','spin','mana'],sell:['sell','slip','snip']},ftSeat=k=>Object.keys(FTO).find(s=>FTO[s].includes(k))||'';
 /* what the choices are called, and what is said when it is done */
-const FTW={ody:{tight:['Pull it tight','The thread is pulled tight.'],hands:['Tie their hands','The thread is knotted around their wrists.'],weave:['Weave it in','A gold strand is woven in.'],spin:['Spin it longer','The thread is spun longer.'],mana:['Braid in starlight','Starlight glints in the thread.'],sell:['Sell it'],slip:['Let it slip'],snip:['Snip the ends','The loose ends are gone.']},
-odin:{tight:['Cut it deep','The runes are cut deep.'],hands:['Carve a binding','The runes hold them fast.'],weave:['Carve one more','New runes are carved.'],spin:['Carve it longer','The line of runes grows longer.'],mana:['Redden the runes','The runes are stained red.'],sell:['Scrape it away'],slip:['Let it wear away'],snip:['Shave it smooth','The rough edges are gone.']},
-wukong:{tight:['Ring your name','Your name is ringed in red.'],hands:['Seal the page','The page is sealed against them.'],weave:['Write in a line','A line is written in.'],spin:['Add to your years','More years are written in.'],mana:['Write in a blessing','A blessing is written in.'],sell:['Strike it out'],slip:['Blot it out'],snip:['Strike out two names','The names are struck out.']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
+const FTW={ody:{tight:['Pull it tight','The thread is pulled tight.'],bow:['String the bow','The thread is strung, and it sings.'],hands:['Tie their hands','The thread is knotted around their wrists.'],weave:['Weave it in','A gold strand is woven in.'],spin:['Spin it longer','The thread is spun longer.'],mana:['Braid in starlight','Starlight glints in the thread.'],sell:['Sell it'],slip:['Let it slip'],snip:['Snip the ends','The loose ends are gone.']},
+odin:{tight:['Cut it deep','The runes are cut deep.'],bow:['Wake the spear-rune','The spear-rune wakes.'],hands:['Carve a binding','The runes hold them fast.'],weave:['Carve one more','New runes are carved.'],spin:['Carve it longer','The line of runes grows longer.'],mana:['Redden the runes','The runes are stained red.'],sell:['Scrape it away'],slip:['Let it wear away'],snip:['Shave it smooth','The rough edges are gone.']},
+wukong:{tight:['Ring your name','Your name is ringed in red.'],bow:['Lead the vanguard','Your name leads the vanguard.'],hands:['Seal the page','The page is sealed against them.'],weave:['Write in a line','A line is written in.'],spin:['Add to your years','More years are written in.'],mana:['Write in a blessing','A blessing is written in.'],sell:['Strike it out'],slip:['Blot it out'],snip:['Strike out two names','The names are struck out.']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
 const ftPl=n=>Math.max(0,Math.min(100,ftMods().reduce((a,m)=>a+m.n,FTB)+n));/* the odds after a change of n */
 function ftShown(nd){if(!nd.fo)nd.fo=Object.values(FTO).map(L=>mkAny(L.filter(k=>k!='hands'||!ftPk('hands'))));return nd.fo}
 {const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'',low=o<20?'You have too little luck left to sell.':'',to=n=>' ('+o+'% becomes '+ftPl(n)+'%)',c=1+ftPk('spin');
  const T={tight:['Nothing','You are certain to go first in your next 3 fights',full],
  hands:['Nothing',"If you go first, your opponent doesn't get the extra card for the rest of the journey",ftPk('hands')?'Your opponents already get no extra card.':''],
+ bow:['Nothing','In your next '+(4+ftPk('bow'))+' fights, if you go first, you start with 1 extra mana',''],
  weave:['Nothing','+10% to go first for the rest of the run'+to(10),full],
  spin:['Nothing','For the rest of the run, whenever you go second, you start with 1 more extra card ('+(c+1)+' instead of '+c+')',''],
  mana:['Nothing','For the rest of the run, whenever you go second, you start with 1 extra mana',''],
@@ -91,6 +92,7 @@ function ftOffer(nd){if(nd.ofr)return nd.ofr;const up=nd.used.fk=='slip',L=up?sh
   const sure=()=>{G.ftm=(G.ftm||[]).filter(m=>Math.abs(m.n)<100)};/* the last certainty counts */
   if(k=='tight'){sure();ftAdd('fates',100,{fights:3,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 3 fights.')}
   if(k=='hands'){(G.ftk=G.ftk||{}).hands=1;return evEnd(ftW(k,1)+' If you go first, your opponent gets no extra card.')}
+  if(k=='bow'){const f=G.ftk=G.ftk||{};f.bow=(f.bow||0)+4;return evEnd(ftW(k,1)+' In your next '+f.bow+' fights, if you go first, you start with 1 extra mana.')}
   if(k=='spin'||k=='mana'){const f=G.ftk=G.ftk||{};f[k]=(f[k]||0)+1;return evEnd(ftW(k,1)+' Whenever you go second, you start '+(k=='spin'?'with '+(1+f.spin)+' extra cards.':'with '+f.mana+' extra mana.'))}
   if(k=='weave')return evEnd(ftW('weave',1)+' You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
   u.sold=1;u.fk=k;if(k=='slip'){sure();ftAdd('fates',-200,{fights:3,t:nm})}else ftAdd('fates',-20,{fights:k=='snip'?2:4,t:nm});

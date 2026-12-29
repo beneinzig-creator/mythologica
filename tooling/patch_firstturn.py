@@ -18,9 +18,11 @@ const ftAct=()=>G.a3?3:G.a2?2:1;
 const ftMods=()=>((G&&G.ftm)||[]).filter(m=>(m.f==null||m.f>0)&&(!m.a||m.a==ftAct()));
 function ftOdds(){return Math.max(0,Math.min(100,Math.round(ftMods().reduce((n,m)=>n+m.n,FTB))))}
 function ftAdd(k,n,o){o=o||{};const m={k,n};if(o.fights)m.f=o.fights;if(o.act)m.a=ftAct();if(o.t)m.t=o.t;(G.ftm=G.ftm||[]).push(m);return ftOdds()}
-/* lasting gifts of the Fates, G.ftk={spin,mana,hands}: more cards or mana whenever you go second, no extra card for an opponent who does */
+/* lasting gifts of the Fates, G.ftk={spin,mana,hands,bow}: more cards or mana whenever you go second, no extra card for an opponent who does;
+   bow: fights left in which going first gives 1 extra mana (G.fbo: this fight is one of them) */
 const ftPk=k=>(G&&!G.hs&&!G.tut&&G.ftk&&G.ftk[k])||0;
-const ftCards=win=>win=='p'?(ftPk('hands')?0:1):1+ftPk('spin'),ftMana=()=>G.fst=='e'&&G.turn==1?ftPk('mana'):0;
+const ftCards=win=>win=='p'?(ftPk('hands')?0:1):1+ftPk('spin'),ftBow=()=>G.fbo&&!G.hs&&!G.tut?1:0,ftMana=()=>G.turn!=1?0:G.fst=='e'?ftPk('mana'):ftBow();
+const ftBowT=()=>ftBow()?' with 1 extra mana':'';
 /* what the side that goes second starts with: "with an extra card" */
 function ftXt(win){const n=ftCards(win),m=win=='p'?0:ftPk('mana');return 'with '+(n>1?n+' extra cards':n?'an extra card':'no extra card')+(m?' and '+m+' extra mana':'')}
 function ftDrop(k){G.ftm=(G.ftm||[]).filter(m=>m.k!=k);return ftOdds()}
@@ -30,12 +32,12 @@ function ftRoll(){const s=ftSeed()+'|'+ftAct()+'|'+G.fi+'|'+(G.boss?1:0)+'|'+(G.
  h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296*100}
 {const _p=persist;persist=function(){try{if(G&&G.phase&&!G.tut&&!G.hs&&!G.sbx)ftSeed()}catch(e){}return _p.apply(this,arguments)}}
 /* during the opening deal: decide, and give whoever goes second one more card. Lessons always start with you, with no extra cards */
-function ftDeal(){G.ftu=[];if(G.tut){G.fst='p';G.fto=100;return}
+function ftDeal(){G.ftu=[];G.fbo=ftPk('bow')?1:0;if(G.fbo)G.ftk.bow--;if(G.tut){G.fst='p';G.fto=100;return}
  G.fto=ftOdds();G.ftu=ftMods().map(m=>({k:m.k,n:m.n,t:m.t}));G.fst=FTF||(ftRoll()<G.fto?'p':'e');if(G.ftm)G.ftm=G.ftm.filter(m=>m.f==null||--m.f>0);
  const n=ftCards(G.fst);if(n)draw(G.fst=='p'?G.e:G.p,n)}
 /* the wheel, once it exists: ftSpin(odds, winner) returns a promise. It only shows the result; without it the fight just begins */
 function ftGo(){const foe=G.fst=='e',wheel=typeof ftSpin=='function'&&!G.tut;
- if(!G.tut)log(foe?G.e.nm+': first turn ('+(100-G.fto)+'% chance). You start '+ftXt('e')+'.':'You take the first turn ('+G.fto+'% chance). '+G.e.nm+' starts '+ftXt('p')+'.');
+ if(!G.tut)log(foe?G.e.nm+': first turn ('+(100-G.fto)+'% chance). You start '+ftXt('e')+'.':'You take the first turn'+ftBowT()+' ('+G.fto+'% chance). '+G.e.nm+' starts '+ftXt('p')+'.');
  if(!foe&&!wheel)return startP();
  G.phase='enemy';G.p.mana=0;G.atkd=0;G.tg={};if(foe)G.msg=G.e.nm+': first turn. You start '+ftXt('e')+'.';render();ftRun(G,G.e,foe,wheel)}
 async function ftRun(g,e,foe,wheel){const ok=()=>g===G&&G.e===e&&G.phase=='enemy'&&!G.turn;await null;
