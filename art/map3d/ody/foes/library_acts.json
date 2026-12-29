@@ -1,0 +1,13 @@
+{
+ "id": "a_library",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A hand-animated SPRITE SHEET made from the attached painting: exactly 8 frames in a strict grid of 4 columns and 2 rows, all cells the same size, read left to right, top row then bottom row. The frames are consecutive moments of ONE slow quiet looping movement, and frame 8 leads smoothly back into frame 1. The movement: one page of the huge book lifts by itself, turns slowly over in a high curve from the right side to the left over frames 2 to 7 and lies down; the flame of the lamp flickers in a new shape in every frame and its light on the pages grows and fades; the leaves at the foot stir. Columns, shelves, statue and desk do not move at all. Only these things move, a little but clearly visible. In every frame it is exactly the same thing as in the attached painting: same objects, colours, proportions, same size, same steep viewpoint from above, same light and the same rough thick dark oil paint. Everything that does not move stays at exactly the same spot in its cell in all 8 frames, so the frames can be laid over each other. Spread the movement evenly over the 8 frames with no two alike. No ground under it, no shadow. Each frame lies completely inside its own cell with a clear empty margin on all sides. Fully transparent background, no haze or glow filling the cell, clean edges, no grid lines, no numbers, no text.",
+ "size": "2048x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "n_library.png"
+ ]
+}
