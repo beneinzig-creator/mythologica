@@ -554,7 +554,7 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
  for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
   if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
   else if(nd.t=='fount')bt(p.life<=p.max-12?'evsbathe':'evsdrink');
-  else if(nd.t=='captive'){if(p.life>5)bt('evsfree');else break}
+  else if(nd.t=='captive'){if(p.life>5)bt('evsfree');else break;/* his gift: take it; be rid of the three worst cards */if(G.phase=='evt'&&G.evs.k=='cap'){if(u.out.k=='trim'){p.recs.map((r,i)=>i).filter(i=>!evBound(p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,capCut()).forEach(i=>bt('evc'+i));bt('evk')}else bt('evp1')}}
   else if(nd.t=='library'){for(let k=0;k<6&&!u.t;k++){const r=evPages(nd)[u.pg||0];bt((RATE[r.id]==null?5:RATE[r.id])+(RAR[r.id]=='L'?2:0)>=8?'evstake':(u.pg||0)>=4?'evstake':'evsturn')}}
   else if(nd.t=='occult'){botRit(nd);break}
   else if(nd.t=='fates')bt('evsweave');

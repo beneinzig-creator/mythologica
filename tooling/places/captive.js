@@ -11,14 +11,14 @@
   wukong:{in:[1590,1322,1040],thr:[1590,1400,1090],br:.92,hit:[[1600,800,900,560]],lamp:[1600,760,.7],dust:'84,70,52',lab:1400,rock:[1605,1150,1830],ly:[1592,1348,1300],seal:[1622,340,152]}};
  const cin=()=>place=='captive';
  let cz=0,cdr=0,cman=null;
- function capSet(){const r=realm(),c=CPR[r],t=!!used().t;C.ttl=evInfo('captive')[0];cz=V.world(r=='ody'?c.door[0]:c.in[0],r=='ody'?900:c.in[1])[2];cman=null;cdr=t&&c.door?c.door[4]:0;V.om.mist=t?1:0;V.om.face=0;dst=[];
+ function capSet(){const r=realm(),c=CPR[r],t=!!used().t||!!used().out;C.X=C.X||[];C.ttl=evInfo('captive')[0];cz=V.world(r=='ody'?c.door[0]:c.in[0],r=='ody'?900:c.in[1])[2];cman=null;cdr=t&&c.door?c.door[4]:0;V.om.mist=t?1:0;V.om.face=0;dst=[];
   if(r=='ody'){const d=img('capdoor',{door:1});d.e.className='po cdoor';d.e.style.filter=`brightness(${c.br})`;obj.a_door=d;
    obj.b_lock=img(t?'caplockb':'caplock',t?{X:c.fall[0],Y:c.fall[1],w:c.lock[2]*1.25,cx:.5,cy:.8,ar:1.2136,r:-64,br:c.br}:{X:c.lock[0],Y:c.lock[1],w:c.lock[2],cx:.5,cy:.04,ar:1.7439,r:0,br:c.br})}
   else if(r=='odin'){if(!t){capMan();Object.assign(cman,{X:c.in[0],Y:c.in[1],h:c.in[2],br:c.br,o:1,sh:.5})}
    [.3754,.4085,.1069].forEach((ar,i)=>{const p=c.rope[i];obj['r_'+i]=img('cap_rope'+i,{X:p[0],Y:p[1],w:p[2],cx:.5,cy:0,ar,r:0,sy:1,br:c.br*.92,z:8});if(t)Object.assign(obj['r_'+i],ropeLies(i))})}
   else if(!t){const [k,l,s]=[c.rock,c.ly,c.seal];obj.k_rock=img('cap_rock',{X:k[0],Y:k[1]-k[2]*.23,w:k[2],cx:.5,cy:.573,ar:.5387,r:0,br:.86,z:1});obj.k_ly=img('cap_ly',{X:l[0],Y:l[1],w:l[2],cx:.5,cy:.98,ar:.4351,r:0,br:.92,z:3});obj.k_seal=img('cap_seal',{X:s[0],Y:s[1],w:s[2],cx:.5,cy:.03,ar:3.2051,r:0,sy:1,br:.90,z:2})}
   C.spots=[{id:'free',cap:1,t:'Set him free',X:c.thr[0],Y:c.lab,hit:c.hit,lamp:c.lamp}]}
- const capState=()=>({off:!!used().t,sub:''});
+ const capState=()=>({off:!!used().t||!!used().out,sub:''});
  // the door turns on its hinge: its free edge comes towards us and grows
  function doorPut(o){const [XH,W,T_,B]=CPR[realm()].door,a=cdr*PI/180,p=(e,y)=>{const s=7000/(7000-e*W*Math.sin(a)),x=XH+e*W*Math.cos(a);return V.proj(V.world(1536+(x-1536)*s,760+(y-760)*s,cz))},m=S2Q([p(0,T_),p(1,T_),p(1,B),p(0,B)]),w=1000,h=965;o.e.style.width=w+'px';o.e.style.height=h+'px';o.e.style.opacity=1;
   o.e.style.transform=`matrix3d(${[m[0]/w,m[3]/w,0,m[6]/w,m[1]/h,m[4]/h,0,m[7]/h,0,0,1,0,m[2],m[5],0,1].map(v=>v.toFixed(8)).join()})`}
@@ -39,7 +39,26 @@
  function capMan(){const s=document.createElement('div');s.className='po csh';V.layer.appendChild(s);obj.l_sh={e:s,r:0,o:0,q:1,x:0,y:0,k:1,w:10,cx:.5,cy:.5,ar:.2,lit:1};const A=CPO[realm()];
   for(const n in A)obj['m_'+n]=img('cap_'+n,{x:0,y:0,k:1,w:10,cx:A[n][2],cy:A[n][3],ar:A[n][1],o:0,lit:1});const c=CPR[realm()];cman={X:c.in[0],Y:c.in[1],h:c.in[2],sw:0,up:0,r:0,br:.05,o:0,sh:0,is:'st',was:'',mx:1}}
  const capGone=()=>{cman=null;for(const n in obj)if(n[0]=='m'&&n[1]=='_'||n=='l_sh'){obj[n].e.remove();delete obj[n]}};
- function cap_(){const t=!!used().t;spots.forEach(s=>{s.el.style.display=t?'none':''});mode('rest');gather();cap.innerHTML='';V.set({...camRest(),...(t?{z:.03}:{})});say(C.ttl,G.hubMsg||(t?'There is nobody here':evInfo('captive')[1]));btns([back_(t?'This place closes behind you':'You can come back')])}
+ function cap_(){const u=used();if(G.phase=='evt')return capAsk();const t=!!u.t;if(cman&&t)capEnd();spots.forEach(s=>{s.el.style.display=t?'none':''});mode('rest');gather();cap.innerHTML='';V.set({...camRest(),...(t?{z:.03}:{})});say(C.ttl,G.hubMsg||(t?'There is nobody here':evInfo('captive')[1]));btns([back_(t?'This place closes behind you':'You can come back')])}
+ // ---- what he holds out waits for your answer ----
+ const capThing=k=>k=='bone'?{n:'*pr_bone',ar:1,h:.26}:{n:'*../table/idol_'+realm(),ar:1.65,h:.38};
+ const giftAt=()=>({x:V.W/2,y:V.H*(used().out.k=='card'?.44:.56)}),capEnd=()=>{capGone();for(const n in obj)if(/^k_/.test(n))obj[n].o=0;if(obj.gift){obj.gift.e.remove();delete obj.gift}tw(V.om,{face:0,dark:0},.5,'io')};
+ function capAsk(){const o=used().out,S=G.evs,[ttl,sub,go]=CAPS[o.k];spots.forEach(s=>{s.el.style.display='none'});
+  if(o.k=='trim'){rows('cap',{t:ttl,s:sub,sel:S.sel,no:r=>evBound(r)?'This curse stays with you':0,pick:k=>{snd('click');act('evc'+k.i)},b:[[S.sel.length?'Remove '+S.sel.length:'Keep them all',run_(capVanish),1]]});return}
+  mode('gift');V.set({...camRest(),z:.10,oy:-10,s:1.10,dim:cman?.10:.35});say(ttl,sub);const p=giftAt();
+  if(o.k=='card'){if(!cards.some(k=>!k.gone)){const k=add(mk(o.id),{...p,w:V.H*.56/1.404,z:30});capHold(k)}}
+  else if(!obj.gift){const q=capThing(o.k);obj.gift=img(q.n,{x:p.x,y:p.y,k:1,w:V.H*q.h/q.ar,ar:q.ar,cx:.5,cy:.5,lit:1,z:30})}
+  btns([[go,run_(()=>capTake(1)),1],...(o.k=='card'?[['Leave it',run_(()=>capTake(0))]]:[])])}
+ // the card he holds out can be pointed at and read
+ const capHold=k=>{k.hot=1;k.up=1;k.no=true;k.fn=()=>{}};
+ async function capTake(yes){const o=used().out,my=seq,k=cards.find(k=>!k.gone),g=obj.gift,q=deckAt();cap.innerHTML='';say(C.ttl,'');if(cman){pose('g1',.12);wait(120).then(()=>{if(my==seq&&cman)capPass(yes?1:-1)})}
+  if(k){k.hot=0;if(yes)await toDeck(k);else{k.gone=1;const h=cman?capAt(cman.X-cman.h*.083,cman.Y-cman.h*.51):[V.W/2,V.H*1.2];await tw(k,{x:h[0],y:h[1],w:k.w*.16,ry:-150,rz:-14,o:.1},.40,'in');drop(k)}}
+  else if(g){cue('cap.keep','chime');await tw(g,{w:g.w*1.10},.16,'out');await tw(g,{x:q.x,y:q.y,w:q.w*1.4,o:.15},.42,'in')}
+  await wait(cman?620:120);if(my!=seq)return;busy=0;act(yes?'evp1':'evp0')}
+ // cards he makes disappear: one after the other they turn over, and there is nothing on the other side
+ async function capVanish(){const my=seq,S=G.evs.sel,L=cards.filter(k=>S.includes(k.i)&&!k.gone),q=deckAt();btns([]);say(C.ttl,'');cards.filter(k=>!S.includes(k.i)&&!k.gone).forEach((k,i)=>{k.hot=0;k.gone=1;tw(k,{...q,o:.2,rz:0},.30,'in',i*.006).then(()=>drop(k))});
+  if(L.length){const at=row(L.length,.46,.48);L.forEach((k,i)=>{k.gone=1;k.hot=0;k.z=30+i});await Promise.all(L.map((k,i)=>tw(k,{...at(i),rz:0,gl:.3},.38,'io')));await wait(260);for(const k of L){if(my!=seq)return;cue('cap.vanish','smoke',{d:.3});await tw(k,{ry:90,w:k.w*.92},.17,'in');V.burst(k.x,k.y,70,520,0);drop(k);await wait(110)}bump('n3');const e=$('.n3 em');if(e)e.textContent=G.p.recs.length-L.length;await wait(380)}
+  if(my!=seq)return;mkey='';busy=0;act('evk')}
  // he walks: n steps, one leg after the other, his weight goes over the leg he stands on; he ends standing unless told otherwise
  const steps=(to,n,d,e,end)=>{const m=cman;let last=-1;cue('cap.step','click',{d,n});return tw(m,to,d,e||'io',0,q=>{const x=Math.min(n-1e-4,q*n),i=x|0,f=x-i;if(q<1&&f<.70){if(i!=last){last=i;pose(i%2?'w2':'w1',.11);if(i)puff(m.X,m.Y,60,2,{s:70,vy:-40,sp:80,l:.6,a:.4})}}else if(q<1||!end)pose('st',.12);const g=Math.sin(PI*f);m.up=.010*g;m.sw=(i%2?1:-1)*.012*g;m.r=(i%2?1:-1)*.5*g})};
  // ---- three ways to be set free ----
@@ -71,14 +90,16 @@
   await steps({X:c.thr[0],Y:c.thr[1],h:c.thr[2],br:c.br},2,.92);if(!ok())return;
   // one held breath: nothing happens
   cue('cap.pause',0,{d:1.15});V.set({...camRest(),z:.10,oy:-10,s:1.10});await wait(1150);if(!ok())return;
-  await (o.good||o.k=='rob'?capGood(o,b,ok,c):capBad(o,b,ok,c));if(!ok())return;capGone();for(const n in obj)if(/^k_/.test(n))obj[n].o=0;spotsOff(0);tw(V.om,{face:0,dark:0},.5,'io');busy=0;render()}
+  await (o.good||o.k=='rob'?capGood(o,b,ok,c):capBad(o,b,ok,c));if(!ok())return;if(!o.good)capEnd();spotsOff(0);busy=0;render()}
  // past us and away
  const capPass=(side,d)=>steps({X:1536+side*1750,Y:2500,h:2650,br:.40},3,d||1.05,'in',1);
  async function capGood(o,b,ok,c){const m=cman,p=G.p;cue('cap.come','slide',{d:.9});await steps({X:1500,Y:1690,h:1440,br:Math.min(.92,c.br+.08)},2,.90);if(!ok())return;pose('g1',.13);await wait(150);if(!ok())return;pose('g2',.14);await wait(230);if(!ok())return;const hand=()=>capAt(m.X-m.h*.083,m.Y-m.h*.51);
-  if(o.r){const q=hand(),big=V.H*.56/1.404,k=add(mk(o.r.id,o.r),{x:q[0],y:q[1],w:big*.16,ry:-150,rz:-14,z:30,gl:.6});cue('cap.gift','chime',{d:.55});await tw(k,{x:V.W/2,y:V.H*.47,w:big,ry:0,rz:0,gl:.15},.55,'out');if(!ok())return;await wait(1050);if(!ok())return;pose('g1',.12);await wait(120);if(!ok())return;capPass(o.k=='join'?1:-1);await toDeck(k);if(ok())await wait(520);return}
-  if(o.k=='heal'){cue('cap.heal','heal',{d:.7});$('.st').classList.add('bigl');wait(60).then(()=>bump('n2'));await count('.n2 em',b.l,p.life,.75);await wait(420);if(!ok())return;$('.st').classList.remove('bigl')}
-  else{cue(o.k=='rob'?'cap.rob':'cap.road','chime',{d:.6});const bad=o.k=='rob';if(bad)tw(V.om,{dark:1},.7,'io');$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',b.a,G.act,.45);await wait(520);if(!ok())return;$('.st').classList.remove('bigl')}
-  pose('g1',.12);await wait(120);if(!ok())return;await capPass(1)}
+  // a card or a thing comes out of his hand and stays before you; for the third gift he holds out the empty hand, and asks for your cards
+  if(o.k=='card'){const q=hand(),k=add(mk(o.id),{x:q[0],y:q[1],w:V.H*.09/1.404,ry:-150,rz:-14,z:30,gl:.6});cue('cap.gift','chime',{d:.55});await tw(k,{...giftAt(),w:V.H*.56/1.404,ry:0,rz:0,gl:.15},.55,'out');capHold(k);return}
+  if(o.k=='bone'||o.k=='owe'){const q=hand(),t=capThing(o.k),w=V.H*t.h/t.ar,p=giftAt(),g=obj.gift=img(t.n,{x:q[0],y:q[1],k:1,w:w*.12,ar:t.ar,cx:.5,cy:.5,lit:1,z:30,r:-20});cue('cap.gift','chime',{d:.6});await tw(g,{x:p.x,y:p.y,w,r:0},.60,'out');return}
+  if(o.k=='trim'){await wait(420);if(!ok())return;pose('g1',.12);await wait(120);if(ok())await capPass(1);return}
+  {cue('cap.rob','chime',{d:.6});tw(V.om,{dark:1},.7,'io');$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',b.a,G.act,.45);await wait(520);if(!ok())return;$('.st').classList.remove('bigl')}
+  pose('g1',.12);await wait(120);if(!ok())return;await capPass(1);if(ok())capEnd()}
  async function capBad(o,b,ok,c){const m=cman,p=G.p;cue('cap.lunge','swing',{d:.40});tw(V.om,{dark:.55},.3,'out');pose('b1',.09);tw(m,{Y:m.Y+14,X:m.X-30},.16,'out');await wait(210);if(!ok())return;pose('b2',.07);tw(m,{X:1500,Y:1640,h:1330},.13,'in');await wait(110);if(!ok())return;pose('b3',.07);await tw(m,{X:1530,Y:1960,h:1680,br:.88},.15,'out');if(!ok())return;shake();
   if(o.r){const big=V.H*.56/1.404,d=deckAt(),k=add(mk(o.r.id,o.r),{...d,z:30});cue('cap.steal','slide',{d:.3});bump('n3');const q=$('.n3 em');if(q)q.textContent=p.recs.length;tw(m,{X:1290,Y:2010,h:1700},.5,'out');await tw(k,{x:V.W*.68,y:V.H*.47,w:big,rz:5},.30,'out');if(!ok())return;await wait(1050);if(!ok())return;k.gone=1;pose('b2',.09);tw(k,{x:-big,y:V.H*.62,rz:-24,w:big*.8},.42,'in').then(()=>drop(k));tw(m,{X:-1100,Y:2350,h:2200,br:.2},.46,'in');await wait(520);return}
   cue('cap.blow','hurt');tw(V.om,{brk:1},.06,'out').then(()=>tw(V.om,{brk:0},.9,'io'));$('.st').classList.add('bigl');wait(60).then(()=>bump('n2'));count('.n2 em',b.l,p.life,.5);await tw(m,{X:2900,Y:2700,h:3000,br:.12},.36,'in');m.o=0;if(!ok())return;await wait(760);if(ok())$('.st').classList.remove('bigl')}

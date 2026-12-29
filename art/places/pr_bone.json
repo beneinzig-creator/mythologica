@@ -1,0 +1,11 @@
+{
+ "id": "pr_bone",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1024x1024",
+ "refs": [
+  "table/horn.webp",
+  "table/jar0.webp"
+ ],
+ "prompt": "One old sheep's knucklebone, an astragalus, the kind thrown as dice in the ancient world: a real ankle bone, a chunky four-cornered block about one and a half times as long as wide, with two rounded knuckle ridges and a groove between them at each end and a pinched waist with a shallow hollow in its broad face. Worn smooth, yellow-brown like old ivory, dark dirt in the hollows and fine cracks. A cheat has shaved one long side crooked with a knife: that side is a flat slanting paler cut with visible knife marks, so the bone sits lopsided. Seen from slightly above, lying a little on the diagonal, filling most of the picture. A bold clear outline that reads at a very small size. One single thing, a cut-out on a fully transparent background, whole, nothing cropped: no ground, no cast shadow, no scenery, no halo, crisp clean outline. Dim warm lamplight from the upper left. Exactly the hand and palette of the attached paintings of a horn and a jar: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting showing through, dirty yellowed varnish. Dark, heavy, matte. Not a digital painting, no glossy CGI look. No text, no letters, no numbers."
+}
