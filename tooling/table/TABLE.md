@@ -21,6 +21,10 @@ To add one: five paintings, 2560x1440, in `art/game/table/<id>/` (`bg` calm, `gr
 The far edge of the table must lie 400 px from the top of all five: only the part above it changes with the mood. Paint the calm one first, then edit that one for the other four. Give a finished table (e.g. `cicones/bg`) as the camera picture: the edge then lands at 400 px first time and no repair painting is needed.
 Then compare with the old fight screen: trump coins, counters, tokens, flyers.
 
+## The test page and its decks
+`fights.html` (serve the repo folder, open /tooling/table/fights.html) goes straight into any table fight. Each hero has a menu for the deck. It is built by the Sandbox's "Build me a deck" (`adBuild` in `patch_autodeck.py`): 15 cards and 10 upgrade points. "A strong deck" (the default) picks one of the hero's first three styles in `DK`, never the same twice running; "My own words" takes the same descriptions as the Sandbox; "Random draft" is the old way.
+Bot win rates over all 11 foes of each hero, 8 fights each (29 Dec 2026): random draft 25% Odysseus, 22% Odin, 15% Wukong. Built: Offerings 98, Card draw 89, Aggressive 77 (Odysseus); Valhalla 93, Aggressive 68, Defensive 63 (Odin); Peaches and tricks 89, Aggressive 73, Staff 72 (Wukong). All fights start as the second fight of a run, guardians too.
+
 ## Flyers
 `note()` asks the rules whether a card on the field is flying (also when it was only lent it), and `rest()` then lets it lie `LIFT.up` above the table (`LIFT.tap` when tapped). `drift()` moves it about that place, only the shadow stays on the cloth; under the pointer it stands still. With "less motion" on, it is lifted but does not drift. What it wears moves with it.
 - **The ledger** (28 Dec 2026): a papyrus lying in the table's own plane (`.led` in `.plane`, `art/game/table/ledger.webp`). `record(P,S)` writes one short line per deed from the difference between two snapshots; `say()` puts what you are asked to do under them (`.ask`, its links are the game's own `data-b` buttons). Pointed at, it is held up (`lift(1)`) and shows the whole fight; it stays down while it holds a link.
