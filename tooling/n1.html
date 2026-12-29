@@ -664,7 +664,7 @@ function gyPile(s,z,t){const n=s.gy.length,top=s.gy[n-1];return`<div class="cb p
 function renderRemove(){const L=G.p.recs.map((r,i)=>({i,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)),X=G.rm>=0&&G.p.recs[G.rm]?mk(G.p.recs[G.rm].id,G.p.recs[G.rm]):0,md=G.rmMode;
 if(md=='upg'&&X&&!G.uo){G.uo=sh(upgOpts(G.p.recs[G.rm])).slice(0,2);if(!G.uo.length){G.uo=0;G.rm=-1;G.hubMsg='That card has no available upgrade.';return renderRemove()}}
 const vb=md=='dup'?['Duplicate','duplicate']:md=='upg'?['Upgrade','upgrade']:['Remove','remove'];
-document.getElementById('app').innerHTML=`<div class="ov rmv"><div class="ovb"><div class="ovt">${vb[0]} one card in your library</div><div class="lib">${L.map(x=>`<div class="rmw" data-rm="${x.i}"${md!='rem'&&RAR[x.c.id]=='L'?' style="opacity:.4"':''}>${card(x.c,'v:'+x.i)}</div>`).join('')}</div><div class="dsub">${L.length} cards in your library. Click a card to ${vb[1]} it.${md=='dup'?' Rare cards cost 2 actions.':''} <button class="b" data-b="hubback" style="margin-left:12px">Back</button><br>${G.hubMsg||''}</div></div></div>${X?`<div class="ov cfm" style="z-index:110"><div class="ovb"><div class="ovt">${vb[0]} ${D[X.id][0]}?</div><div class="big">${card(X,'v:0')}</div>${md=='upg'?`<div class="ovt" style="font-size:20px">Choose one upgrade</div><div class="yn">${G.uo.map((o,j)=>`<button class="b" data-b="upg${j}">${koLabel(o,X)}</button>`).join('')}<button class="b" data-b="rmno">Cancel</button></div>`:`<div class="ovt">Are you sure?${md=='dup'&&RAR[X.id]=='R'?' (costs 2 actions)':''}</div><div class="yn"><button class="b" data-b="rmyes">Yes</button><button class="b" data-b="rmno">No</button></div>`}</div></div>`:''}`}
+document.getElementById('app').innerHTML=`<div class="ov rmv"><div class="ovb"><div class="ovt">${vb[0]} one card in your library</div><div class="lib">${L.map(x=>`<div class="rmw" data-rm="${x.i}"${md!='rem'&&evOnly(x.c)?' style="opacity:.4"':md!='rem'&&RAR[x.c.id]=='L'?' style="opacity:.4"':''}>${card(x.c,'v:'+x.i)}</div>`).join('')}</div><div class="dsub">${L.length} cards in your library. Click a card to ${vb[1]} it.${md=='dup'?' Rare cards cost 2 actions.':''} <button class="b" data-b="hubback" style="margin-left:12px">Back</button><br>${G.hubMsg||''}</div></div></div>${X?`<div class="ov cfm" style="z-index:110"><div class="ovb"><div class="ovt">${vb[0]} ${D[X.id][0]}?</div><div class="big">${card(X,'v:0')}</div>${md=='upg'?`<div class="ovt" style="font-size:20px">Choose one upgrade</div><div class="yn">${G.uo.map((o,j)=>`<button class="b" data-b="upg${j}">${koLabel(o,X)}</button>`).join('')}<button class="b" data-b="rmno">Cancel</button></div>`:`<div class="ovt">Are you sure?${md=='dup'&&RAR[X.id]=='R'?' (costs 2 actions)':''}</div><div class="yn"><button class="b" data-b="rmyes">Yes</button><button class="b" data-b="rmno">No</button></div>`}</div></div>`:''}`}
 
 function showChars(){U=0;G={phase:'char',lib:0,log:[],fi:0,sel:[],tg:{},p:side([],20)};render()}
 function renderCharOld(){try{const R=document.documentElement.style;R.setProperty('--b1','#0b1820');R.setProperty('--b2','#1d4452')}catch(e){}
@@ -750,7 +750,7 @@ document.getElementById('app').innerHTML=`<div class="top"><div class="eh"><b ti
 function fitTip(fx,dx){fx.style.transform='';const r=fx.getBoundingClientRect(),z=fx.offsetWidth?r.width/fx.offsetWidth:1,H=innerHeight-10,s=r.height>H?H/r.height:1,h=r.height*s,top=Math.max(5,Math.min(r.top,innerHeight-5-h)),dy=(top-r.top)/z,dx2=r.right>innerWidth-6?(innerWidth-6-r.right)/z:(r.left<6?(6-r.left)/z:0),up=fx.classList.contains('up')?'translateX(-50%) ':'';fx.style.transformOrigin='0 0';fx.style.transform=(dy||dx2?up+'translate('+dx2+'px,'+dy+'px) ':'')+(s<1?'scale('+s+')':'')}
 document.onmouseover=ev=>{try{let T=document.getElementById('tip');if(!T){T=document.createElement('div');T.id='tip';document.body.appendChild(T)}const cd=ev.target.closest&&ev.target.closest('.cd'),fx=cd&&cd.querySelector('.fxp');if(!cd||!fx){T.style.display='none';return}
 if(cd.closest('.lib')){T.innerHTML=fx.innerHTML;T.style.display='block';T.style.transform='';const r=cd.getBoundingClientRect(),w=190,x=r.right+10+w>innerWidth?Math.max(4,r.left-w-10):r.right+10;T.style.left=x+'px';T.style.top=r.top+'px';const q=T.getBoundingClientRect(),H=innerHeight-10,s=q.height>H?H/q.height:1,top=Math.max(5,Math.min(q.top,innerHeight-5-q.height*s));T.style.top=top+'px';T.style.transformOrigin='0 0';T.style.transform=s<1?'scale('+s+')':''}else{T.style.display='none';fitTip(fx);setTimeout(()=>{try{fitTip(fx)}catch(e){}},170)}}catch(e){}};
-document.onclick=ev=>{const rm=ev.target.closest('[data-rm]');if(rm&&G.phase=='remove'&&G.rm<0){if(G.rmMode!='rem'&&RAR[G.p.recs[+rm.dataset.rm].id]=='L'){G.hubMsg='Legendary cards cannot be duplicated or upgraded.';return render()}if(G.rmMode=='dup'&&RAR[G.p.recs[+rm.dataset.rm].id]=='R'&&G.act<2){G.hubMsg='Duplicating a rare card costs 2 actions.';return render()}G.rm=+rm.dataset.rm;return render()}
+document.onclick=ev=>{const rm=ev.target.closest('[data-rm]');if(rm&&G.phase=='remove'&&G.rm<0){if(G.rmMode!='rem'&&RAR[G.p.recs[+rm.dataset.rm].id]=='L'){G.hubMsg='Legendary cards cannot be duplicated or upgraded.';return render()}if(G.rmMode!='rem'&&evOnly(G.p.recs[+rm.dataset.rm])){G.hubMsg=EVONO;return render()}if(G.rmMode=='dup'&&RAR[G.p.recs[+rm.dataset.rm].id]=='R'&&G.act<2){G.hubMsg='Duplicating a rare card costs 2 actions.';return render()}G.rm=+rm.dataset.rm;return render()}
 const hq=ev.target.closest('[data-hqd]');if(hq&&G.hq&&G.hdisc){hqd(+hq.dataset.hqd);return}
 const dd=ev.target.closest('[data-d]');if(dd&&G.phase=='draft'&&!ev.target.closest('.ov'))return animPick(+dd.dataset.d);
 const k=ev.target.closest('[data-k]');if(k){const[i,j]=k.dataset.k.split(':'),x=G.kl[i];if(x&&!x.d){KO[x.o[j]][1](x.c.rec);x.c.rec.k++;x.d=+j+1;render()}return}
@@ -1449,7 +1449,7 @@ function wkCopy(t,src){const n=mk(src.id);t.id=n.id;t.a=n.a+(t.rec?t.rec.a:0);t.
 function fxRun(p,c,t){
  /* gourd: the name call now lives in foes_chinese.js */
  FX[c.id](p,G.e,t);
- if(p.mir&&c.id!='wmirror'){p.mir=0;log('Mirror Hair: it is cast again!');FX[c.id](p,G.e,t)}}
+ if(p.mir&&c.id!='wmirror'&&!evOnly(c)){p.mir=0;log('Mirror Hair: it is cast again!');FX[c.id](p,G.e,t)}}
 function wkBar(){const p=G.p;if(!p||G.ch!='wukong')return'';return`<span class="cn" title="Momentum rises each time you play a card of a different type (Strike, Trick, Leap) than the card before it. It resets every turn."><img class="tki" src="art/game/icons/wukong/momentum.png" alt="Momentum" title="Momentum" draggable="false"> Momentum ${p.mo||0} · ${p.cp||0} played${p.lt?' · last: '+WTN[p.lt]:''}</span>`}
 function dcx(c){if(!G||!G.e||!G.p||!G.e.bf||!G.p.hand)return 0;if(D[c.id][2]!='C')return 0;if(!G.p.hand.includes(c))return 0;return(G.p.ep===G.turn||D[c.id][1]>2||!G.e.bf.some(x=>isId(x,'decree')))?0:1}
 function webHook(c){return;if(!c||c.side!='p'||!G.e.bf.some(x=>isId(x,'cweb')))return;const L=c.atk.map(u=>G.p.bf.find(x=>x.u==u)).filter(Boolean);if(!L.length)return;const a=L.sort((x,y)=>pwr(y)-pwr(x))[0];a.tap=1;a.frz=1;log('The Cobweb binds '+D[a.id][0]+': it will not untap next turn.')}
@@ -1475,7 +1475,7 @@ wrout:(s,o)=>{const n=1+Math.floor(wkCp(s)/3)+mg();tg(o).forEach(c=>{c.dmg+=n})}
 wblock:(s,o,t)=>{const x=Math.max(1,wkMo(s))+mg();t.ta+=x;t.td+=x},
 wpocket:(s,o,t)=>{bounce(t);const h=s.hand[s.hand.length-1];if(h)h.disc=(h.disc||0)+1},
 wsomer:s=>{s.gy.forEach(c=>Object.assign(c,{dmg:0,tap:0,def:0,sick:1,frz:0,ta:0,td:0}));s.deck.push(...s.gy);s.gy=[];sh(s.deck);log('Cloud Somersault: your graveyard is shuffled into your deck.');draw(s,1)},
-wchange:s=>{if(s.pid){wkShuffle(s,s.pid,2+mg(),{dis:1});log('Seventy-Two Changes: two copies of '+D[s.pid][0]+' are shuffled into your deck.')}},
+wchange:s=>{if(evOnly(s.pid))log(EVONO+'.');else if(s.pid){wkShuffle(s,s.pid,2+mg(),{dis:1});log('Seventy-Two Changes: two copies of '+D[s.pid][0]+' are shuffled into your deck.')}},
 wxform:(s,o,t)=>{const src=cr(o).slice().sort((a,b)=>D[b.id][1]-D[a.id][1])[0];if(src){wkCopy(t,src);log(D[t.id][0]+' transforms!')}},
 wheist:(s,o)=>{const top=o.deck[o.deck.length-1];if(!top){log('Their library is empty.');return}const c=mk(top.id);c.dis=1;c.disc=1+mg();s.hand.push(c);log('You steal a copy of '+D[c.id][0]+'.')},
 wpeachc:s=>wkShuffle(s,'wpeach',3+mg()),
@@ -1498,7 +1498,7 @@ wfoot:s=>{if(wkCp(s)>=3)s.mana+=1+mg()},
 wmyriad:(s,o)=>{const d=Math.max(1,Math.ceil(wkMo(s)/2))+mg();o.life-=d;tg(o).forEach(c=>{c.dmg+=d});log('Myriad Staffs: '+d+' damage to the opponent and each of their army members.')},
 wseal:(s,o,t)=>{t.tap=1;t.frz=1;if(mg())draw(s,mg())},
 waugury:s=>{const tp=s.deck[s.deck.length-1];draw(s,1+(tp&&(isId(tp,'whair')||isId(tp,'wpeach'))?1:0)+mg())},
-wecho:s=>{const id=s.pid;if(id&&D[id][2]=='S'&&D[id][1]<=1&&!TS[id]&&FX[id]&&id!='wecho'&&id!='wmirror'&&id!='wwt'){log('Afterimage: '+D[id][0]+' takes effect again.');FX[id](s,G.e,null)}},
+wecho:s=>{const id=s.pid;if(evOnly(id))log(EVONO+'.');else if(id&&D[id][2]=='S'&&D[id][1]<=1&&!TS[id]&&FX[id]&&id!='wecho'&&id!='wmirror'&&id!='wwt'){log('Afterimage: '+D[id][0]+' takes effect again.');FX[id](s,G.e,null)}},
 wwt:()=>{}
 });
 Object.assign(UPS,{wrod:n=>`Deals ${2+n} damage`,wpierce:n=>`Deals ${3+n} damage`,wdart:n=>`Deals ${1+n} damage`,wpluck:n=>`Shuffle ${2+n} hairs`,wvolley:n=>`+${n} damage`,whstorm:n=>`${1+n} damage (${2+n} at Momentum 3+)`,wthou:n=>`Shuffle ${4+n} hairs`,wcloudh:n=>`Draw ${n} more`,wspin:n=>`Momentum + ${1+n}`,wgrow:n=>`+${n} more power`,wsplit:n=>`+${n} damage`,wsmash:n=>`Deals ${2+n} to the target`,wcloudr:n=>`+${1+n}/+0`,wflurry:n=>`+${n} damage`,wrout:n=>`+${n} damage`,wblock:n=>`+${n} more`,wchange:n=>`${2+n} copies`,wheist:n=>`Costs ${1+n} less`,wpeachc:n=>`Shuffle ${3+n} peaches`,wmount:n=>`Shuffle ${3+n} weights`,wdrink:n=>`Draw ${n} more`,wfeint:n=>`Draw ${1+n}`,wslip:n=>`Gain ${1+n} mana`,wcounter:n=>`+${n} damage`,wcycle:n=>`Deals ${4+n}`,wdodge:n=>`+0/+${3+n}`,wwine:n=>`Draw ${1+n}`,wtypes:n=>`+${n} damage`,worchard:n=>`+${n} peach`,wfoot:n=>`Gain ${1+n} mana`,wmyriad:n=>`+${n} damage`,wseal:n=>`Draw ${n} card`,waugury:n=>`Draw ${1+n}`});
@@ -2645,7 +2645,7 @@ Object.assign(FX,{
  yrecall:(s,o)=>{cr(s).filter(x=>{const i=nameInfo(x);return i.keys||i.die.length||i.ab.length}).sort((a,b)=>ev(b)-ev(a)).slice(0,2).forEach(x=>{if(makeName(s,x,1))log('You copy the Name of '+D[x.id][0]+' into your items.')})},
  ytrap:(s,o,t)=>{if(t&&typeof t=='object')t.tap=1;draw(s,1)},
  yvizier:(s,o)=>{draw(s,Math.min(3,cr(s).filter(wearsAny).length))},
- yechoes:(s,o,t)=>{if(!t||typeof t!='object'||!isC(t)||TOKE.includes(t.id)||cr(s).length>=AM())return;const c=mk(t.id);c.dis=1;enter(s,c);log('An echo of '+D[t.id][0]+' joins your army.')},
+ yechoes:(s,o,t)=>{if(!t||typeof t!='object'||!isC(t)||TOKE.includes(t.id)||cr(s).length>=AM())return;if(evOnly(t)){log(EVONO+'.');return}const c=mk(t.id);c.dis=1;enter(s,c);log('An echo of '+D[t.id][0]+' joins your army.')},
  ysenet:(s,o)=>{s.xt=1;if(CUR)CUR.dis=1;log('You win five days from the moon: you will take an extra turn.')},
  gscroll:(s,o,t)=>{if(t&&typeof t=='object'){t.ta+=2;t.td+=2}},
  gnile:(s,o)=>{s.life=Math.min(healCapX(s),s.life+4);draw(s,1)},
@@ -8454,7 +8454,7 @@ function mkWhy(d){const p=G.p,ap=d.ap||1;if(G.act<ap)return 'You need '+ap+' act
  if(p.recs.length-(d.give||0)+mkGain(d)<6)return 'Your library is too small.';
  if(d.rw=='rem'&&p.recs.length<7)return 'Your library is too small.';
  if(d.rw=='upg'&&p.recs.filter(mkUpgable).length<((d.diff?d.n:1)+(d.give||0)))return 'No card here can be upgraded.';
- if(d.rw=='dup'&&!p.recs.some(r=>['C','U'].includes(RAR[r.id])))return 'You have no Common or Uncommon card.';
+ if(d.rw=='dup'&&!p.recs.some(r=>['C','U'].includes(RAR[r.id])&&!evOnly(r)))return 'You have no Common or Uncommon card.';
  if(d.rw=='trojan'&&!p.recs.some(r=>RAR[r.id]=='C'))return 'You have no Common card.';
  if(d.rw=='transmute'&&!p.recs.some(r=>RAR[r.id]=='C'))return 'You have no Common card.';
  if(d.rw=='mastery'&&!mkMastIds().length)return 'You need 2 copies of a card that can be upgraded.';
@@ -8533,7 +8533,7 @@ function mkBt(b){const nd=mkNode(),M=G.mk,d=M&&(M.dd||mkDeals(nd)[M.i]),p=G.p;if
   if(M.left>0){if(d.same){if(mkUpgOpen(i))return render();return mkDone(nm+' is upgraded (it had no second upgrade).')}
    if(p.recs.some((x,j)=>mkUpgable(x)&&!M.done.includes(j)))return render()}
   return mkDone(d.n>1&&!d.same?'The trade is done: 2 cards are upgraded.':'The trade is done: '+nm+' is upgraded'+(d.same?' twice':'')+'.')}
- if(b.startsWith('mkx')&&M.step=='dup'){const r=p.recs[+b.slice(3)];if(!r||!['C','U'].includes(RAR[r.id]))return;p.recs.push({...r});return mkDone('The trade is done: you now have another '+D[r.id][0]+'.')}
+ if(b.startsWith('mkx')&&M.step=='dup'){const r=p.recs[+b.slice(3)];if(!r||!['C','U'].includes(RAR[r.id])||evOnly(r))return;p.recs.push({...r});return mkDone('The trade is done: you now have another '+D[r.id][0]+'.')}
  if(b.startsWith('mkx')&&M.step=='rem'){const i=+b.slice(3);if(!p.recs[i]||evBound(p.recs[i]))return;const j=M.sel.indexOf(i),mx=Math.min(d.n,p.recs.length-6);if(j>=0)M.sel.splice(j,1);else{if(M.sel.length>=mx)M.sel.shift();M.sel.push(i)}return render()}
  if(b.startsWith('mkx')&&M.step=='tm'){const i=+b.slice(3),r=p.recs[i];if(!r||RAR[r.id]!='C')return;const j=M.sel.indexOf(i);if(j>=0)M.sel.splice(j,1);else{if(M.sel.length>=d.n)M.sel.shift();M.sel.push(i)}return render()}
  if(b=='mkc'&&M.step=='tm'){if(!M.sel.length)return;const out=[];M.sel.forEach(i=>{const arm=isC(mk(p.recs[i].id)),a=mkPoolR('U').filter(x=>isC(mk(x))==arm),id=a.length?a[Math.random()*a.length|0]:mkRandOf('U');out.push(id);p.recs[i]=nrMk(id)});M.show=out;M.msg=out.length+' Common card'+(out.length>1?'s':'')+' became '+out.map(x=>D[x][0]).join(', ')+'.';M.step='show';return render()}
@@ -8571,7 +8571,7 @@ function renderMkt(){const p=G.p,M=G.mk,nd=mkNode(),d=M.dd||mkDeals(nd)[M.i];let
  else if(M.step=='upg'){const X=M.rm>=0?L.find(x=>x.i==M.rm):0;const of=d.n>1?` (${d.n-M.left+1} of ${d.n})`:'';
   if(X){ttl='Upgrade '+D[X.r.id][0]+of;h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+(d.same&&M.done.length?'':'<button class="b" data-b="mkb">Back</button>')}
   else{ttl=(d.diff&&M.done.length?'Upgrade a different card':'Upgrade one card')+of;sub='The trade is paid. Choose the card to upgrade.';h=L.map(x=>`<div class="rmw mkw" data-b="mkr${x.i}"${!mkUpgable(x.r)||(d.diff&&M.done.includes(x.i))?dim:''}>${card(x.c,'v:'+x.i)}</div>`).join('')}}
- else if(M.step=='dup'){ttl='Choose a card to copy';sub='The trade is paid. Common and Uncommon cards only.';h=L.map(x=>`<div class="rmw mkw" data-b="mkx${x.i}"${['C','U'].includes(RAR[x.r.id])?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
+ else if(M.step=='dup'){ttl='Choose a card to copy';sub='The trade is paid. Common and Uncommon cards only.';h=L.map(x=>`<div class="rmw mkw" data-b="mkx${x.i}"${['C','U'].includes(RAR[x.r.id])&&!evOnly(x.r)?'':dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  else if(M.step=='rem'){const mx=Math.min(d.n,p.recs.length-6);ttl=`Remove up to ${mx} card${mx>1?'s':''}`;sub='The trade is paid. Choose the cards to throw out.';h=L.map(x=>`<div class="rmw mkw${M.sel.includes(x.i)?' on':''}" data-b="mkx${x.i}">${card(x.c,'v:'+x.i)}</div>`).join('');btn=`<button class="b" data-b="mkc"${M.sel.length?'':' disabled'}>Remove (${M.sel.length})</button>`}
  else if(M.step=='shell'){ttl='Pick a card';sub='One of these is a Rare. The other two are Commons.';h=M.off.map((id,j)=>`<div class="rmw mkw" data-b="mks${j}">${bk}</div>`).join('')}
  else if(M.step=='mast'){const X=M.rm>=0?L.find(x=>x.i==M.rm):0,ids=mkMastIds();if(X){const n=p.recs.filter(r=>r.id==X.r.id).length;ttl='Master '+D[X.r.id][0]+' ('+n+' copies)';h=`<div class="big">${card(X.c,'v:0')}</div>`;btn=M.uo.map((o,j)=>`<button class="b" data-b="mku${j}">${koLabel(o,X.c)}</button>`).join('')+'<button class="b" data-b="mkb">Back</button>'}
@@ -11166,13 +11166,13 @@ function evLibHtml(nd){const L=evPages(nd),i=nd.used.pg||0,last=i==L.length-1,le
 /* the Occultist: 3 of 6 rituals, each once, paid in life or max life. A ritual never kills. WATCH: pact and The Last Chapter could break the balance (Ben, Dec 27) */
 const RIT={
  ink:{n:'Blood Ink',life:5,t:'Upgrade one card twice',ok:r=>mkUpgable(r),q:'Which card do you write on?'},
- twin:{n:'The Double',max:4,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse',q:'Which card do you want twice?'},
+ twin:{n:'The Double',max:4,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse'&&!evOnly(r),q:'Which card do you want twice?'},
  soul:{n:'Two Souls, One Body',life:4,t:'Destroy one army member in your deck. Another one gains its power and health',ok:r=>isC(mk(r.id)),q:'Which army member do you give up?'},
- pact:{n:'Blood Pact',max:3,t:'Choose a card. From now on it costs 2 life instead of mana',ok:r=>LORE[r.id]!='Curse'&&!r.bl&&cost(mk(r.id,r))>0,q:'Which card do you bind in blood?'},
+ pact:{n:'Blood Pact',max:3,t:'Choose a card. From now on it costs 2 life instead of mana',ok:r=>LORE[r.id]!='Curse'&&!evOnly(r)&&!r.bl&&cost(mk(r.id,r))>0,q:'Which card do you bind in blood?'},
  unb:{n:'The Unbinding',life:4,t:"Remove up to 2 cards from your deck, even curses that can't be removed anywhere else",ok:()=>true,q:'Choose up to 2 cards to be rid of.'},
  dem:{n:'The Summoning',life:6,t:'Choose 1 of 2 demons for your deck',ok:()=>true}};
 function ritWhy(nd,k){const p=G.p,X=RIT[k],n=p.recs.filter(X.ok).length;if((nd.used.r||{})[k])return 'Done.';if(X.life&&p.life<=X.life)return 'You need more than '+X.life+' life.';if(X.max&&p.max-X.max<8)return 'Your max life is too low.';
- if(k=='soul')return n<2?'You need 2 army members.':p.recs.length<7?'Your deck is too small.':'';if(k=='unb')return p.recs.length<7?'Your deck is too small.':'';return n?'':'You have no card for this.'}
+ if(k=='soul')return n<2?'You need 2 army members.':!p.recs.some(r=>X.ok(r)&&!evOnly(r))?'No army member of yours can take it in.':p.recs.length<7?'Your deck is too small.':'';if(k=='unb')return p.recs.length<7?'Your deck is too small.':'';return n?'':'You have no card for this.'}
 function ritInit(nd){if(!nd.rit){nd.rit=sh(Object.keys(RIT)).slice(0,3);nd.dem=sh(EVD.slice()).slice(0,2)}return nd.rit}
 function ritPay(k){const p=G.p,X=RIT[k];if(X.life)p.life-=X.life;if(X.max){p.max-=X.max;if(p.life>p.max)p.life=p.max}}
 function ritDone(k,m){const nd=mkNode(),u=nd.used;(u.r=u.r||{})[k]=1;if(ritInit(nd).every(x=>u.r[x]))u.t=1;G.evs=0;G.phase='loc';G.hubMsg=m;render()}
@@ -11187,12 +11187,12 @@ function ritBt(b,S,i){const nd=mkNode(),p=G.p,g=S.g,X=RIT[g];if(b=='evb'){if(S.k
  if(g=='twin'){ritPay(g);p.recs.push({...r});return ritDone(g,'There are two of '+nm+' now.')}
  if(g=='pact'){ritPay(g);r.bl=1;return ritDone(g,nm+' costs 2 life instead of mana from now on.')}
  if(g=='unb'){const j=S.sel.indexOf(i);if(j>=0)S.sel.splice(j,1);else{if(S.sel.length>=2)S.sel.shift();S.sel.push(i)}return render()}
- if(g=='soul'){if(!S.sel.length){S.sel=[i];return render()}if(S.sel[0]==i){S.sel=[];return render()}const v=p.recs[S.sel[0]],c=mk(v.id,v);ritPay(g);r.a+=c.a;r.d+=c.d;p.recs=p.recs.filter(x=>x!==v);return ritDone(g,nm+' gains +'+c.a+'/+'+c.d+'. '+D[v.id][0]+' is gone.')}}
+ if(g=='soul'){if(!S.sel.length){S.sel=[i];return render()}if(S.sel[0]==i){S.sel=[];return render()}if(evOnly(r))return;const v=p.recs[S.sel[0]],c=mk(v.id,v);ritPay(g);r.a+=c.a;r.d+=c.d;p.recs=p.recs.filter(x=>x!==v);return ritDone(g,nm+' gains +'+c.a+'/+'+c.d+'. '+D[v.id][0]+' is gone.')}}
 function renderRit(){const S=G.evs,p=G.p,g=S.g,X=RIT[g],nd=mkNode(),B=(b,t,d)=>`<button class="b" data-b="${b}"${d?' disabled':''}>${t}</button>`,dim=' style="opacity:.35"',pr=ritPrice(g);let ttl=X.q,sub='You pay '+pr+'.',h='',btn=B('evb','Back');
  if(S.k=='od'){ttl='Which one do you call?';h=nd.dem.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(S.k=='ou'){const r=p.recs[S.i];ttl=S.paid?'Once more':'Choose the first upgrade';if(S.paid)sub='The price is paid.';h=`<div class="big">${card(mk(r.id,r),'v:0')}</div>`;btn=S.o.map((o,j)=>B('evu'+j,koLabel(o,mk(r.id,r)))).join('')+(S.paid?'':btn)}
  else{if(g=='soul'&&S.sel.length)ttl='Who takes in '+D[p.recs[S.sel[0]].id][0]+"'s power and health?";if(g=='unb')btn=B('evk','Remove ('+S.sel.length+')',!S.sel.length)+btn;
-  h=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw${S.sel.includes(x.i)?' on':''}"${X.ok(x.r)?` data-b="evc${x.i}"`:dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
+  h=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw${S.sel.includes(x.i)?' on':''}"${X.ok(x.r)&&!(g=='soul'&&S.sel.length&&S.sel[0]!=x.i&&evOnly(x.r))?` data-b="evc${x.i}"`:dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}</div></div></div>`}
 const ritPrice=k=>RIT[k].life?RIT[k].life+' life':RIT[k].max+' max life';
 function evTake(nd,i){const L=evLoot(nd),x=L[i];if(!x||x.tk||nd.used.t)return render();x.tk=1;G.p.recs.push(x.r);if(x.cu)G.p.recs.push(nrMk(x.cu));if(L.every(y=>y.tk))nd.used.t=1;
@@ -11267,7 +11267,7 @@ const DEN={
  anvil:['The Anvil','The card you choose',DWT+': the card is upgraded. '+DLT+': it is damaged (costs 1 more, or loses 1 power or 1 health)',p=>p.recs.some(mkUpgable)?'':'No card here can be upgraded.'],
  dice:['Bones','4 life','Roll 2 dice against the house. Higher: heal 6 life. Lower: lose 4. A tie: nothing',p=>p.life<=4?'You need more than 4 life.':p.life>=p.max?'You are at full life.':''],
  cut:['Cut the Deck','Nothing up front','Choose a card you want gone. '+DWT+': it leaves your deck. '+DLT+': it stays, and a random Common joins it',p=>p.recs.length<7?'Your library is too small.':''],
- cups:['Two Cups','A card, not a Legendary','Your card goes under one of 2 cups. '+DWT+': you find it and also get a copy. '+DLT+': you miss and it is gone',p=>p.recs.length<7?'Your library is too small.':p.recs.some(r=>['C','U','R'].includes(RAR[r.id]))?'':'You have no card they want.'],
+ cups:['Two Cups','A card, not a Legendary','Your card goes under one of 2 cups. '+DWT+': you find it and also get a copy. '+DLT+': you miss and it is gone',p=>p.recs.length<7?'Your library is too small.':p.recs.some(r=>['C','U','R'].includes(RAR[r.id])&&!evOnly(r))?'':'You have no card they want.'],
  pot:['Double or Nothing','1 action','Flip for it. '+DWT+': it becomes 2. '+DLT+': it is lost. Then take the 2, or flip once more for 4',()=>G.act<1?'You need 1 action.':''],
  hilo:['High or Low','Nothing up front','Will the next card of your deck cost more or less? 1 right: heal 3 life. 2 right: 2 actions. 3 right: a random Rare. One mistake and it is all gone',()=>'']};
 function denInit(nd){const u=nd.used;if(!u.gm){u.gm=sh(Object.keys(DEN)).slice(0,3);u.co=3}}
@@ -11283,7 +11283,7 @@ function denPlay(g){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;denInit(nd);
  return evGo({k:'dc',g})}
 /* Double or Nothing: the stake is the player's own action, so the first flip comes straight away */
 function denFlip(n){if(Math.random()>=DWIN)return denRes('pot','The pot is lost','The coin falls the wrong way. You lose '+(n>1?'the pot, and ':'')+'your action.',{fl:1});n*=2;if(n>=4){G.act+=n;return denRes('pot','The pot is full','You take '+n+' actions.',{fl:1,n})}evGo({k:'pot',n,won:1})}
-function denOk(g,r){return g=='cut'?!evBound(r):g=='anvil'?mkUpgable(r):g=='cups'?['C','U','R'].includes(RAR[r.id]):true}
+function denOk(g,r){return g=='cut'?!evBound(r):g=='anvil'?mkUpgable(r):g=='cups'?['C','U','R'].includes(RAR[r.id])&&!evOnly(r):true}
 /* the Anvil's damage: whatever the card has to lose */
 function denHurt(r){const c=mk(r.id,r),o=[];if(D[r.id][1]>0&&r.c>-2)o.push(['costs 1 more',()=>r.c--]);if(isC(c)&&c.a>0)o.push(['loses 1 power',()=>r.a--]);if(isC(c)&&c.d>1)o.push(['loses 1 health',()=>r.d--]);if(!o.length)return '';const x=mkAny(o);x[1]();return x[0]}
 const denCost=i=>{const r=G.p.recs[i];return cost(mk(r.id,r))};
@@ -11313,6 +11313,7 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
 {const _r=renderLoc;renderLoc=function(){if(G&&G.web&&EV[mkNode().t])return renderEvLoc();return _r.apply(this,arguments)}}
 {const _r=render0;render0=function(){if(G&&G.phase=='evt'&&G.evs)return renderEvt();const r=_r.apply(this,arguments);if(evAsks()){const a=document.getElementById('app');if(a&&a.insertAdjacentHTML)a.insertAdjacentHTML('beforeend',evMapHtml())}return r}}
 {const _b=bt0;bt0=function(b){if(evAsks()){const m=/^tpk(\d+)$/.exec(b);if(m)evPick(+m[1]);return}
+ if(b=='rmyes'&&G&&G.phase=='remove'&&G.rmMode=='dup'&&G.rm>=0&&evOnly(G.p.recs[G.rm])){G.hubMsg=EVONO;G.rm=-1;return render()}
  if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
@@ -11556,15 +11557,15 @@ const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
   ftAdd('fates',-20,{act:1,t:nm});u.sold=1;return evGo({k:'fp'})}
  const i=+k.slice(1),id=evThree(nd)[i];if(!id)return render();
  if(nd.t=='godsend'){G.p.recs.push(nrMk(id));u.got=id;return evEnd(D[id][0]+' joins your deck. It can be played only once.')}
- if(!evArmy().length){G.hubMsg='You have no army member to wear it.';return render()}return evGo({k:'aw',i})}}
+ if(!evArmy().some(x=>!evOnly(x.r))){G.hubMsg='You have no army member to wear it.';return render()}return evGo({k:'aw',i})}}
 {const _b=evBt;evBt=function(b){const S=G.evs,nd=mkNode(),p=G.p;if(!FTEV.includes(nd.t))return _b.apply(this,arguments);if(!S)return;const i=+b.slice(3);
  if(S.k=='fp'&&b.startsWith('evp')){const id=evThree(nd)[i];if(!id)return;p.recs.push(nrMk(id));nd.used.got=id;return evEnd(D[id][0]+' joins your deck.')}
- if(S.k=='aw'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}const r=p.recs[i],id=evThree(nd)[S.i];if(!b.startsWith('evc')||!r||!isC(mk(r.id))||armOf(r).includes(id))return;r.arm=armOf(r).concat(id).join();nd.used.got=id;return evEnd(D[r.id][0]+' will always enter play wearing '+D[id][0]+'.')}}}
+ if(S.k=='aw'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}const r=p.recs[i],id=evThree(nd)[S.i];if(!b.startsWith('evc')||!r||!isC(mk(r.id))||evOnly(r)||armOf(r).includes(id))return;r.arm=armOf(r).concat(id).join();nd.used.got=id;return evEnd(D[r.id][0]+' will always enter play wearing '+D[id][0]+'.')}}}
 {const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t!='armory'&&nd.t!='godsend')return _r.apply(this,arguments);try{otgInit()}catch(e){}const I=evInfo(nd.t),L=u.t?[]:evThree(nd);
  document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(${nd.t=='armory'?'#4a2412,#120805':'#5a4a1e,#14100a'})"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${vicN()} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div><div class="evloot evthree">${u.t?(u.got?`<div class="evlc">${card(mk(u.got),'v:0')}</div>`:''):L.map((id,i)=>`<div class="evit"><div class="evc1">${card(mk(id),'v:'+i)}</div><button class="b" data-b="evst${i}">Choose</button></div>`).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(u.t?'You have already used this place.':nd.t=='armory'?'Choose one, then choose who wears it. It costs no mana.':'Choose one. It costs nothing to play, and it is gone once played.')}</div></div>`}}
 {const _r=renderEvt;renderEvt=function(){const nd=mkNode(),S=G.evs;if(S.k=='chest')return chRender();if(!FTEV.includes(nd.t))return _r.apply(this,arguments);let ttl,sub,h;
  if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time until this act ends.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
- else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
+ else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${evOnly(x.r)||armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub}</div></div></div>`}}
 /* ---- the small chest: a little stop of its own (t:'chest') halfway along a long road. It is extra: it takes no place's spot and is not counted. It opens when you arrive,
    costs nothing, and afterwards you just walk past it ---- */
@@ -12047,7 +12048,7 @@ window.PlaceView=function(root){
  // ---- your deck, laid out ----
  function grid(n){const W=V.W*.90,H=V.H*.70,g=1.09;let b={w:0};for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min(W/(c*g),H/(r*1.404*g),V.H*.30);if(w>b.w)b={w,c,r}}return i=>{const r=Math.floor(i/b.c),inr=r<b.r-1?b.c:n-b.c*(b.r-1);return {x:V.W/2+(i%b.c-(inr-1)/2)*b.w*g,y:V.H*.51+(r-(b.r-1)/2)*b.w*1.404*g,w:b.w}}}
  const WHAT={rem:['Burn a card','Choose a card to burn. It leaves your deck for good.'],dup:['Duplicate a card','Choose a card to duplicate'],upg:['Upgrade a card','Choose a card to upgrade']};
- const barred=r=>(G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse')||G.rmMode!='rem'&&RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2;
+ const barred=r=>(G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse')||G.rmMode!='rem'&&(RAR[r.id]=='L'||evOnly(r))||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2;
  function deck(){const md=G.rmMode,M=WHAT[md],back=[['Back',()=>{snd('click');act('hubback')}]];say(M[0],G.hubMsg||M[1]);cap.innerHTML='';btns(back);
   if(view=='deck'&&cards.some(k=>!k.gone))return;const from=view;mode('deck');V.set({...camRest(),dim:.52,b:2.2,s:1.04,ox:C.cam.ox+(md=='rem'?160:md=='dup'?120:0)});if(place=='craft')pit(.3);
   const L=G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)),at=grid(L.length),d=deckAt(),old=from=='one'?cards.filter(k=>!k.gone):[];let n=0;busy=1;const my=seq;
@@ -12140,7 +12141,7 @@ window.PlaceView=function(root){
    if(mkey=='show'){closeWare();mode('pick');say(d.rw=='shell'?'The cards are turned over':C.ttl,M.msg);btns([go]);return}
    return out_('show',M.show.map(id=>mk(id)),{shut:1,t:d.rw=='crate'?'The crate is open':d.rw=='transmute'?'Transmutation':d.rw=='trojan'?"The trader's gift":C.ttl,s:M.msg,b:[go]})}
   if(st=='clear'){if(mkey=='clear')return;mkey='clear';mode('pick');clear();say('Which guards do you bribe?','That fight counts as won, but gives no reward and no actions');cap.innerHTML='';V.set({...camRest(),dim:.55,b:2,s:1.04});btns([]);const b=document.createElement('div');b.className='wcl';mkClearable().forEach(x=>{const e=document.createElement('button');e.className='pbg';e.textContent=fo(x.o).n;e.onclick=v=>{v.stopPropagation();if(busy)return;snd('click');cap.innerHTML='';closeWare();act('mkx'+x.id)};b.appendChild(e)});cap.appendChild(b);return}
-  if(st=='dup')return rows('dup',{t:'Choose a card to copy',s:'Common and Uncommon cards only',b:[],no:once(r=>['C','U'].includes(RAR[r.id]),'Common and Uncommon cards only'),pick:run_(async k=>{sendOff(k);k.z=30;k.hot=0;await tw(k,{x:V.W/2,y:V.H*.47,w:V.H*.54/1.404,rz:0},.34,'out');const q=add(k.c,{x:k.x,y:k.y,w:k.w,z:29,gone:1,gl:.6});k.gone=1;cue('mirror.step','slide',{d:.46});await Promise.all([tw(q,{x:V.W*.635,gl:0},.46,'io'),tw(k,{x:V.W*.365},.46,'io')]);await wait(300);const e=deckAt();tw(k,{...e,o:.3},.34,'in');await tw(q,{...e,o:.3},.34,'in',.08);drop(k);drop(q);bump('n3');busy=0;act('mkx'+k.i)})});
+  if(st=='dup')return rows('dup',{t:'Choose a card to copy',s:'Common and Uncommon cards only',b:[],no:once(r=>['C','U'].includes(RAR[r.id])&&!evOnly(r),'Common and Uncommon cards only, and none from an event'),pick:run_(async k=>{sendOff(k);k.z=30;k.hot=0;await tw(k,{x:V.W/2,y:V.H*.47,w:V.H*.54/1.404,rz:0},.34,'out');const q=add(k.c,{x:k.x,y:k.y,w:k.w,z:29,gone:1,gl:.6});k.gone=1;cue('mirror.step','slide',{d:.46});await Promise.all([tw(q,{x:V.W*.635,gl:0},.46,'io'),tw(k,{x:V.W*.365},.46,'io')]);await wait(300);const e=deckAt();tw(k,{...e,o:.3},.34,'in');await tw(q,{...e,o:.3},.34,'in',.08);drop(k);drop(q);bump('n3');busy=0;act('mkx'+k.i)})});
   if(st=='upg'||st=='mast'){const ms=st=='mast',ids=ms?mkMastIds():0,one1={};
    if(M.rm<0)return rows(st+M.left,{t:ms?'Choose a card to master':(d.diff&&M.done.length?'Upgrade a different card':'Upgrade one card')+(d.n>1?` (${d.n-M.left+1} of ${d.n})`:''),s:ms?'Every copy of it gets the same upgrade':'',b:[],f:ms?x=>one1[x.r.id]?false:(one1[x.r.id]=1):0,no:once((r,i)=>ms?ids.includes(r.id):mkUpgable(r)&&!(d.diff&&M.done.includes(i)),ms?'You need two copies of it':'This card cannot be upgraded here'),pick:k=>{snd('click');act('mkr'+k.i)}});
    const id='u'+M.rm+M.uo+M.left;if(mkey==id)return;mkey=id;const r=G.p.recs[M.rm],src=cards.find(k=>k.i==M.rm&&!k.gone),f=src?{x:src.x,y:src.y,w:src.w}:{...deckAt()};sendOff(src);if(src)drop(src);mode('one');cap.innerHTML='';V.set({...camRest(),dim:.52,b:1.8,s:1.05});say((ms?'Master ':'Upgrade ')+D[r.id][0],ms?'All '+G.p.recs.filter(x=>x.id==r.id).length+' copies get what you choose':'');
@@ -12237,7 +12238,7 @@ window.PlaceView=function(root){
   async cut(k){desk(.06,.24,.8);gx('pile',pile('left:0;top:0;width:100%',9),{x:V.W/2,y:V.H*.90,w:V.H*.33,ar:1});const n=gx('kn',I_('knife','left:0;top:0;width:100%'),{x:V.W*.70,y:V.H*.44,w:V.H*.50,ar:.25,cy:.5,r:24,o:0},1);await tw(k,{x:V.W/2,y:V.H*.46,w:V.H*.27,rx:40,rz:-6,ry:0},.34,'io');cue('den.cut.in','slide',{d:.3});await tw(k,{y:V.H*.70,rx:62,w:V.H*.24,o:0},.30,'in');tw(n,{o:1},.16,'io');await tw(n,{y:V.H*.36,r:36},.24,'out')},
   async cups(k){desk(.06,.20,.6);cups();const a=dn.at=Math.random()<.5?0:1,c=g_('cup'+a),y=c.y;tw(c,{y:y-V.H*.25,r:a?14:-14},.26,'out');await tw(k,{x:c.x,y:y-V.H*.035,w:V.H*.10,rx:60,ry:0,rz:0},.44,'io');cue('den.cups.down','thud');await tw(c,{y,r:0},.18,'in');k.o=0}};
  const cups=()=>{for(const j of[0,1])if(!g_('cup'+j)){const c=gx('cup'+j,I_('cup','left:0;top:0;width:100%'),{x:V.W/2+(j?1:-1)*V.H*.27,y:V.H*.80,w:V.H*.29*(ar_('cup')<1?1.2:1),ar:ar_('cup'),o:0,up:0},1);tw(c,{o:1},.2,'io')}};
- const pickRow=S=>{const g=S.g;strike();rows('dc'+g,{t:g=='cut'?'Which card do you want gone?':g=='anvil'?'Which card goes on the anvil?':'Which card goes under the cups?',s:DEN[g][2]+'.',b:[['Back',()=>{snd('click');act('evb')}]],no:r=>denOk(g,r)?0:g=='anvil'?'This card cannot be upgraded':'They do not play for Legendary cards',
+ const pickRow=S=>{const g=S.g;strike();rows('dc'+g,{t:g=='cut'?'Which card do you want gone?':g=='anvil'?'Which card goes on the anvil?':'Which card goes under the cups?',s:DEN[g][2]+'.',b:[['Back',()=>{snd('click');act('evb')}]],no:r=>denOk(g,r)?0:g=='anvil'?'This card cannot be upgraded':evOnly(r)?EVONO:'They do not play for Legendary cards',
    pick:run_(async k=>{const i=k.i;dn={card:k};snd('click');sendOff(k);k.gone=1;k.hot=0;k.z=30;mkey='';mode('play');say(DEN[g][0],'');tw(k,{x:V.W/2,y:V.H*.47,w:CW_()*.8,rz:0},.34,'out');await coin_();await PRE[g](k);busy=0;act('evc'+i)})})};
  // ---- what the game asks, or has decided ----
  const HL=()=>[[UI_('life'),'Heal 3 life'],[UI_('action'),'2 actions'],[UI_('gift'),'A random Rare']],hl=i=>{const w=Math.min(V.H*.40/1.404,V.W*.17),g=w*1.16;return {x:V.W/2+(i-1.5)*g,y:V.H*.575,w}};
@@ -12495,7 +12496,7 @@ window.PlaceView=function(root){
   const price=S.paid?'The price is paid':`You pay ${ritPrice(g)}`+(innerHeight<=520?'. '+X.t:'');
   if(S.k=='od'){demons(price);return}if(S.k=='ou'){inkTwo(S,price);return}
   const v=g=='soul'&&S.sel.length?G.p.recs[S.sel[0]]:null;
-  rows('oc'+g,{t:v?'Who takes in the power and health of '+D[v.id][0]+'?':X.q,s:price,sel:S.sel,no:r=>X.ok(r)?0:NOPE[g],
+  rows('oc'+g,{t:v?'Who takes in the power and health of '+D[v.id][0]+'?':X.q,s:price,sel:S.sel,no:r=>v&&r!==v&&evOnly(r)||['twin','pact'].includes(g)&&evOnly(r)?EVONO:X.ok(r)?0:NOPE[g],
    pick:k=>{if(g=='ink'||g=='unb'||g=='soul'&&(!S.sel.length||S.sel[0]==k.i)){snd('click');act('evc'+k.i);return}RITE[g](k,S).catch(fail)},
    b:[...(g=='unb'&&S.sel.length?[['Be rid of '+(S.sel.length>1?'them':'it'),()=>RITE.unb(null,S).catch(fail),1]]:[]),occBack]})}
  const begin=()=>{btns([]);cap.innerHTML='';say(RIT[G.evs.g].n,'');cards.forEach(k=>{k.hot=0;k.up=0});return [busy={},seq,obj['w'+rIt]]},stage=s=>V.set({...camRest(),z:.10,oy:C.cam.oy+20,s:1.08,dim:.12,b:.4,...s});
@@ -12798,7 +12799,7 @@ window.PlaceView=function(root){
 
  // ================= the Armory =================
  function armWho(i){const id=evThree(nd())[i];eI=i;for(let j=0;j<3;j++){const o=obj['w'+j];if(o&&!o.P)tw(o,{o:0},.25,'in')}
-  rows('aw'+i,{t:'Who wears it?',s:fx2(id),b:[['Back',()=>{snd('click');mkey='';act('evb')}]],f:x=>isC(x.c),no:r=>armOf(r).includes(id)?'It already wears one':0,pick:k=>{if(busy)return;armFit(k,i,id).catch(fail)}})}
+  rows('aw'+i,{t:'Who wears it?',s:fx2(id),b:[['Back',()=>{snd('click');mkey='';act('evb')}]],f:x=>isC(x.c),no:r=>evOnly(r)?EVONO:armOf(r).includes(id)?'It already wears one':0,pick:k=>{if(busy)return;armFit(k,i,id).catch(fail)}})}
  // it is hammered onto the card, and stays there
  async function armFit(k,i,id){const me=busy={},my=seq,ok=()=>my==seq&&busy===me;btns([]);say(C.ttl,'');cards.forEach(c=>{c.hot=0;c.on=0});cue('forge.take','click');const d0=deckAt();cards.filter(c=>c!=k&&!c.gone).forEach((c,n)=>{c.gone=1;tw(c,{...d0,o:.2,rz:0},.30,'in',n*.006).then(()=>drop(c))});
   k.z=30;k.gone=1;const o=obj['w'+i],h=obj.ham,kk=()=>V.proj(V.world(...C.anv)),w=()=>470*kk()[2];V.set({...camRest(),z:.08,oy:240,s:1.10});
@@ -14221,4 +14222,12 @@ ${DFGRP.map(g=>`<h3>${hsH(g.t)}</h3><div class="dfg">${g.k.map(k=>{const C=CHARS
 /* looks: an opponent has no hero theme of its own, so it borrows its home realm's */
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const C=typeof CH!='undefined'&&dfC(CH);if(C&&document.documentElement.dataset)document.documentElement.dataset.hero=C.home}catch(e){}return r}}
 try{const st=document.createElement('style');st.id='pdf';st.textContent=DFCSS;document.body.appendChild(st)}catch(e){}
+
+/* ===== patch_eventonly: event cards can't be upgraded or copied; their army members still earn prestige ===== */
+var EVONO="Event cards can't be upgraded or copied";
+const EVO=new Set([...EVX,...EVG,...EVL,...EVD,...EVSOFT,...EVHARD,...ARMO,...GODS,...Object.values(MONR).map(x=>x.id)]);
+function evOnly(r){return !!r&&EVO.has(typeof r=='object'?r.id:r)}
+{const _u=upgOpts;upgOpts=function(r){return evOnly(r)?[]:_u.apply(this,arguments)}}
+{const _t=thFxp;thFxp=function(c,L){if(c&&evOnly(c)&&LORE[c.id]!='Curse')L.push("<b>Event card</b>: can't be copied"+(isC(c)?', and is upgraded only by prestige.':' or upgraded.'));return _t.apply(this,arguments)}}
+
 </script>
