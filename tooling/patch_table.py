@@ -12,7 +12,7 @@ assert _SB.count('#tt .fr .cd.af-')>=30 and '.fld' not in _SB
 # the hover scroll asks the table where to lie while the table is up (the old screen's cards are still there, hidden, and must not push it about)
 out=rep(out,"const place=()=>{if(!cur||!document.body.contains(cur)){hide();return}","const place=()=>{if(!cur||!document.body.contains(cur)){hide();return}if(typeof TFT!='undefined'&&TFT.on&&cur.closest('#tt')&&TFT.dock(cur,dk))return;")
 out=rep(out,"window.fitCards=()=>run(document.body);","window.fitCards=()=>run(document.body);window.fitCard1=fitCard;")
-_TJS="\n/* ===== patch_table: the Polyphemus fight on a table ===== */\n"+_tr('dice.js')+_tr('table.js')+"\ntry{const st=document.createElement('style');st.id='ptab';st.textContent="+_tj.dumps(_SB+'\n'+_tr('table.css'))+";document.head.appendChild(st)}catch(e){}\n"
+_TJS="\n/* ===== patch_table: the Polyphemus fight on a table ===== */\n"+_tr('dice.js')+_tr('table.js').replace('/*SPOILS*/',_tr('spoils.js'))+"\ntry{const st=document.createElement('style');st.id='ptab';st.textContent="+_tj.dumps(_SB+'\n'+_tr('table.css'))+";document.head.appendChild(st)}catch(e){}\n"
 assert '</script' not in _TJS
 _i=out.rfind('</script>')
 assert _i>0

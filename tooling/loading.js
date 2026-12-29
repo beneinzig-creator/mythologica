@@ -81,7 +81,7 @@ const AL=(()=>{
  return {check,list,later,has,held,get on(){return on},get ready(){return ready},get man(){return man}}})();
 /* A fight is never covered (Ben, 28 Dec 2026: the screen flashed up on every card played). Whatever can appear in it is
    fetched before it starts, also the cards that only other cards bring in; a straggler simply fades in on its card. */
-function ldLive(){try{return !!(G&&G.p&&G.e&&['main','enemy','blockP','dmgP'].includes(G.phase)&&!document.getElementById('fxin')&&!(AL&&AL.on)&&(G.turn>0||typeof TFT!='undefined'&&TFT.on))}catch(e){return false}}
+function ldLive(){try{return !!(G&&G.p&&G.e&&(['main','enemy','blockP','dmgP'].includes(G.phase)||G.phase=='kleos'&&typeof TFT!='undefined'&&TFT.on)&&!document.getElementById('fxin')&&!(AL&&AL.on)&&(G.turn>0||typeof TFT!='undefined'&&TFT.on))}catch(e){return false}}
 // the cards a card can call up, read from its own rules
 const ldKin=(()=>{const M=new Map(),src=o=>!o?'':typeof o=='function'?String(o):Array.isArray(o)?o.map(src).join():typeof o=='object'?Object.values(o).map(src).join():typeof o=='string'?"'"+o+"'":'';
  const one=id=>{if(!M.has(id)){let t='';try{t+=src(FOE[id])}catch(e){}try{t+=src(FX[id])}catch(e){}M.set(id,[...new Set([...t.matchAll(/['"`](\w+)['"`]/g)].map(m=>m[1]))].filter(k=>k!=id&&D[k]&&ARTF[k]))}return M.get(id)};
