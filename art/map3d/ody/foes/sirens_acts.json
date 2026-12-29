@@ -1,0 +1,13 @@
+{
+ "id": "a_sirens",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A hand-animated SPRITE SHEET made from the attached painting: exactly 16 frames in a strict grid of 4 columns and 4 rows, all cells the same size, read left to right, top row first. The frames are 16 consecutive moments of ONE slow, continuous movement, each only a SMALL step on from the one before, like drawings of a flip book; frame 16 leads smoothly back into frame 1. Frame 1 is exactly the pose of the attached painting. The movement: the big siren sings and lures. Frames 1 to 4: her stretched arm draws slowly back to her breast while both wings lift. Frames 5 to 8: the wings spread to their widest and highest, she throws her head back, mouth wide open in song, both arms opening. Frames 9 to 12: the wings sweep down and fold, robe blown forward, she bends towards us and her hand curls, beckoning. Frames 13 to 16: she straightens and the arm stretches out again to where it was in frame 1, wings half open. The small siren behind strums her glowing lyre, her hand going to and fro over the strings, her head swaying. In every frame it is exactly the same group as in the attached painting: same faces, clothes, colours, things, proportions, same size, same camera looking STEEPLY DOWN from high above, same light, the same broad rough bristle strokes, big planes and matte crusted oil paint, and whatever glows in the painting keeps glowing in every frame. Bodies really change pose: joints bend, weight shifts, limbs travel along clear arcs, cloth, hair and feathers follow a moment later. Everything that does not move stays at exactly the same place in its cell, so the frames can be laid over each other. No frame is repeated. No ground, no earth, no shadows. Every figure lies completely inside its own cell with a clear empty margin on all sides, also with arms, wings and weapons stretched out; nothing crosses into the next cell. Fully transparent background, clean edges, no motion blur, no grid lines, no numbers, no text.",
+ "size": "2048x2048",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "r_sirens.png"
+ ]
+}

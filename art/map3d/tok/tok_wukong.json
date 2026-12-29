@@ -1,14 +1,13 @@
 {
- "id": "tok_wukong",
- "model": "gpt-image-2.5-sunburst",
- "size": "1024x1536",
- "transparent": true,
- "references": [
-  "tok_odin.png (style)",
-  "tok_wukong.png (previous version)",
-  "art/hall/hero_wukong.png"
- ],
- "prompt": "One single object: a cast bronze statue of Sun Wukong the Monkey King, used as a heavy game piece, the same character and pose as the second attached picture but in dark old bronze: monkey face, fierce and amused, two long curling pheasant feathers on his crown, layered armour, a few big folds of robe, his long staff held across behind his shoulders, one knee raised with the foot on a rock. The feathers and staff are thick enough to be cast metal. He stands on a thick round bronze plinth of the same height and shape as Odin's, ringed with a single band of large carved Chinese cloud scrolls, with a little moss and a few fallen leaves caught on its rim. A thin warm amber rim of dusk light down his left side. Copy the metal, finish, level of carving and brushwork of the first attached picture, a bronze statue of Odin, so both look like one set by one master caster: strong clear anatomy, a stern readable face, crisp big planes, deep dark hollows, richly worked but with a bold simple silhouette that still reads when only a thumb tall. Old dark brown-black bronze from head to foot, dull green verdigris in the hollows, worn warm bronze only on the highest edges. Matte, aged, handmade, NOT gold, NOT shiny, NOT polished, no glow. Take only the style from Odin, none of his features, clothes, hat, raven or runes. Painted as a traditional oil painting with broad confident brush strokes that follow the forms, not dabbed or speckled. Seen from slightly above. Whole figure, weapon tip and plinth fully inside the picture with a small margin. Fully transparent background with clean edges, no halo, no cast shadow, no text.",
+ "id": "T_ow",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three bronze playing pieces of a game map side by side. The FIRST (left) is finished and shows the manner: seen from high above, bold rough brush strokes, a wide oval base. Paint the other two NEW in exactly that manner, side by side on one picture, each in the middle of its own half with wide empty space around it, both the same height. LEFT half: Odin, the second piece: broad pointed wide-brimmed hat, long beard, one eye, heavy cloak, tall spear, one raven on his shoulder, on a round stone-and-bronze base with a few large runes and a little dirty snow stuck to its lower edge. RIGHT half: Sun Wukong the Monkey King, the third piece: monkey face, circlet with two long curved plumes, scale armour, a short cloak, his thick staff across his shoulders, one foot on a rock, on a round stone-and-bronze base with a few large cloud scrolls and a little moss and grass stuck to its lower edge. VIEWPOINT, very important: seen from HIGH ABOVE, the eye looks steeply down at about 50 degrees: the round base shows its whole top as a WIDE OVAL almost as deep as it is broad, with only a narrow strip of its side below; we see the top of the hat and head, the tops of the shoulders, the body strongly foreshortened, head large and nearest to us, feet small and lower. They look up a little to the left, faces readable. Very old, heavy, roughly cast dark bronze: hammered, pitted, dull, blackened in the hollows, dirty green in places, worn bare to a dull brown shine only on the raised parts; big simple planes, few details, no fine pattern. Low sunlight falls from the LEFT and slightly from our side; the right side is in deep shadow. Painted boldly in rough rustic oils: broad, dry, visible bristle and palette-knife strokes, thick crusted paint, big simple planes of light and dark, very few small details, soft lost edges, matte, muddy umber, ochre, soot and olive like the land in the painting of the hillside, with only a few rich accents. It has to read at the size of a thumbnail: one strong silhouette, large head, large hands, large weapon. Not a digital painting, not glossy, no crisp outlines, no rim light, no tiny ornament. Cut-outs on a fully transparent background: no ground, no cast shadow, no halo, no text.",
+ "size": "2048x1536",
  "quality": "high",
- "v": 2
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ref_tok.png"
+ ]
 }

@@ -1,0 +1,13 @@
+{
+ "id": "g_poly",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A patch of ground for a painted map, seen from EXACTLY STRAIGHT ABOVE like a flat map or a carpet, no horizon, no perspective, nothing seen from the side. Match the paint of the attached hillside painting. The lair ground of a man-eating giant: churned dark mud and flattened yellow grass, three or four enormous bare footprints pressed deep, split boulders lying about, a few snapped tree trunks, gnawed sheep bones and skulls, tufts of dirty wool, and to one side a wide ash pit with coals still GLOWING deep orange. Everything lies flat. In the very middle, a clear trampled space the size of a third of the picture where someone will stand: leave it nearly empty. The patch is an irregular ragged blotch, not a circle and not a square; towards its rim it breaks up into separate brush strokes, streaks and specks and fades out completely to full transparency well before the edges of the picture. Even light from everywhere, no cast shadows, no people, no animals, no text. Painted boldly in rough rustic oils: broad dry bristle and palette-knife strokes, thick crusted paint, few large shapes, matte, dark, muddy colours. Fully transparent background around the patch.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "landref.png"
+ ]
+}
