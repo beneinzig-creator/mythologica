@@ -29,8 +29,9 @@ const AL=(()=>{
  const cards=ids=>{const L=[];for(const id of ids){if(!id||!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}return L};
  const dir=(d,re)=>man?Object.keys(man).filter(p=>p.startsWith(d)&&!p.slice(d.length).includes('/')&&(!re||re.test(p.slice(d.length)))):[];
  // who is fought across a table, and the folder of his paintings (tooling/table/)
- const TBO={"Fenrir's Brood":'fenrir',"The Jotnar":'jotnar',"The Dwarven Forge":'forge',"Muspelheim":'muspelheim',"Hel's Legion":'hel',"Loki's Court":'loki',"The Norns":'norns',"Fáfnir, the Hoard-Dragon":'fafnir',"Jörmungandr, the World Serpent":'jormungandr',"The Wild Hunt":'wildhunt',"Hrungnir, the Stone-Hearted":'hrungnir'},
-  TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis',...TBO},TBH=n=>TBO[n]?'odin':'ody'; // and on whose table
+ const TBW={"The Spider Cave":'spider',"The White Bone Spirit":'whitebone',"The Yellow Wind Ridge":'yellowwind'},
+  TBO={"Fenrir's Brood":'fenrir',"The Jotnar":'jotnar',"The Dwarven Forge":'forge',"Muspelheim":'muspelheim',"Hel's Legion":'hel',"Loki's Court":'loki',"The Norns":'norns',"Fáfnir, the Hoard-Dragon":'fafnir',"Jörmungandr, the World Serpent":'jormungandr',"The Wild Hunt":'wildhunt',"Hrungnir, the Stone-Hearted":'hrungnir'},
+  TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis',...TBO,...TBW},TBH=n=>TBO[n]?'odin':TBW[n]?'wukong':'ody'; // and on whose table
  function realmFoes(r,web){const S=r=='act3'?A3:CHARS[r],F=[];
   if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}else if(n.t=='sleep')F.push(ELITES[MONI])}
   else F.push(...S.en,...(S.el||[]).map(i=>ELITES[i]));

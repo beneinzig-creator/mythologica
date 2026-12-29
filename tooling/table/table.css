@@ -70,12 +70,18 @@ html.tfon #vico{visibility:hidden!important;pointer-events:none!important}
 #tt .cd.af.ldp{visibility:visible}
 /* Odin's own things: the rune stave (Rage) and the knife (Blood price) */
 #tt .stv,#tt .kni{position:absolute;left:0;top:0;width:0;height:0;display:none;pointer-events:none}
-#tt[data-h=odin] .stv,#tt[data-h=odin] .kni{display:block}#tt .own{display:none;pointer-events:none}#tt[data-h=odin] .own{display:block;pointer-events:auto}
+#tt[data-h=odin] .stv,#tt[data-h=odin] .kni{display:block}#tt .own{display:none;pointer-events:none}#tt[data-h=odin] .own:not(.wk),#tt[data-h=wukong] .own:not(.od){display:block;pointer-events:auto}#tt[data-h=wukong] .stv,#tt[data-h=wukong] .sea{display:block}
 #tt .stv>img,#tt .kni>img{position:absolute;height:600px;width:auto;max-width:none;top:-300px;left:0;translate:-50% 0;filter:drop-shadow(5px 9px 7px #000d) brightness(1.15)}
 #tt .stv>.lit{filter:brightness(1.15)}#tt .stv.w>.lit{filter:brightness(1.25) drop-shadow(0 0 9px #ff5a1e88)}#tt .stv.f>.lit{filter:brightness(1.4) drop-shadow(0 0 16px #ff6a22cc)}
 #tt .stv>b{position:absolute;left:-60px;width:120px;top:203px;text-align:center;font:700 62px/1 Palatino,"Times New Roman",serif;color:#e9c48b;text-shadow:0 -2px 1px #000,0 1px 0 #fff2}
 #tt .kni>img{filter:drop-shadow(5px 9px 7px #000d) brightness(.8)}#tt .kni.use>img{filter:drop-shadow(5px 9px 7px #000d) drop-shadow(0 0 5px #ffcf86) drop-shadow(0 0 26px #ff9a3caa) brightness(1.25)}#tt .kni.use.hov>img{filter:drop-shadow(5px 9px 7px #000d) drop-shadow(0 0 7px #ffe2ad) drop-shadow(0 0 36px #ffae50) brightness(1.45)}
 #tt[data-h=odin] .zn.own[data-b]{cursor:var(--cup,pointer)}
+/* Wukong's own: the staff (Momentum) and the three seals (the type he played last) */
+#tt .sea{position:absolute;left:0;top:0;width:0;height:0;display:none;pointer-events:none}
+#tt .sea>img{position:absolute;width:200px;height:auto;max-width:none;left:-100px;top:-100px;filter:drop-shadow(5px 9px 7px #000d) brightness(.95) saturate(.9)}
+#tt .sea.on>img{filter:drop-shadow(5px 9px 7px #000d) drop-shadow(0 0 6px #ffcf86) drop-shadow(0 0 26px #ff9a3caa) brightness(1.35)}
+#tt[data-h=wukong] .stv>b{top:243px;font-size:52px}
+#tt[data-h=wukong] .stv.w>.lit{filter:brightness(1.15) drop-shadow(0 0 9px #ffb43c77)}#tt[data-h=wukong] .stv.f>.lit{filter:brightness(1.25) drop-shadow(0 0 16px #ffc04acc)}
 /* after the win: the survivors, and their upgrades on strips of papyrus (spoils.js) */
 #tt .slps{position:absolute;left:0;top:0;display:block;transform-style:preserve-3d}
 #tt .slp{position:absolute;left:-180px;top:-46px;width:360px;height:92px;padding:0;margin:0;border:0;background:none;appearance:none;pointer-events:auto;cursor:var(--cup,pointer);color:#1d0f05;filter:drop-shadow(5px 9px 6px #000c) brightness(.98);transition:filter .15s}
