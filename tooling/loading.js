@@ -29,7 +29,8 @@ const AL=(()=>{
  const cards=ids=>{const L=[];for(const id of ids){if(!id||!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}return L};
  const dir=(d,re)=>man?Object.keys(man).filter(p=>p.startsWith(d)&&!p.slice(d.length).includes('/')&&(!re||re.test(p.slice(d.length)))):[];
  // who is fought across a table, and the folder of his paintings (tooling/table/)
- const TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis'};
+ const TBO={"Fenrir's Brood":'fenrir',"The Jotnar":'jotnar',"The Dwarven Forge":'forge',"Muspelheim":'muspelheim',"Hel's Legion":'hel',"Loki's Court":'loki',"The Norns":'norns',"Fáfnir, the Hoard-Dragon":'fafnir',"Jörmungandr, the World Serpent":'jormungandr',"The Wild Hunt":'wildhunt',"Hrungnir, the Stone-Hearted":'hrungnir'},
+  TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis',...TBO},TBH=n=>TBO[n]?'odin':'ody'; // and on whose table
  function realmFoes(r,web){const S=r=='act3'?A3:CHARS[r],F=[];
   if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}else if(n.t=='sleep')F.push(ELITES[MONI])}
   else F.push(...S.en,...(S.el||[]).map(i=>ELITES[i]));
@@ -47,12 +48,12 @@ const AL=(()=>{
   if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
-  if(h=='ody'){const Q=F.filter(o=>TB[o.n]);if(Q.length)L.push(...dir('art/game/roulette/',/^ody_/),...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
+  {const Q=F.filter(o=>TB[o.n]&&TBH(o.n)==h);if(Q.length)L.push(...dir('art/game/roulette/',new RegExp('^(ody|'+h+')_')),...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)
   for(const n of snd){const p=n.split('/');if(p[0]=='sfx'||p[0]=='hero'&&p[1]==h||p[0]=='foe'&&fg.has(p[1])||p[0]=='music'&&(p[1].startsWith(MUS[r]+'-')||[...fg].some(f=>p[1].startsWith('foe-'+f+'-'))))L.push('audio/'+n+'.mp3')}
   return[...new Set(L)].filter(u=>!man||man[u])}
  // not needed until well into the act: the fight music, and everything only a guardian uses
  function later(r,h,web,recs,L){const S=r=='act3'?A3:CHARS[r],b=new Set([...(S.bo||[]),...(r=='act3'?[S.fin]:[])].map(i=>BOSS[i]).filter(Boolean)),F=realmFoes(r,web),need=new Set([...cards([...CHARS[h].staples,...CHARS[h].pool]),...F.filter(o=>!b.has(o)).flatMap(ldFoeUrls)]),only=new Set([...b].flatMap(ldFoeUrls).filter(u=>!need.has(u)));
-  const bt=h=='ody'?[...b].map(o=>TB[o.n]).filter(Boolean).map(f=>'art/game/table/'+f+'/'):[];
+  const bt=[...b].some(o=>TB[o.n]&&TBH(o.n)==h)?[...b].map(o=>TB[o.n]).filter(Boolean).map(f=>'art/game/table/'+f+'/'):[];
   return new Set(L.filter(u=>only.has(u)||bt.some(t=>u.startsWith(t))||/^audio\/music\/foe-/.test(u)))}
  const size=u=>man&&man[u]?man[u][1]:60000;
  /* ---------- the loading screen ---------- */
