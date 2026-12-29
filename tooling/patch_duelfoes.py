@@ -33,7 +33,7 @@ _df("if(foH(a)&&foH(a).atk&&s.bf.includes(a))foH(a).atk(s,o,a);for(const x of fO
 _df("if(n>0)foH(a).hit(A,o,a,n)}else if(A.bf.includes(a))foH(a).blk(A,o,a)","if(n>0)dfAs(A,()=>foH(a).hit(A,o,a,n))}else if(A.bf.includes(a))dfAs(A,()=>foH(a).blk(A,o,a))")
 
 # ---- the turn: what the AI's turn did for its own cards ----
-_df("p.mana=2+(p.bf.some(x=>isId(x,'karma'))?p.mana:0)","p.mana=(dfMp(p)||2)+(p.bf.some(x=>isId(x,'karma'))?p.mana:0)")
+_df("p.mana=2+(p.bf.some(x=>isId(x,'karma'))?p.mana:0)","p.mana=(dfMp(p)||2)+ftMana()+(p.bf.some(x=>isId(x,'karma'))?p.mana:0)")
 _df("upkeep(p,G.e);draw(p,1+wkDraw());","dfUpk(p);draw(p,1+wkDraw());dfIn(p);")
 _df("thEnd(G.p);sphCheck();clean();","thEnd(G.p);sphCheck();dfEnd();clean();")
 _df("log('You cast '+d[0]+'.');wkPlay(p,c);","log('You cast '+d[0]+'.');if(dfFoe(p))p.cpt=(p.cpt||0)+1;wkPlay(p,c);")

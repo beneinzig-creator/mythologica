@@ -15,11 +15,27 @@ const go=()=>R(`G.elt=0;G.boss=0;G.phase='map';G.evs=0;G.rt[G.fi]=0;fight()`);
 // words
 ok('the words "action point" are gone',!/action point/i.test(src));
 // the Fates
-at('fates');ok('fates: starts at 70%',R('ftOdds()')==70);R(`bt('evstight')`);ok('fates, tight: certain, and used up',R('ftOdds()')==100&&R('ND.used.t')==1);
+const fa=(k,l)=>{at('fates',l);R(`ND.fo=Object.keys(FTO).map(s=>s==ftSeat('${k}')?'${k}':FTO[s][0]);render()`)};
+fa('tight');ok('fates: starts at 70%',R('ftOdds()')==70);R(`bt('evstight')`);ok('fates, tight: certain, and used up',R('ftOdds()')==100&&R('ND.used.t')==1);
 R('FTF=null');go();const a1=R('G.fst'),b1=R('ftOdds()');go();const a2=R('G.fst'),b2=R('ftOdds()');go();const a3=R('G.fst'),b3=R('ftOdds()');ok('fates, tight: first in exactly 3 fights, then 70% again',a1=='p'&&b1==100&&a2=='p'&&b2==100&&a3=='p'&&b3==70);R("FTF='p'");
-at('fates');R(`bt('evsweave')`);ok('fates, weave: 80%, and it stays in the next act',R('ftOdds()')==80&&R(`(G.a2='odin',ftOdds())`)==80);
-at('fates');R(`bt('evssell')`);ok('fates, sell: 50% and 3 Rares to choose from',R('ftOdds()')==50&&R('G.phase')=='evt'&&R(`evThree(ND).length==3&&evThree(ND).every(x=>RAR[x]=='R')`));
+fa('weave');R(`bt('evsweave')`);ok('fates, weave: 80%, and it stays in the next act',R('ftOdds()')==80&&R(`(G.a2='odin',ftOdds())`)==80);
+fa('sell');R(`bt('evssell')`);ok('fates, sell: 50% and 3 Rares to choose from',R('ftOdds()')==50&&R('G.phase')=='evt'&&R(`evThree(ND).length==3&&evThree(ND).every(x=>RAR[x]=='R')`));
 R(`var W=evThree(ND)[1];bt('evb')`);ok('fates, sell: no taking it back',R('G.phase')=='evt');R(`bt('evp1')`);ok('fates, sell: the Rare joins',R('G.p.recs.length')==R('L0')+1&&R('G.p.recs[L0].id==W')&&R('ND.used.t')==1);R(`bt('evssell')`);ok('fates: once only',R('ftOdds()')==50);ok('fates, sell: it follows you into the next act',R(`(G.a2='odin',ftOdds())`)==50);{R('G.a2=0');const o=[];for(let i=0;i<4;i++){go();o.push(R('ftOdds()'))}ok('fates, sell: over after exactly 4 fights',o.join()=='50,50,50,70')}
+{at('fates');const seen=new Set();let good=1;for(let i=0;i<200;i++){const L=J(`(delete ND.fo,evOpts(ND).map(o=>o[0]))`);good&=L.length==3&&R(`${JSON.stringify(L)}.map(ftSeat).join()`)=='tight,weave,sell';L.forEach(x=>seen.add(x))}ok('fates: one option of each seat, and all 8 turn up',good&&seen.size==8);
+ R('delete ND.fo');const q=R('evOpts(ND).join()');ok('fates: looking again shows the same three',q==R('evOpts(ND).join()'))}
+const f1=who=>{R(`FTF='${who}'`);go();return J(`[G.p.hand.length,G.e.hand.length]`)},base={p:(at('fates'),f1('p')),e:f1('e')};
+ok('first turn: an opponent who goes second has 1 more card',base.p[1]==base.e[1]+1);
+fa('hands');R(`bt('evshands')`);{const x=f1('p'),y=f1('e');ok('fates, hands: a second opponent gets no extra card, you still do',x[0]==base.p[0]&&x[1]==base.p[1]-1&&y.join()==base.e.join());R(`G.a2='odin'`);ok('fates, hands: for good, in the next act too',f1('p')[1]==base.p[1]-1);R('G.a2=0;delete ND.fo');let h=0;for(let i=0;i<60;i++)h+=R(`(delete ND.fo,evOpts(ND).some(o=>o[0]=='hands'))`)?1:0;ok('fates, hands: never offered twice',h==0)}
+fa('spin');R(`bt('evsspin')`);ok('fates, spin: 2 extra cards when second, none when first',f1('e')[0]==base.e[0]+1&&f1('p').join()==base.p.join());ok('fates, spin: the words follow',R(`ftXt('e')`)=='with 2 extra cards'&&R(`ftXt('p')`)=='with an extra card');
+fa('mana');R(`bt('evsmana')`);{R(`FTF='e'`);go();R('G.turn=0;G.phase="main";startP()');const m1=R('G.p.mana');R('startP()');const m2=R('G.p.mana');R(`FTF='p'`);go();R('G.turn=0;startP()');const m3=R('G.p.mana');ok('fates, mana: 1 extra on your first turn when second, and only then',m1==3&&m2==2&&m3==2);ok('fates, mana: the words follow',R(`ftXt('e')`)=='with an extra card and 1 extra mana')}
+fa('slip');R(`bt('evsslip')`);ok('fates, slip: 3 Rares, all upgraded',R('ftOdds()')==0&&R(`G.evs.k=='fp'&&ND.ofr.length==3&&ND.ofr.every(r=>RAR[r.id]=='R'&&r.k==1)`));R(`render();bt('evp2')`);ok('fates, slip: it joins upgraded',R('G.p.recs.length')==R('L0')+1&&R('G.p.recs[L0].k')==1);
+{R('FTF=null');const o=[];for(let i=0;i<4;i++){o.push(R('ftOdds()'));go();if(i<3)o.push(R('G.fst'))}ok('fates, slip: second in exactly 3 fights',o.join()=='0,e,0,e,0,e,70')}
+fa('tight');R(`bt('evstight')`);R(`ND.used={};ND.fo=['tight','weave','slip'];bt('evsslip')`);ok('fates, slip after tight: the last certainty counts',R('ftOdds()')==0);
+fa('snip');R(`bt('evssnip')`);ok('fates, snip: 50%, then choose cards',R('ftOdds()')==50&&R('G.evs.k')=='fs');R(`bt('evk')`);ok('fates, snip: not without a card',R('G.phase')=='evt');
+R(`var K0=G.p.recs.slice();bt('evc0');bt('evc1');bt('evc1');bt('evc3')`);ok('fates, snip: a choice can be taken back',J('G.evs.sel').join()=='0,3');R(`render();bt('evk')`);ok('fates, snip: those 2 cards leave',R('G.p.recs.length')==R('L0')-2&&R('!G.p.recs.includes(K0[0])&&!G.p.recs.includes(K0[3])&&G.p.recs.includes(K0[1])')&&R('ND.used.t')==1);
+{R('FTF=null');const o=[];for(let i=0;i<3;i++){o.push(R('ftOdds()'));go()}ok('fates, snip: 50% for exactly 2 fights',o.join()=='50,50,70');R(`FTF='p'`)}
+fa('snip');R(`G.p.recs=G.p.recs.slice(0,7)`);ok('fates, snip: not with a tiny deck',R(`!!evOpts(ND)[2][4]`));
+R(`G.ftk={spin:1,mana:1,hands:1};G.hs={}`);ok('duels know nothing of it',R(`ftCards('p')==1&&ftCards('e')==1&&ftPk('mana')==0`));R('G.hs=0;G.ftk=0');
 // the Armory
 at('armory');ok('armory: 3 different items',R('new Set(evThree(ND)).size')==3);R(`bt('evst0')`);ok('armory: then choose who wears it',R('G.evs.k')=='aw');R(`bt('evb')`);ok('armory: stepping back is free',R('G.phase')=='loc'&&!R('ND.used.t'));
 R(`ND.off=['arsand','arplat','arshld'];bt('evst0');var AI=evArmy()[0].i;bt('evc'+AI)`);ok('armory: bound to that card, deck size unchanged',R(`G.p.recs[AI].arm=='arsand'&&G.p.recs.length==L0&&ND.used.t==1`));
@@ -56,7 +72,7 @@ chest('up');ok('chest: one card upgraded',R('G.p.recs.reduce((n,r)=>n+r.k,0)')==
 // Odin's and Wukong's own: other names and pictures, the same rules
 for(const [h,q] of [['odin','n'],['wukong','w']]){ok(h+': six items and six gifts of his own, no name used twice',R(`Object.keys(EVOWN.${h}).length==12&&Object.keys(EVOWN.${h}).every(b=>{const i='${q}'+b;return D[i]&&D[i][0]!=D[b][0]&&D[i].slice(1,7).join()==D[b].slice(1,7).join()&&AMU[i]===AMU[b]&&FX[i]===FX[b]&&TS[i]===TS[b]&&RAR[i]==RAR[b]&&Object.keys(D).filter(k=>D[k][0]==D[i][0]).length==1})`));
  R(`setChar('${h}');G=null;newRun()`);for(const [t,L] of [['armory','ARM0'],['godsend','GOD0']])ok(h+': '+t+' offers three of them',R(`(()=>{for(let i=0;i<40;i++){const o=evThree({t:'${t}'});if(o.length!=3||new Set(o).size!=3||o.some(x=>x[0]!='${q}'||!${L}.includes(evBase(x))))return false}return true})()`));
- ok(h+': his own words at the Fates',R(`evOpts({t:'fates'}).every(o=>o[1]!=FTW.ody[o[0]][0])&&evOpts({t:'fates'}).map(o=>o[0]).join()=='tight,weave,sell'`))}
+ ok(h+': his own words at the Fates',R(`(G.p.recs=G.p.recs||[],1)&&evOpts({t:'fates'}).every(o=>o[1]!=FTW.ody[o[0]][0])&&evOpts({t:'fates',fo:['tight','weave','sell']}).map(o=>o[0]).join()=='tight,weave,sell'&&Object.values(FTO).flat().every(k=>FTW[mkRlm()][k][0]!=FTW.ody[k][0])`))}
 gs('ndvfury',`var h=mk('hopl');G.p.bf=[h];var P0=pwr(h)`);R('pl(c)');ok('Bear Shirt: works like Divine Fury',R('pwr(h)==P0+3'));R('godBurn()');ok('Bear Shirt: gone for good',R(`G.p.recs.filter(r=>r.id=='ndvfury').length==1`));
 gs('wdvbolt',`G.e.bf=[mk('gshade'),mk('spear')];var TT0=G.e.bf[0].u`);R(`pl(c);hd('e:'+TT0)`);ok('Thunder Wedge: destroys its target',R('G.e.bf.length==1&&G.e.bf[0].id=="spear"'));
 // save and load
