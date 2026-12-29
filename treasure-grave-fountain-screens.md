@@ -57,8 +57,8 @@ Keep the Norse one clearly apart from the Seeress's Mound (Oracle): warm torchli
 
 **What it does**
 - Choose ONE of two, for free:
-  1. **Drink:** +4 max life (your life goes up by 4 as well).
-  2. **Bathe:** heal 10 life, never above your maximum. Not offered at full life.
+  1. **Drink:** +6 life and +6 max life.
+  2. **Bathe:** heal to full. Not offered at full life.
 
 **Moments to stage**
 1. **Arrival.** The brightest, calmest place in the game: a relief after the grave. A cup at the edge, and steps down into the water.

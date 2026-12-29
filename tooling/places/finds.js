@@ -43,7 +43,7 @@
    C.spots=[s('drink','Drink',c[0]+C.dx,c[1]+18,[[c[0],c[1]-110,300,210]],[c[0],c[1]-120,.5]),s('bathe','Bathe',C.st[0],C.st[1],[[C.st[0],C.st[1]-120,430,220]],[C.st[0],C.st[1]-120,.6])]}
   else{const b=C.op;C.spots=[s('open',OPN[place][realm()],b[0],b[1],[[b[2],b[3],b[4],b[5]]],[b[2],b[3],.6])]}}
  // the reason a thing cannot be done comes from the rules
- const finState=s=>{if(s.id=='open')return {off:!!used().t,sub:''};const o=evOpts(nd()).find(x=>x[0]==s.id);return {off:!!(used().t||!o||o[4]),sub:o?o[4]||(s.id=='drink'?'+4 max life':'Heal 10 life'):''}};
+ const finState=s=>{if(s.id=='open')return {off:!!used().t,sub:''};const o=evOpts(nd()).find(x=>x[0]==s.id);return {off:!!(used().t||!o||o[4]),sub:o?o[4]||(s.id=='drink'?'+6 life and +6 max life':'Heal to full'):''}};
  const finStat=()=>{const p=G.p,h=`<i class="n2"><em>${p.life}</em>/<em class="mx">${p.max}</em> life</i>`;return place=='fount'?h+'<i class="n3" style="position:absolute;left:50%;top:100vh"></i>':h+` · <i class="n3"><em>${p.recs.length}</em> cards</i>`};
  const back_=sub=>['Back to the road',()=>{snd('click');act('hdone')},0,sub],finUse=id=>{(id=='open'?opening():id=='drink'?drink():bathe()).catch(fail)};
  const DUST={ody_cache:.85,odin_cache:.35,wukong_cache:.55,ody_grave:1,odin_grave:.9,wukong_grave:.40};
@@ -98,9 +98,9 @@
   // down into it, and up again full
   cue('fount.dip','swing',{d:.5});V.ripple(C.dip[0],C.dip[1],1.4);tw(V.om,{face:1},1.1,'io');const clip=()=>{const h=c.w*c.q*c.k*c.ar,b=Math.max(0,c.y-W_()[1]-h*.02);for(const o of[c,f])o.e.style.clipPath=`inset(-20% -20% ${b.toFixed(1)}px -20%)`};
   await tw(c,{y:w[1]+V.H*.085,r:-26},.24,'io',0,clip);Object.assign(f,{x:c.x,y:c.y,r:c.r,q:c.q,o:1});c.o=0;const g={...f};await tw(f,{x:V.W/2,y:V.H*.70,r:0,q:V.H*.62/(f.w*f.k)},.62,'out',0,k=>{Object.assign(c,{x:f.x,y:f.y,q:f.q});clip()});for(const o of[c,f])o.e.style.clipPath='';if(my!=seq)return;
-  cue('fount.drink','chime',{d:.8});$('.st').classList.add('bigl');const y1=f.y;tw(f,{r:-7},.6,'io');V.fd.X[0]=.5;V.fd.X[1]=.5;count('.mx',p.max,p.max+4,.75,.1);count('.n2 em',p.life,p.life+4,.75,.1);wait(120).then(()=>bump('n2'));await tw(f,{y:V.H*.90,q:f.q*1.25},.78,'io');
+  cue('fount.drink','chime',{d:.8});$('.st').classList.add('bigl');const y1=f.y;tw(f,{r:-7},.6,'io');V.fd.X[0]=.5;V.fd.X[1]=.5;count('.mx',p.max,p.max+6,.75,.1);count('.n2 em',p.life,p.life+6,.75,.1);wait(120).then(()=>bump('n2'));await tw(f,{y:V.H*.90,q:f.q*1.25},.78,'io');
   await tw(f,{y:V.H*1.75},.30,'in');f.o=0;await wait(160);if(my!=seq)return;tw(V.om,{face:0},1.0,'io');V.set(camRest());for(const n of['cup','cupf']){obj[n].e.remove();delete obj[n]}cupBack();spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsdrink')}
  // the empty cup stands on the rim again
  const cupBack=()=>{const c=C.cup;obj.cup=img('fcup',{P:V.world(c[0],c[1]),w:c[2],cx:.5,cy:.97,ar:C.car,r:0,o:0});tw(obj.cup,{o:1},.5,'io')};
- async function bathe(){const me=busy={},my=seq,p=G.p,to=p.life+Math.min(10,p.max-p.life);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
+ async function bathe(){const me=busy={},my=seq,p=G.p,to=Math.max(p.life,p.max);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
   cue('fount.rise','smoke',{d:.9});await tw(V.fd.X,{3:1},.80,'io');cue('fount.heal','chime',{d:.8});$('.st').classList.add('bigl');count('.n2 em',p.life,to,.80);wait(100).then(()=>bump('n2'));await wait(920);if(my!=seq)return;V.set(camRest());tw(V.om,{face:0},1.2,'io');tw(obj.cup,{o:1},.6,'io',.5);await tw(V.fd.X,{3:0},.85,'io');V.ripple(C.dip[0],C.dip[1],1);if(my!=seq)return;spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsbathe')}
