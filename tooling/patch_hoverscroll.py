@@ -159,7 +159,7 @@ try{if(typeof Image!='undefined'){const im=new Image();im.src='art/game/map3d/ui
 try{const st=document.createElement('style');st.id='phsc';const B='html body ',Q=['#kdock','#kotip','#stip','#tip','.tip','.wn .tipx','#insp .iinfo','#loupe .lx'],all=(p,s)=>Q.map(q=>p+q+(s||'')).join(',');st.textContent=`
 ${all('html:root:root:root body ')}{box-sizing:border-box;color:#241307!important;text-shadow:none!important;background:none!important;box-shadow:none!important;border-radius:0!important;border-style:solid!important;border-color:transparent!important;border-width:19px 34px!important;border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186 fill/19px 34px stretch!important;padding:7px 9px 8px!important;filter:brightness(.95) drop-shadow(0 6px 6px #000c)}
 ${all('html.ph:root:root:root body ')}{border-width:12px 20px!important;border-image-width:12px 20px!important;padding:4px 6px 5px!important}
-${all('html:root:root body ',' b')}{color:#5a1206;-webkit-text-stroke:.3px currentColor}
+${all('html:root:root body ',' b')}{color:#5a1206;-webkit-text-stroke:.18px currentColor}
 html body #kdock{width:236px;font-size:13px}html body #kdock.cbt{width:304px}html.ph body #kdock,html.ph body #kdock.cbt{width:220px}
 html body #kotip{width:290px}html.ph body #kotip{width:230px}
 html body #insp .iinfo{width:min(340px,32vw)}html.ph body #insp .iinfo{width:min(240px,40vw)}
@@ -173,8 +173,8 @@ ${all('html:root:root:root:root body ','.hsm')}{overflow:visible!important;anima
 .hsm::after{content:'';position:absolute;box-sizing:border-box;top:calc(-1*var(--hsh));bottom:calc(-1*var(--hsh));left:calc(-1*var(--hsw));right:calc(-1*var(--hsw));border-style:solid;border-color:transparent;border-width:var(--hsh) var(--hsw);border-image:url(art/game/map3d/ui/tip.webp) 104 186 104 186/var(--hsh) var(--hsw) stretch;clip-path:inset(calc(100% - var(--hsh)) 0 0 0);transform-origin:50% 100%;pointer-events:none}
 .hsg{pointer-events:none!important}#loupe .lx{position:relative}
 html:root:root:root body .wn .tipx{animation:none!important}
-html:root:root:root body #kdock b.fxo,html:root:root:root body #insp b.fxo,html:root:root:root body #loupe b.fxo{color:#3d1f00;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
-html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:root:root:root body #loupe b.fxf{color:#7a0d05;-webkit-text-stroke:.75px currentColor;letter-spacing:.015em}
+html:root:root:root body #kdock b.fxo,html:root:root:root body #insp b.fxo,html:root:root:root body #loupe b.fxo{color:#3d1f00;-webkit-text-stroke:.38px currentColor;letter-spacing:.015em}
+html:root:root:root body #kdock b.fxf,html:root:root:root body #insp b.fxf,html:root:root:root body #loupe b.fxf{color:#7a0d05;-webkit-text-stroke:.38px currentColor;letter-spacing:.015em}
 /* the game's font has no bold cut, so the bold lines are drawn with a thicker stroke */
 .fxa{font-style:italic;color:#4a3018}
 #loupe .rrh.rC{color:#4d4434}#loupe .rrh.rU{color:#1d5a8c}#loupe .rrh.rR{color:#8a5a00}#loupe .rrh.rL{color:#86208f}
