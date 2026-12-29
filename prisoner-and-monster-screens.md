@@ -18,18 +18,19 @@ Neither place costs action points up front.
 
 ### 1.1 What it does
 - Someone is locked up or tied up. You set them free, or you walk on **(Ben)**.
-- What they do once they are free is chance. It is more often good than bad **(Ben)**: 70 to 30.
+- What they do once they are free is chance, and the odds are against you **(Ben, Dec 29)**: 35 good to 65 bad. The prizes are big, the harm is mostly small.
 - Walk on and they are still there if you come back. It works once.
 
 | Key | Good or bad | Chance | What happens |
 |---|---|---|---|
-| `join` | good | 20 | A Rare army member joins your deck |
-| `gift` | good | 20 | They give you a Rare spell or item |
-| `heal` | good | 15 | You heal 8 life |
-| `acts` | good | 15 | You gain 2 action points |
-| `steal` | bad | 14 | They steal a random card, never a Legendary **(stealing a card: Ben)** |
-| `stab` | bad | 12 | You lose 4 life; it can't kill you **(dealing damage: Ben)** |
-| `rob` | bad | 4 | You lose 1 action point |
+| `join` | good | 10 | A Legendary army member joins your deck |
+| `gift` | good | 10 | They give you an upgraded Rare spell or item |
+| `heal` | good | 7 | You heal to full |
+| `acts` | good | 8 | You gain 3 actions |
+| `stab` | bad | 26 | You lose 3 life; it can't kill you |
+| `rob` | bad | 22 | You lose 1 action |
+| `steal` | bad | 10 | They steal a random Rare (an Uncommon if you have none), never a Legendary |
+| `maul` | bad | 7 | You lose half your life. `u.out.k` says `stab`, so the screen shows the same blow |
 
 ### 1.2 The one rule that matters
 **Nothing on the screen may give the outcome away before it happens.** No shifty eyes for a bad one, no kinder light for a good one, no different sound. Ben turned down the Riddle Keeper because the answers would end up in a guide, and a clue here would do the same. One prisoner, one painting, one manner, whatever comes next.

@@ -11202,24 +11202,26 @@ function evArmy(){return G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).filter(x=>isC
 const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
  if(nd.t=='occult')return ritInit(nd).map(k=>[k,RIT[k].n,ritPrice(k),RIT[k].t,ritWhy(nd,k)]);
- if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He may thank you, or he may not. More often he does','']);
+ if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He was locked up for a reason. But if he is grateful, he is very grateful','']);
  if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+6 life and +6 max life','']);x.push(['bathe','Bathe','Nothing','Heal to full',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 actions','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
  return x}
 /* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
    (a fixed clue would end up in a guide). Weights add up to 100: 70 good, 30 bad. The result stays in nd.used.out={k,good,r?,n?} for the screen */
-const CAPT={join:[17,1],gift:[17,1],heal:[13,1],acts:[13,1],steal:[19,0],stab:[16,0],rob:[5,0]}/* 60 good, 40 bad (Ben, Dec 28) */;
+const CAPT={join:[10,1],gift:[10,1],heal:[7,1],acts:[8,1],stab:[26,0],rob:[22,0],steal:[10,0],maul:[7,0]}/* 35 good, 65 bad: he is a prisoner for a reason. The prizes are big, the harm mostly small (stab, rob), now and then nasty (steal, maul) (Ben, Dec 29) */;
 function capRoll(){let x=Math.random()*100;for(const k in CAPT){x-=CAPT[k][0];if(x<0)return k}return 'stab'}
-const capLoot=p=>p.recs.filter(r=>['C','U','R'].includes(RAR[r.id])&&LORE[r.id]!='Curse'&&!evBound(r));
+/* the thief knows what is worth taking: a Rare, or an Uncommon if you have none */
+const capLoot=p=>{const f=c=>p.recs.filter(r=>RAR[r.id]==c&&LORE[r.id]!='Curse'&&!evBound(r)),a=f('R');return a.length?a:f('U')};
 function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t)return render();k=k||capRoll();
  /* an outcome that can't happen now becomes the nearest one that can */
  if(k=='heal'&&p.life>=p.max)k='acts';if(k=='rob'&&G.act<1)k='stab';if(k=='steal'&&(p.recs.length<7||!capLoot(p).length))k='stab';
+ const hard=k=='maul';if(hard)k='stab';/* the screen shows both as one blow */
  const o=u.out={k,good:CAPT[k][1]};let m='';
- if(k=='join'||k=='gift'){const a=mkPoolR('R').filter(id=>(D[id][2]=='C')==(k=='join')),r=o.r=nrMk(a.length?mkAny(a):mkRandOf('R'));p.recs.push(r);m=k=='join'?D[r.id][0]+' owes you a life, and joins your deck.':'He kept one thing hidden from his captors, and gives it to you: '+D[r.id][0]+'.'}
- if(k=='heal'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+8);o.n=p.life-b;m='He knows how to treat a wound. You heal '+o.n+' life.'}
- if(k=='acts'){G.act+=o.n=2;m='He shows you a shorter road. You gain 2 actions.'}
+ if(k=='join'||k=='gift'){const c=k=='join'?'L':'R',a=mkPoolR(c).filter(id=>(D[id][2]=='C')==(k=='join')),r=o.r=nrMk(a.length?mkAny(a):mkRandOf(c)),w=k=='gift'&&mkUpgable(r)?sh(upgOpts(r))[0]:null;if(w!=null){KO[w][1](r);r.k++}p.recs.push(r);m=k=='join'?D[r.id][0]+' owes you a life, and joins your deck.':'He kept one thing hidden from his captors, and gives it to you: '+D[r.id][0]+'.'}
+ if(k=='heal'){const b=p.life;p.life=Math.max(b,p.max);o.n=p.life-b;m='He knows how to treat a wound. You heal '+o.n+' life.'}
+ if(k=='acts'){G.act+=o.n=3;m='He shows you a shorter road. You gain 3 actions.'}
  if(k=='steal'){const r=o.r=mkAny(capLoot(p));p.recs.splice(p.recs.indexOf(r),1);m='By morning he is gone, and so is '+D[r.id][0]+'.'}
- if(k=='stab'){const b=p.life;p.life=Math.max(1,b-4);o.n=b-p.life;m='He was locked up for a reason. You lose '+o.n+' life.'}
+ if(k=='stab'){const b=p.life;p.life=Math.max(1,b-(hard?Math.floor(b/2):3));o.n=b-p.life;m=(hard?'He waited until your back was turned. You lose ':'He was locked up for a reason. You lose ')+o.n+' life.'}
  if(k=='rob'){G.act-=o.n=1;m='He sends you the wrong way. You lose 1 action.'}
  return evEnd(m)}
 function evEnd(m){mkNode().used.t=1;G.evs=0;G.phase='loc';G.lib=0;G.hubMsg=m;render()}
@@ -11316,7 +11318,7 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
  if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
-const EVTIP={captive:'Set him free or walk on. Most are grateful. Some are not.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
+const EVTIP={captive:'Set him free or walk on. Few are grateful, but those few are worth it.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
 {const _t=nodeTip;nodeTip=function(n){if(n&&EV[n.t]){const s=evSeen();return `<b>${evInfo(n.t)[0]}</b><br><i>${EV[n.t].n}</i><br>${n.t=='oracle'&&G.web.osw?'The guardian was changed. No one will say to whom.':n.t=='oracle'&&s?'The guardian is '+s+'. You may still change it, but you will not learn to whom.':EVTIP[n.t]+(n.done?'<br><i>You have already used this place.</i>':'')}`}
  const r=_t.apply(this,arguments);if(n&&n.t=='start'){const s=evSeen();if(s)return r+'<br><i>The Oracle named '+s+'.</i>'}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.bl)L.push('Blood Pact: costs 2 life instead of mana.');return _t.apply(this,arguments)}}
