@@ -4,7 +4,7 @@
     After a change nothing may hint at who comes: no picture, no light, no sound that differs. */
  let orS='';const evb_=()=>{try{return evBosses()}catch(e){return []}},figOf=b=>{let f='';try{f=FIG[b.n]||''}catch(e){}if(!f)try{f=(SCN[b.n]||{}).id||''}catch(e){}return f?'art/game/figures/'+f+'.webp':''};
  function shrine(){const I=evInfo('oracle'),u=used();C.ttl=I[0];orS='';C.spots=[];const fog=evFog(),S=C.say,mk1=(id,b,t,sub,at)=>({id,b,X:at[0],Y:at[1],t,hit:[[at[0],at[1]-10,470,190],...(at[2]||[])],lamp:[...C.orbP,.6],ora:sub});
-  if(!u.t&&!u.see){if(fog)C.spots.push(mk1('fog','fog','Lift the fog','See the land for a long way around',S[0]));C.spots.push(mk1('ask','ask','See who waits','The guardian at the end of this act',fog?S[1]:[...C.solo,[[...C.orbP,520,420]]]))}
+  if(!u.t&&!u.see){if(fog)C.spots.push(mk1('fog','fog','Lift the fog','See the whole land',S[0]));C.spots.push(mk1('ask','ask','See who waits','The guardian at the end of this act',fog?S[1]:[...C.solo,[[...C.orbP,520,420]]]))}
   evb_().forEach(i=>{const f=figOf(BOSS[i]);if(f)new Image().src=f});new Image().src=PLDIR+realm()+'_land.webp'}
  const orbCam=()=>({...camRest(),...C.near}),seer=v=>tw(V.om,v,.9,'io');
  async function orLift(){const me=busy={},my=seq;snd('click');spotsOff(1);say(C.ttl,'');V.set(orbCam());cue('oracle.stir','smoke',{d:.7});
