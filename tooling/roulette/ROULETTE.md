@@ -8,3 +8,5 @@ Only on Odysseus's fight table (`patch_table.py`). `patch_firstturn.py` decides 
 - Art `art/game/roulette/ody_*`: bowl, hub (owl), ball painted for this; pockets and partitions cut from the den's wheel. Another hero needs those six.
 
 The wheel and its lettering lie in `.rfit`, a layer of their own beside the table's `.fit`: that frame cuts off at 16:9 (and fades by a mask, which Chrome clips wrongly with moving 3D pieces), so in taller windows the wheel lost its lower edge. `look()` copies the frame's and the camera's transforms onto it each frame.
+
+**One more spin (29 Dec 2026).** `RLT.ask` (`may, img, name, on, go, no, end`) puts a thing on the cloth beside the wheel; the Prisoner's Crooked Knucklebone uses it (`patch_prisoner.py`). When the result stands, the wheel waits for `.rqa` (Spin again, Keep it). Spin again: the bone is thrown, and the same wheel with the same colours turns on; only the marble is rolled anew until it rests in the new winner's colour. The winner's column has the class `wins`, not `won`: that one belongs to the Victory lettering and moved it off the screen.
