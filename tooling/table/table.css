@@ -28,8 +28,19 @@ html.tfon #fxp,html.tfon #fxl,html.tfon #juh,html.tfon #juv,html.tfon #juf{displ
 #tt .o.off{filter:drop-shadow(4px 8px 6px #000d) brightness(.72)}
 #tt .objs,#tt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #tt .zn{position:absolute;pointer-events:auto}#tt .zn[data-z]{cursor:var(--cup,pointer)}#tt .zn.aim{border-radius:50%;box-shadow:0 0 0 2px #ffcf86aa,0 0 26px #ff9a3c99}
-#tt .wax{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:center;pointer-events:none;font:400 18px/1.14 "IM Fell English","Palatino Linotype",Georgia,serif;color:#efc793;text-shadow:0 -1px 0 #230403,0 1px 1px #ffcf9a33;transform:rotate(-1.2deg);text-wrap:balance}
-#tt .wax a{pointer-events:auto;cursor:var(--cup,pointer);color:#ffdfae;border-bottom:1.5px solid #ffcf8a99;padding:1px 2px;align-self:center}#tt .wax a:hover{color:#fff1d2;border-color:#ffe6bd}
+/* the ledger: a papyrus lying on the cloth, written in pale ink */
+#tt .led{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;pointer-events:none;transition:transform .24s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(6px 12px 9px #000d) brightness(1.12)}
+#tt .led>img{position:absolute;inset:0;width:100%;height:100%}
+#tt .led.up{filter:drop-shadow(0 26px 30px #000e) brightness(1.18)}
+#tt .wr{position:absolute;left:66px;top:74px;width:432px;height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font:400 33px/1.06 "IM Fell English","Palatino Linotype",Georgia,serif;color:#e6cd9f;text-shadow:0 1px 1px #0009}
+#tt .past{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:3px;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
+#tt .past .l{flex:none;padding-left:20px;text-indent:-14px}
+#tt .past .e{color:#e59a78}#tt .past .x{color:#b9a07a;font-style:italic}
+#tt .past .h{color:#f3dba8;text-indent:0;padding:5px 0 1px;text-align:center;font-size:.92em;letter-spacing:.06em;font-variant:small-caps}#tt .past .h.e{color:#f0a07c}
+#tt .ask{flex:none;text-align:center;line-height:1.08;color:#ffe3ad;text-wrap:balance;display:flex;flex-direction:column;gap:12px;padding-top:9px;border-top:2px solid #e6cd9f33}
+#tt .past:empty+.ask{border:0}
+#tt .ask a{pointer-events:auto;cursor:var(--cup,pointer);color:#ffe9bd;border-bottom:3px solid #ffcf8a99;padding:2px 6px;align-self:center}#tt .ask a:hover{color:#fff6e0;border-color:#ffe6bd}
+#tt .led.up .wr{font-size:23px;line-height:1.14}
 #tt .vg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 86% at 50% 48%,#0000 58%,#0006 88%,#000a)}
 #tt .dk{position:absolute;inset:0;pointer-events:none;background:linear-gradient(8deg,#020106 0,#04020acc 26%,#0000 62%);opacity:0}
 #tt .cv{position:absolute;inset:0;background:#030201;pointer-events:none;opacity:0}
@@ -55,3 +66,5 @@ html.tfon #fxp,html.tfon #fxl,html.tfon #juh,html.tfon #juv,html.tfon #juf{displ
 #tt .pc.t-dim .cd{filter:grayscale(.6) brightness(.6)!important}
 /* a guardian falls: the victory page waits until he has gone down at the table */
 html.tfon #vico{visibility:hidden!important;pointer-events:none!important}
+/* a card whose painting is a moment late shows its words at once instead of being missing */
+#tt .cd.af.ldp{visibility:visible}

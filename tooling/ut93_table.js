@@ -6,9 +6,10 @@ let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 const t=fs.readFileSync(path.join(__dirname,'table/table.js'),'utf8');
 ok('the build carries the table',src.includes('patch_table: the Polyphemus fight'));
 const A=path.join(__dirname,'../art/game/table/');
-for(const n of['horn','bell','ship','eye','wax','slab','bead','jar0','jar1','m_bronze','m_bone',...['poly','circe','sirens','cicones','shades','lotus','suitors','cattle','hector','scylla','charybdis'].flatMap(f=>['bg','grin','roar','wince','dead'].map(m=>f+'/'+m))])ok('picture '+n,fs.existsSync(A+n+'.webp'));
+for(const n of['horn','bell','ship','eye','ledger','slab','bead','jar0','jar1','m_bronze','m_bone',...['poly','circe','sirens','cicones','shades','lotus','suitors','cattle','hector','scylla','charybdis'].flatMap(f=>['bg','grin','roar','wince','dead'].map(m=>f+'/'+m))])ok('picture '+n,fs.existsSync(A+n+'.webp'));
 for(const n of['Polyphemus','Circe, Witch of Aeaea','The Sirens','The Cicones','The Shades of Hades','The Lotus-Eaters','The Suitors','Cattle of the Sun','Hector, Tamer of Horses','Scylla','Charybdis'])ok('the foe exists by that name: '+n,src.includes("n:'"+n+"'")||src.includes("x.n='"+n+"'"));
 // every counter coin a card can ask for has a picture (the Sirens' and the Suitors' once had none)
 for(const k of new Set([...src.matchAll(/TRCN(?:\.\w+=|=\{)([^};]*)/g)].flatMap(m=>[...m[1].matchAll(/'([^']+)'/g)].map(x=>x[1]))))ok('counter coin '+k,fs.existsSync(path.join(__dirname,'../art/game/icons/counter/'+k+'_tilt.png')));
+ok('no loading screen can open over a fight',src.includes("if(!o)return;if(on&&ldLive())return;")&&/function ldLive\(\)/.test(src));
 const cut=t.slice(0,t.indexOf('\nif(TFT.want'));ok('no page: off, and wants nothing',vm.runInContext('(()=>{'+cut+';return TFT.on===false&&TFT.want()===false&&!TFT.load})()',ctx));
 console.log(f?'FAILS '+f:'ALL OK');process.exit(f?1:0);

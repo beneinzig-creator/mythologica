@@ -36,7 +36,7 @@ function rotor(I,red){const S=Math.round(SZ*ROT*1.5),c=cv(S),g=c.getContext('2d'
  const ring=(r,w)=>{const a=g.createRadialGradient(0,0,r-w/2,0,0,r+w/2);a.addColorStop(0,'#2a1707');a.addColorStop(.35,'#8a5c2a');a.addColorStop(.55,'#c08a48');a.addColorStop(1,'#241306');g.strokeStyle=a;g.lineWidth=w;g.beginPath();g.arc(0,0,r,0,7);g.stroke()};ring(ro+q*.004,q*.013);
  // the owl turret stands on the middle
  g.save();g.shadowColor='#000';g.shadowBlur=q*.05;g.fillStyle='#120a04';g.beginPath();g.arc(0,0,ri,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(0,0,ri,0,7);g.clip();g.filter='brightness(1.12)';g.drawImage(I.hub,-ri*1.008,-ri*1.008,ri*2.016,ri*2.016);g.restore();return c}
-function build(I,odds,foe,red){const tt=document.getElementById('tt'),q=s=>tt.querySelector(s),cam=q('.cam');el={tt,cam,plane:q('.stage>.plane'),flat:['.b0','.felt','canvas.low','.objs','.wax'].map(q)};
+function build(I,odds,foe,red){const tt=document.getElementById('tt'),q=s=>tt.querySelector(s),cam=q('.cam');el={tt,cam,plane:q('.stage>.plane'),flat:['.b0','.felt','canvas.low','.objs'].map(q)};
  const mk=(c,p,h)=>{const d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;p.appendChild(d);return d};
  el.foe=document.createElement('div');el.foe.className='rfoe';el.foe.style.backgroundImage=q('.b0').style.backgroundImage;q('.b0').after(el.foe);
  el.dk=mk('rdk',cam);el.fit=q('.fit');el.ov=document.createElement('div');el.ov.className='rfit';el.fit.after(el.ov);el.oc=mk('rcam',el.ov);el.st=mk('rstage',el.oc);el.rp=mk('rplane',el.st);el.w=mk('rw',el.rp);
@@ -67,7 +67,7 @@ X.play=async(odds,win,foe,alive,rnd=Math.random)=>{if(X.busy)return;X.busy=true;
    // set down on the cloth, and taken up again
    const d=cl((t-A.down[0])/A.down[1]),up=cl((t-A.lift)/.42),h=RM?0:(1-d*d*d)*190+up*(2-up)*150,al=RM?0:Math.pow(1-d,2)*620+up*up*700,o=RM?1:cl(d*4)*(1-up);
    el.w.style.transform=`translate3d(0,${MID+al}px,${h}px)`;for(const e of el.w.children)e.style.opacity=e.classList.contains('rba')?e.style.opacity:o;el.sh.style.opacity=o*(1-h/700);el.sh.style.transform=`translate(-50%,-50%) translate3d(${14+h*.08}px,${MID+al+18+h*.2}px,1px) scale(${SC*(1+h*.0006)})`;
-   el.dk.style.opacity=o;for(const e of el.flat)if(e.matches('.objs,.wax'))e.style.opacity=o?1-.8*o:'';el.txt.style.opacity=RM?1:cl((t-A.go+.15)/.3)*(1-cl((t-A.lift)/.2));
+   el.dk.style.opacity=o;for(const e of el.flat)if(e.matches('.objs'))e.style.opacity=o?1-.8*o:'';el.txt.style.opacity=RM?1:cl((t-A.go+.15)/.3)*(1-cl((t-A.lift)/.2));
    if(!land&&t>=A.down[0]+A.down[1]){land=1;snd('impact');snd('crack');if(!RM)gsap.fromTo(el.st,{y:5},{y:0,duration:.25,ease:'elastic.out(1,.4)'})}
    const s=Math.max(0,(t-A.go)*SPEED),rs=Math.min(s,S.t)+(s>S.t?(s-S.t)*.45:0),rt=(t-A.go)*SPEED<0?(t-A.go)*SPEED:0,ra=RSIM.rotor(Math.min(s,S.t))+(s>S.t?RSIM.rotorV(S.t)*(1-Math.exp(-(s-S.t)*1.1))/1.1:0)-1.55*rt;
    el.ro.style.transform=`translate(-50%,-50%) translateZ(${el.ro.z}px) rotate(${ra}rad) scale(${SC})`;

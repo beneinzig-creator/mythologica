@@ -77,6 +77,19 @@ const AL=(()=>{
    run(list(r,G.ch,null,[]),3,true,null,()=>my===tok)}catch(e){}}
  function check(){const k=key();if(!k){if(G&&(G.phase=='char'||G.tut||G.hs||G.sbx)&&ready){ready='';tok++;if(on){on=false;if(box){box.remove();box=null}_show(false)}}return}if(k!==ready)gate(k)}
  return {check,list,later,has,held,get on(){return on},get ready(){return ready},get man(){return man}}})();
+/* A fight is never covered (Ben, 28 Dec 2026: the screen flashed up on every card played). Whatever can appear in it is
+   fetched before it starts, also the cards that only other cards bring in; a straggler simply fades in on its card. */
+function ldLive(){try{return !!(G&&G.p&&G.e&&['main','enemy','blockP','dmgP'].includes(G.phase)&&!document.getElementById('fxin')&&!(AL&&AL.on)&&(G.turn>0||typeof TFT!='undefined'&&TFT.on))}catch(e){return false}}
+// the cards a card can call up, read from its own rules
+const ldKin=(()=>{const M=new Map(),src=o=>!o?'':typeof o=='function'?String(o):Array.isArray(o)?o.map(src).join():typeof o=='object'?Object.values(o).map(src).join():typeof o=='string'?"'"+o+"'":'';
+ const one=id=>{if(!M.has(id)){let t='';try{t+=src(FOE[id])}catch(e){}try{t+=src(FX[id])}catch(e){}M.set(id,[...new Set([...t.matchAll(/['"`](\w+)['"`]/g)].map(m=>m[1]))].filter(k=>k!=id&&D[k]&&ARTF[k]))}return M.get(id)};
+ return ids=>{const S=new Set(ids),Q=[...S];while(Q.length)for(const k of one(Q.pop()))if(!S.has(k)){S.add(k);Q.push(k)}return[...S]}})();
+{const _f=ldFoeUrls;ldFoeUrls=function(o){const L=_f.apply(this,arguments);try{if(o)for(const id of ldKin([o.mt,o.trump,o.trump2,...(o.d||[]).map(x=>x&&x.id||x)].filter(Boolean))){if(!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}}catch(e){}return[...new Set(L)]}}
+// everything this fight can show, at once and ahead of the quiet downloads; the table waits for it before dealing, but never long
+let ldReady=Promise.resolve();
+if(typeof document!='undefined'&&typeof Image=='function'){const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{if(G&&G.e&&G.p){const n=G.e.nm,o=[...EN,...ELITES,...BOSS].find(x=>x&&x.n==n)||{},A=c=>c&&c.id,mine=ldKin([G.p,G.e].flatMap(s=>[...s.lib||[],...s.hand||[],...s.bf||[]]).map(A).filter(Boolean)).filter(k=>ARTF[k]);
+  const L=[...ldFoeUrls(o).filter(u=>!/figures|scenes/.test(u)),...mine.flatMap(k=>[artu(k),'art/game/frames/'+(typeof afc=='function'?afc(k):ARTF[k])+'.jpg'])];
+  ldReady=Promise.race([Promise.all([...new Set(L)].map(u=>ldUrl(u))),new Promise(z=>setTimeout(z,4000))]).catch(()=>{})}}catch(e){}return r}}
 if(AL){
  // a picture that isn't in the file list doesn't exist: never wait for it
  {const _l=ldUrls,b=location.origin+'/';ldUrls=function(){const L=_l.apply(this,arguments),m=AL.man;return m?L.filter(u=>{const p=u.startsWith(b)?decodeURIComponent(u.slice(b.length).split(/[?#]/)[0]):'';return!/^art\/game\//.test(p)||m[p]}):L}}
