@@ -33,7 +33,7 @@ const AL=(()=>{
   TBO={"Fenrir's Brood":'fenrir',"The Jotnar":'jotnar',"The Dwarven Forge":'forge',"Muspelheim":'muspelheim',"Hel's Legion":'hel',"Loki's Court":'loki',"The Norns":'norns',"Fáfnir, the Hoard-Dragon":'fafnir',"Jörmungandr, the World Serpent":'jormungandr',"The Wild Hunt":'wildhunt',"Hrungnir, the Stone-Hearted":'hrungnir'},
   TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis',...TBO,...TBW},TBH=n=>TBO[n]?'odin':TBW[n]?'wukong':'ody'; // and on whose table
  function realmFoes(r,web){const S=r=='act3'?A3:CHARS[r],F=[];
-  if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}else if(n.t=='sleep')F.push(ELITES[MONI])}
+  if(web)for(const n of web.nodes){if(n.t=='fight'){const o=n.o>=100?ELITES[n.o-100]:S.en[n.o];if(o)F.push(o)}}
   else F.push(...S.en,...(S.el||[]).map(i=>ELITES[i]));
   F.push(...(S.bo||[]).map(i=>BOSS[i]));if(r=='act3'&&S.fin>=0)F.push(BOSS[S.fin]);return[...new Set(F.filter(Boolean))]}
  function list(r,h,web,recs){const L=[],C=CHARS[h];
@@ -46,7 +46,7 @@ const AL=(()=>{
   L.push(...dir('art/game/first/',new RegExp('^'+h+'_')));
   if(!web||web.nodes.some(n=>n.t=='chest'))L.push(...dir('art/game/places/',r=='odin'||r=='wukong'?new RegExp('^'+r+'_ch_'):/^ch_/));
   if(!web||web.nodes.some(n=>n.t=='armory'||n.t=='godsend'))L.push(...dir('art/game/places/',{odin:/^it_n(ar|dv)/,wukong:/^it_w(ar|dv)/}[r]||/^it_(ar|dv)/));
-  if(web&&web.nodes.some(n=>n.t=='sleep'||n.mon))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['cdrag','cgold','cfleece','csown']));
+  if(web&&web.nodes.some(n=>n.t=='sleep'))L.push(...dir('art/game/places/',new RegExp('^'+r+'_mon_')),...cards(['fleece']));
   const snd=typeof AUDF!='undefined'?Object.keys(AUDF):[],F=realmFoes(r,web),fg=new Set(F.map(o=>FIG[o.n]).filter(Boolean));
   for(const o of F){L.push(...ldFoeUrls(o));const id=SCN[o.n]&&SCN[o.n].id,f=FIG[o.n];if(man)L.push('art/game/back/en/'+id+'.jpg','art/game/icons/'+d+'med_'+f+'.png')}
   {const Q=F.filter(o=>TB[o.n]&&TBH(o.n)==h);if(Q.length)L.push(...dir('art/game/roulette/',new RegExp('^(ody|'+h+')_')),...dir('art/game/table/',/^[^/]+$/),...Q.flatMap(o=>dir('art/game/table/'+TB[o.n]+'/')))} // fought across a table (tooling/table/)

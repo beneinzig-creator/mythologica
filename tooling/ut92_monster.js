@@ -14,20 +14,24 @@ const hit=async(sel)=>{R(`G.phase='main';G.sel=${sel}.map(i=>cr(G.p)[i].u);G.sel
 const tick=()=>new Promise(r=>setImmediate(r));
 const turn=async(mv)=>{R(`G.mon.next='${mv}';G.phase='main';enemyTurn()`);for(let k=0;k<4000&&R('G.phase')=='enemy';k++)await tick()};
 (async()=>{
-// 1. the spot: switched off for now (MONON), so the rest of this test switches it on
-{let c=0;for(let i=0;i<60;i++){R(`setChar('ody');G=null;newRun()`);if(R(`G.web.nodes.some(n=>n.t=='sleep')`))c++}ok('spot: set aside, on no map',c==0)}
-R('MONON=1');
+// 1. the spot: three steps, slip away with the loot, or wake it and lose the loot
 {let c=0,bad=0;for(let i=0;i<60;i++){R(`setChar('ody');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`G.web.nodes.find(n=>n.t=='sleep').id`)<14)bad++}}ok(`spot: on ${c} of 60 maps, always on the outer ring`,c>5&&!bad)}
 {let c=0;for(const h of['odin','wukong','thoth'])for(let i=0;i<30;i++){R(`setChar('${h}');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`))c++}ok('spot: only in the realm of Odysseus until the others are built',c==0)}
-R(`var RND=Math.random`);
-at();R(`Math.random=()=>.99;bt('evscreep')`);ok('step 1: an upgraded Uncommon',R(`G.p.recs.length==L0+1&&RAR[G.p.recs.at(-1).id]=='U'&&G.p.recs.at(-1).k>=1&&ND.used.st==1&&G.phase=='loc'`));
-R(`bt('evscreep')`);ok('step 2: a choice of 2 Rares',R(`G.phase=='evt'&&G.evs.off.length==2&&new Set(G.evs.off).size==2&&G.evs.off.every(x=>RAR[x]=='R')`));R(`bt('evb')`);ok('step 2: no way back before choosing',R('G.phase')=='evt');R(`bt('evp1')`);ok('step 2: the Rare is yours',R(`G.p.recs.length==L0+2&&G.phase=='loc'`));
-R(`bt('evscreep')`);ok('step 3: a Legendary, and the spot is used up',R(`G.p.recs.length==L0+3&&RAR[G.p.recs.at(-1).id]=='L'&&!!ND.used.t`));R(`bt('evscreep');bt('evswake')`);ok('used up means used up',R(`G.phase=='loc'&&G.p.recs.length==L0+3`));
-at();R(`bt('hdone')`);ok('slipping away leaves it asleep for later',R(`G.phase=='map'&&!ND.done`));
-at();R(`Math.random=()=>0;bt('evscreep')`);ok('it can wake on the first step, and gives nothing then',R(`G.phase=='evt'&&G.evs.k=='mw'&&G.p.recs.length==L0`));R(`bt('evb');bt('evscreep')`);ok('once awake there is no way back',R(`G.phase=='evt'`));R(`Math.random=RND`);
-at();R(`bt('evswake');G=null;loadRun()`);ok('waking it survives a reload',R(`G.phase=='evt'&&G.evs.k=='mw'`));
-at();R(`G.fi=FLOORS;bt('evswake');bt('evscreep')`);ok('after four victories it is left to sleep',R(`G.phase=='loc'&&G.p.recs.length==L0`));
+R(`var RND=Math.random;var NU=()=>ND.used,seq=a=>{let i=0;Math.random=()=>i++==0?a:RND()}`);
+at();R(`seq(.99);bt('evscreep')`);ok('step 1: an upgraded Common, not yet in the deck',R(`G.phase=='loc'&&NU().st==1&&NU().loot.length==1&&RAR[NU().loot[0].id]=='C'&&NU().loot[0].k==1&&G.p.recs.length==L0`)&&/chance that it wakes and you lose/.test(app.innerHTML));
+R(`seq(.99);bt('evscreep')`);ok('step 2: an upgraded Rare',R(`NU().st==2&&NU().loot.length==2&&RAR[NU().loot[1].id]=='R'&&NU().loot[1].k==1&&G.p.recs.length==L0`));
+R(`seq(.99);bt('evscreep')`);ok('step 3: the Golden Fleece, and all three cards join the deck',R(`G.phase=='loc'&&!!NU().t&&G.p.recs.length==L0+3&&G.p.recs.at(-1).id=='fleece'`));
+R(`bt('evscreep')`);ok('used up means used up',R(`G.p.recs.length==L0+3`));R(`bt('hdone')`);ok('leaving adds nothing twice',R(`G.phase=='map'&&ND.done==1&&G.p.recs.length==L0+3`));
+at();R(`bt('hdone')`);ok('leaving empty-handed: it is still there for later',R(`G.phase=='map'&&!ND.done&&!NU().t`));
+at();R(`seq(.99);bt('evscreep');G=null;loadRun();ND=G.web.nodes[G.pos]`);ok('the loot survives a reload',R(`NU().loot.length==1&&G.p.recs.length==L0`));R(`bt('hdone')`);ok('slipping away: the card is yours and the visit is over',R(`G.phase=='map'&&ND.done==1&&G.p.recs.length==L0+1&&G.p.recs.at(-1).k==1`));
+for(const n of[0,1,2]){at();R(`var S0=JSON.stringify([G.p.recs,G.p.life,G.p.max,G.act,G.fi]);for(let i=0;i<${n};i++){seq(.99);bt('evscreep')}seq(0);bt('evscreep')`);ok(`it wakes on step ${n+1}: the loot is gone`,R(`G.phase=='evt'&&G.evs.k=='mw'&&!NU().loot.length`)&&/It is awake/.test(app.innerHTML));if(n==1)R(`G=null;loadRun();ND=G.web.nodes[G.pos]`);R(`bt('evb');bt('evscreep');bt('evk')`);ok('and nothing else: same deck, life, actions, no fight',R(`G.phase=='map'&&ND.done==1&&!G.mon&&JSON.stringify([G.p.recs,G.p.life,G.p.max,G.act,G.fi])==S0`))}
+at();R(`G.fi=FLOORS;seq(.99);bt('evscreep')`);ok('it still works after four victories',R(`NU().loot.length==1`));R(`Math.random=RND`);
+{let bad=0;at();for(let i=0;i<400;i++)if(!R(`(()=>{const a=monPrize(0),b=monPrize(1);return RAR[a.id]=='C'&&a.k==1&&RAR[b.id]=='R'&&b.k==1})()`))bad++;ok('400 prizes: always the right rarity, always upgraded once',!bad)}
 {const h=J(`(()=>{const o=[0,0,0];for(let s=0;s<3;s++)for(let i=0;i<4000;i++)if(Math.random()<MONW[s])o[s]++;return o.map(x=>Math.round(x/40))})()`);ok('chances 15, 35, 60: '+h.join(),Math.abs(h[0]-15)<4&&Math.abs(h[1]-35)<4&&Math.abs(h[2]-60)<4)}
+// your own Golden Fleece
+R(`G=null;setChar('ody');newRun();for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.elt=0;G.rt=[0,1,2,3,4,5];fight();var P=G.p,F=mk('fleece'),AX=mk('ajax');AX.sick=0;P.bf=[AX,F];P.max=20;P.life=10;upkeep(P,G.e)`);ok('Fleece: no healing while nobody wears it',R(`P.life==10`));
+R(`var A0=pwr(AX),T0=th(AX);F.on=AX.u;upkeep(P,G.e)`);ok('Fleece: +2/+2 and heal 2 at the start of your turn',R(`P.life==12&&pwr(AX)==A0+2&&th(AX)==T0+2`));R(`P.life=19;upkeep(P,G.e)`);ok('Fleece: never above maximum life',R(`P.life==20`));
+ok('Fleece: 1 mana, 1 to equip, Legendary, in no draft or market',R(`cost(mk('fleece'))==1&&eqCost(F,P)==1&&RAR.fleece=='L'&&!POOL.includes('fleece')&&!mkUpgable(nrMk('fleece'))`));
 // 2. the fight: one truth for its health
 fight(['hopl','hopl']);ok('the Dragon and the Fleece are there from the start, no hand, no deck',R(`G.e.bf.map(x=>x.id).join()=='cdrag,cgold'&&!G.e.hand.length&&!G.e.deck.length&&G.e.life==MONS.hp&&th(DR)==MONS.hp`));
 R(`DR.dmg+=3;sweep();chk()`);ok('damage on the card is damage to the opponent',R(`G.e.life==MONS.hp-3&&M.hp==G.e.life`));R(`G.e.life-=2;sweep();chk()`);ok('and the other way round',R(`DR.dmg==5&&M.hp==MONS.hp-5`));R(`G.e.life+=50;sweep()`);ok('never above its maximum',R(`G.e.life==MONS.hp&&DR.dmg==0`));

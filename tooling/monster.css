@@ -1,5 +1,5 @@
 .monloc{position:fixed;inset:0;overflow:hidden;background:#0b0805;color:#efe3c6;display:flex;flex-direction:column;justify-content:space-between;text-align:center;z-index:5}
-.monbg{position:absolute;inset:0;background-size:cover;background-position:38% 60%;transform:scale(var(--z));transform-origin:38% 72%;transition:transform 1.4s ease;animation:monbr 5.4s ease-in-out infinite}
+.monbg{position:absolute;inset:0;background-size:cover;background-position:38% 60%;transform:scale(var(--z));transform-origin:75% 60%;transition:transform 1.4s ease;animation:monbr 5.4s ease-in-out infinite}
 .monloc:after{content:'';position:absolute;inset:0;background:linear-gradient(#0009,#0000 26%,#0000 58%,#000c);pointer-events:none}
 .monloc.wake .monbg{animation:monwk .5s cubic-bezier(.2,.9,.2,1)}
 @keyframes monbr{0%,100%{scale:1 1}45%{scale:1.004 1.016}}@keyframes monwk{from{scale:.9;filter:brightness(.2)}to{scale:1;filter:brightness(1)}}
@@ -23,3 +23,6 @@ html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-si
 .monx{max-width:96vw}.monx .mont,.monx .monf,.monx .mone{font-size:clamp(12px,1.25vw,17px)}
 .cd.mdr>.pt .dg{height:1.05em!important}.cd.mdr>.pt{min-height:1.5em;font-size:15px!important}
 .cd.mdr>.pt{zoom:1.45!important}
+.monloot{position:relative;z-index:2;display:flex;gap:18px;justify-content:center;flex:1;align-items:center;min-height:0}
+.monloc.wake .monbg{transform-origin:38% 72%}.monloc.wake .monft{margin-top:auto}
+.monlc{zoom:1.55}html.ph .monlc{zoom:1}html.ph .monloot{gap:8px}
