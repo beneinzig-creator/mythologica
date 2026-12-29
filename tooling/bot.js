@@ -33,7 +33,7 @@ function plan(c){const p=G.p,e=G.e,id=c.id,E=cr(e),M=cr(p);
  if(id=='salve'){const t=M.filter(x=>x.dmg>=2).sort((a,b)=>b.dmg-a.dmg)[0];return t?{t:'p:'+t.u}:null}
  if(id=='feast'){const d=M.reduce((n,x)=>n+Math.min(x.dmg,1),0);return(p.life<=p.max-3||d>=2)?{}:null}
  return null}
-function exec(c,pl){hd('h:'+c.u);if(pl.t)hd(pl.t);if(G.pend=='sinon'){const t=cr(G.p).filter(x=>x!==G.pc).sort((a,b)=>val(a)-val(b))[0];hd('p:'+t.u);return}if(G.pend=='sapper'||G.pend=='vlnd'){const t=G.e.bf.filter(x=>!isC(x)&&!has(x,'w')).sort((a,b)=>(IV[b.id]||5)-(IV[a.id]||5))[0];hd('e:'+t.u);return}if(G.pend&&PEND[G.pend]&&(PEND[G.pend].who=='p'||G.ch==='thoth')){const P=PEND[G.pend];const L=(P.who=='p'?cr(G.p):tg(G.e)).filter(x=>P.ok(x,G.pc)).sort((a,b)=>val(b)-val(a));if(L[0])hd((P.who=='p'?'p:':'e:')+L[0].u);else G.pend=0;return}if(G.pend){const E=tg(G.e).filter(x=>G.pend=='slinger'||!x.tap),k=E.filter(x=>th(x)-x.dmg<=1),t=(k.length?k:E).sort((a,b)=>val(b)-val(a))[0];if(t)hd('e:'+t.u);else G.pend=0}}
+function exec(c,pl){hd('h:'+c.u);if(pl.t)hd(pl.t);if(G.pend=='sinon'||G.pend=='dname'){const t=cr(G.p).filter(x=>x!==G.pc).sort((a,b)=>val(a)-val(b))[0];hd('p:'+t.u);return}if(G.pend=='sapper'||G.pend=='vlnd'){const t=G.e.bf.filter(x=>!isC(x)&&!has(x,'w')).sort((a,b)=>(IV[b.id]||5)-(IV[a.id]||5))[0];hd('e:'+t.u);return}if(G.pend&&PEND[G.pend]&&(PEND[G.pend].who=='p'||G.ch==='thoth')){const P=PEND[G.pend];const L=(P.who=='p'?cr(G.p):tg(G.e)).filter(x=>P.ok(x,G.pc)).sort((a,b)=>val(b)-val(a));if(L[0])hd((P.who=='p'?'p:':'e:')+L[0].u);else G.pend=0;return}if(G.pend){const E=tg(G.e).filter(x=>G.pend=='slinger'||!x.tap),k=E.filter(x=>th(x)-x.dmg<=1),t=(k.length?k:E).sort((a,b)=>val(b)-val(a))[0];if(t)hd('e:'+t.u);else G.pend=0}}
 /* v108 pressure: as a fight drags on, the bot takes the risks a person would (0 = normal, 1 from turn 10, 2 from turn 16) */
 var PRESS=1;const prs=()=>!PRESS||!G||!G.turn?0:G.turn>=16?2:G.turn>=10?1:0;
 function botAtkPlan(e,p,lam,rk){const Bp=cr(p).filter(b=>!b.tap&&!has(b,'n')),ready=cr(e).filter(canAtk).filter(c=>pwr(c)>0);
@@ -519,13 +519,13 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 
 /* ===== special spots (patch_events) ===== */
 /* the two curses that never leave the deck are rated high only so the bot never wastes a removal on them */
-Object.assign(RATE,{fleece:9,skglove:9,pgrelic:9,gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:8,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:6,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:7,dhung:8});
+Object.assign(RATE,{fleece:9,skglove:9,pgrelic:9,gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:8,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:6,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:8,dhung:9,dcred:9,dname:8});
 const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
 {const _pl=plan;plan=function(c){const p=G.p,id=c.id,n=cr(p).length;
  if(id=='gweight'||id=='ggrudge'||id=='gdebt'||id=='gbones')return null;if(id=='bmap')return p.deck.length?{}:null;if(id=='bjar'||id=='bspell'||id=='bcoins')return{};
  if(c.rec&&c.rec.bl&&p.life<=5)return null;
  if(id=='lword')return null;if(id=='lknow')return p.deck.length?{}:null;if(id=='lburn')return p.hand.length<=3?{}:null;if(id=='lnames')return p.gy.length>=2?{}:null;if(id=='llast')return p.xlU?null:{};
- if(id=='ddemon'||id=='dfam'||id=='dhung')return n<AM()?{}:null;if(id=='lsil'){const t=thBestFoe(cr(G.e),x=>!x.id.startsWith('nm'));return t?{t:'e:'+t.u}:null}
+ if(id=='dname')return n<AM()&&(n||p.life>10)?{}:null;if(EVD.includes(id))return n<AM()?{}:null;if(id=='lsil'){const t=thBestFoe(cr(G.e),x=>!x.id.startsWith('nm'));return t?{t:'e:'+t.u}:null}
  if(id=='gcurse')return p.life>10&&p.hand.length<5?{}:null;if(id=='gwhisp')return p.hand.length<=2?{}:null;
  if(id=='glast')return n<AM()&&p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)&&x.a+x.d>=4)?{}:null;if(id=='gshade'||id=='ghorse'||id=='bsailor')return n<AM()?{}:null;if(id=='bidol'||id=='bbell')return p.bf.some(x=>x.id==id)?null:{};if(id=='bchest'||id=='bbottle')return{};
  if(id=='bharp'){const t=thBestFoe(cr(G.e),x=>!has(x,'w')&&th(x)-x.dmg<=4)||thBestFoe(cr(G.e),x=>!has(x,'w'));return t?{t:'e:'+t.u}:null}
@@ -543,10 +543,11 @@ Object.assign(RATE,{arsand:7,arshld:7,arplat:8,arspr:7.5,arblad:8,arveno:7,dvbol
 function botTorn(){for(let k=0;k<3&&evAsks();k++){const v=G.tpk.map(u=>evZone().find(x=>x.u==u)),j=v.map((x,j)=>j).sort((a,b)=>(RATE[v[b].id]==null?5:RATE[v[b].id])-(RATE[v[a].id]==null?5:RATE[v[a].id]))[0];bt('tpk'+j)}}
 {const _ex=exec;exec=function(){const r=_ex.apply(this,arguments);botTorn();return r}}
 {const _bm=botMain;botMain=function(){botTorn();return _bm.apply(this,arguments)}}
+{const _bm=botMain;botMain=function(){try{G.p.bf.filter(x=>x.id=='dfam'&&!x.tap).forEach(x=>{hd('p:'+x.u);if(G.tpw=='fam'&&G.tpk)bt('fam0')});if(G.phase!='main')return}catch(e){}return _bm.apply(this,arguments)}}
 {const _bm=botMain;botMain=function(){try{G.p.bf.filter(x=>x.id=='bcoins'&&!x.tap&&(x.n3||0)<3).forEach(x=>hd('p:'+x.u))}catch(e){}return _bm.apply(this,arguments)}}
-function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if(G.phase!='loc'||ritWhy(nd,k))continue;if(RIT[k].life&&p.life-RIT[k].life<p.max*.6)continue;if(RIT[k].max&&p.max<18)continue;
+function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if(G.phase!='loc'||ritWhy(nd,k))continue;if(p.max-ritCost(k)<14||k=='burn'&&!p.recs.some(r=>RIT.burn.ok(r)&&botRv(r)<5))continue;
   const L=p.recs.map((r,i)=>i).filter(i=>RIT[k].ok(p.recs[i])),v=i=>botRv(p.recs[i]);L.sort((a,b)=>v(a)-v(b));if(k=='unb'&&!p.recs.some(r=>LORE[r.id]=='Curse'))continue;bt('evs'+k);
-  if(k=='dem')bt('evp0');else if(k=='unb'){const c=p.recs.map((r,i)=>i).filter(i=>LORE[p.recs[i].id]=='Curse').slice(0,2);c.forEach(i=>bt('evc'+i));bt('evk')}
+  if(k=='dem')bt('evp0');else if(k=='vein')bt('evk');else if(k=='burn'||k=='poss')bt('evc'+L[0]);else if(k=='unb'){const c=p.recs.map((r,i)=>i).filter(i=>LORE[p.recs[i].id]=='Curse').slice(0,2);c.forEach(i=>bt('evc'+i));bt('evk')}
   else if(k=='soul'){bt('evc'+L[0]);bt('evc'+L[L.length-1])}else{bt('evc'+(k=='pact'?L.slice().sort((a,b)=>cost(mk(p.recs[b].id,p.recs[b]))-cost(mk(p.recs[a].id,p.recs[a])))[0]:L[L.length-1]));for(let q=0;q<2&&G.phase=='evt';q++)bt('evu0')}
   if(G.phase=='evt')bt('evb')}}
 function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r.id]==null?5:RATE[x.r.id])+(RAR[x.r.id]=='L'?2:0)+x.r.k*.5;if(v-(x.cu?EVBAD[x.cu]:0)>=5)bt('evst'+i)})}

@@ -241,6 +241,8 @@ exec(open(S+'patch_eventonly.py',encoding='utf-8').read())
 exec(open(S+'patch_prisoner.py',encoding='utf-8').read())
 # the Oracle's scrying stone (Ben, 2026-12-29)
 exec(open(S+'patch_stone.py',encoding='utf-8').read())
+# the Occultist's five demons and the Open Vein (Ben, 2026-12-29)
+exec(open(S+'patch_occult.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
