@@ -4,7 +4,7 @@ Odysseus against Polyphemus is played across a table. `patch_table.py` puts `dic
 - **The rules are not touched.** `#app` is still drawn but hidden. After each `render()`, `note()` writes down how the fight stands, `step(before, after)` plays the difference, and `settle()` puts every card where it belongs, whatever the story missed.
 - **Clicks** go through the game's own `document.onclick`: cards keep `data-z`, the horn is `res`/`atk`/`atkall`, the bell is `end`, the tablet lists any other button of the moment.
 - **Things**: d20s = life, jars = mana, stone (ship/eye) = whose turn, red beads = damage, round counter = stance, tablet = messages.
-- **When it is on**: `TFT.want()`: Odysseus, a foe listed in `FOES`, not the tutorial, two-player, online or a phone. On any error it turns itself off (`TFT.dead`) and the old screen carries on.
+- **When it is on**: `TFT.want()`: Odysseus, a foe listed in `FOES`, not the tutorial or a phone. Duels have their own rule, see below. On any error it turns itself off (`TFT.dead`) and the old screen carries on.
 - **Another foe**: paint `art/game/table/<id>/{bg,grin,roar,wince,dead}.webp`, all from the same camera, and add a line to `FOES`. The foe's card back is still fixed in `EB()`, and so is Odysseus in `want()` and `OB()`.
 
 - **Where things lie** (28 Dec 2026, Ben's layout): `tab(X,Y)` turns a spot on the 1600 x 900 picture into a place on the table. Left edge: dice, jars and the items in play. Right edge: his library and graveyard, the ledger, your library and graveyard, the horn and the bell. Everything between `LX` and `RX` belongs to the two armies. A place in a row is always wide enough for a card on its side.
@@ -41,3 +41,11 @@ The horn and the bell cast their shadows from `shades()`, apart from the things 
 ## The last page of a journey (28 Dec 2026)
 `ends.js` goes into `TFT` right after `spoils.js`. When a guardian of Act I is beaten (phase `victory`) or the hero falls (phase `lost`), the table stays instead of the old full pages: "Victory" or "Fallen" is woven into the cloth, the hero's trophy (`win_<hero>.webp`) or his broken things (`lost_<hero>.webp`) drop on to it, and the choices lie on papyrus strips with `data-fin` = `a2` (Continue to Act II, also the bell), `new`, `rep`. `endOk()` says when this applies; Act II, Act III, Thoth, the sandbox, duels, the tutorial and upright phones keep `#vico` and `#fxlost`. A run closed on its victory opens on the table again (`reopen`). `ldLive()` in `loading.js` counts both phases as live at the table, so no loading screen covers them. The six pictures are shared by all fights of a hero, so a new foe needs nothing for this.
 
+
+## Duels (29 Dec 2026)
+Hot-seat and online duels are played at the table too (`duel.js`, put into `TFT` after `ends.js`), for every hero and opponent deck. Phones keep the old screen.
+- One table for all: `duel/bg.webp`, Troy at dusk with nobody across from you (put together from the paintings of Hector and the Cicones). No moods.
+- Each hero keeps their own things (Odin's stave and knife, Wukong's staff and seals). Thoth's Ink and what the other player has gathered stand in words (`.rsc`).
+- **Hot-seat**: the pass page comes between turns. `handoff()` keeps how things stood from the new seat, `lay()` puts it back at once, `step()` plays what is new. The ledger goes on across hand-offs and names Player 1 and Player 2.
+- **Online**: every screen follows its own view; `hold()` skips the moments when the host's game stands in the guest's seat. `G.tfe` tells both screens about spells and offerings.
+- The other hand lies there as numbered places (`slot`), never as real cards. `seat()` lets a played card come out of it.
