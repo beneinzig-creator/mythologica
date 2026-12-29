@@ -22,7 +22,10 @@
 #tt .rtx i{display:inline-block;margin-top:14px;font:700 64px/1 'Cinzel Decorative',Cinzel,serif;font-style:normal;text-shadow:0 2px 3px #000,0 0 18px #000}
 #tt .ry i{color:#8fb0e6}#tt .rf i{color:#e0624a}
 #tt .rtx s{display:block;text-decoration:none;min-height:40px;margin-top:16px;font:italic 400 26px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}
-#tt .rtx .won s{font:700 34px/1.1 'Cinzel Decorative',Cinzel,serif;color:#ffe6a8}
+#tt .rtx .wins s{font:700 34px/1.1 'Cinzel Decorative',Cinzel,serif;color:#ffe6a8}
+#tt .rbn{position:absolute;left:0;top:0;width:112px;height:112px;pointer-events:none}#tt .rbn img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.8) saturate(.85) drop-shadow(3px 5px 3px #000c)}#tt .rbn i{position:absolute;left:6px;right:-10px;top:44px;bottom:-6px;background:radial-gradient(closest-side,#000d,#0000)}
+#tt .rqa{position:absolute;left:14px;top:762px;width:380px;text-align:center;opacity:0;transition:opacity .3s;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}#tt .rqa.on{opacity:1;pointer-events:auto}#tt .rqa b{display:block;font:italic 400 24px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}
+#tt .rqa button{font:700 25px/1.2 'Cinzel Decorative',Cinzel,serif;color:#e2c68c;background:none;border:0;padding:9px 14px;margin:0 4px;min-height:44px;cursor:var(--cup,pointer);text-shadow:0 1px 2px #000,0 0 8px #000,0 0 16px #000}#tt .rqa button:hover,#tt .rqa button:focus-visible{color:#fff1c8;outline:none}#tt .rqa button:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 #tt .rtx .lost b,#tt .rtx .lost i{opacity:.45}
 #tt .rtx p{margin:8px 0 0;font:italic 400 23px/1.2 'IM Fell English',serif;color:#d9ba7c;text-shadow:0 2px 5px #000}
 #tt .rtx p b{display:inline;font:inherit;font-style:normal;opacity:1!important}#tt .rtx p .up{color:#ffd98a}#tt .rtx p .dn{color:#f0a897}

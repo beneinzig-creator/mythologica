@@ -1,0 +1,11 @@
+{
+ "id": "prvarg",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1536x1024",
+ "refs": [
+  "places/odin_cap_st.webp",
+  "cards/narshld.jpg"
+ ],
+ "prompt": "Rough oil painting for a trading card, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge. The faces and hands are firmly drawn and readable at a small size, everything else is suggested and not described. Lopsided, unposed, seen as if by chance. Matte, dusty, old. The subject is large, close and unmistakable at a glance, its focal point near the centre, the background simple and dark. No aura, no rim light, no light rays, no sparkles, no fine detail, no smooth blending, no glossy fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no frame, no signature.\n\nWorld: Viking Age Norse myth: wool, fur, leather, iron, snow and long winter dusk. No horned helmets. A cold palette of slate blue, iron grey and bone white. The first attached picture shows who the man is: keep the same face, hair, beard and clothing, clearly the same person. Do not copy its smooth finish or its stiff pose. The last attached picture shows only the rough paint handling to use; ignore its subject.\n\nVargr, the outlaw, a man declared a wolf by law: a man, not a werewolf. The same lean, hollow-faced man with the short grey beard, his dark hood fallen back from his head, a ragged grey wolf pelt thrown over his shoulders. Waist-up and very close, he is wounded, one hand clamped to his bleeding side, a short axe low in the other, and he is just turning on whoever hurt him, head down, teeth bared, eyes straight at us. Falling snow, dark pines. Accent: dark blood red."
+}

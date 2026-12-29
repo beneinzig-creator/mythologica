@@ -1,14 +1,14 @@
 {
- "id": "tok_ody",
- "model": "gpt-image-2.5-sunburst",
+ "id": "n_tok",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The first attached picture is the bronze statue of Odysseus, a playing piece on a game map; the second shows the painted land it stands on. Paint the same statue NEW from a new viewpoint: Odysseus with crested helmet, cloak, spear and round owl shield, on a round stone-and-bronze base. VIEWPOINT, very important: seen from HIGH ABOVE, the eye looks steeply down at about 50 degrees: the round base shows its whole top as a WIDE OVAL almost as deep as it is broad, with only a narrow strip of its side below; we see the top of the helmet crest, the tops of the shoulders and the shield, the body strongly foreshortened, head large and nearest to us, feet small and lower. He looks up a little to the left, face readable. A very old, heavy, roughly cast lump of dark bronze: hammered, pitted, dull, blackened in the hollows, dirty green in places, worn bare to a dull brown shine only on the crest, shield rim and shoulder; big simple planes, few details, no fine pattern, no snow. The base is chipped, with dry mud and grass blades stuck to its lower edge. Warm low sunlight falls from the LEFT and slightly from our side; the right side is in deep shadow. Painted boldly in rough rustic oils: broad, dry, visible bristle and palette-knife strokes, thick crusted paint, big simple planes of light and dark, very few small details, soft lost edges, matte, muddy umber, ochre, soot and olive like the land in the painting of the hillside, with only a few rich accents. It has to read at the size of a thumbnail: one strong silhouette, large head, large hands, large weapon. Not a digital painting, not glossy, no crisp outlines, no rim light, no tiny ornament. A cut-out on a fully transparent background: whole, with clear empty space on all sides, no ground, no earth, no cast shadow, no scenery, no halo, no text.",
  "size": "1024x1536",
- "transparent": true,
- "references": [
-  "tok_odin.png (style)",
-  "tok_ody.png (previous version)",
-  "art/hall/hero_ody.png"
- ],
- "prompt": "One single object: a cast bronze statue of Odysseus, used as a heavy game piece, the same character and pose as the second attached picture but much better sculpted, with the face of the hero painting: short curled beard, crested Corinthian helmet pushed back, a heavy wool cloak pinned at the shoulder falling in a few big folds, bronze cuirass and greaves, a tall upright spear, a big round shield with a worn embossed owl. He stands weathered, broad and wary on a thick round bronze plinth of the same height and shape as Odin's, ringed with a single band of large carved Greek key pattern, with a little pale sea salt and sand caught on its rim. A thin warm amber rim of dusk light down his left side. Copy the metal, finish, level of carving and brushwork of the first attached picture, a bronze statue of Odin, so both look like one set by one master caster: strong clear anatomy, a stern readable face, crisp big planes, deep dark hollows, richly worked but with a bold simple silhouette that still reads when only a thumb tall. Old dark brown-black bronze from head to foot, dull green verdigris in the hollows, worn warm bronze only on the highest edges. Matte, aged, handmade, NOT gold, NOT shiny, NOT polished, no glow. Take only the style from Odin, none of his features, clothes, hat, raven or runes. Painted as a traditional oil painting with broad confident brush strokes that follow the forms, not dabbed or speckled. Seen from slightly above. Whole figure, weapon tip and plinth fully inside the picture with a small margin. Fully transparent background with clean edges, no halo, no cast shadow, no text.",
  "quality": "high",
- "v": 2
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "tok_ody.png",
+  "landref.png"
+ ]
 }

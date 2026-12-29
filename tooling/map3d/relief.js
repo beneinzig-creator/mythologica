@@ -52,7 +52,7 @@ const M3R=(()=>{
   const rp=[];for(const k in roads)roads[k].forEach((p,i)=>{if(i%2==0)rp.push(p)});
   // the ground takes its level from the nearest roads and stops, and is trodden flat beside them
   rp.forEach(p=>each(p.x,p.z,230,(o,d)=>{const w=1/Math.pow(d*d+90,2);sw[o]+=w;sh[o]+=w*p.y;if(d<dist[o])dist[o]=d;if(d<dr[o])dr[o]=d}));
-  const F0=fr?78:46;P.forEach(p=>each(p.x,p.z,fr?330:260,(o,d)=>{const q=Math.max(0,d-F0),w=5/Math.pow(q*q+90,2);sw[o]+=w;sh[o]+=w*p.y;if(d-F0<dist[o])dist[o]=d-F0;if(d-F0+6<dr[o])dr[o]=d-F0+6}));
+  /* a foe that changes its ground gets a wide flat place to do it in */const pad=fr&&opt.pad||[];P.forEach((p,i)=>{const F0=pad[i]||(fr?78:46);each(p.x,p.z,fr?252+F0:260,(o,d)=>{const q=Math.max(0,d-F0),w=5/Math.pow(q*q+90,2);sw[o]+=w;sh[o]+=w*p.y;if(d-F0<dist[o])dist[o]=d-F0;if(d-F0+6<dr[o])dr[o]=d-F0+6})});
   const gz0=-1010,gk=c.f/(D-gz0*CP),gx0=-yx*W*.325/gk,gw0=wk?Math.min(760,W*.235/gk):Math.min(560,W*.165/gk),gh0=gw0*SPR.fig0.r,gy0=skyY(H*(wk?.012:.045),gz0)-gh0;
   const h=new Float32Array(n),lev=new Float32Array(n),cap=new Float32Array(n).fill(1e4);
   // lines of sight: from every stop and road back to the eye, nothing may stand higher than the line
