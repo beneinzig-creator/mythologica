@@ -12966,7 +12966,7 @@ const AL=(()=>{
  const cards=ids=>{const L=[];for(const id of ids){if(!id||!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}return L};
  const dir=(d,re)=>man?Object.keys(man).filter(p=>p.startsWith(d)&&!p.slice(d.length).includes('/')&&(!re||re.test(p.slice(d.length)))):[];
  // who is fought across a table, and the folder of his paintings (tooling/table/)
- const TBW={"The Spider Cave":'spider',"The White Bone Spirit":'whitebone',"The Yellow Wind Ridge":'yellowwind'},
+ const TBW={"The Spider Cave":'spider',"The White Bone Spirit":'whitebone',"The Yellow Wind Ridge":'yellowwind',"The Gold and Silver Horn Kings":'hornkings',"The Heavenly Host":'heavenlyhost',"Red Boy":'redboy',"Erlang Shen, the Three-Eyed":'erlang',"Princess Iron Fan":'ironfan',"The Six-Eared Macaque":'macaque',"The Bull Demon King":'bulldemon',"The Buddha's Palm":'buddhapalm'},
   TBO={"Fenrir's Brood":'fenrir',"The Jotnar":'jotnar',"The Dwarven Forge":'forge',"Muspelheim":'muspelheim',"Hel's Legion":'hel',"Loki's Court":'loki',"The Norns":'norns',"Fáfnir, the Hoard-Dragon":'fafnir',"Jörmungandr, the World Serpent":'jormungandr',"The Wild Hunt":'wildhunt',"Hrungnir, the Stone-Hearted":'hrungnir'},
   TB={Polyphemus:'poly','Circe, Witch of Aeaea':'circe','The Sirens':'sirens','The Cicones':'cicones','The Shades of Hades':'shades','The Lotus-Eaters':'lotus','The Suitors':'suitors','Cattle of the Sun':'cattle','Hector, Tamer of Horses':'hector',Scylla:'scylla',Charybdis:'charybdis',...TBO,...TBW},TBH=n=>TBO[n]?'odin':TBW[n]?'wukong':'ody'; // and on whose table
  function realmFoes(r,web){const S=r=='act3'?A3:CHARS[r],F=[];
@@ -13448,7 +13448,15 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  // Sun Wukong's realm
  "The Spider Cave":{h:'wukong',id:'spider',back:'spider',big:'spdq',a:'She attacks!',b:'She blocks.'},
  "The White Bone Spirit":{h:'wukong',id:'whitebone',back:'whitebone',big:'bsp',a:'She attacks!',b:'She blocks.'},
- "The Yellow Wind Ridge":{h:'wukong',id:'yellowwind',back:'yellowwind',big:'ygen',a:'They attack!',b:'They block.'}},
+ "The Yellow Wind Ridge":{h:'wukong',id:'yellowwind',back:'yellowwind',big:'ygen',a:'They attack!',b:'They block.'},
+ "The Gold and Silver Horn Kings":{h:'wukong',id:'hornkings',back:'hornkings',big:'hgol',a:'They attack!',b:'They block.'},
+ "The Heavenly Host":{h:'wukong',id:'heavenlyhost',back:'heavenlyhost',big:'hgn',a:'They attack!',b:'They block.'},
+ "Red Boy":{h:'wukong',id:'redboy',back:'redboy',big:'rboy',a:'He attacks!',b:'He blocks.'},
+ "Erlang Shen, the Three-Eyed":{h:'wukong',id:'erlang',back:'erlang',big:'eerl',a:'He attacks!',b:'He blocks.'},
+ "Princess Iron Fan":{h:'wukong',id:'ironfan',back:'ironfan',big:'iprin',a:'She attacks!',b:'She blocks.'},
+ "The Six-Eared Macaque":{h:'wukong',id:'macaque',back:'macaque',big:'mac6',a:'He attacks!',b:'He blocks.'},
+ "The Bull Demon King":{h:'wukong',id:'bulldemon',back:'bulldemon',big:'bdk',a:'He attacks!',b:'He blocks.'},
+ "The Buddha's Palm":{h:'wukong',id:'buddhapalm',back:'buddhapalm',big:'plm',a:'He attacks!',b:'He blocks.'}},
  // what lies on the table for the hero you play: the two sides of the turn stone, and the things only he has
  KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife'],rod:['stave0','stave1']},wukong:{you:'monkey',foe:'demon',own:['staff0','staff1','seal_st','seal_tr','seal_lp'],rod:['staff0','staff1']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.7104,bell:1.6289,ship:1.0312,eye:1.0202};
@@ -13754,6 +13762,8 @@ function leave(again){if(!T.on)return;T.on=false;clear();tickOff();cur=null;H.cl
 T.leave=leave;
 T.before=()=>{if(T.on){if(T.want()&&G.e!==cur){leave();T.enter()}else if(!T.want()&&!(G&&G.e===cur&&['kleos','lost','victory'].includes(G.phase)&&!T.dead))leave()}else if(T.want())T.enter()};
 T.after=()=>{if(T.on&&GL)return spAfter();if(!T.on||ending)return;const ph=G.phase;if(!FIGHT.includes(ph)){ending=true;const s=note(ph);s.end=ph=='lost'?'lost':'won';if(s.end=='won'){const L=Q[Q.length-1]||last;if(L)for(const [u,it] of L.z)if(!s.z.has(u)&&it.zone=='eb'){s.z.set(u,it);s.order.eb.push(u)}}else s.pl=0;if(!last&&!Q.length){leave(1);return}Q.push(s)}else Q.push(note(ph));go()};
+// some foes answer your spell only after the game has drawn (Erlang, the Mimic Ape: +1/+1): look once more, and show it if anything changed
+T.again=()=>{if(!T.on||ending||GL||!FIGHT.includes(G.phase))return;const L=Q[Q.length-1]||last;if(!L)return;const s=note(G.phase);let d=s.z.size!=L.z.size||s.pl!=L.pl||s.el!=L.el;for(const [u,it] of s.z){const o=L.z.get(u);if(!o||o.html!==it.html||o.zone!==it.zone||o.dmg!==it.dmg){d=true;break}}if(d){Q.push(s);go()}};
 T.ev=(...a)=>{if(T.on)EV.push(a)};
 /* ---------- the hover scroll ---------- */
 // it lies right beside the card that is pointed at (where that card will come to rest), never on it, and on as little of the others as possible
@@ -13822,6 +13832,7 @@ if(TFT.want&&TFT.load){
  {const _e=enter;enter=function(s,c){TFT.ev('enter',c&&c.u);return _e.apply(this,arguments)}}
  {const _o=offer;offer=function(s,c){TFT.ev('offer',c&&c.u);return _o.apply(this,arguments)}}
  {const _f=fxRun;fxRun=function(p,c,t){TFT.ev('spell',c&&c.u,t&&typeof t=='object'?t.u:0);return _f.apply(this,arguments)}}
+ {const _c=cast;cast=function(){const r=_c.apply(this,arguments);try{TFT.again()}catch(e){}return r}}
  {const _r=render;render=function(){try{TFT.before()}catch(e){TFT.dead=true;TFT.on=false;document.documentElement.classList.remove('tfon')}const r=_r.apply(this,arguments);try{TFT.after()}catch(e){try{console.warn('table',e)}catch(_){}TFT.dead=true;TFT.leave(1)}
   // the paintings come quietly while you walk the map, for whoever waits next on it
   try{if(!TFT.on&&G&&(G.phase=='map'&&!G.a2&&!G.a3&&G.web||G.phase=='bossp')){const L=G.phase=='bossp'?TFT.gods():TFT.near(),k=L.join();if(L.length&&TFT.pre!==k){TFT.pre=k;setTimeout(async()=>{for(const n of L)try{await TFT.load(n)}catch(e){}},1500)}}}catch(e){}return r}}
