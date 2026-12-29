@@ -24,5 +24,5 @@ html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-si
 .cd.mdr>.pt .dg{height:1.05em!important}.cd.mdr>.pt{min-height:1.5em;font-size:15px!important}
 .cd.mdr>.pt{zoom:1.45!important}
 .monloot{position:relative;z-index:2;display:flex;gap:18px;justify-content:center;flex:1;align-items:center;min-height:0}
-.monloc.wake .monbg{transform-origin:38% 72%}.monloc.wake .monft{margin-top:auto}
+.monloc.wake .monft{margin-top:auto}
 .monlc{zoom:1.55}html.ph .monlc{zoom:1}html.ph .monloot{gap:8px}

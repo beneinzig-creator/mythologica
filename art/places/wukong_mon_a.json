@@ -1,0 +1,12 @@
+{
+ "id": "wukong_mon_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: in the UPPER RIGHT, about four fifths of the way across, on a high broken ledge of the drowned palace between the red pillars, stands a small precious miniature pagoda reliquary of old dark gold with an open front, and in it a single small pale round relic glowing softly, its light falling on the ledge and the nearest scales; it is whole, inside the picture, with dark water around it, and is the second thing one sees. The stone slab in the right foreground is gone; only quiet dark sand in shadow lies along the whole bottom edge. The top centre is quiet dark green water. The beast has NINE heads: the large head in front lies exactly as it does now, asleep with its eye closed, and the eight smaller heads, of the same kind, now lie heaped and draped over the beast's own thick coils behind it, limp and asleep, every eye closed, clearly to be seen and countable, four to the left and middle and four to the right; the coils carry scales and also ragged dark wet feathers, like a serpent and a great bird in one.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "mon_wukong_e.png"
+ ]
+}

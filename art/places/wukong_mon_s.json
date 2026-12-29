@@ -1,0 +1,13 @@
+{
+ "id": "wukong_mon_s",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: the beast STIRS: ONLY the large head in front has opened its eye a narrow slit, a dim amber gleam between the scaly lids, its brow drawn slightly down; a few more bubbles at its nostril. All eight smaller heads stay exactly as they are, asleep with closed eyes. The large head lies in exactly the same place with the same outline. Subtle and uneasy.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "wukong_mon_a (original)"
+ ],
+ "note": "Only the sleeper is taken from this painting; the rest is laid in from _a with a soft mask."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "pgrelic",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A new close painting from the same world as the attached painting, showing the same small treasure: a miniature pagoda reliquary of old dark gold with an open front, standing on a broken ledge under dark green water, and inside it one single small pale round relic, softly alight, its warm light falling on the inside of the little shrine and on a strand of weed. Composition: the reliquary fills most of the picture's height, in the middle, one bold clear shape that reads at a small size; dark simple water and the hint of a red pillar behind. Worn, tarnished, chipped, sacred. No beast, no person, no writing. The painting is opaque and reaches fully painted to all four edges and corners: no fading, no vignette, no empty or dark border. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "wukong_mon_a (original)"
+ ]
+}
