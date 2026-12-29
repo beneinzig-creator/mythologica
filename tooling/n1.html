@@ -13576,7 +13576,7 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  "The Buddha's Palm":{h:'wukong',id:'buddhapalm',back:'buddhapalm',big:'plm',a:'He attacks!',b:'He blocks.'}},
  // what lies on the table for the hero you play: the two sides of the turn stone, and the things only he has
  KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife'],rod:['stave0','stave1']},wukong:{you:'monkey',foe:'demon',own:['staff0','staff1','seal_st','seal_tr','seal_lp'],rod:['staff0','staff1']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
-const IDR=1.65,IDP={ody:[228,804,82],odin:[294,650,56],wukong:[294,650,56]};let idl=null,idz=null;
+const IDR=1.65,IDP={ody:[228,804,82],odin:[316,648,56],wukong:[316,648,56]};let idl=null,idz=null;
 const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={idol_ody:IDR,horn:.7104,bell:1.6289,ship:1.0312,eye:1.0202};
 const hero=()=>G&&G.ch||CH,fits=n=>FOES[n]&&(FOES[n].h||'ody')==hero();
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
@@ -14323,7 +14323,7 @@ function evOnly(r){return !!r&&EVO.has(typeof r=='object'?r.id:r)}
 
 /* ===== patch_prisoner: the Prisoner's own gifts ===== */
 Object.assign(D,{
-prauto:['Autolycus, Prince of Thieves',2,'C',4,4,'','Whenever it deals combat damage to the opponent, take a random card from their hand. It costs 0.','🗝️','N',2],
+prauto:['Autolycus, Prince of Thieves',2,'C',4,4,'','Whenever it deals combat damage to the opponent, take a random card from their hand. It costs\u00a00.','🗝️','N',2],
 prshare:["The Raiders' Share",0,'S',0,0,'','Gain 2 mana. Draw 2 cards.','🪙','N'],
 prvarg:['Vargr, the Outlaw',2,'C',4,3,'','Whenever you lose life, deal that much damage to the opponent.','🐺','N',2],
 prknots:['The Careful Knots',1,'S',0,0,'',"Tap target opposing army member. It doesn't untap for the rest of the fight.",'🪢','N'],

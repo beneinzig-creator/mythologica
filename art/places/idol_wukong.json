@@ -1,0 +1,12 @@
+{
+ "id": "idol_wukong",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1024x1536",
+ "refs": [
+  "table/horn.webp",
+  "table/jar0.webp",
+  "table/idol_odin.webp"
+ ],
+ "prompt": "The third attached picture shows a carving by another hand: match how crude and blocky its knife work is, but not its figure. A small wooden carving, a rough Chinese village folk carving: a seated old hermit with a round topknot and a long wedge of a beard, a crossed robe collar, sleeves hiding his hands folded in his lap, the knees two big blunt lumps. The face is only a few cuts: two slits for eyes, a simple nose, a short line for a mouth. No fine wrinkles, no fingers, no toes, no stitches, no patches, no realistic drapery: only big flat knife cuts. Faint old cinnabar red paint, mostly worn away, left in the grooves of the collar and robe. A human man: not a monkey, not the Buddha, no halo, no lotus. It is something a prisoner whittled with a bad knife out of one billet of dark, hand-worn wood: big flat uneven knife cuts, a split in the grain, lopsided, slightly clumsy, touching. It stands on its own rough block base, carved from the same piece, the base at the very bottom. Seen straight from the front, a little from above. A bold simple chunky silhouette with thick limbs and a large head, because it will be shown very small. Its whole height including the base is about one and two thirds times its greatest width, so it is stocky and broad, not slender. One single thing, a cut-out on a fully transparent background, whole, nothing cropped: no ground, no cast shadow, no scenery, no halo, crisp clean outline. Dim warm lamplight from the upper left. Exactly the hand and palette of the attached paintings of a horn and a jar: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting showing through, dirty yellowed varnish. Dark, heavy, matte. Not a digital painting, no glossy CGI look. No text, no letters, no numbers."
+}

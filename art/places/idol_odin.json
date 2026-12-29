@@ -1,0 +1,11 @@
+{
+ "id": "idol_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "quality": "high",
+ "size": "1024x1536",
+ "refs": [
+  "table/horn.webp",
+  "table/jar0.webp"
+ ],
+ "prompt": "A small wooden carving, a Norse carved post figure like the old wooden gods found in bogs: a stumpy hooded man with a long beard cut in deep straight grooves, heavy brow, deep eye sockets, both hands folded on his belly, the body scarcely freed from the post. It is something a prisoner whittled with a bad knife out of one billet of dark, hand-worn wood: big flat uneven knife cuts, a split in the grain, lopsided, slightly clumsy, touching. It stands on its own rough block base, carved from the same piece, the base at the very bottom. Seen straight from the front, a little from above. A bold simple chunky silhouette with thick limbs and a large head, because it will be shown very small. Its whole height including the base is about one and two thirds times its greatest width, so it is stocky and broad, not slender. One single thing, a cut-out on a fully transparent background, whole, nothing cropped: no ground, no cast shadow, no scenery, no halo, crisp clean outline. Dim warm lamplight from the upper left. Exactly the hand and palette of the attached paintings of a horn and a jar: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, dark umber underpainting showing through, dirty yellowed varnish. Dark, heavy, matte. Not a digital painting, no glossy CGI look. No text, no letters, no numbers."
+}

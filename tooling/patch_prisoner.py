@@ -16,7 +16,7 @@ _pr(" if(ok())foe?enemyTurn():startP()}"," if(ok())G.fst=='e'?enemyTurn():startP
 _pr("()=>my===tok&&T.on);if(my!==tok)return}clock+=.01}","()=>my===tok&&T.on);if(my!==tok)return;if(G.rsp)Object.assign(S,note(G.phase))}clock+=.01}")
 # ---- the carving on the table ----
 _pr("AR={horn:.7104,bell:1.6289,","AR={idol_ody:IDR,horn:.7104,bell:1.6289,")
-_pr("const D0=1000,Y0=232,","const IDR=1.65,IDP={ody:[228,804,82],odin:[294,650,56],wukong:[294,650,56]};let idl=null,idz=null;\nconst D0=1000,Y0=232,")
+_pr("const D0=1000,Y0=232,","const IDR=1.65,IDP={ody:[228,804,82],odin:[316,648,56],wukong:[316,648,56]};let idl=null,idz=null;\nconst D0=1000,Y0=232,")
 _pr("horn.e.classList.add('prop');","idl=spr(228,804,82,['idol_ody']);idl.e.classList.add('idl');idz=document.createElement('div');idz.className='zn idz';hot.appendChild(idz);horn.e.classList.add('prop');")
 _pr("H.classList.add('tfon');R.style.display='';","{const p=IDP[hero()]||IDP.ody,h=p[2]*IDR;Object.assign(idl,{X:p[0],Y:p[1],W:p[2]});idl.e.style.width=p[2]+'px';idl.e.style.height=h+'px';put(idl.im[0],DIR+'idol_'+(IDP[hero()]?hero():'ody')+'.webp');idz.style.cssText=`left:${p[0]-p[2]*.6}px;top:${p[1]-h*.55}px;width:${p[2]*1.2}px;height:${h*1.1}px`;idz.dataset.stip=PROWE;idz.setAttribute('role','img');idz.setAttribute('aria-label',PROWE);idolSet(G.owe==1)}H.classList.add('tfon');R.style.display='';")
 _pr("/* ---------- where a card rests ---------- */","""const idolSet=on=>{if(!idl)return;gsap.killTweensOf(idl);Object.assign(idl,{r:0,q:1,sx:1,dy:0});idl.e.style.opacity=on?1:0;idl.e.classList.remove('lit');idz.style.display=on?'':'none'};
@@ -29,7 +29,7 @@ _pr(" if(!blow){dead();hurt()}\n"," if(!blow){dead();hurt()}if(P.owe==1&&S.owe==
 _JSPR=r"""
 /* ===== patch_prisoner: the Prisoner's own gifts ===== */
 Object.assign(D,{
-prauto:['Autolycus, Prince of Thieves',2,'C',4,4,'','Whenever it deals combat damage to the opponent, take a random card from their hand. It costs 0.','🗝️','N',2],
+prauto:['Autolycus, Prince of Thieves',2,'C',4,4,'','Whenever it deals combat damage to the opponent, take a random card from their hand. It costs\u00a00.','🗝️','N',2],
 prshare:["The Raiders' Share",0,'S',0,0,'','Gain 2 mana. Draw 2 cards.','🪙','N'],
 prvarg:['Vargr, the Outlaw',2,'C',4,3,'','Whenever you lose life, deal that much damage to the opponent.','🐺','N',2],
 prknots:['The Careful Knots',1,'S',0,0,'',"Tap target opposing army member. It doesn't untap for the rest of the fight.",'🪢','N'],
