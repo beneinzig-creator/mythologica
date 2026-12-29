@@ -21,7 +21,7 @@ function ends(S){const won=S.end=='won',z=new Map(),nm=G.e.nm||'the guardian',my
  if(!still()){gsap.from(m.lastChild,{y:-190,opacity:0,duration:.42,delay:.75,ease:'power3.in'});gsap.from(m.firstChild,{opacity:0,scale:.6,duration:.42,delay:.75,ease:'power3.in'});call(1.17,()=>{boomEnd(won)})}
  try{SFX.play(won?'fanfare':'dirge')}catch(e){}
  const lay=(t,x,y,w,f,d)=>{const l=slip(t,x,y,w,{'data-fin':f});spLay(l,d);GL.sl[0].push(l);return l};
- if(won)lay('Continue to Act II',SPX,712,250,'a2',1.25);const y=won?788:732;lay('New run',SPX-108,y,196,'new',1.33);lay('Copy run report',SPX+108,y,196,'rep',1.4);
+ if(won)lay('Continue to Act II',SPX,712,250,'a2',1.25);const y=won?788:732;lay('New run',SPX-128,y,196,'new',1.33);lay('Copy run report',SPX+108,y,236,'rep',1.4);
  say(s2);ask='';askB=[];write();props(s2);if(won){const b=bell.e;b.classList.add('use');b.classList.remove('off');b.dataset.fin='a2';b.dataset.stip='Continue to Act II';b.setAttribute('role','button');b.setAttribute('aria-label','Continue to Act II')}wake(3.4)}
 const boomEnd=won=>{gsap.fromTo(shake,{v:won?7:5},{v:0,duration:.5,ease:'power3.out'});fx.push({t:clock,d:.9,n:won?34:16,x:SPX,y:560,v:110,up:won?60:20,f:won?120:60});wake(1.1);snd('thud')};
 function endClear(){if(GL&&GL.th){gsap.killTweensOf([...GL.th.children]);GL.th.remove()}if(R)R.classList.remove('fell');if(bell)delete bell.e.dataset.fin}

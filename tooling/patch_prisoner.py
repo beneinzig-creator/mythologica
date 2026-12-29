@@ -7,7 +7,7 @@ def _pr(a,b,n=1):
 # the hover of a card tied down
 _pr("L.push(c.frz?'Frozen: tapped and skips its next untap.'","L.push(c.tied?\"Tied down: it doesn't untap for the rest of the fight.\":c.frz?'Frozen: tapped and skips its next untap.'")
 # who has the extra card: it goes back if the wheel is spun again
-_pr("draw(G.fst=='p'?G.e:G.p,1)}\n/* the wheel, once","{const q=G.fst=='p'?G.e:G.p;draw(q,1);G.ftx=q.hand.length?q.hand[q.hand.length-1].u:0;G.rsp=0}}\n/* the wheel, once")
+_pr("const n=ftCards(G.fst);if(n)draw(G.fst=='p'?G.e:G.p,n)}","G.rsp=0;ftExtra()}\n/* the cards for whoever goes second, remembered in G.ftx: a second spin takes them back */\nfunction ftExtra(){const n=ftCards(G.fst),q=G.fst=='p'?G.e:G.p,h=q.hand.map(c=>c.u);if(n)draw(q,n);G.ftx=q.hand.map(c=>c.u).filter(u=>!h.includes(u))}")
 _pr("function ftGo(){const foe=G.fst=='e',wheel=typeof ftSpin=='function'&&!G.tut;","function ftGo(){const wheel=typeof ftSpin=='function'&&!G.tut;if(!wheel&&prMay()&&G.fst=='e')ftAgain();const foe=G.fst=='e';")
 # the fight waits as long as you think about it, and starts with whoever the last spin named
 _pr("await Promise.race([ftSpin(G.fto,G.fst),wait(20000)])","await Promise.race([ftSpin(G.fto,G.fst),prWait(20000)])")
@@ -73,14 +73,14 @@ const PRBONE='Once each fight, you may spin again to decide who goes first.';
 let prAsk=0;
 const prMay=()=>!!(G&&G.knu&&!G.rsp&&!G.hs&&!G.tut&&!G.turn&&G.fto>0&&G.fto<100);
 const prWait=async ms=>{for(let t=0;t<ms;t+=200){await wait(200);if(prAsk)t-=200}};
-/* the second spin is fixed by the same seed, so loading the game again changes nothing. The extra card goes to whoever is second now */
+/* the second spin is fixed by the same seed, so loading the game again changes nothing. The extra cards go to whoever is second now */
 function ftAgain(){G.rsp=1;const s=ftSeed;let v;ftSeed=()=>s()+'again';try{v=ftRoll()}finally{ftSeed=s}const w=v<G.fto?'p':'e';
- if(w!=G.fst){const a=G.fst=='p'?G.e:G.p,b=a===G.p?G.e:G.p,i=a.hand.findIndex(c=>c.u===G.ftx);G.fst=w;G.deal69=1;try{if(a.hand.length)a.deck.push(a.hand.splice(i<0?a.hand.length-1:i,1)[0]);draw(b,1);G.ftx=b.hand.length?b.hand[b.hand.length-1].u:0}finally{G.deal69=0}}
+ if(w!=G.fst){const a=G.fst=='p'?G.e:G.p,X=G.ftx||[];G.fst=w;G.deal69=1;try{a.hand.filter(c=>X.includes(c.u)).reverse().forEach(c=>a.deck.push(c));a.hand=a.hand.filter(c=>!X.includes(c.u));ftExtra()}finally{G.deal69=0}}
  log('The Crooked Knucklebone: the wheel spins again. '+(w=='p'?'You take the first turn.':G.e.nm+': first turn.'));return w}
 if(typeof ftSpin=='function'&&typeof document!='undefined'&&document.body){
  /* the question, over the table or the old screen. true: spin again */
  window.prOffer=()=>new Promise(done=>{if(!prMay())return done(false);prAsk=1;const g=G,d=document.createElement('div');d.id='pra';d.setAttribute('role','dialog');d.setAttribute('aria-label','The Crooked Knucklebone');
-  d.innerHTML=`<div class="prb"><img src="art/game/places/pr_bone.webp" alt="" draggable="false"><h2>The Crooked Knucklebone</h2><p>${G.fst=='p'?'You go first.':'You go second, with an extra card.'} Spin again?</p><div><button class="pr1">Spin again</button><button class="pr0">Keep it</button></div></div>`;
+  d.innerHTML=`<div class="prb"><img src="art/game/places/pr_bone.webp" alt="" draggable="false"><h2>The Crooked Knucklebone</h2><p>${G.fst=='p'?'You go first'+ftBowT():'You go second, '+ftXt('e')}. Spin again?</p><div><button class="pr1">Spin again</button><button class="pr0">Keep it</button></div></div>`;
   const end=v=>{if(!d.isConnected)return;clearInterval(iv);removeEventListener('keydown',key,true);prAsk=0;d.classList.add('bye');setTimeout(()=>d.remove(),220);if(v&&G===g){try{SFX.play('dice')}catch(e){}ftAgain()}else if(G===g)G.rsp=0;done(v&&G===g)},key=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();end(false)}},iv=setInterval(()=>{if(G!==g)end(false)},300);
   d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)end(b.className=='pr1')});for(const n of['pointerdown','mousedown'])d.addEventListener(n,e=>e.stopPropagation());addEventListener('keydown',key,true);document.body.appendChild(d);d.querySelector('.pr1').focus({preventScroll:true})});
  let done=null;
