@@ -236,6 +236,7 @@ exec(open(S+'patch_firstwheel.py',encoding='utf-8').read())
 exec(open(S+'patch_roulette.py',encoding='utf-8').read())
 exec(open(S+'patch_unblock.py',encoding='utf-8').read())
 exec(open(S+'patch_duelfoes.py',encoding='utf-8').read())
+exec(open(S+'patch_eventonly.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
