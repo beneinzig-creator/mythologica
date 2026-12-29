@@ -2,7 +2,8 @@
    and a marble decides. It only shows the result it is given (patch_firstturn.py decides). See ROULETTE.md. */
 const RLT=(()=>{const DIR='art/game/roulette/',D0=1000,Y0=232,TH=32*Math.PI/180,MID=307,sin=Math.sin,cos=Math.cos,PI=Math.PI;
 const SZ=1000,RAD=254,SC=RAD*2/SZ,ROT=.545;// the wheel is drawn SZ wide and lies on the table with radius RAD; ROT: the turning part
-const SPEED=1.12,X={busy:false};let im=null,imh='',el=null,skip=0;
+const SPEED=1.12,X={busy:false,ask:null};/* ask {may,img,name,on,go,no}: something beside the wheel that lets it turn once more (patch_prisoner.py) */
+let im=null,imh='',el=null,skip=0;
 const still=()=>typeof RMO=='function'&&RMO()||document.documentElement.classList.contains('rmo');
 const snd=(n,...a)=>{try{SFX.play(n,...a)}catch(e){}};
 const own={odin:['hub'],wukong:['hub']},who=()=>typeof G!='undefined'&&G&&G.ch||'ody';// what a hero has of his own; the rest is Odysseus's
@@ -51,36 +52,47 @@ function build(I,odds,foe,red){const tt=document.getElementById('tt'),q=s=>tt.qu
  const b=I.bowl.cloneNode();b.className='rbo';el.bo=lay(b,28);
  // the marble on the running track lies above the bowl's picture, in a pocket below its edge
  const mods=(G.ftu||[]).filter(x=>x.t).slice(-3).map(x=>`<p><b class="${x.n<0?'dn':'up'}">${x.n<0?'\u2212':'+'}${Math.abs(x.n)}</b> ${String(x.t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p>`).join('');
- el.txt=mk('rtx',el.oc,`<div class="ry"><b>You</b><i>${odds}%</i><s></s>${mods}</div><div class="rf"><b>${foe.split(',')[0]}</b><i>${100-odds}%</i><s></s></div>`);return el}
+ el.txt=mk('rtx',el.oc,`<div class="ry"><b>You</b><i>${odds}%</i><s></s>${mods}</div><div class="rf"><b>${foe.split(',')[0]}</b><i>${100-odds}%</i><s></s></div>`);
+ if(X.ask&&X.ask.may()){el.bn=mk('rbn',el.rp,`<i></i><img src="${X.ask.img}" alt="" draggable="false">`);el.qa=mk('rqa',el.oc,`<b>${X.ask.name}</b><div><button class="rq1">Spin again</button><button class="rq0">Keep it</button></div>`);el.qa.inert=true}return el}
 function unbuild(){if(!el)return;for(const e of[...el.flat,el.plane])e.style.transform='';for(const e of el.flat)e.style.opacity='';for(const e of[el.foe,el.dk,el.ov])e.remove();el.cam.style.scale=el.cam.style.translate='';el.tt.classList.remove('rl');el=null}
 const io=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2,cl=x=>x<0?0:x>1?1:x;
 /* ---- one spin: resolves when the table lies as it did ---- */
 X.play=async(odds,win,foe,alive,rnd=Math.random)=>{if(X.busy)return;X.busy=true;skip=0;let off=()=>{};
  try{const I=await load();if(!alive())return;const N=RSIM.N;let k=Math.round((100-odds)/100*N);if(odds<100&&!k)k=1;if(odds>0&&k==N)k=N-1;if(win=='e'&&!k)k=1;if(win=='p'&&k==N)k=N-1;
-  const many=/^The .*s$/.test(foe);const S=RSIM.good(rnd,3.5,4.1),lay=RSIM.lay(k),mine=lay.map((r,i)=>[r,i]).filter(x=>x[0]==(win=='e')).map(x=>x[1]),pick=mine[Math.floor(rnd()*mine.length)%mine.length],red=lay.map((_,i)=>lay[RSIM.mod(i-S.pocket+pick,N)]);
+  const many=/^The .*s$/.test(foe);let S=RSIM.good(rnd,3.5,4.1),off0=0,asked=0,ans=null,b0=null;const lay=RSIM.lay(k),mine=lay.map((r,i)=>[r,i]).filter(x=>x[0]==(win=='e')).map(x=>x[1]),pick=mine[Math.floor(rnd()*mine.length)%mine.length],red=lay.map((_,i)=>lay[RSIM.mod(i-S.pocket+pick,N)]);
   build(I,odds,foe,red);el.tt.classList.add('rl');X.last={odds,win,red,pocket:S.pocket,t:S.t};
-  const click=e=>{if(e.type=='keydown'&&!['Enter',' ','Escape'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();skip++};
+  const click=e=>{if(asked==1){const q=e.target.closest&&e.target.closest('.rqa button');if(e.type=='keydown'){if(e.key=='Escape')ans='no';else if(q||e.key=='Tab')return;else return}else if(q)ans=q.className=='rq1'?'go':'no';e.preventDefault();e.stopImmediatePropagation();return}if(e.type=='keydown'&&!['Enter',' ','Escape'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();skip++};
   for(const n of['click','keydown'])addEventListener(n,click,true);off=()=>{for(const n of['click','keydown'])removeEventListener(n,click,true)};
-  const R=S.t/SPEED,A={tilt:[.55,.95],down:[.95,.5],go:1.5};A.end=A.go+R;A.lift=A.end+1.55;A.back=[A.lift+.12,.75];A.done=A.lift+.87;const RM=still();
+  let R=S.t/SPEED;const A={tilt:[.55,.95],down:[.95,.5],go:1.5};A.end=A.go+R;A.lift=A.end+1.55;A.back=[A.lift+.12,.75];A.done=A.lift+.87;const RM=still();
   let t=RM?A.end:0,was=performance.now(),land=0,said=0,hi=0,shown=0;
-  const frame=()=>{const n=performance.now(),dt=Math.min(.05,(n-was)/1000);was=n;t+=dt;if(skip==1&&t<A.end){t=A.end;hi=S.hits.length;land=1}else if(skip>1&&t<A.lift)t=A.lift;if(RM&&t>A.lift)t=A.done;
+  const frame=()=>{const n=performance.now(),dt=Math.min(.05,(n-was)/1000);was=n;t+=dt;if(asked==1){skip=0;A.lift=t+1;/* the wheel waits for the answer */
+    if(ans){asked=2;el.qa.classList.remove('on');el.qa.inert=true;if(ans=='no'){X.ask.no();A.lift=t+.2}else{const ra=el.ra;win=X.ask.go();snd('dice');b0=t;
+     // the same wheel and the same colours: only the marble is thrown anew, until it rests in the winner's
+     let n=0;do S=RSIM.good(rnd,3.5,4.1);while(red[S.pocket]!=(win=='e')&&++n<400);
+     R=S.t/SPEED;A.go=RM?t-R:t+.95;A.end=A.go+R;A.lift=A.end+1.55;off0=ra-RSIM.rotor(RM?S.t:0)-(RM?0:1.55*.95*SPEED);said=hi=0;if(RM)hi=S.hits.length;for(const e of[...el.txt.children]){e.classList.remove('wins','lost');e.querySelector('s').textContent=''}}
+     A.back[0]=A.lift+.12;A.done=A.lift+.87}
+    else{A.back[0]=A.lift+.12;A.done=A.lift+.87}}
+   if(skip==1&&t<A.end){t=A.end;hi=S.hits.length;land=1}else if(skip>1&&t<A.lift)t=A.lift;if(RM&&t>A.lift)t=A.done;
    const u=RM?1:io((t-A.tilt[0])/A.tilt[1])-io((t-A.back[0])/A.back[1]);look(u,RM?1:1+.34*(1-io(t/1.15)));
    // set down on the cloth, and taken up again
    const d=cl((t-A.down[0])/A.down[1]),up=cl((t-A.lift)/.42),h=RM?0:(1-d*d*d)*190+up*(2-up)*150,al=RM?0:Math.pow(1-d,2)*620+up*up*700,o=RM?1:cl(d*4)*(1-up);
    el.w.style.transform=`translate3d(0,${MID+al}px,${h}px)`;for(const e of el.w.children)e.style.opacity=e.classList.contains('rba')?e.style.opacity:o;el.sh.style.opacity=o*(1-h/700);el.sh.style.transform=`translate(-50%,-50%) translate3d(${14+h*.08}px,${MID+al+18+h*.2}px,1px) scale(${SC*(1+h*.0006)})`;
    el.dk.style.opacity=o;for(const e of el.flat)if(e.matches('.objs'))e.style.opacity=o?1-.8*o:'';el.txt.style.opacity=RM?1:cl((t-A.go+.15)/.3)*(1-cl((t-A.lift)/.2));
    if(!land&&t>=A.down[0]+A.down[1]){land=1;snd('impact');snd('crack');if(!RM)gsap.fromTo(el.st,{y:5},{y:0,duration:.25,ease:'elastic.out(1,.4)'})}
-   const s=Math.max(0,(t-A.go)*SPEED),rs=Math.min(s,S.t)+(s>S.t?(s-S.t)*.45:0),rt=(t-A.go)*SPEED<0?(t-A.go)*SPEED:0,ra=RSIM.rotor(Math.min(s,S.t))+(s>S.t?RSIM.rotorV(S.t)*(1-Math.exp(-(s-S.t)*1.1))/1.1:0)-1.55*rt;
+   const s=Math.max(0,(t-A.go)*SPEED),rs=Math.min(s,S.t)+(s>S.t?(s-S.t)*.45:0),rt=(t-A.go)*SPEED<0?(t-A.go)*SPEED:0,ra=RSIM.rotor(Math.min(s,S.t))+(s>S.t?RSIM.rotorV(S.t)*(1-Math.exp(-(s-S.t)*1.1))/1.1:0)-1.55*rt+off0;el.ra=ra;
+   // the bone lies on the cloth; when it is used it is thrown, turns over twice and lies still
+   if(el.bn){const w=b0==null?0:cl((t-b0)/.7),j=Math.abs(Math.sin(w*PI*2))*(1-w);el.bn.style.opacity=o;el.bn.style.transform=`translate(-50%,-50%) translate3d(${-398+w*34}px,${462+al-w*22}px,1px)`;el.bn.lastChild.style.transform=RM?'':`translateY(${-j*46}px) rotate(${w*700}deg) scale(${1+j*.22})`;el.bn.firstChild.style.opacity=1-j*.6}
    el.ro.style.transform=`translate(-50%,-50%) translateZ(${el.ro.z}px) rotate(${ra}rad) scale(${SC})`;
-   const live=t>=A.go-.12;el.gh.forEach((b,i)=>{const at=Math.max(0,s-i*.011);let r,a,z;if(at>=S.t){const e=S.P[S.P.length-1];r=e[0];a=e[1]-RSIM.rotor(S.t)+ra;z=0}else{const f=at*RSIM.HZ,j=Math.min(S.P.length-1,f|0),p=S.P[j],m=S.P[Math.min(S.P.length-1,j+1)],w=f-j;r=p[0]+(m[0]-p[0])*w;a=p[1]+(m[1]-p[1])*w;z=p[2]+(m[2]-p[2])*w}
+   const live=t>=A.go-.12;el.gh.forEach((b,i)=>{const at=Math.max(0,s-i*.011);let r,a,z;if(at>=S.t){const e=S.P[S.P.length-1];r=e[0];a=e[1]-RSIM.rotor(S.t)+ra;z=0}else{const f=at*RSIM.HZ,j=Math.min(S.P.length-1,f|0),p=S.P[j],m=S.P[Math.min(S.P.length-1,j+1)],w=f-j;r=p[0]+(m[0]-p[0])*w;a=p[1]+(m[1]-p[1])*w+off0;z=p[2]+(m[2]-p[2])*w}
     const drop=cl((A.go-t)/.12),slope=cl((r-RSIM.RO)/(RSIM.RT-RSIM.RO)),lz=r>RSIM.RO-.03?29+slope*3:19;
     b.style.transform=`translate(-50%,-50%) translate3d(${Math.cos(a)*r*RAD}px,${Math.sin(a)*r*RAD}px,${lz+z*90+drop*60}px) scale(${SC*(1+z*2.2)})`;b.style.opacity=!live||o<1?(i?0:live?o:0):i?(s<S.t?.24-.035*i:0):1;b.style.filter=i?'':`drop-shadow(${3+z*90}px ${5+z*150}px ${4+z*50}px #000d)`});
    while(hi<S.hits.length&&s>=S.hits[hi][0]){snd('click',S.hits[hi][1]);hi++}
-   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('won');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first'+ftBowT():many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
+   if(!said&&t>=A.end+.12){said=1;X.shown=G.e;const y=el.txt.firstChild,f=el.txt.lastChild,W=win=='p'?y:f,L=win=='p'?f:y;W.classList.add('wins');L.classList.add('lost');W.querySelector('s').textContent=win=='p'?'You go first'+ftBowT():many?'Go first':'Goes first';L.querySelector('s').textContent=win=='p'?(many?'Start ':'Starts ')+ftXt(win):'You start '+ftXt(win);snd('chime')}
+   if(said&&!asked&&el.qa&&t>=A.end+(RM?.2:.75)&&X.ask.may()){asked=1;X.ask.on();el.qa.inert=false;el.qa.classList.add('on');el.qa.querySelector('button').focus({preventScroll:true})}
    X.t=t;return t<A.done};
   X.marks=A;
   await new Promise(ok=>{const f=()=>{let more=false;try{more=alive()&&frame()}catch(e){try{console.warn('roulette',e)}catch(_){}}if(!more){gsap.ticker.remove(f);ok()}};gsap.ticker.add(f);f()})}
- catch(e){try{console.warn('roulette',e)}catch(_){}}finally{off();unbuild();X.busy=false}};
+ catch(e){try{console.warn('roulette',e)}catch(_){}}finally{off();if(X.ask&&X.ask.end)X.ask.end();unbuild();X.busy=false}};
 return X})();
 /* the rule asks for the wheel through ftSpin. On the table this wheel has its turn before the cards are dealt, so here it only waits for that.
    Fights on the old screen, and a table whose roulette pictures did not load, show the painted wheel of patch_firstwheel.py */
