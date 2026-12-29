@@ -232,7 +232,7 @@ const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
  if(nd.t=='occult')return ritInit(nd).map(k=>[k,RIT[k].n,ritPrice(k),RIT[k].t,ritWhy(nd,k)]);
  if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He may thank you, or he may not. More often he does','']);
- if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+4 max life','']);x.push(['bathe','Bathe','Nothing','Heal 10 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':''])}
+ if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+6 life and +6 max life','']);x.push(['bathe','Bathe','Nothing','Heal to full',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 action points','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
  return x}
 /* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
@@ -262,8 +262,8 @@ function evSwap(){const u=mkNode().used,cur=evGuards()[0],o=evBosses().filter(i=
 function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='oracle')return k=='fog'?evLift():k=='ask'?evAsk():k=='swap'?evSwap():0;if(nd.t=='den')return denPlay(k);if(nd.t=='cache'||nd.t=='grave')return evTake(nd,+k.slice(1));if(nd.t=='library')return evLib(nd,k);const o=evOpts(nd).find(x=>x[0]==k);if(!o||u.t||o[4])return render();if(nd.t=='occult')return ritGo(k);
  if(k=='free')return capFree();
  if(k=='rest'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+8);return evEnd('You heal '+(p.life-b)+' life.')}
- if(k=='drink'){p.max+=4;p.life+=4;return evEnd('You gain 4 max life. You now have '+p.life+'/'+p.max+' life.')}
- if(k=='bathe'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+10);return evEnd('You heal '+(p.life-b)+' life.')}
+ if(k=='drink'){p.max+=6;p.life+=6;return evEnd('You gain 6 life and 6 max life. You now have '+p.life+'/'+p.max+' life.')}
+ if(k=='bathe'){const b=p.life;p.life=Math.max(b,p.max);return evEnd('You heal '+(p.life-b)+' life.')}
  if(k=='gift'){G.act+=2;return evEnd('You gain 2 action points.')}
  if(k=='games')return evGo({k:'champ'});
 }
@@ -345,7 +345,7 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
  if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
-const EVTIP={captive:'Set him free or walk on. Most are grateful. Some are not.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +4 max life, or bathe to heal 10 life.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
+const EVTIP={captive:'Set him free or walk on. Most are grateful. Some are not.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
 {const _t=nodeTip;nodeTip=function(n){if(n&&EV[n.t]){const s=evSeen();return `<b>${evInfo(n.t)[0]}</b><br><i>${EV[n.t].n}</i><br>${n.t=='oracle'&&G.web.osw?'The guardian was changed. No one will say to whom.':n.t=='oracle'&&s?'The guardian is '+s+'. You may still change it, but you will not learn to whom.':EVTIP[n.t]+(n.done?'<br><i>You have already used this place.</i>':'')}`}
  const r=_t.apply(this,arguments);if(n&&n.t=='start'){const s=evSeen();if(s)return r+'<br><i>The Oracle named '+s+'.</i>'}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.bl)L.push('Blood Pact: costs 2 life instead of mana.');return _t.apply(this,arguments)}}

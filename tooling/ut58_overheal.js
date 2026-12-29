@@ -25,8 +25,8 @@ R(`G.e={life:29,max:30,ovr:0};fGain(G.e,5)`);ok('opponents stop at theirs',R(`G.
 const chest=l=>R(`G.phase='map';G.p.max=24;G.p.life=${l};G.act=1;chOpen('heal');[G.p.life,G.act].join()`);
 ok('chest heals 5, up to the maximum',chest(10)==='15,1'&&chest(22)==='24,1');
 ok('chest at full life gives an action instead',chest(24)==='24,2');
-R(`G.p.max=20;G.p.life=20;G.p.max+=4;G.p.life+=4`);ok('Fountain: +4 max life gives 24/24',R(`G.p.life+'/'+G.p.max`)==='24/24');
-R(`{const s=JSON.parse(JSON.stringify(G.p));G.p.life=s.life;G.elt=0;G.boss=0;G.rt[G.fi]=1;fight();render()}`);ok('24 life is kept into a fight',R(`G.p.life`)===24);
-R(`G.p.life-=6;fGain(G.p,20)`);ok('and healing in it stops at 24',R(`G.p.life`)===24);
+R(`G.p.max=20;G.p.life=20;G.p.max+=6;G.p.life+=6`);ok('Fountain: +6 max life gives 26/26',R(`G.p.life+'/'+G.p.max`)==='26/26');
+R(`{const s=JSON.parse(JSON.stringify(G.p));G.p.life=s.life;G.elt=0;G.boss=0;G.rt[G.fi]=1;fight();render()}`);ok('26 life is kept into a fight',R(`G.p.life`)===26);
+R(`G.p.life-=6;fGain(G.p,20)`);ok('and healing in it stops at 26',R(`G.p.life`)===26);
 ok("Odin's Rage-safe heal gives the full amount",R(`hcap(G.p,5)`)===5);
 console.log(f?'FAILED '+f:'ALL OK ('+n+' checks)');if(f)process.exitCode=1;

@@ -11203,7 +11203,7 @@ const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
  if(nd.t=='occult')return ritInit(nd).map(k=>[k,RIT[k].n,ritPrice(k),RIT[k].t,ritWhy(nd,k)]);
  if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He may thank you, or he may not. More often he does','']);
- if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+4 max life','']);x.push(['bathe','Bathe','Nothing','Heal 10 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':''])}
+ if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+6 life and +6 max life','']);x.push(['bathe','Bathe','Nothing','Heal to full',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 actions','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
  return x}
 /* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
@@ -11233,8 +11233,8 @@ function evSwap(){const u=mkNode().used,cur=evGuards()[0],o=evBosses().filter(i=
 function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='oracle')return k=='fog'?evLift():k=='ask'?evAsk():k=='swap'?evSwap():0;if(nd.t=='den')return denPlay(k);if(nd.t=='cache'||nd.t=='grave')return evTake(nd,+k.slice(1));if(nd.t=='library')return evLib(nd,k);const o=evOpts(nd).find(x=>x[0]==k);if(!o||u.t||o[4])return render();if(nd.t=='occult')return ritGo(k);
  if(k=='free')return capFree();
  if(k=='rest'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+8);return evEnd('You heal '+(p.life-b)+' life.')}
- if(k=='drink'){p.max+=4;p.life+=4;return evEnd('You gain 4 max life. You now have '+p.life+'/'+p.max+' life.')}
- if(k=='bathe'){const b=p.life,cap=Math.max(b,p.max);p.life=Math.min(cap,b+10);return evEnd('You heal '+(p.life-b)+' life.')}
+ if(k=='drink'){p.max+=6;p.life+=6;return evEnd('You gain 6 life and 6 max life. You now have '+p.life+'/'+p.max+' life.')}
+ if(k=='bathe'){const b=p.life;p.life=Math.max(b,p.max);return evEnd('You heal '+(p.life-b)+' life.')}
  if(k=='gift'){G.act+=2;return evEnd('You gain 2 actions.')}
  if(k=='games')return evGo({k:'champ'});
 }
@@ -11316,7 +11316,7 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
  if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
-const EVTIP={captive:'Set him free or walk on. Most are grateful. Some are not.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +4 max life, or bathe to heal 10 life.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
+const EVTIP={captive:'Set him free or walk on. Most are grateful. Some are not.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free. Lift the fog around her, or see the guardian waiting at the end of this act and change it if you like.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
 {const _t=nodeTip;nodeTip=function(n){if(n&&EV[n.t]){const s=evSeen();return `<b>${evInfo(n.t)[0]}</b><br><i>${EV[n.t].n}</i><br>${n.t=='oracle'&&G.web.osw?'The guardian was changed. No one will say to whom.':n.t=='oracle'&&s?'The guardian is '+s+'. You may still change it, but you will not learn to whom.':EVTIP[n.t]+(n.done?'<br><i>You have already used this place.</i>':'')}`}
  const r=_t.apply(this,arguments);if(n&&n.t=='start'){const s=evSeen();if(s)return r+'<br><i>The Oracle named '+s+'.</i>'}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.bl)L.push('Blood Pact: costs 2 life instead of mana.');return _t.apply(this,arguments)}}
@@ -12339,7 +12339,7 @@ window.PlaceView=function(root){
    C.spots=[s('drink','Drink',c[0]+C.dx,c[1]+18,[[c[0],c[1]-110,300,210]],[c[0],c[1]-120,.5]),s('bathe','Bathe',C.st[0],C.st[1],[[C.st[0],C.st[1]-120,430,220]],[C.st[0],C.st[1]-120,.6])]}
   else{const b=C.op;C.spots=[s('open',OPN[place][realm()],b[0],b[1],[[b[2],b[3],b[4],b[5]]],[b[2],b[3],.6])]}}
  // the reason a thing cannot be done comes from the rules
- const finState=s=>{if(s.id=='open')return {off:!!used().t,sub:''};const o=evOpts(nd()).find(x=>x[0]==s.id);return {off:!!(used().t||!o||o[4]),sub:o?o[4]||(s.id=='drink'?'+4 max life':'Heal 10 life'):''}};
+ const finState=s=>{if(s.id=='open')return {off:!!used().t,sub:''};const o=evOpts(nd()).find(x=>x[0]==s.id);return {off:!!(used().t||!o||o[4]),sub:o?o[4]||(s.id=='drink'?'+6 life and +6 max life':'Heal to full'):''}};
  const finStat=()=>{const p=G.p,h=`<i class="n2"><em>${p.life}</em>/<em class="mx">${p.max}</em> life</i>`;return place=='fount'?h+'<i class="n3" style="position:absolute;left:50%;top:100vh"></i>':h+` · <i class="n3"><em>${p.recs.length}</em> cards</i>`};
  const back_=sub=>['Back to the road',()=>{snd('click');act('hdone')},0,sub],finUse=id=>{(id=='open'?opening():id=='drink'?drink():bathe()).catch(fail)};
  const DUST={ody_cache:.85,odin_cache:.35,wukong_cache:.55,ody_grave:1,odin_grave:.9,wukong_grave:.40};
@@ -12394,11 +12394,11 @@ window.PlaceView=function(root){
   // down into it, and up again full
   cue('fount.dip','swing',{d:.5});V.ripple(C.dip[0],C.dip[1],1.4);tw(V.om,{face:1},1.1,'io');const clip=()=>{const h=c.w*c.q*c.k*c.ar,b=Math.max(0,c.y-W_()[1]-h*.02);for(const o of[c,f])o.e.style.clipPath=`inset(-20% -20% ${b.toFixed(1)}px -20%)`};
   await tw(c,{y:w[1]+V.H*.085,r:-26},.24,'io',0,clip);Object.assign(f,{x:c.x,y:c.y,r:c.r,q:c.q,o:1});c.o=0;const g={...f};await tw(f,{x:V.W/2,y:V.H*.70,r:0,q:V.H*.62/(f.w*f.k)},.62,'out',0,k=>{Object.assign(c,{x:f.x,y:f.y,q:f.q});clip()});for(const o of[c,f])o.e.style.clipPath='';if(my!=seq)return;
-  cue('fount.drink','chime',{d:.8});$('.st').classList.add('bigl');const y1=f.y;tw(f,{r:-7},.6,'io');V.fd.X[0]=.5;V.fd.X[1]=.5;count('.mx',p.max,p.max+4,.75,.1);count('.n2 em',p.life,p.life+4,.75,.1);wait(120).then(()=>bump('n2'));await tw(f,{y:V.H*.90,q:f.q*1.25},.78,'io');
+  cue('fount.drink','chime',{d:.8});$('.st').classList.add('bigl');const y1=f.y;tw(f,{r:-7},.6,'io');V.fd.X[0]=.5;V.fd.X[1]=.5;count('.mx',p.max,p.max+6,.75,.1);count('.n2 em',p.life,p.life+6,.75,.1);wait(120).then(()=>bump('n2'));await tw(f,{y:V.H*.90,q:f.q*1.25},.78,'io');
   await tw(f,{y:V.H*1.75},.30,'in');f.o=0;await wait(160);if(my!=seq)return;tw(V.om,{face:0},1.0,'io');V.set(camRest());for(const n of['cup','cupf']){obj[n].e.remove();delete obj[n]}cupBack();spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsdrink')}
  // the empty cup stands on the rim again
  const cupBack=()=>{const c=C.cup;obj.cup=img('fcup',{P:V.world(c[0],c[1]),w:c[2],cx:.5,cy:.97,ar:C.car,r:0,o:0});tw(obj.cup,{o:1},.5,'io')};
- async function bathe(){const me=busy={},my=seq,p=G.p,to=p.life+Math.min(10,p.max-p.life);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
+ async function bathe(){const me=busy={},my=seq,p=G.p,to=Math.max(p.life,p.max);spotsOff(1);btns([]);say(C.ttl,'');cue('fount.step','slide',{d:.6});V.set({...camRest(),z:.16,oy:C.by||150,ox:0,s:1.16});V.ripple(C.st[0]-160,C.st[1]-130,1.5);tw(V.om,{face:1},1.0,'io');tw(obj.cup,{o:0},.5,'io');await wait(560);if(my!=seq)return;
   cue('fount.rise','smoke',{d:.9});await tw(V.fd.X,{3:1},.80,'io');cue('fount.heal','chime',{d:.8});$('.st').classList.add('bigl');count('.n2 em',p.life,to,.80);wait(100).then(()=>bump('n2'));await wait(920);if(my!=seq)return;V.set(camRest());tw(V.om,{face:0},1.2,'io');tw(obj.cup,{o:1},.6,'io',.5);await tw(V.fd.X,{3:0},.85,'io');V.ripple(C.dip[0],C.dip[1],1);if(my!=seq)return;spotsOff(0);$('.st').classList.remove('bigl');if(busy===me)busy=0;act('evsbathe')}
 
  /* ---- the Forgotten Library and the Occultist ---- part of places.js (patch_places puts it in its place).
