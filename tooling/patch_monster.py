@@ -1,4 +1,4 @@
-# patch_monster (Ben, 2026-12-27, reworked Dec 29): the Sleeping Monster spot (realms of Odysseus, Odin and Wukong; table MONR). You creep closer in 3 steps for an upgraded Common, an
+# patch_monster (Ben, 2026-12-27, reworked Dec 29): the Sleeping Monster spot (realms of Odysseus, Odin and Wukong; table MONR). You creep closer in 3 steps for an upgraded Uncommon, an
 # upgraded Rare and the realm's own Legendary (fleece, skglove, pgrelic: Ben's numbers). What you take is yours once you slip away; if the Dragon wakes, you lose what you took here and nothing else.
 # There is NO fight at the spot. The fight below (cdrag, monFight) was built first and set aside; no map leads to it, only ut92 plays it.
 # A monster IS the opponent: one huge army member, there from the first turn. Its health is the opponent's life, it has no hand or deck, it makes one
@@ -106,9 +106,9 @@ LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','
  wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};
 const monNm=()=>D[monR().id][0].replace(/^The /,'the ');
 Object.defineProperty(EVTIP,'sleep',{enumerable:true,configurable:true,get:()=>'Free. Creep closer for better prizes, up to '+monNm()+'. Each step is more likely to wake '+monR().nm.replace('The','the')+', and then you lose what you took here.'});
-const monPc=st=>Math.round(MONW[st]*100)+'%',monP=st=>['an upgraded Common card','an upgraded Rare card',monNm()][st];
+const monPc=st=>Math.round(MONW[st]*100)+'%',monP=st=>['an upgraded Uncommon card','an upgraded Rare card',monNm()][st];
 /* nd.used: st = steps taken, loot = card records taken but not yet yours, t = over, woke = it woke */
-function monPrize(st){if(st==2)return nrMk(monR().id);const cls=st?'R':'C',L=mkPoolR(cls).filter(id=>mkUpgable(nrMk(id))),r=nrMk(L.length?mkAny(L):mkRandOf(cls)),o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}return r}
+function monPrize(st){if(st==2)return nrMk(monR().id);const cls=st?'R':'U',L=mkPoolR(cls).filter(id=>mkUpgable(nrMk(id))),r=nrMk(L.length?mkAny(L):mkRandOf(cls)),o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}return r}
 function monKeep(u){G.p.recs.push(...u.loot);u.t=1}
 function monStart(k){const u=mkNode().used||(mkNode().used={}),st=u.st||0;if(u.t||k!='creep'||st>2)return render();u.loot=u.loot||[];
  if(Math.random()<MONW[st]){const n=u.loot.length;u.loot=[];u.woke=1;u.t=1;return evGo({k:'mw',n})}
