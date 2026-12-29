@@ -171,8 +171,6 @@ Object.assign(TSM,{xd:'Choose a damaged opposing army member.',xn:'Choose an opp
 function dfTS(c){return dfOn()&&(c.id in DFTS)?DFTS[c.id]:TS[c.id]}
 /* the AI never casts Burn before dawn; its text forbids it */
 function dfNo(c,p){return dfOn()&&c.id=='burn'&&!p.dawn?'Burn can only be cast after dawn.':''}
-/* Famine is an item, but is on file as a quick spell. Read it as the item it is while a duel is on */
-{let t=D.famine[2];Object.defineProperty(D.famine,2,{configurable:true,enumerable:true,get:()=>dfOn()?'A':t,set:v=>{t=v}})}
 
 /* ---- the deal: the adventure's own opening hand for this opponent ---- */
 function dfDeal(s,n){const C=dfC(s.ch);if(!C)return draw(s,n);

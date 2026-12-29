@@ -106,7 +106,7 @@ ok('the graveyard picture exists for every opponent',R(`DFLIST.map(k=>{G.ch=k;re
 ok('no card talks to the wrong player',R(`(()=>{for(const id of['sacril','fate','hoard','helios','ifan']){duel(DFLIST.find(k=>CHARS[k].trump==id||CHARS[k].staples.includes(id)),'ody',0);const c=put(0,id);if(!card(c,'p:'+c.u,1,1).replace(/<[^>]+>/g,'').includes(DFTR[id].slice(-60)))return id}return ''})()`)=='');
 ok('the state is back to normal after all of it',R(`DFL===0&&DFT===0&&!G.boss`));
 // ---- the adventure is untouched ----
-ok('outside duels Famine and targets read as before',R(`G={phase:'char',log:[],p:side([],20)};D.famine[2]`)=='I'&&R(`dfTS({id:'sickb'})`)===undefined);
+ok('outside duels targets read as before',R(`G={phase:'char',log:[],p:side([],20)};dfTS({id:'sickb'})`)===undefined);
 ok('the log names players only in these duels',R(`dfLog('You take 3.')`)=='You take 3.');
 // ---- online: deck check and a full game over the wire ----
 ok('the host accepts exactly the opponent\'s deck',R(`!!netCheckDeck(CHARS.f_cup.staples.map(id=>({id})),'f_cup','std')&&!netCheckDeck([...CHARS.f_cup.staples.slice(1),'poly'].map(id=>({id})),'f_cup','std')&&!netCheckDeck([],'f_cup','std')`));
