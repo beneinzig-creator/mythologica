@@ -13558,18 +13558,20 @@ function lift(on){if(!led)return;const a=tab(WX.x,WX.y),h=held(1330,440,330);led
 const foeNm=n=>n.split(',')[0],nmOf=it=>it&&it.id&&D[it.id]?D[it.id][0]:'';
 const and=L=>{const M=new Map();L.forEach(n=>M.set(n,(M.get(n)||0)+1));const A=[...M].map(([n,k])=>k>1?n+' ×'+k:n);return A.length<2?A[0]||'':A.length<4?A.slice(0,-1).join(', ')+' and '+A[A.length-1]:L.length+' of the army'};
 const theirs=s=>s.ph=='enemy'||s.ph=='blockP';
-function record(P,S){const add=(c,t)=>{if(t)LOG.push([c,t])},own=s=>theirs(s)?'e':'p',tab_=z=>z=='pb'||z=='eb',gy=z=>z=='pg'||z=='eg',head=()=>{if(!S.end&&(!P||own(P)!=own(S)))add('h '+own(S),theirs(S)?foeNm(S.nm):'You')};
+// the one you play is named, never "you" (Ben, 28 Dec 2026)
+const heroNm=()=>{const c=CHARS[G&&G.ch||CH];return c&&c.n?foeNm(c.n):'You'};
+function record(P,S){const me_=heroNm(),add=(c,t)=>{if(t)LOG.push([c,t])},own=s=>theirs(s)?'e':'p',tab_=z=>z=='pb'||z=='eb',gy=z=>z=='pg'||z=='eg',head=()=>{if(!S.end&&(!P||own(P)!=own(S)))add('h '+own(S),theirs(S)?foeNm(S.nm):me_)};
  if(!P){LOG.length=0;head();return}
- const hurt=()=>{const a=S.el-P.el,b=S.pl-P.pl,by=P.cmb&&!S.cmb?P.cmb.by:'';if(a)add(a<0?'p':'e',a>0?'They gain '+a+' life':by=='p'?'You strike for '+-a:'They lose '+-a+' life');if(b)add(b<0?'e':'p',b>0?'You gain '+b+' life':by=='e'?'They strike for '+-b:'You lose '+-b+' life')};
+ const hurt=()=>{const a=S.el-P.el,b=S.pl-P.pl,by=P.cmb&&!S.cmb?P.cmb.by:'';if(a)add(a<0?'p':'e',a>0?'They gain '+a+' life':by=='p'?me_+' strikes for '+-a:'They lose '+-a+' life');if(b)add(b<0?'e':'p',b>0?me_+' gains '+b+' life':by=='e'?'They strike for '+-b:me_+' loses '+-b+' life')};
  const dead=()=>{for(const sd of['p','e']){const L=[];for(const [u,it] of S.z){const w=P.z.get(u);if(gy(it.zone)&&it.side==sd&&w&&tab_(w.zone)&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))L.push(nmOf(it))}if(L.length)add('x',and(L)+(L.length>1?' are lost':' is lost'))}};
  const blow=P.cmb&&!S.cmb;if(blow){hurt();dead()}head();
- for(const e of S.ev)if(e[0]=='offer'){const it=S.z.get(e[1])||P.z.get(e[1]);if(it)add(it.side,(it.side=='p'?'You offer ':'They offer ')+nmOf(it))}
+ for(const e of S.ev)if(e[0]=='offer'){const it=S.z.get(e[1])||P.z.get(e[1]);if(it)add(it.side,(it.side=='p'?me_+' offers ':'They offer ')+nmOf(it))}
  const came={p:[],e:[]};
- for(const [u,it] of S.z){const w=P.z.get(u),z=w&&w.zone,me=it.side=='p',who=me?'You ':'They ',held_=z=='ph'||z=='eh'||z=='rv'||record.rv==u;
-  if(tab_(it.zone)&&!tab_(z)){if(held_)add(it.side,who+'play '+nmOf(it));else came[it.side].push(nmOf(it))}
-  else if(gy(it.zone)&&!gy(z)&&!tab_(z)&&held_&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))add(it.side,who+('SI'.includes(D[it.id][2])?'cast ':'discard ')+nmOf(it))}
- for(const sd of['p','e'])if(came[sd].length)add(sd,and(came[sd])+(came[sd].length>1?' join ':' joins ')+(sd=='p'?'you':'them'));
- if(S.cmb&&!P.cmb){const A=S.cmb.atk.map(u=>nmOf(S.z.get(u))),me=S.cmb.by=='p';add(me?'p':'e',(me?'You attack with ':'They attack with ')+and(A))}
+ for(const [u,it] of S.z){const w=P.z.get(u),z=w&&w.zone,me=it.side=='p',who=me?me_+' ':'They ',vs=me?'s ':' ',held_=z=='ph'||z=='eh'||z=='rv'||record.rv==u;
+  if(tab_(it.zone)&&!tab_(z)){if(held_)add(it.side,who+'play'+vs+nmOf(it));else came[it.side].push(nmOf(it))}
+  else if(gy(it.zone)&&!gy(z)&&!tab_(z)&&held_&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))add(it.side,who+('SI'.includes(D[it.id][2])?'cast':'discard')+vs+nmOf(it))}
+ for(const sd of['p','e'])if(came[sd].length)add(sd,and(came[sd])+(came[sd].length>1?' join ':' joins ')+(sd=='p'?me_:'them'));
+ if(S.cmb&&!P.cmb){const A=S.cmb.atk.map(u=>nmOf(S.z.get(u))),me=S.cmb.by=='p';add(me?'p':'e',(me?me_+' attacks with ':'They attack with ')+and(A))}
  if(!blow){dead();hurt()}
  if(S.rv)record.rv=S.rv;if(LOG.length>120)LOG.splice(0,LOG.length-120)}
 function write(){if(!wr)return;const up=led.classList.contains('up'),L=LOG.slice(up?-60:-9);wr.innerHTML='';const past=document.createElement('div');past.className='past';
