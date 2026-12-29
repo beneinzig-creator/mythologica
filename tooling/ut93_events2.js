@@ -16,10 +16,10 @@ const go=()=>R(`G.elt=0;G.boss=0;G.phase='map';G.evs=0;G.rt[G.fi]=0;fight()`);
 ok('the words "action point" are gone',!/action point/i.test(src));
 // the Fates
 at('fates');ok('fates: starts at 70%',R('ftOdds()')==70);R(`bt('evstight')`);ok('fates, tight: certain, and used up',R('ftOdds()')==100&&R('ND.used.t')==1);
-R('FTF=null');go();const a1=R('G.fst'),b1=R('ftOdds()');go();const a2=R('G.fst'),b2=R('ftOdds()');ok('fates, tight: first in exactly 2 fights, then 70% again',a1=='p'&&b1==100&&a2=='p'&&b2==70);R("FTF='p'");
+R('FTF=null');go();const a1=R('G.fst'),b1=R('ftOdds()');go();const a2=R('G.fst'),b2=R('ftOdds()');go();const a3=R('G.fst'),b3=R('ftOdds()');ok('fates, tight: first in exactly 3 fights, then 70% again',a1=='p'&&b1==100&&a2=='p'&&b2==100&&a3=='p'&&b3==70);R("FTF='p'");
 at('fates');R(`bt('evsweave')`);ok('fates, weave: 80%, and it stays in the next act',R('ftOdds()')==80&&R(`(G.a2='odin',ftOdds())`)==80);
 at('fates');R(`bt('evssell')`);ok('fates, sell: 50% and 3 Rares to choose from',R('ftOdds()')==50&&R('G.phase')=='evt'&&R(`evThree(ND).length==3&&evThree(ND).every(x=>RAR[x]=='R')`));
-R(`var W=evThree(ND)[1];bt('evb')`);ok('fates, sell: no taking it back',R('G.phase')=='evt');R(`bt('evp1')`);ok('fates, sell: the Rare joins',R('G.p.recs.length')==R('L0')+1&&R('G.p.recs[L0].id==W')&&R('ND.used.t')==1);R(`bt('evssell')`);ok('fates: once only',R('ftOdds()')==50);ok('fates, sell: over in the next act',R(`(G.a2='odin',ftOdds())`)==70);
+R(`var W=evThree(ND)[1];bt('evb')`);ok('fates, sell: no taking it back',R('G.phase')=='evt');R(`bt('evp1')`);ok('fates, sell: the Rare joins',R('G.p.recs.length')==R('L0')+1&&R('G.p.recs[L0].id==W')&&R('ND.used.t')==1);R(`bt('evssell')`);ok('fates: once only',R('ftOdds()')==50);ok('fates, sell: it follows you into the next act',R(`(G.a2='odin',ftOdds())`)==50);{R('G.a2=0');const o=[];for(let i=0;i<4;i++){go();o.push(R('ftOdds()'))}ok('fates, sell: over after exactly 4 fights',o.join()=='50,50,50,70')}
 // the Armory
 at('armory');ok('armory: 3 different items',R('new Set(evThree(ND)).size')==3);R(`bt('evst0')`);ok('armory: then choose who wears it',R('G.evs.k')=='aw');R(`bt('evb')`);ok('armory: stepping back is free',R('G.phase')=='loc'&&!R('ND.used.t'));
 R(`ND.off=['arsand','arplat','arshld'];bt('evst0');var AI=evArmy()[0].i;bt('evc'+AI)`);ok('armory: bound to that card, deck size unchanged',R(`G.p.recs[AI].arm=='arsand'&&G.p.recs.length==L0&&ND.used.t==1`));

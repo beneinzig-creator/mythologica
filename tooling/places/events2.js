@@ -36,7 +36,7 @@
 
  // ================= the Fates =================
  // where the thread runs, in the painting: wool, the fingers of the first, both hands of the second, the fingers of the third. Between them it hangs (sag)
- const FSH={weave:['','+10% for the rest of the run'],tight:['','You go first in your next 2 fights'],sell:['-20% until this act ends','Choose 1 of 3 Rare cards']};
+ const FSH={weave:['','+10% for the rest of the run'],tight:['','You go first in your next 3 fights'],sell:['-20% in your next 4 fights','Choose 1 of 3 Rare cards']};
  const FP=[[556,430],[722,536],[1353,562],[1851,562],[2700,560]],FSG=[10,58,7,84],FCUT=.70;let thr=null,tcv=null,FZ=[];
  function fatSet(){const o=evOpts(nd()),T_=k=>o.find(x=>x[0]==k)[1],S=(id,X,h)=>({id,evn:1,t:T_(id),X,Y:1130,hit:[h],lamp:[X,620,.42]});C.gap=850;C.FY=1200;
   C.spots=[S('weave',620,[640,700,400,560]),S('tight',1602,[1602,700,470,560]),S('sell',2520,[2500,720,430,560])];
@@ -61,7 +61,7 @@
  const fatCam=(X,o)=>V.set({...camRest(),z:.12,ox:(X-1536)*.45,oy:-40,s:1.14,...o});
  const luck=async(a,b,d)=>{if(a==b){bump('n1');return}$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',a,b,d||.8)};
  async function fatDo(k){const o=evOpts(nd()).find(x=>x[0]==k);if(!o||o[4])return;const me=busy={},my=seq,ok=()=>my==seq&&busy===me,a=ftOdds(),u=used();spotsOff(1);btns([]);say(C.ttl,'');u.th=k;const L=V.L[1];
-  if(k=='tight'){fatCam(1602);await wait(420);if(!ok())return;cue('fates.pull','swing',{d:.28});tw(thr,{sag:0},.26,'in').then(()=>{if(!ok())return;thr.amp=30;thr.ph=0;cue('fates.ring','chime',{d:1.6});shake();tw(thr,{fl:1},.06,'out').then(()=>tw(thr,{fl:.12},1.5,'io'))});await wait(420);if(!ok())return;$('.st').innerHTML='<i class="n1">You go first in your next <em>2</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}
+  if(k=='tight'){fatCam(1602);await wait(420);if(!ok())return;cue('fates.pull','swing',{d:.28});tw(thr,{sag:0},.26,'in').then(()=>{if(!ok())return;thr.amp=30;thr.ph=0;cue('fates.ring','chime',{d:1.6});shake();tw(thr,{fl:1},.06,'out').then(()=>tw(thr,{fl:.12},1.5,'io'))});await wait(420);if(!ok())return;$('.st').innerHTML='<i class="n1">You go first in your next <em>3</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}
   else if(k=='weave'){fatCam(900);await wait(380);if(!ok())return;cue('fates.weave','slide',{d:1.7});L.P=V.world(1100,560);L.r=.5;const q={v:0};tw(q,{v:1},.5,'io',0,()=>{L.c=[.30*q.v,.20*q.v,.06*q.v]});tw(V.cam,{},.01);wait(700).then(()=>ok()&&fatCam(2000));await tw(thr,{gold:1},1.7,'lin',0,()=>{const g=thr.gold*4,i=Math.min(3,g|0),f=g-i,A=FP[i],B=FP[i+1];L.P=V.world(lerp(A[0],B[0],f),560)});if(!ok())return;tw(q,{v:0},.7,'io',0,()=>{L.c=[.30*q.v,.20*q.v,.06*q.v]});cue('fates.woven','chime');await luck(a,ftPl(10),.8);await wait(700)}
   else{fatCam(2420,{z:.16,s:1.2});await wait(480);if(!ok())return;tw(obj.shl,{r:-15},.22,'out');await tw(obj.shr,{r:15},.22,'out');await wait(230);if(!ok())return;cue('fates.cut','hit',{d:.1});tw(obj.shl,{r:1},.09,'in');await tw(obj.shr,{r:-1},.09,'in');if(!ok())return;thr.cut=1;thr.amp=22;shake();tw(thr,{back:1},1.0,'lin');tw(thr,{fall:1},1.2,'lin');await wait(500);if(!ok())return;cue('fates.lost','hurt');await luck(a,ftPl(-20),.8);await wait(520)}
   if(!ok())return;$('.st').classList.remove('bigl');spotsOff(0);busy=0;act('evs'+k)}

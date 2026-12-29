@@ -71,12 +71,12 @@ odin:{tight:['Cut it deep','The runes are cut deep.'],weave:['Carve one more','N
 wukong:{tight:['Ring your name','Your name is ringed in red.'],weave:['Write in a line','A line is written in.'],sell:['Strike it out']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
 const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
 {const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'';
- return [['tight',ftW('tight',0),'Nothing','You are certain to go first in your next 2 fights',full],['weave',ftW('weave',0),'Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell',ftW('sell',0),'-20% to go first for the rest of this act ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
+ return [['tight',ftW('tight',0),'Nothing','You are certain to go first in your next 3 fights',full],['weave',ftW('weave',0),'Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell',ftW('sell',0),'-20% to go first in your next 4 fights ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
 {const _s=evStart;evStart=function(k){const nd=mkNode(),u=nd.used||(nd.used={});if(!FTEV.includes(nd.t))return _s.apply(this,arguments);if(u.t)return render();const nm=evInfo(nd.t)[0];
  if(nd.t=='fates'){const o=evOpts(nd).find(x=>x[0]==k);if(!o||o[4])return render();
-  if(k=='tight'){ftAdd('fates',100,{fights:2,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 2 fights.')}
+  if(k=='tight'){ftAdd('fates',100,{fights:3,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 3 fights.')}
   if(k=='weave')return evEnd(ftW('weave',1)+' You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
-  ftAdd('fates',-20,{act:1,t:nm});u.sold=1;return evGo({k:'fp'})}
+  ftAdd('fates',-20,{fights:4,t:nm});u.sold=1;return evGo({k:'fp'})}
  const i=+k.slice(1),id=evThree(nd)[i];if(!id)return render();
  if(nd.t=='godsend'){G.p.recs.push(nrMk(id));u.got=id;return evEnd(D[id][0]+' joins your deck. It can be played only once.')}
  if(!evArmy().length){G.hubMsg='You have no army member to wear it.';return render()}return evGo({k:'aw',i})}}
@@ -86,7 +86,7 @@ const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
 {const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t!='armory'&&nd.t!='godsend')return _r.apply(this,arguments);try{otgInit()}catch(e){}const I=evInfo(nd.t),L=u.t?[]:evThree(nd);
  document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(${nd.t=='armory'?'#4a2412,#120805':'#5a4a1e,#14100a'})"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${G.fi}/${FLOORS} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div><div class="evloot evthree">${u.t?(u.got?`<div class="evlc">${card(mk(u.got),'v:0')}</div>`:''):L.map((id,i)=>`<div class="evit"><div class="evc1">${card(mk(id),'v:'+i)}</div><button class="b" data-b="evst${i}">Choose</button></div>`).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(u.t?'You have already used this place.':nd.t=='armory'?'Choose one, then choose who wears it. It costs no mana.':'Choose one. It costs nothing to play, and it is gone once played.')}</div></div>`}}
 {const _r=renderEvt;renderEvt=function(){const nd=mkNode(),S=G.evs;if(S.k=='chest')return chRender();if(!FTEV.includes(nd.t))return _r.apply(this,arguments);let ttl,sub,h;
- if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time until this act ends.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time in your next 4 fights.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub}</div></div></div>`}}
 /* ---- the small chest: a little stop of its own (t:'chest') halfway along a long road. It is extra: it takes no place's spot and is not counted. It opens when you arrive,

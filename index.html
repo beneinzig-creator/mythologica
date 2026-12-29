@@ -11549,12 +11549,12 @@ odin:{tight:['Cut it deep','The runes are cut deep.'],weave:['Carve one more','N
 wukong:{tight:['Ring your name','Your name is ringed in red.'],weave:['Write in a line','A line is written in.'],sell:['Strike it out']}},ftW=(k,i)=>(FTW[mkRlm()]||FTW.ody)[k][i];
 const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
 {const _o=evOpts;evOpts=function(nd){if(nd.t!='fates')return _o.apply(this,arguments);const o=ftOdds(),full=o>=100?'You already go first every time.':'';
- return [['tight',ftW('tight',0),'Nothing','You are certain to go first in your next 2 fights',full],['weave',ftW('weave',0),'Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell',ftW('sell',0),'-20% to go first for the rest of this act ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
+ return [['tight',ftW('tight',0),'Nothing','You are certain to go first in your next 3 fights',full],['weave',ftW('weave',0),'Nothing','+10% to go first for the rest of the run ('+o+'% becomes '+ftPl(10)+'%)',full],['sell',ftW('sell',0),'-20% to go first in your next 4 fights ('+o+'% becomes '+ftPl(-20)+'%)','Choose 1 of 3 Rare cards',o<20?'You have too little luck left to sell.':'']]}}
 {const _s=evStart;evStart=function(k){const nd=mkNode(),u=nd.used||(nd.used={});if(!FTEV.includes(nd.t))return _s.apply(this,arguments);if(u.t)return render();const nm=evInfo(nd.t)[0];
  if(nd.t=='fates'){const o=evOpts(nd).find(x=>x[0]==k);if(!o||o[4])return render();
-  if(k=='tight'){ftAdd('fates',100,{fights:2,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 2 fights.')}
+  if(k=='tight'){ftAdd('fates',100,{fights:3,t:nm});return evEnd(ftW('tight',1)+' You go first in your next 3 fights.')}
   if(k=='weave')return evEnd(ftW('weave',1)+' You now go first '+ftAdd('fates',10,{t:nm})+'% of the time.');
-  ftAdd('fates',-20,{act:1,t:nm});u.sold=1;return evGo({k:'fp'})}
+  ftAdd('fates',-20,{fights:4,t:nm});u.sold=1;return evGo({k:'fp'})}
  const i=+k.slice(1),id=evThree(nd)[i];if(!id)return render();
  if(nd.t=='godsend'){G.p.recs.push(nrMk(id));u.got=id;return evEnd(D[id][0]+' joins your deck. It can be played only once.')}
  if(!evArmy().length){G.hubMsg='You have no army member to wear it.';return render()}return evGo({k:'aw',i})}}
@@ -11564,7 +11564,7 @@ const ftPl=n=>Math.max(0,Math.min(100,ftOdds()+n));
 {const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t!='armory'&&nd.t!='godsend')return _r.apply(this,arguments);try{otgInit()}catch(e){}const I=evInfo(nd.t),L=u.t?[]:evThree(nd);
  document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(${nd.t=='armory'?'#4a2412,#120805':'#5a4a1e,#14100a'})"><div class="ovt locttl mkttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${vicN()} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div><div class="evloot evthree">${u.t?(u.got?`<div class="evlc">${card(mk(u.got),'v:0')}</div>`:''):L.map((id,i)=>`<div class="evit"><div class="evc1">${card(mk(id),'v:'+i)}</div><button class="b" data-b="evst${i}">Choose</button></div>`).join('')}</div><div class="hub"><button class="b" data-b="hdone" style="background:#555;color:#efe6cf;box-shadow:none">${u.t?'Leave':'Leave (you can come back)'}</button></div><div class="dsub">${G.hubMsg||(u.t?'You have already used this place.':nd.t=='armory'?'Choose one, then choose who wears it. It costs no mana.':'Choose one. It costs nothing to play, and it is gone once played.')}</div></div>`}}
 {const _r=renderEvt;renderEvt=function(){const nd=mkNode(),S=G.evs;if(S.k=='chest')return chRender();if(!FTEV.includes(nd.t))return _r.apply(this,arguments);let ttl,sub,h;
- if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time until this act ends.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ if(S.k=='fp'){ttl='Your luck is sold. Choose one card';sub='You now go first '+ftOdds()+'% of the time in your next 4 fights.';h=evThree(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else{const id=evThree(nd)[S.i];ttl='Who wears '+D[id][0]+'?';sub=D[id][6]+' <button class="b" data-b="evb">Back</button>';h=evArmy().sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${armOf(x.r).includes(id)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub}</div></div></div>`}}
 /* ---- the small chest: a little stop of its own (t:'chest') halfway along a long road. It is extra: it takes no place's spot and is not counted. It opens when you arrive,
@@ -12723,7 +12723,7 @@ window.PlaceView=function(root){
  function fatSet2(){const F=ftx(),o=evOpts(nd());C.gap=820;C.FY=F.FY;C.spots=F.spots.map(([id,X,h])=>({id,evn:1,t:o.find(x=>x[0]==id)[1],X,Y:F.LY,hit:[h],lamp:[X,h[1],F.lamp]}));if(!tcv){tcv=document.createElement('canvas');tcv.className='thr'}V.layer.appendChild(tcv);F.set();try{document.fonts&&document.fonts.load('92px '+INKF,'孫')}catch(e){}}
  function fatFrame2(dt){dustPut(dt);if(!fw||!tcv)return;const w=Math.round(V.W),h=Math.round(V.H);if(tcv.width!=w||tcv.height!=h){tcv.width=w;tcv.height=h}const x=tcv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';const hot={sell:0,tight:0,weave:0};for(const s of spots)if(s.id in hot&&!s.off&&view=='rest')hot[s.id]=s.v||0;ftx().draw(x,hot);tcv.style.filter=V.cam.dim>.02?`brightness(${(1-V.cam.dim).toFixed(2)}) blur(${(V.cam.b*.8).toFixed(1)}px)`:''}
  async function fatDo2(k){const o=evOpts(nd()).find(x=>x[0]==k);if(!o||o[4])return;const me=busy={},my=seq,ok=()=>my==seq&&busy===me,a=ftOdds();spotsOff(1);btns([]);say(C.ttl,'');used().th=k;await ftx().do(k,ok);if(!ok())return;
-  if(k=='tight'){$('.st').innerHTML='<i class="n1">You go first in your next <em>2</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}else{await luck(a,ftPl(k=='weave'?10:-20),.8);await wait(k=='weave'?700:520)}
+  if(k=='tight'){$('.st').innerHTML='<i class="n1">You go first in your next <em>3</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}else{await luck(a,ftPl(k=='weave'?10:-20),.8);await wait(k=='weave'?700:520)}
   if(!ok())return;$('.st').classList.remove('bigl');spotsOff(0);busy=0;act('evs'+k)}
 
  /* ---- the Fates, the Armory, the Godsend ---- part of places.js (patch_places puts it in its place).
@@ -12764,7 +12764,7 @@ window.PlaceView=function(root){
 
  // ================= the Fates =================
  // where the thread runs, in the painting: wool, the fingers of the first, both hands of the second, the fingers of the third. Between them it hangs (sag)
- const FSH={weave:['','+10% for the rest of the run'],tight:['','You go first in your next 2 fights'],sell:['-20% until this act ends','Choose 1 of 3 Rare cards']};
+ const FSH={weave:['','+10% for the rest of the run'],tight:['','You go first in your next 3 fights'],sell:['-20% in your next 4 fights','Choose 1 of 3 Rare cards']};
  const FP=[[556,430],[722,536],[1353,562],[1851,562],[2700,560]],FSG=[10,58,7,84],FCUT=.70;let thr=null,tcv=null,FZ=[];
  function fatSet(){const o=evOpts(nd()),T_=k=>o.find(x=>x[0]==k)[1],S=(id,X,h)=>({id,evn:1,t:T_(id),X,Y:1130,hit:[h],lamp:[X,620,.42]});C.gap=850;C.FY=1200;
   C.spots=[S('weave',620,[640,700,400,560]),S('tight',1602,[1602,700,470,560]),S('sell',2520,[2500,720,430,560])];
@@ -12789,7 +12789,7 @@ window.PlaceView=function(root){
  const fatCam=(X,o)=>V.set({...camRest(),z:.12,ox:(X-1536)*.45,oy:-40,s:1.14,...o});
  const luck=async(a,b,d)=>{if(a==b){bump('n1');return}$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',a,b,d||.8)};
  async function fatDo(k){const o=evOpts(nd()).find(x=>x[0]==k);if(!o||o[4])return;const me=busy={},my=seq,ok=()=>my==seq&&busy===me,a=ftOdds(),u=used();spotsOff(1);btns([]);say(C.ttl,'');u.th=k;const L=V.L[1];
-  if(k=='tight'){fatCam(1602);await wait(420);if(!ok())return;cue('fates.pull','swing',{d:.28});tw(thr,{sag:0},.26,'in').then(()=>{if(!ok())return;thr.amp=30;thr.ph=0;cue('fates.ring','chime',{d:1.6});shake();tw(thr,{fl:1},.06,'out').then(()=>tw(thr,{fl:.12},1.5,'io'))});await wait(420);if(!ok())return;$('.st').innerHTML='<i class="n1">You go first in your next <em>2</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}
+  if(k=='tight'){fatCam(1602);await wait(420);if(!ok())return;cue('fates.pull','swing',{d:.28});tw(thr,{sag:0},.26,'in').then(()=>{if(!ok())return;thr.amp=30;thr.ph=0;cue('fates.ring','chime',{d:1.6});shake();tw(thr,{fl:1},.06,'out').then(()=>tw(thr,{fl:.12},1.5,'io'))});await wait(420);if(!ok())return;$('.st').innerHTML='<i class="n1">You go first in your next <em>3</em> fights</i>'+HID;$('.st').classList.add('bigl');bump('n1');await wait(1500)}
   else if(k=='weave'){fatCam(900);await wait(380);if(!ok())return;cue('fates.weave','slide',{d:1.7});L.P=V.world(1100,560);L.r=.5;const q={v:0};tw(q,{v:1},.5,'io',0,()=>{L.c=[.30*q.v,.20*q.v,.06*q.v]});tw(V.cam,{},.01);wait(700).then(()=>ok()&&fatCam(2000));await tw(thr,{gold:1},1.7,'lin',0,()=>{const g=thr.gold*4,i=Math.min(3,g|0),f=g-i,A=FP[i],B=FP[i+1];L.P=V.world(lerp(A[0],B[0],f),560)});if(!ok())return;tw(q,{v:0},.7,'io',0,()=>{L.c=[.30*q.v,.20*q.v,.06*q.v]});cue('fates.woven','chime');await luck(a,ftPl(10),.8);await wait(700)}
   else{fatCam(2420,{z:.16,s:1.2});await wait(480);if(!ok())return;tw(obj.shl,{r:-15},.22,'out');await tw(obj.shr,{r:15},.22,'out');await wait(230);if(!ok())return;cue('fates.cut','hit',{d:.1});tw(obj.shl,{r:1},.09,'in');await tw(obj.shr,{r:-1},.09,'in');if(!ok())return;thr.cut=1;thr.amp=22;shake();tw(thr,{back:1},1.0,'lin');tw(thr,{fall:1},1.2,'lin');await wait(500);if(!ok())return;cue('fates.lost','hurt');await luck(a,ftPl(-20),.8);await wait(520)}
   if(!ok())return;$('.st').classList.remove('bigl');spotsOff(0);busy=0;act('evs'+k)}
