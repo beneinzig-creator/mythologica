@@ -228,7 +228,7 @@ const fxp=(c,t)=>{if(t=='k')return'';const d=D[c.id],x=TYX[d[2]],L=fxHead(c,d,x)
 if(isC(c)){L.push('<b class="fxo">Offering it gives '+ofv(c)+' mana. Counts as dying.</b>');
 if(c.def)L.push('Defense form: +2 health and cannot attack.');if(ramp(c))L.push('Rampart of Troy: +1 more health in defense form.');
 L.push(...fxKeys(c,t));if(c.drunk)L.push('It has drunk from the Blood Pit.');if(c.sick&&t!='h'&&t!='d'&&t!='v'&&t!='k')L.push('<b class="fxf">Fatigue: cannot attack yet.</b>');
-if(c.tap)L.push(c.frz?'Frozen: tapped and skips its next untap.':'Tapped: cannot attack or block until it untaps. Opposing army members can target it.');
+if(c.tap)L.push(c.tied?"Tied down: it doesn't untap for the rest of the fight.":c.frz?'Frozen: tapped and skips its next untap.':'Tapped: cannot attack or block until it untaps. Opposing army members can target it.');
 if(c.ta||c.td)L.push('Until end of turn: '+sg(c.ta)+'/'+sg(c.td)+'.');if(c.pa||c.pd)L.push('Permanent spell effect: '+sg(c.pa)+'/'+sg(c.pd)+'.');
 if(c.qy)L.push('<b>Quarry</b>: the Wild Hunt is hunting this army member. Hunt riders deal 2 extra damage to it.');if(c.dmg)L.push('<b>Damaged</b>: '+c.dmg+'. It stays until a card heals it.');if(c.forced)L.push('Enthralled: must attack next turn.');
 const pr=prest(c);if(pr)L.push(pr)}
@@ -9143,16 +9143,16 @@ function ftRoll(){const s=ftSeed()+'|'+ftAct()+'|'+G.fi+'|'+(G.boss?1:0)+'|'+(G.
 /* during the opening deal: decide, and give whoever goes second one more card. Lessons always start with you, with no extra cards */
 function ftDeal(){G.ftu=[];if(G.tut){G.fst='p';G.fto=100;return}
  G.fto=ftOdds();G.ftu=ftMods().map(m=>({k:m.k,n:m.n,t:m.t}));G.fst=FTF||(ftRoll()<G.fto?'p':'e');if(G.ftm)G.ftm=G.ftm.filter(m=>m.f==null||--m.f>0);
- draw(G.fst=='p'?G.e:G.p,1)}
+ {const q=G.fst=='p'?G.e:G.p;draw(q,1);G.ftx=q.hand.length?q.hand[q.hand.length-1].u:0;G.rsp=0}}
 /* the wheel, once it exists: ftSpin(odds, winner) returns a promise. It only shows the result; without it the fight just begins */
-function ftGo(){const foe=G.fst=='e',wheel=typeof ftSpin=='function'&&!G.tut;
+function ftGo(){const wheel=typeof ftSpin=='function'&&!G.tut;if(!wheel&&prMay()&&G.fst=='e')ftAgain();const foe=G.fst=='e';
  if(!G.tut)log(foe?G.e.nm+': first turn ('+(100-G.fto)+'% chance). You start with an extra card.':'You take the first turn ('+G.fto+'% chance). '+G.e.nm+': one extra card.');
  if(!foe&&!wheel)return startP();
  G.phase='enemy';G.p.mana=0;G.atkd=0;G.tg={};if(foe)G.msg=G.e.nm+': first turn. You start with an extra card.';render();ftRun(G,G.e,foe,wheel)}
 async function ftRun(g,e,foe,wheel){const ok=()=>g===G&&G.e===e&&G.phase=='enemy'&&!G.turn;await null;
  while(ok()&&FXH.on)await wait(100);if(!ok())return;
- if(wheel){try{await Promise.race([ftSpin(G.fto,G.fst),wait(20000)])}catch(x){}}else await wait(1500);
- if(ok())foe?enemyTurn():startP()}
+ if(wheel){try{await Promise.race([ftSpin(G.fto,G.fst),prWait(20000)])}catch(x){}}else await wait(1500);
+ if(ok())G.fst=='e'?enemyTurn():startP()}
 
 /* ===== patch_hall: title screen and the Hall of Portraits ===== */
 const HALLDIR='art/game/hall/';
@@ -11203,28 +11203,47 @@ function evArmy(){return G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).filter(x=>isC
 const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
  if(nd.t=='occult')return ritInit(nd).map(k=>[k,RIT[k].n,ritPrice(k),RIT[k].t,ritWhy(nd,k)]);
- if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He was locked up for a reason. But if he is grateful, he is very grateful','']);
+ if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He was locked up for a reason. But a man like that can be useful, if he is grateful','']);
  if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+6 life and +6 max life','']);x.push(['bathe','Bathe','Nothing','Heal to full',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 actions','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
  return x}
-/* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
-   (a fixed clue would end up in a guide). Weights add up to 100: 70 good, 30 bad. The result stays in nd.used.out={k,good,r?,n?} for the screen */
-const CAPT={join:[10,1],gift:[10,1],heal:[7,1],acts:[8,1],stab:[26,0],rob:[22,0],steal:[10,0],maul:[7,0]}/* 35 good, 65 bad: he is a prisoner for a reason. The prizes are big, the harm mostly small (stab, rob), now and then nasty (steal, maul) (Ben, Dec 29) */;
+/* the Prisoner (Ben, Dec 29): free him or walk on. What he does then is chance, and the odds are against you: he was a prisoner for a reason.
+   Nothing on the screen gives it away. Weights add up to 100: 35 good, 65 bad. The result stays in nd.used.out={k,good,id?,r?,n?} for the screen.
+   card: one of his two cards for this hero (PRC in patch_prisoner), take it or leave it. bone: the Crooked Knucklebone. trim: remove up to 3 cards.
+   owe: he owes you a life. The good ones wait in G.evs={k:'cap',sel} until you have answered */
+const CAPT={card:[15,1],bone:[8,1],trim:[6,1],owe:[6,1],stab:[26,0],rob:[22,0],steal:[10,0],maul:[7,0]},CAPN=3;
 function capRoll(){let x=Math.random()*100;for(const k in CAPT){x-=CAPT[k][0];if(x<0)return k}return 'stab'}
 /* the thief knows what is worth taking: a Rare, or an Uncommon if you have none */
 const capLoot=p=>{const f=c=>p.recs.filter(r=>RAR[r.id]==c&&LORE[r.id]!='Curse'&&!evBound(r)),a=f('R');return a.length?a:f('U')};
-function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t)return render();k=k||capRoll();
+/* each of his gifts exists once: what you already have can't be offered again */
+const capCards=()=>((typeof PRC!='undefined'&&PRC[G.ch])||[]).filter(id=>!G.p.recs.some(r=>r.id==id));
+const capCut=()=>Math.min(CAPN,G.p.recs.length-6,G.p.recs.filter(r=>!evBound(r)).length);
+const capHas={card:()=>capCards().length>0,trim:()=>capCut()>0,bone:()=>!G.knu,owe:()=>G.owe!=1};
+function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t||u.out)return render();k=k||capRoll();
  /* an outcome that can't happen now becomes the nearest one that can */
- if(k=='heal'&&p.life>=p.max)k='acts';if(k=='rob'&&G.act<1)k='stab';if(k=='steal'&&(p.recs.length<7||!capLoot(p).length))k='stab';
+ if(capHas[k]&&!capHas[k]())k=Object.keys(capHas).find(x=>capHas[x]())||'stab';
+ if(k=='rob'&&G.act<1)k='stab';if(k=='steal'&&(p.recs.length<7||!capLoot(p).length))k='stab';
  const hard=k=='maul';if(hard)k='stab';/* the screen shows both as one blow */
  const o=u.out={k,good:CAPT[k][1]};let m='';
- if(k=='join'||k=='gift'){const c=k=='join'?'L':'R',a=mkPoolR(c).filter(id=>(D[id][2]=='C')==(k=='join')),r=o.r=nrMk(a.length?mkAny(a):mkRandOf(c)),w=k=='gift'&&mkUpgable(r)?sh(upgOpts(r))[0]:null;if(w!=null){KO[w][1](r);r.k++}p.recs.push(r);m=k=='join'?D[r.id][0]+' owes you a life, and joins your deck.':'He kept one thing hidden from his captors, and gives it to you: '+D[r.id][0]+'.'}
- if(k=='heal'){const b=p.life;p.life=Math.max(b,p.max);o.n=p.life-b;m='He knows how to treat a wound. You heal '+o.n+' life.'}
- if(k=='acts'){G.act+=o.n=3;m='He shows you a shorter road. You gain 3 actions.'}
+ if(o.good){if(k=='card')o.id=mkAny(capCards());return evGo({k:'cap',sel:[]})}
  if(k=='steal'){const r=o.r=mkAny(capLoot(p));p.recs.splice(p.recs.indexOf(r),1);m='By morning he is gone, and so is '+D[r.id][0]+'.'}
  if(k=='stab'){const b=p.life;p.life=Math.max(1,b-(hard?Math.floor(b/2):3));o.n=b-p.life;m=(hard?'He waited until your back was turned. You lose ':'He was locked up for a reason. You lose ')+o.n+' life.'}
  if(k=='rob'){G.act-=o.n=1;m='He sends you the wrong way. You lose 1 action.'}
  return evEnd(m)}
+/* what he says with each gift: title, words, the button */
+const CAPS={card:['He holds out a card','Take it or leave it. It is found nowhere else.','Take it'],bone:['The Crooked Knucklebone','Once each fight, you may spin again to decide who goes first.','Take it'],owe:['He owes you a life','The first time you would drop to 0 life this journey, you stay at 1 instead.','Take it'],trim:['He is good at making things disappear','Choose up to 3 cards. They leave your deck for good.','']};
+/* your answer. evp1: take it. evp0: leave it. evc<i>: choose a card he should make disappear. evk: be rid of the chosen ones, or keep them all */
+function capBt(b,S){const u=mkNode().used,o=u.out,p=G.p;if(!o||u.t)return;
+ if(o.k=='trim'){if(b.startsWith('evc')){const i=+b.slice(3),j=S.sel.indexOf(i),r=p.recs[i];if(!r||evBound(r))return;if(j>=0)S.sel.splice(j,1);else{if(S.sel.length>=capCut())S.sel.shift();S.sel.push(i)}return render()}
+  if(b!='evk')return;const L=S.sel.map(i=>D[p.recs[i].id][0]);o.n=L.length;p.recs=p.recs.filter((r,i)=>!S.sel.includes(i));return evEnd(L.length?(L.length>1?L.slice(0,-1).join(', ')+' and ':'')+L[L.length-1]+(L.length>1?' are':' is')+' gone for good.':'You keep your deck as it is.')}
+ if(b=='evp0'&&o.k=='card'){o.no=1;return evEnd('You leave '+D[o.id][0]+' with him.')}
+ if(b!='evp1')return;
+ if(o.k=='card'){p.recs.push(nrMk(o.id));return evEnd(D[o.id][0]+' joins your deck.')}
+ if(o.k=='bone'){G.knu=1;return evEnd('The Crooked Knucklebone is yours. '+CAPS.bone[1])}
+ G.owe=1;return evEnd('He owes you a life. '+CAPS.owe[1])}
+function capHtml(S){const o=mkNode().used.out,B=(b,t)=>`<button class="b" data-b="${b}">${t}</button>`,[ttl,sub,go]=CAPS[o.k];
+ if(o.k=='trim')return{ttl,sub,btn:B('evk',S.sel.length?'Remove '+S.sel.length:'Keep them all'),h:G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw evw${S.sel.includes(x.i)?' on':''}"${evBound(x.r)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}${S.sel.includes(x.i)?'<div class="evo">Goes</div>':''}</div>`).join('')};
+ return{ttl,sub,btn:B('evp1',go)+(o.k=='card'?B('evp0','Leave it'):''),h:`<div class="big">${o.k=='card'?card(mk(o.id),'v:0'):`<img src="art/game/${o.k=='bone'?'places/pr_bone':'table/idol_'+(['ody','odin','wukong'].includes(G.ch)?G.ch:'ody')}.webp" alt="" style="height:min(42vh,320px)">`}</div>`}}
 function evEnd(m){mkNode().used.t=1;G.evs=0;G.phase='loc';G.lib=0;G.hubMsg=m;render()}
 function evGo(s){G.evs=s;G.phase='evt';G.lib=0;G.hubMsg='';render()}
 /* the Oracle (Ben, Dec 26): one free gift, either the fog lifted for a long way round, or a look at the guardian who waits. Whoever looks may
@@ -11241,7 +11260,7 @@ function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='or
  if(k=='gift'){G.act+=2;return evEnd('You gain 2 actions.')}
  if(k=='games')return evGo({k:'champ'});
 }
-function evBt(b){const S=G.evs,nd=mkNode(),p=G.p,i=+b.slice(3);if(!S)return;if(nd.t=='occult')return ritBt(b,S,i);
+function evBt(b){const S=G.evs,nd=mkNode(),p=G.p,i=+b.slice(3);if(!S)return;if(S.k=='cap')return capBt(b,S);if(nd.t=='occult')return ritBt(b,S,i);
  if(b=='evb'){if(S.k=='champ'||S.k=='dc'){G.evs=0;G.phase='loc';return render()}return}
  if(nd.t=='den')return denBt(b,S,i);
  if(b=='evk'){if(S.k!='show')return;if(S.win)return evGo({k:'pick',w:'games'});return evEnd(S.msg)}
@@ -11258,6 +11277,7 @@ function renderEvt(){if(mkNode().t=='den')return renderDen();if(mkNode().t=='occ
  const lib=a=>a.sort((x,y)=>rsort(x.c,y.c));
  if(S.k=='champ'){ttl='Choose your champion';sub='The rival has power 1 to 6, each as likely. You win if your army member is at least as strong. It comes home either way.';h=lib(evArmy()).map(x=>`<div class="rmw mkw evw" data-b="evc${x.i}">${card(x.c,'v:'+x.i)}<div class="evo">Wins ${evOdds(x.c.a)} in 6</div></div>`).join('')}
  else if(S.k=='pick'){ttl='Choose one card';sub='Your prize from the games.';btn='';h=evOff(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else if(S.k=='cap'){const x=capHtml(S);ttl=x.ttl;sub=x.sub;h=x.h;btn=x.btn}
  else{ttl=S.ttl;sub=S.msg;h=`<div class="big"${S.lost?dim:''}>${card(mk(S.show.id,S.show),'v:0')}</div>`;btn='<button class="b" data-b="evk">Continue</button>'}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}</div></div></div>`}
 
@@ -11989,7 +12009,7 @@ window.PlaceView=function(root){
  // ---- which place is it ----
  const realm=()=>{try{return RLM()}catch(e){return R.dataset.realm||''}},HAVE={ody:1,odin:1,wukong:1};
  const STEPS=['give','pick','shell','show','rem','tm','dup','upg','mast','clear'];
- const here=()=>{if(!G||!G.web||!G.p||G.hs||G.tut)return '';const n=G.web.nodes[G.pos];if(!n||!CFG[n.t]||!HAVE[realm()]||n.t=='captive'&&!CAPH[realm()]||EVN[n.t]&&!EVH[realm()])return '';if(EVN[n.t])return G.phase=='loc'||G.phase=='evt'&&G.evs&&(G.evs.k=='fp'||G.evs.k=='aw')?n.t:'';if(innerWidth<innerHeight*1.15)return '';if(n.t=='oracle'||n.t=='cache'||n.t=='grave'||n.t=='fount'||n.t=='library'||n.t=='captive')return G.phase=='loc'?n.t:'';if(n.t=='den'||n.t=='occult')return G.phase=='loc'||G.phase=='evt'&&G.evs?n.t:'';if(n.t=='market')return G.phase=='loc'||G.phase=='mkt'&&G.mk&&!G.mk.pend&&STEPS.includes(G.mk.step)?n.t:'';return G.phase=='loc'||G.phase=='remove'||G.phase=='draft'&&G.dr&&G.dr.craft?n.t:''};
+ const here=()=>{if(!G||!G.web||!G.p||G.hs||G.tut)return '';const n=G.web.nodes[G.pos];if(!n||!CFG[n.t]||!HAVE[realm()]||n.t=='captive'&&!CAPH[realm()]||EVN[n.t]&&!EVH[realm()])return '';if(EVN[n.t])return G.phase=='loc'||G.phase=='evt'&&G.evs&&(G.evs.k=='fp'||G.evs.k=='aw')?n.t:'';if(innerWidth<innerHeight*1.15)return '';if(n.t=='oracle'||n.t=='cache'||n.t=='grave'||n.t=='fount'||n.t=='library')return G.phase=='loc'?n.t:'';if(n.t=='captive')return G.phase=='loc'||G.phase=='evt'&&G.evs&&G.evs.k=='cap'?n.t:'';if(n.t=='den'||n.t=='occult')return G.phase=='loc'||G.phase=='evt'&&G.evs?n.t:'';if(n.t=='market')return G.phase=='loc'||G.phase=='mkt'&&G.mk&&!G.mk.pend&&STEPS.includes(G.mk.step)?n.t:'';return G.phase=='loc'||G.phase=='remove'||G.phase=='draft'&&G.dr&&G.dr.craft?n.t:''};
  const nd=()=>G.web.nodes[G.pos],used=()=>nd().used||{};
  const say=(b,s)=>{const t=$('.phd b');if(t.textContent!=b)t.textContent=b;$('.ms').textContent=s||''};
  const stat=()=>{if(place=='oracle'){$('.st').textContent=evInfo('oracle')[1];return}if(evn()){$('.st').innerHTML=eStat();return}if(fin()||rin()){$('.st').innerHTML=finStat();return}const n=G.act,L=G.p.life;$('.st').innerHTML=`<i class="n1"><em>${n}</em> action${n==1?'':'s'}</i> · <i class="n2"><em>${L}</em> life</i> · <i class="n3"><em>${G.p.recs.length}</em> cards</i>`};
@@ -12564,14 +12584,14 @@ window.PlaceView=function(root){
   wukong:{in:[1590,1322,1040],thr:[1590,1400,1090],br:.92,hit:[[1600,800,900,560]],lamp:[1600,760,.7],dust:'84,70,52',lab:1400,rock:[1605,1150,1830],ly:[1592,1348,1300],seal:[1622,340,152]}};
  const cin=()=>place=='captive';
  let cz=0,cdr=0,cman=null;
- function capSet(){const r=realm(),c=CPR[r],t=!!used().t;C.ttl=evInfo('captive')[0];cz=V.world(r=='ody'?c.door[0]:c.in[0],r=='ody'?900:c.in[1])[2];cman=null;cdr=t&&c.door?c.door[4]:0;V.om.mist=t?1:0;V.om.face=0;dst=[];
+ function capSet(){const r=realm(),c=CPR[r],t=!!used().t||!!used().out;C.X=C.X||[];C.ttl=evInfo('captive')[0];cz=V.world(r=='ody'?c.door[0]:c.in[0],r=='ody'?900:c.in[1])[2];cman=null;cdr=t&&c.door?c.door[4]:0;V.om.mist=t?1:0;V.om.face=0;dst=[];
   if(r=='ody'){const d=img('capdoor',{door:1});d.e.className='po cdoor';d.e.style.filter=`brightness(${c.br})`;obj.a_door=d;
    obj.b_lock=img(t?'caplockb':'caplock',t?{X:c.fall[0],Y:c.fall[1],w:c.lock[2]*1.25,cx:.5,cy:.8,ar:1.2136,r:-64,br:c.br}:{X:c.lock[0],Y:c.lock[1],w:c.lock[2],cx:.5,cy:.04,ar:1.7439,r:0,br:c.br})}
   else if(r=='odin'){if(!t){capMan();Object.assign(cman,{X:c.in[0],Y:c.in[1],h:c.in[2],br:c.br,o:1,sh:.5})}
    [.3754,.4085,.1069].forEach((ar,i)=>{const p=c.rope[i];obj['r_'+i]=img('cap_rope'+i,{X:p[0],Y:p[1],w:p[2],cx:.5,cy:0,ar,r:0,sy:1,br:c.br*.92,z:8});if(t)Object.assign(obj['r_'+i],ropeLies(i))})}
   else if(!t){const [k,l,s]=[c.rock,c.ly,c.seal];obj.k_rock=img('cap_rock',{X:k[0],Y:k[1]-k[2]*.23,w:k[2],cx:.5,cy:.573,ar:.5387,r:0,br:.86,z:1});obj.k_ly=img('cap_ly',{X:l[0],Y:l[1],w:l[2],cx:.5,cy:.98,ar:.4351,r:0,br:.92,z:3});obj.k_seal=img('cap_seal',{X:s[0],Y:s[1],w:s[2],cx:.5,cy:.03,ar:3.2051,r:0,sy:1,br:.90,z:2})}
   C.spots=[{id:'free',cap:1,t:'Set him free',X:c.thr[0],Y:c.lab,hit:c.hit,lamp:c.lamp}]}
- const capState=()=>({off:!!used().t,sub:''});
+ const capState=()=>({off:!!used().t||!!used().out,sub:''});
  // the door turns on its hinge: its free edge comes towards us and grows
  function doorPut(o){const [XH,W,T_,B]=CPR[realm()].door,a=cdr*PI/180,p=(e,y)=>{const s=7000/(7000-e*W*Math.sin(a)),x=XH+e*W*Math.cos(a);return V.proj(V.world(1536+(x-1536)*s,760+(y-760)*s,cz))},m=S2Q([p(0,T_),p(1,T_),p(1,B),p(0,B)]),w=1000,h=965;o.e.style.width=w+'px';o.e.style.height=h+'px';o.e.style.opacity=1;
   o.e.style.transform=`matrix3d(${[m[0]/w,m[3]/w,0,m[6]/w,m[1]/h,m[4]/h,0,m[7]/h,0,0,1,0,m[2],m[5],0,1].map(v=>v.toFixed(8)).join()})`}
@@ -12592,7 +12612,26 @@ window.PlaceView=function(root){
  function capMan(){const s=document.createElement('div');s.className='po csh';V.layer.appendChild(s);obj.l_sh={e:s,r:0,o:0,q:1,x:0,y:0,k:1,w:10,cx:.5,cy:.5,ar:.2,lit:1};const A=CPO[realm()];
   for(const n in A)obj['m_'+n]=img('cap_'+n,{x:0,y:0,k:1,w:10,cx:A[n][2],cy:A[n][3],ar:A[n][1],o:0,lit:1});const c=CPR[realm()];cman={X:c.in[0],Y:c.in[1],h:c.in[2],sw:0,up:0,r:0,br:.05,o:0,sh:0,is:'st',was:'',mx:1}}
  const capGone=()=>{cman=null;for(const n in obj)if(n[0]=='m'&&n[1]=='_'||n=='l_sh'){obj[n].e.remove();delete obj[n]}};
- function cap_(){const t=!!used().t;spots.forEach(s=>{s.el.style.display=t?'none':''});mode('rest');gather();cap.innerHTML='';V.set({...camRest(),...(t?{z:.03}:{})});say(C.ttl,G.hubMsg||(t?'There is nobody here':evInfo('captive')[1]));btns([back_(t?'This place closes behind you':'You can come back')])}
+ function cap_(){const u=used();if(G.phase=='evt')return capAsk();const t=!!u.t;if(cman&&t)capEnd();spots.forEach(s=>{s.el.style.display=t?'none':''});mode('rest');gather();cap.innerHTML='';V.set({...camRest(),...(t?{z:.03}:{})});say(C.ttl,G.hubMsg||(t?'There is nobody here':evInfo('captive')[1]));btns([back_(t?'This place closes behind you':'You can come back')])}
+ // ---- what he holds out waits for your answer ----
+ const capThing=k=>k=='bone'?{n:'*pr_bone',ar:1,h:.26}:{n:'*../table/idol_'+realm(),ar:1.65,h:.38};
+ const giftAt=()=>({x:V.W/2,y:V.H*(used().out.k=='card'?.44:.56)}),capEnd=()=>{capGone();for(const n in obj)if(/^k_/.test(n))obj[n].o=0;if(obj.gift){obj.gift.e.remove();delete obj.gift}tw(V.om,{face:0,dark:0},.5,'io')};
+ function capAsk(){const o=used().out,S=G.evs,[ttl,sub,go]=CAPS[o.k];spots.forEach(s=>{s.el.style.display='none'});
+  if(o.k=='trim'){rows('cap',{t:ttl,s:sub,sel:S.sel,no:r=>evBound(r)?'This curse stays with you':0,pick:k=>{snd('click');act('evc'+k.i)},b:[[S.sel.length?'Remove '+S.sel.length:'Keep them all',run_(capVanish),1]]});return}
+  mode('gift');V.set({...camRest(),z:.10,oy:-10,s:1.10,dim:cman?.10:.35});say(ttl,sub);const p=giftAt();
+  if(o.k=='card'){if(!cards.some(k=>!k.gone)){const k=add(mk(o.id),{...p,w:V.H*.56/1.404,z:30});capHold(k)}}
+  else if(!obj.gift){const q=capThing(o.k);obj.gift=img(q.n,{x:p.x,y:p.y,k:1,w:V.H*q.h/q.ar,ar:q.ar,cx:.5,cy:.5,lit:1,z:30})}
+  btns([[go,run_(()=>capTake(1)),1],...(o.k=='card'?[['Leave it',run_(()=>capTake(0))]]:[])])}
+ // the card he holds out can be pointed at and read
+ const capHold=k=>{k.hot=1;k.up=1;k.no=true;k.fn=()=>{}};
+ async function capTake(yes){const o=used().out,my=seq,k=cards.find(k=>!k.gone),g=obj.gift,q=deckAt();cap.innerHTML='';say(C.ttl,'');if(cman){pose('g1',.12);wait(120).then(()=>{if(my==seq&&cman)capPass(yes?1:-1)})}
+  if(k){k.hot=0;if(yes)await toDeck(k);else{k.gone=1;const h=cman?capAt(cman.X-cman.h*.083,cman.Y-cman.h*.51):[V.W/2,V.H*1.2];await tw(k,{x:h[0],y:h[1],w:k.w*.16,ry:-150,rz:-14,o:.1},.40,'in');drop(k)}}
+  else if(g){cue('cap.keep','chime');await tw(g,{w:g.w*1.10},.16,'out');await tw(g,{x:q.x,y:q.y,w:q.w*1.4,o:.15},.42,'in')}
+  await wait(cman?620:120);if(my!=seq)return;busy=0;act(yes?'evp1':'evp0')}
+ // cards he makes disappear: one after the other they turn over, and there is nothing on the other side
+ async function capVanish(){const my=seq,S=G.evs.sel,L=cards.filter(k=>S.includes(k.i)&&!k.gone),q=deckAt();btns([]);say(C.ttl,'');cards.filter(k=>!S.includes(k.i)&&!k.gone).forEach((k,i)=>{k.hot=0;k.gone=1;tw(k,{...q,o:.2,rz:0},.30,'in',i*.006).then(()=>drop(k))});
+  if(L.length){const at=row(L.length,.46,.48);L.forEach((k,i)=>{k.gone=1;k.hot=0;k.z=30+i});await Promise.all(L.map((k,i)=>tw(k,{...at(i),rz:0,gl:.3},.38,'io')));await wait(260);for(const k of L){if(my!=seq)return;cue('cap.vanish','smoke',{d:.3});await tw(k,{ry:90,w:k.w*.92},.17,'in');V.burst(k.x,k.y,70,520,0);drop(k);await wait(110)}bump('n3');const e=$('.n3 em');if(e)e.textContent=G.p.recs.length-L.length;await wait(380)}
+  if(my!=seq)return;mkey='';busy=0;act('evk')}
  // he walks: n steps, one leg after the other, his weight goes over the leg he stands on; he ends standing unless told otherwise
  const steps=(to,n,d,e,end)=>{const m=cman;let last=-1;cue('cap.step','click',{d,n});return tw(m,to,d,e||'io',0,q=>{const x=Math.min(n-1e-4,q*n),i=x|0,f=x-i;if(q<1&&f<.70){if(i!=last){last=i;pose(i%2?'w2':'w1',.11);if(i)puff(m.X,m.Y,60,2,{s:70,vy:-40,sp:80,l:.6,a:.4})}}else if(q<1||!end)pose('st',.12);const g=Math.sin(PI*f);m.up=.010*g;m.sw=(i%2?1:-1)*.012*g;m.r=(i%2?1:-1)*.5*g})};
  // ---- three ways to be set free ----
@@ -12624,14 +12663,16 @@ window.PlaceView=function(root){
   await steps({X:c.thr[0],Y:c.thr[1],h:c.thr[2],br:c.br},2,.92);if(!ok())return;
   // one held breath: nothing happens
   cue('cap.pause',0,{d:1.15});V.set({...camRest(),z:.10,oy:-10,s:1.10});await wait(1150);if(!ok())return;
-  await (o.good||o.k=='rob'?capGood(o,b,ok,c):capBad(o,b,ok,c));if(!ok())return;capGone();for(const n in obj)if(/^k_/.test(n))obj[n].o=0;spotsOff(0);tw(V.om,{face:0,dark:0},.5,'io');busy=0;render()}
+  await (o.good||o.k=='rob'?capGood(o,b,ok,c):capBad(o,b,ok,c));if(!ok())return;if(!o.good)capEnd();spotsOff(0);busy=0;render()}
  // past us and away
  const capPass=(side,d)=>steps({X:1536+side*1750,Y:2500,h:2650,br:.40},3,d||1.05,'in',1);
  async function capGood(o,b,ok,c){const m=cman,p=G.p;cue('cap.come','slide',{d:.9});await steps({X:1500,Y:1690,h:1440,br:Math.min(.92,c.br+.08)},2,.90);if(!ok())return;pose('g1',.13);await wait(150);if(!ok())return;pose('g2',.14);await wait(230);if(!ok())return;const hand=()=>capAt(m.X-m.h*.083,m.Y-m.h*.51);
-  if(o.r){const q=hand(),big=V.H*.56/1.404,k=add(mk(o.r.id,o.r),{x:q[0],y:q[1],w:big*.16,ry:-150,rz:-14,z:30,gl:.6});cue('cap.gift','chime',{d:.55});await tw(k,{x:V.W/2,y:V.H*.47,w:big,ry:0,rz:0,gl:.15},.55,'out');if(!ok())return;await wait(1050);if(!ok())return;pose('g1',.12);await wait(120);if(!ok())return;capPass(o.k=='join'?1:-1);await toDeck(k);if(ok())await wait(520);return}
-  if(o.k=='heal'){cue('cap.heal','heal',{d:.7});$('.st').classList.add('bigl');wait(60).then(()=>bump('n2'));await count('.n2 em',b.l,p.life,.75);await wait(420);if(!ok())return;$('.st').classList.remove('bigl')}
-  else{cue(o.k=='rob'?'cap.rob':'cap.road','chime',{d:.6});const bad=o.k=='rob';if(bad)tw(V.om,{dark:1},.7,'io');$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',b.a,G.act,.45);await wait(520);if(!ok())return;$('.st').classList.remove('bigl')}
-  pose('g1',.12);await wait(120);if(!ok())return;await capPass(1)}
+  // a card or a thing comes out of his hand and stays before you; for the third gift he holds out the empty hand, and asks for your cards
+  if(o.k=='card'){const q=hand(),k=add(mk(o.id),{x:q[0],y:q[1],w:V.H*.09/1.404,ry:-150,rz:-14,z:30,gl:.6});cue('cap.gift','chime',{d:.55});await tw(k,{...giftAt(),w:V.H*.56/1.404,ry:0,rz:0,gl:.15},.55,'out');capHold(k);return}
+  if(o.k=='bone'||o.k=='owe'){const q=hand(),t=capThing(o.k),w=V.H*t.h/t.ar,p=giftAt(),g=obj.gift=img(t.n,{x:q[0],y:q[1],k:1,w:w*.12,ar:t.ar,cx:.5,cy:.5,lit:1,z:30,r:-20});cue('cap.gift','chime',{d:.6});await tw(g,{x:p.x,y:p.y,w,r:0},.60,'out');return}
+  if(o.k=='trim'){await wait(420);if(!ok())return;pose('g1',.12);await wait(120);if(ok())await capPass(1);return}
+  {cue('cap.rob','chime',{d:.6});tw(V.om,{dark:1},.7,'io');$('.st').classList.add('bigl');wait(60).then(()=>bump('n1'));await count('.n1 em',b.a,G.act,.45);await wait(520);if(!ok())return;$('.st').classList.remove('bigl')}
+  pose('g1',.12);await wait(120);if(!ok())return;await capPass(1);if(ok())capEnd()}
  async function capBad(o,b,ok,c){const m=cman,p=G.p;cue('cap.lunge','swing',{d:.40});tw(V.om,{dark:.55},.3,'out');pose('b1',.09);tw(m,{Y:m.Y+14,X:m.X-30},.16,'out');await wait(210);if(!ok())return;pose('b2',.07);tw(m,{X:1500,Y:1640,h:1330},.13,'in');await wait(110);if(!ok())return;pose('b3',.07);await tw(m,{X:1530,Y:1960,h:1680,br:.88},.15,'out');if(!ok())return;shake();
   if(o.r){const big=V.H*.56/1.404,d=deckAt(),k=add(mk(o.r.id,o.r),{...d,z:30});cue('cap.steal','slide',{d:.3});bump('n3');const q=$('.n3 em');if(q)q.textContent=p.recs.length;tw(m,{X:1290,Y:2010,h:1700},.5,'out');await tw(k,{x:V.W*.68,y:V.H*.47,w:big,rz:5},.30,'out');if(!ok())return;await wait(1050);if(!ok())return;k.gone=1;pose('b2',.09);tw(k,{x:-big,y:V.H*.62,rz:-24,w:big*.8},.42,'in').then(()=>drop(k));tw(m,{X:-1100,Y:2350,h:2200,br:.2},.46,'in');await wait(520);return}
   cue('cap.blow','hurt');tw(V.om,{brk:1},.06,'out').then(()=>tw(V.om,{brk:0},.9,'io'));$('.st').classList.add('bigl');wait(60).then(()=>bump('n2'));count('.n2 em',b.l,p.life,.5);await tw(m,{X:2900,Y:2700,h:3000,br:.12},.36,'in');m.o=0;if(!ok())return;await wait(760);if(ok())$('.st').classList.remove('bigl')}
@@ -12865,7 +12906,7 @@ window.PlaceView=function(root){
  root.addEventListener('pointerdown',e=>{touch=e.pointerType=='touch';ptr=[e.clientX,e.clientY]});root.addEventListener('pointerleave',()=>{ptr=null;hs=null});
  const take=k=>{if(!k||!k.hot||k.gone||busy)return;if(k.fn){if(k.no){if(k.no!==true)$('.ms').textContent=k.no;return}k.fn(k);return}if(view=='deck'){snd('click');if(k.no){const r=G.p.recs[k.i];say(WHAT[G.rmMode][0],RAR[r.id]=='L'?'Legendary cards cannot be changed here':'A rare card costs 2 actions');return}G.rm=k.i;G.uo=0;G.hubMsg='';render()}else if(view=='draft')forge(k).catch(fail);else if(view=='one'&&k.v)bless(k).catch(fail)};
  root.addEventListener('click',e=>{if(!open||dead||!V)return;if(e.target.closest('button'))return;const x=e.clientX,y=e.clientY;if(e.detail==0){const k=cards.find(k=>k.el.contains(e.target));return take(k)}ptr=[x,y];aim();if(hov){if(touch&&armed!=hov&&view=='deck'){armed=hov;return}armed=null;return take(hov)}const s=spotAt(x,y);if(s)use(s.id)});
- addEventListener('keydown',e=>{if(!open||dead||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('#seto.on,#mnuo.on'))return;if(e.key=='Escape'&&!busy&&(view=='deck'||view=='one'||(place=='market'||place=='den'||place=='occult'||evn())&&view!='rest')){if(evn()){if(G.evs&&G.evs.k=='aw'){mkey='';act('evb')}else if(!G.evs)evn_()}else if(place=='den')denEsc();else if(place=='occult'){if(G.evs&&!G.evs.paid){mkey='';act('evb')}}else if(place=='market'){if(view=='ware')unlift();else if(G.mk&&(G.mk.step=='give'||G.mk.rm>=0))act('mkb')}else act(view=='one'?'rmno':'hubback');e.preventDefault()}if((e.key=='Enter'||e.key==' ')&&document.activeElement){const k=cards.find(k=>k.el==document.activeElement);if(k){e.preventDefault();take(k)}}});
+ addEventListener('keydown',e=>{if(!open||dead||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('#seto.on,#mnuo.on'))return;if(e.key=='Escape'&&!busy&&!cin()&&(view=='deck'||view=='one'||(place=='market'||place=='den'||place=='occult'||evn())&&view!='rest')){if(evn()){if(G.evs&&G.evs.k=='aw'){mkey='';act('evb')}else if(!G.evs)evn_()}else if(place=='den')denEsc();else if(place=='occult'){if(G.evs&&!G.evs.paid){mkey='';act('evb')}}else if(place=='market'){if(view=='ware')unlift();else if(G.mk&&(G.mk.step=='give'||G.mk.rm>=0))act('mkb')}else act(view=='one'?'rmno':'hubback');e.preventDefault()}if((e.key=='Enter'||e.key==' ')&&document.activeElement){const k=cards.find(k=>k.el==document.activeElement);if(k){e.preventDefault();take(k)}}});
  // the wording of a hovered card stands beside it, never on it
  // under a forged card there is little height, so a long scroll is made wider (then its letters a little smaller) until it fits
  let kf='';const unfit=k=>{if(kf){kf='';k.style.removeProperty('width');k.style.removeProperty('font-size')}};
@@ -12888,7 +12929,7 @@ window.PlaceView=function(root){
     if(place=='craft'&&Math.random()<dt*5){const p=V.proj(V.world(C.pit[0]-210+Math.random()*520,C.pit[1]-50+Math.random()*120));V.spark(p[0],p[1],(Math.random()-.5)*40,-50-Math.random()*110,1.4+Math.random()*1.5,-22,1+Math.random())}}
    aim();for(const k of cards){k.hv+=((k==hov&&k.hot&&(k.big||k.up)?1:0)-k.hv)*(V.still?1:1-Math.exp(-dt*14));if(k.up)k.big=k.w*1.07;put(k)}
    if(obj.ham)hamRest();if(place=='den')denFrame(dt);if(binds.length)finFrame(dt);if(rin())rinFrame(dt);if(cin())capFrame();if(evn())evnFrame(dt);for(const o in obj)obj[o].own?0:obj[o].door?doorPut(obj[o]):putObj(obj[o]);root.classList.toggle('mov',V.calm>.9);R.classList.toggle('plnk',open&&!hov);dock();shk*=Math.exp(-dt*11);sce.style.transform=shk>.01?`translate(${(Math.sin(T*91)*7*shk).toFixed(1)}px,${(Math.cos(T*77)*9*shk).toFixed(1)}px) scale(${(1+.024*shk).toFixed(4)})`:'';V.render(T,dt)}catch(e){fail(e)}}
- addEventListener('resize',()=>{if(!open||!V)return;V.size();if(here()!=place){sync();return}if(view=='deck'){const L=cards.filter(k=>!k.gone).sort((a,b)=>a.z-b.z),at=grid(L.length);L.forEach((k,i)=>{Object.assign(k,at(i));k.big=Math.max(k.w,Math.min(V.H*.50/1.404,V.W*.30))})}else if(view=='draft'){const at=row(3,.475,.56);cards.filter(k=>!k.gone).forEach(k=>Object.assign(k,at(k.j)))}else if(place=='oracle'){if(view=='seen'&&!busy){cap.innerHTML='';orSee(1).catch(fail)}}else if(place=='den'){if(!busy)denAgain()}else if(place=='library'){if(!busy&&!used().t){clear();rin_()}}else if(place=='occult'){if(!busy){mkey='';clear();rin_()}}else if(evn()){if(!busy&&view!='rest'){mkey='';eV='';clear();evn_()}}else if(fin()){if(view=='finds'&&!busy){fnV=0;finds_()}}else if(view=='ware'){rest_()}else if(place=='market'&&view!='rest'&&!busy){mode('');clear();mkt()}else if(view=='one'&&!busy){mode('');clear();one()}});
+ addEventListener('resize',()=>{if(!open||!V)return;V.size();if(here()!=place){sync();return}if(cin()&&G.phase=='evt'){if(!busy){mkey='';clear();if(obj.gift){obj.gift.e.remove();delete obj.gift}cap_()}}else if(view=='deck'){const L=cards.filter(k=>!k.gone).sort((a,b)=>a.z-b.z),at=grid(L.length);L.forEach((k,i)=>{Object.assign(k,at(i));k.big=Math.max(k.w,Math.min(V.H*.50/1.404,V.W*.30))})}else if(view=='draft'){const at=row(3,.475,.56);cards.filter(k=>!k.gone).forEach(k=>Object.assign(k,at(k.j)))}else if(place=='oracle'){if(view=='seen'&&!busy){cap.innerHTML='';orSee(1).catch(fail)}}else if(place=='den'){if(!busy)denAgain()}else if(place=='library'){if(!busy&&!used().t){clear();rin_()}}else if(place=='occult'){if(!busy){mkey='';clear();rin_()}}else if(evn()){if(!busy&&view!='rest'){mkey='';eV='';clear();evn_()}}else if(fin()){if(view=='finds'&&!busy){fnV=0;finds_()}}else if(view=='ware'){rest_()}else if(place=='market'&&view!='rest'&&!busy){mode('');clear();mkt()}else if(view=='one'&&!busy){mode('');clear();one()}});
  const _r=render;render=function(){const r=_r.apply(this,arguments);if(!dead)try{sync()}catch(e){fail(e)}return r};
  // the paintings of this realm are fetched quietly while you look at the map
  const _m=renderMap;let got='';renderMap=function(){const r=_m.apply(this,arguments);try{const h=realm();if(!dead&&HAVE[h]&&got!=h&&!G.tut){got=h;setTimeout(()=>{const has=t=>G.web&&G.web.nodes.some(n=>n.t==t);for(const p in CFG)if(EVN[p]?has(p)&&EVH[h]:!(FIN[p]||RIN[p]||p=='captive')||has(p)&&(p!='captive'||CAPH[h]))for(const x of['','_d',...(p=='armory'?['_o']:[]),...(FIN[p]||p=='captive'&&h!='odin'?['_o']:[]),...(FIN[p]&&p!='fount'?['_od']:[])])new Image().src=PLDIR+h+'_'+p+x+'.webp';if(has('occult'))for(const p of['rit_ink','rit_twin','rit_soul','rit_pact','rit_unb','rit_dem','rit_hamm','rit_blood','bind_chain'])new Image().src=PLDIR+p+'.webp';if(has('captive')&&CAPH[h])for(const p of[...({ody:['capdoor','caplock','caplockb'],odin:['cap_rope0','cap_rope1','cap_rope2'],wukong:['cap_rock','cap_ly','cap_seal']})[h],...Object.keys(CPO[h]).map(n=>'cap_'+n)])new Image().src=PLDIR+h+'_'+p+'.webp';if(has('fount'))for(const p of['fcup','fcupf'])new Image().src=PLDIR+h+'_'+p+'.webp';if(has('grave'))for(const p of['chain','cord'])new Image().src=PLDIR+'bind_'+p+'.webp';new Image().src=PLDIR+h+'_camp_s.webp';new Image().src=PLDIR+'ody_hot.webp';for(const p of['log','hammer'])new Image().src=PLDIR+h+'_'+p+'.webp';for(const p of['chest','heal','craft','odd','chart','gold'])new Image().src=PLDIR+h+'_w'+p+'.webp';for(const p of['wheel','anvil','dcup','knife','cup','coin','coinb','dice'])new Image().src=PLDIR+h+'_'+p+'.webp'},2500)}}catch(e){}return r};
@@ -13493,7 +13534,8 @@ const DIR='art/game/table/',// for each foe: the folder of its paintings, its ca
  "The Buddha's Palm":{h:'wukong',id:'buddhapalm',back:'buddhapalm',big:'plm',a:'He attacks!',b:'He blocks.'}},
  // what lies on the table for the hero you play: the two sides of the turn stone, and the things only he has
  KIT={ody:{you:'ship',foe:'eye',own:[]},odin:{you:'raven',foe:'serp',own:['stave0','stave1','knife'],rod:['stave0','stave1']},wukong:{you:'monkey',foe:'demon',own:['staff0','staff1','seal_st','seal_tr','seal_lp'],rod:['staff0','staff1']}},FIGHT=['main','enemy','blockP','dmgP'],H=document.documentElement;
-const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={horn:.7104,bell:1.6289,ship:1.0312,eye:1.0202};
+const IDR=1.65,IDP={ody:[228,804,82],odin:[294,650,56],wukong:[294,650,56]};let idl=null,idz=null;
+const D0=1000,Y0=232,TH=32*Math.PI/180,sin=Math.sin(TH),cos=Math.cos(TH),AR={idol_ody:IDR,horn:.7104,bell:1.6289,ship:1.0312,eye:1.0202};
 const hero=()=>G&&G.ch||CH,fits=n=>FOES[n]&&(FOES[n].h||'ody')==hero();
 const T={on:false,dead:false};let R=null,foe=null,cur=null,Q=[],run=0,tok=0,C=new Map(),last=null,EV=[],clock=0,liveTo=0,ts=1,opened=false,ending=false,gz=1;
 const still=()=>typeof RMO=='function'&&RMO()||H.classList.contains('rmo');
@@ -13560,7 +13602,7 @@ function build(){if(R)return;R=document.createElement('div');R.id='tt';
   const z=(c,X,Y,W,Hh)=>{const d=document.createElement('div');d.className='zn '+c;d.style.cssText=`left:${X-W/2}px;top:${Y-Hh/2}px;width:${W}px;height:${Hh}px`;hot.appendChild(d);return d};
   sea=[['st',145],['tr',191],['lp',237]].map(([t,x])=>{const a=tab(x,640),e=document.createElement('div');e.className='sea';e.dataset.t=t;e.innerHTML='<img draggable="false">';e.style.transform=`translate3d(${a.x}px,${a.s}px,1px) rotateZ(4deg) scale(${42/200/a.k})`;plane.appendChild(e);return e});sea.z=z('own wk',191,640,142,50);
   stv.z=z('own',SV.x,SV.y,64,SV.h*.9);kni.z=z('own od',KN.x,KN.y,KN.h*.92,54);kni.z.addEventListener('pointerenter',()=>kni.classList.add('hov'));kni.z.addEventListener('pointerleave',()=>kni.classList.remove('hov'))}
- shades();horn=spr(1398,822,128,['horn']);bell=spr(1518,806,76,['bell']);horn.e.classList.add('prop');bell.e.classList.add('prop');
+ shades();horn=spr(1398,822,128,['horn']);bell=spr(1518,806,76,['bell']);idl=spr(228,804,82,['idol_ody']);idl.e.classList.add('idl');idz=document.createElement('div');idz.className='zn idz';hot.appendChild(idz);horn.e.classList.add('prop');bell.e.classList.add('prop');
  deckE=pile(DE,'e');deckP=pile(DP,'p');
  zone('ef',DI.e.x,DI.e.y,96,92);zE=hot.lastChild;zone('pf',DI.p.x,DI.p.y,130,126);zP=hot.lastChild;zone('ef',800,128,470,238);T.zF=hot.lastChild;
  for(const [z,p] of[['lib',DP],['gyp',GP],['gye',GE]]){const q=scr(p.x,p.s,6);zone(z,q[0],q[1],(p.w||GW.p)*1.25*q[2],(p.w||GW.p)*1.5*q[2])}
@@ -13616,7 +13658,7 @@ const drift=(k,t)=>{const a=k.fv,p=(k.ph||k.u)*2.4,w=6.2832/LIFT.sec,q=k.low?.45
 const aloft=k=>k.fl&&(k.zone=='pb'||k.zone=='eb')&&!still();
 /* ---------- how the fight stands ---------- */
 const txt=h=>{const d=document.createElement('div');d.innerHTML=h||'';d.querySelectorAll('img').forEach(i=>i.replaceWith(i.alt||''));return d.textContent.replace(/\s+/g,' ').trim()};
-function note(ph){const p=G.p,e=G.e,cu=G.cmb,s={ph,turn:G.turn,pl:p.life,el:e.life,mn:p.mana,emn:e.mana,d:p.deck.length,ed:e.deck.length,z:new Map(),order:{ph:[],eh:[],pb:[],eb:[]},ev:EV,rv:G.rv&&G.rv.c?G.rv.c.u:0,mode:G.mode&&G.mode.tgt?{t:G.mode.tgt,u:(G.mode.c||G.mode.am||G.mode.b||{}).u}:0,sel:(G.sel||[]).slice(),blk:G.blk,qp:!!(G.qp&&G.qk),foes:!cu||cu.side=='p'?0:1};EV=[];
+function note(ph){const p=G.p,e=G.e,cu=G.cmb,s={ph,turn:G.turn,pl:p.life,el:e.life,mn:p.mana,emn:e.mana,d:p.deck.length,ed:e.deck.length,z:new Map(),order:{ph:[],eh:[],pb:[],eb:[]},ev:EV,rv:G.rv&&G.rv.c?G.rv.c.u:0,mode:G.mode&&G.mode.tgt?{t:G.mode.tgt,u:(G.mode.c||G.mode.am||G.mode.b||{}).u}:0,sel:(G.sel||[]).slice(),blk:G.blk,owe:G.owe||0,qp:!!(G.qp&&G.qk),foes:!cu||cu.side=='p'?0:1};EV=[];
  s.cmb=cu?{by:cu.side,atk:cu.atk.slice(),blk:{...cu.blk},bx:{...(cu.bx||{})},tg:{...(cu.tg||{})}}:null;
  const put=(zone,c,side,z,shown)=>{const it={zone,c,side,id:c.id,cr:isC(c),st:cu&&cu.atk.includes(c.u)||!cu&&side=='p'&&zone=='pb'&&s.sel.includes(c.u)?'atk':cu&&Object.values({...cu.blk,...(cu.bx||{})}).some(q=>q==c.u)?'blk':isC(c)&&c.def&&zone!='ph'?'def':'',tap:!!c.tap,def:!!c.def,fl:flier(c,zone),on:c.on||0,dmg:isC(c)?c.dmg||0:0,pw:0};if(shown){try{it.html=card(c,z).replace(/--ld:[^;"]*/g,'--ld:-'+c.u%9+'s')}catch(x){it.html=''}if(it.cr)try{it.pw=pwr(c)}catch(x){}const m=/class="cd ([^"]*)"/.exec(it.html),q=' '+(m?m[1]:'')+' ',has=n=>q.includes(' '+n+' ');it.cls=has('tgt')||has('flash')?'mark':has('tok')||has('sel')||has('bsel')?'pick':has('aok')||has('bok')?'can':zone=='ph'&&has('dim')?'dim':''}s.z.set(c.u,it);if(s.order[zone])s.order[zone].push(c.u)};
  p.gy.forEach(c=>put('pg',c,'p','v:0',1));e.gy.forEach(c=>put('eg',c,'e','v:0',1));e.hand.forEach(c=>put('eh',c,'e','',0));p.hand.forEach(c=>put('ph',c,'p','h:'+c.u,1));
@@ -13646,7 +13688,7 @@ function record(P,S){const me_=heroNm(),add=(c,t)=>{if(t)LOG.push([c,t])},own=s=
   else if(gy(it.zone)&&!gy(z)&&!tab_(z)&&held_&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))add(it.side,who+('SI'.includes(D[it.id][2])?'cast':'discard')+vs+nmOf(it))}
  for(const sd of['p','e'])if(came[sd].length)add(sd,and(came[sd])+(came[sd].length>1?' join ':' joins ')+(sd=='p'?me_:'them'));
  if(S.cmb&&!P.cmb){const A=S.cmb.atk.map(u=>nmOf(S.z.get(u))),me=S.cmb.by=='p';add(me?'p':'e',(me?me_+' attacks with ':'They attack with ')+and(A))}
- if(!blow){dead();hurt()}
+ if(!blow){dead();hurt()}if(P.owe==1&&S.owe==2)add('p','The Prisoner pays his debt: '+me_+' stays at 1 life');
  if(S.rv)record.rv=S.rv;if(LOG.length>120)LOG.splice(0,LOG.length-120)}
 function write(){if(!wr)return;const up=led.classList.contains('up'),L=LOG.slice(up?-60:-9);wr.innerHTML='';const past=document.createElement('div');past.className='past';
  L.forEach(([c,t],i)=>{const d=document.createElement('div');d.className='l '+c;d.textContent=t;if(!up)d.style.opacity=Math.max(.62,1-(L.length-1-i)*.07);past.appendChild(d)});wr.appendChild(past);
@@ -13666,6 +13708,9 @@ function props(s){R.classList.toggle('holds',!!s.rv||!!s.end);if(s.rv||s.end)noS
  const xf=s.mode&&(s.mode.t=='xf'||s.mode.t===2),aim=s.ph=='main'&&s.sel.length;zE.classList.toggle('aim',!!xf);zP.classList.toggle('aim',s.mode&&s.mode.t===2);for(const z of[zE,T.zF,zP])z.style.pointerEvents=xf||aim&&z!==zP?'auto':'none';
  for(const z of['lib','gyp','gye']){const e=hot.querySelector('[data-z='+z+']'),x=document.querySelector('#app .decks [data-z="'+z+'"] .tip');if(e&&x)e.dataset.stip=txt(x.innerHTML)}
  if(s.mode)felt.dataset.b='cancel';else delete felt.dataset.b}
+const idolSet=on=>{if(!idl)return;gsap.killTweensOf(idl);Object.assign(idl,{r:0,q:1,sx:1,dy:0});idl.e.style.opacity=on?1:0;idl.e.classList.remove('lit');idz.style.display=on?'':'none'};
+// the debt is paid: the carving lifts, burns bright, and falls to ash
+const idolPay=t=>{call(t,()=>{idz.style.display='none';idl.e.classList.add('lit');snd('chime')});to(idl,t,.45,{dy:-34,q:1.35},'power2.out');call(t+.95,()=>{fx.push({t:clock,d:1.5,n:46,x:idl.X,y:idl.Y-30,v:96,up:130,f:170});wake(1.8);snd('crack');snd('smoke');gsap.to(idl.e,{opacity:0,duration:.45})});to(idl,t+.95,.45,{q:1.55,dy:-44},'power2.in')};
 /* ---------- where a card rests ---------- */
 const rows={p:fk.p.s,e:fk.e.s},IW={p:78,e:72};
 function rest(u,s){const it=s.z.get(u);if(!it)return null;const zn=it.zone;if(s.gl&&zn=='pb')return spRest(u,s);
@@ -13721,7 +13766,7 @@ function settle(s,d,quick){if(!quick)for(const [u,it] of s.z){const k=C.get(u);i
 const toGy=(k,it,at,d=.5)=>{gz+=1.2;const side=it.zone=='pg'?'p':'e',p=side=='p'?GP:GE,r={x:p.x,s:p.s,z:4+(gz%60)*.5,rx:0,ry:0,rz:((k.u*53)%9)-4,w:GW[side],so:.7,br:.85};k.zone=it.zone;setHome(k,r);k.e.classList.remove('hot');k.hot=false;mv(k,at,d,r,70);k.br=Math.min(k.br,.95);call(at+d*.5,()=>{dress(k,it);const L=[...C.values()].filter(q=>q.zone==k.zone&&q!==k);while(L.length>3)kill(L.shift())})};
 const xy=k=>scr(k.x,k.s,k.z);
 /* ---------- one step: from how it stood (P) to how it stands (S) ---------- */
-function step(P,S){let t=0;const cards=()=>[...C.values()];
+function step(P,S){let t=0;const cards=()=>[...C.values()];if(P&&P.owe==1&&S.owe==2)idolPay(P.cmb&&!S.cmb?.9:.35);
  const ev=S.ev,has=(n,u)=>ev.find(e=>e[0]==n&&e[1]==u),isNew=u=>!P||!P.z.get(u);
  call(0,()=>{thick(deckP,S.d);thick(deckE,S.ed)});
  // a blow that hung in the air falls first
@@ -13779,7 +13824,7 @@ function finish(P,S){let t=.1;const mood=(n,at,h,d)=>call(at,()=>{for(const m in
 /* ---------- the runner: steps play one after another, faster if several are waiting ---------- */
 const waitT=(s,my)=>new Promise(r=>{if(s<=0||still())return r();const end=clock+s,lim=performance.now()+s*1000/ts+1500,f=()=>{if(my!==tok||clock>=end||performance.now()>lim){gsap.ticker.remove(f);r()}};gsap.ticker.add(f)});
 async function go(){if(run)return;run=1;const my=tok;try{while(Q.length&&my===tok){const S=Q.shift();ts=Q.length>2?2.2:Q.length?1.35:1;
-  if(!last){if(typeof ldReady!='undefined')await ldReady;while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;if(G.fst&&!G.turn&&typeof RLT!='undefined'){T.rl=1;wake(12);await RLT.play(G.fto,G.fst,G.e.nm,()=>my===tok&&T.on);if(my!==tok)return}clock+=.01}
+  if(!last){if(typeof ldReady!='undefined')await ldReady;while(my===tok&&(FXH.on||!mats))await new Promise(r=>setTimeout(r,60));if(my!==tok)return;if(G.fst&&!G.turn&&typeof RLT!='undefined'){T.rl=1;wake(12);await RLT.play(G.fto,G.fst,G.e.nm,()=>my===tok&&T.on);if(my!==tok)return;if(G.rsp)Object.assign(S,note(G.phase))}clock+=.01}
   TL=gsap.timeline();TL.timeScale(ts);let t=0;const P=last;
   if(!P)t=S.end?reopen(S):open(S);else if(S.end){if(P.cmb)t=strike(P,S,0);const t1=t;const o=TL;TL=gsap.timeline({delay:t1/ts});TL.timeScale(ts);wake(t1+4);t=t1+finish(P,S)}else t=step(P,S);
   last=S;TL=null;
@@ -13788,7 +13833,7 @@ async function go(){if(run)return;run=1;const my=tok;try{while(Q.length&&my===to
   wake(t+.8);await waitT(t,my);if(my!==tok)return;if(S.end){if(S.end=='won'&&S.ph=='kleos'&&G.phase=='kleos'&&G.e===cur){run=0;ts=1;spoils(S)}else if(S.fin&&endOk()&&G.e===cur){run=0;ts=1;ends(S)}else leave(1);return}}}catch(e){fail(e)}finally{if(my===tok){run=0;ts=1;if(last&&T.on&&!Q.length)try{if(hov&&!C.has(hov.u))hov=null;settle(last,.2)}catch(e){}}}}
 const fail=e=>{try{console.warn('table',e)}catch(_){}T.dead=true;leave(1)};
 /* ---------- in and out ---------- */
-T.enter=()=>{foe=FOES[G.e.nm];const nm=G.e.nm;T.load(nm).catch(fail);build();clear();cur=G.e;T.on=true;{const K=KIT[hero()];put(stone.im[0],DIR+K.you+'.webp');put(stone.im[1],DIR+K.foe+'.webp');R.dataset.h=hero();if(K.rod){put(stv.children[0],DIR+K.rod[0]+'.webp');put(stv.children[1],DIR+K.rod[1]+'.webp')}if(K.own.includes('knife'))put(kni.firstChild,DIR+'knife.webp');if(K.own.includes('seal_st'))for(const e of sea){put(e.firstChild,DIR+'seal_'+e.dataset.t+'.webp');e.classList.remove('on')}stv.n=null;stv.k=0;stv.children[1].style.clipPath='inset(100% 0 0 0)';stv.lastChild.textContent='0';stv.classList.remove('w','f')}H.classList.add('tfon');R.style.display='';for(const q of['.b0','.bgx'])paper($(q),DIR+foe.id+'/bg.webp');for(const n in moods)paper(moods[n],DIR+foe.id+'/'+n+'.webp');
+T.enter=()=>{foe=FOES[G.e.nm];const nm=G.e.nm;T.load(nm).catch(fail);build();clear();cur=G.e;T.on=true;{const K=KIT[hero()];put(stone.im[0],DIR+K.you+'.webp');put(stone.im[1],DIR+K.foe+'.webp');R.dataset.h=hero();if(K.rod){put(stv.children[0],DIR+K.rod[0]+'.webp');put(stv.children[1],DIR+K.rod[1]+'.webp')}if(K.own.includes('knife'))put(kni.firstChild,DIR+'knife.webp');if(K.own.includes('seal_st'))for(const e of sea){put(e.firstChild,DIR+'seal_'+e.dataset.t+'.webp');e.classList.remove('on')}stv.n=null;stv.k=0;stv.children[1].style.clipPath='inset(100% 0 0 0)';stv.lastChild.textContent='0';stv.classList.remove('w','f')}{const p=IDP[hero()]||IDP.ody,h=p[2]*IDR;Object.assign(idl,{X:p[0],Y:p[1],W:p[2]});idl.e.style.width=p[2]+'px';idl.e.style.height=h+'px';put(idl.im[0],DIR+'idol_'+(IDP[hero()]?hero():'ody')+'.webp');idz.style.cssText=`left:${p[0]-p[2]*.6}px;top:${p[1]-h*.55}px;width:${p[2]*1.2}px;height:${h*1.1}px`;idz.dataset.stip=PROWE;idz.setAttribute('role','img');idz.setAttribute('aria-label',PROWE);idolSet(G.owe==1)}H.classList.add('tfon');R.style.display='';for(const q of['.b0','.bgx'])paper($(q),DIR+foe.id+'/bg.webp');for(const n in moods)paper(moods[n],DIR+foe.id+'/'+n+'.webp');
  deckP.forEach(l=>paper(l.firstChild,OB()));deckE.forEach(l=>paper(l.firstChild,EB()));gsap.set($('.cv'),{opacity:0});size();tickOn()};
 function clear(){endClear();spClear();tok++;run=0;Q=[];last=null;EV=[];ending=false;hov=null;for(const k of[...C.values()]){gsap.killTweensOf(k);k.e.remove();k.sh.remove()}C.clear();fx=[];LOG.length=0;ask='';askB=[];record.rv=0;if(wr)wr.innerHTML='';for(const o of obl){gsap.killTweensOf(o);Object.assign(o,{r:0,q:1,sx:1,dy:0})}for(const o of[cam,shake,dark,...Object.values(moods)])if(o)gsap.killTweensOf(o);if(shake){shake.v=0;dark.v=0;Object.assign(cam,{k:1,x:0,y:0})}}
 function leave(again){if(!T.on)return;T.on=false;clear();tickOff();cur=null;H.classList.remove('tfon');if(R)R.style.display='none';
@@ -14233,6 +14278,75 @@ function evOnly(r){return !!r&&EVO.has(typeof r=='object'?r.id:r)}
 {const _u=upgOpts;upgOpts=function(r){return evOnly(r)?[]:_u.apply(this,arguments)}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&evOnly(c)&&LORE[c.id]!='Curse')L.push("<b>Event card</b>: can't be copied"+(isC(c)?', and is upgraded only by prestige.':' or upgraded.'));return _t.apply(this,arguments)}}
 
+
+/* ===== patch_prisoner: the Prisoner's own gifts ===== */
+Object.assign(D,{
+prauto:['Autolycus, Prince of Thieves',2,'C',4,4,'','Whenever it deals combat damage to the opponent, take a random card from their hand. It costs 0.','🗝️','N',2],
+prshare:["The Raiders' Share",0,'S',0,0,'','Gain 2 mana. Draw 2 cards.','🪙','N'],
+prvarg:['Vargr, the Outlaw',2,'C',4,3,'','Whenever you lose life, deal that much damage to the opponent.','🐺','N',2],
+prknots:['The Careful Knots',1,'S',0,0,'',"Tap target opposing army member. It doesn't untap for the rest of the fight.",'🪢','N'],
+prrock:['The One Under the Rock',1,'C',2,4,'','At the start of your turn, it gets +1/+1 permanently.','⛰️','N',1],
+prseal:['The Peeled Seal',0,'S',0,0,'','Draw 2 cards. Your Momentum rises by 1.','📜','N']});
+const PRC={ody:['prauto','prshare'],odin:['prvarg','prknots'],wukong:['prrock','prseal']},PRALL=Object.values(PRC).flat();
+PRALL.forEach(k=>{EVO.add(k);RAR[k]='R';if(typeof ARTF!='undefined'&&!ARTF[k])ARTF[k]=D[k][2]=='C'?'nc':'ncs'});
+Object.assign(LORE,{prauto:'Thief',prshare:'Spell',prvarg:'Outlaw',prknots:'Spell',prrock:'Prisoner',prseal:'Spell'});
+try{Object.assign(LB.cards,{
+prauto:"Autolycus lived on Parnassus and outdid all men in thieving and in swearing oaths. It was he who gave his grandson the name Odysseus.",
+prshare:"Raiders divide what they took before they are safe, because none of them expects the others to wait.",
+prvarg:"The law called an outlaw vargr, wolf, and anyone might kill him. He has stopped waiting for them to try.",
+prknots:"Whoever tied him knew his work. The outlaw kept the rope and learned every knot of it with his fingertips.",
+prrock:"Moss grew in his hair and the seasons went over him. The mountain got lighter every year, or so it seemed to him.",
+prseal:"Six golden words held a mountain down. Peeled off, they are a strip of paper, still warm."})}catch(e){}
+TS.prknots='x';
+Object.assign(FX,{
+prshare:s=>{s.mana+=2;draw(s,2)},
+prknots:(s,o,t)=>{if(t){t.tap=1;t.frz=99;t.tied=1;log(D[t.id][0]+' is tied down for the rest of the fight.')}},
+prseal:s=>{draw(s,2);s.mo=(s.mo||0)+1;wkMom(s)}});
+/* tied down: nothing that untaps an army gets it up again. It is free once it leaves the table */
+const prTied=()=>{if(G)for(const s of[G.p,G.e])if(s&&s.bf)for(const c of s.bf)if(c.tied){c.tap=1;c.frz=99}};
+{const _s=sweep;sweep=function(){const r=_s.apply(this,arguments);prTied();return r}}{const _r=render0;render0=function(){try{prTied()}catch(e){}return _r.apply(this,arguments)}}
+{const _e=enter;enter=function(s,c){if(c&&c.tied){c.tied=0;c.frz=0;c.tap=0}return _e.apply(this,arguments)}}
+FOE.prauto={hit:(s,o)=>{if(!o.hand.length||s.hand.length>=10)return;const t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];t.free=1;s.hand.push(t);try{fzStolenTS(t)}catch(e){}log('Autolycus takes '+D[t.id][0]+' from '+(o===G.p?'your':'their')+' hand. It costs 0.')}};
+FOE.prrock={up:(s,o,c)=>{c.pa=(c.pa||0)+1;c.pd=(c.pd||0)+1;log('The One Under the Rock grows: +1/+1.')}};
+/* Vargr: life lost since the last look, times how many of him stood there then (so one that falls in the same blow still strikes back).
+   What he deals never sets off another Vargr */
+const prCnt=s=>s&&s.bf?s.bf.filter(x=>isId(x,'prvarg')).length:0,prMark=()=>{for(const s of[G.p,G.e])if(s){s.prl=s.life;s.prn=prCnt(s)}};
+function prSync(){if(!G||!G.p||!G.e)return;const L=[];for(const s of[G.p,G.e])if(s.prn&&s.prl!=null&&s.life<s.prl)L.push([s,(s.prl-s.life)*s.prn]);
+ for(const[s,n]of L){const o=oppOf(s);o.life-=n;log('Vargr: '+(o===G.p?'you take ':(o.nm||'the opponent')+' takes ')+n+'.')}prMark()}
+/* he owes you a life: checked after every card that saves you on its own; not needed if the opponent falls in the same moment */
+const PROWE="The Prisoner's Carving: he owes you a life. The first time you would drop to 0 life this journey, you stay at 1 instead.";
+function prOwe(){if(!G||G.owe!=1||!G.p||!G.e||G.p.life>0||G.e.life<=0||G.hs||G.tut)return;G.p.life=1;G.owe=2;log('The Prisoner owed you a life. You stay at 1.');G.msg='The Prisoner owed you a life. You stay at 1.'}
+{const _d=dintChk;dintChk=function(){const r=_d.apply(this,arguments);try{prOwe()}catch(e){}return r}}
+{const _c=chk;chk=function(){try{prSync()}catch(e){}const r=_c.apply(this,arguments);try{if(G&&G.p&&G.e)prMark()}catch(e){}return r}}
+{const _r=render0;render0=function(){try{if(G&&G.p&&G.e)for(const s of[G.p,G.e])if(s.prl==null||s.life>s.prl||!s.prn){s.prl=s.life;s.prn=prCnt(s)}}catch(e){}return _r.apply(this,arguments)}}
+{const _f=fight;fight=function(){try{if(G&&G.p)G.p.prl=null,G.p.prn=0}catch(e){}return _f.apply(this,arguments)}}
+/* ---- the Crooked Knucklebone: once each fight, spin again ---- */
+const PRBONE='Once each fight, you may spin again to decide who goes first.';
+let prAsk=0;
+const prMay=()=>!!(G&&G.knu&&!G.rsp&&!G.hs&&!G.tut&&!G.turn&&G.fto>0&&G.fto<100);
+const prWait=async ms=>{for(let t=0;t<ms;t+=200){await wait(200);if(prAsk)t-=200}};
+/* the second spin is fixed by the same seed, so loading the game again changes nothing. The extra card goes to whoever is second now */
+function ftAgain(){G.rsp=1;const s=ftSeed;let v;ftSeed=()=>s()+'again';try{v=ftRoll()}finally{ftSeed=s}const w=v<G.fto?'p':'e';
+ if(w!=G.fst){const a=G.fst=='p'?G.e:G.p,b=a===G.p?G.e:G.p,i=a.hand.findIndex(c=>c.u===G.ftx);G.fst=w;G.deal69=1;try{if(a.hand.length)a.deck.push(a.hand.splice(i<0?a.hand.length-1:i,1)[0]);draw(b,1);G.ftx=b.hand.length?b.hand[b.hand.length-1].u:0}finally{G.deal69=0}}
+ log('The Crooked Knucklebone: the wheel spins again. '+(w=='p'?'You take the first turn.':G.e.nm+': first turn.'));return w}
+if(typeof ftSpin=='function'&&typeof document!='undefined'&&document.body){
+ /* the question, over the table or the old screen. true: spin again */
+ window.prOffer=()=>new Promise(done=>{if(!prMay())return done(false);prAsk=1;const g=G,d=document.createElement('div');d.id='pra';d.setAttribute('role','dialog');d.setAttribute('aria-label','The Crooked Knucklebone');
+  d.innerHTML=`<div class="prb"><img src="art/game/places/pr_bone.webp" alt="" draggable="false"><h2>The Crooked Knucklebone</h2><p>${G.fst=='p'?'You go first.':'You go second, with an extra card.'} Spin again?</p><div><button class="pr1">Spin again</button><button class="pr0">Keep it</button></div></div>`;
+  const end=v=>{if(!d.isConnected)return;clearInterval(iv);removeEventListener('keydown',key,true);prAsk=0;d.classList.add('bye');setTimeout(()=>d.remove(),220);if(v&&G===g){try{SFX.play('dice')}catch(e){}ftAgain()}else if(G===g)G.rsp=0;done(v&&G===g)},key=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();end(false)}},iv=setInterval(()=>{if(G!==g)end(false)},300);
+  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)end(b.className=='pr1')});for(const n of['pointerdown','mousedown'])d.addEventListener(n,e=>e.stopPropagation());addEventListener('keydown',key,true);document.body.appendChild(d);d.querySelector('.pr1').focus({preventScroll:true})});
+ let done=null;
+ if(typeof RLT!='undefined'&&RLT.play){const _p=RLT.play;RLT.play=async function(o,w,f,alive){await _p.apply(this,arguments);if(RLT.shown===G.e&&alive()){done=G.e;if(await prOffer()&&alive())await _p.call(this,G.fto,G.fst,f,alive)}}}
+ {const _s=ftSpin;window.ftSpin=async function(o,w){const e=G.e;await _s.apply(this,arguments);if(G.e===e&&done!==e){done=e;if(await prOffer()&&G.e===e){render();await _s.call(this,G.fto,G.fst)}}}}
+ /* on the old fight screen and on the map: what he gave you, as small things you can point at */
+ const chips=()=>{if(!G||G.hs||G.tut||!(G.owe==1||G.knu))return '';const h=['ody','odin','wukong'].includes(G.ch)?G.ch:'ody';return (G.owe==1?`<span class="prc" tabindex="0" data-stip="${PROWE}"><img src="art/game/table/idol_${h}.webp" alt="He owes you a life"></span>`:'')+(G.knu?`<span class="prc" tabindex="0" data-stip="The Crooked Knucklebone: ${PRBONE}"><img src="art/game/places/pr_bone.webp" alt="The Crooked Knucklebone"></span>`:'')};
+ {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const a=document.getElementById('app'),h=chips();a.querySelectorAll('.prcs').forEach(e=>e.remove());if(h){const m=G.phase=='map'?a.querySelector('.mapfull')||a:a.querySelector('.me');if(m)m.insertAdjacentHTML('beforeend',`<span class="prcs${G.phase=='map'?' prm':''}">${h}</span>`)}}catch(e){}return r}}
+ const st=document.createElement('style');st.id='pprs';st.textContent=`
+#pra{position:fixed;inset:0;z-index:560;display:grid;place-items:center;background:radial-gradient(circle,#0a0604b8,#0a0604ec);animation:hfade .25s ease-out;color:#f0dfb8;font-family:var(--fb);text-align:center}#pra.bye{opacity:0;transition:opacity .2s}
+#pra img{height:min(30vh,250px);display:block;margin:0 auto;filter:drop-shadow(8px 18px 14px #000c)}#pra h2{margin:18px 0 4px;font-size:clamp(22px,3.4vh,34px);color:#e8c37a}#pra p{margin:0 0 20px;font-size:clamp(15px,2.2vh,20px)}
+#pra button{font:600 clamp(15px,2.1vh,19px) var(--fb);padding:11px 26px;margin:0 8px;min-height:44px;border-radius:4px;cursor:var(--cup,pointer);color:#f0dfb8;background:#1a120acc;border:1px solid #a9854a}#pra .pr1{background:linear-gradient(#d9ab58,#a87527);color:#1b1006;border-color:#f3d08a}#pra button:hover,#pra button:focus-visible{filter:brightness(1.18);outline:2px solid #ffe2ad;outline-offset:2px}
+.prcs{display:inline-flex;gap:8px;align-items:flex-end;vertical-align:bottom}.prc img{height:44px;display:block;filter:drop-shadow(2px 4px 3px #000c)}.prcs.prm{position:absolute;left:22px;bottom:22px;z-index:900}.prcs.prm .prc img{height:66px}html.ph .prc img{height:26px}html.ph .prcs.prm{left:10px;bottom:10px}html.ph .prcs.prm .prc img{height:40px}
+#tt .idl{filter:drop-shadow(6px 9px 6px #000d);transition:filter .35s}#tt .idl.lit{filter:brightness(1.7) drop-shadow(0 0 22px #ffb350)}`;document.head.appendChild(st)}
 </script>
 
 </body></html>

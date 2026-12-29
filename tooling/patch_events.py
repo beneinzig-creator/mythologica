@@ -231,28 +231,47 @@ function evArmy(){return G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).filter(x=>isC
 const evOdds=a=>Math.max(0,Math.min(6,a));
 function evOpts(nd){const u=nd.used,x=[];
  if(nd.t=='occult')return ritInit(nd).map(k=>[k,RIT[k].n,ritPrice(k),RIT[k].t,ritWhy(nd,k)]);
- if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He was locked up for a reason. But if he is grateful, he is very grateful','']);
+ if(nd.t=='captive')x.push(['free','Set him free','Nothing up front','He was locked up for a reason. But a man like that can be useful, if he is grateful','']);
  if(nd.t=='fount'){x.push(['drink','Drink','Nothing','+6 life and +6 max life','']);x.push(['bathe','Bathe','Nothing','Heal to full',G.p.life>=G.p.max?'You are at full life.':''])}
  if(nd.t=='host'){x.push(['rest','Rest','Nothing','Heal 8 life (never above your maximum)',G.p.life>=G.p.max?'You are at full life.':'']);x.push(['gift','A parting gift','Nothing','2 action points','']);x.push(['games','The games','Nothing, win or lose','If your champion matches a rival of power 1 to 6: choose 1 of 3 Uncommon or Rare cards',evArmy().length?'':'You have no army member.'])}
  return x}
-/* the Prisoner (Ben, Dec 26): free him or walk on. What he does then is chance, more often good than bad, and nothing on the screen gives it away
-   (a fixed clue would end up in a guide). Weights add up to 100: 70 good, 30 bad. The result stays in nd.used.out={k,good,r?,n?} for the screen */
-const CAPT={join:[10,1],gift:[10,1],heal:[7,1],acts:[8,1],stab:[26,0],rob:[22,0],steal:[10,0],maul:[7,0]}/* 35 good, 65 bad: he is a prisoner for a reason. The prizes are big, the harm mostly small (stab, rob), now and then nasty (steal, maul) (Ben, Dec 29) */;
+/* the Prisoner (Ben, Dec 29): free him or walk on. What he does then is chance, and the odds are against you: he was a prisoner for a reason.
+   Nothing on the screen gives it away. Weights add up to 100: 35 good, 65 bad. The result stays in nd.used.out={k,good,id?,r?,n?} for the screen.
+   card: one of his two cards for this hero (PRC in patch_prisoner), take it or leave it. bone: the Crooked Knucklebone. trim: remove up to 3 cards.
+   owe: he owes you a life. The good ones wait in G.evs={k:'cap',sel} until you have answered */
+const CAPT={card:[15,1],bone:[8,1],trim:[6,1],owe:[6,1],stab:[26,0],rob:[22,0],steal:[10,0],maul:[7,0]},CAPN=3;
 function capRoll(){let x=Math.random()*100;for(const k in CAPT){x-=CAPT[k][0];if(x<0)return k}return 'stab'}
 /* the thief knows what is worth taking: a Rare, or an Uncommon if you have none */
 const capLoot=p=>{const f=c=>p.recs.filter(r=>RAR[r.id]==c&&LORE[r.id]!='Curse'&&!evBound(r)),a=f('R');return a.length?a:f('U')};
-function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t)return render();k=k||capRoll();
+/* each of his gifts exists once: what you already have can't be offered again */
+const capCards=()=>((typeof PRC!='undefined'&&PRC[G.ch])||[]).filter(id=>!G.p.recs.some(r=>r.id==id));
+const capCut=()=>Math.min(CAPN,G.p.recs.length-6,G.p.recs.filter(r=>!evBound(r)).length);
+const capHas={card:()=>capCards().length>0,trim:()=>capCut()>0,bone:()=>!G.knu,owe:()=>G.owe!=1};
+function capFree(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(u.t||u.out)return render();k=k||capRoll();
  /* an outcome that can't happen now becomes the nearest one that can */
- if(k=='heal'&&p.life>=p.max)k='acts';if(k=='rob'&&G.act<1)k='stab';if(k=='steal'&&(p.recs.length<7||!capLoot(p).length))k='stab';
+ if(capHas[k]&&!capHas[k]())k=Object.keys(capHas).find(x=>capHas[x]())||'stab';
+ if(k=='rob'&&G.act<1)k='stab';if(k=='steal'&&(p.recs.length<7||!capLoot(p).length))k='stab';
  const hard=k=='maul';if(hard)k='stab';/* the screen shows both as one blow */
  const o=u.out={k,good:CAPT[k][1]};let m='';
- if(k=='join'||k=='gift'){const c=k=='join'?'L':'R',a=mkPoolR(c).filter(id=>(D[id][2]=='C')==(k=='join')),r=o.r=nrMk(a.length?mkAny(a):mkRandOf(c)),w=k=='gift'&&mkUpgable(r)?sh(upgOpts(r))[0]:null;if(w!=null){KO[w][1](r);r.k++}p.recs.push(r);m=k=='join'?D[r.id][0]+' owes you a life, and joins your deck.':'He kept one thing hidden from his captors, and gives it to you: '+D[r.id][0]+'.'}
- if(k=='heal'){const b=p.life;p.life=Math.max(b,p.max);o.n=p.life-b;m='He knows how to treat a wound. You heal '+o.n+' life.'}
- if(k=='acts'){G.act+=o.n=3;m='He shows you a shorter road. You gain 3 action points.'}
+ if(o.good){if(k=='card')o.id=mkAny(capCards());return evGo({k:'cap',sel:[]})}
  if(k=='steal'){const r=o.r=mkAny(capLoot(p));p.recs.splice(p.recs.indexOf(r),1);m='By morning he is gone, and so is '+D[r.id][0]+'.'}
  if(k=='stab'){const b=p.life;p.life=Math.max(1,b-(hard?Math.floor(b/2):3));o.n=b-p.life;m=(hard?'He waited until your back was turned. You lose ':'He was locked up for a reason. You lose ')+o.n+' life.'}
  if(k=='rob'){G.act-=o.n=1;m='He sends you the wrong way. You lose 1 action point.'}
  return evEnd(m)}
+/* what he says with each gift: title, words, the button */
+const CAPS={card:['He holds out a card','Take it or leave it. It is found nowhere else.','Take it'],bone:['The Crooked Knucklebone','Once each fight, you may spin again to decide who goes first.','Take it'],owe:['He owes you a life','The first time you would drop to 0 life this journey, you stay at 1 instead.','Take it'],trim:['He is good at making things disappear','Choose up to 3 cards. They leave your deck for good.','']};
+/* your answer. evp1: take it. evp0: leave it. evc<i>: choose a card he should make disappear. evk: be rid of the chosen ones, or keep them all */
+function capBt(b,S){const u=mkNode().used,o=u.out,p=G.p;if(!o||u.t)return;
+ if(o.k=='trim'){if(b.startsWith('evc')){const i=+b.slice(3),j=S.sel.indexOf(i),r=p.recs[i];if(!r||evBound(r))return;if(j>=0)S.sel.splice(j,1);else{if(S.sel.length>=capCut())S.sel.shift();S.sel.push(i)}return render()}
+  if(b!='evk')return;const L=S.sel.map(i=>D[p.recs[i].id][0]);o.n=L.length;p.recs=p.recs.filter((r,i)=>!S.sel.includes(i));return evEnd(L.length?(L.length>1?L.slice(0,-1).join(', ')+' and ':'')+L[L.length-1]+(L.length>1?' are':' is')+' gone for good.':'You keep your deck as it is.')}
+ if(b=='evp0'&&o.k=='card'){o.no=1;return evEnd('You leave '+D[o.id][0]+' with him.')}
+ if(b!='evp1')return;
+ if(o.k=='card'){p.recs.push(nrMk(o.id));return evEnd(D[o.id][0]+' joins your deck.')}
+ if(o.k=='bone'){G.knu=1;return evEnd('The Crooked Knucklebone is yours. '+CAPS.bone[1])}
+ G.owe=1;return evEnd('He owes you a life. '+CAPS.owe[1])}
+function capHtml(S){const o=mkNode().used.out,B=(b,t)=>`<button class="b" data-b="${b}">${t}</button>`,[ttl,sub,go]=CAPS[o.k];
+ if(o.k=='trim')return{ttl,sub,btn:B('evk',S.sel.length?'Remove '+S.sel.length:'Keep them all'),h:G.p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw evw${S.sel.includes(x.i)?' on':''}"${evBound(x.r)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}${S.sel.includes(x.i)?'<div class="evo">Goes</div>':''}</div>`).join('')};
+ return{ttl,sub,btn:B('evp1',go)+(o.k=='card'?B('evp0','Leave it'):''),h:`<div class="big">${o.k=='card'?card(mk(o.id),'v:0'):`<img src="art/game/${o.k=='bone'?'places/pr_bone':'table/idol_'+(['ody','odin','wukong'].includes(G.ch)?G.ch:'ody')}.webp" alt="" style="height:min(42vh,320px)">`}</div>`}}
 function evEnd(m){mkNode().used.t=1;G.evs=0;G.phase='loc';G.lib=0;G.hubMsg=m;render()}
 function evGo(s){G.evs=s;G.phase='evt';G.lib=0;G.hubMsg='';render()}
 /* the Oracle (Ben, Dec 26): one free gift, either the fog lifted for a long way round, or a look at the guardian who waits. Whoever looks may
@@ -269,7 +288,7 @@ function evStart(k){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;if(nd.t=='or
  if(k=='gift'){G.act+=2;return evEnd('You gain 2 action points.')}
  if(k=='games')return evGo({k:'champ'});
 }
-function evBt(b){const S=G.evs,nd=mkNode(),p=G.p,i=+b.slice(3);if(!S)return;if(nd.t=='occult')return ritBt(b,S,i);
+function evBt(b){const S=G.evs,nd=mkNode(),p=G.p,i=+b.slice(3);if(!S)return;if(S.k=='cap')return capBt(b,S);if(nd.t=='occult')return ritBt(b,S,i);
  if(b=='evb'){if(S.k=='champ'||S.k=='dc'){G.evs=0;G.phase='loc';return render()}return}
  if(nd.t=='den')return denBt(b,S,i);
  if(b=='evk'){if(S.k!='show')return;if(S.win)return evGo({k:'pick',w:'games'});return evEnd(S.msg)}
@@ -286,6 +305,7 @@ function renderEvt(){if(mkNode().t=='den')return renderDen();if(mkNode().t=='occ
  const lib=a=>a.sort((x,y)=>rsort(x.c,y.c));
  if(S.k=='champ'){ttl='Choose your champion';sub='The rival has power 1 to 6, each as likely. You win if your army member is at least as strong. It comes home either way.';h=lib(evArmy()).map(x=>`<div class="rmw mkw evw" data-b="evc${x.i}">${card(x.c,'v:'+x.i)}<div class="evo">Wins ${evOdds(x.c.a)} in 6</div></div>`).join('')}
  else if(S.k=='pick'){ttl='Choose one card';sub='Your prize from the games.';btn='';h=evOff(nd).map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ else if(S.k=='cap'){const x=capHtml(S);ttl=x.ttl;sub=x.sub;h=x.h;btn=x.btn}
  else{ttl=S.ttl;sub=S.msg;h=`<div class="big"${S.lost?dim:''}>${card(mk(S.show.id,S.show),'v:0')}</div>`;btn='<button class="b" data-b="evk">Continue</button>'}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}</div></div></div>`}
 
