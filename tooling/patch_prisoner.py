@@ -24,7 +24,7 @@ _pr("/* ---------- where a card rests ---------- */","""const idolSet=on=>{if(!i
 const idolPay=t=>{call(t,()=>{idz.style.display='none';idl.e.classList.add('lit');gsap.to(ids,{opacity:.45,duration:.45});snd('chime')});to(idl,t,.45,{dy:-34,q:1.35},'power2.out');call(t+.95,()=>{fx.push({t:clock,d:1.5,n:46,x:idl.X,y:idl.Y-30,v:96,up:130,f:170});wake(1.8);snd('crack');snd('smoke');gsap.to([idl.e,ids],{opacity:0,duration:.45})});to(idl,t+.95,.45,{q:1.55,dy:-44},'power2.in')};
 /* ---------- where a card rests ---------- */""")
 _pr("sel:(G.sel||[]).slice(),blk:G.blk,","sel:(G.sel||[]).slice(),blk:G.blk,owe:G.owe||0,")
-_pr("function step(P,S){let t=0;const cards=()=>[...C.values()];","function step(P,S){let t=0;const cards=()=>[...C.values()];if(P&&P.owe==1&&S.owe==2)idolPay(P.cmb&&!S.cmb?.9:.35);")
+_pr("function step(P,S,t=0){seat(P,S);const cards=()=>[...C.values()];","function step(P,S,t=0){seat(P,S);const cards=()=>[...C.values()];if(P&&P.owe==1&&S.owe==2)idolPay(P.cmb&&!S.cmb?.9:.35);")
 _pr(" if(!blow){dead();hurt()}\n"," if(!blow){dead();hurt()}if(P.owe==1&&S.owe==2)add('p','The Prisoner pays his debt: '+me_+' stays at 1 life');\n")
 _JSPR=r"""
 /* ===== patch_prisoner: the Prisoner's own gifts ===== */

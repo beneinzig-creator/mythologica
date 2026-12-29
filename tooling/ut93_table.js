@@ -14,5 +14,10 @@ ok('what a foe does in answer to a spell is shown at once',src.includes('TFT.aga
 ok('a guardian\'s fall and a defeat end at the table',src.includes('function ends(S)')&&src.includes('const endOk=')&&src.includes('function endClear()'));
 ok('prestige is chosen at the table',src.includes('function spoils(S)')&&!src.includes('/*SPOILS*/'));
 ok('no loading screen can open over a fight',src.includes("if(!o)return;if(on&&ldLive())return;")&&/function ldLive\(\)/.test(src));
+// duels: the empty-seat painting, a card back for everyone who can be played, and the seat rules are in the build
+ok('duels are played at the table',src.includes('const duel=()=>')&&src.includes('G.hs?duel():')&&fs.existsSync(A+'duel/bg.webp'));
+ok('the other hand is never named at the table',src.includes("put('eh',c,'e','',0,du?slot(i):0)"));
+{const c2=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,localStorage:{getItem:()=>null,setItem:()=>{}},document:{getElementById:()=>({innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}}}),documentElement:{style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},dataset:{}},querySelectorAll:()=>[],querySelector:()=>null,createElement:()=>({style:{}}),body:{appendChild(){}},head:{appendChild(){}}}});let L=null;try{vm.runInContext(src,c2);L=vm.runInContext("DFLIST.map(k=>(SCN[CHARS[k].df.n]||{}).id||CHARS[k].n)",c2)}catch(e){console.log(e.message)}
+ ok('every playable opponent has a card back',!!L&&L.length>50&&L.every(i=>fs.existsSync(path.join(__dirname,'../art/game/back/en/'+i+'.jpg'))||(console.log('  no back:',i),false)))}
 const cut=t.slice(0,t.indexOf('\nif(TFT.want'));ok('no page: off, and wants nothing',vm.runInContext('(()=>{'+cut+';return TFT.on===false&&TFT.want()===false&&!TFT.load})()',ctx));
 console.log(f?'FAILS '+f:'ALL OK');process.exit(f?1:0);
