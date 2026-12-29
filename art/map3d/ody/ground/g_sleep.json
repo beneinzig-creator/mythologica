@@ -1,0 +1,14 @@
+{
+ "id": "G_ev",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The first attached picture shows three FINISHED ground patches of a painted game map, seen from exactly straight above like flat carpets. The second shows the painted land the new ones will lie in. Paint three NEW patches in exactly the same paint, the same viewpoint, the same darkness and the same ragged brushed-out rim, in the colours of that land, one in each cell. LEFT cell, the sleeping dragon's grove: dark leaf mould and moss, thick gnarled roots creeping outward, fallen russet oak leaves, a long shed snake skin, one wide smooth furrow where a heavy body has slid, a few threads of gold wool. MIDDLE cell, the pirates' camp: trampled pale sand over dry grass, many footprints, a dragged furrow of a boat keel, coils of thick rope, a broken oar, a tipped clay jar, a small cold ring of fire stones with a little ash. RIGHT cell, the oracle's floor: old cracked marble paving slabs half sunk in the earth, moss and dry laurel leaves between them, one long jagged crack running through from which a faint pale gold-green light GLOWS. Everything lies flat. In the middle of every patch, a clear trampled space the size of a third of the picture where someone will stand: leave it nearly empty. The patch is an irregular ragged blotch, not a circle and not a square; towards its rim it breaks up into separate brush strokes, streaks and specks and fades out completely to full transparency well before the edges of the picture. Even light from everywhere, no cast shadows, no people, no animals, no text. Painted boldly in rough rustic oils: broad dry bristle and palette-knife strokes, thick crusted paint, few large shapes, matte, dark, muddy colours. Fully transparent background around the patch. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every patch sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ref_gnd.png",
+  "landref.png"
+ ]
+}

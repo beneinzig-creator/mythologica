@@ -1,0 +1,13 @@
+{
+ "id": "O_p1",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the dragon and the golden fleece are GONE. The same oak with the same leaves and roots stands there, its low branch bare; between the roots, where the serpent lay, are a smooth worn hollow of earth and moss, the same fallen russet leaves and one loose ring of shed snake skin. MIDDLE cell: the prisoner is GONE and the barred door in the middle of the front has swung wide open outwards on its hinges; the open padlock hangs from it; the inside is empty, only a little straw on the floor. The other bars, the posts, the ropes, the sailcloth and the burning lantern are unchanged. RIGHT cell: the great round stone has been ROLLED ASIDE to the right, leaning against the rock, and the cave mouth stands open: a dark hollow with warm gold light deep inside, empty. Loom, cloth, jars, ivy and rock are unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "N_p1.png"
+ ]
+}

@@ -86,3 +86,5 @@ html.m3on[data-m3r]:not(.ph) .mapfull .mhd .ovt{font:700 clamp(22px,3.9vh,40px)/
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub{font:italic clamp(15px,2.15vh,22px)/1.35 'IM Fell English','Palatino Linotype',Georgia,serif!important;color:#d9ba7c!important;border:0;padding:0;margin:0;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub+.dsub,html.m3on[data-m3r]:not(.ph) .mapfull .mhd .dsub b{color:#ffe9b8!important}
 html.m3on[data-m3r]:not(.ph) .mapfull .mhd :is(button,a,.b){pointer-events:auto}
+/* a place with a picture of its own needs no name under it: the scroll says it on hover */
+html.m3on .wn.own .evtag:not(.qu){display:none}
