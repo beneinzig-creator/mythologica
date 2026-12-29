@@ -76,3 +76,29 @@ html.tfon #vico{visibility:hidden!important;pointer-events:none!important}
 #tt .stv>b{position:absolute;left:-60px;width:120px;top:203px;text-align:center;font:700 62px/1 Palatino,"Times New Roman",serif;color:#e9c48b;text-shadow:0 -2px 1px #000,0 1px 0 #fff2}
 #tt .kni>img{filter:drop-shadow(5px 9px 7px #000d) brightness(.8)}#tt .kni.use>img{filter:drop-shadow(5px 9px 7px #000d) drop-shadow(0 0 5px #ffcf86) drop-shadow(0 0 26px #ff9a3caa) brightness(1.25)}#tt .kni.use.hov>img{filter:drop-shadow(5px 9px 7px #000d) drop-shadow(0 0 7px #ffe2ad) drop-shadow(0 0 36px #ffae50) brightness(1.45)}
 #tt[data-h=odin] .zn.own[data-b]{cursor:var(--cup,pointer)}
+/* after the win: the survivors, and their upgrades on strips of papyrus (spoils.js) */
+#tt .slps{position:absolute;left:0;top:0;display:block;transform-style:preserve-3d}
+#tt .slp{position:absolute;left:-180px;top:-46px;width:360px;height:92px;padding:0;margin:0;border:0;background:none;appearance:none;pointer-events:auto;cursor:var(--cup,pointer);color:#1d0f05;filter:drop-shadow(5px 9px 6px #000c) brightness(.98);transition:filter .15s}
+#tt .slp i,#tt .slp b{position:absolute;inset:0;background:center/100% 100% no-repeat}
+#tt .slp b{opacity:0;border-radius:8px;background:radial-gradient(ellipse at 50% 70%,#ffd27a,#ff7a1e 45%,#7a1a06 80%,#1a050200);mix-blend-mode:screen}
+#tt .slp span{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);font:400 44px/.95 "IM Fell English","Palatino Linotype",Georgia,serif;text-align:center;text-shadow:0 1px 0 #e8c08a55}
+#tt .slp:hover,#tt .slp:focus-visible{outline:0;filter:drop-shadow(6px 14px 9px #000d) drop-shadow(0 0 9px #ffae50cc) brightness(1.32)}
+#tt .slp.took{pointer-events:none;filter:drop-shadow(4px 7px 5px #000c) drop-shadow(0 0 10px #ffb95a99) brightness(1.2)}
+#tt .slp.gone{pointer-events:none}
+#tt .won{position:absolute;left:-400px;top:-70px;width:800px;height:140px;text-align:center;pointer-events:none;color:#d9ac5c}
+#tt .won div{font:700 70px/1 'Cinzel Decorative',Cinzel,Georgia,serif;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'calt' 0}
+/* gold thread woven into the cloth */
+#tt .won div,#tt .won p{background:repeating-linear-gradient(90deg,#1a0d0400 0 2px,#1a0d0440 2px 3px),repeating-linear-gradient(0deg,#1a0d0400 0 2px,#1a0d0433 2px 3px),linear-gradient(100deg,#edc677,#c08f43 60%,#93682d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px #000a)}
+#tt .won p{margin:8px 0 0;font:italic 400 33px/1 "IM Fell English","Palatino Linotype",Georgia,serif;color:#e6cd9f}
+#tt.glory .fr .cd>.sb{display:none!important}
+/* the horn and the bell cast their own shadows (shades() in table.js), so the light round them when they can be used never washes the shadow out */
+#tt .shd{position:absolute;inset:0;pointer-events:none}#tt .shd img,#tt .shd svg{position:absolute;max-width:none}
+/* a little lamplight on the wood there, or a shadow has nothing to fall on */
+#tt .shd u{position:absolute;left:1270px;top:700px;width:380px;height:240px;background:radial-gradient(ellipse 50% 50% at 48% 55%,#c0803a4d,#a8662a26 55%,#0000)}
+#tt .shd img{width:128px;height:90.9px;left:1334px;top:776.5px}
+#tt .shd .h1{transform:translate(7px,8px);filter:brightness(0) blur(2.6px);opacity:.95}
+#tt .shd .h2{transform:translate(18px,17px) scale(1.03);filter:brightness(0) blur(8px);opacity:.85}
+#tt .shd svg{left:1454px;top:812px;overflow:visible}
+#tt .o.prop{filter:brightness(1.1)}#tt .o.prop.off{filter:brightness(.8)}
+#tt .o.prop.use{filter:drop-shadow(0 0 1.5px #ffcf86) drop-shadow(0 0 5px #ff9a3c99) brightness(1.3)}
+#tt .o.prop.use:hover{filter:drop-shadow(0 0 2px #ffe2ad) drop-shadow(0 0 9px #ffae50cc) brightness(1.5)}
