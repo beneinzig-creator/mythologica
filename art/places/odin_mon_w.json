@@ -1,0 +1,13 @@
+{
+ "id": "odin_mon_w",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: the giant is AWAKE: both eyes open, big, old, grey-green and bloodshot, level with the tilt of his face, looking straight at us; heavy brow lowered, mouth a little open showing a few big worn teeth, a great burst of steaming breath, snow slipping from brow and beard. Not roaring, not a warrior: a vast old sleeper disturbed, and terribly aware of us. His head lies in exactly the same place with the same outline.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "odin_mon_a (original)"
+ ],
+ "note": "Only the sleeper is taken from this painting; the rest is laid in from _a with a soft mask."
+}

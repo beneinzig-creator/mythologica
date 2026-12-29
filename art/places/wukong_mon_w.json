@@ -1,0 +1,13 @@
+{
+ "id": "wukong_mon_w",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: the beast is AWAKE: the eye of the large head in front is wide open, amber-green with a narrow black slit, staring straight at us, its brow low, its hooked beak a little open on long thin teeth; three or four of the smaller heads behind are lifting off the coils on bent necks, their small eyes open and dimly gleaming at us, the other small heads still asleep. There are still exactly eight smaller heads, each in its own place. The large head lies in exactly the same place with the same outline.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "wukong_mon_a (original)"
+ ],
+ "note": "Only the sleeper is taken from this painting; the rest is laid in from _a with a soft mask."
+}

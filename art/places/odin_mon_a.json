@@ -1,0 +1,12 @@
+{
+ "id": "odin_mon_a",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: in the UPPER RIGHT, about four fifths of the way across, stands a great old pine snapped off high up, its broken jagged trunk and one thick bare bough reaching to the left; from that bough hangs ONE enormous, very old, worn leather glove, a mitten with a thumb, big as a hall, far larger than the trees around it, hanging heavily by its cuff with the fingers down: cracked brown hide, coarse thick stitching along the seam, a fur-lined open cuff, snow on its upper folds, faint warm light on its edge so it is the second thing one sees. It is whole and inside the picture, with clear air around it. The flat snowy rock in the right foreground is gone; there is only quiet dark blue-grey snow in shadow along the whole bottom edge. The top centre is quiet, dark night sky with only a very faint green glow. The giant sleeps as before, huge and old, a peaceful weary face, both eyes closed, breath steaming from his nose, small pines growing on the snowy hill of his shoulder and side.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "mon_odin_e.png"
+ ]
+}

@@ -11425,9 +11425,10 @@ async function monTurn(){const g=G,e=G.e,p=G.p,M=G.mon,c=M.c;G.phase='enemy';G.s
 /* ===== the Sleeping Monster spot: creep closer for better prizes, slip away with them, or wake it and lose them ===== */
 const MONW=[.15,.35,.60];/* chance that each step wakes it */
 var MONON=1;/* 0 takes the spot off every map */
-var MONRDY=['ody'];/* realms whose sleeper is painted; add 'odin' and 'wukong' once <realm>_mon_a, _s, _w and the prize's card picture are in */
-/* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; Thoth's is tabled until his own pass */
-const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon'},odin:{im:'odin_mon',id:'skglove',nm:'The giant'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast'}},monR=()=>MONR[mkRlm()]||MONR.ody;
+var MONRDY=['ody','odin','wukong'];/* realms whose sleeper is painted (<im>_a, _s, _w and the prize's card picture) */
+/* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; he = the sleeper is a person;
+   st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
+const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The giant',he:1,st:.07,o:'62% 12%',wz:1.12,wo:'8% 0%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
 EV.sleep={n:'Sleeping monster',edge:1,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
 LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
  odin:['Skrýmir','That is not a hill. Thor struck him three times with the hammer, and he only asked if a leaf had fallen.'],
@@ -11441,18 +11442,19 @@ function monKeep(u){G.p.recs.push(...u.loot);u.t=1}
 function monStart(k){const u=mkNode().used||(mkNode().used={}),st=u.st||0;if(u.t||k!='creep'||st>2)return render();u.loot=u.loot||[];
  if(Math.random()<MONW[st]){const n=u.loot.length;u.loot=[];u.woke=1;u.t=1;return evGo({k:'mw',n})}
  const r=monPrize(st);u.loot.push(r);u.st=st+1;if(st==2){monKeep(u);return evEnd(monR().nm+' never woke. '+D[monR().id][0]+' is yours, and so is everything else you took.')}
- G.hubMsg='It sleeps on. You take '+D[r.id][0]+'.';render()}
+ G.hubMsg=monIt(1)+' sleeps on. You take '+D[r.id][0]+'.';render()}
 function monFight(){const nd=mkNode();nd.t='fight';nd.mon=1;nd.o=100+MONI;nd.el=MONI+1;G.evs=0;G.phase='map';G.hubMsg='';G.rt[G.fi]=nd.o;G.elt=nd.el;return fight()}
 {const _s=evStart;evStart=function(k){return mkNode().t=='sleep'?monStart(k):_s.apply(this,arguments)}}
 {const _b=evBt;evBt=function(b){if(mkNode().t!='sleep')return _b.apply(this,arguments);if(G.evs&&G.evs.k=='mw'&&b=='evk'){G.evs=0;G.phase='loc';return bt0('hdone')}}}
 /* slipping away makes the loot yours and ends the visit; with nothing taken yet you can come back */
 {const _b=bt0;bt0=function(b){if(b=='hdone'&&G&&G.phase=='loc'&&G.web&&mkNode().t=='sleep'){const u=mkNode().used||{};if(!u.t&&u.loot&&u.loot.length)monKeep(u)}return _b.apply(this,arguments)}}
-const MONBG=(im,z)=>`<div class="monbg" style="background-image:url(art/game/places/${im}.webp);--z:${z}"></div>`;
+const monIt=c=>monR().he?(c?'He':'he'):(c?'It':'it');
+const MONBG=(im,z,o)=>`<div class="monbg" style="transform-origin:${o};background-image:url(art/game/places/${im}.webp);--z:${z}"></div>`;
 {const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode();if(nd.t!='sleep')return _r.apply(this,arguments);const u=nd.used||(nd.used={}),st=u.st||0,L=u.loot||[],I=evInfo('sleep'),p=G.p;
  const bt=(k,t,d)=>`<div><button class="b" data-b="${k}">${t}</button><div class="mond">${d}</div></div>`;
- document.getElementById('app').innerHTML=`<div class="monloc">${MONBG(monR().im+(st>=2?'_s':'_a'),1+Math.min(st,2)*.1)}<div class="monui"><div class="ovt locttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${vicN()} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div></div>${L.length?`<div class="monloot">${L.map((r,j)=>`<div class="monlc">${card(mk(r.id,r),'v:'+j)}</div>`).join('')}</div>`:''}<div class="monft"><div class="dsub monmsg">${G.hubMsg||(u.t?'You have already been here.':'')}</div><div class="monrow">${u.t?bt('hdone','Leave',''):bt('evscreep',st?'Creep closer':'Creep past it',`Prize: ${monP(st)}. ${monPc(st)} chance that it wakes${L.length?' and you lose what you took':''}.`)+bt('hdone','Slip away',L.length?`Keep the ${L.length>1?'cards':'card'} you took.`:'You can come back.')}</div></div></div>`}}
+ document.getElementById('app').innerHTML=`<div class="monloc">${MONBG(monR().im+(st>=2?'_s':'_a'),1+Math.min(st,2)*monR().st,monR().o)}<div class="monui"><div class="ovt locttl">${I[0]}</div><div class="dsub mkline">${I[1]}</div><div class="dsub mkstat">${G.act} action${G.act==1?'':'s'} · ${vicN()} victories · ${p.life}/${p.max} life · ${p.recs.length} cards</div></div>${L.length?`<div class="monloot">${L.map((r,j)=>`<div class="monlc">${card(mk(r.id,r),'v:'+j)}</div>`).join('')}</div>`:''}<div class="monft"><div class="dsub monmsg">${G.hubMsg||(u.t?'You have already been here.':'')}</div><div class="monrow">${u.t?bt('hdone','Leave',''):bt('evscreep',st?'Creep closer':'Creep past '+(monR().he?'him':'it'),`Prize: ${monP(st)}. ${monPc(st)} chance that ${monIt()} wakes${L.length?' and you lose what you took':''}.`)+bt('hdone','Slip away',L.length?`Keep the ${L.length>1?'cards':'card'} you took.`:'You can come back.')}</div></div></div>`}}
 {const _r=renderEvt;renderEvt=function(){if(mkNode().t!='sleep')return _r.apply(this,arguments);const n=G.evs.n;
- document.getElementById('app').innerHTML=`<div class="monloc wake">${MONBG(monR().im+'_w',1.5)}<div class="monft"><div class="ovt">It is awake</div><div class="dsub monmsg">${n?`You drop the ${n>1?'cards':'card'} you took here, and run.`:'You run, with nothing to show for it.'}</div><div class="monrow"><div><button class="b" data-b="evk">Run</button></div></div></div></div>`}}
+ document.getElementById('app').innerHTML=`<div class="monloc wake">${MONBG(monR().im+'_w',monR().wz,monR().wo)}<div class="monft"><div class="ovt">${monIt(1)} is awake</div><div class="dsub monmsg">${n?`You drop the ${n>1?'cards':'card'} you took here, and run.`:'You run, with nothing to show for it.'}</div><div class="monrow"><div><button class="b" data-b="evk">Run</button></div></div></div></div>`}}
 /* what it does next, beside the Dragon */
 function monPlace(){try{const f=document.querySelector('.fld.fp'),x=document.querySelector('.monx'),b=document.querySelector('.fld.fe');if(!f||!x)return;const z=x.getBoundingClientRect().height/(x.offsetHeight||1)||1,m=document.querySelector('.mdr'),t=f.getBoundingClientRect().top,q=m?m.getBoundingClientRect().bottom:t-60;x.style.setProperty('--mony',(t-40)/z+'px')}catch(e){}}
 function monHtml(){const M=G.mon,k=M.now||M.next,m=MONM[k],now=!!M.now;return `<div class="monx${M.rage?' rage':''}${now?' now':''}"><div class="monk">${now?'This turn':'Its next move'}</div><div class="monn"><i>${m.ic}</i>${m.n}</div><div class="mont">${m.t}</div>${M.eye&&!now?'<div class="mone">Eye open: next spell fails</div>':''}${M.fl?'':`<div class="monf">${Math.min(M.dt,MONT)} of ${MONT} damage for the Fleece</div>`}</div>`}
@@ -11483,7 +11485,7 @@ html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-si
 .cd.mdr>.pt .dg{height:1.05em!important}.cd.mdr>.pt{min-height:1.5em;font-size:15px!important}
 .cd.mdr>.pt{zoom:1.45!important}
 .monloot{position:relative;z-index:2;display:flex;gap:18px;justify-content:center;flex:1;align-items:center;min-height:0}
-.monloc.wake .monbg{transform-origin:38% 72%}.monloc.wake .monft{margin-top:auto}
+.monloc.wake .monft{margin-top:auto}
 .monlc{zoom:1.55}html.ph .monlc{zoom:1}html.ph .monloot{gap:8px}
 `;document.body.appendChild(st)}catch(e){}
 

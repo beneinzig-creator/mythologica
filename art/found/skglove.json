@@ -1,0 +1,12 @@
+{
+ "id": "skglove",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A new close painting from the same world as the attached painting, showing the same giant's glove. ONE gigantic old worn leather mitten LYING in deep snow at night among small pines, so vast that it is like a great hall: its fur-lined cuff gapes open towards us like a dark doorway, tall as a house, the body of the glove runs back like a long low roof under snow, and the thumb sticks out to the side like a side chamber. Cracked brown hide, coarse thick stitching, a few tiny footprints leading in to the dark opening show how huge it is. No giant, no person. Composition: the glove fills most of the picture, slightly from above, one bold clear shape that reads at a small size. Quiet cold blue-grey snow, warm brown leather, a little warm light on the edges. The painting is opaque and reaches fully painted to all four edges and corners: no fading, no vignette, no empty or dark border. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No frame, no border, no text, no letters, no writing, no signature.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "odin_mon_a (original)"
+ ]
+}
