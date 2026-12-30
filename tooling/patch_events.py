@@ -330,8 +330,8 @@ function renderEvt(){if(mkNode().t=='den')return renderDen();if(mkNode().t=='occ
 
 /* ===== the Gambler's den: 3 free coins, 3 of 7 games, play any of them as often as the coins last ===== */
 const DWH=[-2,2,0,-2,4,-2,0,2];
-/* Ben, Dec 26: the straight win-or-lose games run 55-45; if the den proves too generous, set DWIN to .5 (the texts follow) */
-const DWIN=.55,DWT=Math.round(DWIN*100)+'%',DLT=Math.round(100-DWIN*100)+'%';
+/* Ben, Dec 30: the straight win-or-lose games run 50-50 (they were 55-45); the texts follow DWIN */
+const DWIN=.5,DWT=Math.round(DWIN*100)+'%',DLT=Math.round(100-DWIN*100)+'%';
 const DEN={
  wheel:['Wheel of Years','2 max HP','Spin for your max HP: 3 slots in 8 lose 2, 2 give nothing, 2 win 2, and 1 wins 4',p=>p.max<12?'Your max HP is too low.':''],
  anvil:['The Anvil','The card you choose',DWT+': the card is upgraded. '+DLT+': it is damaged (costs 1 more, or loses 1 power or 1 health)',p=>p.recs.some(mkUpgable)?'':'No card here can be upgraded.'],
