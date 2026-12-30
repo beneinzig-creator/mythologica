@@ -2,13 +2,12 @@
 import subprocess,json,os
 import sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');realm=sys.argv[1] if len(sys.argv)>1 else 'ody';S=R+f'/art/map3d/{realm}/';O=R+f'/art/game/map3d/{realm}/'
-LS={'odin':[('fenrir','a',0),('jotnar','a',1),('forge','a',2),('muspel','a',3),('hel','a',4),('loki','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('fafnir','c',0),('norns','c',1)],
- 'wukong':[('spider','a',0),('hornkings','a',1),('heavenlyhost','a',2),('redboy','a',3),('whitebone','a',4),('yellowwind','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('erlang','c',0),('ironfan','c',1)]}
-L=LS.get(realm) or [('poly','a',0),('circe','a',1),('cattle','a',3),('lotus','a',4),('shades','a',5),('sirens','d',0),('scylla','d',1),('hector','d',2),('phaeacians','d',3),('suitors','e',4),('start','d',4),('greataltar','d',5),('charybdis','b',1),('cicones','b',2),('camp','c',0),('craft','c',1),('altar','c',2),('market','c',4),('sleep','',0),('captive','',0),('oracle','',0),('cache','',0),('fount','',0),('library','',0),('occult','',0),('grave','',0),('den','',0),('fates','',0),('armory','',0),('godsend','',0)]
+LS={'odin':[('fenrir','a',0),('jotnar','a',1),('forge','a',2),('muspel','a',3),('hel','a',4),('loki','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('fafnir','c',0),('norns','c',1),('sleep','',0),('captive','',0),('oracle','',0),('cache','',0),('fount','',0),('library','',0),('occult','',0),('grave','',0),('den','',0),('fates','',0),('armory','',0),('godsend','',0),('chest','',0)],
+ 'wukong':[('spider','a',0),('hornkings','a',1),('heavenlyhost','a',2),('redboy','a',3),('whitebone','a',4),('yellowwind','a',5),('camp','b',0),('craft','b',1),('altar','b',2),('greataltar','b',3),('market','b',4),('start','b',5),('erlang','c',0),('ironfan','c',1),('sleep','',0),('captive','',0),('oracle','',0),('cache','',0),('fount','',0),('library','',0),('occult','',0),('grave','',0),('den','',0),('fates','',0),('armory','',0),('godsend','',0),('chest','',0)]}
+L=LS.get(realm) or [('poly','a',0),('circe','a',1),('cattle','a',3),('lotus','a',4),('shades','a',5),('sirens','d',0),('scylla','d',1),('hector','d',2),('phaeacians','d',3),('suitors','e',4),('start','d',4),('greataltar','d',5),('charybdis','b',1),('cicones','b',2),('camp','c',0),('craft','c',1),('altar','c',2),('market','c',4),('sleep','',0),('captive','',0),('oracle','',0),('cache','',0),('fount','',0),('library','',0),('occult','',0),('grave','',0),('den','',0),('fates','',0),('armory','',0),('godsend','',0),('chest','',0)]
 TOK=['ody','odin','wukong','thoth'];N=384;C=6
 # rows of the sheet: the stops, then the four statues and the arrow
-CH=R+f'/art/map3d/chest/{realm}';HAS=os.path.exists(CH+'.png') # the small chest, shut and open, shares the last cell
-RW=-(-(len(L)+len(TOK)+1+HAS)//C)
+RW=-(-(len(L)+len(TOK)+1)//C)
 # the painted ground at each foot thins out softly, so the piece runs into the land instead of sitting on it
 FOOT="split[q][q2];[q2]gblur=sigma=17[q3];[q][q3]blend=all_expr='A*(1-clip((Y/H-.66)/.14,0,1))+clip((Y/H-.66)/.14,0,1)*A*clip((B-96)/130,0,1)'"
 # foes that stand free (foes/<name>_l.png alive, _d beaten): each has a mask of what stands up and a depth map. The painted ground is let go except close round the feet, so they stand in the map's own snow
@@ -46,10 +45,7 @@ for lit,out in(('l','pl'),('d','pd')):
     for j,h in enumerate(TOK):
         ins+=['-i',R+f'/art/map3d/tok/tok_{h}.png'];fc.append(f"[{2*len(L)+j}]format=rgba,scale=-1:{N-8}:flags=area,pad={N}:{N}:(ow-iw)/2:4:color=black@0[z{len(L)+j}]")
     ins+=['-i',R+'/art/map3d/tok/arrow.png'];fc.append(f"[{2*len(L)+len(TOK)}]format=rgba,scale={N-8}:-1:flags=area,pad={N}:{N}:(ow-iw)/2:(oh-ih)/2:color=black@0[z{len(L)+len(TOK)}]")
-    if HAS:
-        q=2*len(L)+len(TOK)+1;h=N//2;ins+=['-i',CH+'.png','-i',CH+'_o.png'];tone="unsharp=9:9:1.3,curves=all='0/0 0.18/0.09 0.38/0.42 0.6/0.86 0.8/1 1/1',eq=saturation=.86,colorbalance=rh=.02:gh=.03:bh=-.10:rm=-.04:gm=.02" if lit=='l' else "curves=all='0/0 0.5/0.34 1/0.66'"
-        fc.append(';'.join(f"[{q+u}]format=rgba,scale={w}:-1:flags=area,{tone},pad={h}:{h}:(ow-iw)/2:{int(h*.88)}-ih:color=black@0[ch{u}]" for u,w in((0,h-18),(1,int((h-18)*.832))))+f";[ch0][ch1]hstack,pad={N}:{N}:0:0:color=black@0[z{len(L)+len(TOK)+1}]")
-    k=len(L)+len(TOK)+1+HAS;fc.append(''.join(f'[z{i}]' for i in range(k))+f"xstack=inputs={k}:layout="+'|'.join(f'{i%C*N}_{i//C*N}' for i in range(k))+":fill=black@0,format=rgba[o]")
+    k=len(L)+len(TOK)+1;fc.append(''.join(f'[z{i}]' for i in range(k))+f"xstack=inputs={k}:layout="+'|'.join(f'{i%C*N}_{i//C*N}' for i in range(k))+":fill=black@0,format=rgba[o]")
     subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fc),'-map','[o]','-frames:v','1','-c:v','libwebp','-quality','88',O+out+'.webp'],check=True)
 # their depth, for the relief: near is light. Same layout as the stops, half size, alive above, beaten below; spread past the outline so the edge does not tear, and levelled so the ground under every foe is the same grey
 def depth(f):
@@ -78,13 +74,9 @@ if any(solid):
         for (i,q),z in zip(todo,ex.map(depth,[FOE+L[i][0]+'_'+'ld'[q] for i,q in todo])):
             for y in range(M):o=((i//C+q*RW)*M+y)*M*C+i%C*M;sheet[o:o+M]=z[y*M:y*M+M]
     subprocess.run(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','gray','-s',f'{M*C}x{M*RW*2}','-i','-','-c:v','libwebp','-quality','96',O+'pz.webp'],input=bytes(sheet),check=True)
-j=json.load(open(O+'sprites.json'));e=2/(N*C)
+j={k:v for k,v in json.load(open(O+'sprites.json')).items() if not k.endswith('_chest_o')};e=2/(N*C)
 for i,(n,_,_) in enumerate(L):
     x,y=i%C/C,i//C/RW
     for t in('pl','pd'):j[f'{t}_{n}']={'t':t,'b':[round(x+e,5),round(y+e,5),round(x+1/C-e,5),round(y+1/RW-e,5)],'r':1,**({'z':1} if solid[i] else {})}
 for i,h in enumerate(TOK+['arrow'],len(L)):x,y=i%C/C,i//C/RW;j['tok_'+h]={'t':'pl','b':[round(x+e,5),round(y+1/(N*RW),5),round(x+1/C-e,5),round(y+1/RW-1/(N*RW),5)],'r':1}
-if HAS:
-    i=len(L)+len(TOK)+1;x,y=i%C/C,i//C/RW
-    for u,n in enumerate(('chest','chest_o')):
-        for t in('pl','pd'):j[f'{t}_{n}']={'t':t,'b':[round(x+u/2/C+e,5),round(y+e,5),round(x+(u+1)/2/C-e,5),round(y+.5/RW-e,5)],'r':1}
 json.dump(j,open(O+'sprites.json','w'),separators=(',',':'));print(len(L),'places')

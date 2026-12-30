@@ -26,3 +26,5 @@ html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-si
 .monloot{position:relative;z-index:2;display:flex;gap:18px;justify-content:center;flex:1;align-items:center;min-height:0}
 .monloc.wake .monft{margin-top:auto}
 .monlc{zoom:1.55}html.ph .monlc{zoom:1}html.ph .monloot{gap:8px}
+/* the choices are bare lettering on the painting (Ben: no brown box) */
+#app .monrow button.b,#app .monrow button.b:hover{background:none;border:0;border-image:none;box-shadow:none;outline-offset:4px;color:#ffe9b8;font-size:21px;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}#app .monrow button.b::before,#app .monrow button.b::after{display:none}#app .monrow button.b:hover{color:#fff6da;text-shadow:0 1px 2px #000,0 0 14px #e09a46cc,0 0 26px #000}html.ph #app .monrow button.b{font-size:14px}

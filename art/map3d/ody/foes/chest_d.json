@@ -1,0 +1,14 @@
+{
+ "id": "ch_o",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The first attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the chest is OPEN: the lid stands wide OPEN, tipped back on its hinges at the back, so that we look from above into the dark wooden inside of the chest: it is EMPTY, only a crumpled bit of old cloth lies on the bottom; no light, no glow. The box itself, its bands, its lock and everything round it stay exactly where they are and as they are. MIDDLE cell: the chest is OPEN, the snow has slid off the lid: the lid stands wide OPEN, tipped back on its hinges at the back, so that we look from above into the dark wooden inside of the chest: it is EMPTY, only a crumpled bit of old cloth lies on the bottom; no light, no glow. The box itself, its bands, its lock and everything round it stay exactly where they are and as they are. RIGHT cell: the chest is OPEN: the lid stands wide OPEN, tipped back on its hinges at the back, so that we look from above into the dark wooden inside of the chest: it is EMPTY, only a crumpled bit of old cloth lies on the bottom; no light, no glow. The box itself, its bands, its lock and everything round it stay exactly where they are and as they are. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text. The second attached picture only shows, in its lower row, what the same three chests look like open.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ch_p.png",
+  "ref_ch.png"
+ ]
+}
