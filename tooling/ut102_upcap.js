@@ -47,4 +47,7 @@ R(`var SX=[sbxNew(X)];for(let i=0;i<8;i++){const o=sbxOpts(SX[0]);sbxUpgrade(SX,
 deck(`[up(X,3),up(Y,6)]`);R(`G.p.recs.push({...G.p.recs[0]})`);ok('a copy of a full card is full',!R('upgOpts(G.p.recs[2]).length'));
 ok('an old card past 3 keeps its upgrades and gets no more',R('G.p.recs[1].k')==6&&!R('upgOpts(G.p.recs[1]).length')&&R(`card(mk(Y,G.p.recs[1]),'v:0')`).includes('<u>6</u>'));
 ok("the enemy's cards have no record",R(`kOpts(mk(C1[0])).length`)==2);
+// "Costs 1 less": once, to 1 below the printed cost
+for(const h of ['ody','odin','wukong','thoth']){start(h);const r=J(`(()=>{const bad=[],ones=[],off=[];for(const id of POOL){const b=D[id][1],r=nrMk(id);let got=0;for(let i=0;i<60;i++)if(kOpts(mk(id,r)).includes(2))got=1;if(b==0&&got)bad.push(id);if(b==0||EVO.has(id))continue;if(!got)off.push(id);const z=cost(mk(id,r));KO[2][1](r);r.k=1;if(cost(mk(id,r))!=Math.max(z-1,b-1))bad.push(id+cost(mk(id,r)));if(b==1)ones.push(cost(mk(id,r)));for(let i=0;i<40;i++)if(kOpts(mk(id,r)).includes(2)){bad.push(id+'again');break}r.c=2;if(cost(mk(id,r))<b-1)bad.push(id+'low')}return {bad,off,ones}})()`);
+ ok(h+': every card that costs 1 or more can cost 1 less, once, never 2 less '+r.bad.join(),!r.bad.length&&!r.off.length);ok(h+': cards that cost 1 go to 0 ('+r.ones.length+')',r.ones.length>5&&r.ones.every(x=>x==0))}
 console.log(f?f+' FAILED':'ALL OK',n);process.exit(f?1:0);

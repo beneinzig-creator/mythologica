@@ -357,9 +357,9 @@ let CUR=null;const mg=()=>(CUR&&CUR.rec&&CUR.rec.m)||0;
 const ABU=[['b','Bulldoze'],['v','Venomous'],['d','Draining'],['h','Charge'],['s','Steadfast'],['w','Ward'],['x','Siege'],['y','Rally'],['z','Resilient'],['r','Ruthless'],['q','Opportunist']];
 KO.push(['Draw a card when cast',r=>{r.dr=1}],['Stronger effect',r=>{r.m=(r.m||0)+1}]);ABU.forEach(a=>KO.push(['Gains '+a[1],r=>{r.ab=(r.ab||'')+a[0]}]));
 const koLabel=(o,c)=>o==6&&UPS[c.id]?'Stronger: '+UPS[c.id](((c.rec&&c.rec.m)||0)+1):KO[o][0];
-function kOpts(c){if(isC(c)){const base=sh([0,1,2,3,4].filter(i=>(i!=2||(D[c.id][1]>1&&!(c.rec&&c.rec.c)))&&(i!=4||!has(c,'f')))).slice(0,2);
+function kOpts(c){if(isC(c)){const base=sh([0,1,2,3,4].filter(i=>(i!=2||(D[c.id][1]>0&&!(c.rec&&c.rec.c)))&&(i!=4||!has(c,'f')))).slice(0,2);
  if(Math.random()<.3){const av=ABU.map((a,i)=>[a[0],7+i]).filter(([f])=>!c.f.includes(f)).map(x=>x[1]);if(av.length)base[1]=av[Math.random()*av.length|0]}return base}
- const o=[];if(D[c.id][1]>1&&!(c.rec&&c.rec.c))o.push(2);if(UPS[c.id])o.push(6);o.push(5);return sh(o).slice(0,2)}
+ const o=[];if(D[c.id][1]>0&&!(c.rec&&c.rec.c))o.push(2);if(UPS[c.id])o.push(6);o.push(5);return sh(o).slice(0,2)}
 
 let G,U=0;const FXH={on:0,q:[],rel:0,shown:0};
 function ramp(c){return c.def&&[G.p,G.e].some(s=>s&&s.bf.includes(c)&&s.bf.some(x=>isId(x,'rampart')))}
@@ -378,7 +378,7 @@ const qb=c=>{if(!has(c,'q'))return 0;const s=sideOf(c);return s?Math.min(3,cr(op
 const aur=c=>(has(c,'q')?omg(c,'garden'):0)+(has(c,'g')?omg(c,'forge'):0)+(has(c,'e')?omg(c,'shroud'):0)+(has(c,'p')&&c.id!='leon'&&own(c,'leon')?2:0)+(has(c,'p')&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'p')&&c.def&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'l')?(s=>s?Math.min(3,s.bf.filter(x=>x!==c&&isC(x)&&has(x,'l')).length):0)(sideOf(c)):0)+au2(c);
 const pwr=c=>pw(c)+(has(c,'r')&&!c.def?1:0)+(has(c,'p')&&c.def?2:0)+(has(c,'r')?omg(c,'banner'):0)+(has(c,'r')&&c.id!='pent'&&own(c,'pent')?1:0)+(has(c,'f')?omg(c,'skies'):0)+(has(c,'h')?omg(c,'drums'):0)+(has(c,'l')?omg(c,'sails'):0)+aur(c)+qb(c)+px(c);
 const kw=(c,k)=>has(c,k)||(k=='d'&&has(c,'f')&&own(c,'lyre'))||(k=='b'&&own(c,'mouth')&&pwr(c)>=4)||(k=='b'&&has(c,'r')&&own(c,'ares'))||(k=='z'&&has(c,'p')&&own(c,'shield'))||(k=='z'&&has(c,'p')&&c.def&&own(c,'thermo'));
-const cost=c=>{const b=D[c.id][1];if(c.free||(c.rec&&c.rec.bl))return 0;const v=Math.max(0,(b&&c.rec?Math.max(1,b-c.rec.c):b)+ltx(c)+dcx(c)+ecx(c)+pcx(c)-(c.disc||0));return Math.max(v,b-1,0)},sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);
+const cost=c=>{const b=D[c.id][1];if(c.free||(c.rec&&c.rec.bl))return 0;const v=Math.max(0,(b&&c.rec?Math.max(b-1,b-c.rec.c):b)+ltx(c)+dcx(c)+ecx(c)+pcx(c)-(c.disc||0));return Math.max(v,b-1,0)},sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);
 const best=a=>a.slice().sort((x,y)=>pw(y)-pw(x))[0];
 const heal=(c,n)=>c.dmg=Math.max(0,c.dmg-n);
 const bury=(s,c)=>{if(c.burn)return;crDebt(s,c);if(boneBack(s,c))return;if(isId(c,'swine')){swineBack(s,c);return}if(c.led&&isC(c)){c.led=0;Object.assign(c,{dmg:0,tap:0,def:0,sick:1,frz:0,ta:0,td:0,vn:0,forced:0});s.deck.splice(Math.random()*(s.deck.length+1)|0,0,c);log(D[c.id][0]+' is shuffled back into your deck.');return}if(c.dis||WDIS.includes(c.id)){try{wkDis(s,c)}catch(e){}return}if(c.id!='sold'&&c.id!='ein'){if(isC(c))s.fl=(s.fl||0)+1;try{gyFly(s,c)}catch(e){}c.dmg=0;c.tap=0;c.def=0;c.ta=c.td=0;c.vn=0;s.gy.push(c)}};

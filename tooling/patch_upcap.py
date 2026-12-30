@@ -37,6 +37,11 @@ _uc("""'<div class="dsub">This card has no available upgrade.</div>'""","""`<div
 # where the rule is told
 _uc("""Legendary cards can\\'t be duplicated or upgraded here.',""","""Legendary cards can\\'t be duplicated or upgraded here. A card can have 3 upgrades at most.',""")
 _uc("""Keeping your army alive makes your deck stronger.'""","""Keeping your army alive makes your deck stronger. A card can have 3 upgrades at most.'""")
+# "Costs 1 less" (Ben, 2026-12-30: "if something costs 2, it can go to 1, but it can't ever go to 0. If something costs 1, it can go to 0"): once per card, never more
+# than 1 below its printed cost, and cards that cost 1 are offered it too. patch_costfloor.py keeps the floor for every other discount.
+_uc("""(i!=2||(D[c.id][1]>1&&!(c.rec&&c.rec.c)))""","""(i!=2||(D[c.id][1]>0&&!(c.rec&&c.rec.c)))""")
+_uc("""if(D[c.id][1]>1&&!(c.rec&&c.rec.c))o.push(2)""","""if(D[c.id][1]>0&&!(c.rec&&c.rec.c))o.push(2)""")
+_uc("""(b&&c.rec?Math.max(1,b-c.rec.c):b)""","""(b&&c.rec?Math.max(b-1,b-c.rec.c):b)""")
 _JSUC=r"""
 /* ===== patch_upcap: a card can hold 3 upgrades ===== */
 const UPMAX=3,UPNO='This card already has 3 upgrades, the most it can have',UPHAS='Fully upgraded';
