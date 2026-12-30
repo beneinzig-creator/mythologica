@@ -9,6 +9,7 @@
 | Bones | One die per number in `G.evs.d`, in a row (`bnAt`), the count beside it (`bnCol`). They come to rest on the face the rules gave. |
 | The pyramid die | `pyr`, `PV`, `FC`: four painted sides, the number that is up stands upright along the foot of every side you see and lights up. `<realm>_d4.webp` holds the four sides in the order of `FC`, `<realm>_d4n.webp` the lit numbers 1 to 4. Repainting the sides means cutting the same numbers in the same places. |
 | The Masked Four | `<realm>_mask.webp` is the back. After the shuffle the cards are made anew in the rules' order, so nothing on screen can be followed; a masked card says only "Masked card 1" to a screen reader. |
+| High or Low, the same cost | `hiTie`: the card turns, is laid aside (`hoAt`, drawn from `G.evs.out`), another is dealt into the gap. In a small deck it changes places with a card further along the row. |
 | A played game | `isPl`, `wAt`, `wq`, `spent`: pushed back, aside and dark. |
 | The guardian shown by the Oracle | `art/game/figures/<name>.webp` before `<realm>_land.webp`. After a change the picture breaks up and nothing about the new guardian is shown. |
 | A new game | Lying on the table: `DP`. Before the rules are asked: `PRE`. While it is played: `DG`. The result: `DR`. Until those exist that game shows the plain screen. |
