@@ -64,13 +64,13 @@
  // X: where the three things lie; Y: the line they lie on; top: the far edge of his table; eyes: see EYE in finds.js
  const OCR={ody:{X:[500,1560,2470],Y:1180},odin:{X:[600,1420,2500],Y:1200},wukong:{X:[600,1640,2520],Y:1262}};
  // w: how wide it lies there; sy: how flat; r: turned; cy: what point of it stands on the line; ar: height to width
- const RO={ink:{w:330,sy:.86,ar:.922},twin:{w:430,sy:.52,r:-14,ar:1.096},soul:{w:190,sy:.62,r:76,ar:1.853},pact:{w:170,sy:.94,cy:.66,ar:1.761},unb:{w:430,sy:.60,ar:.928},dem:{w:270,sy:.80,ar:1.307}};
+ const RO={ink:{w:330,sy:.86,ar:.922},twin:{w:430,sy:.52,r:-14,ar:1.096},soul:{w:190,sy:.62,r:76,ar:1.853},pact:{w:170,sy:.94,cy:.66,ar:1.761},unb:{w:430,sy:.60,ar:.928},dem:{w:270,sy:.80,ar:1.307},burn:{w:270,sy:.84,ar:1.014,cy:.56},vein:{w:350,sy:.66,ar:.77,cy:.6},poss:{w:128,sy:.90,r:-24,ar:2.109,cy:.62}};
  Object.assign(EYE,{ody_occult:[.4801,.1693],odin_occult:[.4466,.2565],wukong_occult:[.5052,.2279]});
  let rIt=-1,eyX=0,eyY=0;const bA=()=>[0,.40,.70,1][Object.keys(used().r||{}).length]||0,pics=n=>'*rit_'+n;
  function occSet(){const O=OCR[realm()],K=ritInit(nd());C.ttl=evInfo('occult')[0];C.FY=O.Y;const hw=innerWidth/Math.max(innerWidth/3072,innerHeight/1536)/2.09-270,X=O.X.map(x=>cl(x,1536-hw,1536+hw));C.X=X;C.gap=Math.min(X[1]-X[0],X[2]-X[1])*1.04;rIt=-1;V.om.mist=bA();eyX=eyY=0;
   C.spots=K.map((k,i)=>({id:'w'+i,wi:i,rit:k,X:X[i],Y:O.Y+84,t:RIT[k].n,hit:[[X[i],O.Y,Math.min(270,C.gap*.42),190]],lamp:[X[i],O.Y-30,.42]}));
   K.forEach((k,i)=>{const o=RO[k];obj['w'+i]=img(pics(k),{P:V.world(X[i],O.Y),cx:.5,cy:.5,...o,r:o.r||0,r0:o.r||0,s0:o.sy,sp:(used().r||{})[k]?1:0})})}
- const ritState=s=>{const o=evOpts(nd()).find(x=>x[0]==s.rit)||[],X=RIT[s.rit],d=(used().r||{})[s.rit];return {off:!!(d||o[4]),sub:d?'It is done':`<u class="${X.life?'lf':'mx'}">${o[2]}</u><q>${o[3]}</q>${o[4]?`<s>${o[4]}</s>`:''}`}};
+ const ritState=s=>{const o=evOpts(nd()).find(x=>x[0]==s.rit)||[],d=(used().r||{})[s.rit];return {off:!!(d||o[4]),sub:d?'It is done':`<u class="mx">${o[2]}</u><q>${o[3]}</q>${o[4]?`<s>${o[4]}</s>`:''}`}};
  function ritUse(i){const k=C.spots[i].rit;rIt=i;cue('occ.pick','click');const o=obj['w'+i];gaze();mkey='';act('evs'+k);if(o&&G.evs)o.up=0}
  // his eye follows what you do
  function occFrame(dt){const e=EYE[kk_()],p=at_(e),q=hs&&hs.P?V.proj(hs.P):ptr||[V.W/2,V.H*.9],x=cl((q[0]-p[0])/(V.W*.45),-1,1),y=cl((q[1]-p[1])/(V.H*.55),-1,1),a=1-Math.exp(-dt*7);eyX=lerp(eyX,V.still?0:x,a);eyY=lerp(eyY,V.still?.6:y,a);V.sky=eyX;V.trail=eyY;if(V.fire&&V.fire.occ)V.fire.P=V.world(V.fire.X,V.fire.Y);cards.forEach(k=>{if(k.chn)chainPut(k)})}
@@ -78,19 +78,18 @@
  function occRest(fr){mode('rest');mkey='';rIt=-1;cards.forEach(k=>{k.gone=0});gather();cap.innerHTML='';if(V.fire){V.fire.p=0;const F_=V.fire;tw(F_,{A:0},.3,'io').then(()=>{if(V.fire==F_)V.fire=null})}V.set(camRest());$('.st').classList.remove('bigl');occHome();if(fr)V.om.mist=bA();paintSpots();say(C.ttl,G.hubMsg||(used().t?'He has nothing more for you':evInfo('occult')[1]));btns([back_(used().t?'This place closes behind you':'You can come back')])}
  // the thing is taken up from the table and stands before you
  const upObj=(o,to,d)=>{if(!o)return Promise.resolve();if(o.P){const p=o.at||V.proj(o.P);Object.assign(o,{x:p[0],y:p[1]-(o.up||0),k:p[2],P:null,up:0})}o.lit=1;o.e.style.zIndex=5;return tw(o,{k:1,sy:1,r:0,...to},d||.40,'io')};
- // what it costs. Life runs over the table as blood; max life goes out of the world as colour, and does not come back
- async function occPay(g,X_){const X=RIT[g],p=G.p,o=V.om,my=seq,st=$('.st'),t=X_||[1536,OCR[realm()].Y];V.fd.X[0]=t[0]/3072;V.fd.X[1]=t[1]/1536;st.classList.add('bigl');gaze();
-  if(X.life){cue('occ.blood','hurt',{d:.75});count('.n2 em',p.life,p.life-X.life,.62,.08);tw(o,{brk:1},.18,'out').then(()=>tw(o,{brk:0},.75,'io'));wait(60).then(()=>bump('n2'));await tw(o,{face:1},.72,'io')}
-  else{const m=p.max-X.max;cue('occ.max','hurt',{d:.85});count('.mx',p.max,m,.70,.08);if(p.life>m)count('.n2 em',p.life,m,.70,.08);wait(60).then(()=>{bump('n2');if(my==seq)shake()});await tw(o,{dark:1},.42,'out')}
+ // what it costs: max life goes out of the world as colour, and does not come back
+ async function occPay(g,X_){const X={max:ritCost(g)},p=G.p,o=V.om,my=seq,st=$('.st'),t=X_||[1536,OCR[realm()].Y];V.fd.X[0]=t[0]/3072;V.fd.X[1]=t[1]/1536;st.classList.add('bigl');gaze();
+  {const m=p.max-X.max;cue('occ.max','hurt',{d:.85});count('.mx',p.max,m,.70,.08);if(p.life>m)count('.n2 em',p.life,m,.70,.08);wait(60).then(()=>{bump('n2');if(my==seq)shake()});await tw(o,{dark:1},.42,'out')}
   if(my!=seq)return;st.classList.remove('bigl')}
  // afterwards it has soaked into the wood
  const occSoak=()=>{const o=V.om,n=[0,.40,.70,1][Math.min(3,Object.keys(used().r||{}).length+1)];tw(o,{dark:0},.8,'io');if(o.face>0)tw(o,{mist:n},.35,'io').then(()=>tw(o,{face:0},.4,'io'));else tw(o,{mist:n},.8,'io')};
  const occEnd=(b,my,me)=>{if(my!=seq||busy!==me)return;occSoak();busy=0;mkey='';act(b)};
- const NOPE={ink:'This card cannot be upgraded',twin:'A curse cannot be copied',soul:'Only an army member can do this',pact:'This card cannot be bound',unb:true};
+ const NOPE={ink:'This card cannot be upgraded',twin:'A curse cannot be copied',soul:'Only an army member can do this',pact:'This card cannot be bound',burn:'Rare and Legendary cards only',poss:'Only an army member can be taken',unb:true};
  const occBack=['Back',()=>{snd('click');mkey='';act('evb')}];
  function occ_(){const S=G.phase=='evt'?G.evs:null,fr=fresh;fresh=0;if(!S||!RIT[S.g]){occRest(fr);return}const g=S.g,X=RIT[g],i=C.spots.findIndex(s=>s.rit==g);rIt=i;lifted=-1;
   const price=S.paid?'The price is paid':`You pay ${ritPrice(g)}`+(innerHeight<=520?'. '+X.t:'');
-  if(S.k=='od'){demons(price);return}if(S.k=='ou'){inkTwo(S,price);return}
+  if(S.k=='oy'){veinAsk(price);return}if(S.k=='od'){demons(price);return}if(S.k=='ou'){inkTwo(S,price);return}
   const v=g=='soul'&&S.sel.length?G.p.recs[S.sel[0]]:null;
   rows('oc'+g,{t:v?'Who takes in the power and health of '+D[v.id][0]+'?':X.q,s:price,sel:S.sel,no:r=>X.ok(r)?0:NOPE[g],
    pick:k=>{if(g=='ink'||g=='unb'||g=='soul'&&(!S.sel.length||S.sel[0]==k.i)){snd('click');act('evc'+k.i);return}RITE[g](k,S).catch(fail)},
@@ -104,7 +103,20 @@
  const chain_=k=>{k.chn=[0,1].map(i=>{const e=new Image();e.src=PLDIR+'bind_chain.webp';e.className='bnd ever chn';e.draggable=false;e.style.clipPath=i?'inset(-20% -9% -20% 49.6%)':'inset(-20% 49.6% -20% -9%)';crd.appendChild(e);return {e,x:0,y:0,r:0,o:0}})};
  const chainPut=k=>k.chn.forEach((c,i)=>{const w=k.w*1.42,h=w*.17;c.e.style.width=w+'px';c.e.style.height=h+'px';c.e.style.zIndex=k.z+2;c.e.style.opacity=c.o*k.o;c.e.style.transformOrigin='50% 50%';c.e.style.transform=`translate(${(k.x-w/2+c.x).toFixed(1)}px,${(k.y-h/2+c.y).toFixed(1)}px) rotate(${(-17+c.r).toFixed(1)}deg)`});
  const front=(o,z)=>{if(o){crd.appendChild(o.e);o.e.style.zIndex=z||60}},behind=o=>{if(o&&o.e.parentNode!=V.layer)V.layer.appendChild(o.e)};
+ // the Open Vein asks first: nothing is chosen, so the knife itself is held out
+ function veinAsk(price){if(mkey=='oy')return;mkey='oy';mode('one');clear();cap.innerHTML='';stage({dim:.34,b:1.2});const o=obj['w'+rIt];cue('occ.lift','slide',{d:.4});front(o);upObj(o,{x:V.W/2,y:V.H*.48,q:V.W*.30/o.w},.42);say(RIT.vein.n,RIT.vein.t+'. '+price);btns([['Cut the vein',()=>RITE.vein().catch(fail),1],occBack])}
+ const clone=r=>JSON.parse(JSON.stringify(r));
  const RITE={
+  // the card goes into the coals, and three others come up out of the ash
+  async burn(k){const [me,my,o]=begin(),L=burnPlan(k.i),cx=V.W/2,cy=V.H*.60;sendOff(k);k.gone=1;k.z=30;stage();cue('occ.lift','slide',{d:.4});await Promise.all([upObj(o,{x:cx,y:V.H*.70,q:V.H*.46/o.ar/o.w},.42),tw(k,{x:cx,y:V.H*.27,w:OW()*.78,rz:0,gl:0},.40,'io'),occPay('burn')]);if(my!=seq)return;
+   cue('occ.burn','smoke',{d:.8});await tw(k,{y:cy,w:k.w*.36,heat:1,rz:12},.62,'in',0,()=>{if(!V.still&&Math.random()<.6)V.burst(k.x,k.y,2,260)});drop(k);shake();cue('forge.melt','hit');V.burst(cx,cy,120,900,0);if(my!=seq)return;
+   const at=row(L.length,.44,.50),Q=L.map((x,j)=>{const to=at(j),r=clone(x.r),q=add(mk(r.id,r),{x:cx,y:cy,w:to.w*.2,heat:1,rz:(j-1)*16,z:31+j,gone:1});return tw(q,{x:to.x,w:to.w,rz:0,heat:0},.60,'out',j*.12,p=>{q.y=lerp(cy,to.y,E.out(p))-Math.sin(PI*p)*V.H*.08}).then(()=>{KO[x.o][1](r);r.k++;recard(q,mk(r.id,r));cue('altar.changed','chime');V.burst(q.x,q.y,46,480,0);return tw(q,{gl:.35},.2,'out')}).then(()=>q)});
+   const C_=await Promise.all(Q);await wait(1100);if(my!=seq)return;tw(o,{y:V.H*1.5,o:0},.4,'in');await Promise.all(C_.map((q,j)=>tw(q,{...deckAt(),o:.3,gl:0},.34,'in',j*.06).then(()=>drop(q))));bump('n3');occEnd('evc'+k.i,my,me)},
+  // you are cut once, and it stays open
+  async vein(){const [me,my,o]=begin(),om=V.om;stage();const pay=occPay('vein');cue('occ.blood','hurt',{d:.75});tw(om,{brk:1},.18,'out').then(()=>tw(om,{brk:0},.75,'io'));shake();V.burst(V.W/2,V.H*.48,60,520,0);await Promise.all([pay,tw(om,{face:1},.80,'io')]);if(my!=seq)return;tw(o,{o:0,y:V.H*.62},.4,'in');await wait(260);occEnd('evk',my,me)},
+  // the doll looks at your army member, and something else looks back
+  async poss(k){const [me,my,o]=begin();sendOff(k);k.gone=1;k.z=30;stage();cue('occ.lift','slide',{d:.4});await Promise.all([upObj(o,{x:V.W*.32,y:V.H*.50,q:V.H*.62/o.ar/o.w},.42),tw(k,{x:V.W*.64,y:V.H*.48,w:OW(),rz:0,gl:0},.40,'io'),occPay('poss')]);if(my!=seq)return;
+   cue('occ.melt','smoke',{d:.7});await tw(k,{heat:1},.60,'in',0,p=>{k.rz=V.still?0:Math.sin(p*40)*3*p;if(!V.still&&Math.random()<.5)V.spark(lerp(o.x,k.x,Math.random()),V.H*(.44+Math.random()*.08),260,(Math.random()-.5)*60,.5,300,2.2)});k.rz=0;await tw(k,{ry:90},.16,'in');recard(k,mk(nd().pd));shake();cue('occ.answer','hurt');V.burst(k.x,k.y,110,820,0);k.ry=-90;tw(o,{o:0,y:V.H*.62},.4,'in');await tw(k,{ry:0,heat:0,gl:.6,x:V.W/2,w:OW()*1.12},.42,'out');await wait(1100);if(my!=seq)return;await tw(k,{...deckAt(),o:.3,gl:0},.34,'in');drop(k);bump('n3');occEnd('evc'+k.i,my,me)},
   // your card looks into the bloody mirror, and what looks back steps out
   async twin(k){const [me,my,o]=begin();sendOff(k);k.gone=1;k.z=30;stage();const w=V.H*.62,mx=V.W*.655,my_=V.H*.55;cue('occ.lift','slide',{d:.4});const lift=upObj(o,{x:mx,y:my_,q:w/o.w},.42);await Promise.all([lift,tw(k,{x:V.W*.30,y:V.H*.47,w:OW(),rz:0},.40,'io'),occPay('twin')]);if(my!=seq)return;
    const gl=[mx+(.366-.5)*w,my_+(.340-.5)*w*o.ar,w*.292];cue('mirror.wake','chime',{d:.5});await tw(k,{x:V.W*.31,ry:-32},.22,'io');const q=add(k.c,{x:gl[0]+18,y:gl[1],w:k.w*.80,ry:32,o:0,z:29,gone:1}),el=()=>{q.clip=`ellipse(${gl[2]}px ${gl[2]}px at ${gl[0]}px ${gl[1]}px)`};q.el.classList.add('mir');el();await tw(q,{o:.9,x:gl[0]},.36,'io',0,el);await wait(120);if(my!=seq)return;
@@ -138,8 +150,8 @@
   // is this the last of it? The rules say so after the second time, or when nothing more can be written
   if(S.n>1){k.gone=0;k.i=S.i;busy=0;mkey='';occSoak();act('evu'+k.j);return}
   await tw(k,{...deckAt(),o:.3,gl:0},.34,'in');drop(k);bump('n3');occEnd('evu'+k.j,my,me)}
- // the Summoning: two of them come up out of the coals
+ // the Summoning: three of them come up out of the coals
  function demons(price){if(mkey=='od')return;mkey='od';const me=busy={},my=seq,o=obj['w'+rIt],X=C.X[rIt],Y=C.FY;mode('pick');clear();cap.innerHTML='';btns([]);say('Which one do you call?',price);stage({ox:(X-1536)*.35,dim:.30,b:1});V.fire={X,Y:Y+20,W:760,hw:.17,p:1.15,sm:4,occ:1,pre:20};cue('occ.summon','smoke',{d:.9});shake();
-  const at=row(2,.47,.54),a=()=>V.proj(V.world(X,Y-60));Promise.all(nd().dem.map((id,i)=>{const p=a(),to=at(i),k=add(mk(id),{x:p[0],y:p[1],w:to.w*.2,heat:1,rz:i?24:-24,ry:150,z:20+i});k.j=i;let g=0;return tw(k,{x:to.x,w:to.w,rz:0,ry:0},.62,'out',.16+i*.20,q=>{if(!g){g=1;V.burst(a()[0],a()[1],60,820);cue('forge.rise','smoke',{i})}k.y=lerp(a()[1],to.y,E.out(q))-Math.sin(PI*q)*V.H*.10}).then(()=>tw(k,{heat:0},.55,'io')).then(()=>{k.hot=1;k.up=1;k.el.tabIndex=0;k.el.setAttribute('role','button');k.el.setAttribute('aria-label',D[id][0]);k.fn=q=>callUp(q).catch(fail)})})).then(()=>{if(my!=seq||busy!==me)return;busy=0;if(V.fire)V.fire.p=.55;btns([occBack])}).catch(fail)}
+  const at=row(nd().dem.length,.47,.54),a=()=>V.proj(V.world(X,Y-60));Promise.all(nd().dem.map((id,i)=>{const p=a(),to=at(i),k=add(mk(id),{x:p[0],y:p[1],w:to.w*.2,heat:1,rz:i?24:-24,ry:150,z:20+i});k.j=i;let g=0;return tw(k,{x:to.x,w:to.w,rz:0,ry:0},.62,'out',.16+i*.20,q=>{if(!g){g=1;V.burst(a()[0],a()[1],60,820);cue('forge.rise','smoke',{i})}k.y=lerp(a()[1],to.y,E.out(q))-Math.sin(PI*q)*V.H*.10}).then(()=>tw(k,{heat:0},.55,'io')).then(()=>{k.hot=1;k.up=1;k.el.tabIndex=0;k.el.setAttribute('role','button');k.el.setAttribute('aria-label',D[id][0]);k.fn=q=>callUp(q).catch(fail)})})).then(()=>{if(my!=seq||busy!==me)return;busy=0;if(V.fire)V.fire.p=.55;btns([occBack])}).catch(fail)}
  async function callUp(k){const [me,my,o]=begin(),X=C.X[rIt],Y=C.FY;if(V.fire)V.fire.p=1.3;k.gone=1;k.z=30;const other=cards.filter(q=>q!=k&&!q.gone),a=V.proj(V.world(X,Y-40));other.forEach(q=>{q.gone=1;const y=q.y;tw(q,{x:a[0],w:q.w*.22,heat:1,rz:50,ry:120},.52,'in',.12,z=>{q.y=lerp(y,a[1],E.in(z))-Math.sin(PI*z)*70}).then(()=>{V.burst(a[0],a[1],50,700);cue('forge.melt',0);drop(q)})});
   await Promise.all([occPay('dem',[X,Y+60]),tw(k,{x:V.W/2,y:V.H*.47,w:OW()*1.12,gl:.8},.45,'out')]);if(my!=seq)return;shake();cue('occ.answer','hurt');await tw(k,{gl:1},.12,'out');await tw(k,{gl:.3},.4,'io');if(my!=seq)return;await tw(k,{...deckAt(),o:.3,gl:0},.34,'in');drop(k);bump('n3');occEnd('evp'+k.j,my,me)}

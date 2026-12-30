@@ -24,7 +24,7 @@ _ev("return msg('Carve '+lcost(c)+': you cannot spare that much life.')","return
 _ev("${cc||(d[2]!='E'&&d[1]===0)?`","${c.rec&&c.rec.bl?'<i class=\"blc\">2</i>':cc||d[2]!='E'||d[1]>0?`")
 _a="+(c.dis&&!WDIS.includes(c.id)?' Disintegrate.':'')+(isC(c)?'':amTxt(c));";_ev(_a,"+(c.rec&&c.rec.bl?' Blood Pact: costs 2 life instead of mana.':'')"+_a)
 _ev("log('Senet with the Moon: you take an extra turn.')","log((G.p.xtL?'The Last Chapter':'Senet with the Moon')+': you take an extra turn.');G.p.xtL=0")
-_ev("if(isId(x.c,'sigur')){","if(isId(x.c,'dhung')&&x.s.bf.includes(x.c)){const n=x.f.filter(y=>!x.o.bf.includes(y)&&isC(y)).length;if(n){x.c.pa+=2*n;x.c.pd+=2*n;log('The Hungry One feeds: +'+2*n+'/+'+2*n+'.')}}\n  if(isId(x.c,'sigur')){")
+_ev("if(isId(x.c,'sigur')){","if(isId(x.c,'dhung')&&x.s.bf.includes(x.c)){const n=x.f.filter(y=>!x.o.bf.includes(y)&&isC(y)).length;if(n)hgFeed(x.s,x.c,n)}\n  if(isId(x.c,'sigur')){")
 _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* edge: 1 = outer ring only, 0 = anywhere past the first ring, 2 = the middle ring if possible */
@@ -88,7 +88,7 @@ Object.assign(AMU,{bcrown:{eq:1,p:2,h:2,k:'w'},bknife:{eq:0,p:2},bshield:{eq:1,h
 Object.assign(RAR,{bspell:'U',bmap:'U',bjar:'U',bknife:'U',bshield:'U',bcoins:'U',bcrown:'R',gsword:'R',gmask:'R',gshade:'R',glast:'R',bidol:'R',bchest:'U',bcloak:'U',banchor:'U',bsailor:'U',bbottle:'U',bharp:'U',bbell:'R',garmor:'R',ghorse:'R',grise:'R',gpyre:'R',grobd:'R',goath:'R'});TS.banchor=TS.bharp='x';
 [...EVX,...EVG].forEach(k=>LORE[k]=D[k][2]=='A'?'Item':'SI'.includes(D[k][2])?'Spell':D[k][2]=='E'?'Modifier':k=='ghorse'?'Steed':k=='bsailor'?'Sea beast':'Shade');[...EVSOFT,...EVHARD].forEach(k=>LORE[k]='Curse');LORE.gskel='Token';
 /* the library's own spells; the occultist's demons */
-const EVL=['lknow','lburn','lnames','lsil','lword','llast'],EVD=['ddemon','dfam','dhung'];
+const EVL=['lknow','lburn','lnames','lsil','lword','llast'],EVD=['ddemon','dfam','dhung','dcred','dname','dgrin'];
 Object.assign(D,{
 lknow:['Forbidden Knowledge',1,'S',0,0,'','Put any card from your deck into your hand.','👁️','N'],
 lburn:['Burn the Shelves',2,'S',0,0,'','Discard your hand. Draw 5 cards.','🔥','N'],
@@ -97,9 +97,12 @@ lsil:['Silence',1,'S',0,0,'','Target opposing army member loses all its abilitie
 lword:['The Wordless Page',0,'S',0,0,'',"When it comes into your hand, it becomes a random Legendary from your hero's cards and costs 1 less.",'📄','N'],
 llast:['The Last Chapter',3,'S',0,0,'','Take another turn after this one. Works once each fight.','🔚','N'],
 ddemon:['Bound Demon',2,'C',7,7,'','At the start of your turn, lose 1 life.','👹','N',2],
-dfam:['Blood Familiar',1,'C',2,3,'','The first time you lose life each turn, draw a card.','🦇','N',1],
-dhung:['The Hungry One',2,'C',3,3,'h','Each time it destroys an army member in combat, it gets +2/+2 permanently.','👄','N',1]});
-Object.assign(RAR,{lknow:'R',lburn:'R',lnames:'R',lsil:'R',lword:'R',llast:'L',ddemon:'R',dfam:'R',dhung:'R'});TS.lsil='x';
+dfam:['Blood Familiar',1,'C',1,3,'','Tap: your opponent loses 1 life, and you draw a card.','🦇','N',1],
+dcred:['The Creditor',2,'C',5,5,'G','Wellspring. When it dies, you start your next turn with 2 less mana.','🪙','N',1],
+dname:['The Nameless Thing',3,'C',8,8,'f',"Flying. When it enters, destroy another army member you control. If you can't, lose 4 life.",'👁️','N',3],
+dgrin:['The Wide Smile',3,'C',4,5,'','When it enters, it swallows an opposing army member, which is gone for the rest of the fight.','👁️','N',2],
+dhung:['The Hungry One',1,'C',2,3,'h','Each time it destroys an army member in combat, it gets +2/+1 for the rest of the journey.','👄','N',1]});
+Object.assign(RAR,{lknow:'R',lburn:'R',lnames:'R',lsil:'R',lword:'R',llast:'L',ddemon:'R',dfam:'R',dhung:'R',dcred:'R',dname:'R',dgrin:'R'});TS.lsil='x';
 EVL.forEach(k=>LORE[k]='Spell');EVD.forEach(k=>LORE[k]='Demon');
 const evBound=r=>!!r&&EVHARD.includes(r.id);
 function evWorn(s,c,id){return s&&s.bf?s.bf.find(a=>a.on===c.u&&isId(a,id)):null}
@@ -118,9 +121,6 @@ function evTop(s,c){if(s.deck.includes(c)){s.deck.splice(s.deck.indexOf(c),1);s.
 function evOpen(s,w,L,n){if(!L.length)return;if(s!==G.p||L.length<=n)return L.slice(0,n).forEach(c=>evTop(s,c));if(G.tpk){G.tpm=(G.tpm||0)+1;return}G.tpw=w;G.tpn=n;G.tpk=L.map(c=>c.u)}
 const TPF={map:'bmap',know:'lknow',names:'lnames'},evZone=()=>G.tpw=='names'?G.p.gy:G.p.deck;
 function evPick(j){const c=evZone().find(x=>x.u==G.tpk[j]);if(!c)return;evTop(G.p,c);G.tpn--;G.tpk=G.tpn>0?G.tpk.filter(u=>u!=c.u):0;if(!G.tpk&&G.tpm){G.tpm--;FX[TPF[G.tpw]](G.p,G.e)}sweep();render()}
-/* Blood Familiar: watched wherever the board is settled */
-function evFam(){const p=G&&G.p;if(!p||!p.bf||!G.e)return;const l=p.fmL;p.fmL=p.life;if(l==null||p.life>=l||p.fmT===hfTk())return;const n=p.bf.filter(x=>isId(x,'dfam')).length;if(n){p.fmT=hfTk();log('The Blood Familiar drinks: you draw '+(n>1?n+' cards':'a card')+'.');draw(p,n);p.fmL=p.life}}
-{const _s=sweep;sweep=function(){const r=_s.apply(this,arguments);evFam();return r}}{const _c=chk;chk=function(){const r=_c.apply(this,arguments);if(!r)evFam();return r}}
 Object.assign(FX,{
 bspell:s=>{const h=s.hand.slice();draw(s,2);s.hand.forEach(c=>{if(!h.includes(c))c.tl=G.turn})},
 bmap:s=>evOpen(s,'map',s.deck.slice(-3).reverse(),1),
@@ -157,21 +157,24 @@ function evDrawn(s,c){if(c&&c.id=='gdebt'){s.life-=1;log('Blood Debt: '+(s===G.p
 /* playing the map can itself draw a card (Momentum): what is offered is always the top of the deck as it is now */
 function evAsks(){if(!G||!G.tpk||!['main','blockP','dmgP','enemy'].includes(G.phase))return false;const d=evZone();
  if(!G.tpk.every(u=>d.some(c=>c.u==u)))G.tpk=G.tpw=='map'?d.slice(-3).reverse().map(c=>c.u):G.tpk.filter(u=>d.some(c=>c.u==u));if(!G.tpk.length){G.tpk=0;return false}return true}
-{const _f=fight;fight=function(){if(G){G.tpk=G.tpm=0;if(G.p)G.p.evT=G.p.belT=G.p.btl=G.p.oathT=G.p.xt=G.p.xtL=G.p.xlU=G.p.fmT=0,G.p.fmL=null}return _f.apply(this,arguments)}}
+{const _f=fight;fight=function(){if(G){G.tpk=G.tpm=0;if(G.p)G.p.evT=G.p.belT=G.p.btl=G.p.oathT=G.p.xt=G.p.xtL=G.p.xlU=0}return _f.apply(this,arguments)}}
 {const _h=hd0;hd0=function(z){if(evAsks())return;const m=/^h:(.+)$/.exec(z||'');if(m&&G.p&&G.phase=='main'){const c=G.p.hand.find(x=>x.u==m[1]);if(c&&c.id=='ggrudge'&&!G.mode&&!G.pend&&!G.hq)return msg("The Hero's Grudge can't be played.");if(c&&c.id=='glast'){if(!G.p.gy.some(x=>isC(x)&&!TOKE.includes(x.id)))return msg('No army member lies in your graveyard.');if(cr(G.p).length>=AM())return msg('Your army is full.')}if(c&&c.id=='llast'&&G.p.xlU)return msg('The Last Chapter works once each fight.');if(c&&c.id=='lnames'&&!G.p.gy.length)return msg('Your graveyard is empty.');if(c&&c.id=='grise'){if(!G.p.gy.some(isC))return msg('No army member lies in your graveyard.');if(cr(G.p).length>=AM())return msg('Your army is full.')}}return _h.apply(this,arguments)}}
 function evMapHtml(){return `<div class="ov rmv mkov evmap"><div class="ovb"><div class="ovt">${G.tpw=='know'?'Forbidden Knowledge':G.tpw=='names'?'Names of the Dead':'The Torn Map'}</div><div class="lib">${G.tpk.map(u=>evZone().find(c=>c.u==u)).filter(Boolean).map((c,j)=>`<div class="rmw mkw" data-b="tpk${G.tpk.indexOf(c.u)}">${card(c,'v:'+j)}</div>`).join('')}</div><div class="dsub">${G.tpw=='know'?'Put any one card into your hand.':G.tpw=='names'?(G.tpn>1?'Choose 2 cards to return to your hand.':'Choose 1 more.'):'Put one into your hand. The others stay on top of your deck.'}</div></div></div>`}
 {const _k=kOpts;kOpts=function(c){return c&&(EVSOFT.includes(c.id)||EVHARD.includes(c.id))?[]:_k.apply(this,arguments)}}
 {const _g=mkOkGive;mkOkGive=function(d,r){return r&&(EVSOFT.includes(r.id)||evBound(r))?false:_g.apply(this,arguments)}}
 function evHops(N){const h=N.map(()=>99),q=[0];h[0]=0;while(q.length){const x=q.shift();for(const y of N[x].adj)if(h[y]>h[x]+1){h[y]=h[x]+1;q.push(y)}}return h}
 /* deal the special spots: unseen ones first (not on the map just left), each swapped in for a second copy of a regular foe */
-function evAdd(W){try{if(!EVK)return W;const N=W.nodes,h=evHops(N),old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV),pick=sh(K.filter(k=>!old.includes(k))).concat(sh(K.filter(k=>old.includes(k)))).slice(0,EVK),got=[];
+function evAdd(W){try{if(!EVK)return W;const N=W.nodes,h=evHops(N),old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV),oc=K.includes('occult')&&evOcc(),pick=(oc?['occult']:[]).concat(sh(K.filter(k=>k!='occult'&&!old.includes(k))),sh(K.filter(k=>k!='occult'&&old.includes(k)))).slice(0,EVK),got=[];
  const cand=(...f)=>{for(const g of f){const a=N.filter(n=>n.id>5&&h[n.id]>1&&!EV[n.t]&&g(n));if(a.length)return a}return []};
  for(const k of pick){const e=EV[k].edge,C=e==1?cand(n=>n.id>13&&h[n.id]>2,n=>n.id>13):e==2?cand(n=>n.id<14,()=>1):cand(()=>1);if(!C.length)continue;
   const cnt={};N.forEach(n=>{if(n.t=='fight'&&!n.el)cnt[n.o]=(cnt[n.o]||0)+1});let dup=sh(N.filter(n=>n.t=='fight'&&!n.el&&cnt[n.o]>1));/* Act III has 10 foes: one of them may sit a map out */if(!dup.length&&Object.keys(cnt).length>6)dup=sh(N.filter(n=>n.t=='fight'&&!n.el));if(!dup.length)break;
   const far=n=>Math.min(1e3,...got.map(g=>Math.hypot(g.x-n.x,g.y-n.y))),T=sh(C.slice()).slice(0,4).sort((a,b)=>far(b)-far(a))[0],F=dup.includes(T)?T:dup[0];
   if(F!==T)['t','o','el','used','done'].forEach(x=>{if(T[x]===undefined)delete F[x];else F[x]=T[x]});
   T.t=k;T.used={};delete T.o;delete T.el;delete T.done;got.push(T)}
- W.ev=got.map(n=>n.t)}catch(e){}return W}
+ W.ev=got.map(n=>n.t);if(evMet()||W.ev.includes('occult'))W.oc=1}catch(e){}return W}
+/* the Occultist: at most once a journey, on OCP of the maps (about 1 journey in 3). evNew: this map opens a new journey, whatever G still holds */
+var OCP=.18,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
+{const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
 /* the act's one guardian is settled the first time anyone asks: the Oracle, or the altar at the end */
 function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}
 function evGuards(){const W=G.web;return W.gd||(W.gd=sh(evBosses().slice()).slice(0,1))}
@@ -192,38 +195,53 @@ function evPages(nd){if(nd.pages)return nd.pages;const r=nrMk(mkRandOf('R')),o=m
 function evLib(nd,k){const u=nd.used,L=evPages(nd),i=u.pg||0;if(u.t)return render();if(k=='turn'){if(i<L.length-1)u.pg=i+1;return render()}if(k!='take')return;G.p.recs.push(L[i]);return evEnd(D[L[i].id][0]+' joins your deck. The lamp goes out.')}
 function evLibHtml(nd){const L=evPages(nd),i=nd.used.pg||0,last=i==L.length-1,leg=L.findIndex(r=>RAR[r.id]=='L'&&!EVL.includes(r.id));
  return `<div class="evlib"><div class="evpg">Page ${i+1} of ${L.length}</div><div class="evlc">${card(mk(L[i].id,L[i]),'v:0')}</div><div class="hub"><button class="b" data-b="evstake">Take it</button>${last?'':'<button class="b" data-b="evsturn">Turn the page</button>'}</div><div class="dsub">${last?'This is the last page.':leg>i?'Your Legendary is still ahead.':leg==i?'This is the Legendary.':'The Legendary is behind you.'}</div></div>`}
-/* the Occultist: 3 of 6 rituals, each once, paid in life or max life. A ritual never kills. WATCH: pact and The Last Chapter could break the balance (Ben, Dec 27) */
-const RIT={
- ink:{n:'Blood Ink',life:5,t:'Upgrade one card twice',ok:r=>mkUpgable(r),q:'Which card do you write on?'},
- twin:{n:'The Double',max:4,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse',q:'Which card do you want twice?'},
- soul:{n:'Two Souls, One Body',life:4,t:'Destroy one army member in your deck. Another one gains its power and health',ok:r=>isC(mk(r.id)),q:'Which army member do you give up?'},
- pact:{n:'Blood Pact',max:3,t:'Choose a card. From now on it costs 2 life instead of mana',ok:r=>LORE[r.id]!='Curse'&&!r.bl&&cost(mk(r.id,r))>0,q:'Which card do you bind in blood?'},
- unb:{n:'The Unbinding',life:4,t:"Remove up to 2 cards from your deck, even curses that can't be removed anywhere else",ok:()=>true,q:'Choose up to 2 cards to be rid of.'},
- dem:{n:'The Summoning',life:6,t:'Choose 1 of 2 demons for your deck',ok:()=>true}};
-function ritWhy(nd,k){const p=G.p,X=RIT[k],n=p.recs.filter(X.ok).length;if((nd.used.r||{})[k])return 'Done.';if(X.life&&p.life<=X.life)return 'You need more than '+X.life+' life.';if(X.max&&p.max-X.max<8)return 'Your max life is too low.';
- if(k=='soul')return n<2?'You need 2 army members.':p.recs.length<7?'Your deck is too small.':'';if(k=='unb')return p.recs.length<7?'Your deck is too small.':'';return n?'':'You have no card for this.'}
-function ritInit(nd){if(!nd.rit){nd.rit=sh(Object.keys(RIT)).slice(0,3);nd.dem=sh(EVD.slice()).slice(0,2)}return nd.rit}
-function ritPay(k){const p=G.p,X=RIT[k];if(X.life)p.life-=X.life;if(X.max){p.max-=X.max;if(p.life>p.max)p.life=p.max}}
+/* the Occultist (Ben, Dec 29): 3 of 9 rituals, each once, all paid in MAX life (max), because life comes back at a campfire. Each ritual already done here
+   adds 1 to the next price, and nobody goes below RITMIN. Two of the nine give a demon, never both on one table. He is rare: see OCP */
+const RITMIN=8,RIT={
+ ink:{n:'Blood Ink',max:4,t:'Upgrade one card twice',ok:r=>mkUpgable(r),q:'Which card do you write on?'},
+ twin:{n:'The Double',max:6,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse',q:'Which card do you want twice?'},
+ soul:{n:'Two Souls, One Body',max:3,t:'Destroy one army member in your deck. Another one gains its power and health',ok:r=>isC(mk(r.id)),q:'Which army member do you give up?'},
+ pact:{n:'Blood Pact',max:4,t:'Choose a card. From now on it costs 2 life instead of mana',ok:r=>LORE[r.id]!='Curse'&&!r.bl&&cost(mk(r.id,r))>0,q:'Which card do you bind in blood?'},
+ unb:{n:'The Unbinding',max:3,t:"Remove up to 2 cards from your deck, even curses that can't be removed anywhere else",ok:()=>true,q:'Choose up to 2 cards to be rid of.'},
+ burn:{n:'The Burning',max:2,t:'Destroy a Rare or Legendary card in your deck. 3 random cards are each upgraded once',ok:r=>LORE[r.id]!='Curse'&&['R','L'].includes(RAR[r.id])&&burnUp(r).length>=3,q:'Which card do you burn?'},
+ vein:{n:'The Open Vein',max:1,t:'For the rest of the journey, you start each fight by losing 2 life and drawing 2 extra cards',ok:()=>true,q:'Do you open the vein?'},
+ dem:{n:'The Summoning',max:4,t:'Choose 1 of 3 demons for your deck',ok:()=>true},
+ poss:{n:'The Possession',max:3,t:'Choose an army member in your deck. A random demon takes its place',ok:r=>isC(mk(r.id)),q:'Which army member do you hand over?'}};
+const ritCost=k=>RIT[k].max+Object.keys((mkNode()&&mkNode().used&&mkNode().used.r)||{}).length;
+/* what the Burning can upgrade once r is gone */
+const burnUp=r=>G.p.recs.filter(x=>x!==r&&mkUpgable(x));
+/* settled the first time it is asked, so the screen can show it: [{r, o}], o = which upgrade */
+function burnPlan(i){const nd=mkNode(),B=nd.bp||(nd.bp={}),R=G.p.recs;if(!B[i]||B[i].n!=R.length)B[i]={n:R.length,L:sh(burnUp(R[i])).slice(0,3).map(x=>[R.indexOf(x),mkAny(upgOpts(x))])};return B[i].L.map(([j,o])=>({r:R[j],o})).filter(x=>x.r)}
+function ritWhy(nd,k){const p=G.p,X=RIT[k],L=p.recs.filter(X.ok),n=L.length;if((nd.used.r||{})[k])return 'Done.';if(p.max-ritCost(k)<RITMIN)return 'Your max life is too low.';
+ if(k=='vein')return G.vein?'Your vein is already open.':'';
+ if(k=='soul')return n<2?'You need 2 army members.':p.recs.length<7?'Your deck is too small.':'';if(k=='unb')return p.recs.length<7?'Your deck is too small.':'';
+ if(k=='burn')return !n?(p.recs.some(r=>['R','L'].includes(RAR[r.id]))?'You need 3 other cards that can be upgraded.':'You have no Rare or Legendary card.'):p.recs.length<7?'Your deck is too small.':'';return n?'':'You have no card for this.'}
+function ritInit(nd){if(!nd.rit){let d=0;nd.rit=sh(Object.keys(RIT)).filter(k=>!(k=='dem'||k=='poss')||!d++).slice(0,3);nd.dem=sh(EVD.slice()).slice(0,3)}if(!nd.pd)nd.pd=mkAny(EVD);return nd.rit}
+function ritPay(k){const p=G.p;p.max-=ritCost(k);if(p.life>p.max)p.life=p.max}
 function ritDone(k,m){const nd=mkNode(),u=nd.used;(u.r=u.r||{})[k]=1;if(ritInit(nd).every(x=>u.r[x]))u.t=1;G.evs=0;G.phase='loc';G.hubMsg=m;render()}
-function ritGo(k){return evGo(k=='dem'?{k:'od',g:k}:{k:'oc',g:k,sel:[]})}
+function ritGo(k){return evGo(k=='dem'?{k:'od',g:k}:k=='vein'?{k:'oy',g:k}:{k:'oc',g:k,sel:[]})}
 function ritBt(b,S,i){const nd=mkNode(),p=G.p,g=S.g,X=RIT[g];if(b=='evb'){if(S.k=='ou'&&S.paid)return;G.evs=0;G.phase='loc';return render()}if(!S.paid&&ritWhy(nd,g))return;
  if(b.startsWith('evp')&&S.k=='od'){const id=nd.dem[i];if(!id)return;ritPay(g);p.recs.push(nrMk(id));return ritDone(g,D[id][0]+' answers, and joins your deck.')}
  if(b.startsWith('evu')&&S.k=='ou'){const o=S.o[i],r=p.recs[S.i];if(o==null)return;if(!S.paid)ritPay(g);KO[o][1](r);r.k++;const q=S.n>1&&mkUpgable(r)?sh(upgOpts(r)).slice(0,2):[];if(q.length)return evGo({k:'ou',g,i:S.i,n:S.n-1,o:q,paid:1});return ritDone(g,D[r.id][0]+' is written in blood.')}
+ if(b=='evk'&&S.k=='oy'){ritPay(g);G.vein=1;return ritDone(g,'The vein is open. It will not close again.')}
  if(S.k!='oc')return;
  if(b=='evk'){if(g!='unb'||!S.sel.length)return;ritPay(g);const nm=S.sel.map(j=>D[p.recs[j].id][0]);p.recs=p.recs.filter((r,j)=>!S.sel.includes(j));return ritDone(g,nm.join(' and ')+(nm.length>1?' are':' is')+' gone for good.')}
  if(!b.startsWith('evc'))return;const r=p.recs[i];if(!r||!X.ok(r))return;const nm=D[r.id][0];
  if(g=='ink')return evGo({k:'ou',g,i,n:2,o:sh(upgOpts(r)).slice(0,2)});
+ if(g=='burn'){const L=burnPlan(i);if(L.length<3)return;ritPay(g);for(const x of L){KO[x.o][1](x.r);x.r.k++}p.recs=p.recs.filter(x=>x!==r);return ritDone(g,nm+' burns. '+L.map(x=>D[x.r.id][0]).join(', ').replace(/, ([^,]*)$/,' and $1')+' are upgraded.')}
+ if(g=='poss'){ritPay(g);const id=mkNode().pd||mkAny(EVD);p.recs[i]=nrMk(id);return ritDone(g,D[id][0]+' looks out of '+nm+', and takes its place in your deck.')}
  if(g=='twin'){ritPay(g);p.recs.push({...r});return ritDone(g,'There are two of '+nm+' now.')}
  if(g=='pact'){ritPay(g);r.bl=1;return ritDone(g,nm+' costs 2 life instead of mana from now on.')}
  if(g=='unb'){const j=S.sel.indexOf(i);if(j>=0)S.sel.splice(j,1);else{if(S.sel.length>=2)S.sel.shift();S.sel.push(i)}return render()}
  if(g=='soul'){if(!S.sel.length){S.sel=[i];return render()}if(S.sel[0]==i){S.sel=[];return render()}const v=p.recs[S.sel[0]],c=mk(v.id,v);ritPay(g);r.a+=c.a;r.d+=c.d;p.recs=p.recs.filter(x=>x!==v);return ritDone(g,nm+' gains +'+c.a+'/+'+c.d+'. '+D[v.id][0]+' is gone.')}}
 function renderRit(){const S=G.evs,p=G.p,g=S.g,X=RIT[g],nd=mkNode(),B=(b,t,d)=>`<button class="b" data-b="${b}"${d?' disabled':''}>${t}</button>`,dim=' style="opacity:.35"',pr=ritPrice(g);let ttl=X.q,sub='You pay '+pr+'.',h='',btn=B('evb','Back');
- if(S.k=='od'){ttl='Which one do you call?';h=nd.dem.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
+ if(S.k=='oy'){h='';sub=X.t+'. '+sub;btn=B('evk','Cut the vein')+btn}
+ else if(S.k=='od'){ttl='Which one do you call?';h=nd.dem.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(S.k=='ou'){const r=p.recs[S.i];ttl=S.paid?'Once more':'Choose the first upgrade';if(S.paid)sub='The price is paid.';h=`<div class="big">${card(mk(r.id,r),'v:0')}</div>`;btn=S.o.map((o,j)=>B('evu'+j,koLabel(o,mk(r.id,r)))).join('')+(S.paid?'':btn)}
  else{if(g=='soul'&&S.sel.length)ttl='Who takes in '+D[p.recs[S.sel[0]].id][0]+"'s power and health?";if(g=='unb')btn=B('evk','Remove ('+S.sel.length+')',!S.sel.length)+btn;
   h=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw${S.sel.includes(x.i)?' on':''}"${X.ok(x.r)?` data-b="evc${x.i}"`:dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  document.getElementById('app').innerHTML=`<div class="ov rmv mkov"><div class="ovb"><div class="ovt">${ttl}</div><div class="lib">${h}</div><div class="dsub">${sub} ${btn}</div></div></div>`}
-const ritPrice=k=>RIT[k].life?RIT[k].life+' life':RIT[k].max+' max life';
+const ritPrice=k=>ritCost(k)+' max life';
 function evTake(nd,i){const L=evLoot(nd),x=L[i];if(!x||x.tk||nd.used.t)return render();x.tk=1;G.p.recs.push(x.r);if(x.cu)G.p.recs.push(nrMk(x.cu));if(L.every(y=>y.tk))nd.used.t=1;
  G.hubMsg=D[x.r.id][0]+(x.cu?' and '+D[x.cu][0]+' join':' joins')+' your deck.';render()}
 function evLootHtml(nd){const g=nd.t=='grave';return `<div class="evloot${g?' gr':''}">${evLoot(nd).map((x,i)=>`<div class="evit${x.tk?' tk':''}"><div class="evc1">${card(mk(x.r.id,x.r),'v:'+i)}</div>${g?`<div class="evcu">${card(mk(x.cu),'v:'+(i+5))}<div class="evo">${evBound({id:x.cu})?'Comes with it, forever':'Comes with it'}</div></div>`:''}<button class="b" data-b="evst${i}"${x.tk?' disabled':''}>${x.tk?'Taken':g?'Take both':'Take it'}</button></div>`).join('')}</div>`}
@@ -368,7 +386,7 @@ function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||
  if(b=='rmyes'&&G&&G.phase=='remove'&&G.rm>=0&&G.p.recs[G.rm]&&(G.rmMode=='rem'?evBound(G.p.recs[G.rm]):G.rmMode=='dup'&&LORE[G.p.recs[G.rm].id]=='Curse')){G.hubMsg=G.rmMode=='dup'?"A curse can't be copied.":"This curse can't be removed.";G.rm=-1;return render()}return _b.apply(this,arguments)}}
 {const _b=bt0;bt0=function(b){if(typeof b=='string'&&G&&G.web&&EV[(mkNode()||{}).t]){if(G.phase=='loc'&&b.startsWith('evs'))return evStart(b.slice(3));if(G.phase=='evt'&&/^ev[bkcput]/.test(b))return evBt(b);
   if(b=='hdone'&&G.phase=='loc'){const nd=mkNode();if(nd.used&&(nd.used.t))nd.done=1;G.phase='map';G.hubMsg='';return render()}}return _b.apply(this,arguments)}}
-const EVTIP={captive:'Set him free or walk on. Few are grateful, but those few are worth it.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in life or max life. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free; choose one. Lift the fog from the whole map, see the guardian waiting at the end of this act and change it if you like, or take a scrying stone.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
+const EVTIP={captive:'Set him free or walk on. Few are grateful, but those few are worth it.',library:'Free. Read 5 pages one at a time and take one. A turned page is gone. One of them is a Legendary.',occult:'3 dark rituals, paid in max life. Each one costs more than the last. Do as many as you can bear.',fount:'Free. Drink for +6 life and +6 max life, or bathe to heal to full.',host:'Rest, take a gift, or send a champion to their games. Free; choose one.',oracle:'Free; choose one. Lift the fog from the whole map, see the guardian waiting at the end of this act and change it if you like, or take a scrying stone.',cache:'Free. A Rare or Legendary card, and something odd besides. Take what you like.',grave:'Free. 3 strong cards, each with its own curse. Take as many as you like.',den:'The house gives you 3 free coins. Spend them on any of 3 games.'};
 {const _t=nodeTip;nodeTip=function(n){if(n&&EV[n.t]){const s=evSeen();return `<b>${evInfo(n.t)[0]}</b><br><i>${EV[n.t].n}</i><br>${n.t=='oracle'&&G.web.osw?'The guardian was changed. No one will say to whom.':n.t=='oracle'&&s?'The guardian is '+s+'. You may still change it, but you will not learn to whom.':EVTIP[n.t]+(n.done?'<br><i>You have already used this place.</i>':'')}`}
  const r=_t.apply(this,arguments);if(n&&n.t=='start'){const s=evSeen();if(s)return r+'<br><i>The Oracle named '+s+'.</i>'}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.bl)L.push('Blood Pact: costs 2 life instead of mana.');return _t.apply(this,arguments)}}

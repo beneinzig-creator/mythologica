@@ -1,0 +1,13 @@
+{
+ "id": "ob_poss",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single object alone in the middle of the picture, filling about two thirds of it, lying or standing on nothing, on a fully transparent background: no ground, no shadow, no halo, crisp clean outline. Seen from the front and clearly from above, as it would look lying on a table before us. Take the hand, the light and the material from the six objects in the second row of the attached picture, which it will lie beside: dark rustic oil, matte, old, filthy, rusted, stained with dried and fresh dark blood, warm dim light from the upper left. No letters, no numbers, no table, nothing else. The object: a small crude carved WOODEN DOLL of an ANCIENT warrior, hacked out of one thick block of old dark worm-eaten wood with a few rough knife cuts, squat and heavy like a primitive idol or a chess piece: a big head under a plain pointed cap-shaped helmet cut from the same block, a blunt worn face with hardly any features, a small round shield and a stub of a spear carved flat against the body, a simple long tunic to the feet, no separate legs. No jacket, no buttons, no epaulettes, no brimmed helmet, no boots, nothing modern. It is SPLIT down the middle from the top of the helmet to the belt, the crack gaping wide as a thumb and black inside, and out of that darkness two burning RED EYES, large enough to be seen at once, stare at us one above the other; three thin black claws grip the edge of the split wood from within. A little dark blood runs from the crack.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "dr.png"
+ ]
+}

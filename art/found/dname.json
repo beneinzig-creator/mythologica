@@ -1,0 +1,12 @@
+{
+ "id": "dname",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Edit the attached painting. Keep it the same painting: the same hand and brushwork, the same bruise violet, bone white and near-black colours with the deep red glow far behind, the same framing, the same long pale body hanging upside down from the dark above with the line of stitches down its back, and the same two GIGANTIC HAND-WINGS closing in from both sides, skin stretched like a bat's between endlessly long fingers: they must still read at once as wings. REMOVE the soldier and his falling helmet completely; there is no human being and no armour anywhere, only darkness where he was. Make the upside-down head about twice as large, near the centre of the picture, the brightest thing in it, clear even when the picture is printed very small. No blood, no wounds, no gore, no text, no letters, no border. What it does now: several of its thin, many-jointed arms have bent back and hooked their fingertips into its OWN calm white face, and they are slowly pulling it open down the middle like a mask of wax, along a seam of the same stitches as on its back, the last threads still stretched across the gap. The two halves of the face stay perfectly calm, one wide wet black eye in each half, both looking at us. Between the halves there is deep darkness, and in that darkness a SECOND face is just beginning to show, far older, grey, dry and sunken, its eyes already open and already fixed on us. Its other small arms reach straight out of the picture toward us, their open hands growing large as they come near. Silent, patient dread.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "dname-alternate.png"
+ ]
+}
