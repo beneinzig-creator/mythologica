@@ -56,7 +56,7 @@ const armOf=r=>r&&r.arm?String(r.arm).split(','):[];
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(G&&s===G.p&&isC(c)&&s.bf.includes(c))for(const id of armOf(c.rec)){if(s.bf.some(a=>a.bd&&a.on===c.u&&a.id==id))continue;const a=mk(id);a.bd=1;a.on=c.u;a.sick=0;s.bf.push(a);if((AMU[id].k||'').includes('h'))c.sick=0}}catch(e){}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.arm&&!(sideOf(c)))armOf(c.rec).forEach(id=>L.push('<b>Always wears '+D[id][0]+'</b>: '+D[id][6]));return _t.apply(this,arguments)}}
 /* ---- the three places ---- */
-Object.assign(EV,{fates:{n:'The Fates',ring:1},armory:{n:'Armory',ring:2},godsend:{n:'Godsend',ring:2}});
+Object.assign(EV,{fates:{n:'The Fates',ring:1,p:.78},armory:{n:'Armory',ring:2,p:.5},godsend:{n:'Godsend',ring:2,p:.78}});
 Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['✨','Godsend']});
 Object.assign(EVR,{
 fates:{ody:['The Three Fates','Clotho spins, Lachesis measures, Atropos holds the shears. One of these threads is yours.'],odin:['The Rune Carvers','At the well under Yggdrasil, three women carve what will be. They have left a little room.'],wukong:['The Book of Life and Death','He once struck his own name from these pages. The clerk has not forgotten, and slides you the brush.'],thoth:['The Seven Hathors','They stand at every cradle and name the fate that waits. Tonight they will hear you out.'],act3:['The Casting of Lots','The lot is cast into the lap. This once, you may choose how it is thrown.']},

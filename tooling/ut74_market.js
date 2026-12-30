@@ -13,7 +13,7 @@ for(let i=0;i<300;i++){R(`setChar('ody');G=null;newRun()`);const r=JSON.parse(R(
  cnt[r.m]=(cnt[r.m]||0)+1;if(!r.ok||r.l!='3,3,2')bad++;if(r.f!=8)fights++}
 ok('every map has exactly 2 markets',cnt[2]==300);
 ok('markets are linked both ways, ids = indexes, 3 campfires, 3 crafting tables, 2 altars',bad==0);
-ok('8 fights per map: 6 regular, 2 elite, and 6 special spots',fights==0);
+ok('8 fights per map: 6 regular, 2 elite',fights==0);
 // 2. deals: legend about 1 market in 8, never more than 1 legend, 3 deals
 let leg=0,three=0;for(let i=0;i<2000;i++){const d=JSON.parse(R(`JSON.stringify(mkDeals({}))`));if(d.length==3)three++;leg+=d.filter(x=>['legend','bounty','double'].includes(x.k)).length}
 ok('3 deals per market',three==2000);ok('a Legendary wager in about 1 market in 7 ('+(leg/20).toFixed(1)+'%)',leg>200&&leg<420);

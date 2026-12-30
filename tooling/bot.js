@@ -104,7 +104,7 @@ while(G.phase==='draft'){const dr=G.dr,off=dr.off,crN=(dr.mode==='reward'?G.p.re
  const sc=i=>(RATE[off[i].id]==null?5:RATE[off[i].id])+fb(off[i].id)+.35*(TAG[off[i].id]||'').split('').reduce((n,k)=>n+(cn[k]||0),0)-dupp(off[i].id);
  idx.sort((a,b)=>sc(b)-sc(a));pickDraft(idx[0])}}
 
-function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
+function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||(typeof evOnly=='function'&&evOnly(r))||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
 function botRemove(){let bi=-1,bv=99;G.p.recs.forEach((r,i)=>{if(botNo(r))return;const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});if(bi<0){G.rm=-1;return bt('hubback')}G.rm=bi;bt('rmyes');if(G.phase=='remove'){G.rm=-1;bt('hubback')}}
 
 function recVal(r){const c=mk(r.id,r);return(RATE[r.id]==null?5:RATE[r.id])+(isC(c)?1:0)-r.k*1.5}
