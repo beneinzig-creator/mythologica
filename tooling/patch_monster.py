@@ -98,7 +98,7 @@ var MONON=1;/* 0 takes the spot off every map */
 var MONRDY=['ody','odin','wukong'];/* realms whose sleeper is painted (<im>_a, _s, _w and the prize's card picture) */
 /* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
 const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The wyrm',st:.07,o:'62% 30%',wz:1.3,wo:'6% 62%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
-EV.sleep={n:'Sleeping monster',ring:3,p:.25,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
+EV.sleep={n:'Sleeping monster',ring:3,p:.3,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
 LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
  odin:['The Frost Wyrm','Skrýmir hung his glove on this tree and never came back for it. The wyrm beneath it may be why.'],
  wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};

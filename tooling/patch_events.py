@@ -32,9 +32,9 @@ _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* ring: where it mostly lies, 1 = inner, 2 = middle, 3 = outer (the odds: RGW) */
 var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
-/* p: the chance to be on a map (Ben, Dec 29): .9 common, .78 uncommon, .5 rare, .25 very rare. Each act rolls anew, see evMix. The Occultist's is OCP */
-const EV={host:{n:'Friendly hosts',ring:2,p:.78,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.9},cache:{n:'Buried treasure',ring:3,p:.9},grave:{n:"Cursed hero's gravesite",ring:3,p:.78},den:{n:"Gambler's den",ring:2,p:.9},fount:{n:'Fountain of youth',ring:3,p:.78},library:{n:'Forgotten library',ring:2,p:.25},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2,p:.9}};
-var EVK=8; /* how many a map gets (Ben, Dec 29). With 0 (sims) their spots are regular fights */
+/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map once there are 18 events; with 12 a map gets 7 and the common ones come more often. Each act rolls anew, see evMix. The Occultist's is OCP */
+const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2,p:.72}};
+var EVK=7; /* how many a map gets: 8 once the new events are in (Ben, Dec 30), and then a 10th spot on the outer ring (patch_bigmap, RGC, evRing). With 0 (sims) their spots are regular fights */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
  host:{ody:['The Phaeacians','King Alcinous seats every stranger at his table before asking a name.'],odin:["Ægir's Hall",'The sea-giant brews ale for the gods, and tonight there is a place on the bench for you.'],wukong:['Gao Village','Old Squire Gao has not forgotten who rid his house of a demon son-in-law.'],thoth:['House of the Feast','The doors stand open for the festival. No one asks who you are.'],act3:['The Tents of Mamre','Here a stranger is fed first and questioned later, for some have hosted angels unawares.']},
@@ -167,14 +167,14 @@ function evMapHtml(){return `<div class="ov rmv mkov evmap"><div class="ovb"><di
 {const _k=kOpts;kOpts=function(c){return c&&(EVSOFT.includes(c.id)||EVHARD.includes(c.id))?[]:_k.apply(this,arguments)}}
 {const _g=mkOkGive;mkOkGive=function(d,r){return r&&(EVSOFT.includes(r.id)||evBound(r))?false:_g.apply(this,arguments)}}
 function evHops(N){const h=N.map(()=>99),q=[0];h[0]=0;while(q.length){const x=q.shift();for(const y of N[x].adj)if(h[y]>h[x]+1){h[y]=h[x]+1;q.push(y)}}return h}
-/* ---- what lies where (Ben, Dec 29): 26 spots in rings of 7, 9 and 10. 6 fights, 2 elites, 2 markets, 2 altars, 3 crafting tables, 3 campfires, 8 events ----
+/* ---- what lies where (Ben, Dec 29): 25 spots in rings of 7, 9 and 9. 6 fights, 2 elites, 2 markets, 2 altars, 3 crafting tables, 3 campfires, 7 events ----
    Every place and event has a ring it mostly lies in and can turn up in the others too. The campfires are even: always one in each ring. */
 const RGW=[0,[50,35,15],[20,60,20],[5,20,75]],/* mostly inner, mostly middle, mostly outer: percent for the inner, middle and outer ring */
- RGP={craft:1,altar:2,market:2},RGC=[5,8,9];/* RGC: at most this many stops of a ring are not fights, so there is always a fight or two near the start */
-const evRing=n=>n.id<1||n.id>26?0:n.id<8?1:n.id<17?2:3;
-/* this map's events. The very rare ones roll one by one; the others share the places left, each by its own chance p: their odds are bent together (t)
-   until they fill exactly those places, so with no very rare event about they all come a little more often */
-const EVVR=.25;
+ RGP={craft:1,altar:2,market:2},RGC=[5,8,8];/* RGC: at most this many stops of a ring are not fights, so there is always a fight or two near the start */
+const evRing=n=>n.id<1||n.id>25?0:n.id<8?1:n.id<17?2:3;
+/* this map's events. The rare and very rare ones roll one by one; the others share the places left, each by its own chance p: their odds are bent together (t)
+   until they fill exactly those places, so with no rare event about they all come a little more often */
+const EVVR=.3;
 function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok())),got=evOcc()?['occult']:[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
  const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;if(L.length<=need)return got.concat(L);
  const q=(k,t)=>1-Math.pow(1-EV[k].p,t);let a=0,b=50;for(let i=0;i<50;i++){const t=(a+b)/2;if(L.reduce((s,k)=>s+q(k,t),0)<need)a=t;else b=t}
@@ -187,7 +187,7 @@ function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)=
  F.forEach((n,k)=>{n.t='fight';n.used={};if(k<el.length){n.el=el[k]+1;n.o=100+el[k]}else n.o=ops[k-el.length]});
  W.ev=ev;if(evMet()||ev.includes('occult'))W.oc=1;return W}
 /* the Occultist: at most once a journey, on OCP of the maps until he has been met. evNew: this map opens a new journey, whatever G still holds */
-var OCP=.25,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
+var OCP=.3,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
 {const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
 /* the act's one guardian is settled the first time anyone asks: the Oracle, or the altar at the end */
 function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}
