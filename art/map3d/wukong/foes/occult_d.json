@@ -1,0 +1,13 @@
+{
+ "id": "wukong_o3",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the horned monster is GONE: behind the stained table there is only an empty crooked wooden stool, the shelves with jars and hooks are seen in full; his white horsetail whisk lies on the table. The furnace still glows. Everything else is unchanged. MIDDLE cell: the travelling pack stands OPEN, its front flap hanging down, its cords loose, empty inside; the dead pilgrim sits behind it exactly as before with his hat over his face, his hands on his knees. The small violet-white lamp still burns. Everything else is unchanged. RIGHT cell: the laughing man is GONE: behind the green table stands his empty wooden chair; coins and dice are gone too, one single die is left on the cloth, the wine gourd stands there. Roof, posts and both burning lanterns are unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wukong_p3.png"
+ ]
+}

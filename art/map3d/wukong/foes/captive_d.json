@@ -1,0 +1,13 @@
+{
+ "id": "wukong_o1",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the dragon is GONE, and the pearl too: the two broken dark red gate posts with their hanging moss stand there; where it lay there is a long curved smooth furrow pressed into moss and reeds, one big shed scale in it. Ferns, red leaves, stones and dry grass are unchanged. MIDDLE cell: the prisoner is GONE and the huge boulder has been ROLLED BACK a little and tilted: under its front edge there is a dark empty hollow in the earth where he lay; the two iron chains hang broken from the rock, the yellow paper seal is torn in half and only its upper half still sticks to the stone. Pine, rock, ferns and grass are unchanged. RIGHT cell: the old diviner is GONE: behind the small table there is only an empty cushion and the back wall of the little shelter; the crystal ball on its stand still glows white, his closed fan lies on the table. Scroll, roof, tortoise shell and coins are unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wukong_p1.png"
+ ]
+}

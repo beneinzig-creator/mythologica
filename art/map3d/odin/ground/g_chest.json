@@ -1,0 +1,13 @@
+{
+ "id": "ch_g2",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Paint the attached picture of four ground patches again, exactly the same, every patch at the same place, with the same size, outline, colours, paint and viewpoint from straight above. Only this has changed: the small treasure CHESTS lying on three of the patches (top right, bottom left, bottom right) are GONE completely; at their places there is only more of the same ground: grass and dust, snow and dead grass, moss and ferns. The coins stay. Fully transparent background, no halo, no text.",
+ "size": "2048x2048",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ch_g.png"
+ ]
+}

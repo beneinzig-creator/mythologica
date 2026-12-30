@@ -1,13 +1,12 @@
 {
  "id": "odin_mon_w",
  "model": "gpt-image-2.6-sunburst",
- "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch and footprint. Only this has changed: the giant is AWAKE: both eyes open, big, old, grey-green and bloodshot, level with the tilt of his face, looking straight at us; heavy brow lowered, mouth a little open showing a few big worn teeth, a great burst of steaming breath, snow slipping from brow and beard. Not roaring, not a warrior: a vast old sleeper disturbed, and terribly aware of us. His head lies in exactly the same place with the same outline.",
+ "prompt": "Repaint the attached painting: the same picture, the same framing, the same place, light and brushwork, everything not named here stays exactly where it is and as it is, to the last branch, footprint and scale. Only this has changed: the wyrm is AWAKE: the eye we see is wide open, big, old, pale yellow with a narrow black slit, wet and bright, looking straight at US; the brow above it drawn down, the long jaws a little open along their whole length so that the rows of worn yellow teeth show, a great burst of cold white breath rolling low over the snow to the right, snow and icicles slipping from its crest. Not roaring: something vast that was asleep and now knows exactly where we are. Its head lies in the same place with nearly the same outline.",
  "size": "3072x1536",
  "quality": "high",
  "output_format": "png",
  "n": "1",
  "references": [
   "odin_mon_a (original)"
- ],
- "note": "Only the sleeper is taken from this painting; the rest is laid in from _a with a soft mask."
+ ]
 }

@@ -1,0 +1,13 @@
+{
+ "id": "odin_o1",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the sleeping giant is GONE, with his face, beard and hand, and so is the mitten: the bough of the broken dead tree is bare. Where he lay there is a long wide hollow pressed into the snow, with an earth bank behind it on which the same small fir trees and snow-covered grass stand; the same stones and frosted grass at the front. Everything else is unchanged. MIDDLE cell: the bound man is GONE: the same tree stands alone, its whole trunk seen; the cut ropes lie in loose coils round its foot and one torn end with the iron ring still hangs from the trunk. Boughs, roots, stones and grass are unchanged. RIGHT cell: the old seeress is GONE: her heap of furs lies there with the hollow where she sat, the big crystal ball rests in the middle of the furs and still glows pale sea-green, the iron staff leans at the same place. Dragon-head post, skull and stones are unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "odin_r1.png"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "odin_o3",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the monstrous man is GONE: behind the stained table there is only an empty crooked wooden stool; the back rack with the iron wings, tongs and chains is seen in full; one claw-bladed knife lies on the table. The furnace still glows. Everything else is unchanged. MIDDLE cell: the great slab has been pushed ASIDE to the right and leans against the door stone: the doorway stands open, a dark passage with a warm orange fire glow deep inside, empty. Mound, stones, shield, spear and skull are unchanged. RIGHT cell: the laughing man is GONE: behind the table stands his empty carved wooden chair with a fur over it; silver and dice are gone too, one single die is left on the hide, the drinking horn lies there. Roof and both burning fire bowls are unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "odin_p3.png"
+ ]
+}

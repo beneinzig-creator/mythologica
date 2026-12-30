@@ -1,0 +1,14 @@
+{
+ "id": "wy_g",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The top left patch of the first attached picture is a finished ground patch of a painted game map, seen from exactly straight above like a flat carpet; the second attached picture shows the land it lies in. Paint ONE new patch in exactly the same paint, viewpoint, size of brushwork and ragged brushed-out rim, alone in the middle of the square picture with a clear empty margin on all sides: DEEP SNOW from rim to rim, blue-grey and dirty white, wind-blown, soft, and ONLY here and there a thin crack of dark earth. Two long smooth curved furrows run through it where a heavy serpent body has slid, their inner side in soft blue-grey shadow; a few big shed bone-white scales, splinters of icicle, some frosted grass tufts and half-buried stones near the rim. In the middle calm empty snow. No brown bare ground, no animal, no object standing up. The rim thins out into ragged brush strokes. Fully transparent background, no halo, no cast shadow, no text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ch_g.png",
+  "land_odin.png"
+ ]
+}

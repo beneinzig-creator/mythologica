@@ -1,0 +1,13 @@
+{
+ "id": "odin_o6",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows one landmark of a painted game map. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything. Only this has changed: the frost wyrm is GONE completely, head, loops and tail, and so is the mitten: the bough of the broken dead tree is bare. Where the great body lay for a hundred years the ground is laid BARE: one single wide shallow winding hollow, dark frozen brown-black earth with flattened dead grass, pebbles and roots in it, cracked and rough, NOT smooth, NOT ice, NOT water, no waves and no parallel ridges; round it and in the bends stand broken uneven banks of old dirty snow with torn crumbling edges, a few snowed-up stones and two tiny firs; three big shed bone-white scales and a broken icicle lie in the hollow. It must read at once as an empty den in the snow, the bed of something enormous. The same tree with its dark brown bark, the same stones and frosted grass at the front, about the same outline. Fully transparent background, no halo, no cast shadow, no text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "n_odin_sleep.png"
+ ]
+}
