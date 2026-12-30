@@ -172,7 +172,7 @@ function note(ph){const p=G.p,e=G.e,cu=G.cmb,s={ph,turn:G.turn,pl:p.life,el:e.li
  p.gy.forEach(c=>put('pg',c,'p','v:0',1));e.gy.forEach(c=>put('eg',c,'e','v:0',1));e.hand.forEach((c,i)=>put('eh',c,'e','',0,du?slot(i):0));p.hand.forEach(c=>put('ph',c,'p','h:'+c.u,1));
  p.bf.forEach(c=>put('pb',c,'p','p:'+c.u,1));e.bf.forEach(c=>put('eb',c,'e','e:'+c.u,1));if(s.rv)put('rv',G.rv.c,'e','v:0',1);
  if(s.qp)for(const u of s.order.ph){const i=s.z.get(u);i.cls=D[i.id][2]=='I'&&cost(i.c)<=p.mana?'pick':'dim'}
- s.bt=[...document.querySelectorAll('#app .ctl [data-b],#app .ov [data-b="qx"]')].map(b=>({b:b.dataset.b,off:b.disabled,t:(du&&b.closest('.dfdr')?txt(b.closest('.dfdr').firstChild.innerHTML)+': ':'')+txt(b.innerHTML)}));s.msg=txt(G.msg);s.log=(G.log||[]).map(txt);s.nm=e.nm;s.rvn=s.rv?D[G.rv.c.id][0]:'';s.rvt=G.rvt;
+ s.bt=[...document.querySelectorAll('#app .ctl [data-b],#app .ov [data-b="qx"]')].map(b=>({b:b.dataset.b,off:b.disabled,t:(du&&b.closest('.dfdr')?txt(b.closest('.dfdr').firstChild.innerHTML)+': ':'')+txt(b.innerHTML)}));s.msg=txt(G.msg);s.log=(G.log||[]).map(txt);s.ln=(G.ln||[]).slice();s.nm=e.nm;s.rvn=s.rv?D[G.rv.c.id][0]:'';s.rvt=G.rvt;
  if(hero()=='odin'){s.rage=p.rage||0;s.bp=p.bp||0;try{s.bpc=bpc();s.bpl=bpMax()-s.bp}catch(e){}}
  if(hero()=='wukong'){s.mo=p.mo||0;s.flw=!!p.flw;s.lt=p.lt||'';s.cp=p.cp||0}if(du)duNote(s);return s}
 /* ---------- the ledger: a papyrus on the table ---------- */
@@ -185,7 +185,9 @@ const theirs=s=>s.ph=='enemy'||s.ph=='blockP';
 // the one you play is named, never "you" (Ben, 28 Dec 2026)
 const heroNm=()=>{const c=CHARS[G&&G.ch||CH];return c&&c.n?foeNm(c.n):'You'};
 function record(P,S){const me_=S.me||heroNm(),du=!!S.du,TH=du?S.th:'They',v3=du?'s ':' ',add=(c,t)=>{if(t)LOG.push([c,t])},own=s=>theirs(s)?'e':'p',tab_=z=>z=='pb'||z=='eb',gy=z=>z=='pg'||z=='eg',head=()=>{if(!S.end&&(!P||own(P)!=own(S)))add('h '+own(S),theirs(S)?(du?S.nm:foeNm(S.nm)):du?S.mnm:me_)};
- if(!P){LOG.length=0;head();return}
+ // a rule can write its own line (ledNote, patch_occult): what no change on the table would explain
+ const notes=()=>{const old=new Set((P&&P.ln||[]).map(n=>n[0]));for(const n of S.ln||[])if(!old.has(n[0]))add(n[1],n[2])};
+ if(!P){LOG.length=0;head();notes();return}
  const hurt=()=>{const a=S.el-P.el,pay=S.bp>P.bp?P.bpc||0:0,b=S.pl-P.pl+pay;if(pay)add('p',me_+' pays '+pay+' life for mana');const by=P.cmb&&!S.cmb?P.cmb.by:'';if(a)add(a<0?'p':'e',a>0?TH+' gain'+v3+a+' life':by=='p'?me_+' strikes for '+-a:TH+' lose'+v3+-a+' life');if(b)add(b<0?'e':'p',b>0?me_+' gains '+b+' life':by=='e'?TH+' strike'+v3+'for '+-b:me_+' loses '+-b+' life')};
  const dead=()=>{for(const sd of['p','e']){const L=[];for(const [u,it] of S.z){const w=P.z.get(u);if(gy(it.zone)&&it.side==sd&&w&&tab_(w.zone)&&!S.ev.some(e=>e[0]=='offer'&&e[1]==u))L.push(nmOf(it))}if(L.length)add('x',and(L)+(L.length>1?' are lost':' is lost'))}};
  const blow=P.cmb&&!S.cmb;if(blow){hurt();dead()}head();
@@ -197,6 +199,7 @@ function record(P,S){const me_=S.me||heroNm(),du=!!S.du,TH=du?S.th:'They',v3=du?
  for(const sd of['p','e'])if(came[sd].length)add(sd,and(came[sd])+(came[sd].length>1?' join ':' joins ')+(sd=='p'?me_:du?TH:'them'));
  if(S.cmb&&!P.cmb){const A=S.cmb.atk.map(u=>nmOf(S.z.get(u))),me=S.cmb.by=='p';add(me?'p':'e',(me?me_+' attacks with ':TH+' attack'+v3+'with ')+and(A))}
  if(!blow){dead();hurt()}
+ notes();
  if(S.rv)record.rv=S.rv;if(LOG.length>120)LOG.splice(0,LOG.length-120)}
 function write(){if(!wr)return;const up=led.classList.contains('up'),L=LOG.slice(up?-60:-9);wr.innerHTML='';const past=document.createElement('div');past.className='past';
  L.forEach(([c,t],i)=>{const d=document.createElement('div');d.className='l '+c;d.textContent=t;if(!up)d.style.opacity=Math.max(.62,1-(L.length-1-i)*.07);past.appendChild(d)});wr.appendChild(past);
