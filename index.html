@@ -14527,12 +14527,14 @@ html:not(.ph) .scov .lib{zoom:1.75}@media (max-height:620px){html:not(.ph) .scov
 #tt:has(.scz[data-b]:hover) .sct{filter:brightness(1.25) drop-shadow(0 0 18px #dff3ecaa)}`;document.head.appendChild(st)}
 
 /* ===== patch_upmark: the badge of an upgraded card ===== */
-function upMark(c){const n=c.rec&&c.rec.k|0;return n>0?`<span class="upk" role="img" aria-label="Upgraded${n>1?' '+n+' times':''}" style="background-image:url(art/game/icons/upg${Math.min(3,n)}.webp)">${n>3?`<u>${n}</u>`:''}</span>`:''}
+/* whose shield and which colours: read from the card's frame (c, us, or, wl, ...); a frame that belongs to no hero takes the hero in play */
+function upShield(id){const f=String(ARTF[id]&&afc(id)||''),m=/^([ow]?)([curl])s?$/.exec(f);if(m)return[{o:'odin/',w:'wukong/'}[m[1]]||'',m[2]];if(/^[tk]/.test(f))return['thoth/',''];
+ const h=ARH();return h=='thoth'?['thoth/','']:[{odin:'odin/',wukong:'wukong/'}[h]||'',{U:'u',R:'r',L:'l'}[RAR[id]]||'c']}
+function upMark(c){const n=c.rec&&c.rec.k|0;if(!(n>0))return'';const[d,r]=upShield(c.id);return`<span class="upk" role="img" aria-label="Upgraded${n>1?' '+n+' times':''}" style="background-image:url(art/game/icons/${d}upg${r?'_'+r:''}${Math.min(3,n)}.webp)">${n>3?`<u>${n}</u>`:''}</span>`}
 try{const st=document.createElement('style');st.id='upkst';st.textContent=`
-.cd .ar>.upk{position:absolute;left:-3.5%;bottom:2.5%;width:25%;aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 0 .7px #140a04) drop-shadow(0 0 .7px #140a04) drop-shadow(.6px 1.4px 1.2px #000b);pointer-events:none;z-index:2}
-.cd:has(>.glp) .ar>.upk{left:15%}
-.cd.af:has(.upk)>.ar{overflow:visible}
-html.ph :is(.fld,.hand) .cd .ar>.upk{top:0;bottom:auto;left:-2%;width:36%}
+.cd .ar>.upk{position:absolute;left:2%;bottom:3.5%;width:21%;aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 0 .5px #140a04) drop-shadow(.5px 1px 1px #000c);pointer-events:none;z-index:2}
+.cd:has(>.glp) .ar>.upk{left:13%}
+html.ph :is(.fld,.hand) .cd .ar>.upk{top:2%;bottom:auto;left:2%;width:33%}
 html.ph :is(.fld,.hand) .cd:has(>.glp) .ar>.upk{left:24%}
 .cd .upk>u{position:absolute;right:-6%;bottom:2%;font:700 9px/1 var(--fd,Georgia),Georgia,serif;text-decoration:none;color:#fff3cf;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000}
 `;document.body.appendChild(st)}catch(e){}
