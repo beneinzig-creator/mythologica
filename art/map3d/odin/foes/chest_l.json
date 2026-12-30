@@ -1,0 +1,15 @@
+{
+ "id": "ch_p",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The first attached picture shows three FINISHED landmarks of a painted game map: they set the paint, the boldness, the steep viewpoint from above and the way one thing glows. The second shows three old treasure chests of the same game, side by side, shut in the upper row and open in the lower. The third shows the three different painted lands they stand in, in the same order. Paint three NEW small landmarks side by side, one chest in each, each in the colours of ITS OWN land, simplified to one strong silhouette recognised at once at the size of a thumbnail. The chest is SHUT, seen at an angle from above, large in its cell and by far the biggest thing there; it is heavy and old, sunk a hand's breadth into the ground and a little crooked, with earth and plants banked up against it, so that it clearly belongs to that spot; from the crack under its lid and from its keyhole a thin warm gold light GLOWS. LEFT cell, Greece: the weathered pale brown wooden chest with rust-red iron bands, half grown over beside a low broken grey milestone, dry grass, thistles and a small sprig of olive leaning over its lid; olive, umber and ochre. MIDDLE cell, the north: the dark grey-brown wooden chest with black iron bands carved with knotwork and a big iron ring, snow lying thick on its lid, stuck in a drift between two dark frosted stones, a rough low stake with a few carved runes leaning behind it, dead frosted grass. RIGHT cell, China: the worn dark red lacquered chest with old brass fittings and a round brass lock plate, under it a few mossy steps of stone, beside it a small mossy stone lantern without light, ferns and a few fallen red leaves on the lid. No flat plate, disc or carpet of ground; but the foot of each is NOT a clean cut edge: it sticks out raggedly along the bottom, so that it grows out of the land. No people. VIEWPOINT, very important: seen from HIGH ABOVE, the eye looks steeply down at about 50 degrees, as from a tower onto things standing below, exactly as in the first picture. We clearly see the tops of the heads, shoulders and backs, the bodies are strongly foreshortened, the feet are smaller and lower than the head; whatever stands farther back stands higher in the picture. They tilt their faces UP towards us, so the faces are readable. Warm low evening light falls from the LEFT and slightly from our side; the right sides are in deep shadow. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "N_p1.png",
+  "ref_ch.png",
+  "ref_lands.png"
+ ]
+}

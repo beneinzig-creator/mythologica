@@ -1,0 +1,13 @@
+{
+ "id": "odin_r1",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again in exactly the same paint, colours, light, viewpoint and sizes. The LEFT and the RIGHT cell stay exactly as they are. Only the MIDDLE cell changes: the bound man's tree is now a WHOLE tree, smaller in its cell: above his head the thick trunk narrows and divides into three or four gnarled snowy boughs with bare twigs that all END well inside the cell, with clear empty space above them; nothing is cut off at the top. And he is really TIED FAST: seven turns of rope lie TIGHT, pressed into his cloak, his arms pinned flat to his sides beneath them, wound close round man and trunk together, no rope hangs loose or stands away from his body; the ring and the heavy knot sit on his chest. His hooded head, his face and the glowing rune stone stay the same. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "odin_p1.png"
+ ]
+}

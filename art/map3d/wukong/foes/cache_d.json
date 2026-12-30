@@ -1,0 +1,13 @@
+{
+ "id": "wukong_o2",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached picture shows three landmarks of a painted game map in a row of three cells. Paint the SAME picture again a moment later: every thing that stays is at exactly the same place, the same size, from the same viewpoint, and in EXACTLY THE SAME COLOURS, the same brightness, the same warm light and the same contrast as in the attached picture: do not darken, do not grey, do not fade anything; lamps and fires that burn go on burning just as bright. Only this has changed: LEFT cell: the great chest stands OPEN, its rounded lid thrown back, empty inside but for the dark wood and one last pearl; no more green light. Pillars, coral, halberds, weed and step are unchanged. MIDDLE cell: the water has sunk to a low still pool of the same jade green, the wet inner wall and all the steps showing above it, no steam; the two peaches are gone from the bough, the blossom is unchanged. Everything else is unchanged. RIGHT cell: the huge book is now CLOSED, its dark blue cloth cover with the red ribbon seen from above, lying at the same place; the lantern still burns. Everything else is unchanged. Where somebody has gone, the things that stood behind are now seen in full, painted in the same way. The picture is a strict row of 3 equal square cells side by side, no grid lines. Every subject sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere, no halo, no cast shadow, no text.",
+ "size": "3072x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wukong_p2.png"
+ ]
+}

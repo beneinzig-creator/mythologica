@@ -96,12 +96,11 @@ async function monTurn(){const g=G,e=G.e,p=G.p,M=G.mon,c=M.c;G.phase='enemy';G.s
 const MONW=[.15,.35,.60];/* chance that each step wakes it */
 var MONON=1;/* 0 takes the spot off every map */
 var MONRDY=['ody','odin','wukong'];/* realms whose sleeper is painted (<im>_a, _s, _w and the prize's card picture) */
-/* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; he = the sleeper is a person;
-   st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
-const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The giant',he:1,st:.07,o:'62% 12%',wz:1.12,wo:'8% 0%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
+/* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
+const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The wyrm',st:.07,o:'62% 30%',wz:1.3,wo:'6% 62%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
 EV.sleep={n:'Sleeping monster',ring:3,p:.25,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
 LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
- odin:['Skrýmir','That is not a hill. Thor struck him three times with the hammer, and he only asked if a leaf had fallen.'],
+ odin:['The Frost Wyrm','Skrýmir hung his glove on this tree and never came back for it. The wyrm beneath it may be why.'],
  wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};
 const monNm=()=>D[monR().id][0].replace(/^The /,'the ');
 Object.defineProperty(EVTIP,'sleep',{enumerable:true,configurable:true,get:()=>'Free. Creep closer for better prizes, up to '+monNm()+'. Each step is more likely to wake '+monR().nm.replace('The','the')+', and then you lose what you took here.'});
@@ -118,7 +117,7 @@ function monFight(){const nd=mkNode();nd.t='fight';nd.mon=1;nd.o=100+MONI;nd.el=
 {const _b=evBt;evBt=function(b){if(mkNode().t!='sleep')return _b.apply(this,arguments);if(G.evs&&G.evs.k=='mw'&&b=='evk'){G.evs=0;G.phase='loc';return bt0('hdone')}}}
 /* slipping away makes the loot yours and ends the visit; with nothing taken yet you can come back */
 {const _b=bt0;bt0=function(b){if(b=='hdone'&&G&&G.phase=='loc'&&G.web&&mkNode().t=='sleep'){const u=mkNode().used||{};if(!u.t&&u.loot&&u.loot.length)monKeep(u)}return _b.apply(this,arguments)}}
-const monIt=c=>monR().he?(c?'He':'he'):(c?'It':'it');
+const monIt=c=>c?'It':'it';
 const MONBG=(im,z,o)=>`<div class="monbg" style="transform-origin:${o};background-image:url(art/game/places/${im}.webp);--z:${z}"></div>`;
 {const _r=renderEvLoc;renderEvLoc=function(){const nd=mkNode();if(nd.t!='sleep')return _r.apply(this,arguments);const u=nd.used||(nd.used={}),st=u.st||0,L=u.loot||[],I=evInfo('sleep'),p=G.p;
  const bt=(k,t,d)=>`<div><button class="b" data-b="${k}">${t}</button><div class="mond">${d}</div></div>`;
