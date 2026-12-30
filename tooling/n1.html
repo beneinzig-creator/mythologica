@@ -8359,7 +8359,7 @@ try{if(typeof document!='undefined'&&document.head&&document.createElement){cons
 /* G.imh: [{iu: the Imp's u, c: the held card, own: 'p'|'e' (whose hand it goes back to)}] */
 const imHeld=c=>(G&&G.imh||[]).filter(r=>c&&r.iu===c.u).map(r=>r.c);
 function imBack(){if(!G||!G.imh||!G.imh.length||!G.p||!G.e)return;const on=u=>G.p.bf.some(x=>x.u===u)||G.e.bf.some(x=>x.u===u);
- G.imh=G.imh.filter(r=>{if(on(r.iu))return true;const s=r.own==dfSd(G.p)?G.p:G.e;const c=r.c;if(r.bf){grinBack(s,c);return false}c.free=0;c.stolen=0;
+ G.imh=G.imh.filter(r=>{if(on(r.iu))return true;const s=r.own==dfSd(G.p)?G.p:G.e;const c=r.c;c.free=0;c.stolen=0;
   if(s.hand.length<10){s.hand.push(c);log('The Sly Imp is gone: '+fNm(c)+' goes back to '+(s===G.p?'your':'their')+' hand.')}
   else{(s.gy=s.gy||[]).push(c);log('The Sly Imp is gone, but '+(s===G.p?'your':'their')+' hand is full: '+fNm(c)+' goes to the graveyard.')}
   return false})}
@@ -8379,7 +8379,7 @@ F('imp',{ai:imAi0,c:2,a:2,h:3,f:'',tag:'loki',t:"When it enters, take a random c
   const slot=H.map((a,k)=>_cd(a,'x:'+a.u).replace(/ data-z="[^"]*"/g,'').replace('class="cd','class="cd amtk imh').replace(/style="/,'style="--k:'+k+';')).reverse().join('');
   h='<div class="amslot" style="z-index:'+Math.max(0,(zi||1)-1)+';top:'+(yo||0)+'px">'+slot+'</div>'+h}}}catch(e){}return h}}
 /* hovering the Imp says what it holds */
-{const _tf=thFxp;thFxp=function(c,L){const r=_tf.apply(this,arguments);try{imHeld(c).forEach(a=>L.push(isId(c,'dgrin')?'<b>Swallowed '+D[a.id][0]+'</b>: it returns to the battlefield when this army member leaves.':'<b>Holds '+D[a.id][0]+'</b>: it goes back to its owner\'s hand when this army member leaves.'))}catch(e){}return r}}
+{const _tf=thFxp;thFxp=function(c,L){const r=_tf.apply(this,arguments);try{imHeld(c).forEach(a=>L.push('<b>Holds '+D[a.id][0]+'</b>: it goes back to its owner\'s hand when this army member leaves.'))}catch(e){}return r}}
 
 try{if(typeof document!='undefined'&&document.head&&document.createElement){const st=document.createElement('style');st.id='pnmfr';st.textContent='.af-krn{--fr:url(art/game/frames/krn.jpg)}.cd.af-krn>.ar{left:11.62%;top:13.8%;width:76.76%;height:39.78%}.cd.af-krn .nm b{left:12.89%;top:6.77%;width:64.45%;height:5.34%}.cd.af-krn .nm i{left:78.12%;top:5.99%;width:11.23%;height:6.71%}.cd.af-krn>.ty{left:10.55%;top:54.69%;width:79.49%;height:4.56%}.cd.af-krn>.tx{left:11.72%;top:60.22%;width:76.46%;height:28.84%}.cd.af-krn .nm i{left:83.11%;top:9.51%;width:13.92%}.cd.af-krn .nm i{display:none!important}.cd.af-krn .nm b{width:76%!important}';document.head.appendChild(st)}}catch(e){}
 
@@ -11120,7 +11120,7 @@ ddemon:['Bound Demon',2,'C',7,7,'','At the start of your turn, lose 1 life.','�
 dfam:['Blood Familiar',1,'C',1,3,'','Tap: your opponent loses 1 life, and you draw a card.','🦇','N',1],
 dcred:['The Creditor',2,'C',5,5,'G','Wellspring. When it dies, you start your next turn with 2 less mana.','🪙','N',1],
 dname:['The Nameless Thing',3,'C',8,8,'f',"Flying. When it enters, destroy another army member you control. If you can't, lose 4 life.",'👁️','N',3],
-dgrin:['The Wide Smile',3,'C',4,5,'','When it enters, it swallows an opposing army member. When this army member leaves the battlefield, the swallowed one returns to it.','👁️','N',2],
+dgrin:['The Wide Smile',3,'C',4,5,'','When it enters, it swallows an opposing army member, which is gone for the rest of the fight.','👁️','N',2],
 dhung:['The Hungry One',1,'C',2,3,'h','Each time it destroys an army member in combat, it gets +2/+1 for the rest of the journey.','👄','N',1]});
 Object.assign(RAR,{lknow:'R',lburn:'R',lnames:'R',lsil:'R',lword:'R',llast:'L',ddemon:'R',dfam:'R',dhung:'R',dcred:'R',dname:'R',dgrin:'R'});TS.lsil='x';
 EVL.forEach(k=>LORE[k]='Spell');EVD.forEach(k=>LORE[k]='Demon');
@@ -14578,9 +14578,7 @@ function crDebt(s,c){if(G&&s&&isId(c,'dcred')&&c.eT!=null&&!c.crP){c.crP=1;s.crD
 PEND.dname={who:'p',ok:(T,c)=>isC(T)&&T!==c,fn:T=>destroyIt(G.p,T),has:(s,o,c)=>cr(s).some(x=>x!==c),m:'The Nameless Thing is hungry: click another of your army members. It will be destroyed.'};
 ETB.dname=s=>{s.life-=4;log('The Nameless Thing finds nobody else to eat: you lose 4 life.')};
 /* The Wide Smile. It cannot swallow one part of the Beast of Act III: that is one body */
-{const ok=T=>isC(T)&&!has(T,'w')&&!A3ONE.includes(T.id);PEND.dgrin={who:'e',ok,has:(s,o)=>cr(o).some(ok),fn:T=>{const s=sideOf(T);if(!s||!G.pc)return;s.bf.splice(s.bf.indexOf(T),1);(G.imh=G.imh||[]).push({iu:G.pc.u,c:T,own:dfSd(s),bf:1});try{amFall()}catch(e){}ledNote(G.p,'The Wide Smile swallows '+D[T.id][0]);log('The Wide Smile swallows '+D[T.id][0]+'.')},m:'The Wide Smile opens: click an opposing army member to swallow it.'}}
-/* what was swallowed comes back unhurt; with a full army it goes to its owner's hand, or the graveyard */
-function grinBack(s,c){Object.assign(c,{dmg:0,tap:0,def:0,att:0,sw:0,ta:0,td:0,vn:0,frz:0,forced:0});const nm=D[c.id][0];log('The Wide Smile is gone: '+nm+' returns.');if(cr(s).length<AM())enter(s,c);else if(s.hand.length<10){s.hand.push(c);ledNote(s,nm+' returns to the hand')}else s.gy.push(c)}
+{const ok=T=>isC(T)&&!has(T,'w')&&!A3ONE.includes(T.id);PEND.dgrin={who:'e',ok,has:(s,o)=>cr(o).some(ok),fn:T=>{const s=sideOf(T);if(!s||!G.pc)return;s.bf.splice(s.bf.indexOf(T),1);try{amFall()}catch(e){}ledNote(G.p,'The Wide Smile swallows '+D[T.id][0]);log('The Wide Smile swallows '+D[T.id][0]+'.')},m:'The Wide Smile opens: click an opposing army member to swallow it.'}}
 /* The Blood Familiar */
 function famUse(c){const p=G.p;c.tap=1;G.sel=G.sel.filter(u=>u!=c.u);G.e.life-=1;log('The Blood Familiar drinks: '+G.e.nm+' loses 1 life, and you draw a card.');draw(p,1);sweep();chk();render()}
 let famGo=0;

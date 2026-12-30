@@ -4,14 +4,12 @@
 #   kill back; written into the card for good when the fight is over (hgBurn).     dfam Blood Familiar: click it. If it could attack, it asks first.
 #   dcred The Creditor: p.crD = the mana owed next turn, however it leaves for the graveyard (killed, destroyed or offered).
 #   Wellspring (Ben, 2026-12-29: a named ability for later cards too) = the letter G in a card's flags: 1 mana at the start of its controller's turn.
-#   dgrin The Wide Smile: holds the army member it swallowed in G.imh, like Loki's Sly Imp (drawn tucked behind it), with bf:1 = back to the battlefield.
+#   dgrin The Wide Smile: the army member it swallows leaves the fight for good. It does not die, so nothing of "when it dies" happens.
 #   dname The Nameless Thing: must eat another of your army members; nobody there: 4 life.     G.vein=1: the Open Vein.
 def _oc(a,b,n=1):
     global out
     assert out.count(a)==n,('patch_occult',out.count(a),a[:90]);out=out.replace(a,b)
 _oc("[/\\bopportunist\\b/i,'Opportunist',KWL.q],","[/\\bopportunist\\b/i,'Opportunist',KWL.q],[/\\bwellspring\\b/i,'Wellspring',KWL.G],")
-_oc("if(on(r.iu))return true;const s=r.own==dfSd(G.p)?G.p:G.e;const c=r.c;","if(on(r.iu))return true;const s=r.own==dfSd(G.p)?G.p:G.e;const c=r.c;if(r.bf){grinBack(s,c);return false}")
-_oc("imHeld(c).forEach(a=>L.push(","imHeld(c).forEach(a=>L.push(isId(c,'dgrin')?'<b>Swallowed '+D[a.id][0]+'</b>: it returns to the battlefield when this army member leaves.':")
 # no Skip while the Nameless Thing waits to be fed
 _oc("""b='<button class="b" data-b="pskip">Skip</button><button class="b" data-b="end">End turn</button>'""","""b=G.pend=='dname'?'':'<button class="b" data-b="pskip">Skip</button><button class="b" data-b="end">End turn</button>'""")
 _oc("const bury=(s,c)=>{if(c.burn)return;","const bury=(s,c)=>{if(c.burn)return;crDebt(s,c);")
@@ -40,9 +38,7 @@ function crDebt(s,c){if(G&&s&&isId(c,'dcred')&&c.eT!=null&&!c.crP){c.crP=1;s.crD
 PEND.dname={who:'p',ok:(T,c)=>isC(T)&&T!==c,fn:T=>destroyIt(G.p,T),has:(s,o,c)=>cr(s).some(x=>x!==c),m:'The Nameless Thing is hungry: click another of your army members. It will be destroyed.'};
 ETB.dname=s=>{s.life-=4;log('The Nameless Thing finds nobody else to eat: you lose 4 life.')};
 /* The Wide Smile. It cannot swallow one part of the Beast of Act III: that is one body */
-{const ok=T=>isC(T)&&!has(T,'w')&&!A3ONE.includes(T.id);PEND.dgrin={who:'e',ok,has:(s,o)=>cr(o).some(ok),fn:T=>{const s=sideOf(T);if(!s||!G.pc)return;s.bf.splice(s.bf.indexOf(T),1);(G.imh=G.imh||[]).push({iu:G.pc.u,c:T,own:dfSd(s),bf:1});try{amFall()}catch(e){}ledNote(G.p,'The Wide Smile swallows '+D[T.id][0]);log('The Wide Smile swallows '+D[T.id][0]+'.')},m:'The Wide Smile opens: click an opposing army member to swallow it.'}}
-/* what was swallowed comes back unhurt; with a full army it goes to its owner's hand, or the graveyard */
-function grinBack(s,c){Object.assign(c,{dmg:0,tap:0,def:0,att:0,sw:0,ta:0,td:0,vn:0,frz:0,forced:0});const nm=D[c.id][0];log('The Wide Smile is gone: '+nm+' returns.');if(cr(s).length<AM())enter(s,c);else if(s.hand.length<10){s.hand.push(c);ledNote(s,nm+' returns to the hand')}else s.gy.push(c)}
+{const ok=T=>isC(T)&&!has(T,'w')&&!A3ONE.includes(T.id);PEND.dgrin={who:'e',ok,has:(s,o)=>cr(o).some(ok),fn:T=>{const s=sideOf(T);if(!s||!G.pc)return;s.bf.splice(s.bf.indexOf(T),1);try{amFall()}catch(e){}ledNote(G.p,'The Wide Smile swallows '+D[T.id][0]);log('The Wide Smile swallows '+D[T.id][0]+'.')},m:'The Wide Smile opens: click an opposing army member to swallow it.'}}
 /* The Blood Familiar */
 function famUse(c){const p=G.p;c.tap=1;G.sel=G.sel.filter(u=>u!=c.u);G.e.life-=1;log('The Blood Familiar drinks: '+G.e.nm+' loses 1 life, and you draw a card.');draw(p,1);sweep();chk();render()}
 let famGo=0;
