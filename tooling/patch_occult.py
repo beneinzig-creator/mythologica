@@ -18,10 +18,12 @@ _oc("function pendM(P){const m=(P&&P.m)||'Choose a target.';","function pendM(P)
 _oc("G.msg=pendM(P)}}else ETB[c.id]","G.msg=pendM(P)}else if(c.id=='dname')ETB.dname(p)}else ETB[c.id]")
 _JSOC=r"""
 /* ===== patch_occult: the Occultist's demons, and the Open Vein ===== */
+/* a line of its own on the painted table's ledger (table.js, record): G.ln=[[id,side,text]] */
+let ledN=0;function ledNote(s,t){if(!G)return;(G.ln=G.ln||[]).push([++ledN,s===G.p?'p':'e',t]);if(G.ln.length>30)G.ln.shift()}
 /* The Hungry One */
 const hgKey=c=>c&&c.rec&&G.p&&G.p.recs?G.p.recs.indexOf(c.rec):-1;
 function hgSet(c){const i=hgKey(c);if(i<0)return;const n=(G.hgr||{})[i]||0,d=D.dhung;c.a=d[3]+c.rec.a+2*n;c.d=d[4]+c.rec.d+n}
-function hgFeed(s,c,n){const i=s===G.p?hgKey(c):-1;if(i<0){c.a+=2*n;c.d+=n}else{(G.hgr=G.hgr||{})[i]=(G.hgr[i]||0)+n;hgSet(c)}log('The Hungry One feeds: +'+2*n+'/+'+n+' for the rest of the journey.')}
+function hgFeed(s,c,n){const i=s===G.p?hgKey(c):-1;if(i<0){c.a+=2*n;c.d+=n}else{(G.hgr=G.hgr||{})[i]=(G.hgr[i]||0)+n;hgSet(c)}ledNote(s,'The Hungry One grows: +'+2*n+'/+'+n);log('The Hungry One feeds: +'+2*n+'/+'+n+' for the rest of the journey.')}
 function hgBurn(){if(!G||!G.hgr||!G.p||!G.p.recs)return;const H=G.hgr;G.hgr=0;for(const i in H){const r=G.p.recs[i];if(r&&r.id=='dhung'){r.a+=2*H[i];r.d+=H[i]}}}
 /* sent back to the hand or drawn again, it is still as big as it has become */
 {const _s=sweep;sweep=function(){const r=_s.apply(this,arguments);if(G&&G.hgr&&G.p)for(const z of['hand','deck','gy'])for(const c of G.p[z])if(c.id=='dhung')hgSet(c);return r}}
@@ -29,8 +31,8 @@ function hgBurn(){if(!G||!G.hgr||!G.p||!G.p.recs)return;const H=G.hgr;G.hgr=0;fo
 /* Wellspring */
 KWT.G='Wellspring.';KWL.G='Wellspring: at the start of your turn, gain 1 mana.';NMK.G=GLN.G='Wellspring';
 /* The Creditor */
-function crDebt(s,c){if(G&&s&&isId(c,'dcred')&&c.eT!=null&&!c.crP){c.crP=1;s.crD=(s.crD||0)+2;log('The Creditor is dead, and the debt comes due: 2 less mana next turn.')}}
-{const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments),n=s.bf.filter(x=>has(x,'G')).length;if(n){s.mana+=n;log('Wellspring: '+(s===G.p?'you gain ':'your opponent gains ')+n+' mana.')}if(s.crD){const q=Math.min(s.mana,s.crD);s.crD=0;s.mana-=q;log('You pay the Creditor: '+q+' less mana.')}return r}}
+function crDebt(s,c){if(G&&s&&isId(c,'dcred')&&c.eT!=null&&!c.crP){c.crP=1;s.crD=(s.crD||0)+2;ledNote(s,'The Creditor is dead: 2 less mana next turn');log('The Creditor is dead, and the debt comes due: 2 less mana next turn.')}}
+{const _u=upkeep;upkeep=function(s){const r=_u.apply(this,arguments),n=s.bf.filter(x=>has(x,'G')).length;if(n){s.mana+=n;ledNote(s,'Wellspring gives '+n+' mana');log('Wellspring: '+(s===G.p?'you gain ':'your opponent gains ')+n+' mana.')}if(s.crD){const q=Math.min(s.mana,s.crD);s.crD=0;s.mana-=q;ledNote(s,'The Creditor\'s debt: '+q+' less mana');log('You pay the Creditor: '+q+' less mana.')}return r}}
 /* The Nameless Thing */
 PEND.dname={who:'p',ok:(T,c)=>isC(T)&&T!==c,fn:T=>destroyIt(G.p,T),has:(s,o,c)=>cr(s).some(x=>x!==c),m:'The Nameless Thing is hungry: click another of your army members. It will be destroyed.'};
 ETB.dname=s=>{s.life-=4;log('The Nameless Thing finds nobody else to eat: you lose 4 life.')};
@@ -44,8 +46,8 @@ let famGo=0;
 {const _m=evMapHtml;evMapHtml=function(){if(G.tpw!='fam')return _m.apply(this,arguments);const c=evZone().find(x=>x.u==G.tpk[0]);
  return `<div class="ov rmv mkov evmap scov"><div class="ovb"><div class="ovt">The Blood Familiar</div><div class="lib"><div class="rmw mkw">${c?card(c,'v:0'):''}</div></div><div class="dsub">What should it do this turn?</div><div class="scbs"><button class="scb" data-b="fam0">Drink and draw</button><button class="scb" data-b="fam1">Attack</button><button class="scb" data-b="fam2">Not yet</button></div></div></div>`}}
 /* The Open Vein: with the opening cards. It never kills */
-{const _d=ftDeal;ftDeal=function(){const r=_d.apply(this,arguments);if(G.vein&&!G.tut){const p=G.p,n=Math.min(2,p.life-1);if(n>0)p.life-=n;draw(p,2);log('The open vein: you lose '+Math.max(0,n)+' life and draw 2 extra cards.')}return r}}
-{const _f=fight;fight=function(){hgBurn();if(G&&G.p)G.p.crD=0;return _f.apply(this,arguments)}}
+{const _d=ftDeal;ftDeal=function(){const r=_d.apply(this,arguments);if(G.vein&&!G.tut){const p=G.p,n=Math.min(2,p.life-1);if(n>0)p.life-=n;draw(p,2);ledNote(p,'The open vein: '+Math.max(0,n)+' life lost, 2 extra cards');log('The open vein: you lose '+Math.max(0,n)+' life and draw 2 extra cards.')}return r}}
+{const _f=fight;fight=function(){hgBurn();if(G){G.ln=[];if(G.p)G.p.crD=0}return _f.apply(this,arguments)}}
 {const _r=render;render=function(){if(G&&G.hgr&&!['main','blockP','dmgP','enemy','lost'].includes(G.phase))hgBurn();return _r.apply(this,arguments)}}
 """
 assert '</script' not in _JSOC
