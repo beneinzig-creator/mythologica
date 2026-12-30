@@ -104,7 +104,7 @@
  const chainPut=k=>k.chn.forEach((c,i)=>{const w=k.w*1.42,h=w*.17;c.e.style.width=w+'px';c.e.style.height=h+'px';c.e.style.zIndex=k.z+2;c.e.style.opacity=c.o*k.o;c.e.style.transformOrigin='50% 50%';c.e.style.transform=`translate(${(k.x-w/2+c.x).toFixed(1)}px,${(k.y-h/2+c.y).toFixed(1)}px) rotate(${(-17+c.r).toFixed(1)}deg)`});
  const front=(o,z)=>{if(o){crd.appendChild(o.e);o.e.style.zIndex=z||60}},behind=o=>{if(o&&o.e.parentNode!=V.layer)V.layer.appendChild(o.e)};
  // the Open Vein asks first: nothing is chosen, so the knife itself is held out
- function veinAsk(price){if(mkey=='oy')return;mkey='oy';mode('one');clear();cap.innerHTML='';stage({dim:.34,b:1.2});const o=obj['w'+rIt];cue('occ.lift','slide',{d:.4});front(o);upObj(o,{x:V.W/2,y:V.H*.48,q:V.W*.30/o.w},.42);say(RIT.vein.n,RIT.vein.t+'. '+price);btns([['Open it',()=>RITE.vein().catch(fail),1],occBack])}
+ function veinAsk(price){if(mkey=='oy')return;mkey='oy';mode('one');clear();cap.innerHTML='';stage({dim:.34,b:1.2});const o=obj['w'+rIt];cue('occ.lift','slide',{d:.4});front(o);upObj(o,{x:V.W/2,y:V.H*.48,q:V.W*.30/o.w},.42);say(RIT.vein.n,RIT.vein.t+'. '+price);btns([['Cut the vein',()=>RITE.vein().catch(fail),1],occBack])}
  const clone=r=>JSON.parse(JSON.stringify(r));
  const RITE={
   // the card goes into the coals, and three others come up out of the ash
