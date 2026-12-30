@@ -235,7 +235,7 @@ function ritBt(b,S,i){const nd=mkNode(),p=G.p,g=S.g,X=RIT[g];if(b=='evb'){if(S.k
  if(g=='unb'){const j=S.sel.indexOf(i);if(j>=0)S.sel.splice(j,1);else{if(S.sel.length>=2)S.sel.shift();S.sel.push(i)}return render()}
  if(g=='soul'){if(!S.sel.length){S.sel=[i];return render()}if(S.sel[0]==i){S.sel=[];return render()}const v=p.recs[S.sel[0]],c=mk(v.id,v);ritPay(g);r.a+=c.a;r.d+=c.d;p.recs=p.recs.filter(x=>x!==v);return ritDone(g,nm+' gains +'+c.a+'/+'+c.d+'. '+D[v.id][0]+' is gone.')}}
 function renderRit(){const S=G.evs,p=G.p,g=S.g,X=RIT[g],nd=mkNode(),B=(b,t,d)=>`<button class="b" data-b="${b}"${d?' disabled':''}>${t}</button>`,dim=' style="opacity:.35"',pr=ritPrice(g);let ttl=X.q,sub='You pay '+pr+'.',h='',btn=B('evb','Back');
- if(S.k=='oy'){h='';sub=X.t+'. '+sub;btn=B('evk','Open it')+btn}
+ if(S.k=='oy'){h='';sub=X.t+'. '+sub;btn=B('evk','Cut the vein')+btn}
  else if(S.k=='od'){ttl='Which one do you call?';h=nd.dem.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(S.k=='ou'){const r=p.recs[S.i];ttl=S.paid?'Once more':'Choose the first upgrade';if(S.paid)sub='The price is paid.';h=`<div class="big">${card(mk(r.id,r),'v:0')}</div>`;btn=S.o.map((o,j)=>B('evu'+j,koLabel(o,mk(r.id,r)))).join('')+(S.paid?'':btn)}
  else{if(g=='soul'&&S.sel.length)ttl='Who takes in '+D[p.recs[S.sel[0]].id][0]+"'s power and health?";if(g=='unb')btn=B('evk','Remove ('+S.sel.length+')',!S.sel.length)+btn;
