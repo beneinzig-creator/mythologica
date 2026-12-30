@@ -519,7 +519,7 @@ function botOfferValue(){const p=G.p;if(G.ch!=='ody'||G.phase!=='main')return fa
 
 /* ===== special spots (patch_events) ===== */
 /* the two curses that never leave the deck are rated high only so the bot never wastes a removal on them */
-Object.assign(RATE,{fleece:9,skglove:9,pgrelic:9,gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:8,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:6,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:8,dhung:9,dcred:9,dname:8});
+Object.assign(RATE,{fleece:9,skglove:9,pgrelic:9,gcurse:-2,gweight:-3,gwhisp:0,gbones:-3,gdebt:7,ggrudge:7,bspell:7,bmap:7,bjar:7,bcrown:7,bknife:7,bshield:6,bharp:8,bbell:7,bcoins:6,gsword:8,gmask:8,gshade:8,glast:8,bidol:7,bchest:7,bcloak:7,banchor:7,bsailor:6,bbottle:7,garmor:8,ghorse:8,grise:7,gpyre:8,grobd:8,goath:6,lknow:8,lburn:7,lnames:7,lsil:7,lword:8,llast:9,ddemon:8,dfam:8,dhung:9,dcred:9,dname:8,dgrin:9});
 const EVBAD={gcurse:1,gwhisp:1,gweight:2,gbones:1.5,gdebt:1,ggrudge:2.5};
 {const _pl=plan;plan=function(c){const p=G.p,id=c.id,n=cr(p).length;
  if(id=='gweight'||id=='ggrudge'||id=='gdebt'||id=='gbones')return null;if(id=='bmap')return p.deck.length?{}:null;if(id=='bjar'||id=='bspell'||id=='bcoins')return{};

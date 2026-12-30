@@ -88,7 +88,7 @@ Object.assign(AMU,{bcrown:{eq:1,p:2,h:2,k:'w'},bknife:{eq:0,p:2},bshield:{eq:1,h
 Object.assign(RAR,{bspell:'U',bmap:'U',bjar:'U',bknife:'U',bshield:'U',bcoins:'U',bcrown:'R',gsword:'R',gmask:'R',gshade:'R',glast:'R',bidol:'R',bchest:'U',bcloak:'U',banchor:'U',bsailor:'U',bbottle:'U',bharp:'U',bbell:'R',garmor:'R',ghorse:'R',grise:'R',gpyre:'R',grobd:'R',goath:'R'});TS.banchor=TS.bharp='x';
 [...EVX,...EVG].forEach(k=>LORE[k]=D[k][2]=='A'?'Item':'SI'.includes(D[k][2])?'Spell':D[k][2]=='E'?'Modifier':k=='ghorse'?'Steed':k=='bsailor'?'Sea beast':'Shade');[...EVSOFT,...EVHARD].forEach(k=>LORE[k]='Curse');LORE.gskel='Token';
 /* the library's own spells; the occultist's demons */
-const EVL=['lknow','lburn','lnames','lsil','lword','llast'],EVD=['ddemon','dfam','dhung','dcred','dname'];
+const EVL=['lknow','lburn','lnames','lsil','lword','llast'],EVD=['ddemon','dfam','dhung','dcred','dname','dgrin'];
 Object.assign(D,{
 lknow:['Forbidden Knowledge',1,'S',0,0,'','Put any card from your deck into your hand.','👁️','N'],
 lburn:['Burn the Shelves',2,'S',0,0,'','Discard your hand. Draw 5 cards.','🔥','N'],
@@ -100,8 +100,9 @@ ddemon:['Bound Demon',2,'C',7,7,'','At the start of your turn, lose 1 life.','�
 dfam:['Blood Familiar',1,'C',1,3,'','Tap: your opponent loses 1 life, and you draw a card.','🦇','N',1],
 dcred:['The Creditor',2,'C',5,5,'G','Wellspring. When it dies, you start your next turn with 2 less mana.','🪙','N',1],
 dname:['The Nameless Thing',3,'C',8,8,'f',"Flying. When it enters, destroy another army member you control. If you can't, lose 4 life.",'👁️','N',3],
+dgrin:['The Wide Smile',3,'C',4,5,'','When it enters, it swallows an opposing army member. When this army member leaves the battlefield, the swallowed one returns to it.','👁️','N',2],
 dhung:['The Hungry One',1,'C',2,3,'h','Each time it destroys an army member in combat, it gets +2/+1 for the rest of the journey.','👄','N',1]});
-Object.assign(RAR,{lknow:'R',lburn:'R',lnames:'R',lsil:'R',lword:'R',llast:'L',ddemon:'R',dfam:'R',dhung:'R',dcred:'R',dname:'R'});TS.lsil='x';
+Object.assign(RAR,{lknow:'R',lburn:'R',lnames:'R',lsil:'R',lword:'R',llast:'L',ddemon:'R',dfam:'R',dhung:'R',dcred:'R',dname:'R',dgrin:'R'});TS.lsil='x';
 EVL.forEach(k=>LORE[k]='Spell');EVD.forEach(k=>LORE[k]='Demon');
 const evBound=r=>!!r&&EVHARD.includes(r.id);
 function evWorn(s,c,id){return s&&s.bf?s.bf.find(a=>a.on===c.u&&isId(a,id)):null}
