@@ -11610,7 +11610,7 @@ dvfury:['Divine Fury',0,'S',0,0,'','Your army members get +3/+3 this turn. Leave
 dvwave:['The Great Wave',0,'S',0,0,'',"Return all opposing army members to their owner's hand. Leaves your deck for good when played.",'🌊','N'],
 dvhorn:['Horn of Plenty',0,'S',0,0,'','Gain 3 mana. Draw 2 cards. Leaves your deck for good when played.','📯','N']});
 Object.assign(AMU,{arsand:{eq:0,p:1,h:1,k:'h'},arshld:{eq:0,h:4,k:'w'},arplat:{eq:0,p:2,h:3},arspr:{eq:0,p:3,h:1},arblad:{eq:0,p:2,h:1,k:'d'},arveno:{eq:0,p:1,h:1,k:'v'}});
-ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Godsend'});TS.dvbolt='x';const ARM0=ARMO.slice(),GOD0=GODS.slice();
+ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Curio'});TS.dvbolt='x';const ARM0=ARMO.slice(),GOD0=GODS.slice();
 /* one use: the card is noted when played and taken out of the deck once the fight is over. During the fight only G knows, so Undo gives it back */
 const god1=f=>(s,o,t)=>{const c=CUR;f(s,o,t);if(c&&!c.burn){c.burn=1;const i=c.rec&&G.p.recs?G.p.recs.indexOf(c.rec):-1;if(i>=0)(G.gone=G.gone||[]).push(i);log(D[c.id][0]+' is spent, and gone for good.');try{window.godFx&&window.godFx(c)}catch(e){}}};
 Object.assign(FX,{
@@ -11638,12 +11638,12 @@ const armOf=r=>r&&r.arm?String(r.arm).split(','):[];
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(G&&s===G.p&&isC(c)&&s.bf.includes(c))for(const id of armOf(c.rec)){if(s.bf.some(a=>a.bd&&a.on===c.u&&a.id==id))continue;const a=mk(id);a.bd=1;a.on=c.u;a.sick=0;s.bf.push(a);if((AMU[id].k||'').includes('h'))c.sick=0}}catch(e){}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.arm&&!(sideOf(c)))armOf(c.rec).forEach(id=>L.push('<b>Always wears '+D[id][0]+'</b>: '+D[id][6]));return _t.apply(this,arguments)}}
 /* ---- the three places ---- */
-Object.assign(EV,{fates:{n:'The Fates',ring:1,p:.72},armory:{n:'Armory',ring:2,p:.3},godsend:{n:'Godsend',ring:2,p:.57}});
-Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['✨','Godsend']});
+Object.assign(EV,{fates:{n:'The Fates',ring:1,p:.72},armory:{n:'Armory',ring:2,p:.3},godsend:{n:'Traveling merchant',ring:2,p:.57}});
+Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['🧺','Traveling merchant']});
 Object.assign(EVR,{
 fates:{ody:['The Three Fates','Clotho spins, Lachesis measures, Atropos holds the shears. One of these threads is yours.'],odin:['The Rune Carvers','At the well under Yggdrasil, three women carve what will be. They have left a little room.'],wukong:['The Book of Life and Death','He once struck his own name from these pages. The clerk has not forgotten, and slides you the brush.'],thoth:['The Seven Hathors','They stand at every cradle and name the fate that waits. Tonight they will hear you out.'],act3:['The Casting of Lots','The lot is cast into the lap. This once, you may choose how it is thrown.']},
 armory:{ody:['The Forge of Hephaestus','The lame smith does not look up. Three pieces lie finished beside the anvil.'],odin:['The Forge of Brokk and Sindri','Two dwarves made the hammer of Thor here, and it came out a little short in the handle.'],wukong:['The Armory of Aolai','He emptied it once to arm his monkeys. A few good pieces were overlooked.'],thoth:['The Arsenal of Neith','The goddess who weaves the world also keeps its arrows.'],act3:['The House of the Forest','King Solomon hung his golden shields here. Some still hang.']},
-godsend:{ody:['Hermes on the Road','A young man with a staff, where no one stood a moment ago. He has brought you something.'],odin:["Idunn's Basket",'The gods stay young on what she carries. She can spare one gift.'],wukong:["Guanyin's Mercy",'She once gave him three hairs that would save his life. She has come to do it again.'],thoth:['The Mercy of Isis','She has tricked a god for less. Take one, and use it well.'],act3:['Bread from Heaven','It lies on the ground at dawn, and will not keep.']}});
+godsend:{ody:['Hermes on the Road','The god of travelers and traders lays out his goods. For you, the first one is free.'],odin:['Idunn the Apple Seller','She trades from farm to farm now, and not only in apples. The first one is free.'],wukong:['Guanyin in Disguise','She once sold a holy robe in the street, dressed as a beggar monk. For you, the first one is free.'],thoth:['The Trader from Punt','His ship came up the river full of incense and stranger things. The first one is free.'],act3:['The Caravan from Sheba','Camels, spices and very much gold. The first one is free.']}});
 Object.assign(EVTIP,{fates:'Free. Choose 1 of 3: change how often you go first, or what going first or second is worth.',armory:'Free. Choose 1 of 3 items for one of your army members, who always enters play wearing it.',godsend:'Free. Choose 1 of 3 powerful cards. Each can be played only once, ever.'});
 const FTEV=['fates','armory','godsend'];
 function evThree(nd){if(!nd.off)nd.off=nd.t=='armory'?sh(evSet(ARM0)).slice(0,3):nd.t=='godsend'?sh(evSet(GOD0)).slice(0,3):mkOffers({C:0,U:0,R:1,L:0},3);return nd.off}
@@ -12065,7 +12065,7 @@ window.PlaceView=function(root){
   // see events2.js. X, FY: where the three things lie; LY: their names; anv: where the card is hammered, ham: where the hammer rests
   fates:{k:12,ttl:'The Fates',cam:{ox:0,oy:-10,z:.02},from:{z:-.18,y:.05,x:-.08},env:{},lamps:[{X:340,Y:1190,r:.55,c:[.12,.055,.015]}],spots:[]},
   armory:{k:13,ttl:'Armory',cam:{ox:0,oy:40,z:.02},from:{z:-.18,y:.05,x:.10},env:{},X:[620,1536,2452],FY:1310,LY:1352,anv:[1536,1330],ham:[822,722],lamps:[{X:1660,Y:640,r:1.0,c:[.10,.030,.008]}],spots:[]},
-  godsend:{k:14,ttl:'Godsend',cam:{ox:0,oy:30,z:.02},from:{z:-.16,y:.05,x:-.08},env:{},X:[900,1540,2180],FY:1175,LY:1236,lamps:[{X:1536,Y:1050,r:.8,c:[.05,.035,.016]}],spots:[]}};
+  godsend:{k:14,ttl:'Traveling merchant',cam:{ox:0,oy:30,z:.02},from:{z:-.16,y:.05,x:-.08},env:{},X:[900,1540,2180],FY:1175,LY:1236,lamps:[{X:1536,Y:1050,r:.8,c:[.05,.035,.016]}],spots:[]}};
  // where things stand in the other worlds' paintings
  const RC={ody:{},odin:{
    camp:{cam:{ox:170,z:.02},env:{sea:[.33,.492,.74,.556],hz:.485},fire:[1523,1120],logs:[[2500,1262],[2660,1216]],lamps:[{X:1523,Y:1030,r:1.05,c:[.44,.19,.055]}],spots:[{X:2590,Y:1352,hit:[[1523,950,520,440],[2590,1240,330,150]],lamp:[2570,1270,.5]}]},
