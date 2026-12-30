@@ -1,0 +1,14 @@
+{
+ "id": "wukong_g1",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The first attached picture shows three FINISHED ground patches of a painted game map, seen from exactly straight above like flat carpets. The second shows the painted land the new ones will lie in. Paint nine NEW patches in exactly the same paint, the same viewpoint, the same darkness and the same ragged brushed-out rim, in the colours of that land, one in each cell. Cell 1, before the sleeping dragon: wet moss, reeds and waterweed, one long smooth furrow where a heavy body slid, a few big shed grey-green scales, a puddle that GLOWS faint sea-green. Cell 2, round the great rock: cracked dark earth with splits running outward, split stones, claw marks of fingers in the mud, broken links of chain, a scrap of yellow paper. Cell 3, before the diviner: old worn paving stones in moss, scattered bamboo slips and thin wooden sticks, old coins with square holes, puddles of rain. Cell 4, before the sunken treasure: pale wet sand in ripples, shells, broken coral, a few gold coins and pearls, waterweed. Cell 5, round the peach spring: mossy pale flagstones, damp grass, very many fallen pink petals, one split peach, a small puddle of jade-green water. Cell 6, before the sutra library: worn wooden boards and flagstones in moss, unrolled paper scrolls, loose pale pages, a red ribbon. Cell 7, the torturer's yard: black trodden mud, dark red stains, hooks, shards of sealed jars, a broken antler, a few coals GLOWING dull red. Cell 8, the dead pilgrim's place: drifted pale sand over dry cracked earth, scattered prayer beads, half-buried bones, a torn straw sandal, dry grass. Cell 9, the immortals' game: old stone flags in moss and pine needles, a few dropped coins and small dice, a tipped wine cup with a dark stain, pine cones. Everything lies flat. In the middle of every patch, a clear trampled space the size of a third of the picture where someone will stand: leave it nearly empty. The patch is an irregular ragged blotch, not a circle and not a square; towards its rim it breaks up into separate brush strokes, streaks and specks and fades out completely to full transparency well before the edges of the picture. Even light from everywhere, no cast shadows, no people, no animals, no text. Painted boldly in rough rustic oils: broad dry bristle and palette-knife strokes, thick crusted paint, few large shapes, matte, dark, muddy colours. Fully transparent background around the patch. The picture is a strict grid of 3 columns and 3 rows, nine equal square cells, no grid lines. Every patch sits in the middle of its own cell and lies completely inside it with a clear empty margin on all four sides; nothing touches or crosses into another cell. Fully transparent background everywhere.",
+ "size": "2304x2304",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ref_gnd.png",
+  "land_wukong.png"
+ ]
+}
