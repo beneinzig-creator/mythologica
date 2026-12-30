@@ -1,0 +1,12 @@
+{
+ "id": "odin_mask",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The painted BACK of an old hand-made playing card, seen exactly from the front, flat, filling the whole picture to every edge: dark tarred wood with a plain border of burnt interlaced knotwork. The same crude painted border runs all the way round, a hand's breadth from the edge. In the middle one big MASK, facing the viewer exactly, perfectly symmetrical and centred, filling most of the width, its eyes empty black holes, a bold simple shape that is still clear at the size of a thumbnail: a Norse mask carved from grey weathered wood and hammered black iron, a long braided carved beard, a heavy brow ridge, a grim closed mouth, two rows of iron nails. The mask is the only thing on the card. Rough crusted old oil paint, scratched, worn and grimy at the edges from many hands. Exactly the hand of the attached painting: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark umber underpainting showing through, dirty yellowed varnish, slight craquelure. Dark, grim, heavy, matte, a few rich glowing accents. Few, large, richly observed things with strong silhouettes. Not a digital painting: no hyper-detail, no HDR, no glossy CGI look. No text, no letters, no numbers, no writing, no signature.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "odin_den.webp"
+ ]
+}

@@ -45,14 +45,28 @@ html.plon .dlibw,html.plon .dfl,html.plnk #kdock{display:none!important}
 #plc .wsel .whl b:not(.won){opacity:.4}#plc .whl b.won{text-shadow:0 .3cqw .2cqw #000,0 0 3cqw #ffb84a,0 0 6cqw #ff9a2a;color:#fff3cf}
 #plc .pile{aspect-ratio:.712;transform-style:preserve-3d;transform:translateY(20%) rotateX(56deg) rotateZ(-16deg)}#plc .cbk{position:absolute;inset:0;background:#120c06 center/cover;border-radius:7%/5%;box-shadow:0 0 0 .4cqw #2a1c0e,0 .8cqw 1cqw #0008}
 #plc .cu{position:absolute;left:0;top:0;transform-style:preserve-3d}#plc .cu i{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)*-.5);top:calc(var(--s)*-.5);background-size:600% 100%;border-radius:11%;backface-visibility:hidden;-webkit-backface-visibility:hidden}#plc .cu .in{background:#3b2a18}
-#plc[data-r=wukong] .cu .in{background:#0f1c12}#plc .dst{width:var(--s);height:var(--s)}#plc .dst .cu{left:50%;top:50%;transform:rotateX(-55deg) var(--rt)}#plc .dst i:nth-child(4){filter:brightness(.55)}#plc .dst i:nth-child(6),#plc .dst i:nth-child(8){filter:brightness(.42)}
+#plc .drs{width:var(--s);height:var(--s)}#plc .drs .cu{left:50%;top:50%;transform:rotateX(-55deg) var(--rt)}#plc .drs i:nth-child(4){filter:brightness(.55)}#plc .drs i:nth-child(6),#plc .drs i:nth-child(8){filter:brightness(.42)}
+/* the four-sided die; s: its numbers lit up. lt0 to lt3: the one it came to rest on */
+#plc .py{position:absolute;left:0;top:0;transform-style:preserve-3d}#plc .py i{position:absolute;width:var(--s);height:calc(var(--s)*.8661);left:calc(var(--s)*-.5);top:calc(var(--s)*-.5774);transform-origin:50% 66.67%;background-size:400% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#plc .py u{position:absolute;inset:0;background:#120904;opacity:0;transition:opacity .35s}#plc .py.lit u{opacity:.30}
+#plc .py s{position:absolute;left:50%;top:66.67%;width:calc(var(--s)*.2774);height:calc(var(--s)*.2774);margin:calc(var(--s)*-.1387) 0 0 calc(var(--s)*-.1387);background-size:400% 100%;opacity:0;transition:opacity .35s}#plc .py.lt0 s[data-n="0"],#plc .py.lt1 s[data-n="1"],#plc .py.lt2 s[data-n="2"],#plc .py.lt3 s[data-n="3"]{opacity:1}
 #plc .die{position:absolute;left:0;top:0;width:0;height:0}#plc .dsh{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;background:radial-gradient(#000c,#0007 45%,#0000 70%)}
 #plc .cn3{position:absolute;left:0;top:0;perspective:900px}#plc .cn3>div{position:absolute;inset:0;transform-style:preserve-3d}#plc .cn3 img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}#plc .cn3 .ed{filter:brightness(.35);backface-visibility:visible;-webkit-backface-visibility:visible}
+#plc .mpl{transform:translateY(14%) rotateX(24deg) rotateZ(var(--z))}
+#plc .psp.wr i em{font-style:italic;color:#b9a988}
+#plc .pc.msk .fr{visibility:hidden}#plc .pc.mis .fr{filter:brightness(.66) saturate(.8)}#plc .pc.msk .bk{outline:none!important;border:0!important;box-shadow:0 14px 26px #000c,0 0 calc(70px*var(--gl)) calc(16px*var(--gl)) #ff9a3ccc!important}
+#plc .woe{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 55%,#5a060014 20%,#4a0400b0 100%)}
+#plc .joy{position:absolute;width:150vh;height:150vh;translate:-50% -50%;background:radial-gradient(closest-side,#ffb54a66,#c8701f2e 45%,#0000);transition:opacity .4s}
+/* numbers you must not misread: in the title font a 1 looks like an I */
+#plc{--fnm:Palatino,'Palatino Linotype','Book Antiqua',Georgia,serif}
+/* Bones: the count, and what 10, 11 and 12 are worth */
+#plc .bnz .tot{font:700 clamp(54px,19vh,200px)/1 var(--fnm);color:#ffe9b8;margin:0 0 .10em;min-height:1em;transition:color .25s;transform-origin:20% 60%}#plc .bnz p{display:flex;gap:.7em;align-items:baseline;opacity:.72;transition:opacity .25s,color .25s;font-size:clamp(16px,3vh,32px);line-height:1.36}#plc .bnz p b{font:700 1.05em/1.2 var(--fnm);color:#d9ba7c;min-width:4.1em;margin:0}#plc .bnz p.on{opacity:1;color:#fff3cf;text-shadow:0 1px 2px #000,0 0 14px #e09a46,0 0 26px #000}#plc .bnz p.on b{color:#ffd35e}#plc .bnz.edge .tot{color:#ffd35e;text-shadow:0 1px 3px #000,0 0 26px #e08a2ccc}#plc .bnz.bust .tot,#plc .bnz.bust p.on,#plc .bnz.bust p.on b{color:#ff6a4a}#plc .bnz.bust .tot{text-shadow:0 2px 3px #000,0 0 30px #a01808}
+/* the Long Shot: the four numbers */
+#plc .dnum{position:absolute;translate:-50% -50%;padding:.05em .22em;font:700 clamp(40px,13vh,140px)/1 var(--fnm);color:#e2c68c;transition:color .2s,opacity .3s,scale .25s}#plc .dnum:not(:disabled):hover{color:#fff3cf;scale:1.12}#plc .dnum:disabled{cursor:default}#plc .dnum.on{color:#ffe9b8}#plc .dnum.off{opacity:.28}#plc .dnum.up{opacity:1;color:#ffd35e;scale:1.14;text-shadow:0 2px 3px #000,0 0 28px #ff9a2a}#plc .dnum.bad{color:#c9543c}#plc .shl p{text-align:center;font-size:clamp(15px,2.7vh,29px)}
 #plc .dhit{position:absolute;border-radius:40% 40% 12px 12px}
 #plc .hlt{text-align:center;transform:translateX(-50%);font:italic clamp(13px,2.1vh,21px)/1.1 var(--fb2);color:#a8956c;transition:color .3s}#plc .hlt.on{color:#ffe9b8}
 #plc .dct b{margin:0}#plc .dct p.sum{font:700 clamp(30px,7vh,74px)/1 var(--fd2);color:#ffe9b8}
 #plc .dent{position:absolute;z-index:41;left:12%;top:58%;width:34%;height:24%;border-radius:46% 54% 60% 40%/50% 44% 56% 50%;transform:rotate(-14deg);background:radial-gradient(ellipse at 56% 60%,#0a0603d9 0,#1a0f07a6 46%,#0000 72%);box-shadow:inset 5px 7px 12px #000c,inset -4px -5px 8px #ffdca04d,-2px -3px 5px #0009;pointer-events:none}
-#plc[data-r=wukong] .dst{filter:brightness(1.5)}
 #plc .bnd{position:absolute;left:0;top:0;transform-origin:0 50%;max-width:none;pointer-events:none;filter:brightness(.92) drop-shadow(3px 7px 5px #000d)}
 #plc .pc.crsd .fr{box-shadow:0 16px 30px #000c,0 0 calc(80px*var(--gl)) calc(14px*var(--gl)) #3b2350c0}
 #plc .fcl{font:italic clamp(14px,2.2vh,22px)/1.15 var(--fb2);color:#cbb6dc;transition:opacity .25s}#plc .fcl.ever{color:#f0a184}

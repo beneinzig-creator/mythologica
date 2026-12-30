@@ -568,8 +568,9 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
 {const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];return nd&&typeof EV!='undefined'&&EV[nd.t]?botEvent():_bl.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(typeof EV!='undefined'&&EV[n.t])return n.done||n.skip?0:n.t=='den'?(G.act>=1?6:0):n.t=='oracle'?3:10;return _bs.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(G.mkParcel&&n.id==G.mkParcel.to)return 14;return _bs.apply(this,arguments)}}
-function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','anvil','cut','dice','wheel','cups'].find(k=>u.gm.includes(k)&&!DEN[k][3](p)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
- const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
+function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','mask','anvil','cut','dice','wheel','shot','cups'].find(k=>u.gm.includes(k)&&!denWhy(k)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
+ const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='bn')bt(S.t<11?'evt0':'evt1');else if(S.k=='sh')bt('evt0');else if(S.k=='mk'){const R=S.see>=0&&RAR[S.q[S.see].id];bt(!S.st?'evt0':S.pk?'evt0':R=='R'||R=='U'?'evt'+S.see:S.see<0&&p.life>p.max*.6?'evt4':'evt1')}
+ else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
  else{const i=p.recs.map((r,i)=>i).filter(i=>denOk(S.g,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b]))[0];bt('evc'+i)}}}
 
 /* a place that is not a fight asks first (patch_passby): stop where there is something to gain, otherwise pass and leave it for later */
