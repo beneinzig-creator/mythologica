@@ -4,11 +4,11 @@ src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=m
 let html='';const ctx=vm.createContext({console,setTimeout:()=>{},requestAnimationFrame:()=>{},innerWidth:1400,innerHeight:900,document:{getElementById:()=>({set innerHTML(v){html=v}}),querySelector:()=>null}});
 vm.runInContext(src,ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
 let degs=[],bad=0;
-// the map today: the start, 8 fights, 11 fixed places, 6 different events, and up to 2 small chests that are extra (patch_events2.py)
-const FIX={start:1,fight:8,market:2,camp:3,craft:3,altar:3};
-for(let i=0;i<300;i++){const w=R('genWeb()');const n=w.nodes,c={};n.forEach(x=>c[x.t]=(c[x.t]||0)+1);const ch=c.chest||0,ev=Object.keys(c).filter(t=>!FIX[t]&&t!='chest');if(n.length!=26+ch||ch>2||ev.length!=6||ev.some(t=>c[t]!=1)||Object.keys(FIX).some(t=>c[t]!=FIX[t]))bad++;
+// the map today: the start, 8 fights, 10 fixed places, 7 different events, and up to 2 small chests that are extra (patch_events2.py)
+const FIX={start:1,fight:8,market:2,camp:3,craft:3,altar:2};
+for(let i=0;i<300;i++){const w=R('genWeb()');const n=w.nodes,c={};n.forEach(x=>c[x.t]=(c[x.t]||0)+1);const ch=c.chest||0,ev=Object.keys(c).filter(t=>!FIX[t]&&t!='chest');if(n.length!=26+ch||ch>2||ev.length!=7||ev.some(t=>c[t]!=1)||Object.keys(FIX).some(t=>c[t]!=FIX[t]))bad++;
  const seen=new Set([0]),q=[0];while(q.length){const a=q.shift();n[a].adj.forEach(b=>{if(!seen.has(b)){seen.add(b);q.push(b)}})}if(seen.size!=n.length)bad++;degs.push(w.edges.length);if(n[0].adj.length<2)bad++}
-ok('300 webs: start, 8 fights, 11 places, 6 different events, 0-2 chests, connected, start deg>=2',bad==0);console.log('edges avg',degs.reduce((a,b)=>a+b)/degs.length,'min',Math.min(...degs),'max',Math.max(...degs));
+ok('300 webs: start, 8 fights, 10 places, 7 different events, 0-2 chests, connected, start deg>=2',bad==0);console.log('edges avg',degs.reduce((a,b)=>a+b)/degs.length,'min',Math.min(...degs),'max',Math.max(...degs));
 // a normal and an elite fight, each right beside the start (new maps until there is one). Act I elites have 2 more life (patch_eliteclimb.py).
 // Who goes first is a 70/30 roll (tested in ut92_firstturn.js): here it is always you
 R(`FTF='p'`);

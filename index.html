@@ -688,8 +688,8 @@ function sclOf(v){return SCL[Math.min(v,SCL.length-1)]}
 function scaleEnemy(e,v){const s=Array.isArray(v)?v:sclOf(v);e.life+=s[0];e.max+=s[0];e.deck.forEach(c=>{if(isC(c)){c.a+=s[1];c.d+=s[2]}})}
 function upgOpts(r){return kOpts(mk(r.id,r))}
 const WEBW=1000,WEBH=720,LOCN={camp:['🔥','Campfire'],craft:['🔨','Crafting table'],altar:['🏛️','Altar'],start:['⚓','Starting point']};
-function genWeb(){for(let tr=0;tr<80;tr++){const N=[{id:0,t:'start',x:500,y:360,adj:[]}];let id=1,bad=false;
-[[5,112],[8,215],[12,310]].forEach(([n,r])=>{const off=Math.random()*6.28;for(let i=0;i<n;i++){const a=off+i*6.2832/n+(Math.random()-.5)*(6.2832/n)*.45,rr=r*(1+(Math.random()-.5)*.22);N.push({id:id++,x:500+Math.cos(a)*rr*1.3,y:360+Math.sin(a)*rr*.95,adj:[]})}});
+function genWeb(){for(let tr=0;tr<4000;tr++){const N=[{id:0,t:'start',x:500,y:360,adj:[]}];let id=1,bad=false;
+[[7,120],[9,218],[9,312]].forEach(([n,r])=>{const off=Math.random()*6.28;for(let i=0;i<n;i++){const a=off+i*6.2832/n+(Math.random()-.5)*(6.2832/n)*.45,rr=r*(1+(Math.random()-.5)*.22);N.push({id:id++,x:500+Math.cos(a)*rr*1.3,y:360+Math.sin(a)*rr*.95,adj:[]})}});
 const d=(a,b)=>Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y);
 for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)if(d(i,j)<78)bad=true;if(bad)continue;
 const ccw=(a,b,c)=>(N[c].y-N[a].y)*(N[b].x-N[a].x)-(N[b].y-N[a].y)*(N[c].x-N[a].x),cross=(a,b,c,e)=>a!=c&&a!=e&&b!=c&&b!=e&&ccw(a,b,c)*ccw(a,b,e)<0&&ccw(c,e,a)*ccw(c,e,b)<0,E=[],has2=(a,b)=>N[a].adj.includes(b);
@@ -699,9 +699,7 @@ const par=N.map((x,i)=>i),f=x=>par[x]==x?x:(par[x]=f(par[x]));
 for(const[,i,j]of P)if(f(i)!=f(j)){par[f(i)]=f(j);add(i,j)}
 {let k=0;const K=6+Math.floor(Math.random()*3),hop=(a,b)=>{const h={[a]:0},q=[a];while(q.length){const x=q.shift();if(x==b)return h[x];for(const y of N[x].adj)if(h[y]==null){h[y]=h[x]+1;q.push(y)}}return 99};for(const[dd,i,j]of P){if(k>=K)break;if(dd<215&&!has2(i,j)&&N[i].adj.length<3&&N[j].adj.length<3&&Math.random()<.5&&hop(i,j)>=4&&ok(i,j)){add(i,j);k++}}}
 if(N[0].adj.length<2){for(const[,i,j]of P)if((i==0||j==0)&&!has2(i,j)&&ok(i,j)){add(i,j);break}}
-const ids=sh(N.slice(1).map(n=>n.id)),ops=[];while(ops.length<14)ops.push(...sh(EN.map((x,i)=>i)));
-ids.forEach((x,k)=>{const n=N[x];if(k<14){n.t='fight';n.o=ops[k]}else n.t=['camp','camp','camp','craft','craft','craft','altar','altar','altar','market','market'][k-14];n.used={};if(n.t=='market'&&!MKTN)n.done=1});{const el=(G&&G.a3)?sh(A3.el.slice()).slice(0,2):((CHARS[A2R||CH]||CHARS.ody).el||[]);ids.slice(12,14).slice(0,el.length).forEach((x,j)=>{N[x].el=el[j]+1;N[x].o=100+el[j]})}
-return evAdd({nodes:N,edges:E})}
+return evDeal({nodes:N,edges:E})}
 throw new Error('web gen failed')}
 function PTOK(){const h=typeof CH!='undefined'?CH:'ody';return ({ody:1,odin:1,wukong:1,thoth:1})[h]?h:'ody'}function goNode(id){const W=G.web,nd=W.nodes[id],cu=W.nodes[G.pos];if(G.phase=='map'&&id==G.pos&&pbAsk(nd)){G.ask=1;return render()}if(G.phase!='map'||!(cu.adj.includes(id)||(id==0&&G.pos==0&&G.fi>=FLOORS&&!G.spent)))return;G.trail=G.trail||{};G.trail[Math.min(id,G.pos)+'-'+Math.max(id,G.pos)]=1;G.pos=id;G.ask=0;G.hubMsg='';
 if(nd.t=='fight'&&!nd.cleared){G.rt[G.fi]=nd.o;G.elt=nd.el||0;return fight()}if(nd.t=='start'&&G.fi>=FLOORS&&!G.spent){G.phase='otg';G.lib=0;return render()}
@@ -11026,7 +11024,7 @@ try{window.__m3=M3V}catch(e){}
 /* Odin's land is wide enough that you see part of it at a time: deal the same foes and the same kinds of place far from each other */
 {const g1=genWeb;genWeb=function(){const w=g1.apply(this,arguments);try{const N=w.nodes,d=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.2);
  for(const [set,key] of [[N.filter(n=>n.t=='fight'&&!n.el),'o'],[N.filter(n=>n.t!='fight'&&n.t!='start'&&!n.el&&['camp','craft','altar','market'].includes(n.t)),'t']]){const near=(n,v)=>set.reduce((s,m)=>m!==n&&m[key]===v?s+Math.pow(190/d(n,m),4):s,0);
-  for(let r=0,go=1;r<30&&go;r++){go=0;for(let i=0;i<set.length;i++)for(let j=i+1;j<set.length;j++){const a=set[i],b=set[j],x=a[key],y=b[key];if(x===y)continue;const q=near(a,x)+near(b,y);a[key]=y;b[key]=x;if(near(a,y)+near(b,x)<q-1e-6)go=1;else{a[key]=x;b[key]=y}}}}}catch(e){}return w}}
+  for(let r=0,go=1;r<30&&go;r++){go=0;for(let i=0;i<set.length;i++)for(let j=i+1;j<set.length;j++){const a=set[i],b=set[j],x=a[key],y=b[key];if(x===y||key=='t'&&evRing(a)!=evRing(b))continue;const q=near(a,x)+near(b,y);a[key]=y;b[key]=x;if(near(a,y)+near(b,x)<q-1e-6)go=1;else{a[key]=x;b[key]=y}}}}}catch(e){}return w}}
 /* the hover scroll opens on the far side of the stop from your piece (Ben): moving right, it sits to the right; moving up, above; so the way between you and it stays clear */
 try{document.addEventListener('mouseover',e=>{try{const H=document.documentElement;if(!H.classList.contains('m3on')||H.classList.contains('ph'))return;const wn=e.target&&e.target.closest&&e.target.closest('.mapfull .wn');if(!wn||wn.contains(e.relatedTarget))return;const t=wn.querySelector('.tipx');if(!t)return;
  const S=(k,v)=>t.style.setProperty(k,v,'important');['left','top','right','bottom','transform'].forEach(k=>t.style.removeProperty(k));
@@ -11048,10 +11046,10 @@ try{document.addEventListener('mouseover',e=>{try{const H=document.documentEleme
 })()}catch(e){}
 
 /* ===== patch_events: special spots drawn from a pool ===== */
-/* edge: 1 = outer ring only, 0 = anywhere past the first ring, 2 = the middle ring if possible */
+/* ring: where it mostly lies, 1 = inner, 2 = middle, 3 = outer (the odds: RGW) */
 var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
-const EV={host:{n:'Friendly hosts',edge:0,ok:()=>!!HOSTON},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Cursed hero's gravesite",edge:1},den:{n:"Gambler's den",edge:1},fount:{n:'Fountain of youth',edge:1},library:{n:'Forgotten library',edge:0},occult:{n:'Occultist',edge:1},captive:{n:'Prisoner',edge:0}};
-var EVK=6; /* how many a map gets (Ben, Dec 28): one for each of the 6 repeated regular foes, so no foe comes twice (sims: 0 turns them off) */
+const EV={host:{n:'Friendly hosts',ring:2,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1},cache:{n:'Buried treasure',ring:3},grave:{n:"Cursed hero's gravesite",ring:3},den:{n:"Gambler's den",ring:2},fount:{n:'Fountain of youth',ring:3},library:{n:'Forgotten library',ring:2},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2}};
+var EVK=7; /* how many a map gets (Ben, Dec 29). With 0 (sims) their spots are regular fights */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
  host:{ody:['The Phaeacians','King Alcinous seats every stranger at his table before asking a name.'],odin:["Ægir's Hall",'The sea-giant brews ale for the gods, and tonight there is a place on the bench for you.'],wukong:['Gao Village','Old Squire Gao has not forgotten who rid his house of a demon son-in-law.'],thoth:['House of the Feast','The doors stand open for the festival. No one asks who you are.'],act3:['The Tents of Mamre','Here a stranger is fed first and questioned later, for some have hosted angels unawares.']},
@@ -11184,15 +11182,20 @@ function evMapHtml(){return `<div class="ov rmv mkov evmap"><div class="ovb"><di
 {const _k=kOpts;kOpts=function(c){return c&&(EVSOFT.includes(c.id)||EVHARD.includes(c.id))?[]:_k.apply(this,arguments)}}
 {const _g=mkOkGive;mkOkGive=function(d,r){return r&&(EVSOFT.includes(r.id)||evBound(r))?false:_g.apply(this,arguments)}}
 function evHops(N){const h=N.map(()=>99),q=[0];h[0]=0;while(q.length){const x=q.shift();for(const y of N[x].adj)if(h[y]>h[x]+1){h[y]=h[x]+1;q.push(y)}}return h}
-/* deal the special spots: unseen ones first (not on the map just left), each swapped in for a second copy of a regular foe */
-function evAdd(W){try{if(!EVK)return W;const N=W.nodes,h=evHops(N),old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),oc=K.includes('occult')&&evOcc(),pick=(oc?['occult']:[]).concat(sh(K.filter(k=>k!='occult'&&!old.includes(k))),sh(K.filter(k=>k!='occult'&&old.includes(k)))).slice(0,EVK),got=[];
- const cand=(...f)=>{for(const g of f){const a=N.filter(n=>n.id>5&&h[n.id]>1&&!EV[n.t]&&g(n));if(a.length)return a}return []};
- for(const k of pick){const e=EV[k].edge,C=e==1?cand(n=>n.id>13&&h[n.id]>2,n=>n.id>13):e==2?cand(n=>n.id<14,()=>1):cand(()=>1);if(!C.length)continue;
-  const cnt={};N.forEach(n=>{if(n.t=='fight'&&!n.el)cnt[n.o]=(cnt[n.o]||0)+1});let dup=sh(N.filter(n=>n.t=='fight'&&!n.el&&cnt[n.o]>1));/* Act III has 10 foes: one of them may sit a map out */if(!dup.length&&Object.keys(cnt).length>6)dup=sh(N.filter(n=>n.t=='fight'&&!n.el));if(!dup.length)break;
-  const far=n=>Math.min(1e3,...got.map(g=>Math.hypot(g.x-n.x,g.y-n.y))),T=sh(C.slice()).slice(0,4).sort((a,b)=>far(b)-far(a))[0],F=dup.includes(T)?T:dup[0];
-  if(F!==T)['t','o','el','used','done'].forEach(x=>{if(T[x]===undefined)delete F[x];else F[x]=T[x]});
-  T.t=k;T.used={};delete T.o;delete T.el;delete T.done;got.push(T)}
- W.ev=got.map(n=>n.t);if(evMet()||W.ev.includes('occult'))W.oc=1}catch(e){}return W}
+/* ---- what lies where (Ben, Dec 29): 25 spots in rings of 7, 9 and 9. 6 fights, 2 elites, 2 markets, 2 altars, 3 crafting tables, 3 campfires, 7 events ----
+   Every place and event has a ring it mostly lies in and can turn up in the others too. The campfires are even: always one in each ring. */
+const RGW=[0,[50,35,15],[20,60,20],[5,20,75]],/* mostly inner, mostly middle, mostly outer: percent for the inner, middle and outer ring */
+ RGP={craft:1,altar:2,market:2},RGC=[5,8,8];/* RGC: at most this many stops of a ring are not fights, so there is always a fight or two near the start */
+const evRing=n=>n.id<1||n.id>25?0:n.id<8?1:n.id<17?2:3;
+/* this map's events: the ones that were not on the map just left come first */
+function evMix(){const old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok()));return (EVK&&evOcc()?['occult']:[]).concat(sh(K.filter(k=>!old.includes(k))),sh(K.filter(k=>old.includes(k)))).slice(0,EVK)}
+function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)==r))),room=RGC.slice(),ev=evMix(),got=[];
+ const far=n=>Math.min(1e3,...got.map(g=>Math.hypot(g.x-n.x,g.y-n.y))),put=(t,r)=>{const F=free[r],n=EV[t]?F.slice(0,4).sort((a,b)=>far(b)-far(a))[0]:F[0];F.splice(F.indexOf(n),1);room[r]--;n.t=t;n.used={};if(EV[t])got.push(n);if(t=='market'&&!MKTN)n.done=1};
+ for(const r of [0,1,2])put('camp',r);
+ for(const t of sh(['craft','craft','craft','altar','altar','market','market'].concat(ev))){const w=RGW[EV[t]?EV[t].ring:RGP[t]].map((v,r)=>room[r]>0?v:0);let x=Math.random()*w.reduce((a,b)=>a+b),r=0;while(r<2&&(x-=w[r])>=0)r++;put(t,r)}
+ const F=sh(free.flat()),el=(G&&G.a3)?sh(A3.el.slice()).slice(0,2):((CHARS[A2R||CH]||CHARS.ody).el||[]),ops=[];while(ops.length<F.length)ops.push(...sh(EN.map((x,i)=>i)));
+ F.forEach((n,k)=>{n.t='fight';n.used={};if(k<el.length){n.el=el[k]+1;n.o=100+el[k]}else n.o=ops[k-el.length]});
+ W.ev=ev;if(evMet()||ev.includes('occult'))W.oc=1;return W}
 /* the Occultist: at most once a journey, on OCP of the maps (about 1 journey in 3). evNew: this map opens a new journey, whatever G still holds */
 var OCP=.18,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
 {const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
@@ -11520,7 +11523,7 @@ var MONRDY=['ody','odin','wukong'];/* realms whose sleeper is painted (<im>_a, _
 /* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w; id = the last prize; he = the sleeper is a person;
    st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
 const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The giant',he:1,st:.07,o:'62% 12%',wz:1.12,wo:'8% 0%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
-EV.sleep={n:'Sleeping monster',edge:1,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
+EV.sleep={n:'Sleeping monster',ring:3,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
 LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
  odin:['Skrýmir','That is not a hill. Thor struck him three times with the hammer, and he only asked if a leaf had fallen.'],
  wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};
@@ -11625,7 +11628,7 @@ const armOf=r=>r&&r.arm?String(r.arm).split(','):[];
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(G&&s===G.p&&isC(c)&&s.bf.includes(c))for(const id of armOf(c.rec)){if(s.bf.some(a=>a.bd&&a.on===c.u&&a.id==id))continue;const a=mk(id);a.bd=1;a.on=c.u;a.sick=0;s.bf.push(a);if((AMU[id].k||'').includes('h'))c.sick=0}}catch(e){}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.arm&&!(sideOf(c)))armOf(c.rec).forEach(id=>L.push('<b>Always wears '+D[id][0]+'</b>: '+D[id][6]));return _t.apply(this,arguments)}}
 /* ---- the three places ---- */
-Object.assign(EV,{fates:{n:'The Fates',edge:0},armory:{n:'Armory',edge:1},godsend:{n:'Godsend',edge:0}});
+Object.assign(EV,{fates:{n:'The Fates',ring:1},armory:{n:'Armory',ring:2},godsend:{n:'Godsend',ring:2}});
 Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['✨','Godsend']});
 Object.assign(EVR,{
 fates:{ody:['The Three Fates','Clotho spins, Lachesis measures, Atropos holds the shears. One of these threads is yours.'],odin:['The Rune Carvers','At the well under Yggdrasil, three women carve what will be. They have left a little room.'],wukong:['The Book of Life and Death','He once struck his own name from these pages. The clerk has not forgotten, and slides you the brush.'],thoth:['The Seven Hathors','They stand at every cradle and name the fate that waits. Tonight they will hear you out.'],act3:['The Casting of Lots','The lot is cast into the lap. This once, you may choose how it is thrown.']},
