@@ -16,7 +16,9 @@ Until `den.js` is brought along, the painted den does not work on this branch. `
   - `G.evs={k:'bn',g:'dice',d:[rolls],t:total}`: the newest roll is the last in `d`. `evt0` rolls again, `evt1` stops (only from 10 up).
   - Result `{k:'dr',g:'dice',d,n}`: `n` = actions won (0, 1, 2; missing when over 12).
   - Wanted: earlier dice stay on the table in a row, each new one tumbles in beside them (up to 12 dice in the rarest case), a big running total, and 10 / 11 / 12 with their prizes in sight (nothing, 1 action, 2 actions). Tension on a 10; a heavy moment when it goes over 12 and 5 life goes. The dice should look like carved bone, so the name makes sense: dice were first made of knucklebones.
-- **High or Low**: unchanged, only "2 actions".
+- **High or Low** (`hilo`): "2 actions", and **the same cost is a redo** (Ben): neither right nor wrong.
+  - After a tie `G.evs` is a new `hilo` state with the same `n`: `tie` = the deck index of the card that tied, `q[n+1]` = the new card in its place, `tn` = ties so far. A later place in `q` can change too (small decks): go by `q`, not by the row you dealt at the start.
+  - Wanted: the tied card turns over so you see it costs the same, "The same cost. Guess again.", it is laid aside, and the host deals a new face-down card into the gap. Remove "The same counts as right."
 
 ## New games
 - **The Masked Four** (`mask`): takes a card (`dc`, only an Uncommon; `denOk`).

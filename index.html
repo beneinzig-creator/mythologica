@@ -11363,7 +11363,7 @@ const DEN={
  cut:['Cut the Deck','Nothing up front','Choose a card you want gone. '+DWT+': it leaves your deck. '+DLT+': it stays, and a random Common joins it',p=>p.recs.length<7?'Your library is too small.':''],
  cups:['Two Cups','A card, not a Legendary','Your card goes under one of 2 cups. '+DWT+': you find it and also get a copy. '+DLT+': you miss and it is gone',p=>p.recs.length<7?'Your library is too small.':p.recs.some(r=>['C','U','R'].includes(RAR[r.id])&&!evOnly(r))?'':'You have no card they want.'],
  pot:['Double or Nothing','1 action','Flip for it. '+DWT+': it becomes 2. '+DLT+': it is lost. Then take the 2, or flip once more for 4',()=>G.act<1?'You need 1 action.':''],
- hilo:['High or Low','Nothing up front','Will the next card of your deck cost more or less? 1 right: heal 3 life. 2 right: 2 actions. 3 right: a random Rare. One mistake and it is all gone',()=>''],
+ hilo:['High or Low','Nothing up front','Will the next card of your deck cost more or less? 1 right: heal 3 life. 2 right: 2 actions. 3 right: a random Rare. The same cost: another card is dealt and you guess again. One mistake and it is all gone',()=>''],
  mask:['The Masked Four','An Uncommon card','You see a Rare, an Uncommon and 2 Commons. They are turned over and shuffled, and the one you pick replaces your card. You may pay 3 life to look at one first',p=>p.recs.some(r=>denOk('mask',r))?'':'You have no Uncommon card.'],
  shot:['The Long Shot','2 max life, if you lose','Name a number from 1 to 4 and roll the four-sided die. If it comes up: a random Legendary. If not: you lose 2 max life',p=>p.max<10?'Your max life is too low.':'']};
 function denInit(nd){const u=nd.used;if(!u.gm)u.gm=sh(Object.keys(DEN)).slice(0,3);if(!u.pl)u.pl={}}
@@ -11379,6 +11379,13 @@ function denPlay(g){const nd=mkNode(),u=nd.used||(nd.used={}),p=G.p;denInit(nd);
  if(g=='pot'){denMark(g);G.act--;return denFlip(1)}
  if(g=='hilo'){denMark(g);return evGo({k:'hilo',q:sh(p.recs.map((r,i)=>i)).slice(0,4),n:0})}
  return evGo({k:'dc',g})}
+/* High or Low, the same cost (Ben, Dec 30): neither right nor wrong. The tied card is laid aside (out) and another takes its place; tie = the card just laid aside.
+   Laid-aside cards come back once the deck runs dry. If every card left costs the same there is nothing to guess: 0, and it counts as right */
+function denTie(S){const a=denCost(S.q[S.n]),seen=S.q.slice(0,S.n+1),all=G.p.recs.map((r,i)=>i).filter(i=>!seen.includes(i));if(!all.some(i=>denCost(i)!=a))return 0;
+ const x=S.q[S.n+1],later=S.q.slice(S.n+2),dif=L=>L.some(i=>denCost(i)!=a);let out=(S.out||[]).concat(x),L=all.filter(i=>!out.includes(i)&&!later.includes(i));if(!dif(L)){out=[x];L=all.filter(i=>i!=x&&!later.includes(i))}
+ /* the only different cards already lie further along the row: the tied card changes places with one of them */
+ let nx=sh(L)[0];if(!dif(L)){const j=later.findIndex(i=>denCost(i)!=a);nx=later[j];later[j]=x;out=[]}
+ return {k:'hilo',q:seen.concat(nx,later),n:S.n,out,tie:x,tn:(S.tn||0)+1}}
 /* Bones: S.d holds the rolls so far. Stopping is only offered from 10 up, 12 stops by itself */
 const denSum=d=>d.reduce((a,b)=>a+b,0);
 function denBone(d){d=d.concat(1+(Math.random()*6|0));const t=denSum(d);if(t>12){G.p.life-=5;return denRes('dice','Over 12','You rolled '+t+'. You lose 5 life.',{d})}return t==12?denBoneEnd(d):evGo({k:'bn',g:'dice',d,t})}
@@ -11409,14 +11416,14 @@ function denBt(b,S,i){const p=G.p;
   if(S.k=='cups'){const r=p.recs[S.i],w=Math.random()<DWIN,nm=D[r.id][0];if(w)p.recs.push({...r});else p.recs.splice(S.i,1);return denRes('cups',w?'You found it':'The wrong cup',w?nm+' comes back, with a copy.':nm+' is gone.',{show:r,lost:!w})}
   if(S.k=='pot'){if(i==0){G.act+=S.n;return denRes('pot','You take the pot','You take '+S.n+' actions.')}if(i==1)return denFlip(S.n);return}
   if(S.k=='hilo'){if(i==2){if(!S.n)return;if(S.n==1){const l=p.life;p.life=Math.min(Math.max(l,p.max),l+3);return denRes('hilo','You walk away','You heal '+(p.life-l)+' life.')}G.act+=2;return denRes('hilo','You walk away','You gain 2 actions.')}
-   const a=denCost(S.q[S.n]),c=denCost(S.q[S.n+1]),ok=i==0?c>=a:c<=a,r=p.recs[S.q[S.n+1]];if(!ok)return denRes('hilo','Wrong',D[r.id][0]+' costs '+c+'. You leave with nothing.',{show:r});
-   if(S.n==2){const n=nrMk(mkRandOf('R'));p.recs.push(n);return denRes('hilo','Three in a row',D[n.id][0]+' joins your deck.',{show:n})}return evGo({k:'hilo',q:S.q,n:S.n+1})}}}
+   const a=denCost(S.q[S.n]),c=denCost(S.q[S.n+1]),ok=i==0?c>=a:c<=a,r=p.recs[S.q[S.n+1]];if(i!=0&&i!=1)return;if(c==a){const t=denTie(S);if(t)return evGo(t)}if(!ok)return denRes('hilo','Wrong',D[r.id][0]+' costs '+c+'. You leave with nothing.',{show:r});
+   if(S.n==2){const n=nrMk(mkRandOf('R'));p.recs.push(n);return denRes('hilo','Three in a row',D[n.id][0]+' joins your deck.',{show:n})}return evGo({k:'hilo',q:S.q,n:S.n+1,out:S.out})}}}
 function renderDen(){const S=G.evs,p=G.p,dim=' style="opacity:.35"',g=DEN[S.g]||DEN[S.k]||DEN.anvil;let ttl='',sub='',h='',btn='';const big=(r,l)=>`<div class="big"${l?dim:''}>${card(mk(r.id,r),'v:0')}</div>`,B=(b,t,d)=>`<button class="b" data-b="${b}"${d?' disabled':''}>${t}</button>`;
  if(S.k=='dc'){ttl=S.g=='cut'?'Which card do you want gone?':S.g=='anvil'?'Which card goes on the anvil?':S.g=='mask'?'Which Uncommon do you put up?':'Which card goes under the cups?';sub=g[2]+'.';btn=B('evb','Back');h=p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c)).map(x=>`<div class="rmw mkw"${denOk(S.g,x.r)?` data-b="evc${x.i}"`:dim}>${card(x.c,'v:'+x.i)}</div>`).join('')}
  else if(S.k=='du'){const r=p.recs[S.i];ttl='The metal holds';sub='Choose the upgrade.';h=big(r);btn=S.o.map((o,j)=>B('evu'+j,koLabel(o,mk(r.id,r)))).join('')}
  else if(S.k=='cups'){ttl='Which cup?';sub='The cups stop moving.';h=`<div class="dcups"><button data-b="evt0" aria-label="Left cup"></button><button data-b="evt1" aria-label="Right cup"></button></div>`}
  else if(S.k=='pot'){ttl='The pot holds '+S.n+' actions';sub='The coin falls your way. Take it, or flip once more: '+DWT+' for '+S.n*2+', '+DLT+' for nothing.';h=`<div class="dpot">${S.n}</div>`;btn=B('evt0','Take it')+B('evt1','Flip for '+S.n*2)}
- else if(S.k=='hilo'){const r=p.recs[S.q[S.n]];ttl='This card costs '+denCost(S.q[S.n]);sub=(S.n?S.n+' right so far. ':'')+'Is the next one higher or lower? The same cost counts as right.';h=big(r);btn=B('evt0','Higher')+B('evt1','Lower')+(S.n?B('evt2',S.n==1?'Stop: heal 3 life':'Stop: 2 actions'):'')}
+ else if(S.k=='hilo'){const r=p.recs[S.q[S.n]];ttl='This card costs '+denCost(S.q[S.n]);sub=(S.tie!=null?D[p.recs[S.tie].id][0]+' costs the same. Another card is dealt. ':'')+(S.n?S.n+' right so far. ':'')+'Is the next one higher or lower?';h=big(r);btn=B('evt0','Higher')+B('evt1','Lower')+(S.n?B('evt2',S.n==1?'Stop: heal 3 life':'Stop: 2 actions'):'')}
  else if(S.k=='bn'){ttl='You have '+S.t;sub=S.t<10?'Roll again.':S.t==10?'Stop with nothing lost, or roll again.':'Stop and take 1 action, or roll again.';h=`<div class="ddice"><div><span>${denSum(S.d)}</span>${S.d.map(x=>`<i>${x}</i>`).join('')}</div></div>`;btn=B('evt0','Roll')+(S.t>9?B('evt1','Stop'):'')}
  else if(S.k=='sh'){ttl='Name a number';sub=g[2]+'.';btn=[0,1,2,3].map(i=>B('evt'+i,i+1)).join('')+B('evb','Back')}
  else if(S.k=='mk'){const nm=D[p.recs[S.i].id][0];ttl=!S.st?"The house's four":S.pk?'Look at which one?':'Pick one';sub=!S.st?'One of them will replace '+nm+'.':S.pk?'It costs 3 life.':'It replaces '+nm+'.';h=S.q.map((r,i)=>S.st&&S.see!=i?`<div class="rmw dmask" data-b="evt${i}"><u>${i+1}</u></div>`:`<div class="rmw mkw"${S.st?` data-b="evt${i}"`:''}>${card(mk(r.id,r),'v:'+i)}</div>`).join('');btn=!S.st?B('evt0','Turn them over'):S.see<0?B('evt4',S.pk?'Never mind':'Look at one (3 life)',p.life<=3):''}
