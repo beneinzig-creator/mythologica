@@ -10,7 +10,7 @@ _mo("const canBlock=(b,a)=>!b.tap&&","const canBlock=(b,a)=>!(a.swp&&pwr(b)<=2)&
 _mo("const canAtk=c=>{if(G&&G.aft","const canAtk=c=>{if(c.coil)return false;if(G&&G.aft")
 _mo("return msg(has(c,'k')?'Sentinels can only defend.'","return msg(c.coil?'Crushed in the coils: it can\\'t attack this turn.':has(c,'k')?'Sentinels can only defend.'")
 _mo("if(!canBlock(b,a))return msg('Only flyers can block a flyer.');","if(!canBlock(b,a))return msg(a.swp&&pwr(b)<=2?'The tail sweeps it aside: only army members with 3 or more power can block this turn.':'Only flyers can block a flyer.');")
-_mo("K=Object.keys(EV),pick=","K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),pick=")
+_mo("K=Object.keys(EV),oc=","K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),oc=")
 # the Pagoda Relic costs 0: say so on the card (other free modifiers are trumps, which show no cost)
 _mo("cc||d[2]!='E'||d[1]>0?`","cc||d[2]!='E'||d[1]>0||c.id=='pgrelic'?`")
 _JSMO=r"""

@@ -1,0 +1,13 @@
+{
+ "id": "ob_vein",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "One single object alone in the middle of the picture, filling about two thirds of it, lying or standing on nothing, on a fully transparent background: no ground, no shadow, no halo, crisp clean outline. Seen from the front and clearly from above, as it would look lying on a table before us. Take the hand, the light and the material from the six objects in the second row of the attached picture, which it will lie beside: dark rustic oil, matte, old, filthy, rusted, stained with dried and fresh dark blood, warm dim light from the upper left. No letters, no numbers, no table, nothing else. The object: a shallow, wide old SILVER dish, tarnished, with a simple hammered rim, only a little dark blood pooled in the bottom, the bare metal seen all round it; lying right across it, longer than the dish and standing out over both sides, a curved bloodletting KNIFE with a short crescent-shaped blade, its edge wet with red, and a dark horn handle wound with cord. A few drops of blood on the rim. The metal is cold silver grey, not bone, not a deep bowl.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "dr.png"
+ ]
+}
