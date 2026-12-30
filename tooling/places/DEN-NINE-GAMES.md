@@ -1,7 +1,7 @@
 # The Gambler's den with 9 games: brief for the painted screen
 
 Rules: `patch_events.py` (`DEN`, `DWH`, `denPlay`, `denBone`, `denMask`, `denBt`), all tested in `ut85_events.js`. They are Ben's; the painted screen (`den.js`) only draws.
-Until `den.js` is brought along, the painted den does not work on this branch. `?oldplaces` shows the plain screens, which do.
+The painted screen is built (`den.js`, 2026-12-30); how it works and what to change where is in ORACLE-AND-DEN.md. `?oldplaces` shows the plain screens.
 
 ## The whole den
 - **No more coins.** `used().co` and the three coins on the table are gone. Three of nine games lie there; each can be played once: `used().pl[game]` is 1 once played.
