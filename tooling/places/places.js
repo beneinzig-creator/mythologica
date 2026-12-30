@@ -72,7 +72,7 @@
  const drop=k=>{k.box.remove();cards=cards.filter(x=>x!=k);if(hov==k)hov=null};
  const clear=()=>{cards.slice().forEach(drop);hov=null};
  function put(k){const v=E.io(k.hv),w=lerp(k.w,Math.max(k.w,k.big||k.w),v),h=w*CH/CW;let x=k.x,y=k.y;if(v&&k.big){x=lerp(x,cl(x,w/2+10,V.W-w/2-10),v);y=lerp(y,cl(y,h/2+8,V.H-h/2-8),v)}
-  k.el.style.transform=k.ly>.001&&k.lq?lieT(k):`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) perspective(1500px) rotateX(${k.rx}deg) rotateY(${k.ry}deg) rotateZ(${k.rz*(1-v)}deg) scale(${(w/CW/ZM).toFixed(4)}) translate(-50%,-50%)`;k.el.style.opacity=k.o;k.box.style.zIndex=v>.02?60+Math.round(v*20):k.z;
+  k.el.style.transform=k.ly>.001&&k.lq?lieT(k):`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) perspective(1500px) rotateX(${k.rx}deg) rotateY(${k.ry}deg) rotateZ(${k.rz*(1-v)}deg) scale(${(w/CW/ZM).toFixed(4)}) translate(-50%,-50%)`;{/* see-through flattens a card, and one lying face down would show its front, mirrored: then the box around it fades instead */const d=Math.cos(k.ry*Math.PI/180)<0;k.el.style.opacity=d?1:k.o;k.box.style.opacity=d?k.o:''}k.box.style.zIndex=v>.02?60+Math.round(v*20):k.z;
   const H=cl(k.heat);if(H!=k._h){k._h=H;k.ht.style.opacity=H<.004?0:cl(H*1.5);k.ht.style.setProperty('--hb',(.35+H*1.5).toFixed(2))}const g=Math.max(H,k.gl);if(g!=k._g){k._g=g;k.el.style.setProperty('--gl',g.toFixed(3))}
   const cp=k.clip;if(cp!=k._c){k._c=cp;k.box.style.clipPath=cp||''}}
  // ---- what stands in the scene as its own thing: the spare logs, the hammer ----
