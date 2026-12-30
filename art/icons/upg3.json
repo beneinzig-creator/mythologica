@@ -1,0 +1,5 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Keep this exact same badge: same shield shape, size, position, rim, dents, crimson field, paint and light. Change only the emblem: instead of one gold chevron, exactly THREE thick raised gold chevrons pointing up, stacked one above the other with clear bands of dark crimson between them, together filling the field. Transparent background, no shadow.",
+ "ref": "u1.png"
+}
