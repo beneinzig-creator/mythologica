@@ -28,7 +28,7 @@ dvfury:['Divine Fury',0,'S',0,0,'','Your army members get +3/+3 this turn. Leave
 dvwave:['The Great Wave',0,'S',0,0,'',"Return all opposing army members to their owner's hand. Leaves your deck for good when played.",'🌊','N'],
 dvhorn:['Horn of Plenty',0,'S',0,0,'','Gain 3 mana. Draw 2 cards. Leaves your deck for good when played.','📯','N']});
 Object.assign(AMU,{arsand:{eq:0,p:1,h:1,k:'h'},arshld:{eq:0,h:4,k:'w'},arplat:{eq:0,p:2,h:3},arspr:{eq:0,p:3,h:1},arblad:{eq:0,p:2,h:1,k:'d'},arveno:{eq:0,p:1,h:1,k:'v'}});
-ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Godsend'});TS.dvbolt='x';const ARM0=ARMO.slice(),GOD0=GODS.slice();
+ARMO.forEach(k=>{RAR[k]='R';LORE[k]='Item'});GODS.forEach(k=>{RAR[k]='R';LORE[k]='Curio'});TS.dvbolt='x';const ARM0=ARMO.slice(),GOD0=GODS.slice();
 /* one use: the card is noted when played and taken out of the deck once the fight is over. During the fight only G knows, so Undo gives it back */
 const god1=f=>(s,o,t)=>{const c=CUR;f(s,o,t);if(c&&!c.burn){c.burn=1;const i=c.rec&&G.p.recs?G.p.recs.indexOf(c.rec):-1;if(i>=0)(G.gone=G.gone||[]).push(i);log(D[c.id][0]+' is spent, and gone for good.');try{window.godFx&&window.godFx(c)}catch(e){}}};
 Object.assign(FX,{
@@ -56,8 +56,8 @@ const armOf=r=>r&&r.arm?String(r.arm).split(','):[];
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);try{if(G&&s===G.p&&isC(c)&&s.bf.includes(c))for(const id of armOf(c.rec)){if(s.bf.some(a=>a.bd&&a.on===c.u&&a.id==id))continue;const a=mk(id);a.bd=1;a.on=c.u;a.sick=0;s.bf.push(a);if((AMU[id].k||'').includes('h'))c.sick=0}}catch(e){}return r}}
 {const _t=thFxp;thFxp=function(c,L){if(c&&c.rec&&c.rec.arm&&!(sideOf(c)))armOf(c.rec).forEach(id=>L.push('<b>Always wears '+D[id][0]+'</b>: '+D[id][6]));return _t.apply(this,arguments)}}
 /* ---- the three places ---- */
-Object.assign(EV,{fates:{n:'The Fates',edge:0},armory:{n:'Armory',edge:1},godsend:{n:'Godsend',edge:0}});
-Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['✨','Godsend']});
+Object.assign(EV,{fates:{n:'The Fates',edge:0},armory:{n:'Armory',edge:1},godsend:{n:'Traveling merchant',edge:0}});
+Object.assign(LOCN,{fates:['🧵','The Fates'],armory:['⚒️','Armory'],godsend:['🧺','Traveling merchant']});
 Object.assign(EVR,{
 fates:{ody:['The Three Fates','Clotho spins, Lachesis measures, Atropos holds the shears. One of these threads is yours.'],odin:['The Rune Carvers','At the well under Yggdrasil, three women carve what will be. They have left a little room.'],wukong:['The Book of Life and Death','He once struck his own name from these pages. The clerk has not forgotten, and slides you the brush.'],thoth:['The Seven Hathors','They stand at every cradle and name the fate that waits. Tonight they will hear you out.'],act3:['The Casting of Lots','The lot is cast into the lap. This once, you may choose how it is thrown.']},
 armory:{ody:['The Forge of Hephaestus','The lame smith does not look up. Three pieces lie finished beside the anvil.'],odin:['The Forge of Brokk and Sindri','Two dwarves made the hammer of Thor here, and it came out a little short in the handle.'],wukong:['The Armory of Aolai','He emptied it once to arm his monkeys. A few good pieces were overlooked.'],thoth:['The Arsenal of Neith','The goddess who weaves the world also keeps its arrows.'],act3:['The House of the Forest','King Solomon hung his golden shields here. Some still hang.']},

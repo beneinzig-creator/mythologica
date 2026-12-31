@@ -9,7 +9,7 @@ const ctx=vm.createContext({innerWidth:1280,innerHeight:720,sendBeacon:()=>0,fet
 vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
 
 
-const EV_=JSON.parse(R('JSON.stringify([...EVO])'));ok('the list holds every event card ('+EV_.length+')',EV_.length>50&&R(`[...EVO].every(id=>D[id])`)&&R(`Object.keys(D).filter(k=>['Item','Godsend','Demon','Curse'].includes(LORE[k])&&RAR[k]!='L').every(k=>EVO.has(k)||POOL.includes(k)||!GODS.concat(ARMO,EVX,EVG,EVL,EVD).includes(k))`));
+const EV_=JSON.parse(R('JSON.stringify([...EVO])'));ok('the list holds every event card ('+EV_.length+')',EV_.length>50&&R(`[...EVO].every(id=>D[id])`)&&R(`Object.keys(D).filter(k=>['Item','Curio','Demon','Curse'].includes(LORE[k])&&RAR[k]!='L').every(k=>EVO.has(k)||POOL.includes(k)||!GODS.concat(ARMO,EVX,EVG,EVL,EVD).includes(k))`));
 for(const h of ['ody','odin','wukong','thoth']){R(`setChar('${h}')`);ok(h+': no card of the hero\'s own is on it',R(`POOL.every(x=>!EVO.has(x))`))}
 const at=(t,act=3)=>R(`setChar('ody');G=null;do{newRun()}while(!G.web.ev.includes('${t}'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=20;G.act=${act};var ND=G.web.nodes.find(n=>n.t=='${t}');G.pos=ND.id;G.phase='loc';render();G.p.recs.push(nrMk('gshade'),nrMk('bjar'));var IS=G.p.recs.length-2,IJ=G.p.recs.length-1,N0=G.p.recs.length`);
 const same=()=>R(`G.p.recs.length==N0&&G.p.recs[IS].k==0&&G.p.recs[IS].a==0&&!G.p.recs[IS].bl&&!G.p.recs[IS].arm`);

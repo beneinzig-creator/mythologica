@@ -34,7 +34,7 @@
   // see events2.js. X, FY: where the three things lie; LY: their names; anv: where the card is hammered, ham: where the hammer rests
   fates:{k:12,ttl:'The Fates',cam:{ox:0,oy:-10,z:.02},from:{z:-.18,y:.05,x:-.08},env:{},lamps:[{X:340,Y:1190,r:.55,c:[.12,.055,.015]}],spots:[]},
   armory:{k:13,ttl:'Armory',cam:{ox:0,oy:40,z:.02},from:{z:-.18,y:.05,x:.10},env:{},X:[620,1536,2452],FY:1310,LY:1352,anv:[1536,1330],ham:[822,722],lamps:[{X:1660,Y:640,r:1.0,c:[.10,.030,.008]}],spots:[]},
-  godsend:{k:14,ttl:'Godsend',cam:{ox:0,oy:30,z:.02},from:{z:-.16,y:.05,x:-.08},env:{},X:[900,1540,2180],FY:1175,LY:1236,lamps:[{X:1536,Y:1050,r:.8,c:[.05,.035,.016]}],spots:[]}};
+  godsend:{k:14,ttl:'Traveling merchant',cam:{ox:0,oy:30,z:.02},from:{z:-.16,y:.05,x:-.08},env:{},X:[900,1540,2180],FY:1175,LY:1236,lamps:[{X:1536,Y:1050,r:.8,c:[.05,.035,.016]}],spots:[]}};
  // where things stand in the other worlds' paintings
  const RC={ody:{},odin:{
    camp:{cam:{ox:170,z:.02},env:{sea:[.33,.492,.74,.556],hz:.485},fire:[1523,1120],logs:[[2500,1262],[2660,1216]],lamps:[{X:1523,Y:1030,r:1.05,c:[.44,.19,.055]}],spots:[{X:2590,Y:1352,hit:[[1523,950,520,440],[2590,1240,330,150]],lamp:[2570,1270,.5]}]},
