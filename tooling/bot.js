@@ -551,7 +551,15 @@ function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if
   else if(k=='soul'){bt('evc'+L[0]);bt('evc'+L[L.length-1])}else{bt('evc'+(k=='pact'?L.slice().sort((a,b)=>cost(mk(p.recs[b].id,p.recs[b]))-cost(mk(p.recs[a].id,p.recs[a])))[0]:L[L.length-1]));for(let q=0;q<2&&G.phase=='evt';q++)bt('evu0')}
   if(G.phase=='evt')bt('evb')}}
 function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r.id]==null?5:RATE[x.r.id])+(RAR[x.r.id]=='L'?2:0)+x.r.k*.5;if(v-(x.cu?EVBAD[x.cu]:0)>=5)bt('evst'+i)})}
-function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
+/* the six events of patch_events3 */
+function botE3(nd){const p=G.p,worst=n=>p.recs.map((r,i)=>i).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,n);
+ if(nd.t=='star'){bt('evspower');bt('evp'+[0,1,2].sort((a,b)=>botMkVal(E3ST[b])-botMkVal(E3ST[a]))[0])}
+ else if(nd.t=='feast')bt('evswine');else if(nd.t=='comp')bt(G.cmp?'evsagain':'evsnfierce');else if(nd.t=='winds')bt('evswsouth');
+ else if(nd.t=='river'){bt('evsdrink3');if(G.phase=='evt'){worst(Math.min(5,G.evs.max)).forEach(i=>bt('evc'+i));bt('evk')}}
+ else{const o=evOpts(nd).filter(x=>!x[4]);if(o.length)bt('evs'+(o.find(x=>x[0]=='ofew'||x[0]=='oglory')||o[0])[0])}}
+/* a reward of an oath that asks something on the map */
+function botE3Pick(){const p=G.p,S=G.evs;if(S.e3=='cp'){const i=p.recs.map((r,i)=>i).filter(i=>e3Cp(p.recs[i])).sort((a,b)=>botRv(p.recs[b])-botRv(p.recs[a]))[0];return bt(i==null?'evb':'evc'+i)}p.recs.map((r,i)=>i).filter(i=>!evBound(p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,S.max).forEach(i=>bt('evc'+i));bt(S.sel.length?'evk':'evb')}
+function botEvent(){if(G.phase=='evt'&&G.evs&&G.evs.e3)return botE3Pick();const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
  for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
   if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
   else if(nd.t=='fount')bt(p.life<=p.max-12?'evsbathe':'evsdrink');
@@ -561,6 +569,7 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
   else if(nd.t=='fates')bt('evsweave');
   else if(nd.t=='godsend'||nd.t=='armory'){const L=evThree(nd),j=L.map((x,j)=>j).sort((a,b)=>botMkVal(L[b])-botMkVal(L[a]))[0];bt('evst'+j);if(G.phase=='evt'){const w=evArmy().sort((a,b)=>b.c.a+b.c.d-a.c.a-a.c.d)[0];if(w)bt('evc'+w.i)}if(!u.t)break}
   else if(nd.t=='sleep'){if((u.st||0)>1)break;bt('evscreep');if(u.t)break}
+  else if(typeof E3T!='undefined'&&E3T.includes(nd.t)){botE3(nd);break}
   else if(nd.t=='oracle')break;else if(nd.t=='cache'||nd.t=='grave'){botLoot(nd);break}
   else{botDen(nd);break}
   for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}
@@ -568,8 +577,9 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
 {const _bl=botLoc;botLoc=function(){const nd=G.web.nodes[G.pos];return nd&&typeof EV!='undefined'&&EV[nd.t]?botEvent():_bl.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(typeof EV!='undefined'&&EV[n.t])return n.done||n.skip?0:n.t=='den'?(G.act>=1?6:0):n.t=='oracle'?3:10;return _bs.apply(this,arguments)}}
 {const _bs=botScore;botScore=function(n){if(G.mkParcel&&n.id==G.mkParcel.to)return 14;return _bs.apply(this,arguments)}}
-function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','anvil','cut','dice','wheel','cups'].find(k=>u.gm.includes(k)&&!DEN[k][3](p)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
- const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
+function botDen(nd){const p=G.p,u=nd.used;denInit(nd);for(let g=0;g<30&&!u.t;g++){if(G.phase=='loc'){const k=['pot','hilo','mask','anvil','cut','dice','wheel','shot','cups'].find(k=>u.gm.includes(k)&&!denWhy(k)&&(k!='dice'||p.life>p.max*.4));if(!k)return;bt('evs'+k);if(G.phase=='loc')return;continue}
+ const S=G.evs;if(S.k=='dr')bt('evk');else if(S.k=='du')bt('evu0');else if(S.k=='cups')bt('evt0');else if(S.k=='bn')bt(S.t<11?'evt0':'evt1');else if(S.k=='sh')bt('evt0');else if(S.k=='mk'){const R=S.see>=0&&RAR[S.q[S.see].id];bt(!S.st?'evt0':S.pk?'evt0':R=='R'||R=='U'?'evt'+S.see:S.see<0&&p.life>p.max*.6?'evt4':'evt1')}
+ else if(S.k=='pot')bt(S.n<2?'evt1':'evt0');else if(S.k=='hilo')bt(S.n>1?'evt2':denCost(S.q[S.n])<=2?'evt0':'evt1');
  else{const i=p.recs.map((r,i)=>i).filter(i=>denOk(S.g,p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b]))[0];bt('evc'+i)}}}
 
 /* a place that is not a fight asks first (patch_passby): stop where there is something to gain, otherwise pass and leave it for later */

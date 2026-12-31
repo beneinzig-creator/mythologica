@@ -47,6 +47,7 @@ const MKB=()=>{const n=R('G.p.recs.length');const a=['mkb','mkc','mkx','mks','mk
      if(/mkt|market/.test(nd)&&rnd(3)){const nD=R('mkDeals(mkNode()).length');R(`bt('mkd${rnd(Math.max(1,nD))}')`);if(R("G.phase")=='mkt'){mk++;for(let k=0;k<40&&R("G.phase")=='mkt';k++){const b=MKB();R(`bt('${b[rnd(b.length)]}')`);const v=R('JSON.stringify(FZ_INV())');if(v!='[]')add('market: '+JSON.parse(v)[0],h)}
        if(R("G.phase")=='mkt'){R("bt('mkb')");if(R("G.phase")=='mkt'){const st=R('G.mk&&G.mk.step');if(st=='give')add('market: Back does not leave the give step',h);R('mkDone()')}}}}
      if(R('G.phase')=='loc')R('botLoc()')}
+    else if(ph=='evt')R('botEvent()');
     else if(ph=='mkt'){const b=MKB();R(`bt('${b[rnd(b.length)]}')`);if(rnd(20)==0)R("bt('mkb')");if(same>50)R('mkDone()')}
     else if(ph=='map'){if(R('G.act')<=0)R('G.act+=2');R('botMap()')}
     else if(ph=='otg')R('otgOffer()');else if(ph=='bossp')R('bossPick(G.bs[Math.random()*2|0])');
