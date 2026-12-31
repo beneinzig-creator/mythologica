@@ -109,9 +109,11 @@ const monPc=st=>Math.round(MONW[st]*100)+'%',monP=st=>['an upgraded Uncommon car
 /* nd.used: st = steps taken, loot = card records taken but not yet yours, t = over, woke = it woke */
 function monPrize(st){if(st==2)return nrMk(monR().id);const cls=st?'R':'U',L=mkPoolR(cls).filter(id=>mkUpgable(nrMk(id))),r=nrMk(L.length?mkAny(L):mkRandOf(cls)),o=mkUpgable(r)?sh(upgOpts(r))[0]:null;if(o!=null){KO[o][1](r);r.k++}return r}
 function monKeep(u){G.p.recs.push(...u.loot);u.t=1}
+/* taking a card, the last prize, and the waking make a sound */
+const monSnd=(...L)=>{try{L.forEach(n=>n&&SFX.play(n))}catch(e){}};
 function monStart(k){const u=mkNode().used||(mkNode().used={}),st=u.st||0;if(u.t||k!='creep'||st>2)return render();u.loot=u.loot||[];
- if(Math.random()<MONW[st]){const n=u.loot.length;u.loot=[];u.woke=1;u.t=1;return evGo({k:'mw',n})}
- const r=monPrize(st);u.loot.push(r);u.st=st+1;if(st==2){monKeep(u);return evEnd(monR().nm+' never woke. '+D[monR().id][0]+' is yours, and so is everything else you took.')}
+ if(Math.random()<MONW[st]){const n=u.loot.length;u.loot=[];u.woke=1;u.t=1;monSnd('stamp','hurt');return evGo({k:'mw',n})}
+ const r=monPrize(st);u.loot.push(r);u.st=st+1;monSnd('slide',st==2&&'chime');if(st==2){monKeep(u);return evEnd(monR().nm+' never woke. '+D[monR().id][0]+' is yours, and so is everything else you took.')}
  G.hubMsg=monIt(1)+' sleeps on. You take '+D[r.id][0]+'.';render()}
 function monFight(){const nd=mkNode();nd.t='fight';nd.mon=1;nd.o=100+MONI;nd.el=MONI+1;G.evs=0;G.phase='map';G.hubMsg='';G.rt[G.fi]=nd.o;G.elt=nd.el;return fight()}
 {const _s=evStart;evStart=function(k){return mkNode().t=='sleep'?monStart(k):_s.apply(this,arguments)}}
