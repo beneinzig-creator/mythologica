@@ -4,10 +4,10 @@ let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const ctx=vm.createContext({window:{},console:{log(){},warn(){}},setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}}});
 vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
-const go=n=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;G.rt[0]=EN.findIndex(e=>e.n==${JSON.stringify(n)});fight();G.phase='main'`);
+const go=n=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;if(!EN.some(e=>e.n==${JSON.stringify(n)})){EN.length=0;EN.push(...A2O.odin.en)}G.rt[0]=EN.findIndex(e=>e.n==${JSON.stringify(n)});fight();G.phase='main'`);
 go("Hel's Legion");
 ok("Hel's Legion opens with Naglfar, not Corpse-Cold",R(`G.e.hand.some(x=>x.id=='naglf')&&!G.e.hand.some(x=>x.id=='corp')`));
-ok('deck: Draugr, Wights, Garm, Nidhogg, Hel, Grasp',R(`(()=>{const L=EN.find(e=>e.n=="Hel's Legion").d;return ['draug','wight','garm','nidh','hel','hgrasp'].every(i=>L.includes(i))&&!L.includes('hgrd')})()`));
+ok('deck: Draugr, Wights, Garm, Helhest, Hel, Grasp',R(`(()=>{const L=EN.find(e=>e.n=="Hel's Legion").d;return ['draug','wight','garm','helho','hel','hgrasp'].every(i=>L.includes(i))&&!L.includes('hgrd')})()`));
 R(`G.e.bf=[mk('naglf')];G.p.bf=[];G.e.gy=[];G.p.gy=[];G.e.corpses=0;var k1=mk('skul');G.p.bf.push(k1);fDestroy(k1);sweep()`);
 ok('a real death adds a corpse',R('G.e.corpses')==1);
 R(`var w1=mk('wight');G.e.bf.push(w1);offer(G.e,w1)`);ok('an offered army member adds no corpse (no Hel)',R('G.e.corpses')==1);
@@ -19,8 +19,8 @@ R(`G.e.bf=[mk('naglf')];G.e.corpses=2;G.e.gy=[mk('draug')];var big=mk('fenr');G.
 ok('at 3 corpses the highest-health card in either graveyard rises for Hel',R('G.e.bf.includes(big)')&&R('big.risen')==1&&R('G.e.corpses')==0);
 ok('the risen card is no longer in the graveyard',!R('G.p.gy.includes(big)'));
 R(`fDestroy(big);sweep()`);ok("a Risen card that dies goes back to its owner's graveyard",R('G.p.gy.includes(big)')&&!R('G.e.gy.includes(big)'));
-R(`G.e.bf=[mk('naglf')];G.e.corpses=0;var nd=mk('nidh');G.e.bf.push(nd);var a0=pw(nd);var v2=mk('skul');G.p.bf=[v2];fDestroy(v2);sweep()`);
-ok('Nidhogg: Flying, +1/+1 per corpse',R("D.nidh[5]").includes('f')&&!R("D.nidh[5]").includes('v')&&R('pw(nd)')==R('a0')+1);
+R(`G.e.bf=[mk('naglf')];G.e.corpses=0;var nd=mk('helho');G.e.bf.push(nd);var a0=pw(nd);var v2=mk('skul');G.p.bf=[v2];fDestroy(v2);sweep()`);
+ok('Helhest: +1/+1 per corpse',R('pw(nd)')==R('a0')+1);
 R(`var dr=mk('draug');G.e.bf=[dr];G.e.hand=[];fDestroy(dr);sweep()`);ok('Draugr: a Draugr goes into your hand',R(`G.e.hand.filter(x=>x.id=='draug').length`)==1&&!R('D.draug2')||R(`G.e.hand.filter(x=>x.id=='draug').length`)==1);
 ok('Draugr text',R('D.draug[6]')=='When it dies, a Draugr goes into your hand.');
 R(`var gm=mk('garm');G.e.bf=[gm];var gt=mk('skul');gt.d=20;G.p.bf=[gt];G.cmb={side:'e',atk:[gm.u],blk:{[gm.u]:gt.u}};try{resolve()}catch(e){}`);

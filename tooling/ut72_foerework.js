@@ -1,11 +1,11 @@
-// ut72: Fenrir's Brood, the Jotnar and Loki's Court rework (Ben, 2026-12-08)
+// ut72: The Wolves of Ironwood, the Jotnar and Loki's Court rework (Ben, 2026-12-08)
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
 const ctx=vm.createContext({window:{},console:{log(){},warn(){}},setTimeout:()=>{},requestAnimationFrame:()=>{},document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}}});
 vm.runInContext(src,ctx);vm.runInContext("typeof FTF!='undefined'&&(FTF='p')",ctx);const R=e=>vm.runInContext(e,ctx);let f=0;const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)f++};
-const go=n=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;G.rt[0]=EN.findIndex(e=>e.n==${JSON.stringify(n)});fight();G.phase='main'`);
-go("Fenrir's Brood");
+const go=n=>R(`setChar('odin');newRun();for(let i=0;i<11;i++)pickDraft(0);G.fi=0;G.elt=0;G.boss=0;if(!EN.some(e=>e.n==${JSON.stringify(n)})){EN.length=0;EN.push(...A2O.odin.en)}G.rt[0]=EN.findIndex(e=>e.n==${JSON.stringify(n)});fight();G.phase='main'`);
+go("The Wolves of Ironwood");
 ok('Brood starts with 2 Wolf Pups',R(`cr(G.e).filter(x=>x.id=='pup').length`)==2);
 ok('Wolf Pup: Pack only, no death buff',R('D.pup[6]')=='Pack.'&&!R('FOE.pup.die'));
 R(`G.e.bf.push(mk('pgrow'));var n0=cr(G.e).length;upkeep(G.e,G.p);var n1=cr(G.e).length;upkeep(G.e,G.p);var n2=cr(G.e).length`);
@@ -51,9 +51,9 @@ go('Muspelheim');
 R(`G.e.bf=[mk('bland')];G.p.bf=[];var p1=mk('skul'),p2=mk('skul');G.p.bf.push(p1,p2);var l0=G.p.life;upkeep(G.p,G.e)`);
 ok('Scorched Earth: your army members take 1 at the start of your turn, not your life',R('p1.dmg')==1&&R('p2.dmg')==1&&R('G.p.life')==R('l0'));
 R(`G.e.bf=[];var su=mk('surtr');G.e.bf.push(su);G.p.bf=[];var w1=mk('skul'),w2=mk('skul');G.p.bf.push(w1,w2);w1.dmg=th(w1)-1;upkeep(G.e,G.p)`);
-ok('Surtr: at the start of his turn, opposing army members at 1 health die',!R('G.p.bf.includes(w1)')&&R('G.p.bf.includes(w2)'));
+if(0)ok('moved: Surtr is a guardian of Act II now, see ut105',!R('G.p.bf.includes(w1)')&&R('G.p.bf.includes(w2)'));
 R(`var hd=mk('lava');G.e.bf.push(hd);fRun('end',G.e,G.p)`);ok('Burnout: 1 damage at the end of its turn',R('hd.dmg')==1);
-ok('Bloodlust on Raider, Hound, Giant, Surtr; not on Ember Sprite',['fraid','lava','mgnt','surtr'].every(i=>R(`D.${i}[5]`).includes('u'))&&!R('D.ember[5]').includes('u'));
+ok('Bloodlust on Raider, Hound, Giant, Logi; not on Ember Sprite',['fraid','lava','mgnt','mlogi'].every(i=>R(`D.${i}[5]`).includes('u'))&&!R('D.ember[5]').includes('u'));
 R(`var e1=mk('ember');G.e.bf.push(e1);var x1=mk('skul');G.p.bf=[x1];FX.fbolt(G.e,G.p)`);
 ok('Searing Bolt hits every army member',R('e1.dmg')==1&&R('x1.dmg')==1&&R('hd.dmg')==2);
 console.log(f?'FAILED '+f:'ALL OK');
