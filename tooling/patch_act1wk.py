@@ -158,11 +158,11 @@ a1Mana('a1brea',(s,o)=>cr(o).some(x=>x.blind),'an opposing army member is blinde
 F('a1sand',{c:1,t:'At the end of your turn, each blinded opposing army member takes 1 damage.',end:(s,o)=>{const L=cr(o).filter(x=>x.blind);L.forEach(x=>{x.dmg++});if(L.length)log('Sand in every eye: 1 damage to each blinded army member.')},ai:s=>a1One('a1sand',s)});
 F('a1carr',{c:1,t:"Return target opposing army member that costs 2 or less to its owner's hand.",fx:(s,o,t)=>{bounce(t);log(fNm(t)+' is carried off in the wind.')},ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>D[x.id][1]<=2));return t&&ev(t)>=3?{s:3+ev(t)*.7,t}:null}});
 a1Item('a1fork',2,1);
-a1T('ygale',{c:1});
-a1T('ygen',{c:3,a:4,h:5});a1T('ytig',{a:3,h:3});a1T('ydef',{a:3,h:4});
-a1Deck('The Yellow Wind Ridge',{d:'ybat:3,a1mart:2,ytig:2,ydef:2,a1cub,ygen:2,ygale,a1brea:2,a1sand,a1carr,a1fork',
+a1T('ygale',{c:1,t:'Each opposing army member takes 1 damage, or 2 if it is blinded.',fx:(s,o)=>{cr(o).forEach(x=>{x.dmg+=x.blind?2:1});log('The Three-Sacrifice Gale: 1 damage to each opposing army member, 2 to the blinded.')},ai:(s,o)=>{const L=cr(o),d=x=>x.blind?2:1,k=L.filter(x=>fHp(x)<=d(x));return L.length>=3||k.length?{s:2+L.reduce((n,x)=>n+d(x),0)*1.3+k.reduce((n,x)=>n+ev(x)*1.6,0)}:null}});
+a1T('ygen',{c:3,a:4,h:5});a1T('ybat',{a:2,h:2});a1T('ytig',{a:3,h:3});a1T('ydef',{a:3,h:4});
+a1Deck('The Yellow Wind Ridge',{d:'ybat:3,a1mart,ytig:2,ydef:2,a1cub:2,ygen:2,ygale,a1brea:2,a1sand,a1carr,a1fork',
  hint:"Everything they have charges, and whoever is blinded can't block until the end of your next turn. Kill the Yellow Wind Monster and everyone can see again.",
- ai:{d:1.8,k:.3,l:.5,fod:['a1mart'],want:e=>['ygen']}});
+ ai:{d:1.2,k:.55,l:.5,fod:['a1mart'],want:e=>['ygen']}});
 
 /* ========== Erlang Shen ========== */
 function fPredator(s,o,x){const er=s.bf.find(y=>isId(y,'eerl')),t=er||fLow(cr(s));if(!t)return;const want=pw(x)+1;if(pw(t)<want)t.pa+=want-pw(t);t.pred=1;

@@ -40,6 +40,7 @@ R(`var p0=pwr(b);P(G.e,'a1fox')`);ok('the Grandmother weakens the called',R(`p0-
 R(`T0('wukong','decree');G.e.mana=0;CAST('a1roll')`);ok('Muster Roll: 1 mana alone',R(`G.e.mana`)==1);R(`P(G.e,'hsd');P(G.e,'hsd');CAST('a1roll')`);ok('and 2 with two soldiers',R(`G.e.mana`)==3);
 R(`T0('wukong','sfire');var l=G.p.life;UP()`);ok('Red Boy: no cart, no fire',R(`G.p.life`)==R(`l`));R(`P(G.e,'rimp');UP()`);ok('a cart burns for 1',R(`l-G.p.life`)==1);
 R(`T0('wukong','bone');var b=big(),s=sml();CAST('a1lett')`);ok('White Bone: the letter gives guilt and draws',R(`G.p.guilt`)==1&&R(`G.e.hand.length`)==1);R(`CAST('a1lett')`);ok('at 2 guilt the strongest is sent away',!R(`G.p.bf.includes(b)`)&&R(`G.p.bf.includes(s)`));
+R(`T0('wukong','ywind');var b=big(),s=sml();b.blind=1;CAST('ygale')`);ok('The Gale: 1 damage to everyone, 2 to the blinded',R(`b.dmg`)==2&&(!R(`G.p.bf.includes(s)`)||R(`s.dmg`)==1));
 R(`T0('wukong','ywind');var b=big();P(G.e,'ygen');P(G.e,'a1sand');ENDT()`);ok('Yellow Wind: sand hurts the blinded',R(`b.blind`)&&R(`b.dmg`)==1);
 R(`T0('wukong','eye');var g=P(G.e,'a1grass');P(G.e,'a1mast');var h0=th(g);fPredator(G.e,G.p,big())`);ok('Erlang: a predator is stronger by 1, and tougher with the Master',R(`cr(G.e).some(x=>x.pred&&pw(x)>=4)`),R(`cr(G.e).map(x=>[x.id,pw(x),th(x)])`));
 R(`T0('wukong','ifan');P(G.e,'a1grud');var s=sml(),l=G.p.life;UP()`);ok('Iron Fan: with nothing big, the newest goes back to hand',!R(`G.p.bf.includes(s)`)&&R(`G.p.hand.length`)==1&&R(`l-G.p.life`)==2);

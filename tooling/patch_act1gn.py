@@ -69,12 +69,12 @@ a1Mana('a1grain',s=>a1Phx(s)>=2,'you have 2 or more Phalanx army members','The s
 F('a1fire',{c:1,t:'Your opponent loses 1 life for each Phalanx army member you have.',fx:(s,o)=>fHurt(o,a1Phx(s),'Fire to the ships! '),ai:(s,o)=>{const n=a1Phx(s);return n>=3||n>=o.life?{s:n>=o.life?60:4+n*2}:null}});
 a1Hit('a1stone',3);a1Item('a1arm',1,3,null,x=>x.id=='hector'?6:0);
 a1T('walls',{t:'Ward. While you have an untapped Phalanx army member, attacking costs your opponent 1 mana per army member they attack with.'});
-a1T('hector',{c:4,a:5,h:5,f:'phz',t:'Charge. Attacks each turn if able. When it enters, your other Phalanx army members get +1/+1 permanently.'});
-a1T('priam',{c:1});a1T('hmil',{a:2,h:3});a1T('hspr',{a:3,h:4});
+a1T('hector',{c:3,a:4,h:5,f:'phz',t:'Charge. Attacks each turn if able. When it enters, your other Phalanx army members get +1/+1 permanently.'});
+a1T('priam',{c:1});a1T('hmil',{a:2,h:3});a1T('hspr',{a:3,h:4});a1T('hgua',{c:2,a:3,h:4});
 TRC.walls=s=>{const n=a1Wall(s);return n?'On the walls: '+n+'.':'Nobody is on the walls.'};TRCN.walls='tower';
 a1Deck('Hector, Tamer of Horses',{d:'hmil:3,hspr:2,hgua:2,a1andr:2,hchar,a1paris,a1aen,hector:2,priam,a1stone,a1fire,a1grain:2,a1arm',
  hint:'While an untapped Phalanx army member stands on the walls, each of your attackers costs 1 mana. Tap or kill the ones on the wall, then attack with everything.',
- ai:{agg:1,d:1.8,k:.4,l:.6,fod:['a1andr'],want:e=>['hector','a1aen']}});
+ ai:{agg:1,d:1.2,k:.6,l:.6,fod:['a1andr'],want:e=>['hector','a1aen']}});
 
 /* ========== Scylla ========== */
 const a1Hd=x=>!!x&&['sh1','sh2','sh3','sh4'].includes(x.id);
