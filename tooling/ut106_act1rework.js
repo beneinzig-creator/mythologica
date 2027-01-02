@@ -46,11 +46,12 @@ R(`T0('wukong','ifan');P(G.e,'a1grud');var s=sml(),l=G.p.life;UP()`);ok('Iron Fa
 R(`var c=mk('titan');c.sick=0;G.p.bf.push(c);UP()`);ok('the fan rests every other turn',R(`G.p.bf.includes(c)`));
 R(`T0('wukong','mtrump');G.p.deck=[mk('spearc')];G.e.mana=0;UP()`);ok('Macaque: a stolen spell is 1 mana',R(`G.e.mana`)==1&&!R(`G.p.deck.length`));
 R(`var b=big();CAST('a1two')`);ok('Two Sages copies the strongest',R(`cr(G.e).some(x=>isId(x,'mino'))`));
-R(`T0('wukong','bfury');G.e.deck.push(mk('bdk'));G.e.rage=BRG-1;CAST('a1goad')`);ok('Bull: full rage brings the King as the white bull',R(`cr(G.e).some(x=>x.id=='bdk'&&x.white)`),R(`cr(G.e).map(x=>x.id)`));
+R(`T0('wukong','bfury');G.e.deck.push(mk('bdk'));G.e.brage=BRG-1;CAST('a1goad')`);ok('Bull: full rage brings the King as the white bull',R(`cr(G.e).some(x=>x.id=='bdk'&&x.white)`),R(`cr(G.e).map(x=>x.id)`));
 R(`T0('wukong','palm');G.e.mana=0;CAST('a1cloud');P(G.e,'pfin');CAST('a1cloud')`);ok('Palm: clouds give 1, then 2 with a Finger',R(`G.e.mana`)==3);
 R(`T0('wukong','sfire');var a=big(),b=P(G.e,'hsd');FIGHT(G.p,[a],{[a.u]:b.u})`);ok('Red Boy: an attacker he blocks is scorched too',R(`a.dmg`)==R(`pw(b)`)+1,R(`[a.dmg,pw(b)]`));
 R(`T0('wukong','eye');var g=P(G.e,'a1grass'),g0=pw(g);enter(G.p,mk('wmonk'))`);ok('Erlang: cheap army members do not wake the eye',R(`pw(g)`)==R(`g0`)&&R(`D.wmonk[1]`)<2);
 R(`enter(G.p,mk('mino'))`);ok('bigger ones do',R(`g.pred`)==1);
+R(`T0('wukong','bfury');fRage(G.e,3);UP();UP()`);ok('the rage stays from turn to turn',R(`G.e.brage`)==3);
 // ---- Odysseus ----
 R(`T0('ody','cup');var b=big(),s=sml();UP();circeStart()`);ok('Circe: the strongest becomes a Swine',R(`cr(G.p).some(x=>x.id=='swine'&&x.orig===b)`));
 R(`P(G.e,'a1loom');var h=G.e.hand.length;UP()`);ok('the loom draws while there is a Swine',R(`G.e.hand.length-h`)==1);

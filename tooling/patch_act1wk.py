@@ -6,10 +6,12 @@ _a2("sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);","sv=c=>D[c.id][9]+(c.rec?c.rec.s:0)+(S
 _a2("function applyRealm(r){","var SVX={};/* offering values that depend on the board */\nfunction applyRealm(r){")
 # the Bull Demon King comes by himself when the rage is full
 _a2("const fRage=(s,n)=>{s.rage=(s.rage||0)+n;log('The Bull Demon King\\'s rage grows ('+Math.min(4,s.rage)+' of 4).');if(s.rage>=4)cr(s).filter(x=>isId(x,'bdk')).forEach(fWhite)};",
- "const BRG=6;const fRage=(s,n)=>{const was=s.rage||0;s.rage=was+n;if(was<BRG)log('The Bull Demon King\\'s rage grows ('+Math.min(BRG,s.rage)+' of '+BRG+').');if(s.rage>=BRG){if(was<BRG&&!s.bf.some(x=>isId(x,'bdk')))a1Come(s,'bdk','The Bull Demon King has had enough: he comes out himself.');cr(s).filter(x=>isId(x,'bdk')).forEach(fWhite)}};")
+ "const BRG=6;const fRage=(s,n)=>{const was=s.brage||0;s.brage=was+n;if(was<BRG)log('The Bull Demon King\\'s rage grows ('+Math.min(BRG,s.brage)+' of '+BRG+').');if(s.brage>=BRG){if(was<BRG&&!s.bf.some(x=>isId(x,'bdk')))a1Come(s,'bdk','The Bull Demon King has had enough: he comes out himself.');cr(s).filter(x=>isId(x,'bdk')).forEach(fWhite)}};")
 _a2("c.white=1;c.pa+=4;c.pd+=4;fKey(c,'b')","c.white=1;c.pa+=2;c.pd+=2;fKey(c,'b')")
-_a2("bfury:s=>s.white?'The white bull is loose.':'Rage: '+Math.min(4,s.rage||0)+' of 4.'","bfury:s=>cr(s).some(x=>x.white)?'The white bull is loose.':'Rage: '+Math.min(6,s.rage||0)+' of 6.'")
-_a2("if(e.bf.some(x=>isId(x,'bfury'))){cr(e)","if(e.bf.some(x=>isId(x,'bfury'))&&(e.rage||0)>=3){cr(e)")
+_a2("bfury:s=>s.white?'The white bull is loose.':'Rage: '+Math.min(4,s.rage||0)+' of 4.'","bfury:s=>cr(s).some(x=>x.white)?'The white bull is loose.':'Rage: '+Math.min(6,s.brage||0)+' of 6.'")
+_a2("if(e.bf.some(x=>isId(x,'bfury'))){cr(e)","if(e.bf.some(x=>isId(x,'bfury'))&&(e.brage||0)>=3){cr(e)")
+_a2("It sheds 1 silk at the end of your turn.'","It can shed 1 silk at the end of your turn.'")
+_a2("Sheds 1 silk at the end of any turn it does not attack.'","At the end of your turn, your most silked army member that did not attack sheds 1 silk.'")
 _A1W_JS=r"""
 /* ---- patch_act1wk: shared ---- */
 /* change a card that exists: cost, power, health, keywords, text, and any hooks on top of the ones it has */
@@ -50,11 +52,12 @@ a1Item('a1rope',1,2,'a');
 const a1Eat=(s,o,c)=>{const t=fTop(fCocooned(o));if(t){fDestroy(t);c.pa++;c.pd++;log('The Spider-Spirit Matron feeds on '+fNm(t)+'.');sweep()}};
 a1T('spd2',{t:'Ward. When it enters and at the start of your turn, put 1 silk on the opposing army member with the most power that is not cocooned.',etb:(s,o,c)=>FOE.spd2.up(s,o,c)});
 a1T('spdq',{c:3,h:5,ev:2,t:'When it enters and at the start of your turn, it eats a cocooned opposing army member and gets +1/+1 permanently.',etb:a1Eat,up:a1Eat});
-a1T('cweb',{t:"Ward. At the start of your turn, put 1 silk on your opponent's strongest army member that isn't cocooned. Each silk gives -1/-0 (never below 0 power; at most 3 silk). At 3 silk an army member is cocooned and stays tapped. At the end of your opponent's turn, each of their silked army members that didn't attack sheds 1 silk.",
+a1T('cweb',{t:"Ward. At the start of your turn, put 1 silk on your opponent's strongest army member that isn't cocooned. Each silk gives -1/-0 (never below 0 power; at most 3 silk). At 3 silk an army member is cocooned and stays tapped. At the end of your opponent's turn, their army member with the most silk that didn't attack sheds 1 silk.",
+ oend:(s,o)=>{const t=cr(o).filter(x=>x.silk&&x.lastAtk!==G.turn).sort((a,b)=>b.silk-a.silk||swS(a,b))[0];if(t)fSilk(t,-1)},
  up:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.coc));if(t){fSilk(t,1);log('The web closes around '+fNm(t)+'.')}}});
 a1T('cocn',{c:1,t:'Target opposing army member with silk gets 3 silk and is cocooned.',ai:(s,o)=>{const T=fTop(fTg(o).filter(x=>x.silk&&!x.coc));return T?{s:6+ev(T)*.9,t:T}:null}});
-a1Deck('The Spider Cave',{d:'spd1:3,a1son:2,a1bath:2,spd2:2,spd3,spdq:2,a1taoist,cocn,a1tea:2,a1feast:2,a1rope',
- hint:'Silk weakens your army, and 3 silk is a cocoon. The Matron eats whoever is cocooned. Army members that rest shed their silk, so let the one with the most silk sit out a turn.',
+a1Deck('The Spider Cave',{l:14,d:'spd1:3,a1son:2,a1bath:2,spd2:2,spd3,spdq:2,a1taoist,cocn,a1tea:2,a1feast:2,a1rope',
+ hint:'Silk weakens your army, and 3 silk is a cocoon. The Matron eats whoever is cocooned. Each turn the one with the most silk sheds 1 unless it attacks, so give it a rest.',
  ai:{agg:1,fod:['a1son','spd1','a1bath'],want:e=>fCocooned(G.p).length?['spdq','a1taoist']:['a1taoist','spdq']}});
 
 /* ========== The Gold and Silver Horn Kings ========== */
@@ -81,7 +84,7 @@ a1Deck('The Gold and Silver Horn Kings',{d:'hsol:3,a1ghost:2,hcap:2,a1fox,a1uncl
 a2D(D.decree[8],{
  a1drum:['Drummer of the Vanguard',1,'C',1,3,'','🥁',1,'C','Soldier of Heaven',"One beat for forward, two for back. There has never been a call for two."],
  a1giant:['The Giant Spirit God',2,'C',4,4,'','🪓',1,'R','Officer of Heaven',"He was the first to be sent down against the monkey, and he came back with the handle of his axe."],
- a1arch:['Archer of the Cloud Gate',2,'C',2,3,'a','🏹',1,'U','Soldier of Heaven',"From up here you can hit anything, if you give it time to fall."],
+ a1arch:['Archer of the Cloud Gate',2,'C',3,3,'a','🏹',1,'U','Soldier of Heaven',"From up here you can hit anything, if you give it time to fall."],
  a1roll:['The Muster Roll',0,'S',0,0,'','📜',null,'C','Spell',"A hundred thousand names, and every one of them answers."],
  a1mirr:['Demon-Reflecting Mirror',1,'A',0,0,'','🪞',null,'U','Item',"Hold it up, and the thing in front of you forgets what it was pretending to be."]});
 RANK.a1giant=2;
@@ -93,7 +96,7 @@ a1Mana('a1roll',s=>fCnt(s,'hsd')>=2,'you have 2 or more Heavenly Soldiers','The 
 a1Item('a1mirr',1,2,'a');
 a1T('hpg',{c:3});a1T('hnet',{c:1,t:"Tap an opposing army member for each Heavenly Soldier you have."});
 TRC.decree=s=>'Heavenly Soldiers: '+fCnt(s,'hsd')+'. Officers: '+cr(s).filter(x=>RANK[x.id]>=2).length+'.';TRCN.decree='heralds';
-a1Deck('The Heavenly Host',{d:'hsd:3,a1drum:2,hhd:2,a1giant,a1arch:2,hgn:2,hnz,hpg,hnet,a1roll:2,a1mirr',
+a1Deck('The Heavenly Host',{l:12,d:'hsd:3,a1drum:2,hhd:2,a1giant,a1arch:2,hgn:2,hnz,hpg,hnet,a1roll:2,a1mirr',
  hint:'When an officer dies, a Heavenly Soldier takes its place. Clear away the soldiers first, and there is nobody left to promote.',
  ai:{fod:['a1drum'],want:e=>fCnt(e,'hsd')<2?['hsd','hgn','hpg']:['hgn','hpg','hnz']}});
 
@@ -111,10 +114,10 @@ a1Mana('a1cart',s=>fCarts(s)>=2,'you have 2 or more fire-carts','The carts roll 
 F('a1smoke',{c:1,t:'Whenever one of your fire-carts dies, your opponent loses 1 life.',allyDie:(s,o,c,x)=>{if(isId(x,'rimp'))fHurt(o,1,'The smoke gets in everywhere. ')},ai:s=>a1One('a1smoke',s)});
 a1Item('a1lance',2,0,'r');
 a1T('rflm',{c:1});a1T('rspr',{a:3,h:3});a1T('rgrd',{a:3,h:3});
-a1T('sfire',{t:'Ward. At the start of your turn, your opponent takes 1 damage if you have a fire-cart, plus twice the life they gained since your last turn. Army members that block yours or are blocked by them take 1 damage first.'});
-{const u=FOE.sfire.up;FOE.sfire.up=(s,o,c)=>{u(s,o,c);if(fCarts(s))fHurt(o,1,'The carts burn. ')}}
+a1T('sfire',{t:'Ward. At the start of your turn, your opponent takes 1 damage for each fire-cart you have (at most 3), plus twice the life they gained since your last turn. Army members that block yours or are blocked by them take 1 damage first.'});
+{const u=FOE.sfire.up;FOE.sfire.up=(s,o,c)=>{u(s,o,c);const n=Math.min(3,fCarts(s));if(n)fHurt(o,n,'The carts burn. ')}}
 TRC.sfire=s=>'Fire-carts: '+fCarts(s)+'.';TRCN.sfire='rage';
-a1Deck('Red Boy',{d:'rimp:3,a1fog:2,rgrd:2,rspr:2,a1quick:2,rboy:2,rflm,a1rain,a1cart:2,a1smoke,a1lance',
+a1Deck('Red Boy',{l:15,d:'rimp:3,a1fog:2,rgrd:2,rspr:2,a1quick:2,rboy:2,rflm,a1rain,a1cart:2,a1smoke,a1lance',
  hint:'Each Fire-Wheel Imp is a fire-cart, and every cart makes his breath hotter. Burn the carts first. Healing only feeds the fire.',
  ai:{d:1.7,k:.35,l:.5,fod:['a1fog','rgrd'],want:e=>['rboy']}});
 
@@ -138,7 +141,7 @@ F('a1lett',{c:1,t:'Your opponent gets 1 guilt. Draw a card.',fx:(s,o)=>{fGuilt(o
 a1Hit('a1claw',(s,o)=>(o.guilt||0)>0?3:2,'Deal 2 damage to target army member, or 3 if your opponent has guilt.');
 a1Item('a1shr',1,2);
 a1T('bsp',{c:4,a:4,h:5});
-a1Deck('The White Bone Spirit',{d:'bsk:3,a1weep:2,a1toad:2,a1vult:2,bghl:2,bhag:2,bsp,a1rice:2,a1lett,a1claw,a1shr',
+a1Deck('The White Bone Spirit',{d:'bsk:3,a1weep:2,a1toad,a1vult:2,bghl:3,bhag:2,bsp,a1rice:2,a1lett,a1claw,a1shr',
  l:20,hint:'Each disguise you kill gives you guilt, and at 2 guilt the monk sends your strongest army member away. Kill them when it costs you little, and strike her down three times.',
  ai:{d:1.7,k:.35,l:.5,fod:['a1weep','bsk'],want:e=>['bsp','bhag']}});
 
@@ -224,9 +227,9 @@ a1T('mtrump',{t:"Ward. At the start of your turn, take the top card of your oppo
 a1Mana('a1pass',s=>cr(s).some(x=>x.dis),'a stolen army member fights for you','The papers are in order');
 F('a1two',{c:2,t:"A copy of your opponent's strongest army member joins your army.",fx:(s,o)=>{const t=strongest(cr(o));if(!t||!fRoom(s))return;const n=mk(t.id);n.dis=1;enter(s,n);log('Now there are two of '+fNm(t)+'.')},ai:(s,o)=>{const t=strongest(cr(o));return t&&fRoom(s)&&D[t.id][3]+D[t.id][4]>=5?{s:8+D[t.id][3]+D[t.id][4]}:null}});
 a1Item('a1hoop',2,1);
-a1T('mecho',{c:1});a1T('mape',{a:3,h:4});a1T('mmon',{h:3});a1T('mac6',{c:3,a:4,h:5});
+a1T('mecho',{c:1});a1T('mape',{a:3,h:4});a1T('mear',{c:2,a:2,h:4});a1T('mmon',{h:3});a1T('mac6',{c:3,a:4,h:5});
 TRC.mtrump=s=>'Cards stolen: '+(s.stoln||0)+'.';TRCN.mtrump='hoard';
-a1Deck('The Six-Eared Macaque',{d:'mmon:3,a1trip:2,mape:2,a1pigs,a1sand2:2,mear,mac6:2,mecho,a1pass:2,a1two,a1hoop',
+a1Deck('The Six-Eared Macaque',{l:14,d:'mmon:3,a1trip:2,mape:2,a1pigs,a1sand2:2,mear,mac6:2,mecho,a1pass:2,a1two,a1hoop',
  hint:"Each turn he takes the top card of your deck, and army members among them fight for him. He copies what you have, so don't give him anything big to look at.",
  ai:{agg:1,fod:['a1trip','mmon'],want:e=>['mac6']}});
 
@@ -241,14 +244,16 @@ a2D(D.bfury[8],{
  a1club:['Mixed-Iron Club',1,'A',0,0,'','🏏',null,'U','Item',"He and the monkey fought over the mountain for a day and a night, and neither would be the first to sit down."]});
 a1Card('a1jade','she');F('a1beast',{});
 F('a1ruyi',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('The hook catches '+fNm(t)+' by the leg.')}}});
-a1Mana('a1party',s=>(s.rage||0)>=2,'your rage is 2 or more','Another round');
-F('a1goad',{c:1,t:'Your rage grows by 1. Draw a card.',fx:s=>{fRage(s,1);draw(s,1)},ai:s=>({s:(s.rage||0)==BRG-1?30:7})});
+/* his rage has a counter of its own (brage): it used to share one with Odin's Rage, which is rewritten every turn, so it never built up */
+a1T('bcap',{self:c=>[Math.min(3,Math.floor((sideOf(c).brage||0)/2)),0]});
+a1Mana('a1party',s=>(s.brage||0)>=2,'your rage is 2 or more','Another round');
+F('a1goad',{c:1,t:'Your rage grows by 1. Draw a card.',fx:s=>{fRage(s,1);draw(s,1)},ai:s=>({s:(s.brage||0)==BRG-1?30:7})});
 a1Hit('a1tramp',3);a1Item('a1club',2,1);
 a1T('bfury',{t:'Ward. Whenever one of your army members survives combat damage, rage grows by 1. At 6 rage, the Bull Demon King joins your army from your hand or deck and becomes the white bull. At the start of your turn, if rage is 3 or more, your army members get +1/+0 until end of turn.'});
-a1T('bdk',{c:4,a:5,h:6,t:'Resilient. At 6 rage it becomes the white bull: +2/+2 and Bulldoze.',etb:(s,o,c)=>{if((s.rage||0)>=BRG)fWhite(c)}});
+a1T('bdk',{c:4,a:5,h:6,t:'Resilient. At 6 rage it becomes the white bull: +2/+2 and Bulldoze.',etb:(s,o,c)=>{if((s.brage||0)>=BRG)fWhite(c)}});
 a1T('bhrn',{c:3,a:4,h:3});
 a1Deck('The Bull Demon King',{d:'bgrd:2,a1jade:2,a1beast:2,a1ruyi,bcap:3,bhrn,bdk,a1tramp,a1goad,a1party:2,a1club',
- hint:"Each of his army members that survives a fight makes him angrier, and at 5 rage he comes himself. Kill what you hit, or don't hit it.",
+ hint:"Each of his army members that survives a fight makes him angrier, and at 6 rage he comes himself. Kill what you hit, or don't hit it.",
  ai:{fod:['a1jade'],want:e=>['bdk','bhrn']}});
 
 /* ========== The Buddha's Palm ========== */
