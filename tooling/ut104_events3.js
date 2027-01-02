@@ -50,7 +50,7 @@ wd('west',0,'charge');R(`set(9);pl(hv('hopl'))`);ok('Charge: it can attack at on
 wd('north',0,'ice');R(`b.dmg=99;sweep()`);ok('Resilient: it survives the first time',R(`G.e.bf.includes(b)`));R(`b.dmg=99;sweep()`);ok('Resilient: and not the second',R(`!G.e.bf.includes(b)`));
 R(`G.web=genWeb()`);ok('the wind stays behind in its land',R('!wdNow()'));
 ok('winds: eight different abilities, and no Draining',R(`new Set(Object.values(WDN).map(w=>w.k)).size==8&&Object.values(WDN).every(w=>KWL[w.k]&&w.k!='d')`));
-ok('the Heart of the Star costs nothing',R(`D.stheart[1]===0`));
+ok('the Heart of the Star costs 1',R(`D.stheart[1]===1&&cost(mk('stheart'))===1`));
 wd('south',0,'rouse');R(`var a2=pt('hopl');a.ta=a2.ta=0;var P0=pwr(a);launch(G.p,[a,a2],{})`);ok('Rally: two attackers, +1 each',R(`pwr(a)==P0+1&&pwr(a2)==P0+1`));
 wd('south',1,'brace');R(`b=pt('cpodys',G.e);var P0=pwr(b);b.def=1`);ok('Phalanx: your opponent has it in defense form too',R(`pwr(b)>=P0+2`));
 wd('east',1,'veil');ok('Ward: nobody can be picked, on either side',R(`has(a,'w')&&has(b,'w')&&!has(mk('hopl'),'w')`));

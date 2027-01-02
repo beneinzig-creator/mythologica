@@ -12,8 +12,6 @@ def _e3(a,b,n=1):
 
 
 _e3("||(x=='v'&&typeof egVen=='function'&&egVen(c)),isC=","||(x=='v'&&typeof egVen=='function'&&egVen(c))||wdK(c,x),isC=")
-# a modifier that costs 0 shows no number; the Heart of the Star does
-_e3("c.id=='pgrelic'?`<i","c.id=='pgrelic'||c.id=='stheart'?`<i")
 # the Feast's wine: more mana on the first turns
 _e3("p.mana=(dfMp(p)||2)+ftMana()+","p.mana=(dfMp(p)||2)+ftMana()+e3Wine()+")
 # the Heart of the Star strikes at the end of your turn
@@ -33,7 +31,7 @@ var OATHON=0;                                      /* 1 puts the Oath Stone on t
 Object.assign(D,{
 stblade:['Starforged Blade',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +4/+3 and Flying.','🌠','N'],
 stchild:['Child of the Star',2,'C',4,4,'w','Ward. When it enters, draw 2 cards.','🌟','N',2],
-stheart:['Heart of the Star',0,'E',0,0,'','At the end of your turn, deal 1 damage to your opponent and each opposing army member.','☄️','N']});
+stheart:['Heart of the Star',1,'E',0,0,'','At the end of your turn, deal 1 damage to your opponent and each opposing army member.','☄️','N']});
 AMU.stblade={eq:1,p:4,h:3,k:'f'};ETB.stchild=s=>draw(s,2);
 const E3ST=['stblade','stchild','stheart'];E3ST.forEach(k=>{RAR[k]='L';EVO.add(k)});Object.assign(LORE,{stblade:'Item',stchild:'Starborn',stheart:'Modifier'});
 try{Object.assign(LB.cards,{stblade:'The smith had one night before the metal cooled for good. He never made anything else worth keeping.',stchild:'It walked out of the crater barefoot and asked what the ground was called.',stheart:'It has been falling for longer than there have been eyes to see it, and it is still hot.'})}catch(e){}
