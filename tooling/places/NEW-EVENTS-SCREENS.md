@@ -8,8 +8,8 @@ Code: `events3.js` (part of `places.js`), the scene `evs3()` in `scene.js` (k 15
 | feast | the Table of Olympus; the Benches of Valhalla; the Peach Banquet | bread, wine, honey, meat are lifted, and can be put back |
 | river | the Lethe; the Heron's pool; Old Lady Meng's stall | chosen cards are laid on the water, drift off and sink |
 | comp | the Swineherd's Yard; outside Valhalla's gate; before the Water Curtain Cave | each animal is a cut-out of its own (`CMP3`, by hero); met again, it stands there alone |
-| winds | the Bag of Aeolus; the Four Dwarves and their knot; the Wind Grandmother | looking at a direction or a wind lets it blow (`WX3`, one recipe per wind); the bag empties when you choose |
+| winds | the Bag of Aeolus; the Four Dwarves and their knot; the Wind Grandmother | looking at a direction lets its wind blow (`WXD` says which `WX3` recipe); East, South and North then ask for an event or opponent (`wind2`), West blows at once; the bag empties when you choose |
 
 To paint another land: `<land>_<event>.webp` + `_d.webp` (depth), add it to `E3H` (`A3`), its food to `FE3_`, what holds its winds to `BG3_`, set its places in `RC` (places.js) and its own masks in `evs3` (by uVr). The new lands were painted with Odysseus's picture as the layout, so the places of things are nearly the same. Companions need cut-outs for that hero in `CMP3`.
-The eight wind emblems (`wind_<key>.webp`) are shared by all lands and replace the sign on the map and in fights (end of `chest.js`).
+Only `wind_charge.webp` is still used: the sign of the West wind while free things are left (end of `chest.js`). The other seven emblems are not used since the winds change the map (Jan 2 2027).
 Prompts: `art/places/`. Not made yet: models on the map, own sounds (the old general sounds play).
