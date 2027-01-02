@@ -247,6 +247,12 @@ exec(open(S+'patch_occult.py',encoding='utf-8').read())
 exec(open(S+'patch_upmark.py',encoding='utf-8').read())
 # at most 3 upgrades on a card (Ben, 2026-12-29)
 exec(open(S+'patch_upcap.py',encoding='utf-8').read())
+# Act II in the hero's own realm (Ben, 2027-01-02)
+exec(open(S+'patch_a2core.py',encoding='utf-8').read())
+exec(open(S+'patch_a2ody.py',encoding='utf-8').read())
+exec(open(S+'patch_a2ody2.py',encoding='utf-8').read())
+exec(open(S+'patch_odin1b.py',encoding='utf-8').read())
+exec(open(S+'patch_a2odin.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]
