@@ -39,7 +39,7 @@ The cards belong to the events, not to a hero: one picture each, no per-hero ver
 
 What a screen has to carry:
 - **star**: three wishes (Power, Mastery, Life). Power opens a choice of the 3 Legendaries, with Back. It has to feel like the best thing you can find on the map.
-- **feast**: three gifts to pick from the table: bread, wine, honey (warm, generous; the same three things everywhere, Wukong's can look Chinese).
+- **feast**: four gifts to pick from the table: bread, wine, honey, meat (warm, generous; the same four things everywhere, Wukong's can look Chinese).
 - **river**: one action, Drink, then the whole deck to choose from (any number, toggled, confirm); chosen cards could sink or wash away.
 - **comp**: pick one of three animals. When you already have one, only that one is there and it gets +1/+1, so each animal should be able to stand alone.
 - **winds**: two steps. First a direction (East, South, West, North), then one of its two winds, with Back. Each wind could show what it does in the air itself (ice, heat, leaves, souls). It blows for BOTH sides in every fight of this land, so it is a wager, not a gift.

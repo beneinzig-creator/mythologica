@@ -29,7 +29,7 @@ _JSE3=r"""
 /* ===== patch_events3: six more events ===== */
 const E3N={
  star:{life:10},                                   /* the Life wish: max life */
- feast:{bread:2,wine:1,wineTurns:2,honeyMax:1,honeyHeal:10,full:{bread:1,honey:1}}, /* full: these heal you to full at once, the wine does not (Ben, 2027-01-02); cards at the start; extra mana, on how many of your first turns; after each victory */
+ feast:{bread:2,wine:1,wineTurns:2,honeyMax:1,honeyHeal:5,meatMax:8}, /* always these four gifts; only the meat heals you at once (Ben, 2027-01-02). Cards at the start; extra mana, on how many of your first turns; after each victory */
  river:{min:8},                                    /* cards that must stay in the deck */
  comp:{grow:1,draw:1},                             /* +1/+1 on meeting it again; cards the clever one brings */
  oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5},
@@ -57,7 +57,7 @@ function cpCard(n,l){const c=mk(cpId(n));c.pa+=l;c.pd+=l;return c}
 Object.assign(EV,{star:{n:'Fallen Star',ring:3,p:.15},feast:{n:'Feast of the Gods',ring:2,p:.15},river:{n:'River of Forgetting',ring:1,p:.15},comp:{n:'Loyal Companion',ring:1,p:.3},oath:{n:'Oath Stone',ring:1,p:.57,ok:()=>!!OATHON},winds:{n:'Four Winds',ring:3,p:.57}});
 const E3T=['star','feast','river','comp','oath','winds'];
 Object.assign(LOCN,{star:['🌠','Fallen Star'],feast:['🍷','Feast of the Gods'],river:['🌊','River of Forgetting'],comp:['🐾','Loyal Companion'],oath:['🪨','Oath Stone'],winds:['💨','Four Winds']});
-Object.assign(EVTIP,{star:'Free. Make one wish: a Legendary found nowhere else, an upgrade for every Common card in your deck, or a much longer life.',feast:'Free. Take one of three gifts. It lasts the whole journey, and bread and honey also heal you to full.',river:'Free. Remove as many cards from your deck as you like.',comp:'Free. An animal joins you, and starts every fight on your battlefield.',oath:'Free. Swear 1 of 3 oaths. Keep it, and you are rewarded. Break it, and you only lose the reward.',winds:'Free. Let one wind out: use an event again, bring a new one here, pay no actions for a while, or blow an opponent away.'});
+Object.assign(EVTIP,{star:'Free. Make one wish: a Legendary found nowhere else, an upgrade for every Common card in your deck, or a much longer life.',feast:'Free. Take one of four gifts, for the whole journey.',river:'Free. Remove as many cards from your deck as you like.',comp:'Free. An animal joins you, and starts every fight on your battlefield.',oath:'Free. Swear 1 of 3 oaths. Keep it, and you are rewarded. Break it, and you only lose the reward.',winds:'Free. Let one wind out: use an event again, bring a new one here, pay no actions for a while, or blow an opponent away.'});
 Object.assign(EVR,{
 star:{ody:["Phaethon's Fall",'He drove the chariot of the sun for one morning. Something of it is still burning here.'],odin:['A Spark from Muspelheim','The gods made the stars from sparks of the fire world. This one came loose.'],wukong:['A Star of the Northern Dipper','There are six lights in the Dipper tonight. The seventh is lying in this field.'],thoth:['The Benben Stone','It fell on the first hill of the world, and the priests have kept it warm.'],act3:['The Star Wormwood','It fell burning like a torch, and the rivers turned bitter. It has one kindness left.']},
 feast:{ody:['The Table of Olympus','No mortal has a seat here. Tonight somebody has pulled out a chair.'],odin:['The Benches of Valhalla','The boar is roasted every night and is whole again by morning. There is room on the bench.'],wukong:["The Queen Mother's Peach Banquet",'The last time, you were not invited and ate everything. This time there is a place with your name.'],thoth:['The Table of Ra','The boat of the sun has stopped, and the gods are eating on the shore.'],act3:['The Great Supper','The invitation went out to the highways and the hedges, and so it reached you.']},
@@ -70,15 +70,17 @@ EVR.comp.act3=EVR.comp.ody;
 {const _i=evInfo;evInfo=function(t){return t=='comp'&&G&&EVR.comp[G.ch]?EVR.comp[G.ch]:_i.apply(this,arguments)}}
 /* ---- the winds: each does one thing to this land, and nothing in a fight ---- */
 const E3W=E3N.wind,WDG={east:'East wind',south:'South wind',west:'West wind',north:'North wind'},
- WDT={east:()=>'An event you used in this land can be used again',south:()=>'Choose 1 of '+E3W.show+' new events. It comes to where you beat an opponent',west:()=>'The next '+E3W.free+' things you would pay actions for in this land are free',north:()=>'Blow any opponent away, even an elite. A victory without rewards'};
+ WDT={east:()=>'An event you used in this land can be used again',south:()=>'Choose 1 of '+E3W.show+' new events. It comes to where you beat an opponent',west:()=>'The next '+E3W.free+' things you would pay actions for in this land are free',north:()=>'Blow away an opponent you have found, even an elite. A victory without rewards'};
 function acN(){return G&&G.web&&G.web.fr>0?99:G.act}
 function acPay(n){if(G.web&&G.web.fr>0)G.web.fr--;else G.act-=n}
-const wdUsed=()=>G.web.nodes.filter(n=>EV[n.t]&&n.id!=G.pos&&(n.done||n.used&&n.used.t)),wdFoes=()=>G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared),
+/* only opponents you have found: what still lies in the fog is not given away (Ben, 2027-01-02) */
+function wdSeen(n){if(!evFog()||G.web.lit!=null)return true;const v=window.__m3&&window.__m3.sees&&window.__m3.sees(n.id);if(v!=null)return v;const b=new Set([0,G.pos]);for(const k in G.trail||{})k.split('-').forEach(i=>b.add(+i));return b.has(n.id)||n.adj.some(i=>b.has(i))||G.web.mark===n.id}
+const wdUsed=()=>G.web.nodes.filter(n=>EV[n.t]&&n.id!=G.pos&&(n.done||n.used&&n.used.t)),wdFoes=()=>G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared&&wdSeen(n)),
  wdFree=()=>{const me=mkNode(),d=n=>Math.hypot(n.x-me.x,n.y-me.y);return G.web.nodes.filter(n=>n.t=='fight'&&n.cleared&&!n.el).sort((a,b)=>d(a)-d(b))},
  wdP=k=>k=='occult'?OCP:EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok())&&(k!='occult'||!evMet()));
 /* South: the same chances as on a new map, one after the other; kept, so that looking twice shows the same three */
 function wdThree(nd){if(!nd.so){let L=wdNew();nd.so=[];while(L.length&&nd.so.length<E3W.show){let x=Math.random()*L.reduce((s,k)=>s+wdP(k),0),i=0;while(i<L.length-1&&(x-=wdP(L[i]))>=0)i++;nd.so.push(L[i]);L.splice(i,1)}}return nd.so}
-const wdWhy={east:()=>wdUsed().length?'':'You have not used another event here yet.',south:()=>!wdFree().length?'You have not beaten a regular opponent here yet.':wdNew().length?'':'Every event is here already.',west:()=>'',north:()=>wdFoes().length?'':'Nobody is left here.'};
+const wdWhy={east:()=>wdUsed().length?'':'You have not used another event here yet.',south:()=>!wdFree().length?'You have not beaten a regular opponent here yet.':wdNew().length?'':'Every event is here already.',west:()=>'',north:()=>wdFoes().length?'':'You have found nobody here who is still standing.'};
 /* what there is to choose from: [node or kind, name, what it is, picture] */
 const wdEvL=(k,n)=>[n||k,evInfo(k)[0],EV[k].n+'. '+(EVTIP[k]||''),LOCN[k][0]+(NMD[RLM()]==null||RLM()=='act3'?'':`<img src="art/game/places/${RLM()}_${k}.webp" alt="" draggable="false" onerror="this.remove()">`)];
 function wdList(g){if(g=='east')return wdUsed().map(n=>wdEvL(n.t,n));if(g=='south')return wdThree(mkNode()).map(k=>wdEvL(k));return wdFoes().map(n=>{const f=fo(n.o);return [n,f.n,n.el?'Elite':'Opponent',NMED(n)||f.ic]})}
@@ -95,7 +97,6 @@ function wdBlow(g,i){const nd=mkNode(),L=g=='west'?[]:wdList(g),x=L[i];if(nd.use
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);if(G&&G.p&&s===G.p)e3Cnt();return r}}
 /* ---- the feast ---- */
 const e3F=k=>(G&&!G.hs&&!G.tut&&!G.sbx&&G.fst3&&G.fst3[k])||0;
-const e3Fl=k=>E3N.feast.full[k]?'Heals you to full. ':'';
 function e3Wine(){return G.turn>=1&&G.turn<=E3N.feast.wineTurns?E3N.feast.wine*e3F('wine'):0}
 /* ---- the oaths: one of each kind on the stone ---- */
 const E3O=E3N.oath,acts=n=>n+' action point'+(n==1?'':'s');
@@ -136,7 +137,7 @@ for(const n of ['startAct2','startAct3']){const f=n=='startAct2'?startAct2:start
 /* ---- what each place offers ---- */
 {const _o=evOpts;evOpts=function(nd){if(!E3T.includes(nd.t))return _o.apply(this,arguments);const p=G.p,F=E3N.feast,N='Nothing';
  if(nd.t=='star')return[['power','Power',N,'Choose 1 of 3 Legendaries found nowhere else',''],['mast','Mastery',N,'Upgrade every Common card in your deck once',e3Com().length?'':'You have no Common card that can be upgraded.'],['life','Life',N,'+'+E3N.star.life+' max life, and heal to full','']];
- if(nd.t=='feast')return[['bread','Bread',N,e3Fl('bread')+'Draw '+F.bread+' extra cards at the start of every fight',''],['wine','Wine',N,e3Fl('wine')+F.wine+' extra mana on each of your first '+F.wineTurns+' turns, in every fight',''],['honey','Honey',N,e3Fl('honey')+'After every victory, +'+F.honeyMax+' max life and heal '+F.honeyHeal,'']];
+ if(nd.t=='feast')return[['bread','Bread',N,'Draw '+F.bread+' extra cards at the start of every fight',''],['wine','Wine',N,F.wine+' extra mana on each of your first '+F.wineTurns+' turns, in every fight',''],['honey','Honey',N,'After every victory, +'+F.honeyMax+' max life and heal '+F.honeyHeal,''],['meat','Meat',N,'+'+F.meatMax+' max life, and heal to full','']];
  if(nd.t=='river')return[['drink3','Drink',N,'Remove as many cards as you like, even curses that can\'t be removed anywhere else. You must keep '+E3N.river.min,p.recs.length<=E3N.river.min?'Your deck is too small.':'']];
  if(nd.t=='comp')return G.cmp?[['again','Welcome '+cpNm()+' back',N,cpNm()+' gets +'+E3N.comp.grow+'/+'+E3N.comp.grow+' for the rest of the journey','']]:Object.keys(CPN).map(k=>['n'+k,cpNm(k),N,CPN[k].a+'/'+CPN[k].d+'. '+CPN[k].t+'It starts every fight on your battlefield','']);
  if(nd.t=='oath')return e3Oaths(nd).map(k=>['o'+k,OAT[k].n,OAT[k].t(),OAT[k].r(),OAT[k].ok()?'':'You can no longer swear this.']);
@@ -146,7 +147,8 @@ const e3Com=()=>G.p.recs.filter(r=>RAR[r.id]=='C'&&mkUpgable(r));
  if(k=='power')return evGo({e3:'st'});
  if(k=='mast'){const L=e3Com();for(const r of L){const j=sh(upgOpts(r))[0];KO[j][1](r);r.k++}return evEnd(L.length+' Common card'+(L.length==1?' is':'s are')+' upgraded.')}
  if(k=='life'){p.max+=E3N.star.life;p.life=Math.max(p.life,p.max);return evEnd('You gain '+E3N.star.life+' max life. You now have '+p.life+'/'+p.max+' life.')}
- if(nd.t=='feast'){const f=G.fst3||(G.fst3={});f[k]=(f[k]||0)+1;const h=E3N.feast.full[k];if(h)p.life=Math.max(p.life,p.max);return evEnd((h?'You eat until you are whole again: '+p.life+'/'+p.max+' life. ':'')+'The '+o[1].toLowerCase()+' goes with you. '+o[3].replace(e3Fl(k),'')+'.')}
+ if(k=='meat'){p.max+=E3N.feast.meatMax;p.life=Math.max(p.life,p.max);return evEnd('You gain '+E3N.feast.meatMax+' max life. You now have '+p.life+'/'+p.max+' life.')}
+ if(nd.t=='feast'){const f=G.fst3||(G.fst3={});f[k]=(f[k]||0)+1;return evEnd('The '+o[1].toLowerCase()+' goes with you. '+o[3]+'.')}
  if(k=='drink3')return evGo({e3:'rm',max:p.recs.length-E3N.river.min,sel:[],river:1});
  if(k=='again'){G.cmp.l=(G.cmp.l||0)+E3N.comp.grow;return evEnd(cpNm()+' is stronger than you remember: +'+G.cmp.l+'/+'+G.cmp.l+' in all.')}
  if(nd.t=='comp'){G.cmp={n:k.slice(1),l:0};return evEnd(cpNm()+' will start every fight at your side.')}

@@ -37,7 +37,7 @@
   godsend:{k:14,ttl:'Traveling merchant',cam:{ox:0,oy:30,z:.02},from:{z:-.16,y:.05,x:-.08},env:{},X:[900,1540,2180],FY:1175,LY:1236,lamps:[{X:1536,Y:1050,r:.8,c:[.05,.035,.016]}],spots:[]},
   // see events3.js
   star:{k:15,ttl:'Fallen Star',cam:{ox:0,oy:20,z:.02},from:{z:-.20,y:.08,x:-.06},env:{},X:[780,1560,2340],FY:1255,LY:1275,lamps:[{X:1575,Y:900,r:1.0,c:[.10,.02,.07]}],spots:[]},
-  feast:{k:16,ttl:'Feast of the Gods',cam:{ox:0,oy:30,z:.02},from:{z:-.18,y:.05,x:.10},env:{},X:[740,1536,2330],FY:1318,LY:1338,lamps:[{X:1536,Y:1000,r:1.2,c:[.05,.03,.01]}],spots:[]},
+  feast:{k:16,ttl:'Feast of the Gods',cam:{ox:0,oy:30,z:.02},from:{z:-.18,y:.05,x:.10},env:{},X:[620,1230,1840,2450],FY:1318,LY:1338,lamps:[{X:1536,Y:1000,r:1.2,c:[.05,.03,.01]}],spots:[]},
   river:{k:17,ttl:'River of Forgetting',cam:{ox:0,oy:10,z:.02},from:{z:-.20,y:.05,x:-.08},env:{},lamps:[{X:1700,Y:700,r:1.0,c:[.02,.022,.03]}],spots:[]},
   comp:{k:18,ttl:'Loyal Companion',cam:{ox:0,oy:20,z:.02},from:{z:-.18,y:.05,x:.10},env:{},LY:1245,lamps:[{X:390,Y:800,r:.7,c:[.08,.035,.01]}],spots:[]},
   winds:{k:19,ttl:'Four Winds',cam:{ox:0,oy:-10,z:.02},from:{z:-.20,y:.08,x:.08},env:{},lamps:[{X:1521,Y:900,r:.9,c:[.03,.03,.035]}],spots:[]}};

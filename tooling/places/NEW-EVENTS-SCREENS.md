@@ -5,7 +5,7 @@ Code: `events3.js` (part of `places.js`), the scene `evs3()` in `scene.js` (k 15
 | | Painting | What moves |
 |---|---|---|
 | star | Phaethon's Fall; A Spark from Muspelheim; A Star of the Northern Dipper | deep blue, pink and white only (Ben's colours for this event). Three splinters are the wishes; the one you pick goes back into the star, and the star goes cold |
-| feast | the Table of Olympus; the Benches of Valhalla; the Peach Banquet | bread, wine, honey are lifted, and can be put back |
+| feast | the Table of Olympus; the Benches of Valhalla; the Peach Banquet | bread, wine, honey, meat are lifted, and can be put back |
 | river | the Lethe; the Heron's pool; Old Lady Meng's stall | chosen cards are laid on the water, drift off and sink |
 | comp | the Swineherd's Yard; outside Valhalla's gate; before the Water Curtain Cave | each animal is a cut-out of its own (`CMP3`, by hero); met again, it stands there alone |
 | winds | the Bag of Aeolus; the Four Dwarves and their knot; the Wind Grandmother | looking at a direction lets its wind blow (`WXD` says which `WX3` recipe); East, South and North then ask for an event or opponent (`wind2`), West blows at once; the bag empties when you choose |
