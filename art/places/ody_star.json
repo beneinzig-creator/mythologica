@@ -1,0 +1,13 @@
+{
+ "id": "ody_star",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. PHAETHON'S FALL, deep night. The place where a piece of the chariot of the sun fell out of the sky last night. We stand on the near rim of a broad smoking crater torn into a dark Greek hillside. In the middle of the crater, a little below us, centre of the picture, lies THE FALLEN STAR: a huge rough boulder of midnight-blue star crust, as tall as a man, split wide open by deep cracks, its inside burning white and rose pink. From it glowing rose-pink cracks run out through the broken blue-black ground of the crater towards us and to both sides. Half buried in the left slope of the crater stands one great broken spoked WHEEL of the sun chariot, bent bronze gone blue in the night, lit pink from below; on the right slope a snapped chariot pole and torn harness straps. Slow rose-pink smoke climbs from the crater into an enormous deep ultramarine sky with a few big rough stars and the faint pale scar of its fall across the sky from the upper left down to the crater. Scorched, bent black pines on both rims as silhouettes. The lower quarter is the dark near rim, broken slabs of blue-black rock, quite empty. STRICT COLOUR KEY: deep midnight blue and ultramarine in all the darks, glowing rose pink and magenta for the heat and the smoke, pale white starlight at the brightest. No orange, no yellow, no brown, no green, no grey mud. Strange, silent, magnificent: the best thing one could ever find on a journey. No people, no animals. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_grave.png",
+  "../stheart_4.png"
+ ]
+}

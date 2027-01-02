@@ -1,0 +1,14 @@
+{
+ "id": "ev_cpwukongc",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same monkey as in the attached painting of it, whole: THE LITTLE MONKEY, small, quick, clever, squatting on the top of a tall narrow rough mossy standing stone, holding a small peach in one hand, its tail hanging down, bright curious eyes looking straight at us; the whole stone is part of the cut-out, straight and upright, about twice as tall as the monkey. Early morning light from the left. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "../cpwukongc.png",
+  "q_wukong_godsend.png"
+ ]
+}

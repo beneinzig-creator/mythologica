@@ -1,0 +1,13 @@
+{
+ "id": "ody_feast",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE TABLE OF THE GODS on Mount Olympus in the evening, the gods have just stood up and left it. Near the viewer, across the whole lower part of the picture, runs a long heavy table top of pale warm marble, seen a little from above, its front edge towards us, a dark red cloth runner lying along it; the FRONT HALF OF THE TABLE TOP IS EMPTY and clear across the full width, nothing stands on it. Along the far side of the table stand the remains of a divine feast, low: bowls of grapes and figs, pomegranates, a roast on a bronze dish, two bronze oil lamps burning with small warm flames, one near the left end and one near the right end. Behind the table five empty high-backed thrones of bronze, cedar and ivory, one in the middle taller than the others with a great resting golden eagle carved on top, cloaks still thrown over the arms. Behind them an open colonnade of huge fluted marble columns wound with vine, and between the columns a sea of evening clouds far below us lit gold and rose, mountain tops standing out of it like islands. Warm, generous, golden evening light from the left, rich reds, honey gold and deep blue shadow. Abundant, warm and inviting, still a little mysterious. No people, no gods, no live animals. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_godsend.png",
+  "q_ody_fount.png"
+ ]
+}

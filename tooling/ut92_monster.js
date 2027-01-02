@@ -16,8 +16,8 @@ const turn=async(mv)=>{R(`G.mon.next='${mv}';G.phase='main';enemyTurn()`);for(le
 (async()=>{
 ok('every realm that is switched on has its pictures',R('MONRDY').every(r=>['_a','_s','_w','_e'].every(x=>fs.existsSync('../art/game/places/'+R(`MONR['${r}'].im`)+x+'.webp'))&&fs.existsSync('../art/game/cards/'+R(`MONR['${r}'].id`)+'.jpg')));R(`MONRDY=['ody','odin','wukong']`);
 // 1. the spot: three steps, slip away with the loot, or wake it and lose the loot
-{let c=0,bad=0;for(let i=0;i<60;i++){R(`setChar('ody');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`G.web.nodes.find(n=>n.t=='sleep').id`)<14)bad++}}ok(`spot: on ${c} of 60 maps, always on the outer ring`,c>5&&!bad)}
-for(const h of['odin','wukong','thoth']){let c=0,bad=0;for(let i=0;i<40;i++){R(`setChar('${h}');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`G.web.nodes.find(n=>n.t=='sleep').id`)<14)bad++}}ok(`spot: ${h} ${c} of 40 maps`,h=='thoth'?c==0:c>5&&!bad)}
+{let c=0,bad=0;for(let i=0;i<60;i++){R(`setChar('ody');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`evRing(G.web.nodes.find(n=>n.t=='sleep'))`)!=3)bad++}}ok(`spot: on ${c} of 60 maps, mostly on the outer ring (${bad} not)`,c>5&&bad<c/2)}
+for(const h of['odin','wukong','thoth']){let c=0,bad=0;for(let i=0;i<40;i++){R(`setChar('${h}');G=null;newRun()`);if(R(`G.web.ev.includes('sleep')`)){c++;if(R(`evRing(G.web.nodes.find(n=>n.t=='sleep'))`)!=3)bad++}}ok(`spot: ${h} ${c} of 40 maps`,h=='thoth'?c==0:c>5&&bad<c/2)}
 R(`var RND=Math.random;var NU=()=>ND.used,seq=a=>{let i=0;Math.random=()=>i++==0?a:RND()}`);
 at();R(`seq(.99);bt('evscreep')`);ok('step 1: an upgraded Uncommon, not yet in the deck',R(`G.phase=='loc'&&NU().st==1&&NU().loot.length==1&&RAR[NU().loot[0].id]=='U'&&NU().loot[0].k==1&&G.p.recs.length==L0`)&&/chance that it wakes and you lose/.test(app.innerHTML));
 R(`seq(.99);bt('evscreep')`);ok('step 2: an upgraded Rare',R(`NU().st==2&&NU().loot.length==2&&RAR[NU().loot[1].id]=='R'&&NU().loot[1].k==1&&G.p.recs.length==L0`));

@@ -1,0 +1,13 @@
+{
+ "id": "ev_bag_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "THE KNOT OF THE WINDS: one enormous bundle, wider than high: a great swollen sealskin sack held shut by a huge net of thick tarred ship's rope tied in one mighty Norse wind-knot on top, with two loose rope ends, straining and bulging between the ropes in all directions as if something alive inside pushed to get out, silver-grey sealskin, black rope, iron rings, frost on the edges. Flat underneath where it stands. Seen from the front. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_odin_fount.png"
+ ]
+}

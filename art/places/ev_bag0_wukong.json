@@ -1,0 +1,13 @@
+{
+ "id": "ev_bag0_wukong",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same old woman and the same sack as in the attached picture, a moment later: the ochre-yellow sack is now EMPTY, slack and flat in wrinkled folds under her with its mouth open towards us, dark inside, the red cord loose; the same tiny Wind Grandmother now sits low on the flat sack with crossed legs, laughing with her head a little back, hair and ribbons blown upwards. The same clothes, the same size of the figure, the same light. Seen from the front. Correct hands. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ev_bag_wukong.png"
+ ]
+}

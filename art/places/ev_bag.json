@@ -1,0 +1,13 @@
+{
+ "id": "ev_bag",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "THE BAG OF AEOLUS: one enormous ox-hide leather bag, patched and heavily stitched, standing upright, bulging and straining in all directions as if something alive inside pushed against the leather, its gathered neck tied shut at the top with a thick shining silver cord in many turns with two loose ends, dark brown and russet leather with cold light on the edges. Wider than high, flat underneath where it stands. Seen from the front. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_ody_fount.png"
+ ]
+}

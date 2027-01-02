@@ -1,0 +1,14 @@
+{
+ "id": "ev_cpodinc",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same squirrel as in the attached painting of it, whole: RATATOSKR, the red squirrel of Yggdrasil, sitting upright on the top of a short rough weathered fence post of split oak with a little snow on it, tufted ears, huge bushy tail, forepaws together as if about to tell a secret, bright cheeky eyes looking straight at us; the whole post is part of the cut-out, straight and upright, about three times as tall as the squirrel. Early morning light from the left. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "../cpodinc.png",
+  "q_odin_godsend.png"
+ ]
+}

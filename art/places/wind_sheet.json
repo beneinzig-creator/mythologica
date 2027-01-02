@@ -1,0 +1,13 @@
+{
+ "id": "wind_sheet",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A sheet of EIGHT small round painted EMBLEMS of eight winds, arranged in a strict regular grid of 4 columns and 2 rows, all exactly the same size, each centred in its cell with transparent space around it. Each emblem is a round dark bronze medal with a thin worn rim, and painted inside it one big bold simple sign, readable at the size of a coin. Top row from left to right: 1 a running horse made of wind streaks, pale gold; 2 a heavy ram head lowered to strike, russet red; 3 one big snowflake-like shard of ice, ice blue; 4 a coiled snake with open fangs, poison green. Bottom row from left to right: 5 a warm red heart-shaped flame swirl, rose red; 6 a bound sheaf of wheat bent by the wind, golden yellow; 7 the rising sun over a line of sea, white and orange; 8 a pale ghostly moth-like soul with a trailing tail, violet. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_ody_godsend.png"
+ ]
+}
