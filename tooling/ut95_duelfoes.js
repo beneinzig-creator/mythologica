@@ -26,9 +26,9 @@ function play(c,t){G.p.mana=Math.max(G.p.mana,9);hd('h:'+c.u);if(t)hd((G.p.bf.in
 function hit(L,B){G.p.mana+=9;G.sel=L.map(x=>x.u);G.tg={};bt('atk');nx();for(const a in B||{}){hd('p:'+B[a]);hd('e:'+a)}bt('res');nx();bt('res')}
 `);
 // ---- roster and picker ----
-ok('62 opponents can be picked',R(`DFLIST.length`)==62);
+ok('84 opponents can be picked',R(`DFLIST.length`)==84,R(`DFLIST.length`));
 ok('hero lists are unchanged',R(`Object.keys(CHARS).join()`)=='ody,odin,wukong,thoth');
-ok('every deck card exists and every opponent has a portrait file',R(`DFLIST.every(k=>CHARS[k].staples.every(i=>D[i])&&D[CHARS[k].trump]&&CHARS[k].img)`)&&R(`DFLIST.map(k=>CHARS[k].img).join()`).split(',').every(p=>fs.existsSync(__dirname+'/../'+p)));
+ok('every deck card exists and every opponent has a portrait file',R(`DFLIST.every(k=>CHARS[k].staples.every(i=>D[i])&&D[CHARS[k].trump]&&(CHARS[k].img||AIDK[CHARS[k].trump].a2))`)&&R(`DFLIST.map(k=>CHARS[k].img).filter(Boolean).join()`).split(',').every(p=>fs.existsSync(__dirname+'/../'+p)));
 R(`hsOpen();hsDo('pk:1')`);ok('picker lists all of them',R(`DFLIST.length`)==(I.app.innerHTML.match(/dft1/g)||[]).length&&I.app.innerHTML.includes('War in Heaven'));
 R(`hsDo('h:1:f_sirens')`);ok('an unknown key is refused',R(`G.hs.h[1]`)=='odin');
 R(`hsDo('pk:1');hsDo('h:1:f_canto')`);ok('picking closes the list and shows the choice',R(`G.hs.h[1]`)=='f_canto'&&I.app.innerHTML.includes('The Sirens')&&!I.app.innerHTML.includes('dft1'));

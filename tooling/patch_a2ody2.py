@@ -7,12 +7,12 @@ _A2O2_JS=r"""
 /* ========== 7. Artemis and Apollo: her arrow, then his plague ========== */
 a2D('G',{
  twquiv:["The Twins' Quiver",0,'E',0,0,'w','🏹',null,'R','Opening trump',"Niobe said she had fourteen children, and their mother had only two. The two picked up their bows."],
- twart:['Artemis',3,'C',3,4,'a','🌙',2,'R','Goddess of the hunt',"She is kind to small animals and to girls who want to be left alone. She is not kind to anyone else."],
- twapo:['Apollo',3,'C',3,4,'a','☀️',2,'R','God of the silver bow',"He came down from Olympus like the night. First he shot the mules and the dogs, and then the men."],
+ twart:['Artemis',3,'C',2,4,'a','🌙',2,'R','Goddess of the hunt',"She is kind to small animals and to girls who want to be left alone. She is not kind to anyone else."],
+ twapo:['Apollo',3,'C',2,4,'a','☀️',2,'R','God of the silver bow',"He came down from Olympus like the night. First he shot the mules and the dogs, and then the men."],
  twhind:['Golden-Horned Hind',1,'C',1,3,'','🦌',1,'U','Sacred deer',"Heracles chased her for a whole year and never once got close enough to hurt her."],
  twhound:["Actaeon's Hounds",1,'C',2,1,'r','🐕',1,'C','Hunting pack',"Fifty of them, and they had loved him. They hunted for their master all that evening, and could not understand where he was."],
- twnymph:['Huntress of Artemis',1,'C',1,3,'a','🧝‍♀️',1,'U','Nymph',"She swore three things: no husband, no mercy, and no missed shots."],
- twbear:['Bear of Brauron',2,'C',3,4,'','🐻',1,'C','Sacred bear',"Little girls dance for her in yellow dresses. Someone once killed a bear like this, and the city had plague until it said sorry."],
+ twnymph:['Huntress of Artemis',1,'C',1,2,'a','🧝‍♀️',1,'U','Nymph',"She swore three things: no husband, no mercy, and no missed shots."],
+ twbear:['Bear of Brauron',2,'C',3,3,'','🐻',1,'C','Sacred bear',"Little girls dance for her in yellow dresses. Someone once killed a bear like this, and the city had plague until it said sorry."],
  twcrow:['Crow of Apollo',1,'C',1,2,'f','🐦‍⬛',1,'U','Messenger bird',"It was white until it brought him bad news."],
  twpyth:['Priest of the Silver Bow',1,'C',1,3,'','🧙',1,'R','Priest of Apollo',"He asked for his daughter back, and they laughed at him. He walked along the sea until he was alone, and then he prayed."],
  twniob:['Tears of Niobe',1,'S',0,0,'','😢',null,'R','Spell',"She begged them to leave her the smallest one."],
@@ -21,11 +21,11 @@ a2D('G',{
  tworio:['Orion, the Great Hunter',2,'C',4,3,'x','🌌',1,'U','Giant',"He boasted that he would kill every animal on earth. The earth sent a scorpion."]});
 AMU.twbow={eq:1,p:2,h:0,k:'a'};
 const twHurt=o=>cr(o).filter(x=>x.dmg>0);
-function twShoot(s,o){const a=!s.twN;s.twN=a?1:0;if(a){const t=strongest(cr(o)),n=3+2*fCnt(s,'twart')+fCnt(s,'twnymph');if(t){t.dmg+=n;log('Artemis shoots '+fNm(t)+' for '+n+'.')}}
+function twShoot(s,o){const a=!s.twN;s.twN=a?1:0;if(a){const t=strongest(cr(o)),n=2+2*fCnt(s,'twart')+fCnt(s,'twnymph');if(t){t.dmg+=n;log('Artemis shoots '+fNm(t)+' for '+n+'.')}}
  else{const n=1+fCnt(s,'twapo'),L=cr(o);L.forEach(x=>{x.dmg+=n});if(L.length)log("Apollo's plague: "+n+' damage to each opposing army member.')}
  for(const x of fOn(s,a?'shotA':'shotB'))foH(x)[a?'shotA':'shotB'](s,o,x);sweep()}
-F('twquiv',{t:"At the start of your turn, the twins take turns. First Artemis shoots: 3 damage to your opponent's strongest army member. The next turn Apollo shoots: 1 damage to each opposing army member. Then Artemis again.",ai:()=>({s:200}),up:(s,o)=>twShoot(s,o)});
-TRC.twquiv=s=>s.twN?'Next: Apollo, '+(1+fCnt(s,'twapo'))+' damage to each.':'Next: Artemis, '+(3+2*fCnt(s,'twart')+fCnt(s,'twnymph'))+' damage to the strongest.';TRCN.twquiv='next';
+F('twquiv',{t:"At the start of your turn, the twins take turns. First Artemis shoots: 2 damage to your opponent's strongest army member. The next turn Apollo shoots: 1 damage to each opposing army member. Then Artemis again.",ai:()=>({s:200}),up:(s,o)=>twShoot(s,o)});
+TRC.twquiv=s=>s.twN?'Next: Apollo, '+(1+fCnt(s,'twapo'))+' damage to each.':'Next: Artemis, '+(2+2*fCnt(s,'twart')+fCnt(s,'twnymph'))+' damage to the strongest.';TRCN.twquiv='venom';
 F('twart',{ev:2,t:'While she is in your army, Artemis\'s arrow deals 2 more damage.',ai:s=>fRoom(s)?{s:45}:null});
 F('twapo',{ev:2.5,t:"While he is in your army, Apollo's plague deals 1 more damage.",ai:s=>fRoom(s)?{s:46}:null});
 F('twhind',{ev:.5,t:'When she enters, draw a card.',etb:s=>draw(s,1)});
@@ -33,7 +33,7 @@ F('twhound',{});F('twbear',{});F('tworio',{});
 F('twnymph',{ev:.7,t:"While she is in your army, Artemis's arrow deals 1 more damage."});
 F('twcrow',{ev:.7,t:'Whenever Apollo shoots, it gets +1/+1 permanently.',shotB:(s,o,c)=>{c.pa++;c.pd++}});
 F('twpyth',{ev:1,t:'Whenever Apollo shoots, draw a card.',shotB:s=>draw(s,1)});
-F('twniob',{c:1,t:'The next of the twins shoots now.',fx:(s,o)=>twShoot(s,o),ai:(s,o)=>{const L=cr(o);if(!L.length)return null;if(!s.twN){const t=strongest(L),n=3+2*fCnt(s,'twart')+fCnt(s,'twnymph');return{s:fHp(t)<=n?12+ev(t):4+ev(t)*.3}}const n=1+fCnt(s,'twapo'),k=L.filter(x=>fHp(x)<=n);return L.length>1||k.length?{s:3+L.length*2+k.reduce((a,x)=>a+ev(x)*1.5,0)}:null}});
+F('twniob',{c:1,t:'The next of the twins shoots now.',fx:(s,o)=>twShoot(s,o),ai:(s,o)=>{const L=cr(o);if(!L.length)return null;if(!s.twN){const t=strongest(L),n=2+2*fCnt(s,'twart')+fCnt(s,'twnymph');return{s:fHp(t)<=n?12+ev(t):4+ev(t)*.3}}const n=1+fCnt(s,'twapo'),k=L.filter(x=>fHp(x)<=n);return L.length>1||k.length?{s:3+L.length*2+k.reduce((a,x)=>a+ev(x)*1.5,0)}:null}});
 F('twpray',{c:0,t:'Gain 1 mana for each damaged opposing army member, up to 3.',ai:a2Mana((s,o)=>Math.min(3,twHurt(o).length)),fx:(s,o)=>a2Gain(s,Math.min(3,twHurt(o).length),'The priest is heard')});
 F('twbow',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.twbow=x=>(has(x,'f')?3:0)+a2Body(x);
 AIDK.twquiv={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['twhind','twpyth','twhound'],want:e=>['twapo','twart']};
@@ -64,7 +64,7 @@ function hrGive(s,o,t){for(const S of[s,o])cr(S).forEach(x=>{if(x!==t)x.apple=0}
  if(o.bf.includes(t)){const n=fCnt(s,'hrhera');if(n){t.dmg+=3*n;log('Hera cannot forgive it: '+3*n+' damage to '+fNm(t)+'.');sweep()}}}
 F('hrapple',{t:'At the start of your turn, the strongest army member in play takes the Golden Apple and gets +2/+2 while it holds it. Army members that attack its side must attack it if they can, even while it is untapped.',ai:()=>({s:200}),
  up:(s,o)=>hrGive(s,o,strongest([...cr(s),...cr(o)])),aura:x=>x.apple?[2,2]:[0,0],oaura:x=>x.apple?[2,2]:[0,0]});
-TRC.hrapple=()=>{const x=hrHold();return x?'The Apple: '+fNm(x)+'.':'The Apple lies on the table.'};TRCN.hrapple='apple';
+TRC.hrapple=()=>{const x=hrHold();return x?'The Apple: '+fNm(x)+'.':'The Apple lies on the table.'};
 STOK.push(['apple','The Apple','#e0b43a',c=>c.apple,'Holds the Golden Apple: +2/+2. Army members that attack its side must attack it if they can, even while it is untapped.']);
 F('hrhera',{ev:3,t:'Whenever an opposing army member is given the Golden Apple, or keeps it at the start of your turn, deal 3 damage to it.',ai:s=>fRoom(s)?{s:45}:null});
 F('hrpea',{ev:.5,t:'It gets +2/+0 while an opposing army member holds the Golden Apple.',self:c=>{const s=sideOf(c),h=s&&hrHold();return[h&&oppOf(s).bf.includes(h)?2:0,0]}});
@@ -107,7 +107,7 @@ function seaWave(s,o){const nP=1+(fCnt(s,'ppose')?1:0);log('The wave comes in.')
  sweep();if(n)for(const x of fOn(s,'wave'))foH(x).wave(s,o,x,n)}
 function seaRise(s,o,k){for(let i=0;i<k;i++){s.sea=(s.sea||0)+1;if(s.sea%PSM==0)seaWave(s,o)}}
 F('psea',{t:"At the start of your turn, the sea rises by 1. Each time it reaches a multiple of 3, a wave drowns the weakest army member on each side. Flying army members can't drown.",ai:()=>({s:200}),up:(s,o)=>{seaRise(s,o,1)}});
-TRC.psea=s=>{const k=s.sea||0,n=PSM-k%PSM;return 'Sea level '+k+'. The next wave comes in '+n+'.'};TRCN.psea='sea level';
+TRC.psea=s=>{const k=s.sea||0,n=PSM-k%PSM;return 'Sea level '+k+'. The next wave comes in '+n+'.'};TRCN.psea='river';
 F('ppose',{deep:1,ev:3,t:"He can't drown. While he is in your army, each wave drowns your opponent's two weakest army members.",ai:s=>fRoom(s)?{s:48}:null});
 F('pketo',{deep:1,t:"It can't drown.",ai:s=>fRoom(s)?{s:34}:null});F('phipp',{deep:1,t:"It can't drown."});
 F('ptrit',{deep:1,ev:1.5,t:"He can't drown. When he enters, the sea rises by 1.",etb:(s,o)=>{log('Triton blows the shell.');seaRise(s,o,1)},ai:s=>fRoom(s)?{s:(s.sea||0)%PSM==PSM-1?36:18}:null});
@@ -145,11 +145,11 @@ TOKE.push('zsown');AMU.zchar={eq:1,p:2,h:1};
 const zDead=s=>s?s.war||0:0;
 const zFeed=(s,o,c,x)=>{s.war=(s.war||0)+1;s.warT=(s.warT||0)+1};
 F('zwar',{t:'For each army member on either side that dies in this fight, Ares gets +1/+1 permanently, wherever he is.',ai:()=>({s:200}),allyDie:zFeed,oppDie:zFeed,end:s=>{s.warT=0}});
-TRC.zwar=s=>'The fallen: '+zDead(s)+'. Ares is '+(D.zares[3]+zDead(s))+'/'+(D.zares[4]+zDead(s))+'.';TRCN.zwar='fallen';
+TRC.zwar=s=>'The fallen: '+zDead(s)+'. Ares is '+(D.zares[3]+zDead(s))+'/'+(D.zares[4]+zDead(s))+'.';TRCN.zwar='corpses';
 F('zares',{ev:2,t:'When he dies, he returns to your hand.',self:c=>{const n=zDead(sideOf(c));return[n,n]},die:(s,o,c)=>{const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);s.hand.push(mk('zares'));log('Ares flees to Olympus, screaming. He will be back.')}},ai:s=>fRoom(s)&&!fCnt(s,'zares')?{s:20+zDead(s)*7}:null});
 F('zphob',{ev:2,t:"Opposing army members with less power than him can't block."});
 A2NB.push(b=>{const s=sideOf(b);if(!s)return false;return oppOf(s).bf.some(x=>isId(x,'zphob')&&pwr(b)<pwr(x))});
-F('zdeim',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){fTap(t,1);log(fNm(t)+' is frozen with terror.')}},ai:(s,o)=>fRoom(s)?{s:16+ev(fTop(cr(o).filter(x=>!x.tap))||{a:0,pa:0,ta:0,f:'',id:'zsown',d:0,pd:0,td:0,dmg:0})}:null});
+F('zdeim',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log(fNm(t)+' is frozen with terror.')}},ai:(s,o)=>fRoom(s)?{s:16+ev(fTop(cr(o).filter(x=>!x.tap))||{a:0,pa:0,ta:0,f:'',id:'zsown',d:0,pd:0,td:0,dmg:0})}:null});
 F('zenyo',{ev:2,t:'Whenever another army member dies, your opponent loses 1 life.',allyDie:(s,o)=>fHurt(o,1,'Enyo laughs. '),oppDie:(s,o)=>fHurt(o,1,'Enyo laughs. '),ai:s=>fRoom(s)?{s:34}:null});
 F('zsown',{});
 F('zteeth',{c:1,t:'Two Sown Men (1/1) join your army.',fx:s=>{fSum(s,'zsown',2);log('Armed men rise from the furrow.')},ai:s=>cr(s).length<=AM()-2?{s:13}:null});
@@ -163,7 +163,7 @@ F('zslau',{c:1,t:'Destroy the weakest army member on each side.',fx:(s,o)=>{for(
  ai:(s,o)=>{const a=weakest(cr(s)),b=weakest(cr(o));if(!b)return null;const v=ev(b)-(a?ev(a)*.8:0)+2;return v>=2.5?{s:5+v*2}:null}});
 F('zchar',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.zchar=x=>(has(x,'f')?4:0)+(x.id=='zares'?2:0)+(x.id=='zphob'?4:0)+a2Body(x);
 AIDK.zwar={a2:1,agg:1,d:1.7,k:.3,l:.35,fod:['zsown','zhera'],want:e=>['zares','zenyo']};
-a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:18,mt:'zwar',bg:['#1a0606','#7a1a12'],
+a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:16,mt:'zwar',bg:['#1a0606','#7a1a12'],
  d:'zares,zphob:2,zdeim:2,zenyo:2,zteeth:2,zdrag:2,zamaz:2,zvult:2,zhera,zspoil:2,zslau:2,zchar',
  hint:"Every death on either side makes Ares stronger. Don't trade for the sake of trading, and keep a strong army member back for Fear.",
  lore:"The other gods want something from a war: a city, a girl, a debt repaid. Ares just likes it. He changes sides in the middle of a battle. He went into the fighting at Troy, and a man stuck a spear in his belly, and he ran home crying to his father. He has not forgotten whose army that was. His two sons walk on either side of him. Their names are Fear and Terror, and people used to leave gifts for them, before a battle, in the hope that they would stand somewhere else."});
@@ -184,16 +184,16 @@ a2D('U',{
  zoath:['Broken Hospitality',1,'S',0,0,'','🍞',null,'R','Spell',"The guest belongs to Zeus. So does whoever forgets it."],
  zscep:['Sceptre of Kings',1,'A',0,0,'','🪄',null,'U','Item',"Hephaestus made it for Zeus. In the end it belonged to Agamemnon, who was not improved by it."]});
 AMU.zscep={eq:1,p:2,h:2};
-const ZB=4,zbN=s=>s.bolt==null?ZB:s.bolt;
+const ZB=5,zbN=s=>s.bolt==null?ZB:s.bolt;
 function zbTick(s,o,n,why){s.bolt=zbN(s)-n;if(why)log(why);if(s.bolt<=0){s.bolt=ZB;zbStrike(s,o);if(fCnt(s,'zzeus')&&G.e&&o.life>0)zbStrike(s,o)}}
 function zbStrike(s,o){const t=strongest(cr(o));log('The thunderbolt falls.');if(t){log(fNm(t)+' is struck down.');fDestroy(t)}fHurt(o,2);sweep();for(const x of fOn(s,'bolted'))foH(x).bolted(s,o,x)}
-F('zbolt',{t:"The Thunderbolt strikes in 4 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 4 again.",ai:()=>({s:200}),
+F('zbolt',{t:"The Thunderbolt strikes in 5 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 5 again.",ai:()=>({s:200}),
  up:(s,o)=>zbTick(s,o,1),oppPlay:(s,o,c,x)=>{if(D[x.id]&&D[x.id][1]>=3)zbTick(s,o,1,'Zeus noticed that: the Thunderbolt comes closer.')}});
-TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='turns';
+TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='dawn';
 F('zzeus',{ev:3,t:'While he is in your army, the Thunderbolt strikes twice.',ai:s=>fRoom(s)?{s:48}:null});
 F('zeagl',{ev:1,t:'When it deals combat damage to your opponent, the Thunderbolt comes 1 turn closer.',hit:(s,o)=>zbTick(s,o,1,'The eagle brings the lightning: the Thunderbolt comes closer.')});
 F('zgany',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
-F('zkrat',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){fTap(t,1);log('Kratos holds '+fNm(t)+' down.')}}});
+F('zkrat',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('Kratos holds '+fNm(t)+' down.')}}});
 F('zbia',{});
 F('zthem',{ev:1,t:'Whenever the Thunderbolt strikes, your army members get +1/+1 permanently.',bolted:s=>{cr(s).forEach(x=>{x.pa++;x.pd++});log('Themis has reminded everyone: +1/+1.')}});
 F('zbron',{ev:1,t:'When he enters, the Thunderbolt comes 1 turn closer.',etb:(s,o)=>zbTick(s,o,1,'Brontes hammers: the Thunderbolt comes closer.'),ai:(s,o)=>fRoom(s)?{s:zbN(s)==1&&!cr(o).length?4:20}:null});

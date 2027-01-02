@@ -391,7 +391,7 @@ const canHit=(a,T)=>isC(T)&&(T.tap||a2Bait(T))&&!shWall(T)&&(!has(T,'f')||has(a,
 const cdmg=a=>pwr(a)>0?(kw(a,'x')?pwr(a):Math.max(1,pwr(a)-1)):0;
 const clean=()=>[G.p,G.e].forEach(s=>s.bf.forEach(c=>{if(c.td>0){const rem=th(c)-c.dmg;c.ta=c.td=0;if(rem>0)c.dmg=Math.max(0,Math.min(c.dmg,th(c)-1))}else c.ta=c.td=0}));
 const idle=()=>{const p=G.p;return!G.tut&&!dfDrinks().length&&!p.hand.some(c=>cost(c)<=p.mana)&&!p.bf.some(c=>isId(c,'bow')&&!c.tap)};
-const bounce=t=>{for(const s of[G.p,G.e]){const k=s.bf.indexOf(t);if(k>=0){s.bf.splice(k,1);if(isId(t,'swine')&&t.orig)swineBack(s,t);else s.hand.push(mk(t.id,t.rec))}}};
+const bounce=t=>{for(const s of[G.p,G.e]){const k=s.bf.indexOf(t);if(k>=0){s.bf.splice(k,1);if(isId(t,'swine')&&t.orig)swineBack(s,t);else s.hand.push(mk(t.id,t.rec));if(typeof a2Tide=='function')a2Tide(s,t)}}};
 const destroyIt=(s,t)=>{if(!s.bf.includes(t)||evNoKill(s,t))return;s.bf.splice(s.bf.indexOf(t),1);bury(s,t);log(D[t.id][0]+' is destroyed.')};
 const kills=(a,b)=>pwr(a)>0&&!(kw(b,'z')&&!b.rs)&&(kw(a,'v')||pwr(a)>=th(b)-b.dmg);
 const ETBV={eagle:1.5,brasidas:2.5,eury:2,nausi:1,alcinous:3,medic:1.5,herm:1.5,priest:2,nestor:2,slinger:1.5,healer:1.5,sapper:1.5,sinon:1,cass:2,argus:1,pythia:1,pyrep:2,telem:1.5};
@@ -14286,7 +14286,7 @@ addEventListener('click',e=>{const b=T.on&&GL&&GL.fin&&e.target.closest&&e.targe
 const duel=()=>!!(G&&G.hs&&G.p&&G.e&&G.p.seat!=null&&G.e.seat!=null),online=()=>!!(duel()&&G.hs.online);
 const DU={id:'duel',back:'',big:'',a:'They attack!',b:'They block.'},kit=()=>KIT[hero()]||KIT.ody;
 const duList=()=>[DIR+'duel/bg.webp',...new Set(Object.values(KIT).flatMap(k=>[k.you,k.foe,...k.own])),'horn','bell','ledger','slab','bead','jar0','jar1','m_bronze','m_bone'].map(n=>n.includes('/')?n:DIR+n+'.webp');
-const backOf=s=>{const c=CHARS[s.ch];return'art/game/back/'+(c&&c.foe?'en/'+((SCN[c.df.n]||{}).id||'')+'.jpg':'back_'+(s.ch||'ody')+'.jpg')};
+const backOf=s=>{const c=CHARS[s.ch];return'art/game/back/'+(c&&c.foe&&!(SCN[c.df.n]||{}).id?'back_'+(c.home||'ody')+'.jpg':c&&c.foe?'en/'+((SCN[c.df.n]||{}).id||'')+'.jpg':'back_'+(s.ch||'ody')+'.jpg')};
 const same=()=>cur&&(cur==='net'?online():G&&G.e===cur);
 // while the other one's click runs on the host's machine, the game stands in their seat for a moment: that is not for this screen
 const hold=()=>{try{return online()&&typeof NET!='undefined'&&NET.on&&NET.seat>=0&&G.p.seat!==NET.seat}catch(e){return false}};
@@ -14651,7 +14651,7 @@ function fuSend(s,o,q){if(!q||!o.bf.includes(q))return 0;if(fuHunt(s,q).length)r
 F('fublood',{t:"When an opposing army member kills one of yours, an Erinys (2/2, Flying) joins your army and hunts it. At the start of your turn, each Erinys deals damage equal to her power to the army member she hunts.",
  ai:()=>({s:200}),slain:(s,o,c,v,k)=>{fuSend(s,o,k)},
  up:(s,o)=>{for(const f of cr(s).filter(x=>x.hunt)){const q=o.bf.find(x=>x.u===f.hunt);if(!q){f.hunt=0;continue}const n=pwr(f);if(n>0){q.dmg+=n;log('The '+fNm(f)+' tears at '+fNm(q)+' for '+n+'.')}}sweep()}});
-TRC.fublood=(s,o)=>{const L=cr(o||oppOf(s)).filter(huntd);return L.length?'Hunted: '+a2Names(L)+'.':'No one is hunted yet.'};TRCN.fublood='hunted';
+TRC.fublood=(s,o)=>{const L=cr(o||oppOf(s)).filter(huntd);return L.length?'Hunted: '+a2Names(L)+'.':'No one is hunted yet.'};TRCN.fublood='guilt';
 STOK.push(['hunted','Hunted','#c23b3b',huntd,'Hunted by an Erinys: at the start of her side\'s turn she deals damage equal to her power to it. Kill her to end the hunt.'],
  ['hunter','Hunting','#8a3bd0',c=>c.hunt&&G&&G.e&&[G.p,G.e].some(s=>s.bf.some(x=>x.u===c.hunt)),'She is hunting an army member: at the start of her side\'s turn she deals damage equal to her power to it.']);
 F('fuery',{tag:'fury'});
@@ -14693,7 +14693,7 @@ const hkN=s=>cr(s).filter(x=>x.hkm).length;
 F('hkmad',{t:'Your army members must attack every turn if they can. Whenever one of your army members survives damage, it gets +1/+1 permanently.',ai:()=>({s:200}),
  asurv:(s,o,c,x)=>{const n=isId(x,'hkhera')?2:1;x.pa+=n;x.pd+=n;x.hkm=(x.hkm||0)+n;log(fNm(x)+' only gets angrier: +'+n+'/+'+n+'.')},
  up:s=>{cr(s).forEach(x=>{x.forced=1})}});
-TRC.hkmad=s=>{const n=hkN(s);return n?'Maddened: '+a2Names(cr(s).filter(x=>x.hkm))+'.':'No one has been wounded yet.'};TRCN.hkmad='maddened';
+TRC.hkmad=s=>{const n=hkN(s);return n?'Maddened: '+a2Names(cr(s).filter(x=>x.hkm))+'.':'No one has been wounded yet.'};TRCN.hkmad='rage';
 STOK.push(['madd','Maddened','#e0502d',c=>c.hkm,'It survived being hurt and grew stronger. Kill it in one blow: every wound it survives makes it stronger again.']);
 F('hkhera',{ev:2,t:'The Madness of Hera gives him +2/+2 instead of +1/+1.',ai:s=>fRoom(s)?{s:45}:null});
 F('hklion',{ev:1.5,ai:s=>fRoom(s)?{s:20}:null});
@@ -14721,8 +14721,8 @@ a2D('W',{
  autalo:['Talos',3,'C',6,6,'','🗿',2,'R','Automaton',"He walked around Crete three times a day and threw rocks at ships. One vein ran from his neck to his ankle, closed with a single nail."],
  auhand:['Golden Handmaiden',1,'C',1,3,'','👩',1,'R','Handmaiden of the forge',"Made of gold, and she can think and speak. She notices first when something has stopped."],
  auhound:['Hounds of Gold and Silver',1,'C',3,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
- aubull:['Bronze-Hoofed Bulls',2,'C',3,5,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
- aueagl:['The Liver-Eating Eagle',2,'C',3,3,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
+ aubull:['Bronze-Hoofed Bulls',2,'C',3,6,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
+ aueagl:['The Liver-Eating Eagle',2,'C',3,4,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
  autrip:['Walking Tripod',1,'C',1,2,'','🍲',1,'C','Automaton',"Twenty tables on golden wheels roll to the gods' feast by themselves, and roll home again after."],
  auceda:['Cedalion',2,'C',2,4,'','👦',1,'R','Apprentice of Hephaestus',"The servant who rode on a blind giant's shoulders and told him where to walk. In the forge he knows where every key goes."],
  aurock:['Hurled Boulder',1,'S',0,0,'','🪨',null,'C','Spell',"The sailors saw him bend down and pick up a piece of the cliff."],
@@ -14738,7 +14738,7 @@ F('auforge',{t:'Your Automatons enter wound up for 3 turns. At the end of each o
  end:s=>{for(const x of cr(s)){if(!isAuto(x)||x.stn||auKeyed(x))continue;x.wnd=(x.wnd||AUW)-1;if(x.wnd<=0){x.wnd=0;x.stn='stop';x.tap=1;log(fNm(x)+' has run down and stops.')}}},
  up:s=>{auStop(s).forEach(x=>{x.tap=1})},
  allySac:(s,o,c,x)=>{if(x.stn=='stop')a2Gain(s,1,'The stopped '+fNm(x)+' is melted down')}});
-TRC.auforge=s=>{const n=auStop(s).length,L=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1&&!auKeyed(x));return(n?n+' stopped. ':'')+(L.length?'About to stop: '+a2Names(L)+'.':n?'':'Everything is running.')};TRCN.auforge='stopped';
+TRC.auforge=s=>{const n=auStop(s).length,L=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1&&!auKeyed(x));return(n?n+' stopped. ':'')+(L.length?'About to stop: '+a2Names(L)+'.':n?'':'Everything is running.')};TRCN.auforge='nails';
 STOK.push(['wnd1','1 turn left','#e8c34a',c=>!c.stn&&c.wnd==1&&!auKeyed(c),'Wound up for 1 more turn: at the end of its owner\'s turn it stops.'],
  ['wnd2','2 turns left','#d9a22b',c=>!c.stn&&c.wnd==2&&!auKeyed(c),'Wound up for 2 more turns, then it stops.'],
  ['wnd3','3 turns left','#b8862b',c=>!c.stn&&c.wnd>=3&&!auKeyed(c),'Wound up for 3 more turns, then it stops.'],
@@ -14750,8 +14750,8 @@ F('aubull',{tag:'auto',ev:1,t:'When they attack, they deal 1 damage to each oppo
 F('aueagl',{tag:'auto'});
 F('autrip',{tag:'auto',ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
 F('auceda',{ev:1,t:'When he enters, rewind all your Automatons.',etb:s=>{cr(s).filter(isAuto).forEach(x=>{if(x.stn||x.wnd<AUW)auWind(s,x)})},ai:s=>{if(!fRoom(s))return null;const n=auStop(s).length,m=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1).length;return{s:8+n*14+m*6}}});
-F('aurock',{c:1,t:'Deal 2 damage to target army member, or 4 if Talos is in your army.',fx:(s,o,t)=>{t.dmg+=fCnt(s,'autalo')?4:2},ai:a2Dmg(s=>fCnt(s,'autalo')?4:2)});
-F('auichor',{c:0,t:'Gain 1 mana for each of your stopped Automatons, then rewind them all.',ai:s=>auStop(s).length?{s:75}:null,fx:s=>{const L=auStop(s);a2Gain(s,L.length,'Fresh ichor');L.forEach(x=>auWind(s,x))}});
+F('aurock',{c:1,t:'Deal 3 damage to target army member, or 5 if Talos is in your army.',fx:(s,o,t)=>{t.dmg+=fCnt(s,'autalo')?5:3},ai:a2Dmg(s=>fCnt(s,'autalo')?5:3)});
+F('auichor',{c:0,t:'Gain 1 mana, plus 1 for each of your stopped Automatons. Then rewind them all.',ai:(s,o,c)=>auStop(s).length?{s:75}:a2Mana(()=>1)(s,o,c),fx:s=>{const L=auStop(s);a2Gain(s,1+L.length,'Fresh ichor');L.forEach(x=>auWind(s,x))}});
 F('aukey',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2 and never runs down.',ai:a2Item(13)});A2WEAR.aukey=x=>isAuto(x)?(x.stn?-1:4)+(x.id=='autalo'?8:0)+a2Body(x):0;
 {const _w=thWear;thWear=function(a,t,s){const r=_w.apply(this,arguments);try{if(!r&&a&&a.id=='aukey'&&t.stn=='stop')auWind(s,t)}catch(e){}return r}}
 F('auanvil',{c:1,t:'Whenever you rewind an Automaton, it gets +1/+1 permanently.',ai:s=>s.bf.some(x=>x.id=='auanvil')?null:{s:fCnt(s,'auhand')||s.hand.some(x=>x.id=='auichor'||x.id=='auceda')?20:7}});
@@ -14785,7 +14785,7 @@ const hmHeld=s=>cr(s).reduce((n,x)=>n+imHeld(x).length,0),hmThief=x=>!!foH(x)&&f
 function hmSteal(s,o,c){if(!s.bf.includes(c))return 0;let t=null,from='hand';if(o.hand.length)t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];else if(o.deck.length){t=o.deck.pop();from='deck'}if(!t)return 0;
  (G.imh=G.imh||[]).push({iu:c.u,c:t,own:dfSd(o),nm:(/,/.test(fNm(c))||c.id=='hmgod'?'':'The ')+fNm(c)});log(fNm(c)+' steals '+fNm(t)+' from '+(o===G.p?'your ':'their ')+from+' and holds it. Defeat the thief to get it back.');return 1}
 F('hmlight',{t:"The first time each turn one of your Thieves deals combat damage to your opponent, it steals a random card from their hand (from their deck if their hand is empty). The Thief holds the card, and when it leaves play the card goes back to its owner's hand.",ai:()=>({s:200})});
-TRC.hmlight=s=>{const n=hmHeld(s);return n?'Stolen cards held: '+n+'.':'Nothing stolen yet.'};TRCN.hmlight='stolen';
+TRC.hmlight=s=>{const n=hmHeld(s);return n?'Stolen cards held: '+n+'.':'Nothing stolen yet.'};TRCN.hmlight='hoard';
 const hmHit=(s,o,c)=>{if(!s.bf.some(x=>isId(x,'hmlight'))||s.hmT===hfTk())return;s.hmT=hfTk();hmSteal(s,o,c)};
 F('hmwing',{tag:'thief',ev:1,hit:hmHit});F('hmcut',{tag:'thief',ev:.5,hit:hmHit});
 F('hmprom',{tag:'thief',ev:1,t:'He gets +1/+1 for each card your Thieves are holding.',hit:hmHit,self:c=>{const s=sideOf(c),n=s?hmHeld(s):0;return[n,n]}});
@@ -14826,7 +14826,7 @@ function mdStone(s,o,x,n){if(!o.bf.includes(x)||x.stn=='stone')return 0;x.stn='s
 F('mdgaze',{t:"When an opposing army member fights one of your Gorgons, it turns to stone for 2 turns: it can't attack or block. The count goes down at the end of each of your opponent's turns.",ai:()=>({s:200}),
  clash:(s,o,c,m,x)=>{if(isGorg(m)&&o.bf.includes(x))mdStone(s,o,x,2)},
  oend:(s,o)=>{for(const x of stoned(o)){x.stT=(x.stT||1)-1;if(x.stT<=0){x.stn=0;log(fNm(x)+' is flesh again.')}}}});
-TRC.mdgaze=(s,o)=>{const L=stoned(o||oppOf(s));return L.length?'Stone: '+L.map(x=>fNm(x)+' ('+x.stT+' turn'+(x.stT>1?'s':'')+')').join(', ')+'.':'No one has turned to stone yet.'};TRCN.mdgaze='statues';
+TRC.mdgaze=(s,o)=>{const L=stoned(o||oppOf(s));return L.length?'Stone: '+L.map(x=>fNm(x)+' ('+x.stT+' turn'+(x.stT>1?'s':'')+')').join(', ')+'.':'No one has turned to stone yet.'};TRCN.mdgaze='tower';
 STOK.push(['stone1','Stone: 1 turn','#9a9a8a',c=>c.stn=='stone'&&c.stT<=1,'Turned to stone: it can\'t attack or block. It is flesh again at the end of its owner\'s next turn.'],
  ['stone2','Stone: 2 turns','#7a7a6a',c=>c.stn=='stone'&&c.stT>1,'Turned to stone: it can\'t attack or block for 2 of its owner\'s turns.']);
 F('mdmedu',{tag:'gorgon',ev:3,t:"When she enters, your opponent's strongest army member turns to stone. When she dies, a Winged Foal (3/3, Flying) joins your army.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.stn));if(t)mdStone(s,o,t)},die:s=>{if(fSum(s,'mdfoal',1))log('A winged foal leaps from Medusa\'s neck.')},ai:s=>fRoom(s)?{s:46}:null});
@@ -14869,7 +14869,7 @@ function nmStrike(s,o){let hit=0;const a=nmL(s,o)?o:nmL(o,s)?s:0,b=nmA(s,o)?o:nm
  if(hit)for(const x of fOn(s,'tipped'))foH(x).tipped(s,o,x,hit);sweep();return hit}
 F('nmscal',{t:'At the start of your turn, whoever has more life loses 2 life, and the strongest army member of whoever has more army members takes 2 damage.',ai:()=>({s:200}),up:(s,o)=>{nmStrike(s,o)}});
 TRC.nmscal=(s,o)=>{o=o||oppOf(s);const w=(x,y,p,q)=>x>y?'you':y>x?'they':'no one';const me=s===G.p,A=o.life>s.life?(me?'your opponent':'you'):s.life>o.life?(me?'you':'they'):'no one',B=nmA(s,o)?(me?'your opponent':'you'):nmA(o,s)?(me?'you':'they'):'no one';
- return 'More life: '+A+'. More army members: '+B+'.'};TRCN.nmscal='ahead';
+ return 'More life: '+A+'. More army members: '+B+'.'};TRCN.nmscal='ledger';
 F('nmnem',{ev:3,t:'When she enters, the Scales strike at once.',etb:(s,o)=>{nmStrike(s,o)},ai:(s,o)=>fRoom(s)?{s:cr(o).length>cr(s).length+1||nmL(s,o)?46:20}:null});
 F('nmweigh',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
 F('nmjur',{ev:.5,t:'He gets +1/+1 while your opponent has more life than you.',self:c=>{const s=sideOf(c);return s&&nmL(s,oppOf(s))?[1,1]:[0,0]}});
@@ -14896,12 +14896,12 @@ a2Foe('ody','en',{n:'The Court of Nemesis',ic:'⚖️',l:13,mt:'nmscal',bg:['#10
 /* ========== 7. Artemis and Apollo: her arrow, then his plague ========== */
 a2D('G',{
  twquiv:["The Twins' Quiver",0,'E',0,0,'w','🏹',null,'R','Opening trump',"Niobe said she had fourteen children, and their mother had only two. The two picked up their bows."],
- twart:['Artemis',3,'C',3,4,'a','🌙',2,'R','Goddess of the hunt',"She is kind to small animals and to girls who want to be left alone. She is not kind to anyone else."],
- twapo:['Apollo',3,'C',3,4,'a','☀️',2,'R','God of the silver bow',"He came down from Olympus like the night. First he shot the mules and the dogs, and then the men."],
+ twart:['Artemis',3,'C',2,4,'a','🌙',2,'R','Goddess of the hunt',"She is kind to small animals and to girls who want to be left alone. She is not kind to anyone else."],
+ twapo:['Apollo',3,'C',2,4,'a','☀️',2,'R','God of the silver bow',"He came down from Olympus like the night. First he shot the mules and the dogs, and then the men."],
  twhind:['Golden-Horned Hind',1,'C',1,3,'','🦌',1,'U','Sacred deer',"Heracles chased her for a whole year and never once got close enough to hurt her."],
  twhound:["Actaeon's Hounds",1,'C',2,1,'r','🐕',1,'C','Hunting pack',"Fifty of them, and they had loved him. They hunted for their master all that evening, and could not understand where he was."],
- twnymph:['Huntress of Artemis',1,'C',1,3,'a','🧝‍♀️',1,'U','Nymph',"She swore three things: no husband, no mercy, and no missed shots."],
- twbear:['Bear of Brauron',2,'C',3,4,'','🐻',1,'C','Sacred bear',"Little girls dance for her in yellow dresses. Someone once killed a bear like this, and the city had plague until it said sorry."],
+ twnymph:['Huntress of Artemis',1,'C',1,2,'a','🧝‍♀️',1,'U','Nymph',"She swore three things: no husband, no mercy, and no missed shots."],
+ twbear:['Bear of Brauron',2,'C',3,3,'','🐻',1,'C','Sacred bear',"Little girls dance for her in yellow dresses. Someone once killed a bear like this, and the city had plague until it said sorry."],
  twcrow:['Crow of Apollo',1,'C',1,2,'f','🐦‍⬛',1,'U','Messenger bird',"It was white until it brought him bad news."],
  twpyth:['Priest of the Silver Bow',1,'C',1,3,'','🧙',1,'R','Priest of Apollo',"He asked for his daughter back, and they laughed at him. He walked along the sea until he was alone, and then he prayed."],
  twniob:['Tears of Niobe',1,'S',0,0,'','😢',null,'R','Spell',"She begged them to leave her the smallest one."],
@@ -14910,11 +14910,11 @@ a2D('G',{
  tworio:['Orion, the Great Hunter',2,'C',4,3,'x','🌌',1,'U','Giant',"He boasted that he would kill every animal on earth. The earth sent a scorpion."]});
 AMU.twbow={eq:1,p:2,h:0,k:'a'};
 const twHurt=o=>cr(o).filter(x=>x.dmg>0);
-function twShoot(s,o){const a=!s.twN;s.twN=a?1:0;if(a){const t=strongest(cr(o)),n=3+2*fCnt(s,'twart')+fCnt(s,'twnymph');if(t){t.dmg+=n;log('Artemis shoots '+fNm(t)+' for '+n+'.')}}
+function twShoot(s,o){const a=!s.twN;s.twN=a?1:0;if(a){const t=strongest(cr(o)),n=2+2*fCnt(s,'twart')+fCnt(s,'twnymph');if(t){t.dmg+=n;log('Artemis shoots '+fNm(t)+' for '+n+'.')}}
  else{const n=1+fCnt(s,'twapo'),L=cr(o);L.forEach(x=>{x.dmg+=n});if(L.length)log("Apollo's plague: "+n+' damage to each opposing army member.')}
  for(const x of fOn(s,a?'shotA':'shotB'))foH(x)[a?'shotA':'shotB'](s,o,x);sweep()}
-F('twquiv',{t:"At the start of your turn, the twins take turns. First Artemis shoots: 3 damage to your opponent's strongest army member. The next turn Apollo shoots: 1 damage to each opposing army member. Then Artemis again.",ai:()=>({s:200}),up:(s,o)=>twShoot(s,o)});
-TRC.twquiv=s=>s.twN?'Next: Apollo, '+(1+fCnt(s,'twapo'))+' damage to each.':'Next: Artemis, '+(3+2*fCnt(s,'twart')+fCnt(s,'twnymph'))+' damage to the strongest.';TRCN.twquiv='next';
+F('twquiv',{t:"At the start of your turn, the twins take turns. First Artemis shoots: 2 damage to your opponent's strongest army member. The next turn Apollo shoots: 1 damage to each opposing army member. Then Artemis again.",ai:()=>({s:200}),up:(s,o)=>twShoot(s,o)});
+TRC.twquiv=s=>s.twN?'Next: Apollo, '+(1+fCnt(s,'twapo'))+' damage to each.':'Next: Artemis, '+(2+2*fCnt(s,'twart')+fCnt(s,'twnymph'))+' damage to the strongest.';TRCN.twquiv='venom';
 F('twart',{ev:2,t:'While she is in your army, Artemis\'s arrow deals 2 more damage.',ai:s=>fRoom(s)?{s:45}:null});
 F('twapo',{ev:2.5,t:"While he is in your army, Apollo's plague deals 1 more damage.",ai:s=>fRoom(s)?{s:46}:null});
 F('twhind',{ev:.5,t:'When she enters, draw a card.',etb:s=>draw(s,1)});
@@ -14922,7 +14922,7 @@ F('twhound',{});F('twbear',{});F('tworio',{});
 F('twnymph',{ev:.7,t:"While she is in your army, Artemis's arrow deals 1 more damage."});
 F('twcrow',{ev:.7,t:'Whenever Apollo shoots, it gets +1/+1 permanently.',shotB:(s,o,c)=>{c.pa++;c.pd++}});
 F('twpyth',{ev:1,t:'Whenever Apollo shoots, draw a card.',shotB:s=>draw(s,1)});
-F('twniob',{c:1,t:'The next of the twins shoots now.',fx:(s,o)=>twShoot(s,o),ai:(s,o)=>{const L=cr(o);if(!L.length)return null;if(!s.twN){const t=strongest(L),n=3+2*fCnt(s,'twart')+fCnt(s,'twnymph');return{s:fHp(t)<=n?12+ev(t):4+ev(t)*.3}}const n=1+fCnt(s,'twapo'),k=L.filter(x=>fHp(x)<=n);return L.length>1||k.length?{s:3+L.length*2+k.reduce((a,x)=>a+ev(x)*1.5,0)}:null}});
+F('twniob',{c:1,t:'The next of the twins shoots now.',fx:(s,o)=>twShoot(s,o),ai:(s,o)=>{const L=cr(o);if(!L.length)return null;if(!s.twN){const t=strongest(L),n=2+2*fCnt(s,'twart')+fCnt(s,'twnymph');return{s:fHp(t)<=n?12+ev(t):4+ev(t)*.3}}const n=1+fCnt(s,'twapo'),k=L.filter(x=>fHp(x)<=n);return L.length>1||k.length?{s:3+L.length*2+k.reduce((a,x)=>a+ev(x)*1.5,0)}:null}});
 F('twpray',{c:0,t:'Gain 1 mana for each damaged opposing army member, up to 3.',ai:a2Mana((s,o)=>Math.min(3,twHurt(o).length)),fx:(s,o)=>a2Gain(s,Math.min(3,twHurt(o).length),'The priest is heard')});
 F('twbow',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.twbow=x=>(has(x,'f')?3:0)+a2Body(x);
 AIDK.twquiv={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['twhind','twpyth','twhound'],want:e=>['twapo','twart']};
@@ -14953,7 +14953,7 @@ function hrGive(s,o,t){for(const S of[s,o])cr(S).forEach(x=>{if(x!==t)x.apple=0}
  if(o.bf.includes(t)){const n=fCnt(s,'hrhera');if(n){t.dmg+=3*n;log('Hera cannot forgive it: '+3*n+' damage to '+fNm(t)+'.');sweep()}}}
 F('hrapple',{t:'At the start of your turn, the strongest army member in play takes the Golden Apple and gets +2/+2 while it holds it. Army members that attack its side must attack it if they can, even while it is untapped.',ai:()=>({s:200}),
  up:(s,o)=>hrGive(s,o,strongest([...cr(s),...cr(o)])),aura:x=>x.apple?[2,2]:[0,0],oaura:x=>x.apple?[2,2]:[0,0]});
-TRC.hrapple=()=>{const x=hrHold();return x?'The Apple: '+fNm(x)+'.':'The Apple lies on the table.'};TRCN.hrapple='apple';
+TRC.hrapple=()=>{const x=hrHold();return x?'The Apple: '+fNm(x)+'.':'The Apple lies on the table.'};
 STOK.push(['apple','The Apple','#e0b43a',c=>c.apple,'Holds the Golden Apple: +2/+2. Army members that attack its side must attack it if they can, even while it is untapped.']);
 F('hrhera',{ev:3,t:'Whenever an opposing army member is given the Golden Apple, or keeps it at the start of your turn, deal 3 damage to it.',ai:s=>fRoom(s)?{s:45}:null});
 F('hrpea',{ev:.5,t:'It gets +2/+0 while an opposing army member holds the Golden Apple.',self:c=>{const s=sideOf(c),h=s&&hrHold();return[h&&oppOf(s).bf.includes(h)?2:0,0]}});
@@ -14996,7 +14996,7 @@ function seaWave(s,o){const nP=1+(fCnt(s,'ppose')?1:0);log('The wave comes in.')
  sweep();if(n)for(const x of fOn(s,'wave'))foH(x).wave(s,o,x,n)}
 function seaRise(s,o,k){for(let i=0;i<k;i++){s.sea=(s.sea||0)+1;if(s.sea%PSM==0)seaWave(s,o)}}
 F('psea',{t:"At the start of your turn, the sea rises by 1. Each time it reaches a multiple of 3, a wave drowns the weakest army member on each side. Flying army members can't drown.",ai:()=>({s:200}),up:(s,o)=>{seaRise(s,o,1)}});
-TRC.psea=s=>{const k=s.sea||0,n=PSM-k%PSM;return 'Sea level '+k+'. The next wave comes in '+n+'.'};TRCN.psea='sea level';
+TRC.psea=s=>{const k=s.sea||0,n=PSM-k%PSM;return 'Sea level '+k+'. The next wave comes in '+n+'.'};TRCN.psea='river';
 F('ppose',{deep:1,ev:3,t:"He can't drown. While he is in your army, each wave drowns your opponent's two weakest army members.",ai:s=>fRoom(s)?{s:48}:null});
 F('pketo',{deep:1,t:"It can't drown.",ai:s=>fRoom(s)?{s:34}:null});F('phipp',{deep:1,t:"It can't drown."});
 F('ptrit',{deep:1,ev:1.5,t:"He can't drown. When he enters, the sea rises by 1.",etb:(s,o)=>{log('Triton blows the shell.');seaRise(s,o,1)},ai:s=>fRoom(s)?{s:(s.sea||0)%PSM==PSM-1?36:18}:null});
@@ -15034,11 +15034,11 @@ TOKE.push('zsown');AMU.zchar={eq:1,p:2,h:1};
 const zDead=s=>s?s.war||0:0;
 const zFeed=(s,o,c,x)=>{s.war=(s.war||0)+1;s.warT=(s.warT||0)+1};
 F('zwar',{t:'For each army member on either side that dies in this fight, Ares gets +1/+1 permanently, wherever he is.',ai:()=>({s:200}),allyDie:zFeed,oppDie:zFeed,end:s=>{s.warT=0}});
-TRC.zwar=s=>'The fallen: '+zDead(s)+'. Ares is '+(D.zares[3]+zDead(s))+'/'+(D.zares[4]+zDead(s))+'.';TRCN.zwar='fallen';
+TRC.zwar=s=>'The fallen: '+zDead(s)+'. Ares is '+(D.zares[3]+zDead(s))+'/'+(D.zares[4]+zDead(s))+'.';TRCN.zwar='corpses';
 F('zares',{ev:2,t:'When he dies, he returns to your hand.',self:c=>{const n=zDead(sideOf(c));return[n,n]},die:(s,o,c)=>{const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);s.hand.push(mk('zares'));log('Ares flees to Olympus, screaming. He will be back.')}},ai:s=>fRoom(s)&&!fCnt(s,'zares')?{s:20+zDead(s)*7}:null});
 F('zphob',{ev:2,t:"Opposing army members with less power than him can't block."});
 A2NB.push(b=>{const s=sideOf(b);if(!s)return false;return oppOf(s).bf.some(x=>isId(x,'zphob')&&pwr(b)<pwr(x))});
-F('zdeim',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){fTap(t,1);log(fNm(t)+' is frozen with terror.')}},ai:(s,o)=>fRoom(s)?{s:16+ev(fTop(cr(o).filter(x=>!x.tap))||{a:0,pa:0,ta:0,f:'',id:'zsown',d:0,pd:0,td:0,dmg:0})}:null});
+F('zdeim',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log(fNm(t)+' is frozen with terror.')}},ai:(s,o)=>fRoom(s)?{s:16+ev(fTop(cr(o).filter(x=>!x.tap))||{a:0,pa:0,ta:0,f:'',id:'zsown',d:0,pd:0,td:0,dmg:0})}:null});
 F('zenyo',{ev:2,t:'Whenever another army member dies, your opponent loses 1 life.',allyDie:(s,o)=>fHurt(o,1,'Enyo laughs. '),oppDie:(s,o)=>fHurt(o,1,'Enyo laughs. '),ai:s=>fRoom(s)?{s:34}:null});
 F('zsown',{});
 F('zteeth',{c:1,t:'Two Sown Men (1/1) join your army.',fx:s=>{fSum(s,'zsown',2);log('Armed men rise from the furrow.')},ai:s=>cr(s).length<=AM()-2?{s:13}:null});
@@ -15052,7 +15052,7 @@ F('zslau',{c:1,t:'Destroy the weakest army member on each side.',fx:(s,o)=>{for(
  ai:(s,o)=>{const a=weakest(cr(s)),b=weakest(cr(o));if(!b)return null;const v=ev(b)-(a?ev(a)*.8:0)+2;return v>=2.5?{s:5+v*2}:null}});
 F('zchar',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.zchar=x=>(has(x,'f')?4:0)+(x.id=='zares'?2:0)+(x.id=='zphob'?4:0)+a2Body(x);
 AIDK.zwar={a2:1,agg:1,d:1.7,k:.3,l:.35,fod:['zsown','zhera'],want:e=>['zares','zenyo']};
-a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:18,mt:'zwar',bg:['#1a0606','#7a1a12'],
+a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:16,mt:'zwar',bg:['#1a0606','#7a1a12'],
  d:'zares,zphob:2,zdeim:2,zenyo:2,zteeth:2,zdrag:2,zamaz:2,zvult:2,zhera,zspoil:2,zslau:2,zchar',
  hint:"Every death on either side makes Ares stronger. Don't trade for the sake of trading, and keep a strong army member back for Fear.",
  lore:"The other gods want something from a war: a city, a girl, a debt repaid. Ares just likes it. He changes sides in the middle of a battle. He went into the fighting at Troy, and a man stuck a spear in his belly, and he ran home crying to his father. He has not forgotten whose army that was. His two sons walk on either side of him. Their names are Fear and Terror, and people used to leave gifts for them, before a battle, in the hope that they would stand somewhere else."});
@@ -15073,16 +15073,16 @@ a2D('U',{
  zoath:['Broken Hospitality',1,'S',0,0,'','🍞',null,'R','Spell',"The guest belongs to Zeus. So does whoever forgets it."],
  zscep:['Sceptre of Kings',1,'A',0,0,'','🪄',null,'U','Item',"Hephaestus made it for Zeus. In the end it belonged to Agamemnon, who was not improved by it."]});
 AMU.zscep={eq:1,p:2,h:2};
-const ZB=4,zbN=s=>s.bolt==null?ZB:s.bolt;
+const ZB=5,zbN=s=>s.bolt==null?ZB:s.bolt;
 function zbTick(s,o,n,why){s.bolt=zbN(s)-n;if(why)log(why);if(s.bolt<=0){s.bolt=ZB;zbStrike(s,o);if(fCnt(s,'zzeus')&&G.e&&o.life>0)zbStrike(s,o)}}
 function zbStrike(s,o){const t=strongest(cr(o));log('The thunderbolt falls.');if(t){log(fNm(t)+' is struck down.');fDestroy(t)}fHurt(o,2);sweep();for(const x of fOn(s,'bolted'))foH(x).bolted(s,o,x)}
-F('zbolt',{t:"The Thunderbolt strikes in 4 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 4 again.",ai:()=>({s:200}),
+F('zbolt',{t:"The Thunderbolt strikes in 5 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 5 again.",ai:()=>({s:200}),
  up:(s,o)=>zbTick(s,o,1),oppPlay:(s,o,c,x)=>{if(D[x.id]&&D[x.id][1]>=3)zbTick(s,o,1,'Zeus noticed that: the Thunderbolt comes closer.')}});
-TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='turns';
+TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='dawn';
 F('zzeus',{ev:3,t:'While he is in your army, the Thunderbolt strikes twice.',ai:s=>fRoom(s)?{s:48}:null});
 F('zeagl',{ev:1,t:'When it deals combat damage to your opponent, the Thunderbolt comes 1 turn closer.',hit:(s,o)=>zbTick(s,o,1,'The eagle brings the lightning: the Thunderbolt comes closer.')});
 F('zgany',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
-F('zkrat',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){fTap(t,1);log('Kratos holds '+fNm(t)+' down.')}}});
+F('zkrat',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('Kratos holds '+fNm(t)+' down.')}}});
 F('zbia',{});
 F('zthem',{ev:1,t:'Whenever the Thunderbolt strikes, your army members get +1/+1 permanently.',bolted:s=>{cr(s).forEach(x=>{x.pa++;x.pd++});log('Themis has reminded everyone: +1/+1.')}});
 F('zbron',{ev:1,t:'When he enters, the Thunderbolt comes 1 turn closer.',etb:(s,o)=>zbTick(s,o,1,'Brontes hammers: the Thunderbolt comes closer.'),ai:(s,o)=>fRoom(s)?{s:zbN(s)==1&&!cr(o).length?4:20}:null});
@@ -15110,13 +15110,13 @@ A2O.odin={en:[],el:[],bo:[]};
 /* ========== The Drowned of Ran: the net pulls them under ========== */
 a2D('U',{
  rnet:["Rán's Net",0,'E',0,0,'w','🕸️',null,'R','Opening trump',"She has a net for every man who goes to sea, and she is never in a hurry to pull it up."],
- rran:['Rán, Who Takes the Drowned',3,'C',4,5,'','👑',2,'R','Goddess of the deep',"Sailors carried a little gold in their pockets, so that they would not come to her hall with empty hands."],
+ rran:['Rán, Who Takes the Drowned',3,'C',3,5,'','👑',2,'R','Goddess of the deep',"Sailors carried a little gold in their pockets, so that they would not come to her hall with empty hands."],
  raeg:['Ægir, Brewer for the Gods',2,'C',2,5,'','🍺',1,'R','Giant of the sea',"His cups fill themselves, and his hall is lit with gold instead of fire. His wife brings home the guests."],
  rkol:['Kolga, the Cold Wave',1,'C',1,3,'','🌊',1,'U','Daughter of Rán',"One of nine sisters. She is the one you don't feel until afterwards."],
  rhro:['Hrönn, the Grasping Wave',2,'C',3,3,'','🌊',1,'U','Daughter of Rán',"She lets go of the sand a little, and takes hold of it a little further up."],
- rblo:['Blóðughadda, the Red-Haired Wave',2,'C',3,3,'b','🌊',1,'U','Daughter of Rán',"Her hair is the foam after a sea battle."],
+ rblo:['Blóðughadda, the Red-Haired Wave',2,'C',3,2,'b','🌊',1,'U','Daughter of Rán',"Her hair is the foam after a sea battle."],
  rhim:['Himinglæva, Clear as Heaven',2,'C',2,4,'w','🌊',1,'U','Daughter of Rán',"You can see all the way to the bottom through her. That is how you know how far down it is."],
- roar:['Oarsman from the Deep',1,'C',2,1,'','🚣',1,'C','Guest of Rán',"He isn't dead, exactly. He is a guest, and the party is very long."],
+ roarm:['Oarsman from the Deep',1,'C',2,1,'','🚣',1,'C','Guest of Rán',"He isn't dead, exactly. He is a guest, and the party is very long."],
  rgull:['Gull over the Wreck',1,'C',1,2,'f','🐦',1,'C','Sea bird',"They say that a drowned man's last breath turns into one."],
  rgold:["Gold for Rán's Hall",0,'S',0,0,'','🪙',null,'C','Spell',"Everyone who drowns pays at the door."],
  rdrag:['Drag Under',2,'S',0,0,'','🌀',null,'U','Spell',"It is quiet down there. Everyone says so."],
@@ -15127,26 +15127,26 @@ AMU.rharp={eq:1,p:2,h:0,k:'a'};
 const rnIn=s=>{const o=oppOf(s);return s.net&&o.bf.find(x=>x.u===s.net&&x.stn=='net')||null};
 function rnLet(s){const x=rnIn(s);s.net=0;if(x){x.stn=0;x.ntT=0;log('The net lets go of '+fNm(x)+'.')}}
 function rnDrown(s,o,x){s.net=0;x.stn=0;log(fNm(x)+' drowns.');fDestroy(x);sweep();for(const h of fOn(s,'drowned'))foH(h).drowned(s,o,h)}
-function rnCatch(s,o){if(rnIn(s))return;const t=strongest(cr(o).filter(x=>!x.stn));if(!t)return;s.net=t.u;t.stn='net';t.ntT=2;log("Rán's net closes around "+fNm(t)+'.')}
-F('rnet',{t:"At the start of your turn, if the net is empty, it catches your opponent's strongest army member: it can't attack or block, and it drowns at the start of your second turn after that. Whenever one of your army members dies, the net lets go.",ai:()=>({s:200}),
+function rnCatch(s,o){if(rnIn(s))return;const t=strongest(cr(o).filter(x=>!x.stn));if(!t)return;s.net=t.u;t.stn='net';t.ntT=3;log("Rán's net closes around "+fNm(t)+'.')}
+F('rnet',{t:"At the start of your turn, if the net is empty, it catches your opponent's strongest army member: it can't attack or block, and it drowns at the start of your third turn after that. Whenever one of your army members dies, the net lets go.",ai:()=>({s:200}),
  up:(s,o)=>{const x=rnIn(s);if(x){x.ntT-=1+(0);if(x.ntT<=0)rnDrown(s,o,x);else return}rnCatch(s,o)},allyDie:(s,o,c,x)=>{if(x!==c)rnLet(s)}});
-TRC.rnet=s=>{const x=rnIn(s);return x?'In the net: '+fNm(x)+', drowns in '+x.ntT+' turn'+(x.ntT>1?'s':'')+'.':'The net is empty.'};TRCN.rnet='in the net';
-STOK.push(['net2','Netted: 2 turns','#3a7ab0',c=>c.stn=='net'&&c.ntT>1,'Caught in Rán\'s net: it can\'t attack or block, and it drowns in 2 turns. Kill one of Rán\'s army members to free it.'],
+TRC.rnet=s=>{const x=rnIn(s);return x?'In the net: '+fNm(x)+', drowns in '+x.ntT+' turn'+(x.ntT>1?'s':'')+'.':'The net is empty.'};TRCN.rnet='drowned';
+STOK.push(['net2','Netted: 2 turns or more','#3a7ab0',c=>c.stn=='net'&&c.ntT>1,'Caught in Rán\'s net: it can\'t attack or block, and it drowns in 2 turns or more (the net shows how many). Kill one of Rán\'s army members to free it.'],
  ['net1','Netted: 1 turn','#c23b3b',c=>c.stn=='net'&&c.ntT<=1,'Caught in Rán\'s net: it drowns at the start of the next turn of the Drowned. Kill one of Rán\'s army members to free it.']);
 F('rran',{ev:2.5,t:"When she enters, the net closes at once if it is empty. If it is full, its catch drowns a turn sooner.",etb:(s,o)=>{const x=rnIn(s);if(!x)rnCatch(s,o);else{x.ntT--;if(x.ntT<=0)rnDrown(s,o,x)}},ai:s=>fRoom(s)?{s:45}:null});
 F('raeg',{ev:1.5,t:'At the start of your turn, gain 2 life.',up:s=>fGain(s,2,'Ægir fills the cups: +2 life.')});
 F('rkol',{ev:1,t:"When she enters, tap your opponent's weakest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap&&!x.stn));if(t){fTap(t,1);log('Kolga chills '+fNm(t)+' to the bone.')}}});
-F('rhro',{ev:.7,t:'Whenever an army member drowns, she gets +2/+2 permanently.',drowned:(s,o,c)=>{c.pa+=2;c.pd+=2;log('Hrönn swells: +2/+2.')}});
+F('rhro',{ev:.7,t:'Whenever an army member drowns, she gets +1/+1 permanently.',drowned:(s,o,c)=>{c.pa++;c.pd++;log('Hrönn swells: +1/+1.')}});
 F('rblo',{});F('rhim',{});F('rgull',{});
-F('roar',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
+F('roarm',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
 F('rgold',{c:0,t:'Gain 1 mana, or 2 if the net holds an army member.',ai:a2Mana(s=>rnIn(s)?2:1),fx:s=>a2Gain(s,rnIn(s)?2:1,"Gold for Rán's hall")});
 F('rdrag',{c:2,t:'The army member in the net drowns now.',fx:(s,o)=>{const x=rnIn(s);if(x)rnDrown(s,o,x)},ai:s=>{const x=rnIn(s);return x&&ev(x)>=3?{s:12+ev(x)+x.ntT*2}:null}});
 F('rhook',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},ai:(s,o)=>fAiKill({...o,bf:o.bf.filter(x=>x.stn!='net')},2,2.4)});
 F('rlamp',{c:1,t:'Whenever an army member drowns, your opponent loses 2 life and you draw a card.',drowned:(s,o)=>{fHurt(o,2,'Another guest for the gold-lit hall. ');draw(s,1)},ai:s=>s.bf.some(x=>x.id=='rlamp')?null:{s:19}});
 F('rharp',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.rharp=x=>a2Body(x);
-AIDK.rnet={a2:1,agg:0,d:1.1,k:.8,l:1.3,fod:['roar','rkol'],want:e=>['rran']};
-{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol:2,rhro:2,rblo:2,rhim:2,roar:2,rgull,rgold:2,rdrag,rhook:2,rlamp,rharp'),
- hint:"The net takes your strongest army member, and two turns later it drowns. Kill any one of Rán's army members in time, and it comes up again.",
+AIDK.rnet={a2:1,agg:0,d:1.1,k:.8,l:1.3,fod:['roarm','rkol'],want:e=>['rran']};
+{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol:2,rhro:2,rblo:2,rhim:2,roarm:2,rgull,rgold:2,rdrag,rhook:2,rlamp,rharp'),
+ hint:"The net takes your strongest army member, and three turns later it drowns. Kill any one of Rán's army members in time, and it comes up again.",
  lore:"Nobody dies at sea in the north. They are only collected. Rán walks along the bottom with her net, and when she feels a weight in it, she doesn't pull. She waits. Her husband brews the beer, and her nine daughters are the waves, each with her own name and her own way of taking hold of a ship. It is said to be a very good party. Odin has drunk there himself, in a hall lit by gold, and he noticed that all the other guests had wet hair."};
  LB.foes[x.n]=x.lore;D.rnet[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
 
@@ -15156,13 +15156,13 @@ a2D('G',{
  tking:['The Old Man of Dovre',3,'C',4,5,'','👑',2,'R','Troll king',"King of every troll under the mountain. He has a long nose, a short temper and eleven daughters."],
  tthree:['Three-Headed Troll',3,'C',3,6,'','👹',2,'R','Troll',"The heads don't like each other. They agree on dinner."],
  twife:['Troll-Wife of the Fells',2,'C',2,4,'','👵',1,'U','Troll',"She can smell a visitor through a mile of rock."],
- tbrid:['Troll Under the Bridge',2,'C',3,3,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
- tboy:['Troll Boy',1,'C',1,2,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
+ tbrid:['Troll Under the Bridge',2,'C',3,4,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
+ tboy:['Troll Boy',1,'C',1,3,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
  tcat:['Troll-Cat',1,'C',1,2,'','🐈',1,'U','Creature of a witch',"A ball of yarn and hair that rolls out at night and comes home full of other people's milk."],
  thuld:['Huldra',1,'C',1,3,'','🧝‍♀️',1,'U','Lady of the forest',"She is very beautiful from the front. Don't walk behind her, and don't mention the tail."],
  towl:['Eagle-Owl of the Fells',1,'C',2,1,'f','🦉',1,'C','Night bird',"When it calls, somebody in the mountain is getting dressed."],
  tfog:['Fog on the Fells',1,'S',0,0,'','🌫️',null,'U','Spell',"Morning comes, but you wouldn't know it."],
- tgold:['Gold in the Mountain',0,'S',0,0,'','🪙',null,'C','Spell',"They don't spend it. They like to hear it."],
+ trgld:['Gold in the Mountain',0,'S',0,0,'','🪙',null,'C','Spell',"They don't spend it. They like to hear it."],
  trock:['Thrown Boulder',1,'S',0,0,'','🪨',null,'C','Spell',"There is one next to every old church. The trolls missed."],
  tpine:['Uprooted Pine',1,'A',0,0,'','🌲',null,'U','Item',"Still has an owl in it."],
  tcave:['A Cave Deep Enough',1,'E',0,0,'','🕳️',null,'R','Modifier',"The clever ones are home by four."]});
@@ -15174,7 +15174,7 @@ F('tnight',{t:'At night your Trolls get +2/+1. Each night lasts 2 of your turns 
  etb:s=>{s.night=3;s.day=0},up:(s,o)=>{if(tDay(s))tDusk(s,2);else{s.night=tN(s)-1;if(s.night<=0)tDawn(s)}},
  aura:(x,c)=>{const s=sideOf(c);return s&&!tDay(s)&&isTroll(x)?[2,1]:[0,0]},
  allyEnter:(s,o,c,x)=>{if(tDay(s)&&isTroll(x)){x.stn='sun';x.tap=1}}});
-TRC.tnight=s=>tDay(s)?'Day. Night falls next turn.':'Night. The sun comes up in '+tN(s)+' turn'+(tN(s)>1?'s':'')+'.';TRCN.tnight='night';
+TRC.tnight=s=>tDay(s)?'Day. Night falls next turn.':'Night. The sun comes up in '+tN(s)+' turn'+(tN(s)>1?'s':'')+'.';TRCN.tnight='dawn';
 STOK.push(['sunst','Stone until night','#9a8f7a',c=>c.stn=='sun','Sunlight has turned it to stone: it is tapped and can\'t attack or block until night falls at the start of its owner\'s next turn.']);
 F('tking',{tag:'troll',ev:2,t:'While he is in your army, each night lasts 1 turn longer.',etb:s=>{if(!tDay(s)){s.night=tN(s)+1;log('The Old Man of Dovre holds the night.')}},ai:s=>fRoom(s)?{s:tDay(s)?12:44}:null});
 F('tthree',{tag:'troll',ev:1,t:"When it attacks, your opponent's weakest untapped army member is tapped.",atk:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('One of the heads grabs '+fNm(t)+'.')}},ai:s=>fRoom(s)?{s:tDay(s)?10:32}:null});
@@ -15185,12 +15185,12 @@ F('tcat',{ev:1,t:'At the start of your turn, your opponent loses 1 life and you 
 F('thuld',{ev:1,t:"When she enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log(fNm(t)+' follows the Huldra into the trees.')}}});
 F('towl',{});
 F('tfog',{c:1,t:'The night lasts 1 turn longer. If it is day, night falls now. Draw a card.',fx:s=>{draw(s,1);if(tDay(s))tDusk(s,2);else{s.night=tN(s)+1;log('Fog on the fells: the night lasts 1 turn longer.')}},ai:s=>{const n=cr(s).filter(isTroll).length;return{s:tDay(s)?(n?60:6):(tN(s)<=1?18:5)+n*2}}});
-F('tgold',{c:0,t:'Gain 1 mana, or 2 at night.',ai:a2Mana(s=>tDay(s)?1:2),fx:s=>a2Gain(s,tDay(s)?1:2,'Gold in the mountain')});
+F('trgld',{c:0,t:'Gain 1 mana, or 2 at night.',ai:a2Mana(s=>tDay(s)?1:2),fx:s=>a2Gain(s,tDay(s)?1:2,'Gold in the mountain')});
 F('trock',{c:1,t:'Deal 2 damage to target army member, or 3 at night.',fx:(s,o,t)=>{t.dmg+=tDay(s)?2:3},ai:a2Dmg(s=>tDay(s)?2:3)});
 F('tpine',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1 and has Bulldoze.',ai:a2Item(12)});A2WEAR.tpine=x=>x.stn?0:a2Body(x)+(has(x,'f')?3:0);
 F('tcave',{c:1,t:"When the sun comes up, your strongest Troll isn't turned to stone.",ai:s=>s.bf.some(x=>x.id=='tcave')?null:{s:cr(s).some(isTroll)?17:7}});
 AIDK.tnight={a2:1,agg:1,d:1.8,k:.35,l:.6,fod:['tcat','towl'],want:e=>tDay(e)?[]:['tking','tthree']};
-{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife:2,tbrid:2,tboy:3,tcat,thuld:2,towl:2,tfog:2,tgold:2,trock:2,tpine,tcave'),
+{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife:2,tbrid:2,tboy:2,tcat,thuld,towl:2,tfog:2,trgld:2,trock:2,tpine,tcave'),
  hint:'At night the trolls are bigger than anything you have. Then the sun comes up and they stand there, tapped and made of stone. Hit them then.',
  lore:"They were here before anyone. Before the churches, before the farms, before the first man who chopped down a tree and heard somebody say ouch. Trolls are not clever, and they are not exactly evil. They are only very large, and they don't like noise. Thor used to come through these valleys once a year and thin them out. The one thing they fear more than him is the morning. Look at the mountains when the sun comes up, and count the noses."};
  LB.foes[x.n]=x.lore;D.tnight[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
@@ -15212,12 +15212,12 @@ a2D('H',{
  jstorm:['Wind from His Wings',1,'S',0,0,'','💨',null,'C','Spell',"The doors of the hall blew open, and there was nobody there."],
  jhelm:["The Giant's Helmet",1,'A',0,0,'','🪖',null,'U','Item',"Skadi found it on its hook."]});
 AMU.jhelm={eq:1,p:1,h:3};
-const JNEED=3,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
+const JNEED=4,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
 function jBack(s,o){const t=s.bf.find(x=>isId(x,'jappl'));if(!t)return;s.bf.splice(s.bf.indexOf(t),1);s.idun=0;for(const S of[s,o])for(const x of cr(S))if(x.aged){x.pa+=x.aged;x.aged=0}
  log('Idunn is home. '+(o===G.p?'Your army is':'Their army is')+' young again.')}
-F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 3 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
+F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 4 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
  up:(s,o)=>{const L=cr(o).filter(x=>pw(x)>0);L.forEach(x=>jAge(x,1));if(L.length)log((o===G.p?'Your':'Their')+' army grows older: -1/-0 each.')}});
-TRC.jappl=s=>'Idunn: '+(s.idun||0)+' of '+JNEED+' attacks.';TRCN.jappl='attacks';
+TRC.jappl=s=>'Idunn: '+(s.idun||0)+' of '+JNEED+' attacks.';TRCN.jappl='heralds';
 STOK.push(['aged1','Aged','#b0a890',c=>c.aged==1,'It has aged: -1/-0. It is young again when Idunn is won back.'],['aged2','Aged twice','#9a9078',c=>c.aged==2,'It has aged twice: -2/-0. It is young again when Idunn is won back.'],['aged3','Very old','#7a705a',c=>c.aged>=3,'It has aged three times or more. It is young again when Idunn is won back.']);
 /* combat damage to the one who holds her brings her closer to home */
 {const _r=resolve;resolve=function(){let N=null,l0=0,A=null;try{const c=G.cmb;if(c){N=c.side=='p'?G.e:G.p;A=c.side=='p'?G.p:G.e;l0=N.life;
@@ -15235,14 +15235,14 @@ F('jgold',{c:0,t:'Gain 1 mana, or 2 if 2 or more opposing army members have aged
 F('jstorm',{c:1,t:'Deal 1 damage to each opposing army member.',fx:(s,o)=>{cr(o).forEach(x=>{x.dmg++});log('Wind from his wings: 1 damage to each opposing army member.')},ai:(s,o)=>{const L=cr(o),k=L.filter(x=>fHp(x)<=1);return L.length>=2||k.length?{s:2+L.length*1.6+k.reduce((n,x)=>n+ev(x)*1.6,0)}:null}});
 F('jhelm',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+3.',ai:a2Item(11)});A2WEAR.jhelm=x=>(x.id=='jelli'?4:0)+a2Body(x);
 AIDK.jappl={a2:1,agg:0,d:1.3,k:.9,l:.9,fod:['jox','jidi'],want:e=>['jthja','jskad']};
-{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:16,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang:2,jidi:2,jlad:2,jegl:2,jox,jwith:2,jpole,jgold:2,jstorm,jhelm'),
- hint:"Your army grows older every turn. Get through to Thjazi in three attacks, and Idunn comes home with the apples.",
+{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:18,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang:2,jidi:2,jlad:2,jegl:2,jox,jwith:2,jpole,jgold:2,jstorm,jhelm'),
+ hint:"Your army grows older every turn. Get through to Thjazi in four attacks, and Idunn comes home with the apples.",
  lore:"The gods grow old like everyone else. They only know a woman with a box of apples. Then Loki, to save his own skin, talked her out through the gate, and an eagle came down and took her. Within days they had grey hair and could not find their keys. The eagle is Thjazi, the richest giant there is, and he sits on his mountain at Thrymheim with the whole youth of the world in a wooden box. He hasn't eaten one. He likes to open the lid sometimes and look at them, and think about Odin trying to get up a flight of stairs."};
  LB.foes[b.n]=b.lore;D.jappl[1]=0;BOSS.push(b);CHARS.odin.bo.push(BOSS.length-1);SCN[b.n]={bg:b.bg}}
 /* ---- patch_a2odin: Ragnarok ---- */
 /* the two that moved: their giants wait as guardians and elites now, so a captain and a horse take their places */
-a2D('F',{mlogi:['Logi, the Wildfire',3,'C',5,4,'hu','🔥',4,'R','Fire captain',"Loki once raced him at eating. Loki ate all the meat off the bones. Logi ate the meat, the bones and the trough."]});
-F('mlogi',{c:3,a:5,h:4,f:'hu',tag:'fire',t:"When he attacks, each opposing army member with 1 health or less dies.",atk:(s,o)=>{const L=cr(o).filter(x=>fHp(x)<=1);if(L.length){L.forEach(fDestroy);log('Logi eats what is left: '+a2Names(L)+'.');sweep()}}});
+a2D('F',{mlogi:['Logi, the Wildfire',3,'C',4,4,'hu','🔥',4,'R','Fire captain',"Loki once raced him at eating. Loki ate all the meat off the bones. Logi ate the meat, the bones and the trough."]});
+F('mlogi',{c:3,a:4,h:4,f:'hu',tag:'fire',t:"When he attacks, each opposing army member with 1 health or less dies.",atk:(s,o)=>{const L=cr(o).filter(x=>fHp(x)<=1);if(L.length){L.forEach(fDestroy);log('Logi eats what is left: '+a2Names(L)+'.');sweep()}}});
 a2D('H',{helho:['Helhest, the Three-Legged Horse',3,'C',4,5,'',"🐴",2,'R','Horse of Hel',"It limps through the village in plague years. You hear it before you see it: one, two, three, and then nothing."]});
 F('helho',{c:3,tag:'hel',t:'Whenever a corpse is added to Naglfar, it gets +1/+1 permanently.',allyDie:(s,o,c,x)=>{c.pa++;c.pd++},oppDie:(s,o,c,x)=>{if(G.offd===x)return;c.pa++;c.pd++}});
 AIDK.bland.want=e=>['mlogi','surtr','mgnt'];
@@ -15255,9 +15255,9 @@ a2D('R',{
  axage:['The Axe-Age',0,'E',0,0,'w','🪓',null,'R','Opening trump',"Brothers will fight and kill each other. It is hard in the world: an axe-age, a sword-age, and no one will spare another."],
  axbro:['Brother-Slayer',2,'C',3,3,'','🗡️',1,'U','Outlaw',"They had argued about a fence."],
  axoath:['Oath-Breaker',1,'C',2,2,'','💍',1,'C','Outlaw',"He swore on the ring, on the ship's side, on the horse's shoulder and on the sword's edge. Then he went home and thought about it."],
- axegg:['Eggther, the Glad Watchman',1,'C',1,3,'','🎻',1,'R','Giant herdsman',"He sits on a mound and plays his harp. He has been looking forward to this for a very long time."],
- axhod:['Hodr, the Blind Brother',3,'C',3,5,'','🌿',2,'R','Son of Odin',"Somebody put a twig in his hand and showed him where to throw it. Everyone was laughing."],
- axking:['Sea-King Without a Country',3,'C',5,4,'r','⛵',2,'U','Viking chief',"He burned his own hall, so that no one else would have it."],
+ axegg:['Eggther, the Glad Watchman',1,'C',1,2,'','🎻',1,'R','Giant herdsman',"He sits on a mound and plays his harp. He has been looking forward to this for a very long time."],
+ axhod:['Hodr, the Blind Brother',3,'C',2,4,'','🌿',2,'R','Son of Odin',"Somebody put a twig in his hand and showed him where to throw it. Everyone was laughing."],
+ axking:['Sea-King Without a Country',3,'C',4,4,'','⛵',2,'U','Viking chief',"He burned his own hall, so that no one else would have it."],
  axbear:['Shield-Biter',2,'C',4,2,'','🐻',1,'C','Berserk',"They found him in the morning, still chewing."],
  axrav:['Raven of the Slain',1,'C',1,2,'f','🐦‍⬛',1,'C','Raven',"It follows the army that it thinks will lose."],
  axquar:['An Old Quarrel',1,'S',0,0,'','🔥',null,'U','Spell',"It began with their grandfathers, and nobody knows over what."],
@@ -15269,9 +15269,9 @@ AMU.axaxe={eq:1,p:2,h:1};
 function axFight(s,o,a,b){const x=s.bf.filter(y=>isId(y,'axsword')).length,na=pwr(a)+x,nb=pwr(b)+x;a.dmg+=nb;b.dmg+=na;log(fNm(a)+' and '+fNm(b)+' turn on each other ('+nb+' and '+na+' damage).')}
 const axTwo=o=>cr(o).slice().sort(swW).slice(0,2);
 function axRun(s,o){const[a,b]=axTwo(o);if(a&&b){axFight(s,o,a,b);sweep();return 1}return 0}
-F('axage',{t:"At the start of your turn, your opponent's two weakest army members fight each other: each deals damage equal to its power to the other.",ai:()=>({s:200}),up:(s,o)=>{s.axN=0;axRun(s,o)},oppDie:s=>{s.axD=1},end:s=>{s.axD=0}});
-TRC.axage=(s,o)=>{const[a,b]=axTwo(o||oppOf(s));return a&&b?'Next to fight: '+fNm(a)+' and '+fNm(b)+'.':'No two to set against each other.'};TRCN.axage='next';
-STOK.push(['quarrel','Will fight','#c26b3b',c=>{const s=sideOf(c);if(!s||!G.e)return false;const o=oppOf(s);return o.bf.some(x=>isId(x,'axage'))&&cr(s).length>1&&axTwo(s).includes(c)},'One of the two weakest: at the start of the next turn of the Axe-Age, these two fight each other.']);
+F('axage',{t:"At the start of every other turn of yours, your opponent's two weakest army members fight each other: each deals damage equal to its power to the other.",ai:()=>({s:200}),up:(s,o)=>{s.axT=(s.axT||0)+1;if(s.axT%2==0)axRun(s,o)},oppDie:s=>{s.axD=1},end:s=>{s.axD=0}});
+TRC.axage=(s,o)=>{const[a,b]=axTwo(o||oppOf(s));const w=(s.axT||0)%2?'Next turn: ':'In 2 turns: ';return w+(a&&b?fNm(a)+' and '+fNm(b)+' fight.':'no two to set against each other.')};TRCN.axage='dawn';
+STOK.push(['quarrel','Will fight','#c26b3b',c=>{const s=sideOf(c);if(!s||!G.e)return false;const o=oppOf(s);return o.bf.some(x=>isId(x,'axage'))&&cr(s).length>1&&axTwo(s).includes(c)},'One of the two weakest: the next time the Axe-Age calls, these two fight each other.']);
 F('axbro',{ev:1,t:'Whenever an opposing army member dies, he gets +1/+1 permanently.',oppDie:(s,o,c)=>{c.pa++;c.pd++}});
 F('axoath',{ev:.5,t:"When he enters, deal 1 damage to your opponent's weakest army member.",etb:(s,o)=>{const t=weakest(cr(o));if(t){t.dmg++;log('The Oath-Breaker cuts '+fNm(t)+': 1 damage.')}}});
 F('axegg',{ev:1,t:'The first time an opposing army member dies each turn, draw a card.',oppDie:s=>{const k=hfTk();if(s.egT===k)return;s.egT=k;draw(s,1);log('Eggther plays on, gladly: a card.')}});
@@ -15285,16 +15285,16 @@ F('axaxe',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(
 AIDK.axage={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['axoath','axegg'],want:e=>['axhod','axking']};
 a2Foe('odin','en',{n:'The Axe-Age',ic:'🪓',l:14,mt:'axage',bg:['#160a08','#6a3020'],
  d:'axbro:2,axoath:3,axegg,axhod:2,axking,axbear:2,axrav:2,axquar:2,axhack:2,axsword,axwolf,axaxe',
- hint:'Each turn your two weakest army members fight each other. Keep one alone, or two that can take it.',
+ hint:'Every other turn your two weakest army members fight each other. Keep one alone, or two that can take it.',
  lore:"The seeress said that it would not begin with the wolf. It would begin at home. Three winters come with no summer between them, and the corn fails, and a man counts his sacks and looks over at his brother's. By the time the Fenrir-wolf shakes itself and stands up, there is hardly anyone left for it to eat. These are not monsters. They are farmers and cousins, and some of them still have bread in their pockets. They want to know which side you're on. Then they want to know which side your friend is on."});
 
 /* ========== The Valkyrie Rebellion: chosen, and carried off ========== */
 a2D('H',{
  vachoo:['Choosers of the Slain',0,'E',0,0,'w','🪽',null,'R','Opening trump',"That is all the word means. Odin told them whom to choose, and for a long time they did."],
- vasig:['Sigrdrifa, Who Disobeyed',3,'C',3,4,'f','👸',2,'R','Valkyrie',"Two kings fought. Odin had promised victory to the old one. She looked at the young one and made up her own mind."],
- vagon:['Gondul, the Wand-Bearer',2,'C',2,3,'f','🪄',1,'R','Valkyrie',"She set two kings at war and gave them a drink, so that they wouldn't remember why."],
- vamis:['Mist, the Youngest',1,'C',1,2,'f','🌫️',1,'C','Valkyrie',"Her horse shakes its mane, and dew falls in the valleys."],
- vahil:['Hild, Who Wakes the Dead',3,'C',3,4,'f','🌙',2,'R','Valkyrie',"Every night she walks over the battlefield, and every morning they all get up and start again."],
+ vasig:['Sigrdrifa, Who Disobeyed',3,'C',3,3,'f','👸',2,'R','Valkyrie',"Two kings fought. Odin had promised victory to the old one. She looked at the young one and made up her own mind."],
+ vagon:['Gondul, the Wand-Bearer',2,'C',2,2,'f','🪄',1,'R','Valkyrie',"She set two kings at war and gave them a drink, so that they wouldn't remember why."],
+ vamis:['Mist, the Youngest',1,'C',1,1,'f','🌫️',1,'C','Valkyrie',"Her horse shakes its mane, and dew falls in the valleys."],
+ vahil:['Hild, Who Wakes the Dead',3,'C',2,4,'f','🌙',2,'R','Valkyrie',"Every night she walks over the battlefield, and every morning they all get up and start again."],
  vaein:['Turned Einherjar',1,'C',2,2,'','🍺',1,'C','Fallen warrior',"He drank Odin's mead for three hundred years. He drank it with the girls who poured it."],
  vahors:['Riderless Horse',1,'C',1,3,'','🐎',2,'C','Horse of the Valkyries',"It knows the way home, but it isn't going there."],
  vameb:['Keeper of the Mead',1,'C',1,3,'','🍯',1,'U','Servant of Valhalla',"The goat on the roof never runs dry. She has the key to the goat."],
@@ -15311,7 +15311,7 @@ function vaCarry(s,o,v,t){v.cho=0;if(!fRoom(s)){t.dmg+=2;log('There is no room f
 F('vachoo',{t:"When a Valkyrie enters your army, she chooses your opponent's strongest army member that isn't chosen yet. At the start of your second turn after that, she carries it off: it joins your army. If she dies first, it stays where it is.",ai:()=>({s:200}),
  etb:(s,o)=>cr(s).filter(isValk).forEach(v=>vaPick(s,o,v)),allyEnter:(s,o,c,x)=>{if(isValk(x))vaPick(s,o,x)},
  up:(s,o)=>{for(const v of cr(s).filter(isValk)){const t=v.cho&&o.bf.find(x=>x.u===v.cho);if(!t){vaPick(s,o,v);continue}v.chT--;if(v.chT<=0)vaCarry(s,o,v,t)}}});
-TRC.vachoo=(s,o)=>{o=o||oppOf(s);const L=cr(o).filter(x=>vaBy(s,x));return L.length?'Chosen: '+L.map(x=>fNm(x)+' ('+vaBy(s,x).chT+')').join(', ')+'.':'No one is chosen.'};TRCN.vachoo='chosen';
+TRC.vachoo=(s,o)=>{o=o||oppOf(s);const L=cr(o).filter(x=>vaBy(s,x));return L.length?'Chosen: '+L.map(x=>fNm(x)+' ('+vaBy(s,x).chT+')').join(', ')+'.':'No one is chosen.'};TRCN.vachoo='heralds';
 STOK.push(['chosen2','Chosen: 2 turns','#8a6ad0',c=>chosenN(c)>1,'Chosen by a Valkyrie: in 2 turns she carries it off to fight for her side. Kill her to keep it.'],
  ['chosen1','Chosen: 1 turn','#c23b6b',c=>chosenN(c)==1,'Chosen by a Valkyrie: at the start of her side\'s next turn she carries it off. Kill her to keep it.'],
  ['chooser','Chooser','#8a6ad0',c=>c.cho&&G&&G.e&&[G.p,G.e].some(s=>s.bf.some(x=>x.u===c.cho)),'She has chosen an opposing army member. Kill her, and it stays where it is.']);
@@ -15328,7 +15328,7 @@ F('vaspr',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},a
 F('vacloak',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1 and Flying.',ai:a2Item(12)});A2WEAR.vacloak=x=>(has(x,'f')?0:3)+(isValk(x)&&x.cho?3:0)+a2Body(x);
 AIDK.vachoo={a2:1,agg:0,d:1.4,k:.6,l:1,fod:['vahors','vameb','vaein'],want:e=>['vasig','vahil'],b:S=>-S.filter(x=>x.cho&&cr(G.p).some(b=>!b.tap&&canBlock(b,x))).length*2};
 a2Foe('odin','en',{n:'The Valkyrie Rebellion',ic:'🪽',l:14,mt:'vachoo',bg:['#0e1018','#5a5a80'],
- d:'vasig:2,vagon:2,vamis:3,vahil,vaein:2,vahors,vameb:2,vashe:2,valoom,vaspil:2,vaspr:2,vacloak',
+ d:'vasig,vagon:2,vamis:3,vahil,vaein:3,vahors,vameb:2,vashe:2,valoom,vaspil:2,vaspr:2,vacloak',
  hint:'Each Valkyrie picks out one of your army members and comes back for it two turns later. Bring her down before she does.',
  lore:"Odin gave the orders. This one wins, that one dies, bring me the best of them. Sigrdrifa once let the wrong king live, and for that he put her to sleep behind a wall of fire. Her sisters said nothing. They went on pouring the mead. But the last battle is coming, and everyone in the hall knows how it ends, because he told them himself. So tonight the cups are empty, and the stable is empty. They still choose the best warriors on the field. They have only stopped asking him which side to bring them to."});
 
@@ -15337,11 +15337,11 @@ a2D('U',{
  hytide:['The Flood Tide',0,'E',0,0,'w','🌊',null,'R','Opening trump',"Hrym steers from the east with his shield in front of him, and the serpent is churning up the water."],
  hykar:['Karve',1,'C',0,3,'k','🛶',1,'C','Ship',"Six oars on each side, and room for a sheep."],
  hysne:['Snekkja',2,'C',0,5,'k','⛵',1,'U','Ship',"Long and thin, and it can land on any beach you were thinking of sleeping on."],
- hydra:['Dragon-Ship',3,'C',0,7,'k','🐉',2,'R','Ship',"You take the dragon's head down when you come as a friend. They have not taken it down."],
+ hydrg:['Dragon-Ship',3,'C',0,7,'k','🐉',2,'R','Ship',"You take the dragon's head down when you come as a friend. They have not taken it down."],
  hyraid:['Frost-Raider',0,'C',2,2,'','🪓',1,'C','Giant raider',"He jumps over the side before the keel touches."],
  hyberg:['Berg-Giant',0,'C',4,5,'','🧊',1,'U','Giant',"They had to seat him in the middle."],
  hyhrym:['Hrym, at the Helm',3,'C',4,5,'','🧭',2,'R','Captain of the giants',"He has steered this course in his head for a thousand years, and he knows every rock."],
- hymate:['Giant at the Steering Oar',2,'C',3,4,'','🚣',1,'U','Giant',"Starboard is the side he is standing on."],
+ hymate:['Giant at the Steering Oar',2,'C',3,5,'','🚣',1,'U','Giant',"Starboard is the side he is standing on."],
  hylook:['Lookout in the Bow',1,'C',1,3,'a','🔭',1,'U','Giant',"Land. He says it very quietly."],
  hygull:['Storm Gull',1,'C',2,1,'f','🐦',1,'C','Sea bird',"Where the gulls are, there will be ships tomorrow."],
  hyrow:['Row, You Dogs',0,'S',0,0,'','🥁',null,'C','Spell',"The drum gets a little faster."],
@@ -15349,17 +15349,17 @@ a2D('U',{
  hyrail:['Shields Along the Rail',1,'E',0,0,'','🛡️',null,'U','Modifier',"Black and yellow, black and yellow, all the way to the stern."],
  hyhorn:['The Horn from the East',1,'S',0,0,'','📯',null,'U','Spell',"It is answered by another horn, and that one is closer."]});
 TOKE.push('hyraid','hyberg');
-const isShip=x=>!!foH(x)&&foH(x).tag=='ship',HYC={hykar:[2,0],hysne:[3,0],hydra:[2,1]};
+const isShip=x=>!!foH(x)&&foH(x).tag=='ship',HYC={hykar:[2,0],hysne:[3,0],hydrg:[2,1]};
 function hyLand(s,o,x){const i=s.bf.indexOf(x);if(i<0)return;s.bf.splice(i,1);const[n,b]=HYC[x.id];if(b)fSum(s,'hyberg',b,{sick:0});const k=fSum(s,'hyraid',n,{});for(const c of cr(s))if((c.id=='hyraid'||c.id=='hyberg')&&c.sick&&!c.hyL){c.hyL=1;c.sick=0}
- log('The '+fNm(x)+' lands: '+(b?'a Berg-Giant and ':'')+k+' Frost-Raider'+(k==1?'':'s')+' jump ashore.');const w=s.bf.filter(y=>isId(y,'hytide')).length;if(w)fHurt(o,1,'The beach burns. ');sweep()}
+ log('The '+fNm(x)+' lands: '+(b?'a Berg-Giant and ':'')+k+' Frost-Raider'+(k==1?'':'s')+' jump ashore.');const w=s.bf.filter(y=>isId(y,'hytide')).length;if(w)fHurt(o,2,'The beach burns. ');sweep()}
 function hyTick(s,o,n){for(const x of cr(s).filter(isShip)){x.sea=(x.sea||1)-n;if(x.sea<=0)hyLand(s,o,x)}}
-F('hytide',{t:"Your Ships enter tapped and stay at sea: they can't untap, attack or block. At the start of your second turn after that, a Ship lands: it is replaced by its crew, ready to attack, and your opponent loses 1 life. A Ship that is sunk first lands no one.",ai:()=>({s:200}),
- up:(s,o)=>{cr(s).filter(isShip).forEach(x=>{x.tap=1});hyTick(s,o,1)},allyEnter:(s,o,c,x)=>{if(isShip(x)){x.sea=2;x.tap=1;x.stn='sea'}}});
+F('hytide',{t:"Your Ships enter tapped and stay at sea: they can't untap, attack or block. At the start of your second turn after that, a Ship lands: it is replaced by its crew, ready to attack, and your opponent loses 2 life. A Ship that is sunk first lands no one.",ai:()=>({s:200}),
+ up:(s,o)=>{cr(s).filter(isShip).forEach(x=>{x.tap=1});hyTick(s,o,1)},allyEnter:(s,o,c,x)=>{if(isShip(x)){x.sea=x.id=='hykar'?1:2;x.tap=1;x.stn='sea'}}});
 A2W.sea='It is still at sea: it can\'t attack or block.';
-TRC.hytide=s=>{const L=cr(s).filter(isShip);return L.length?'At sea: '+L.map(x=>fNm(x)+' ('+x.sea+')').join(', ')+'.':'No sails in sight.'};TRCN.hytide='at sea';
+TRC.hytide=s=>{const L=cr(s).filter(isShip);return L.length?'At sea: '+L.map(x=>fNm(x)+' ('+x.sea+')').join(', ')+'.':'No sails in sight.'};TRCN.hytide='drowned';
 STOK.push(['sea2','Lands in 2 turns','#3a8ab0',c=>c.sea>1,'At sea: it lands in 2 turns and its crew joins the fight. It is tapped, so it can be attacked. Sink it first.'],['sea1','Lands in 1 turn','#c23b3b',c=>c.sea==1,'At sea: it lands at the start of its owner\'s next turn and its crew joins the fight. It is tapped, so it can be attacked. Sink it first.']);
 const hyAi=v=>s=>fRoom(s)?{s:v}:null;
-F('hykar',{tag:'ship',ev:3,t:'Crew: two Frost-Raiders (2/2).',ai:hyAi(30)});F('hysne',{tag:'ship',ev:4.5,t:'Crew: three Frost-Raiders (2/2).',ai:hyAi(34)});F('hydra',{tag:'ship',ev:7,t:'Crew: a Berg-Giant (4/5) and two Frost-Raiders (2/2).',ai:hyAi(44)});
+F('hykar',{tag:'ship',ev:3,t:'Lands 1 turn sooner. Crew: two Frost-Raiders (2/2).',ai:hyAi(30)});F('hysne',{tag:'ship',ev:4.5,t:'Crew: three Frost-Raiders (2/2).',ai:hyAi(34)});F('hydrg',{tag:'ship',ev:7,t:'Crew: a Berg-Giant (4/5) and two Frost-Raiders (2/2).',ai:hyAi(44)});
 F('hyraid',{});F('hyberg',{});F('hymate',{});F('hygull',{});
 F('hyhrym',{ev:2,t:'When he enters, your Ships come 1 turn closer to land.',etb:(s,o)=>{log('Hrym takes the helm.');hyTick(s,o,1)},ai:s=>fRoom(s)?{s:cr(s).some(isShip)?42:22}:null});
 F('hylook',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
@@ -15367,9 +15367,9 @@ F('hyrow',{c:0,t:'Gain 1 mana for each of your Ships at sea, up to 2.',ai:a2Mana
 F('hyice',{c:1,t:"Tap target army member. It doesn't untap next turn.",fx:(s,o,t)=>{fTap(t,1);log(fNm(t)+' is stuck in the ice.')},ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>!x.tap));return t&&pw(t)>=2?{s:5+ev(t)+(cr(s).some(x=>isShip(x)&&x.sea==1)?4:0),t}:null}});
 F('hyrail',{c:1,t:'Your Ships get +0/+3.',aura:x=>isShip(x)?[0,3]:[0,0],ai:s=>s.bf.some(x=>x.id=='hyrail')?null:{s:cr(s).some(isShip)?16:6}});
 F('hyhorn',{c:1,t:'Your Frost-Raiders and Berg-Giants get +1/+1 permanently.',fx:s=>{cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').forEach(x=>{x.pa++;x.pd++});log('The horn from the east: +1/+1 for everyone ashore.')},ai:s=>{const n=cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').length;return n>=2?{s:8+n*5}:null}});
-AIDK.hytide={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['hylook','hygull'],want:e=>['hydra','hyhrym']};
+AIDK.hytide={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['hylook','hygull'],want:e=>['hydrg','hyhrym']};
 a2Foe('odin','en',{n:"Hrym's Longships",ic:'⛵',l:14,mt:'hytide',bg:['#081018','#3a5a70'],
- d:'hykar:3,hysne:3,hydra:2,hyhrym:2,hymate,hylook:2,hygull:2,hyrow:2,hyice:2,hyrail,hyhorn',
+ d:'hykar:3,hysne:3,hydrg:2,hyhrym:2,hymate,hylook:2,hygull:2,hyrow:2,hyice:2,hyrail,hyhorn',
  hint:"Ships do nothing until they land, and they lie there tapped. Sink them before their crews jump ashore.",
  lore:"From the east comes Hrym, with a shield in front of his face. He is old even for a giant, and he has spent his life building ships in a place where there is no wood. Nobody asked him what he was going to use them for. When the sea serpent turns over in its sleep and the water climbs up over the fields, every one of them lifts off the ground at the same time. From the beach you see only a row of small lights. You can count them, and you can count how long you have."});
 
@@ -15389,6 +15389,8 @@ a2D('B',{
  anfeed:['Feeding Time',0,'S',0,0,'','🥩',null,'C','Spell',"She counts them first, and then she counts the guests."],
  anlul:['Lullaby in the Dark',1,'S',0,0,'','🎵',null,'U','Spell',"It only has one verse, and it's about you."],
  anbite:['First Teeth',1,'S',0,0,'','🦷',null,'C','Spell',"He's only playing."],
+ angry:['Gryla, Who Counts the Children',2,'C',2,5,'','👹',1,'U','Troll-woman',"She has a sack, and she has heard about you."],
+ anham:['Gnawed Cradle-Board',1,'A',0,0,'','🦴',null,'U','Item',"Every one of them has chewed on it. It hits very hard."],
  ancrad:['The Iron Cradle',1,'E',0,0,'','🛏️',null,'R','Modifier',"She stopped making them out of wood."]});
 TOKE.push('anang','anwo','ansn','angi','annone');
 const ANC=['anwo','ansn','angi','annone'],isKid=x=>ANC.includes(x.id),anHer=s=>cr(s).find(x=>isId(x,'anang'));
@@ -15396,7 +15398,7 @@ const anNext=s=>ANC[Math.min(3,s.kid||0)];
 function anBear(s){if(!anHer(s)||!fRoom(s))return 0;const id=anNext(s),x=Math.max(0,(s.kid||0)-3);s.kid=(s.kid||0)+1;fSum(s,id,1,{pa:x,pd:x});log('Angrboda bears a child: '+D[id][0]+(x?' (+'+x+'/+'+x+')':'')+'.');return 1}
 F('aniron',{t:"Angrboda sits in your army. At the start of your turn she bears a child, and each one is worse than the last. While you have another army member, she can't be attacked.",ai:()=>({s:200}),
  etb:s=>{if(!anHer(s)){fSum(s,'anang',1)}},up:s=>{const a=anHer(s);if(a){anBear(s);a.tap=1}}});
-TRC.aniron=s=>anHer(s)?'Next child: '+D[anNext(s)][0]+((s.kid||0)>3?' (+'+((s.kid||0)-3)+'/+'+((s.kid||0)-3)+')':'')+'.':'Angrboda is dead.';TRCN.aniron='next';
+TRC.aniron=s=>anHer(s)?'Next child: '+D[anNext(s)][0]+((s.kid||0)>3?' (+'+((s.kid||0)-3)+'/+'+((s.kid||0)-3)+')':'')+'.':'Angrboda is dead.';
 const a2Shel=T=>{const s=sideOf(T);return !!s&&isId(T,'anang')&&cr(s).length>1};
 F('anang',{tag:'kin',ev:7,t:'Her children stand in front of her: she can only be attacked when she is alone.'});
 STOK.push(['shel','Shielded','#6a8a5a',a2Shel,'Her children stand in front of her. She can only be attacked when she is the only army member on her side. Spells can still hit her.']);
@@ -15408,12 +15410,201 @@ F('anmilk',{c:1,t:"Your strongest child of Angrboda gets +2/+2 permanently.",fx:
 F('anfeed',{c:0,t:"Gain 1 mana for each of Angrboda's children in your army, up to 2.",ai:a2Mana(s=>Math.min(2,cr(s).filter(isKid).length)),fx:s=>a2Gain(s,Math.min(2,cr(s).filter(isKid).length),'Feeding time')});
 F('anlul',{c:1,t:"Tap target army member. It doesn't untap next turn.",fx:(s,o,t)=>{fTap(t,1);log(fNm(t)+' falls asleep.')},ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>!x.tap));return t&&pw(t)>=2?{s:5+ev(t),t}:null}});
 F('anbite',{c:1,t:"Deal 1 damage to target army member, plus 1 for each of Angrboda's children in your army.",fx:(s,o,t)=>{t.dmg+=1+cr(s).filter(isKid).length},ai:a2Dmg(s=>1+cr(s).filter(isKid).length)});
+F('angry',{ev:1,t:"When she enters, tap your opponent's weakest untapped army member.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('Gryla puts '+fNm(t)+' in her sack for a while.')}}});
+F('anham',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.anham=x=>isId(x,'anang')?0:(has(x,'f')?3:0)+a2Body(x);AMU.anham={eq:1,p:2,h:1};
 F('ancrad',{c:1,t:"Angrboda's children enter with +1/+1.",allyEnter:(s,o,c,x)=>{if(isKid(x)){x.pa++;x.pd++}},ai:s=>s.bf.some(x=>x.id=='ancrad')||!anHer(s)?null:{s:32}});
 AIDK.aniron={a2:1,agg:1,d:1.4,k:.6,l:.7,fod:['anhag','anwo','anbat'],nosalv:['anang'],want:e=>['anjar']};
 a2Foe('odin','en',{n:"Angrboda's Children",ic:'🤰',l:13,mt:'aniron',bg:['#0a0c0a','#3a4a30'],
- d:'anhag:2,anride:2,anjar:2,anbat:2,anmilk:2,anfeed:2,anlul:2,anbite:2,ancrad',
+ d:'anhag:2,anride:2,angry,anjar:2,anbat:2,anmilk:2,anfeed:2,anlul,anbite:2,ancrad,anham',
  hint:"She bears a worse child every turn and hides behind them. Get her alone, or reach her with spells, before the nameless ones come.",
  lore:"The gods took her children once. They threw the snake into the sea, and they threw the girl down into the dark, and they kept the wolf because he was sweet. Nobody asked what became of the mother. She went home to Ironwood and had more. They don't have famous names. She doesn't tell anyone what they are called, she has learned that much. Each one is a little bigger than the last, and when strangers come, they all come and stand in front of her. They only know one thing about the gods. She has told it to them every night."});
+/* ---- patch_a2odin2: elites ---- */
+/* an army member that starts in play and belongs to the opening trump */
+const a2Big=(s,id)=>cr(s).find(x=>isId(x,id));
+
+/* ========== Nidhogg: he eats your deck, and hurting him makes him spit it out ========== */
+a2D('B',{
+ nhroot:['The Gnawed Root',0,'E',0,0,'w','🌳',null,'R','Opening trump',"The ash suffers more than men know. A stag bites it from above, it rots at the side, and Nidhogg tears at it from below."],
+ nhrat:['Ratatoskr',1,'C',1,2,'','🐿️',1,'U','Squirrel of the World-Tree',"He runs up and down the trunk with insults. He improves them a little on the way."],
+ nhgoin:['Goin and Moin',2,'C',2,4,'v','🐍',1,'U','Serpents at the root',"More snakes lie under the ash than any fool imagines. These two lie closest."],
+ nhgra:['Grabak, the Grey-Back',2,'C',3,3,'','🐍',1,'U','Serpent at the root',"He has worn a groove in the root, the way a stair gets worn."],
+ nhofn:['Ofnir, the Weaver',1,'C',1,3,'','🐍',1,'C','Serpent at the root',"Odin sometimes uses his name. He has never asked for it back."],
+ nhsva:['Svafnir, the Sleep-Bringer',2,'C',2,4,'','🐍',1,'U','Serpent at the root',"You feel nothing. That's how it works."],
+ nhgrf:['Grafvitnir, Father of Serpents',3,'C',4,5,'','🐲',2,'R','Serpent at the root',"All the others under the tree are his sons. He taught them to chew."],
+ nheag:['Eagle in the Crown',2,'C',2,3,'f','🦅',1,'U','Eagle of the World-Tree',"It knows many things, and it has been insulted every day since the beginning of time."],
+ nhstg:['Stag Among the Branches',2,'C',3,4,'','🦌',1,'C','Stag of the World-Tree',"There are four of them, and they only eat the new leaves."],
+ nhins:['An Insult, Carried Down',0,'S',0,0,'','💬',null,'C','Spell',"The eagle says you have a small mouth."],
+ nhgnw:['Gnaw Deeper',1,'S',0,0,'','🦷',null,'U','Spell',"The whole world shakes a little. People blame the weather."],
+ nhven:['Venom Through the Roof',1,'S',0,0,'','☠️',null,'C','Spell',"The hall stands on the Corpse-Shore. Its doors face north, and it's woven out of snakes."],
+ nhhal:['Hall on the Corpse-Shore',1,'E',0,0,'','🏚️',null,'R','Modifier',"Nidhogg sucks the dead there. That is all the song says, and it's enough."],
+ nhspl:['Splinter of the World-Tree',1,'A',0,0,'','🪵',null,'U','Item',"It still has nine worlds on it, very small."]});
+D.nidh[0]='Níðhöggr, the Corpse-Gnawer';D.nidh[9]=1;LORE.nidh='Dragon at the root';
+F('nidh',{c:4,a:2,h:6,f:'',ev:4,t:"When he takes damage, the last card he ate goes to its owner's hand. When he dies, the rest are shuffled back into their deck.",
+ surv:(s,o,c)=>{const x=(s.ate||[]).pop();if(x){o.hand.push(mk(x.id,x.rec));log('Níðhöggr spits out '+D[x.id][0]+'.')}},
+ die:(s,o)=>{const L=s.ate||[];s.ate=[];if(L.length){o.deck.push(...L.map(x=>mk(x.id,x.rec)));o.deck=sh(o.deck);log('Níðhöggr is dead. '+L.length+' eaten card'+(L.length>1?'s go':' goes')+' back into '+(o===G.p?'your':'their')+' deck.')}}});
+function nhEat(s,o,n){const c=a2Big(s,'nidh');if(!c)return 0;let k=0;s.ate=s.ate||[];const N=[];while(k<n&&o.deck.length){const x=o.deck.pop();s.ate.push({id:x.id,rec:x.rec});N.push(x);k++}if(k){log('Níðhöggr eats '+N.map(x=>D[x.id][0]).join(' and ')+' from '+(o===G.p?'your':'their')+' deck.');const a=N.filter(x=>isC(x)).length;for(const h of fOn(s,'ate'))foH(h).ate(s,o,h,k,a)}return k}
+F('nhroot',{t:'Níðhöggr sits in your army. At the start of your turn, he eats the top card of your opponent\'s deck and gets +1/+0 permanently.',ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'nidh'))fSum(s,'nidh',1,{sick:0})},
+ up:(s,o)=>{const c=a2Big(s,'nidh');if(!c)return;const k=nhEat(s,o,1+fCnt(s,'nhgrf'));if(k)c.pa++}});
+TRC.nhroot=(s,o)=>{const n=(s.ate||[]).length,x=n&&s.ate[n-1];return a2Big(s,'nidh')?'Eaten: '+n+(x?'. Last: '+D[x.id][0]:'')+'.':'Níðhöggr is dead.'};TRCN.nhroot='corpses';
+F('nhrat',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
+F('nhgoin',{});F('nhstg',{});F('nheag',{});
+F('nhgra',{ev:1,t:"When he deals combat damage to your opponent, Níðhöggr eats the top card of their deck.",hit:(s,o)=>nhEat(s,o,1)});
+F('nhofn',{ev:1,t:'The first time Níðhöggr eats each turn, Ofnir gets +1/+0 permanently.',ate:(s,o,c)=>{const k=hfTk();if(c.ofT===k)return;c.ofT=k;c.pa++}});
+F('nhsva',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member. It doesn't untap next turn.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){fTap(t,1);log(fNm(t)+' falls asleep.')}}});
+F('nhgrf',{ev:2,t:'While he is in your army, Níðhöggr eats 1 more card each turn.',ai:s=>fRoom(s)?{s:38}:null});
+F('nhins',{c:0,t:'Gain 1 mana, or 2 if Níðhöggr has eaten 4 or more cards.',ai:a2Mana(s=>(s.ate||[]).length>=4?2:1),fx:s=>a2Gain(s,(s.ate||[]).length>=4?2:1,'An insult, carried down')});
+F('nhgnw',{c:1,t:"Níðhöggr eats the top 2 cards of your opponent's deck and gets +1/+1 permanently.",fx:(s,o)=>{const c=a2Big(s,'nidh');if(!c)return;nhEat(s,o,2);c.pa++;c.pd++},ai:s=>a2Big(s,'nidh')?{s:22}:null});
+F('nhven',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},ai:a2Dmg(2)});
+F('nhhal',{c:1,t:'Whenever Níðhöggr eats an army member, your opponent loses 1 life.',ate:(s,o,c,k,a)=>fHurt(o,a,'The hall on the Corpse-Shore fills up. '),ai:s=>s.bf.some(x=>x.id=='nhhal')||!a2Big(s,'nidh')?null:{s:17}});
+F('nhspl',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.nhspl=x=>(has(x,'f')?3:0)+a2Body(x);AMU.nhspl={eq:1,p:2,h:1};
+AIDK.nhroot={a2:1,agg:1,d:1.5,k:.6,l:.6,fod:['nhrat','nhofn'],nosalv:['nidh'],want:e=>['nhgrf','nhgnw']};
+a2Foe('odin','el',{n:'Níðhöggr, the Corpse-Gnawer',ic:'🐲',l:14,mt:'nhroot',bg:['#0a0c08','#4a4a2a'],
+ d:'nhrat:2,nhgoin:2,nhgra:2,nhofn:2,nhsva:2,nhgrf:2,nheag:2,nhstg,nhins:2,nhgnw,nhven:2,nhhal,nhspl',
+ hint:'He eats the cards you were about to draw, and grows. Hurt him without killing him, and the last one comes back to your hand.',
+ lore:"Everything hangs on a tree, and under the tree there is something chewing. It has been chewing since before there were gods. There are other snakes down there too, but he is the one who never stops. When he's tired of wood, he flies to the Corpse-Shore and eats the dead instead. Nobody has ever fought him. It never seemed urgent. Odin hung on that tree once for nine nights, looking down for runes, and when he had looked long enough, he saw that somebody was looking up."});
+
+/* ========== Loki Unbound: he wears your best ========== */
+a2D('R',{
+ lkunb:['The Bonds Are Broken',0,'E',0,0,'w','⛓️',null,'R','Opening trump',"They tied him to three stones with the guts of his own son. He has had time to think about who was there."],
+ lkloki:['Loki, in Another Shape',4,'C',3,4,'','🎭',4,'L','The Unbound',"A salmon, a mare, a fly, an old woman who wouldn't weep. It was always him."],
+ lksig:['Sigyn, with the Bowl',2,'C',1,5,'','🥣',1,'R','Wife of Loki',"She held it over his face, year after year. She only ever turned away to empty it."],
+ lkfly:['Fly at the Forge',1,'C',1,1,'f','🪰',1,'C','Shape of Loki',"It bit the smith on the eyelid. That's why the hammer's handle is too short."],
+ lksal:['Salmon in the Falls',1,'C',1,3,'','🐟',1,'C','Shape of Loki',"He invented the net himself, and burned it. They read the pattern in the ashes."],
+ lkmar:['The White Mare',2,'C',2,3,'','🐎',1,'U','Shape of Loki',"The stallion broke loose and ran after her all night. Months later, Loki came home with a foal."],
+ lkthk:['Thokk, Who Would Not Weep',2,'C',2,4,'','👵',1,'R','Shape of Loki',"Everything in the world wept for Baldr, stones too. Only one old woman in a cave had dry eyes."],
+ lkval:['Vali, Turned Wolf',2,'C',3,2,'h','🐺',1,'U','Son of Loki',"The gods did it to him, and then they used what he did next."],
+ lkfar:['Farbauti, the Cruel Striker',3,'C',4,4,'b','⚡',2,'R','Father of Loki',"Lightning struck a leafy island, and the fire that came of it was a son."],
+ lkhol:['A Seat in the Hall',1,'C',2,2,'','🍺',1,'C','Guest of Ægir',"He had been thrown out once already that night."],
+ lkkni:['A Knife Among Friends',2,'S',0,0,'','🗡️',null,'U','Spell',"You know him. That's why it works."],
+ lkqua:['The Earth Shakes',1,'S',0,0,'','🌋',null,'C','Spell',"When the bowl is full and she turns away, a drop hits his face, and he pulls."],
+ lklip:['Sewn Lips',0,'S',0,0,'','🪡',null,'C','Spell',"A dwarf sewed his mouth shut. He tore out the thread and kept talking."],
+ lkgru:['He Remembers Everyone',1,'E',0,0,'','📜',null,'R','Modifier',"He has a list. You're not at the top, but you are on it."],
+ lkfet:['Broken Fetter',1,'A',0,0,'','⛓️',null,'U','Item',"It turned to iron when they tied it. Now it's good for hitting people."]});
+const LKW='fhrzsbdvax';
+function lkShift(s,o){const c=a2Big(s,'lkloki');if(!c)return;const t=strongest(cr(o));if(!t)return;const nw=c.shU!==t.u,b=D.lkloki;c.pa=pw(t)-b[3]-c.ta;c.pd=Math.max(1,th(t))-b[4]-c.td-(c.def?2:0);c.f=[...LKW].filter(k=>(t.f||'').includes(k)||amK(t,k)).join('');c.shU=t.u;c.shN=D[t.id][0];c.dmg=0;c.svd=0;
+ log('Loki takes the shape of '+fNm(t)+'.');if(nw)for(const h of fOn(s,'shift'))foH(h).shift(s,o,h)}
+F('lkloki',{ev:4,t:'When he dies, he returns to your hand.',die:(s,o,c)=>{const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);s.hand.push(mk('lkloki'));log('It was never him. Loki returns to '+(s===G.p?'your':'their')+' hand.')}},etb:(s,o)=>lkShift(s,o),ai:s=>fRoom(s)?{s:42}:null});
+F('lkunb',{t:"Loki sits in your army. At the start of your turn and when he enters, he heals and becomes a copy of your opponent's strongest army member: its power, health and keywords.",ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'lkloki'))fSum(s,'lkloki',1,{sick:0})},up:(s,o)=>lkShift(s,o)});
+TRC.lkunb=s=>{const c=a2Big(s,'lkloki');return c?(c.shN?'Loki wears the shape of '+c.shN+'.':'Loki wears his own face.'):'Loki is in hand.'};
+STOK.push(['lkshape','Borrowed shape','#8a5ac0',c=>c.id=='lkloki'&&c.shN,'At the start of his side\'s turn, he heals and copies the strongest opposing army member again.']);
+F('lksig',{ev:1.5,t:'While she is in your army, Loki gets +0/+2.',aura:x=>x.id=='lkloki'?[0,2]:[0,0]});
+F('lkfly',{ev:1,t:"When it enters, tap your opponent's weakest untapped army member.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('The fly stings '+fNm(t)+'.')}}});
+F('lksal',{ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
+F('lkmar',{ev:1.5,t:"When she enters, tap your opponent's strongest untapped army member.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log(fNm(t)+' runs after the White Mare.')}}});
+F('lkthk',{ev:1,t:'Whenever an opposing army member dies, she gets +1/+1 permanently.',oppDie:(s,o,c)=>{c.pa++;c.pd++}});
+F('lkval',{});F('lkhol',{});F('lkfar',{ai:s=>fRoom(s)?{s:30}:null});
+F('lkkni',{c:2,t:'Loki deals damage equal to his power to target opposing army member, then takes 2 damage.',fx:(s,o,t)=>{const c=a2Big(s,'lkloki');if(!c)return;const n=pwr(c);t.dmg+=n;c.dmg+=2;log('Loki stabs '+fNm(t)+' for '+n+'.')},
+ ai:(s,o)=>{const c=a2Big(s,'lkloki');if(!c||fHp(c)<=2)return null;return fAiKill(o,pwr(c),3)}});
+F('lkqua',{c:1,t:'Deal 1 damage to each opposing army member.',fx:(s,o)=>{cr(o).forEach(x=>{x.dmg++});log('The earth shakes: 1 damage to each opposing army member.')},ai:(s,o)=>{const L=cr(o),k=L.filter(x=>fHp(x)<=1);return L.length>=2||k.length?{s:2+L.length*1.6+k.reduce((n,x)=>n+ev(x)*1.6,0)}:null}});
+F('lklip',{c:0,t:'Gain 1 mana, or 2 if Loki is in your army.',ai:a2Mana(s=>a2Big(s,'lkloki')?2:1),fx:s=>a2Gain(s,a2Big(s,'lkloki')?2:1,'He tears out the thread')});
+F('lkgru',{c:1,t:'Whenever Loki takes the shape of someone new, your opponent loses 2 life.',shift:(s,o)=>fHurt(o,2,'He remembers everyone. '),ai:s=>s.bf.some(x=>x.id=='lkgru')?null:{s:17}});
+F('lkfet',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2.',ai:a2Item(12)});A2WEAR.lkfet=x=>(has(x,'f')?3:0)+(x.id=='lkloki'?-2:0)+a2Body(x);AMU.lkfet={eq:1,p:1,h:2};
+AIDK.lkunb={a2:1,agg:1,d:1.5,k:.5,l:.6,fod:['lksal','lkfly','lkhol'],nosalv:['lkloki'],want:e=>['lkloki','lkfar']};
+a2Foe('odin','el',{n:'Loki Unbound',ic:'🎭',l:13,mt:'lkunb',bg:['#140a14','#5a2a4a'],
+ d:'lksig:2,lkfly:2,lksal:2,lkmar:2,lkthk:2,lkval:2,lkfar:2,lkhol,lkkni:2,lkqua,lklip:2,lkgru,lkfet',
+ hint:"Loki wears the shape of your strongest army member. He is only as good as the best thing you put on the table.",
+ lore:"There was a cave, and three flat stones, and a snake hung above his face. He lay there until the earth shook hard enough. Now he stands in the doorway and stretches his back. He doesn't look angry. He looks like somebody you trust, and it takes you a moment to work out who. He used to be Odin's blood brother; they had mixed it themselves, when they were young and it was funny. You promised, he says, never to take a drink unless there was one for me too. Then he looks at the table to see who you've brought."});
+
+/* ---- the guardians ---- */
+/* ========== Fenrir: three chains ========== */
+a2D('B',{
+ fnglp:['Three Chains',0,'E',0,0,'w','⛓️',null,'R','Opening trump',"The first was called Leyding, the second Dromi. He broke them by stretching. The third was made of six things that don't exist."],
+ fnwolf:['Fenrir, Son of Loki',5,'C',5,10,'','🐺',4,'L','The Wolf',"When he opens his mouth, the lower jaw is on the ground and the upper is against the sky. He'd open it wider, if there were room."],
+ fnpac:['Wolf of Lyngvi',2,'C',2,3,'','🐺',1,'C','Wolf',"They swam out to the island to keep him company."],
+ fnswm:['Swimmer in the Black Lake',1,'C',1,3,'','🌊',1,'C','Wolf',"The lake is called Amsvartnir. Pitch-black. It's very cold."],
+ fncub:['Cub That Learned to Howl',1,'C',2,1,'','🐾',1,'C','Wolf',"He only knows one word, and it's a name."],
+ fnwrg:['Warg with a Broken Collar',3,'C',4,4,'r','🐺',2,'U','Wolf',"Someone once called him a good boy."],
+ fnmot:['Old Mother of the Pack',2,'C',2,4,'','🐺',1,'U','Wolf',"She has buried nine litters, and she remembers who held the spears."],
+ fncro:['Crow over Lyngvi',1,'C',1,2,'f','🐦‍⬛',1,'C','Crow',"It eats what the wolf leaves. It has never been full."],
+ fnvan:['Van, River of Hope',1,'E',0,0,'','🏞️',null,'R','Modifier',"They wedged his mouth open with a sword. The river is what ran out of it."],
+ fnhwl:['Howl Across the Lake',1,'S',0,0,'','🌕',null,'U','Spell',"It isn't a threat. It's a date."],
+ fnswd:['The Sword in His Jaws',1,'S',0,0,'','🗡️',null,'U','Spell',"The hilt stood against his lower jaw, and the point against the upper. Now it's loose."],
+ fnlau:['The Gods Laughed',0,'S',0,0,'','😄',null,'C','Spell',"All except Tyr. He lost his hand."],
+ fncol:['Link of Dromi',1,'A',0,0,'','🔗',null,'U','Item',"It flew so far when he broke it that they had a saying about it."]});
+const fnCh=s=>s.chn==null?3:s.chn,fnW=s=>a2Big(s,'fnwolf');
+function fnSpit(s,o,why){const L=s.belly||[];s.belly=[];if(!L.length)return;const back=[];for(const r of L){const c=mk(r.id,r.rec);if(cr(o).length<AM()){enter(o,c);back.push(D[r.id][0])}else{o.hand.push(c);back.push(D[r.id][0]+' (to hand)')}}log(why+': '+back.join(', ')+'.')}
+function fnSnap(s,n,why){const w=fnW(s);if(!w||fnCh(s)<=0)return;for(let i=0;i<n&&fnCh(s)>0;i++){s.chn=fnCh(s)-1;log((why||'A chain breaks')+'. '+(s.chn?s.chn+' left.':'Fenrir is loose.'));for(const h of fOn(s,'snap'))foH(h).snap(s,fnOpp(s),h)}if(fnCh(s)<=0){w.stn=0;w.tap=0;w.sick=0}}
+const fnOpp=s=>oppOf(s);
+A2W.chain='He is chained: he can\'t attack or block.';
+F('fnglp',{t:"Fenrir sits in your army, held by three chains: he is tapped and can't attack or block. At the start of every other turn of yours, and whenever Fenrir takes damage, a chain breaks. When the last one breaks, he is loose.",ai:()=>({s:200}),
+ etb:s=>{s.chn=3;if(!fnW(s))fSum(s,'fnwolf',1,{stn:'chain',tap:1})},
+ up:s=>{const w=fnW(s);if(!w||fnCh(s)<=0)return;s.cht=(s.cht||0)+1;if(s.cht%2==0)fnSnap(s,1);if(fnCh(s)>0)w.tap=1}});
+TRC.fnglp=s=>{const w=fnW(s),k=fnCh(s),b=(s.belly||[]).map(r=>D[r.id][0]);return !w?'Fenrir is dead.':k>0?k+' chain'+(k>1?'s':'')+' left. The next breaks '+((s.cht||0)%2?'next turn':'in 2 turns')+'.':'Fenrir is loose.'+(b.length?' Swallowed: '+b.join(', ')+'.':'')};TRCN.fnglp='nails';
+STOK.push(['chained','Chained','#8a8a8a',c=>c.stn=='chain','He is held by chains: he is tapped and can\'t attack or block. Each time he takes damage, a chain breaks.'],
+ ['belly','Swallowed','#a03030',c=>{const s=c.id=='fnwolf'&&sideOf(c);return !!(s&&s.belly&&s.belly.length)},'He has swallowed army members. Deal him 4 or more damage at once, or kill him, and they come back.']);
+F('fnwolf',{ev:5,t:"Whenever he attacks, he swallows your opponent's weakest army member. When he takes 4 or more damage at once, or dies, everyone he has swallowed comes back to your opponent's army.",
+ atk:(s,o)=>{const t=weakest(cr(o));if(!t)return;o.bf.splice(o.bf.indexOf(t),1);for(const x of o.bf)if(x.on==t.u)x.on=0;if(TOKE.includes(t.id))log('Fenrir swallows '+fNm(t)+' whole.');else{(s.belly=s.belly||[]).push({id:t.id,rec:t.rec});log('Fenrir swallows '+fNm(t)+'.')}},
+ surv:(s,o,c,n)=>{if(c.stn=='chain')fnSnap(s,1,'He thrashes, and a chain breaks');if(n>=4)fnSpit(s,o,'Fenrir coughs them up')},die:(s,o)=>fnSpit(s,o,'They climb out of the dead wolf')});
+F('fnpac',{ev:1,t:"It gets +1/+0 for each broken chain.",self:c=>{const s=sideOf(c);return[s?3-fnCh(s):0,0]}});
+F('fnswm',{ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
+F('fncub',{});F('fncro',{});F('fnwrg',{ai:s=>fRoom(s)?{s:28}:null});
+F('fnmot',{ev:1,t:'Whenever a chain breaks, your other Wolves get +1/+1 permanently.',snap:(s,o,c)=>{cr(s).filter(x=>x!==c&&x.id!='fnwolf'&&/^fn(pac|swm|cub|wrg|mot)$/.test(x.id)).forEach(x=>{x.pa++;x.pd++})}});
+F('fnvan',{c:1,t:'Whenever a chain breaks, your opponent loses 2 life. While Fenrir is loose, they lose 1 life at the start of your turn.',snap:(s,o)=>fHurt(o,2,'The river rises. '),up:(s,o)=>{if(fnW(s)&&fnCh(s)<=0)fHurt(o,1,'The river runs on. ')},ai:s=>s.bf.some(x=>x.id=='fnvan')||!fnW(s)?null:{s:20}});
+F('fnhwl',{c:1,t:'A chain breaks. If Fenrir is already loose, he gets +2/+2 permanently instead.',fx:s=>{const w=fnW(s);if(!w)return;if(fnCh(s)>0)fnSnap(s,1,'He howls, and a chain breaks');else{w.pa+=2;w.pd+=2;log('Fenrir howls: +2/+2.')}},ai:s=>fnW(s)?{s:26}:null});
+F('fnswd',{c:1,t:'Deal 3 damage to target army member.',fx:(s,o,t)=>{t.dmg+=3},ai:a2Dmg(3)});
+F('fnlau',{c:0,t:'Gain 1 mana, or 2 if 2 or more chains are broken.',ai:a2Mana(s=>fnCh(s)<=1?2:1),fx:s=>a2Gain(s,fnCh(s)<=1?2:1,'The gods laughed')});
+F('fncol',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.fncol=x=>x.stn?0:(has(x,'f')?3:0)+a2Body(x);AMU.fncol={eq:1,p:2,h:1};
+AIDK.fnglp={a2:1,agg:1,d:1.6,k:.45,l:.6,fod:['fnswm','fncub'],nosalv:['fnwolf'],want:e=>['fnwrg','fnhwl']};
+a2Foe('odin','bo',{n:'Fenrir, Who Swallows the Sun',ic:'🐺',l:16,mt:'fnglp',bg:['#0c0a0c','#5a3030'],
+ d:'fnpac:3,fnswm:2,fncub:2,fnwrg:2,fnmot:2,fncro:2,fnvan,fnhwl:2,fnswd:2,fnlau:2,fncol',
+ hint:'Three chains hold him, and hurting him breaks them faster. Once he is loose he swallows your army; wound him deeply and they come back.',
+ lore:"They raised him in Asgard because he was small and funny, and only Tyr dared to feed him. Then he was not so small. They told him it was a game: let us tie you up and see if you can get out. Twice he got out. The third time the rope was as soft as a ribbon, and he looked around at their faces, and asked one of them to put a hand in his mouth. It is the same wolf. He isn't evil, he only remembers the game. And he has been told since he was a cub who he's going to eat. So has Odin."});
+
+/* ========== Surtr: the fire takes everyone ========== */
+a2D('F',{
+ srfir:['The World Burns',0,'E',0,0,'w','🔥',null,'R','Opening trump',"Smoke and flame. The heat plays against heaven itself."],
+ srmus:['Son of Muspell',2,'C',3,3,'','🔥',1,'C','Fire giant',"They ride in a battle line that shines so much, you can't count them."],
+ srspk:['Spark on the Wind',1,'C',2,1,'f','✨',1,'C','Living fire',"The sun and the stars were made out of these. Someone had to throw them."],
+ srash:['Ash-Walker',1,'C',1,3,'','🌫️',1,'C','Burned man',"He isn't in pain. He's just very light."],
+ srsin:['Sinmara, Keeper of the Embers',2,'C',2,4,'','🏺',1,'R','Giantess',"She has a sword locked away in an iron chest, behind nine locks."],
+ srrid:['Rider on the Burning Bridge',2,'C',4,2,'','🐎',1,'U','Fire giant',"The bridge holds until the last one is over. Then it doesn't."],
+ srgia:['Giant of the First Fire',3,'C',4,5,'','🌋',2,'R','Fire giant',"He was there before there was anything to burn."],
+ srbif:['Bifrost Breaks',1,'S',0,0,'','🌈',null,'U','Spell',"Red was always fire. It was supposed to keep them out."],
+ srhea:['Wall of Heat',1,'S',0,0,'','♨️',null,'C','Spell',"The eyebrows go first."],
+ sremb:['Embers in a Pot',0,'S',0,0,'','🏺',null,'C','Spell',"Carry them from house to house, and never let them go out."],
+ srnot:['Nothing Left to Burn',1,'E',0,0,'','⬛',null,'R','Modifier',"The sun turns black. The earth sinks into the sea."],
+ srswo:['Brand of Muspelheim',1,'A',0,0,'','🗡️',null,'U','Item',"Nobody has made a sheath for it."]});
+D.surtr[0]='Surtr, Lord of Muspelheim';D.surtr[9]=2;
+const srN=s=>s.fire||1;
+function srGrow(s,o,n){s.fire=srN(s)+n;log('The fire grows: it now burns for '+s.fire+'.');for(const h of fOn(s,'grow'))foH(h).grow(s,o,h)}
+F('srfir',{t:'At the start of your turn, the fire burns you and your opponent for 1. Every other turn of yours, it then grows by 1.',ai:()=>({s:200}),
+ up:(s,o)=>{const n=srN(s),me=!a2Big(s,'surtr');fHurt(o,n,'The world burns. ');if(me)fHurt(s,n,'The world burns. ');for(const h of fOn(s,'burn'))foH(h).burn(s,o,h,n);s.frt=(s.frt||0)+1;if(s.frt%2==0)srGrow(s,o,1)}});
+TRC.srfir=s=>'The fire burns for '+srN(s)+'. It grows '+((s.frt||0)%2?'next turn':'in 2 turns')+'.'+(a2Big(s,'surtr')?' Surtr is not burned by it.':'');TRCN.srfir='rage';
+F('surtr',{c:3,a:4,h:5,f:'',tag:'fire',ev:4,t:'While he is in your army, the fire burns only your opponent.',ai:s=>fRoom(s)?{s:50}:null});
+F('srmus',{ev:.7,t:'While the fire burns for 2 or more, he gets +1/+1.',self:c=>{const s=sideOf(c);return s&&srN(s)>=2?[1,1]:[0,0]}});F('srspk',{});F('srrid',{});
+F('srash',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
+F('srsin',{ev:1.5,t:'Whenever the fire grows, draw a card and gain 2 life.',grow:s=>{draw(s,1);fGain(s,2,'Sinmara tends the embers: a card and 2 life.')}});
+F('srgia',{ev:1,t:'Whenever the fire grows, he gets +1/+1 permanently.',grow:(s,o,c)=>{c.pa++;c.pd++},ai:s=>fRoom(s)?{s:30}:null});
+F('srbif',{c:1,t:'The fire grows by 1. Draw a card.',fx:(s,o)=>{draw(s,1);srGrow(s,o,1)},ai:(s,o)=>a2Big(s,'surtr')||s.life-srN(s)*2>=o.life-srN(s)*2?{s:16}:{s:3}});
+F('srhea',{c:1,t:'Deal 1 damage to target army member, plus the strength of the fire.',fx:(s,o,t)=>{t.dmg+=1+srN(s)},ai:a2Dmg(s=>1+srN(s))});
+F('sremb',{c:0,t:'Gain 1 mana, or 2 if the fire burns for 3 or more.',ai:a2Mana(s=>srN(s)>=3?2:1),fx:s=>a2Gain(s,srN(s)>=3?2:1,'Embers in a pot')});
+F('srnot',{c:1,t:"When the fire burns, your opponent's weakest army member takes the same damage.",burn:(s,o,c,n)=>{const t=weakest(cr(o));if(t){t.dmg+=n;log('The fire reaches '+fNm(t)+': '+n+' damage.');sweep()}},ai:s=>s.bf.some(x=>x.id=='srnot')?null:{s:19}});
+F('srswo',{c:1,t:'Equip ◆1: the army member wearing it gets +3/+0.',ai:a2Item(12)});A2WEAR.srswo=x=>(has(x,'f')?4:0)+a2Body(x);AMU.srswo={eq:1,p:3,h:0};
+AIDK.srfir={a2:1,agg:1,d:2,k:.3,l:.5,fod:['srash'],want:e=>['surtr','srgia']};
+a2Foe('odin','bo',{n:'Surtr, Who Burns the World',ic:'🔥',l:20,mt:'srfir',bg:['#180602','#a0380a'],
+ d:'surtr:2,srmus:2,srspk:2,srash:2,srsin:2,srrid:2,srgia:2,srbif,srhea:2,sremb:2,srnot,srswo',
+ hint:'The fire burns both of you, more and more. Race him, and strike Surtr down when he comes: while he stands, it burns only you.',
+ lore:"Before there was earth or sky, there was a fire in the south, and somebody sat next to it with a sword. He has sat there the whole time. He didn't take part in any of it, not the wars and not the drinking, and when Odin made the world, he used a few sparks that had blown away from him. He never asked for them back. He only said that he'd come and get them. Afterwards, they say, the earth comes up again out of the sea, green, and somebody finds the golden game pieces in the grass. But it's not clear who that is."});
+
+/* ========== Jormungandr: the sea gives him more to work with in Act II ========== */
+a2D('U',{
+ jhaf:['Hafgufa, the Sea-Mist',3,'C',3,6,'','🐙',2,'R','Sea monster',"Sailors saw two rocks and sailed between them. They were its nose."],
+ jlyn:['Lyngbakr, the Heather-Back',2,'C',1,6,'','🐋',1,'U','Sea monster',"They went ashore to pick berries and make a fire. It had been such a nice island."],
+ jsku:['Skua over the Waves',1,'C',2,1,'f','🐦',1,'C','Sea bird',"It waits for the other birds to catch something."],
+ joxh:["Hymir's Ox-Head",0,'S',0,0,'','🐂',null,'C','Spell',"Thor used it for bait. It was the biggest ox there was, and it was one bite."],
+ jfog:['Venom on the Air',1,'E',0,0,'','☠️',null,'R','Modifier',"He blows so much poison that it sprinkles the sky and the sea. Thor will walk nine steps in it."],
+ janc:['Anchor of the Giant Hymir',1,'A',0,0,'','⚓',null,'U','Item',"Thor braced his feet so hard, they went through the bottom of the boat."]});
+/* any card that puts an army member back into its owner's hand calls this (see bounce) */
+function a2Tide(s,t){try{if(!G.e||!isC(t))return;const e=oppOf(s);e.tideT=1;for(const h of fOn(e,'tideB'))foH(h).tideB(e,s,h,t)}catch(x){try{console.warn('a2 tide',x)}catch(_){}}}
+LORE.jbck=LORE.jgrp=LORE.jspt='Spell';
+F('jhaf',{ev:2,t:"When it enters, return your opponent's weakest army member to their hand.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!has(x,'w')));if(t){log('Hafgufa closes its mouth on '+fNm(t)+'.');bounce(t)}},ai:(s,o)=>fRoom(s)?{s:cr(o).length?34:18}:null});
+F('jlyn',{ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});F('jsku',{});
+F('joxh',{c:0,t:"Gain 1 mana, or 2 if an opposing army member has returned to your opponent's hand since the end of your last turn.",ai:a2Mana(s=>s.tideT?2:1),fx:s=>a2Gain(s,s.tideT?2:1,"Hymir's ox-head")});
+F('jfog',{c:1,t:"Whenever an opposing army member returns to your opponent's hand, they lose 1 life.",tideB:(s,o)=>fHurt(o,1,'Venom on the air. '),end:s=>{s.tideT=0},ai:s=>s.bf.some(x=>x.id=='jfog')?null:{s:17}});
+F('janc',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2 and has Range.',ai:a2Item(11)});A2WEAR.janc=x=>a2Body(x);AMU.janc={eq:1,p:1,h:2,k:'a'};
+F('ouro',Object.assign({},FOE.ouro||{},{end:s=>{s.tideT=0}}));
+AIDK.ouro={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['jsku','jlyn'],want:e=>['jhaf']};
+{const b=BOSS.find(x=>x.n.startsWith('Jörmungandr'));b.hint='After each of your attacks, the coils carry your most expensive attacker back to your hand. Attack with cheap army members, or hit once and hard.';b.d=ids('jsnk:3,jcrw:3,jorm,jhaf:2,jlyn:2,jsku:2,jbck,jgrp:2,jspt,joxh:2,jfog,janc')}
 /* ---- who can be played ---- */
 const DFLIST=[],DFGRP=[];
 {const TR=id=>'f_'+id,dirs={ody:'',odin:'odin/',wukong:'wukong/',thoth:'thoth/',a3:'act3/'};
@@ -15431,6 +15622,7 @@ const dfC=k=>k&&CHARS[k]&&CHARS[k].foe?CHARS[k]:null;
 const DFTS={hrope:0,ygale:0,cocn:'x',hbot:'x',xbribe:'x',drag:'xd',xamulet:'xn',hgrasp:'d',xsting:'d'};
 for(const k of ['sip','melody','lure','hurl','undertow','honey','xfall','xtest'])DFTS[k]='x';
 for(const k of ['sambush','javel','maul','icesp','mspear','sickb','lsnare','lcurse','torch','sting','curse2','cwand','cdraft','scorch','ndoom','fspit','curse','jbck','jgrp','jspt','hhrn','hhbt','hwhet','xcurse','xspear','xfheav','xcast','xclub','xglam','xjav','tide'])DFTS[k]='c';
+for(const C of DFLIST.map(k=>CHARS[k]))if(AIDK[C.trump]&&AIDK[C.trump].a2)for(const i of C.staples){const t=D[i][2]=='S'?D[i][6]||'':'';if(!(i in DFTS)&&/target/i.test(t))DFTS[i]=/target opposing/i.test(t)?'x':'c'}
 Object.assign(TSM,{xd:'Choose a damaged opposing army member.',xn:'Choose an opposing army member that arrived this turn or last and has 3 or less health left.'});
 function dfTS(c){return dfOn()&&(c.id in DFTS)?DFTS[c.id]:TS[c.id]}
 /* the AI never casts Burn before dawn; its text forbids it */
@@ -15484,7 +15676,7 @@ function dfLog(m){if(typeof m!='string'||!dfOn()||!(G.p.foe||G.e.foe))return m;c
   .replace(new RegExp(nm+'rs\\b','g'),nm+"'s").replace(new RegExp(nm+'r\\b','g'),nm+"'s").replace(/\b[Yy]ours?\b/g,nm+"'s")}
 
 /* ---- the picker ---- */
-const dfImg=C=>C.img?`<img src="${C.img}" alt="" draggable="false">`:'';
+const dfImg=C=>C.img?`<img src="${C.img}" alt="" draggable="false">`:C.ic?`<span class="dfic" style="font-size:1.6em;line-height:1">${C.ic}</span>`:'';
 function dfPickBtn(k,attr){const C=dfC(k);return`<button class="b gh dfb${C?' on':''}" ${attr}>${C?dfImg(C)+hsH(C.n):'An opponent’s deck…'}</button>`}
 function dfAbout(k){const C=dfC(k);if(!C)return'';const t=C.trump;return`<div class="dfab"><b>${hsH(D[t][0])}:</b> ${hsH(String(DFTR[t]||D[t][6]||''))}</div>`}
 /* five cards are worded from the chair of the person facing them. In a duel their owner reads them, so they say "you" like every other card */

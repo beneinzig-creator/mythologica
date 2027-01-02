@@ -72,8 +72,8 @@ ok('the deck being built survives a reload',R('SBX.hero')=='ody'&&R('sbxDeck().l
 store.mythologica_sandbox_v1='{bad json';ok('a broken store reads as empty, not a crash',R('sbxRead().lib.length')==0);
 R(`sbxSaveDeck('x','ody',sbxDeck(),1)`);
 // opponents
-ok('62 opponents',R('sbxFoes().length')==62);
-ok('keys are unique',R('new Set(sbxFoes().map(x=>x.k)).size')==62);
+ok('84 opponents',R('sbxFoes().length')==84);
+ok('keys are unique',R('new Set(sbxFoes().map(x=>x.k)).size')==84);
 ok('Act III: 10 regulars, 4 elites, 3 generals, the Beast',R(`['Regular','Elite','General','The Beast'].map(t=>sbxFoes().filter(x=>x.realm=='a3'&&x.t==t).length).join()`)=='10,4,3,1');
 // fights: own realm = Act I, other realm = Act II, War in Heaven = Act III; the run save is untouched
 R(`CHARS.ody.staples.forEach(id=>sbxDeck().push(sbxNew(id)))`);

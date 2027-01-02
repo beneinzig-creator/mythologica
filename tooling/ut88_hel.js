@@ -8,9 +8,9 @@ const setup=h=>R(`setChar('${h}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.e
 const put=(id,s='p')=>R(`(()=>{const c=mk('${id}');enter(G.${s},c);c.sick=0;return c.u})()`);
 const C=u=>`[...G.p.bf,...G.e.bf,...G.p.hand,...G.e.hand].find(x=>x.u==${u})`;
 // patch_hel2 (Ben, Dec 23 2026)
-const en=`Object.values(CHARS).flatMap(c=>c.en).find(e=>e.n=="Hel's Legion")`;
+const en=`[...Object.values(CHARS),...Object.values(A2O)].flatMap(c=>c.en||[]).find(e=>e.n=="Hel's Legion")`;
 ok('18 cards, 9 different plus the trump',R(`${en}.d.length`)==18&&R(`new Set(${en}.d).size`)==9);
-ok('3 Wights, 2 Nidhogg, 2 Modgud, 2 Sickbed, 1 Famine, 3 Draugr',R(`(d=>['wight',3,'nidh',2,'modg',2,'sickb',2,'famine',1,'draug',3].every((v,i,a)=>i%2||d.filter(x=>x==v).length==a[i+1]))(${en}.d)`));
+ok('3 Wights, 2 Helhest, 2 Modgud, 2 Sickbed, 1 Famine, 3 Draugr',R(`(d=>['wight',3,'helho',2,'modg',2,'sickb',2,'famine',1,'draug',3].every((v,i,a)=>i%2||d.filter(x=>x==v).length==a[i+1]))(${en}.d)`));
 ok('lore no longer says eight',!/eight/i.test(R(`LB.foes["Hel's Legion"]`))&&/at three/i.test(R(`LB.foes["Hel's Legion"]`)));
 const E=()=>{setup('ody');R(`G.e.deck=[mk('wight'),mk('wight'),mk('wight')];G.e.corpses=0`);put('naglf','e')};
 const kill=u=>R(`(()=>{const c=${C(u)};c.dmg=99;sweep();chk&&0})()`);

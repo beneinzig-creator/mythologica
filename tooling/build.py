@@ -253,6 +253,7 @@ exec(open(S+'patch_a2ody.py',encoding='utf-8').read())
 exec(open(S+'patch_a2ody2.py',encoding='utf-8').read())
 exec(open(S+'patch_odin1b.py',encoding='utf-8').read())
 exec(open(S+'patch_a2odin.py',encoding='utf-8').read())
+exec(open(S+'patch_a2odin2.py',encoding='utf-8').read())
 out=out.replace("'Draft your army'","'Draft your deck'")
 import re as _re
 _n=[0]

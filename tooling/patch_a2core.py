@@ -29,6 +29,8 @@ _a2("if(all.length&&combatEval(all,B,p.life,{}).dmg>=p.life&&","if(all.length&&!
 _a2("function aiSty(e){try{if(!e||e!==G.e||G.boss)return AIDEF;","function aiSty(e){try{if(!e||e!==G.e||G.boss&&!a2Ai(e))return AIDEF;")
 _a2("function aiRush(e){const t=aiTr(e);if(!t||G.boss||e!==G.e)return 0;","function aiRush(e){const t=aiTr(e);if(!t||G.boss&&!a2Ai(e)||e!==G.e)return 0;")
 _a2("const e=G.e,t=aiTr(e);if(t&&!G.boss&&e.hand.includes(c)&&AIDK[t].want(e)","const e=G.e,t=aiTr(e);if(t&&(!G.boss||a2Ai(e))&&e.hand.includes(c)&&AIDK[t].want(e)")
+# an army member put back into its owner's hand
+_a2("else s.hand.push(mk(t.id,t.rec))}}};","else s.hand.push(mk(t.id,t.rec));if(typeof a2Tide=='function')a2Tide(s,t)}}};")
 # sandbox: the new Act II lists
 _a2("(C.bo||[]).forEach(i=>BOSS[i]&&L.push({k:'b:'+k+':'+i,f:BOSS[i],i,realm:k,t:'Guardian'}))});",
  "(C.bo||[]).forEach(i=>BOSS[i]&&L.push({k:'b:'+k+':'+i,f:BOSS[i],i,realm:k,t:'Guardian'}));\n  {const A=A2O[k];if(A){A.en.forEach((f,i)=>L.push({k:'r:2'+k+':'+i,f,i,realm:'2'+k,t:'Regular'}));A.el.forEach(i=>L.push({k:'e:2'+k+':'+i,f:ELITES[i],i,realm:'2'+k,t:'Elite'}));A.bo.forEach(i=>L.push({k:'b:2'+k+':'+i,f:BOSS[i],i,realm:'2'+k,t:'Guardian'}))}}});")

@@ -29,7 +29,7 @@ function fuSend(s,o,q){if(!q||!o.bf.includes(q))return 0;if(fuHunt(s,q).length)r
 F('fublood',{t:"When an opposing army member kills one of yours, an Erinys (2/2, Flying) joins your army and hunts it. At the start of your turn, each Erinys deals damage equal to her power to the army member she hunts.",
  ai:()=>({s:200}),slain:(s,o,c,v,k)=>{fuSend(s,o,k)},
  up:(s,o)=>{for(const f of cr(s).filter(x=>x.hunt)){const q=o.bf.find(x=>x.u===f.hunt);if(!q){f.hunt=0;continue}const n=pwr(f);if(n>0){q.dmg+=n;log('The '+fNm(f)+' tears at '+fNm(q)+' for '+n+'.')}}sweep()}});
-TRC.fublood=(s,o)=>{const L=cr(o||oppOf(s)).filter(huntd);return L.length?'Hunted: '+a2Names(L)+'.':'No one is hunted yet.'};TRCN.fublood='hunted';
+TRC.fublood=(s,o)=>{const L=cr(o||oppOf(s)).filter(huntd);return L.length?'Hunted: '+a2Names(L)+'.':'No one is hunted yet.'};TRCN.fublood='guilt';
 STOK.push(['hunted','Hunted','#c23b3b',huntd,'Hunted by an Erinys: at the start of her side\'s turn she deals damage equal to her power to it. Kill her to end the hunt.'],
  ['hunter','Hunting','#8a3bd0',c=>c.hunt&&G&&G.e&&[G.p,G.e].some(s=>s.bf.some(x=>x.u===c.hunt)),'She is hunting an army member: at the start of her side\'s turn she deals damage equal to her power to it.']);
 F('fuery',{tag:'fury'});
@@ -71,7 +71,7 @@ const hkN=s=>cr(s).filter(x=>x.hkm).length;
 F('hkmad',{t:'Your army members must attack every turn if they can. Whenever one of your army members survives damage, it gets +1/+1 permanently.',ai:()=>({s:200}),
  asurv:(s,o,c,x)=>{const n=isId(x,'hkhera')?2:1;x.pa+=n;x.pd+=n;x.hkm=(x.hkm||0)+n;log(fNm(x)+' only gets angrier: +'+n+'/+'+n+'.')},
  up:s=>{cr(s).forEach(x=>{x.forced=1})}});
-TRC.hkmad=s=>{const n=hkN(s);return n?'Maddened: '+a2Names(cr(s).filter(x=>x.hkm))+'.':'No one has been wounded yet.'};TRCN.hkmad='maddened';
+TRC.hkmad=s=>{const n=hkN(s);return n?'Maddened: '+a2Names(cr(s).filter(x=>x.hkm))+'.':'No one has been wounded yet.'};TRCN.hkmad='rage';
 STOK.push(['madd','Maddened','#e0502d',c=>c.hkm,'It survived being hurt and grew stronger. Kill it in one blow: every wound it survives makes it stronger again.']);
 F('hkhera',{ev:2,t:'The Madness of Hera gives him +2/+2 instead of +1/+1.',ai:s=>fRoom(s)?{s:45}:null});
 F('hklion',{ev:1.5,ai:s=>fRoom(s)?{s:20}:null});
@@ -99,8 +99,8 @@ a2D('W',{
  autalo:['Talos',3,'C',6,6,'','🗿',2,'R','Automaton',"He walked around Crete three times a day and threw rocks at ships. One vein ran from his neck to his ankle, closed with a single nail."],
  auhand:['Golden Handmaiden',1,'C',1,3,'','👩',1,'R','Handmaiden of the forge',"Made of gold, and she can think and speak. She notices first when something has stopped."],
  auhound:['Hounds of Gold and Silver',1,'C',3,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
- aubull:['Bronze-Hoofed Bulls',2,'C',3,5,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
- aueagl:['The Liver-Eating Eagle',2,'C',3,3,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
+ aubull:['Bronze-Hoofed Bulls',2,'C',3,6,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
+ aueagl:['The Liver-Eating Eagle',2,'C',3,4,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
  autrip:['Walking Tripod',1,'C',1,2,'','🍲',1,'C','Automaton',"Twenty tables on golden wheels roll to the gods' feast by themselves, and roll home again after."],
  auceda:['Cedalion',2,'C',2,4,'','👦',1,'R','Apprentice of Hephaestus',"The servant who rode on a blind giant's shoulders and told him where to walk. In the forge he knows where every key goes."],
  aurock:['Hurled Boulder',1,'S',0,0,'','🪨',null,'C','Spell',"The sailors saw him bend down and pick up a piece of the cliff."],
@@ -116,7 +116,7 @@ F('auforge',{t:'Your Automatons enter wound up for 3 turns. At the end of each o
  end:s=>{for(const x of cr(s)){if(!isAuto(x)||x.stn||auKeyed(x))continue;x.wnd=(x.wnd||AUW)-1;if(x.wnd<=0){x.wnd=0;x.stn='stop';x.tap=1;log(fNm(x)+' has run down and stops.')}}},
  up:s=>{auStop(s).forEach(x=>{x.tap=1})},
  allySac:(s,o,c,x)=>{if(x.stn=='stop')a2Gain(s,1,'The stopped '+fNm(x)+' is melted down')}});
-TRC.auforge=s=>{const n=auStop(s).length,L=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1&&!auKeyed(x));return(n?n+' stopped. ':'')+(L.length?'About to stop: '+a2Names(L)+'.':n?'':'Everything is running.')};TRCN.auforge='stopped';
+TRC.auforge=s=>{const n=auStop(s).length,L=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1&&!auKeyed(x));return(n?n+' stopped. ':'')+(L.length?'About to stop: '+a2Names(L)+'.':n?'':'Everything is running.')};TRCN.auforge='nails';
 STOK.push(['wnd1','1 turn left','#e8c34a',c=>!c.stn&&c.wnd==1&&!auKeyed(c),'Wound up for 1 more turn: at the end of its owner\'s turn it stops.'],
  ['wnd2','2 turns left','#d9a22b',c=>!c.stn&&c.wnd==2&&!auKeyed(c),'Wound up for 2 more turns, then it stops.'],
  ['wnd3','3 turns left','#b8862b',c=>!c.stn&&c.wnd>=3&&!auKeyed(c),'Wound up for 3 more turns, then it stops.'],
@@ -128,8 +128,8 @@ F('aubull',{tag:'auto',ev:1,t:'When they attack, they deal 1 damage to each oppo
 F('aueagl',{tag:'auto'});
 F('autrip',{tag:'auto',ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
 F('auceda',{ev:1,t:'When he enters, rewind all your Automatons.',etb:s=>{cr(s).filter(isAuto).forEach(x=>{if(x.stn||x.wnd<AUW)auWind(s,x)})},ai:s=>{if(!fRoom(s))return null;const n=auStop(s).length,m=cr(s).filter(x=>isAuto(x)&&!x.stn&&x.wnd==1).length;return{s:8+n*14+m*6}}});
-F('aurock',{c:1,t:'Deal 2 damage to target army member, or 4 if Talos is in your army.',fx:(s,o,t)=>{t.dmg+=fCnt(s,'autalo')?4:2},ai:a2Dmg(s=>fCnt(s,'autalo')?4:2)});
-F('auichor',{c:0,t:'Gain 1 mana for each of your stopped Automatons, then rewind them all.',ai:s=>auStop(s).length?{s:75}:null,fx:s=>{const L=auStop(s);a2Gain(s,L.length,'Fresh ichor');L.forEach(x=>auWind(s,x))}});
+F('aurock',{c:1,t:'Deal 3 damage to target army member, or 5 if Talos is in your army.',fx:(s,o,t)=>{t.dmg+=fCnt(s,'autalo')?5:3},ai:a2Dmg(s=>fCnt(s,'autalo')?5:3)});
+F('auichor',{c:0,t:'Gain 1 mana, plus 1 for each of your stopped Automatons. Then rewind them all.',ai:(s,o,c)=>auStop(s).length?{s:75}:a2Mana(()=>1)(s,o,c),fx:s=>{const L=auStop(s);a2Gain(s,1+L.length,'Fresh ichor');L.forEach(x=>auWind(s,x))}});
 F('aukey',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2 and never runs down.',ai:a2Item(13)});A2WEAR.aukey=x=>isAuto(x)?(x.stn?-1:4)+(x.id=='autalo'?8:0)+a2Body(x):0;
 {const _w=thWear;thWear=function(a,t,s){const r=_w.apply(this,arguments);try{if(!r&&a&&a.id=='aukey'&&t.stn=='stop')auWind(s,t)}catch(e){}return r}}
 F('auanvil',{c:1,t:'Whenever you rewind an Automaton, it gets +1/+1 permanently.',ai:s=>s.bf.some(x=>x.id=='auanvil')?null:{s:fCnt(s,'auhand')||s.hand.some(x=>x.id=='auichor'||x.id=='auceda')?20:7}});
@@ -163,7 +163,7 @@ const hmHeld=s=>cr(s).reduce((n,x)=>n+imHeld(x).length,0),hmThief=x=>!!foH(x)&&f
 function hmSteal(s,o,c){if(!s.bf.includes(c))return 0;let t=null,from='hand';if(o.hand.length)t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];else if(o.deck.length){t=o.deck.pop();from='deck'}if(!t)return 0;
  (G.imh=G.imh||[]).push({iu:c.u,c:t,own:dfSd(o),nm:(/,/.test(fNm(c))||c.id=='hmgod'?'':'The ')+fNm(c)});log(fNm(c)+' steals '+fNm(t)+' from '+(o===G.p?'your ':'their ')+from+' and holds it. Defeat the thief to get it back.');return 1}
 F('hmlight',{t:"The first time each turn one of your Thieves deals combat damage to your opponent, it steals a random card from their hand (from their deck if their hand is empty). The Thief holds the card, and when it leaves play the card goes back to its owner's hand.",ai:()=>({s:200})});
-TRC.hmlight=s=>{const n=hmHeld(s);return n?'Stolen cards held: '+n+'.':'Nothing stolen yet.'};TRCN.hmlight='stolen';
+TRC.hmlight=s=>{const n=hmHeld(s);return n?'Stolen cards held: '+n+'.':'Nothing stolen yet.'};TRCN.hmlight='hoard';
 const hmHit=(s,o,c)=>{if(!s.bf.some(x=>isId(x,'hmlight'))||s.hmT===hfTk())return;s.hmT=hfTk();hmSteal(s,o,c)};
 F('hmwing',{tag:'thief',ev:1,hit:hmHit});F('hmcut',{tag:'thief',ev:.5,hit:hmHit});
 F('hmprom',{tag:'thief',ev:1,t:'He gets +1/+1 for each card your Thieves are holding.',hit:hmHit,self:c=>{const s=sideOf(c),n=s?hmHeld(s):0;return[n,n]}});
@@ -204,7 +204,7 @@ function mdStone(s,o,x,n){if(!o.bf.includes(x)||x.stn=='stone')return 0;x.stn='s
 F('mdgaze',{t:"When an opposing army member fights one of your Gorgons, it turns to stone for 2 turns: it can't attack or block. The count goes down at the end of each of your opponent's turns.",ai:()=>({s:200}),
  clash:(s,o,c,m,x)=>{if(isGorg(m)&&o.bf.includes(x))mdStone(s,o,x,2)},
  oend:(s,o)=>{for(const x of stoned(o)){x.stT=(x.stT||1)-1;if(x.stT<=0){x.stn=0;log(fNm(x)+' is flesh again.')}}}});
-TRC.mdgaze=(s,o)=>{const L=stoned(o||oppOf(s));return L.length?'Stone: '+L.map(x=>fNm(x)+' ('+x.stT+' turn'+(x.stT>1?'s':'')+')').join(', ')+'.':'No one has turned to stone yet.'};TRCN.mdgaze='statues';
+TRC.mdgaze=(s,o)=>{const L=stoned(o||oppOf(s));return L.length?'Stone: '+L.map(x=>fNm(x)+' ('+x.stT+' turn'+(x.stT>1?'s':'')+')').join(', ')+'.':'No one has turned to stone yet.'};TRCN.mdgaze='tower';
 STOK.push(['stone1','Stone: 1 turn','#9a9a8a',c=>c.stn=='stone'&&c.stT<=1,'Turned to stone: it can\'t attack or block. It is flesh again at the end of its owner\'s next turn.'],
  ['stone2','Stone: 2 turns','#7a7a6a',c=>c.stn=='stone'&&c.stT>1,'Turned to stone: it can\'t attack or block for 2 of its owner\'s turns.']);
 F('mdmedu',{tag:'gorgon',ev:3,t:"When she enters, your opponent's strongest army member turns to stone. When she dies, a Winged Foal (3/3, Flying) joins your army.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.stn));if(t)mdStone(s,o,t)},die:s=>{if(fSum(s,'mdfoal',1))log('A winged foal leaps from Medusa\'s neck.')},ai:s=>fRoom(s)?{s:46}:null});
@@ -247,7 +247,7 @@ function nmStrike(s,o){let hit=0;const a=nmL(s,o)?o:nmL(o,s)?s:0,b=nmA(s,o)?o:nm
  if(hit)for(const x of fOn(s,'tipped'))foH(x).tipped(s,o,x,hit);sweep();return hit}
 F('nmscal',{t:'At the start of your turn, whoever has more life loses 2 life, and the strongest army member of whoever has more army members takes 2 damage.',ai:()=>({s:200}),up:(s,o)=>{nmStrike(s,o)}});
 TRC.nmscal=(s,o)=>{o=o||oppOf(s);const w=(x,y,p,q)=>x>y?'you':y>x?'they':'no one';const me=s===G.p,A=o.life>s.life?(me?'your opponent':'you'):s.life>o.life?(me?'you':'they'):'no one',B=nmA(s,o)?(me?'your opponent':'you'):nmA(o,s)?(me?'you':'they'):'no one';
- return 'More life: '+A+'. More army members: '+B+'.'};TRCN.nmscal='ahead';
+ return 'More life: '+A+'. More army members: '+B+'.'};TRCN.nmscal='ledger';
 F('nmnem',{ev:3,t:'When she enters, the Scales strike at once.',etb:(s,o)=>{nmStrike(s,o)},ai:(s,o)=>fRoom(s)?{s:cr(o).length>cr(s).length+1||nmL(s,o)?46:20}:null});
 F('nmweigh',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
 F('nmjur',{ev:.5,t:'He gets +1/+1 while your opponent has more life than you.',self:c=>{const s=sideOf(c);return s&&nmL(s,oppOf(s))?[1,1]:[0,0]}});
