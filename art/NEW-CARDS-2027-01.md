@@ -19,7 +19,7 @@ Ben's words: "you can have the new cards arted ... we can do the card arts thems
 2. Then one opponent at a time, in the order below (Act I first). Show each group on the review page, so he can cut or change a card before much is painted. Cards may still change while he reviews the fights.
 3. Every card needs an entry in `art/game/cards.json` and a file in `art/game/cards/`, then a rebuild and the tests (`ut106`, `ut105`, `ut95`).
 
-Cost: about $18 for one picture each at high quality with the current model. Tell Ben before spending clearly more than that.
+**Quality mix, as before (Ben asked for it again):** Rares and Legendaries at high (140 cards), Commons and Uncommons at medium (292 cards). One picture each comes to about $9 with gpt-image-2.5-sunburst. Tell Ben before spending clearly more than that.
 
 ## The cards by opponent
 
