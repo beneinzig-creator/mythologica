@@ -17,7 +17,7 @@ const MONV=(()=>{try{
    u:[[235,240],[250,192],[280,162],[320,135],[360,118],[400,107],[440,98],[480,90],[520,85],[560,95],[590,150]],l:[[235,240],[250,275],[280,298],[320,318],[360,326],[400,327],[440,322],[480,310],[520,290],[560,250],[590,150]],
    lie:[[.78,.62,.17,.24,.90,.7],[.52,.44,.18,.14,.70,.6]],ex:[.845,.20,.05,.14],br:[.215,.560,0,0],bub:1,jaw:[.22,.68],from:[[.62,.84],[.66,.60],[.845,.21]]}};
  const FS=`#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D A,S,W;uniform float uT,uQ,uE,uJ,uB,uPu,uX,uH,uBb,uV,uSc;uniform float K[33];uniform vec4 uK,uBr,uXc,uLi[2];uniform vec3 uLg[2];uniform vec2 uOg,uAc,uWc,uPp,uJw,uL,uEy;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D A,S,W,N;uniform float uT,uQ,uG,uE,uJ,uB,uPu,uX,uH,uBb,uV,uSc;uniform float K[33];uniform vec4 uK,uBr,uXc,uLi[2];uniform vec3 uLg[2];uniform vec2 uOg,uAc,uWc,uPp,uJw,uL,uEy;
 const vec2 SZ=vec2(3072.,1536.);
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.55+n(p*2.1+3.)*.29+n(p*4.3+7.)*.16;}
 float el(vec2 u,vec4 e,float w){return smoothstep(1.,1.-w,length((u-e.xy)/e.zw));}
@@ -37,7 +37,10 @@ vec3 lidded(vec2 u){vec2 q=(u*SZ-uOg)*2.;float m=el(q,vec4(uAc,360.,280.),.55);i
  float in_=smoothstep(-2.,2.,y-up)*smoothstep(-2.,2.,lo-y)*k*step(1.,lo-up);if(in_>0.){vec2 g=vec2(q.x,clamp(y,yu+3.,yl-3.));vec2 w=uWc+(g-uAc)/uSc;vec2 d=w-uPp;w-=uL*vec2(9.,5.)*smoothstep(150.,20.,length(d));w.x=uPp.x+(w.x-uPp.x)*mix(1.,mix(.46,1.,uPu),smoothstep(75.,0.,abs(d.x)));vec3 i=texture(W,(w*.5+uOg)/SZ).rgb;
   float sh=mix(.30,1.,smoothstep(0.,16.+34.*e,y-up))*mix(.60,1.,smoothstep(0.,14.,lo-y));i*=mix(sh,1.,smoothstep(.75,1.,e))*mix(1.25,1.,smoothstep(.3,1.,e));c=mix(c,i,in_);}
  c*=1.-.5*smoothstep(7.,0.,abs(y-up+3.))*k*(1.-sk)*smoothstep(0.,.10,e);return c;}
-vec3 full(vec2 u){if(uJ>=1.)return wk(u);vec3 c=lidded(u);return uJ>0.?mix(c,wk(u),uJ):c;}
+// the last prize is yours: it turns to golden light from below, and its glow leaves the rest of the painting with it (N: the painting without it)
+vec3 gone(vec2 u,vec3 c){if(uG<=0.)return c;vec3 e=texture(N,u).rgb;if(uG>=1.)return e;float t=tre(u),y=clamp((uXc.y+uXc.w-u.y)/(2.*uXc.w),0.,1.),w=uG*1.7-y*.45-fb(u*vec2(46.,23.))*.55,k=smoothstep(0.,.22,w),b=smoothstep(0.,.10,w)*smoothstep(.42,.12,w)*smoothstep(.05,.30,length(c-e))*t;
+ return mix(c,e,mix(smoothstep(.1,.9,uG),k,t))+vec3(1.,.70,.28)*b*.55;}
+vec3 full(vec2 u){if(uJ>=1.)return wk(u);vec3 c=gone(u,lidded(u));return uJ>0.?mix(c,wk(u),uJ):c;}
 uniform vec4 uC;
 void main(){vec2 u=uC.xy+(v-.5)*uC.zw,b=lift(u);vec3 c=full(b);if(uB>.001){vec2 r=(b-uJw)*uB*.10;for(int i=1;i<7;i++)c+=full(b-r*float(i)/6.);c/=7.;}
  if(uBb<.5){vec2 w=(u-uBr.xy)*vec2(2.,1.);vec2 dr=normalize(vec2(uBr.z*2.,uBr.w));float al=dot(w,dr),ac=abs(dot(w,vec2(-dr.y,dr.x)))/(.018+.34*max(0.,al)),pf=smoothstep(.0,.03,al)*smoothstep(uX*.42+.02,uX*.20,al)*smoothstep(1.,.2,ac)*smoothstep(.30,.75,fb(vec2(w.x*13.+uT*1.3,w.y*17.-uT*.35)))*uH;c=mix(c,vec3(.50,.47,.44),clamp(pf*.42,0.,.8));}
@@ -64,8 +67,11 @@ void main(){vec2 u=uC.xy+(v-.5)*uC.zw,b=lift(u);vec3 c=full(b);if(uB>.001){vec2 
  const eye=()=>[(C.og[0]+C.ac[0]/2)/3072,(C.og[1]+C.ac[1]/2)/1536];
  const vw=()=>{const [w,h]=win();const a=w/s.Z,b=h/s.Z;return [cl(s.cx,a/2,1-a/2),cl(s.cy,b/2,1-b/2),a,b]},scr=(x,y)=>{const q=vw();return [((x-q[0])/q[2]+.5)*innerWidth,((y-q[1])/q[3]+.5)*innerHeight]};
  const face=z=>{const e=eye();return {Z:z,cx:e[0]+.02,cy:e[1]+.02}};
- function put(st,aw){TW=[];busy=0;shk=0;Object.assign(s,aw?awake():rest(st),{E:aw?1:0,J:aw?1:0,Q:st>=2?1:0,B:0,V:0,amp:1,rate:aw?1.7:1+st*.12,pu:1,sy:0});home=aw?'w':st}
+ /* the painting without the prize is only fetched once the prize is within reach */
+ function need(st){if(st<2||cv.N)return;const mine=cv;cv.N=1;tex(3,im+'_e').then(()=>{if(cv==mine)cv.N=2}).catch(()=>{})}
+ function put(st,aw){TW=[];busy=0;shk=0;Object.assign(s,aw?awake():rest(st),{E:aw?1:0,J:aw?1:0,Q:st>=2?1:0,G:st>2?1:0,B:0,V:0,amp:1,rate:aw?1.7:1+st*.12,pu:1,sy:0});home=aw?'w':st}
  function drop(){cancelAnimationFrame(raf);raf=0;TW.splice(0).forEach(q=>q.r());if(gl){try{const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}}if(cv)cv.remove();cv=gl=null;im='';ready=busy=0}
+ const tex=(i,f)=>{const mine=cv;return new Promise((r,j)=>{const g=new Image();g.onload=()=>{if(cv!=mine)return r();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,g);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);r()};g.onerror=j;g.src='art/game/places/'+f+'.webp'})};
  function make(){cv=document.createElement('canvas');cv.className='monc';gl=cv.getContext('webgl2',{antialias:false});if(!gl){cv=null;return false}
   const mk=(t,x)=>{const q=gl.createShader(t);gl.shaderSource(q,x);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q},p=gl.createProgram();
   gl.attachShader(p,mk(gl.VERTEX_SHADER,`#version 300 es
@@ -74,21 +80,21 @@ out vec2 v;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=
   const at=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return P[P.length-1][1]},m=P=>P.map(q=>[C.ac[0]+(q[0]-C.wc[0])*C.sc,C.ac[1]+(q[1]-C.wc[1])*C.sc]),u=m(C.u),l=m(C.l),x0=u[0][0],dx=(u[u.length-1][0]-x0)/10,K=[];
   for(const P of[C.c,u,l])for(let i=0;i<11;i++)K.push(at(P,x0+dx*i));gl.uniform1fv(U('K'),K);gl.uniform4f(U('uK'),x0,dx,C.T,C.B);gl.uniform1f(U('uSc'),C.sc);for(const [n,z] of[['uOg',C.og],['uAc',C.ac],['uWc',C.wc],['uPp',C.pu],['uJw',C.jaw],['uEy',eye()]])gl.uniform2f(U(n),...z);
   gl.uniform4fv(U('uLi'),C.lie.flatMap(q=>q.slice(0,4)));gl.uniform4f(U('uXc'),...C.ex);gl.uniform4f(U('uBr'),...C.br);gl.uniform1f(U('uBb'),C.bub);
-  const mine=cv;Promise.all(['a','s','w'].map((n,i)=>new Promise((r,j)=>{const g=new Image();g.onload=()=>{if(cv!=mine)return r();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,g);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.uniform1i(U('ASW'[i]),i);r()};g.onerror=j;g.src='art/game/places/'+im+'_'+n+'.webp'}))).then(()=>{if(cv==mine)ready=1}).catch(()=>{if(cv==mine)drop()});
+  const mine=cv;cv.N=0;gl.uniform1i(U('N'),3);Promise.all(['a','s','w'].map((n,i)=>tex(i,im+'_'+n).then(()=>{if(cv==mine)gl.uniform1i(U('ASW'[i]),i)}))).then(()=>{if(cv==mine)ready=1}).catch(()=>{if(cv==mine)drop()});
   return true}
  function draw(now){raf=0;if(!cv)return;if(!cv.isConnected)return drop();raf=requestAnimationFrame(draw);const dt=last?cl((now-last)/1000,0,.05):.016;last=now;T+=dt;
   for(const q of TW.slice()){if(T<q.t0)continue;if(!q.f){q.f={};for(const n in q.to)q.f[n]=q.o[n]}const k=q.d?cl((T-q.t0)/q.d):1,e=q.e(k);for(const n in q.to)q.o[n]=q.f[n]+(q.to[n]-q.f[n])*e;if(q.o.el)place(q.o);if(k>=1){TW.splice(TW.indexOf(q),1);q.r()}}
   if(!ready)return;if(cv.style.opacity!='1')cv.style.opacity='1';const st=reduced(),p0=((ph%1)+1)%1;if(!st)ph+=dt*s.rate/5.6;const x=((ph%1)+1)%1;if(p0<.44&&x>=.44&&s.amp>.3&&home!='w')snd.sigh(Math.min(1.5,s.amp)*(busy?1:.45));
   const a=1-Math.exp(-dt*5);lx+=(mx-lx)*a;ly+=(my-ly)*a;shk*=Math.exp(-dt*6);const w=innerWidth,h=innerHeight,d=Math.min(1.5,devicePixelRatio||1);if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}gl.viewport(0,0,cv.width,cv.height);
   if(!busy)Object.assign(s,home=='w'?awake():rest(home));const q=vw(),J=shk>.01?[Math.sin(T*91)*.004*shk,Math.cos(T*77)*.007*shk]:[0,0];gl.uniform4f(U('uC'),q[0]+J[0],q[1]+J[1]+s.sy,q[2],q[3]);const ex=x>.44&&x<.98?(x-.44)/.54:0,br=[breath(ph)*s.amp,breath(ph-.06)*s.amp];
-  gl.uniform3fv(U('uLg'),C.lie.flatMap((l,i)=>[l[4],l[5],st?0:br[i]]));gl.uniform2f(U('uL'),lx,ly);for(const [n,z] of[['uT',st?0:T],['uQ',s.Q],['uE',s.E],['uJ',s.J],['uB',s.B],['uPu',s.pu],['uV',s.V],['uX',ex],['uH',ex?Math.sin(Math.min(1,ex*1.15)*Math.PI)*s.amp:0]])gl.uniform1f(U(n),z);gl.drawArrays(gl.TRIANGLES,0,3)}
+  gl.uniform3fv(U('uLg'),C.lie.flatMap((l,i)=>[l[4],l[5],st?0:br[i]]));gl.uniform2f(U('uL'),lx,ly);for(const [n,z] of[['uT',st?0:T],['uQ',s.Q],['uG',cv.N==2?s.G:0],['uE',s.E],['uJ',s.J],['uB',s.B],['uPu',s.pu],['uV',s.V],['uX',ex],['uH',ex?Math.sin(Math.min(1,ex*1.15)*Math.PI)*s.amp:0]])gl.uniform1f(U(n),z);gl.drawArrays(gl.TRIANGLES,0,3)}
  /* ---- the cards you hold: a row while you choose, a small pile in the corner while you creep ---- */
  const place=c=>{c.el.style.transform=`translate(${(c.x/c.f).toFixed(2)}px,${(c.y/c.f).toFixed(2)}px) rotateY(${c.ry.toFixed(1)}deg) rotate(${c.rz.toFixed(2)}deg) scale(${c.k.toFixed(4)})`;c.el.style.opacity=c.o};
  const hold=el=>{el.style.transform='translate(100px,0px)';const a=el.getBoundingClientRect().left;el.style.transform='none';const r=el.getBoundingClientRect();return {el,f:(a-r.left)/100||1,X:r.left+r.width/2,Y:r.top+r.height/2,h:r.height,x:0,y:0,ry:0,rz:0,k:1,o:1}},rowOf=()=>[...document.querySelectorAll('.monloot>.monlc')].map(hold);
  const pile=(c,i)=>({x:innerWidth*(.93+i*.018)-c.X,y:innerHeight*.86+i*3-c.Y,rz:-7+i*8,k:innerHeight*.17/c.h});
  const off=(v,now)=>{const m=document.querySelector('.monloc');if(!m)return;if(now)m.classList.add('nw');m.classList.toggle('bz',!!v);if(now){void m.offsetWidth;m.classList.remove('nw')}m.querySelectorAll('button').forEach(b=>b.disabled=!!v)};
  /* the picture is put over (or stays over) the screen that has just been written */
- function show(st,aw){const m=document.querySelector('.monloc'),b=m&&m.querySelector('.monbg');if(!b)return;try{if(cv&&(im!=monR().im||gl.isContextLost()))drop();const fresh=!cv;if(fresh&&!make())return;b.after(cv);if(fresh||!busy&&home!=(aw?'w':st))put(st,aw);if(!raf){last=0;raf=requestAnimationFrame(draw)}}catch(e){try{drop()}catch(x){cv=null}}}
+ function show(st,aw){const m=document.querySelector('.monloc'),b=m&&m.querySelector('.monbg');if(!b)return;try{if(cv&&(im!=monR().im||gl.isContextLost()))drop();const fresh=!cv;if(fresh&&!make())return;b.after(cv);if(fresh||!busy&&home!=(aw?'w':st))put(st,aw);if(!aw)need(st);if(!raf){last=0;raf=requestAnimationFrame(draw)}}catch(e){try{drop()}catch(x){cv=null}}}
  /* st: which step this is (0 to 2); woke: what the rules decided; fin: writes the screen of the result */
  async function creep(st,woke,fin){const g=G,me=cv,ok=()=>{if(G!==g||cv!==me||!me)throw 0};busy=1;let done=0;const end=()=>{if(!done){done=1;busy=0;fin()}};
   try{const row=rowOf();off(1);await Promise.all([wait(.30),...row.map((c,i)=>tw(c,pile(c,i),.55,'io',i*.05))]);ok();
@@ -102,8 +108,8 @@ out vec2 v;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=
     tw(s,{Z:f.Z*1.45,cx:C.jaw[0]+.03,cy:C.jaw[1]-.04},.30,'in');tw(s,{B:.8},.12,'in');await wait(.12);ok();shk=1.3;snd.roar();monSnd('stamp','hurt');row.forEach((c,i)=>{tw(c,{y:c.y+innerHeight*.45,rz:c.rz+(i%2?50:-65),x:c.x-60-i*50},.75,'in',.05*i);tw(c,{o:0},.2,'lin',.55)});tw(s,{V:0},.5);await tw(s,{J:1},.12,'lin');tw(s,{B:0},.22,'out');shk=1.5;await wait(.40);tw(s,{...awake(),rate:1.7,amp:1},1.0,'io');await wait(.75);ok();home='w';end();off(1,1);await wait(.05);off(0);return}
    snd.lid();await tw(s,{E:0},.70,'io');ph=.42;s.amp=.4;tw(s,{amp:1.7},.5);tw(s,{V:0},1.3);if(st==1)tw(s,{Q:1},1.6);tw(s,z,1.5,'io',.15);await wait(1.25);ok();s.rate=1+(st+1)*.12;tw(s,{amp:1},2.5);
    // and what you came for is in your hands
-   home=Math.min(st+1,2);const N=row.length;wr=1;done=1;try{fin()}finally{wr=0}off(1,1);const now=rowOf();now.slice(0,N).forEach((c,i)=>{Object.assign(c,pile(c,i));place(c);tw(c,{x:0,y:0,rz:0,k:1},.60,'io',.25+i*.05)});
-   const c=now[N];if(c){const q=scr(...C.from[st]);Object.assign(c,{x:cl(q[0],60,innerWidth-60)-c.X,y:cl(q[1],60,innerHeight-60)-c.Y,ry:88,rz:-9,k:.10,o:0});place(c);tw(c,{o:1},.18,'lin');monSnd('slide');await tw(c,{x:(innerWidth/2-c.X)*.55,y:0,ry:0,rz:-3,k:1.16},.70,'out');if(st==2)monSnd('chime');await wait(st==2?.75:.40);await tw(c,{x:0,y:0,rz:0,k:1},.45,'io')}
+   home=st+1;const N=row.length;wr=1;done=1;try{fin()}finally{wr=0}off(1,1);const now=rowOf();now.slice(0,N).forEach((c,i)=>{Object.assign(c,pile(c,i));place(c);tw(c,{x:0,y:0,rz:0,k:1},.60,'io',.25+i*.05)});
+   const c=now[N];if(c){const q=scr(...C.from[st]);Object.assign(c,{x:cl(q[0],60,innerWidth-60)-c.X,y:cl(q[1],60,innerHeight-60)-c.Y,ry:88,rz:-9,k:.10,o:0});place(c);if(st==2){tw(s,{G:1},1.5,'lin');await wait(.55);ok()}tw(c,{o:1},.18,'lin');monSnd('slide');await tw(c,{x:(innerWidth/2-c.X)*.55,y:0,ry:0,rz:-3,k:1.16},.70,'out');if(st==2)monSnd('chime');await wait(st==2?.75:.40);await tw(c,{x:0,y:0,rz:0,k:1},.45,'io')}
    busy=0;off(0);document.querySelectorAll('.monlc').forEach(e=>{e.style.transform='';e.style.opacity=''})}
   catch(e){busy=0;if(G===g){if(!done){done=1;fin()}off(0)}if(e)console.error(e)}}
  if(document.addEventListener)document.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
