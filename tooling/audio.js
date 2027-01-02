@@ -65,6 +65,8 @@ const AUD=(()=>{
   {const f=foe();music(s=='fight'&&f&&vars('music/foe-'+f).length?'music/foe-'+f:r&&s?'music/'+r+'-'+(s=='fight'&&G.elt&&vars('music/'+r+'-elite').length?'elite':s):'')}
   // a fight's sounds load while the player is still on the map
   if(G&&G.ch)preload(['summon','attack','hit','spell','turn','phalanx','legend'].map(e=>'hero/'+G.ch+'/'+e));
+  // the shared effects: without this they were downloaded but never ready, so draws and deaths were silent and the rest used the old generated sounds
+  if(G&&G.ch)preload(['attack','hit','hurt','die','draw','card','cards','summon','smoke','coin','click','chime','reveal'].map(e=>'sfx/'+e));
   const f=foe();if(f)preload(['music/foe-'+f,'music/foe-'+f+'-b','sfx/card','sfx/cards','sfx/reveal']),f&&preload(['sting','idle','angry','rage','happy','worry','sad','dead','rule','big','win'].map(k=>'foe/'+f+'/'+k));
   if(G&&G.rt&&typeof EN!='undefined'&&typeof FIG!='undefined'){const nx=EN[G.rt[G.fi]];const id=nx&&FIG[nx.n];if(id)preload(['sting','idle','angry','happy','dead'].map(k=>'foe/'+id+'/'+k).concat(['music/foe-'+id]))}
   if(G&&G.phase=='bossp'&&G.bs&&typeof BOSS!='undefined'&&typeof FIG!='undefined')G.bs.forEach(i=>{const id=BOSS[i]&&FIG[BOSS[i].n];if(id)preload(['foe/'+id+'/sting','foe/'+id+'/idle','music/foe-'+id])});
@@ -95,7 +97,8 @@ const AUD=(()=>{
    case 'stamp':case 'gong':if(Date.now()-stungAt<4000)return true;let sg;if(f&&(sg=play(['foe/'+f+'/sting']))){stungAt=Date.now();if(sg.g&&sg.s.buffer.duration>5){const c=ctx(),t=c.currentTime,v=sg.g.gain.value;sg.g.gain.setValueAtTime(v,t+3.2);sg.g.gain.linearRampToValueAtTime(0,t+4.8);sg.s.stop(t+5)}
      return true}return false;
    case 'smoke':return play(['sfx/smoke'],{vol:.7});
-   case 'chime':if(G&&G.rv)return play(['sfx/reveal']);return true;   // your own casts already have the hero's spell sound
+   case 'chime':if(G&&G.rv)return play(['sfx/reveal']);if(G&&['loc','evt','remove'].includes(G.phase))return play(['sfx/chime']);   // the places on the map: a gift, a blessing, a vision
+    return true;   // your own casts already have the hero's spell sound
    case 'coin':return play(['sfx/coin'],{vol:.8});
    case 'click':return play(['sfx/click'],{vol:.7});
    case 'gloat':music('');gloatAt=Date.now();return f?play(['foe/'+f+'/win']):false;
