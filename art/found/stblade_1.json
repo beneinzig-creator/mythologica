@@ -1,9 +1,0 @@
-{
- "id": "stblade_1",
- "model": "gpt-image-2.6-sunburst",
- "prompt": "Rough oil painting for a trading card, 19th century, in the manner of Goya's black paintings and Adolphe Monticelli: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple dark masses, coarse canvas weave showing through thin places, the paint covering the picture to every edge. Lopsided, unposed, seen as if by chance. Matte, dusty, old. The subject is large, close and unmistakable at a glance, its focal point near the centre, the background simple and dark. Light is made only of thick pale paint, as Goya would: no aura, no lens flare, no light rays, no sparkles, no fine detail, no smooth blending, no glossy fantasy illustration, no digital painting. Landscape 3:2. No text, no letters, no numbers, no frame, no signature.\n\nOne family of three pictures: everything is made of the same fallen star, dark pitted iron-black star metal, split by cracks that show white-gold heat inside with a cold blue-white edge. Night. No particular country: no Greek, Norse or Chinese ornament.\n\nA sword hammered in one night from star metal, lying diagonally across a scarred black anvil, filling the picture from corner to corner. Crude, heavy, hammer-marked black blade, still lit from inside: a long crack of white-gold heat runs down its middle. Plain grip wrapped in burnt leather. A dropped hammer behind in the dark.",
- "size": "1536x1024",
- "quality": "high",
- "output_format": "png",
- "n": 1
-}

@@ -1,0 +1,13 @@
+{
+ "id": "ody_river",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE RIVER LETHE, the river of forgetting, deep in the underworld. A broad, perfectly slow, smooth black-green river comes from far off in the dark middle distance, winding between low banks straight towards us, and fills the middle and the lower middle of the picture with wide open water, pale silver light lying on it. Pale mist lies on the far water. On both banks grow thousands of drowsy POPPIES, deep red gone dusky, nodding, and pale grey asphodel. On the left bank in the middle distance one enormous old weeping white poplar leans over the water, its pale leaves trailing in it. On the far banks, very small and dim in the mist, a few still figures of shades stand with their backs to us, looking at the water, having forgotten why they came. Instead of a sky, the far vault of an immense cavern lost in darkness, with one faint cold opening of silver light far back above the river. At the bottom edge, close to us, a flat worn stone step leads down into the water, in the middle of the picture, empty. Colours: black-green, silver, violet-grey, dusky red of the poppies. Hushed, sleepy, beautiful, sad. No boat, no ferryman, no face in the water, no person near. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_fount.png",
+  "q_ody_grave.png"
+ ]
+}
