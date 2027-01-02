@@ -48,7 +48,7 @@ for(const first of[0,1]){const T=t=>t+(first?' (owner second)':' (owner first)')
  ok(T('killing the Quarry rewards the rider'),R(`(()=>{const h=cr(ST(0))[0],n=ST(0).hand.length;v.dmg=th(v)-1;v.tap=0;h.pd+=20;hit([h],{[h.u]:v.u});return h.pa==1&&ST(0).hand.length==n+1})()`));
  R(`duel('f_cup','ody',${first});to(1);globalThis.v=put(1,'mino');to(0)`);
  ok(T("Circe's cup makes a Swine"),R(`ST(1).bf.some(x=>x.id=='swine')`));
- R(`duel('f_bfury','ody',${first});to(1);globalThis.v=put(0,'bgrd');to(0)`);ok(T("the Bull's army gets +1/+0 on its turn"),R(`v.ta`)==1);
+ R(`duel('f_bfury','ody',${first});to(1);globalThis.v=put(0,'bgrd');sideOf(v).brage=3;to(0)`);ok(T("the Bull's army gets +1/+0 on its turn"),R(`v.ta`)==1);
  R(`duel('f_fate','ody',${first});to(0);hand(0,'verd');hand(0,'skuld');end()`);ok(T('the Norns foretell a card'),R(`!!ST(0).fore`));
  R(`globalThis.fc=ST(0).fore.u;to(0)`);ok(T('the foretold card comes back free'),R(`ST(0).hand.some(x=>x.u==fc&&cost(x)==0)`));
  R(`duel('f_hoard','ody',${first});to(0);ST(0).deck.push(mk('fafn'));for(let i=0;i<3;i++){play(hand(0,'fworm'))}`);ok(T('three army members fill the Hoard and wake Fáfnir'),R(`ST(0).bf.some(x=>x.id=='fafn')`));
