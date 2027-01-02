@@ -32,8 +32,8 @@ _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* ring: where it mostly lies, 1 = inner, 2 = middle, 3 = outer (the odds: RGW) */
 var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
-/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map now that there are 18 events. Each act rolls anew, see evMix. The Occultist's is OCP */
-const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2,p:.72}};
+/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map now that there are 18 events. Each act rolls anew, see evMix */
+const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3,p:.3},captive:{n:'Prisoner',ring:2,p:.72}};
 var EVK=8; /* how many a map gets (Ben, Dec 30). With 0 (sims) their spots are regular fights */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
@@ -175,7 +175,7 @@ const evRing=n=>n.id<1||n.id>26?0:n.id<8?1:n.id<17?2:3;
 /* this map's events. The rare and very rare ones roll one by one; the others share the places left, each by its own chance p: their odds are bent together (t)
    until they fill exactly those places, so with no rare event about they all come a little more often */
 const EVVR=.3;
-function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok())),got=evOcc()?['occult']:[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
+function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),got=[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
  const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;/* too few frequent events: a rare one more, never a very rare one, so that every map has its 8 */if(L.length<need)got.push(...sh(K.filter(k=>EV[k].p<=EVVR&&EV[k].p>.2&&!got.includes(k))).slice(0,need-L.length));if(L.length<=need)return got.concat(L);
  const q=(k,t)=>1-Math.pow(1-EV[k].p,t);let a=0,b=50;for(let i=0;i<50;i++){const t=(a+b)/2;if(L.reduce((s,k)=>s+q(k,t),0)<need)a=t;else b=t}
  let c=Math.random(),u=c;L.forEach((k,i)=>{const d=i==L.length-1?u+need:c+q(k,a);if(Math.floor(d)>Math.floor(c))got.push(k);c=d});return got}
@@ -185,10 +185,7 @@ function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)=
  for(const t of sh(['craft','craft','craft','altar','altar','market','market'].concat(ev))){const w=RGW[EV[t]?EV[t].ring:RGP[t]].map((v,r)=>room[r]>0?v:0);let x=Math.random()*w.reduce((a,b)=>a+b),r=0;while(r<2&&(x-=w[r])>=0)r++;put(t,r)}
  const F=sh(free.flat()),el=(G&&G.a3)?sh(A3.el.slice()).slice(0,2):((CHARS[A2R||CH]||CHARS.ody).el||[]),ops=[];while(ops.length<F.length)ops.push(...sh(EN.map((x,i)=>i)));
  F.forEach((n,k)=>{n.t='fight';n.used={};if(k<el.length){n.el=el[k]+1;n.o=100+el[k]}else n.o=ops[k-el.length]});
- W.ev=ev;if(evMet()||ev.includes('occult'))W.oc=1;return W}
-/* the Occultist: at most once a journey, on OCP of the maps until he has been met. evNew: this map opens a new journey, whatever G still holds */
-var OCP=.3,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
-{const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
+ W.ev=ev;return W}
 /* the act's one guardian is settled the first time anyone asks: the Oracle, or the altar at the end */
 function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}
 function evGuards(){const W=G.web;return W.gd||(W.gd=sh(evBosses().slice()).slice(0,1))}
@@ -210,7 +207,7 @@ function evLib(nd,k){const u=nd.used,L=evPages(nd),i=u.pg||0;if(u.t)return rende
 function evLibHtml(nd){const L=evPages(nd),i=nd.used.pg||0,last=i==L.length-1,leg=L.findIndex(r=>RAR[r.id]=='L'&&!EVL.includes(r.id));
  return `<div class="evlib"><div class="evpg">Page ${i+1} of ${L.length}</div><div class="evlc">${card(mk(L[i].id,L[i]),'v:0')}</div><div class="hub"><button class="b" data-b="evstake">Take it</button>${last?'':'<button class="b" data-b="evsturn">Turn the page</button>'}</div><div class="dsub">${last?'This is the last page.':leg>i?'Your Legendary is still ahead.':leg==i?'This is the Legendary.':'The Legendary is behind you.'}</div></div>`}
 /* the Occultist (Ben, Dec 29): 3 of 9 rituals, each once, all paid in MAX life (max), because life comes back at a campfire. Each ritual already done here
-   adds 1 to the next price, and nobody goes below RITMIN. Two of the nine give a demon, never both on one table. He is rare: see OCP */
+   adds 1 to the next price, and nobody goes below RITMIN. Two of the nine give a demon, never both on one table. He is rare, like the others with p .3, and can come again in a later act */
 const RITMIN=8,RIT={
  ink:{n:'Blood Ink',max:4,t:'Upgrade one card twice',ok:r=>mkUpgable(r),q:'Which card do you write on?'},
  twin:{n:'The Double',max:6,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse',q:'Which card do you want twice?'},

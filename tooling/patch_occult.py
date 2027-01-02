@@ -1,5 +1,5 @@
 # patch_occult (Ben, 2026-12-29): what the Occultist's demons do in a fight, and the Open Vein. The rituals, prices, card texts and how rare he is are in
-# patch_events (RIT, EVD, OCP), his painted table in places/rites.js. Test: ut101_occult.js. Runs after patch_stone.
+# patch_events (RIT, EVD), his painted table in places/rites.js. Test: ut101_occult.js. Runs after patch_stone.
 #   ddemon Bound Demon: unchanged, in patch_events.     dhung The Hungry One: G.hgr={index in p.recs: kills} during the fight, so Undo takes a
 #   kill back; written into the card for good when the fight is over (hgBurn).     dfam Blood Familiar: click it. If it could attack, it asks first.
 #   dcred The Creditor: p.crD = the mana owed next turn, however it leaves for the graveyard (killed, destroyed or offered).
