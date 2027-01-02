@@ -1,0 +1,13 @@
+{
+ "id": "ody_comp",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE SWINEHERD'S YARD on Ithaca, early morning. The farmyard of Eumaeus: a wide trodden earth yard, lying broad and EMPTY across the whole lower half of the picture, lightly strewn with straw, seen so that there is much room to stand on. Behind it a low rough wall of field stones topped with wild pear thorns and a split oak fence, in the middle an open wooden gate through which a pale road runs away down the hill to a far quiet sea. On the left the swineherd's round hut of big stones with a shaggy thatched roof, smoke from the roof, an open dark door with warm firelight inside, a bench, a wooden trough, a water jar. On the right an old twisted oak tree, a pile of firewood, a hanging lantern gone out, a well-worn cloak on the fence. First sun comes over the hill behind the wall, low golden light with long soft shadows falling towards us, thin morning mist over the fields, sky of pale gold and soft blue. Homely, warm, hopeful, a place one would like to stay. No people and NO ANIMALS at all anywhere, the yard is empty. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_ody_godsend.png",
+  "q_ody_cache.png"
+ ]
+}

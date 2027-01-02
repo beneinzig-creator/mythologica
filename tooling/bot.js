@@ -72,7 +72,7 @@ function botAttack(){const p=G.p,e=G.e;{const hz=p.hand.find(c=>c.id==='horde'&&
 var MAXA=0;function trk(){MAXA=Math.max(MAXA,cr(G.p).length,cr(G.e).length)}
 /* v111 Act III: accept Lucifer's Bargain when the extra mana casts something now and his army has room */
 function botBarg(){if(typeof a3BargOk!='function'||!a3BargOk())return;const p=G.p;if(cr(G.e).length>=AM()-1)return;if(p.hand.some(c=>cost(c)==p.mana+1&&plan(c)))bt('a3barg')}
-function botMain(){trk();try{botBarg()}catch(e){}botHades();botBow();if(G.ch==='odin')botTaps();let rs=0;if(wallTax(1)){const pl=attackPlan(G.p,G.e);rs=Math.min(pl&&pl.S?pl.S.length:0,G.p.mana);G.p.mana-=rs}castLoop();G.p.mana+=rs;if(G.phase!=='main')return;botAttack();if(G.phase!=='main')return;castLoop();if(G.phase==='main')bt('end')}
+function botMain(){trk();if(G.pend=='dname'){/* an undo can land in the middle of this choice */const t=cr(G.p).filter(x=>x!==G.pc).sort((a,b)=>val(a)-val(b))[0];if(t)hd('p:'+t.u)}try{botBarg()}catch(e){}botHades();botBow();if(G.ch==='odin')botTaps();let rs=0;if(wallTax(1)){const pl=attackPlan(G.p,G.e);rs=Math.min(pl&&pl.S?pl.S.length:0,G.p.mana);G.p.mana-=rs}castLoop();G.p.mana+=rs;if(G.phase!=='main')return;botAttack();if(G.phase!=='main')return;castLoop();if(G.phase==='main')bt('end')}
 function botBlock(){trk();botHades();const p=G.p,c=G.cmb,A=c.atk.map(u=>G.e.bf.find(x=>x.u==u)).filter(Boolean).sort((a,b)=>pwr(b)-pwr(a)),used=new Set();
  const tot=A.reduce((n,a)=>n+(c.tg&&c.tg[a.u]?0:pwr(a)),0);
  for(const a of A){const bl=cr(p).filter(x=>!used.has(x.u)&&canBlock(x,a)),ah=th(a)-a.dmg;
@@ -104,7 +104,7 @@ while(G.phase==='draft'){const dr=G.dr,off=dr.off,crN=(dr.mode==='reward'?G.p.re
  const sc=i=>(RATE[off[i].id]==null?5:RATE[off[i].id])+fb(off[i].id)+.35*(TAG[off[i].id]||'').split('').reduce((n,k)=>n+(cn[k]||0),0)-dupp(off[i].id);
  idx.sort((a,b)=>sc(b)-sc(a));pickDraft(idx[0])}}
 
-function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
+function botNo(r){return G.rmMode=='rem'?evBound(r):LORE[r.id]=='Curse'||RAR[r.id]=='L'||(typeof evOnly=='function'&&evOnly(r))||G.rmMode=='dup'&&RAR[r.id]=='R'&&G.act<2}
 function botRemove(){let bi=-1,bv=99;G.p.recs.forEach((r,i)=>{if(botNo(r))return;const v=(RATE[r.id]==null?5:RATE[r.id])+r.k*.5;if(v<bv){bv=v;bi=i}});if(bi<0){G.rm=-1;return bt('hubback')}G.rm=bi;bt('rmyes');if(G.phase=='remove'){G.rm=-1;bt('hubback')}}
 
 function recVal(r){const c=mk(r.id,r);return(RATE[r.id]==null?5:RATE[r.id])+(isC(c)?1:0)-r.k*1.5}
@@ -551,7 +551,15 @@ function botRit(nd){const p=G.p,u=nd.used;for(const k of ritInit(nd).slice()){if
   else if(k=='soul'){bt('evc'+L[0]);bt('evc'+L[L.length-1])}else{bt('evc'+(k=='pact'?L.slice().sort((a,b)=>cost(mk(p.recs[b].id,p.recs[b]))-cost(mk(p.recs[a].id,p.recs[a])))[0]:L[L.length-1]));for(let q=0;q<2&&G.phase=='evt';q++)bt('evu0')}
   if(G.phase=='evt')bt('evb')}}
 function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r.id]==null?5:RATE[x.r.id])+(RAR[x.r.id]=='L'?2:0)+x.r.k*.5;if(v-(x.cu?EVBAD[x.cu]:0)>=5)bt('evst'+i)})}
-function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
+/* the six events of patch_events3 */
+function botE3(nd){const p=G.p,worst=n=>p.recs.map((r,i)=>i).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,n);
+ if(nd.t=='star'){bt('evspower');bt('evp'+[0,1,2].sort((a,b)=>botMkVal(E3ST[b])-botMkVal(E3ST[a]))[0])}
+ else if(nd.t=='feast')bt('evswine');else if(nd.t=='comp')bt(G.cmp?'evsagain':'evsnfierce');else if(nd.t=='winds'){const g=p.life<9&&wdFoes().length?'north':wdUsed().length?'east':'west';bt('evsg'+g);if(g!='west')bt('evp0')}
+ else if(nd.t=='river'){bt('evsdrink3');if(G.phase=='evt'){worst(Math.min(5,G.evs.max)).forEach(i=>bt('evc'+i));bt('evk')}}
+ else{const o=evOpts(nd).filter(x=>!x[4]);if(o.length)bt('evs'+(o.find(x=>x[0]=='ofew'||x[0]=='oglory')||o[0])[0])}}
+/* a reward of an oath that asks something on the map */
+function botE3Pick(){const p=G.p,S=G.evs;if(S.e3=='cp'){const i=p.recs.map((r,i)=>i).filter(i=>e3Cp(p.recs[i])).sort((a,b)=>botRv(p.recs[b])-botRv(p.recs[a]))[0];return bt(i==null?'evb':'evc'+i)}p.recs.map((r,i)=>i).filter(i=>!evBound(p.recs[i])).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,S.max).forEach(i=>bt('evc'+i));bt(S.sel.length?'evk':'evb')}
+function botEvent(){if(G.phase=='evt'&&G.evs&&G.evs.e3)return botE3Pick();const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
  for(let g=0;g<4&&!u.t&&G.phase=='loc';g++){
   if(nd.t=='host'){const best=evArmy().sort((a,b)=>b.c.a-a.c.a)[0];if(p.life<=p.max-8&&p.life<p.max*.6)bt('evsrest');else if(best&&best.c.a>=4){bt('evsgames');bt('evc'+best.i)}else bt('evsgift')}
   else if(nd.t=='fount')bt(p.life<=p.max-12?'evsbathe':'evsdrink');
@@ -561,6 +569,7 @@ function botEvent(){const p=G.p,nd=G.web.nodes[G.pos],u=nd.used||(nd.used={});
   else if(nd.t=='fates')bt('evsweave');
   else if(nd.t=='godsend'||nd.t=='armory'){const L=evThree(nd),j=L.map((x,j)=>j).sort((a,b)=>botMkVal(L[b])-botMkVal(L[a]))[0];bt('evst'+j);if(G.phase=='evt'){const w=evArmy().sort((a,b)=>b.c.a+b.c.d-a.c.a-a.c.d)[0];if(w)bt('evc'+w.i)}if(!u.t)break}
   else if(nd.t=='sleep'){if((u.st||0)>1)break;bt('evscreep');if(u.t)break}
+  else if(typeof E3T!='undefined'&&E3T.includes(nd.t)){botE3(nd);break}
   else if(nd.t=='oracle')break;else if(nd.t=='cache'||nd.t=='grave'){botLoot(nd);break}
   else{botDen(nd);break}
   for(let k=0;k<3&&G.phase=='evt';k++){const S=G.evs;if(S.k=='show')bt('evk');else if(S.k=='pick'){const o=evOff(nd,S.w),j=o.map((x,j)=>j).sort((a,b)=>botMkVal(o[b])-botMkVal(o[a]))[0];bt('evp'+j)}else break}}

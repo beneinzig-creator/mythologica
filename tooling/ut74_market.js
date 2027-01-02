@@ -10,10 +10,10 @@ vm.runInContext(src,ctx);vm.runInContext("FTF='p';CHSTN[0]=1",ctx);/* no chests 
 // 1. map generation: 1-2 markets, linked to 2 spots, ids are indexes, nothing else changed
 let cnt={1:0,2:0},bad=0,fights=0;
 for(let i=0;i<300;i++){R(`setChar('ody');G=null;newRun()`);const r=JSON.parse(R(`JSON.stringify((()=>{const N=G.web.nodes,m=N.filter(n=>n.t=='market');return {m:m.length,ok:N.every((n,i)=>n.id==i)&&m.every(x=>x.adj.length>=1&&x.adj.every(j=>N[j].adj.includes(x.id))),f:N.filter(n=>n.t=='fight').length,l:['camp','craft','altar'].map(t=>N.filter(n=>n.t==t).length).join()}})())`));
- cnt[r.m]=(cnt[r.m]||0)+1;if(!r.ok||r.l!='3,3,3')bad++;if(r.f!=8)fights++}
+ cnt[r.m]=(cnt[r.m]||0)+1;if(!r.ok||r.l!='3,3,2')bad++;if(r.f!=8)fights++}
 ok('every map has exactly 2 markets',cnt[2]==300);
-ok('markets are linked both ways, ids = indexes, 3 of each rest stop',bad==0);
-ok('8 fights per map: 6 regular, 2 elite, and 6 special spots',fights==0);
+ok('markets are linked both ways, ids = indexes, 3 campfires, 3 crafting tables, 2 altars',bad==0);
+ok('8 fights per map: 6 regular, 2 elite',fights==0);
 // 2. deals: legend about 1 market in 8, never more than 1 legend, 3 deals
 let leg=0,three=0;for(let i=0;i<2000;i++){const d=JSON.parse(R(`JSON.stringify(mkDeals({}))`));if(d.length==3)three++;leg+=d.filter(x=>['legend','bounty','double'].includes(x.k)).length}
 ok('3 deals per market',three==2000);ok('a Legendary wager in about 1 market in 7 ('+(leg/20).toFixed(1)+'%)',leg>200&&leg<420);

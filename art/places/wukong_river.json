@@ -1,0 +1,14 @@
+{
+ "id": "wukong_river",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. OLD LADY MENG'S SOUP by the Bridge of Forgetting in the Chinese underworld. A broad, slow, smooth jade-black river comes from far off in the dark middle distance towards us and fills the middle and lower middle of the picture with wide open water, pale silver light lying on it. In the far distance a high arched old stone bridge crosses the river in the mist, very small and dim a few still souls in pale robes walk over it with their backs to us. On the left bank in the middle distance, under an enormous old weeping willow, stands the little wooden soup stall of OLD LADY MENG with one dim red paper lantern without writing: behind a big steaming black iron cauldron sits a tiny ancient bent woman with white hair in a bun and a kind, knowing face, holding a ladle, looking at us. Pale steam rises from the cauldron. On both banks grow thousands of red SPIDER LILIES, deep red gone dusky. Instead of a sky, dark mist and cliffs of the underworld with one faint cold opening of silver light far back above the river. At the bottom edge, close to us, a flat worn stone step leads down into the water, in the middle of the picture, empty. Colours: jade-black, silver, violet-grey, dusky red of the lilies. Hushed, sleepy, gentle, sad. No boat, nobody near except her. The LAST attached painting shows only the LAYOUT to keep: the same camera, the same horizon height, the same big empty area in front, the main things at the same places and sizes in the picture. Its world, its objects and its colours must NOT be copied: here everything belongs to Chinese myth in the spirit of Journey to the West: lacquered wood, jade, glazed tile, mist and steep karst peaks. No Greek things, no Chinese characters. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_wukong_market.png",
+  "q_wukong_fates.png",
+  "ody_river.png"
+ ]
+}

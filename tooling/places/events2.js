@@ -1,7 +1,7 @@
  /* ---- the Fates, the Armory, the Godsend ---- part of places.js (patch_places puts it in its place).
     The rules are in patch_events2 (evOpts, evThree, evStart, evBt, ftOdds, armOf); nothing here decides anything. Painted for Odysseus, Odin and Wukong (their Fates are in fates2.js); Thoth and Act III keep the plain screens.
     More in tooling/places/FATES-ARMORY-GODSEND.md */
- const EVN={fates:1,armory:1,godsend:1},EVH={ody:1,odin:1,wukong:1},evn=()=>!!EVN[place];
+ const EVN={fates:1,armory:1,godsend:1},EVH={ody:1,odin:1,wukong:1},evn=()=>!!(EVN[place]||E3K[place]);
  const it_=(id,s)=>img('*it_'+id,{lit:1,cx:.5,ar:IAR[id],...s});
  // height against width of each object, and how wide it lies in the painting
  const IAR={arsand:.994,arshld:1.281,arplat:1.212,arspr:.282,arblad:.2052,arveno:.4569,dvbolt:.3952,dvamb:.7143,dvins:1,dvfury:1.1859,dvwave:1.0223,dvhorn:.6667,
@@ -10,16 +10,16 @@
  const fx2=id=>D[id][6].replace(/^The army member wearing it gets /,'').replace(/ Leaves your deck for good when played\.$/,'');
  const HID='<i class="n3" style="position:absolute;left:50%;top:100vh"></i>',eStat=()=>place=='fates'?`<i class="n1"><em>${ftOdds()}</em>% to go first</i>${HID}`:`<i class="n3"><em>${G.p.recs.length}</em> cards</i>`;
  let eV='',eI=-1,dstE=0;
- function evnSet(){const t=evInfo(place)[0];C.ttl=t;eV='';eI=-1;dst=[];dT=T;if(place=='fates')return ftx()?fatSet2():fatSet();const u=used(),L=evThree(nd());C.gap=C.X[1]-C.X[0];
+ function evnSet(){const t=evInfo(place)[0];C.ttl=t;eV='';eI=-1;dst=[];dT=T;if(ev3())return set3();if(place=='fates')return ftx()?fatSet2():fatSet();const u=used(),L=evThree(nd());C.gap=C.X[1]-C.X[0];
   C.spots=L.map((id,i)=>({id:'w'+i,evn:1,wi:i,X:C.X[i],Y:C.LY,t:D[id][0],hit:[[C.X[i],C.FY-130,C.gap*.40,250]],lamp:[C.X[i],C.FY-90,.42]}));
   if(!u.t)L.forEach((id,i)=>{const w=IW_[id];obj['w'+i]=it_(id,{P:V.world(C.X[i],C.FY),w,cy:.96,r:0,lit:0,o:1})});
   if(place=='armory'){obj.ham=img('hammer',{w:560,cx:.955,cy:.64,r:0,m:0});hamRest();if(!u.t)V.fire=null;else V.om.dark=1}
   else herSet()}
  const hamDim=()=>{const h=obj.ham;if(h)h.e.style.filter=`brightness(${(.86*Math.max(.06,1-E.io(cl(V.om.dark/.52)),.40*E.io(cl((V.om.dark-.46)/.54)))*(1-V.cam.dim)).toFixed(3)}) blur(${V.cam.b.toFixed(1)}px) drop-shadow(5px 9px 7px #000c)`};
- const evnState=s=>{const u=used();if(place=='fates'){const o=evOpts(nd()).find(x=>x[0]==s.id)||[];return {off:!!(u.t||o[4]),sub:u.t?'':`${o[2]&&o[2]!='Nothing'?`<u>${FSH[s.id][0]}</u>`:''}<q>${FSH[s.id][1]}</q>${o[4]?`<s>${o[4]}</s>`:''}`}}return {off:!!u.t,sub:`<q>${fx2(evThree(nd())[s.wi])}</q>`}};
- function evnUse(s){if(place=='fates')(ftx()?fatDo2:fatDo)(s.id).catch(fail);else evLift(s.wi).catch(fail)}
+ const evnState=s=>{if(ev3())return state3(s);const u=used();if(place=='fates'){const o=evOpts(nd()).find(x=>x[0]==s.id)||[];return {off:!!(u.t||o[4]),sub:u.t?'':`${o[2]&&o[2]!='Nothing'?`<u>${FSH[s.id][0]}</u>`:''}<q>${FSH[s.id][1]}</q>${o[4]?`<s>${o[4]}</s>`:''}`}}return {off:!!u.t,sub:`<q>${fx2(evThree(nd())[s.wi])}</q>`}};
+ function evnUse(s){if(ev3())return use3(s);if(place=='fates')(ftx()?fatDo2:fatDo)(s.id).catch(fail);else evLift(s.wi).catch(fail)}
  const evnBack=()=>[back_(used().t?'This place closes behind you':'You can come back')];
- function evn_(){const u=used(),fr=fresh;fresh=0;stat();
+ function evn_(){if(ev3())return ev3_();const u=used(),fr=fresh;fresh=0;stat();
   if(G.phase=='evt'&&G.evs){if(G.evs.k=='fp')return fatCards(fr);if(G.evs.k=='fs')return fatSnip();if(G.evs.k=='aw')return armWho(G.evs.i)}
   mode('rest');gather();cap.innerHTML='';V.set(camRest());paintSpots();mkey='';
   if(u.t){spots.forEach(s=>s.el.remove());spots=[];if(place=='godsend'){V.om.dark=1;if(fr)featherLies()}if(place=='armory'){for(const k in obj)if(k[0]=='w'&&obj[k].o>0)tw(obj[k],{o:0},.3,'in');V.om.dark=1}say(C.ttl,G.hubMsg||(place=='fates'&&ftx()?ftx().done:DONE[place]))}
@@ -134,5 +134,5 @@
   const HER=HX();if(HER.pic){await (HER.how=='gust'?gust(m,0):cloudy(m,0));if(!ok())return}else{tw(m,{sq:.88},.16,'out');await wait(170);if(!ok())return;m.is='up';m.sq=1;cue('god.go','swing',{d:.5});puffE(HER.X,1010,380,26);shake();tw(m,{X:HER.X-420,r:-14,h:HER.h*.8},.52,'in');await tw(m,{Y:HER.Y-1750},.52,'in');m.o=0;if(!ok())return}
   featherLies();obj.y_ft.fall=0;tw(V.om,{dark:1},1.8,'io');cue('god.feather',0,{d:1.7});await tw(obj.y_ft,{fall:1},1.7,'lin');if(!ok())return;busy=0;eI=-1;act('evst'+i)}
 
- function evnFrame(dt){root.classList.toggle('bz',!!busy);if(place=='fates')(ftx()?fatFrame2:fatFrame)(dt);else if(place=='armory')hamDim();else if(place=='godsend'){godFrame(dt);if(her&&her.wait&&view=='rest'&&!busy&&ui.classList.contains('on'))herCome().catch(fail)}}
- const evnOut=()=>{root.classList.remove('bz');thr=null;fw=null;her=null;dst=[];if(tcv)tcv.remove();if(V)V.layer.classList.remove('up')};
+ function evnFrame(dt){root.classList.toggle('bz',!!busy);if(ev3())frame3(dt);else if(place=='fates')(ftx()?fatFrame2:fatFrame)(dt);else if(place=='armory')hamDim();else if(place=='godsend'){godFrame(dt);if(her&&her.wait&&view=='rest'&&!busy&&ui.classList.contains('on'))herCome().catch(fail)}}
+ const evnOut=()=>{out3();root.classList.remove('bz');thr=null;fw=null;her=null;dst=[];if(tcv)tcv.remove();if(V)V.layer.classList.remove('up')};

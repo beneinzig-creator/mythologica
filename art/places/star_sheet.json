@@ -1,0 +1,13 @@
+{
+ "id": "star_sheet",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A sheet of THREE separate splinters of the same fallen star, side by side in one row, evenly spaced, each centred in its own third of the picture, each about half as tall as the picture: 1 left, a long sharp blade-like shard standing on its point; 2 middle, a broad faceted crystal cluster; 3 right, a smooth rounded half-open geode with a glowing hollow. Blue-black and ultramarine star crystal with cracks burning rose pink and white inside. No orange, no yellow, no brown. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "../stheart_4.png"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "odin_comp",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. OUTSIDE THE GATE OF VALHALLA, early winter morning. A wide trodden yard of packed snow and frozen earth, lying broad and EMPTY across the whole lower half of the picture, lightly strewn with straw and wood chips, much room to stand on. Behind it a low wall of rough stones with a timber fence, in the middle an open wooden gate through which a pale road runs away down the hill to a far still fjord with mountains. On the left the corner of the immense hall: mighty tarred carved timbers, shields on the wall, a snow-covered roof, smoke, a tall open door with warm firelight inside, a bench, a wooden trough, a barrel. On the right the mighty lower trunk and one low branch of an enormous old ash tree with snow on its bark, a pile of split firewood, an iron lantern gone out, a grey travelling cloak on the fence. First sun over the hill behind, low golden light with long soft blue shadows falling towards us, thin mist, sky of pale gold and soft blue. Homely, warm, hopeful, a place to set out from. No people, no animals at all anywhere. The LAST attached painting shows only the LAYOUT to keep: the same camera, the same horizon height, the same big empty area in front, the main things at the same places and sizes in the picture. Its world, its objects and its colours must NOT be copied: here everything belongs to Norse myth, a hard northern world: weathered timber, iron, tar, runeless grey rock, fur, frost. No Greek things. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_camp.png",
+  "q_odin_market.png",
+  "ody_comp.png"
+ ]
+}
