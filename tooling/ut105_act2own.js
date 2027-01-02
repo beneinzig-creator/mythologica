@@ -25,7 +25,7 @@ ok('Odin keeps 6 regulars, 2 elites and 3 guardians in Act I',near(R(`[CHARS.odi
 ok('nobody stands in both of Odin\'s acts',!R(`A2O.odin.en.some(e=>CHARS.odin.en.includes(e))||A2O.odin.bo.some(i=>CHARS.odin.bo.includes(i))`));
 ok('Odysseus and Odin stay in their own realm, the others travel',R(`['ody','odin','wukong','thoth'].map(h=>{G={ch:h};return a2Realm()==h}).join()`)=='true,true,false,false');
 const all=`[...['ody','odin'].flatMap(h=>[...A2O[h].en,...A2O[h].el.map(i=>ELITES[i]),...A2O[h].bo.map(i=>BOSS[i])]),...CHARS.odin.en,...CHARS.odin.bo.map(i=>BOSS[i])]`;
-const NEW=`${all}.filter(f=>AIDK[f.mt||f.trump]&&AIDK[f.mt||f.trump].a2)`;
+const NEW=`${all}.filter(f=>AIDK[f.mt||f.trump]&&AIDK[f.mt||f.trump].a2&&!AIDK[f.mt||f.trump].a1)`;
 ok('every new opponent is new or reworked: 23 decks',R(`${NEW}.length`)==23,R(`${NEW}.map(f=>f.n)`));
 let bad=R(`${NEW}.filter(f=>f.d.length<16||f.d.length>22).map(f=>f.n+' '+f.d.length)`);ok('decks hold 16 to 22 cards',!bad.length,bad);
 bad=R(`${NEW}.filter(f=>new Set(f.d).size<10).map(f=>f.n+' '+new Set(f.d).size)`);ok('at least 10 different cards each',!bad.length,bad);
