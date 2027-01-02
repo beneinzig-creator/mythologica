@@ -10,7 +10,7 @@ vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInConte
 vm.runInContext(`var set=(m,l)=>{G.p.bf=[];G.p.gy=[];G.p.hand=[];G.e.bf=[];G.e.gy=[];G.e.life=40;G.p.mana=m;G.p.life=l||20;G.turn=5;G.phase='main';G.mode=0;G.pend=0;G.tpk=G.tpm=0;G.p.evT=G.p.oathT=0;G.p.deck=['hopl','spear','sent','hopl','spear'].map(k=>mk(k))},
  pt=(k,s)=>{const c=mk(k);c.sick=0;(s||G.p).bf.push(c);return c},hv=k=>{const c=mk(k);G.p.hand.push(c);return c},pl=(c,t)=>{hd('h:'+c.u);if(t)hd('p:'+t.u)},wear=(k,t)=>{const a=pt(k);a.on=t.u;return a}`,ctx);
 const at=(t,h='ody',life=20)=>R(`setChar('${h}');G=null;do{newRun()}while(!G.web.ev.includes('${t}'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};G.act=3;var ND=G.web.nodes.find(n=>n.t=='${t}');G.pos=ND.id;G.phase='loc';render();var L0=G.p.recs.length,M0=G.p.max`);
-R(`var APPH=()=>app.innerHTML`);const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
+R(`var APPH=()=>app.innerHTML`);R('COMPON=WINDSON=1');/* tested here as if they were on the map */const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
 const go=(boss=0,el=0)=>R(`G.elt=${el};G.boss=${boss};G.bi=0;G.phase='map';G.evs=0;G.rt[G.fi]=0;fight()`);
 /* win the fight that is on: at a fight's own spot, so the reward screen has a place */
 const win=()=>R(`G.phase='main';G.e.life=0;G.pos=G.web.nodes.find(n=>n.t=='fight'&&!n.cleared&&!n.el).id;chk()`),done=()=>R(`G.phase='kleos';startReward();if(!e3On()){G.phase='map';G.dr=0;G.evs=0}`);
@@ -43,6 +43,7 @@ ok('three animals for each hero, 12 names',R(`new Set(Object.values(CPH).flatMap
 for(const h of ['ody','odin','wukong','thoth']){at('comp',h);R(`bt('evsnsteady')`);go();ok(h+': '+R('cpNm()')+' stands there from the start, 1/5',R(`G.p.bf.length>=1&&TOKE.includes(G.p.bf.find(c=>/^cp/.test(c.id)).id)&&th(G.p.bf.find(c=>/^cp/.test(c.id)))-(G.p.bf.find(c=>/^cp/.test(c.id)).def?2:0)==5&&G.p.recs.length==L0`))}
 at('comp');R(`bt('evsnclever')`);go();ok('clever: 1 extra card',R('G.p.hand.length')==6);win();ok('the companion earns no prestige',R(`!G.kl.some(x=>/^cp/.test(x.c.id))`));go();ok('and is back in the next fight',R(`G.p.bf.filter(c=>/^cp/.test(c.id)).length`)==1);
 at('comp');R(`G.cmp={n:'fierce',l:0};bt('evsagain')`);go();ok('meeting it again: +1/+1',R(`(c=>pwr(c)==4&&th(c)==3&&has(c,'b'))(G.p.bf.find(c=>/^cp/.test(c.id)))`));
+at('star');ok('Companion and Winds wait: not on any map, not in the South wind',R(`(()=>{const a=[COMPON,WINDSON];COMPON=WINDSON=0;let r=true;for(let i=0;i<150;i++)if(genWeb().ev.some(k=>k=='comp'||k=='winds'))r=false;r=r&&!wdNew().some(k=>k=='comp'||k=='winds');[COMPON,WINDSON]=a;return r})()`));
 // the winds: they change the land, never a fight (Ben, Jan 2 2027)
 const use=(t,keep)=>R(`var UE=G.web.nodes.find(n=>EV[n.t]&&n.t!='winds'&&('${t||''}'==''||n.t=='${t||''}'));UE.used={t:1,zz:1};UE.done=1;UE.loot=[1]`);
 const beat=()=>R(`var BF=G.web.nodes.filter(n=>n.t=='fight'&&!n.el)[0];BF.cleared=1;G.fi=1`);

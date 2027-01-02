@@ -176,7 +176,7 @@ const evRing=n=>n.id<1||n.id>26?0:n.id<8?1:n.id<17?2:3;
    until they fill exactly those places, so with no rare event about they all come a little more often */
 const EVVR=.3;
 function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok())),got=evOcc()?['occult']:[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
- const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;if(L.length<=need)return got.concat(L);
+ const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;/* too few frequent events: a rare one more, never a very rare one, so that every map has its 8 */if(L.length<need)got.push(...sh(K.filter(k=>EV[k].p<=EVVR&&EV[k].p>.2&&!got.includes(k))).slice(0,need-L.length));if(L.length<=need)return got.concat(L);
  const q=(k,t)=>1-Math.pow(1-EV[k].p,t);let a=0,b=50;for(let i=0;i<50;i++){const t=(a+b)/2;if(L.reduce((s,k)=>s+q(k,t),0)<need)a=t;else b=t}
  let c=Math.random(),u=c;L.forEach((k,i)=>{const d=i==L.length-1?u+need:c+q(k,a);if(Math.floor(d)>Math.floor(c))got.push(k);c=d});return got}
 function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)==r))),room=RGC.slice(),ev=evMix(),got=[];

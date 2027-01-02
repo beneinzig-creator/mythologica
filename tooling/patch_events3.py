@@ -34,6 +34,7 @@ const E3N={
  comp:{grow:1,draw:1},                             /* +1/+1 on meeting it again; cards the clever one brings */
  oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5},
  wind:{free:2,show:3}};                            /* West: things that are free; South: events to choose from */
+var COMPON=0,WINDSON=0;                            /* Ben, 2027-01-02: Star, Feast and River go live first; 1 puts the Loyal Companion and the Four Winds on the map */
 var OATHON=0;                                      /* 1 puts the Oath Stone on the map */
 /* ---- the cards ---- */
 Object.assign(D,{
@@ -54,7 +55,7 @@ for(const h in CPH)for(const n in CPN){const id='cp'+h+n[0],X=CPN[n];D[id]=[CPH[
 const cpHs=()=>CPH[G.ch]||CPH.ody,cpId=n=>'cp'+(CPH[G.ch]?G.ch:'ody')+n[0],cpNm=n=>cpHs()[n||G.cmp.n][0];
 function cpCard(n,l){const c=mk(cpId(n));c.pa+=l;c.pd+=l;return c}
 /* ---- the places ---- */
-Object.assign(EV,{star:{n:'Fallen Star',ring:3,p:.15},feast:{n:'Feast of the Gods',ring:2,p:.15},river:{n:'River of Forgetting',ring:1,p:.15},comp:{n:'Loyal Companion',ring:1,p:.3},oath:{n:'Oath Stone',ring:1,p:.57,ok:()=>!!OATHON},winds:{n:'Four Winds',ring:3,p:.57}});
+Object.assign(EV,{star:{n:'Fallen Star',ring:3,p:.15},feast:{n:'Feast of the Gods',ring:2,p:.15},river:{n:'River of Forgetting',ring:1,p:.15},comp:{n:'Loyal Companion',ring:1,p:.3,ok:()=>!!COMPON},oath:{n:'Oath Stone',ring:1,p:.57,ok:()=>!!OATHON},winds:{n:'Four Winds',ring:3,p:.57,ok:()=>!!WINDSON}});
 const E3T=['star','feast','river','comp','oath','winds'];
 Object.assign(LOCN,{star:['🌠','Fallen Star'],feast:['🍷','Feast of the Gods'],river:['🌊','River of Forgetting'],comp:['🐾','Loyal Companion'],oath:['🪨','Oath Stone'],winds:['💨','Four Winds']});
 Object.assign(EVTIP,{star:'Free. Make one wish: a Legendary found nowhere else, an upgrade for every Common card in your deck, or a much longer life.',feast:'Free. Take one of four gifts, for the whole journey.',river:'Free. Remove as many cards from your deck as you like.',comp:'Free. An animal joins you, and starts every fight on your battlefield.',oath:'Free. Swear 1 of 3 oaths. Keep it, and you are rewarded. Break it, and you only lose the reward.',winds:'Free. Let one wind out: use an event again, bring a new one here, pay no actions for a while, or blow an opponent away.'});
