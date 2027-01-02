@@ -2,7 +2,7 @@
 # Every fight keeps its rule, its name and its painted cards. What changes: the payoff card can actually be reached, a mana card with a
 # condition, some card draw, at most 3 copies of anything, and an AI playbook (AIDK). Part 2 (Odysseus, Odin): patch_act1gn.py
 # Code names of new cards start with "a1".
-_a2("sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);","sv=c=>D[c.id][9]+(c.rec?c.rec.s:0)+(SVX&&SVX[c.id]?SVX[c.id](c):0);")
+_a2("sv=c=>D[c.id][9]+(c.rec?c.rec.s:0)+(c.gdn?1:0);","sv=c=>D[c.id][9]+(c.rec?c.rec.s:0)+(c.gdn?1:0)+(SVX&&SVX[c.id]?SVX[c.id](c):0);")
 _a2("function applyRealm(r){","var SVX={};/* offering values that depend on the board */\nfunction applyRealm(r){")
 # the Bull Demon King comes by himself when the rage is full
 _a2("const fRage=(s,n)=>{s.rage=(s.rage||0)+n;log('The Bull Demon King\\'s rage grows ('+Math.min(4,s.rage)+' of 4).');if(s.rage>=4)cr(s).filter(x=>isId(x,'bdk')).forEach(fWhite)};",

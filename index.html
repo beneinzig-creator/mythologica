@@ -378,7 +378,7 @@ const qb=c=>{if(!has(c,'q'))return 0;const s=sideOf(c);return s?Math.min(3,cr(op
 const aur=c=>(has(c,'q')?omg(c,'garden'):0)+(has(c,'g')?omg(c,'forge'):0)+(has(c,'e')?omg(c,'shroud'):0)+(has(c,'p')&&c.id!='leon'&&own(c,'leon')?2:0)+(has(c,'p')&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'p')&&c.def&&own(c,'thermo')?1+omg(c,'thermo'):0)+(has(c,'l')?(s=>s?Math.min(3,s.bf.filter(x=>x!==c&&isC(x)&&has(x,'l')).length):0)(sideOf(c)):0)+au2(c);
 const pwr=c=>pw(c)+(has(c,'r')&&!c.def?1:0)+(has(c,'p')&&c.def?2:0)+(has(c,'r')?omg(c,'banner'):0)+(has(c,'r')&&c.id!='pent'&&own(c,'pent')?1:0)+(has(c,'f')?omg(c,'skies'):0)+(has(c,'h')?omg(c,'drums'):0)+(has(c,'l')?omg(c,'sails'):0)+aur(c)+qb(c)+px(c);
 const kw=(c,k)=>has(c,k)||(k=='d'&&has(c,'f')&&own(c,'lyre'))||(k=='b'&&own(c,'mouth')&&pwr(c)>=4)||(k=='b'&&has(c,'r')&&own(c,'ares'))||(k=='z'&&has(c,'p')&&own(c,'shield'))||(k=='z'&&has(c,'p')&&c.def&&own(c,'thermo'));
-const cost=c=>{const b=D[c.id][1];if(c.free||(c.rec&&c.rec.bl))return 0;const v=Math.max(0,(b&&c.rec?Math.max(b-1,b-c.rec.c):b)+ltx(c)+dcx(c)+ecx(c)+pcx(c)-(c.disc||0));return Math.max(v,b-1,0)},sv=c=>D[c.id][9]+(c.rec?c.rec.s:0);
+const cost=c=>{const b=D[c.id][1];if(c.free||(c.rec&&c.rec.bl))return 0;const v=Math.max(0,(b&&c.rec?Math.max(b-1,b-c.rec.c):b)+ltx(c)+dcx(c)+ecx(c)+pcx(c)-(c.disc||0));return Math.max(v,b-1,0)},sv=c=>D[c.id][9]+(c.rec?c.rec.s:0)+(c.gdn?1:0);
 const best=a=>a.slice().sort((x,y)=>pw(y)-pw(x))[0];
 const heal=(c,n)=>c.dmg=Math.max(0,c.dmg-n);
 const bury=(s,c)=>{if(c.burn)return;crDebt(s,c);if(boneBack(s,c))return;if(isId(c,'swine')){swineBack(s,c);return}if(c.led&&isC(c)){c.led=0;Object.assign(c,{dmg:0,tap:0,def:0,sick:1,frz:0,ta:0,td:0,vn:0,forced:0});s.deck.splice(Math.random()*(s.deck.length+1)|0,0,c);log(D[c.id][0]+' is shuffled back into your deck.');return}if(c.dis||WDIS.includes(c.id)){try{wkDis(s,c)}catch(e){}return}if(c.id!='sold'&&c.id!='ein'){if(isC(c))s.fl=(s.fl||0)+1;try{gyFly(s,c)}catch(e){}c.dmg=0;c.tap=0;c.def=0;c.ta=c.td=0;c.vn=0;s.gy.push(c)}};
@@ -14772,44 +14772,46 @@ a2Foe('ody','en',{n:'The Automatons of Hephaestus',ic:'⚒️',l:14,mt:'auforge'
  hint:'They hit harder than anything their size, and then they run down. Hold out, strike while they stand still, and get rid of the Golden Handmaiden.',
  lore:"Hephaestus was thrown from Olympus twice and lives down in the fire now, where no one laughs at how he walks. He makes things that don't laugh. Dogs of gold and silver, bulls with fire in their mouths, tables that roll to dinner on their own, and Talos, who is as tall as a harbour wall. Poseidon is his uncle, and has asked a favour. They come down the beach all at once, with a sound like a hundred pans. Every one of them has a key in its back, and every key is turning."});
 
-/* ========== 4. Hermes, God of Thieves: what he takes, he holds ========== */
+/* ========== 4. Hecate of the Three Roads: torches, keys, hounds, in that order, every turn (Ben, 2027-01-02: instead of Hermes, who is the friendly visitor of the Godsend) ========== */
 a2D('U',{
- hmlight:['The Light-Fingered God',0,'E',0,0,'w','👟',null,'R','Opening trump',"He was born at dawn, and by evening he had stolen fifty cattle. Apollo found him back in his cradle, pretending to sleep."],
- hmwing:['Winged Thief',1,'C',1,2,'f','🧚',1,'C','Thief',"One of the god's own. You feel a breath of air, and then you check your belt."],
- hmcut:['Cutpurse of Cyllene',1,'C',2,2,'','🔪',1,'C','Thief',"On the mountain where Hermes was born, they pray to him before every night's work."],
- hmprom:['Prometheus, Fire-Thief',2,'C',2,4,'','🔥',1,'R','Thief',"He hid one spark in a stalk of fennel and walked out past all of them."],
- hmsisy:['Sisyphus, Who Cheated Death',2,'C',3,2,'','🪨',1,'R','Thief',"Death came with a pair of chains. Sisyphus asked how they worked."],
- hmgod:['Hermes',3,'C',3,4,'f','🪽',2,'R','Thief',"God of roads, markets and liars. He is the friendliest of the gods, and the last one you should shake hands with."],
- hmspy:['Listener at the Crossroads',1,'C',1,3,'a','👂',1,'U','Lookout',"Every crossroads has a stone with his head on it. Somebody is usually sitting behind it."],
- hmcad:['The Sleep-Wand',1,'S',0,0,'','🪄',null,'U','Spell',"He touched the hundred-eyed watchman with it, and the eyes closed one after another."],
- hmsand:['Stolen Sandals',1,'A',0,0,'','👡',null,'U','Item',"They still have somebody else's sand in them."],
- hmcap:["Cap of Invisibility",1,'A',0,0,'','🎩',null,'U','Item',"It belongs to Hades. Hermes says he only borrowed it."],
- hmsell:['Sold by Nightfall',0,'S',0,0,'','💰',null,'C','Spell',"The market at the crossroads asks no questions."],
- hmstone:["The Watchman's Stone",1,'S',0,0,'','🥌',null,'C','Spell',"When all hundred eyes were shut, he picked up a stone."],
- hmcow:['Cattle Led Backwards',1,'C',1,3,'','🐄',2,'U','Stolen herd',"He made them walk backwards, so that the tracks led to the meadow and not away from it."]});
-AMU.hmsand={eq:1,p:1,h:0,k:'f'};AMU.hmcap={eq:1,p:0,h:2,k:'w'};
-const hmHeld=s=>cr(s).reduce((n,x)=>n+imHeld(x).length,0),hmThief=x=>!!foH(x)&&foH(x).tag=='thief';
-function hmSteal(s,o,c){if(!s.bf.includes(c))return 0;let t=null,from='hand';if(o.hand.length)t=o.hand.splice(Math.random()*o.hand.length|0,1)[0];else if(o.deck.length){t=o.deck.pop();from='deck'}if(!t)return 0;
- (G.imh=G.imh||[]).push({iu:c.u,c:t,own:dfSd(o),nm:(/,/.test(fNm(c))||c.id=='hmgod'?'':'The ')+fNm(c)});log(fNm(c)+' steals '+fNm(t)+' from '+(o===G.p?'your ':'their ')+from+' and holds it. Defeat the thief to get it back.');return 1}
-F('hmlight',{t:"The first time each turn one of your Thieves deals combat damage to your opponent, it steals a random card from their hand (from their deck if their hand is empty). The Thief holds the card, and when it leaves play the card goes back to its owner's hand.",ai:()=>({s:200})});
-TRC.hmlight=s=>{const n=hmHeld(s);return n?'Stolen cards held: '+n+'.':'Nothing stolen yet.'};TRCN.hmlight='hoard';
-const hmHit=(s,o,c)=>{if(!s.bf.some(x=>isId(x,'hmlight'))||s.hmT===hfTk())return;s.hmT=hfTk();hmSteal(s,o,c)};
-F('hmwing',{tag:'thief',ev:1,hit:hmHit});F('hmcut',{tag:'thief',ev:.5,hit:hmHit});
-F('hmprom',{tag:'thief',ev:1,t:'He gets +1/+1 for each card your Thieves are holding.',hit:hmHit,self:c=>{const s=sideOf(c),n=s?hmHeld(s):0;return[n,n]}});
-F('hmsisy',{tag:'thief',ev:1.5,t:'The first time he dies, he returns to your hand.',hit:hmHit,die:(s,o,c)=>{if(c.chd)return;const i=s.gy.indexOf(c);if(i<0)return;s.gy.splice(i,1);const n=mk('hmsisy');n.chd=1;s.hand.push(n);log('Sisyphus talks his way out of the underworld.')}});
-F('hmgod',{tag:'thief',ev:3,t:"When he enters, he steals a random card from your opponent's hand and holds it.",hit:hmHit,etb:hmSteal,ai:s=>fRoom(s)?{s:46}:null});
-F('hmspy',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
-F('hmcad',{c:1,t:"Tap target army member. It doesn't untap next turn.",fx:(s,o,t)=>{fTap(t,1);log(fNm(t)+' falls asleep.')},ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>!x.tap));return t&&pw(t)>=2?{s:5+ev(t),t}:null}});
-F('hmsand',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+0 and Flying.',ai:a2Item(15)});A2WEAR.hmsand=x=>has(x,'f')||!hmThief(x)?0:3+pwr(x)*2+a2Body(x)*.4;
-F('hmcap',{c:1,t:'Equip ◆1: the army member wearing it gets +0/+2 and Ward.',ai:a2Item(10)});A2WEAR.hmcap=x=>(imHeld(x).length?8:0)+(hmThief(x)?3:0)+ev(x)*.4;
-F('hmsell',{c:0,t:'Gain 1 mana for each card your Thieves are holding.',ai:a2Mana(hmHeld),fx:s=>a2Gain(s,hmHeld(s),'Sold by nightfall')});
-F('hmstone',{c:1,t:'Deal 2 damage to target army member, plus 1 for each card your Thieves are holding.',fx:(s,o,t)=>{t.dmg+=2+hmHeld(s)},ai:a2Dmg(s=>2+hmHeld(s))});
-F('hmcow',{});
-AIDK.hmlight={a2:1,agg:1,d:1.8,k:.3,l:.7,b:S=>{const s=G.e;return s.hmT===hfTk()?0:S.some(x=>hmThief(x)&&!cr(G.p).some(b=>!b.tap&&canBlock(b,x)))?2.5:0},fod:['hmcow','hmspy'],want:e=>['hmgod']};
-a2Foe('ody','en',{n:'Hermes, God of Thieves',ic:'🪽',l:14,mt:'hmlight',bg:['#0c1018','#3a5a7a'],
- d:'hmwing:3,hmcut,hmprom:2,hmsisy,hmgod:2,hmspy,hmcad,hmsand,hmcap,hmsell:2,hmstone,hmcow',
- hint:'His Thieves take a card each time they get through, and hold on to it. Kill the thief and the card comes straight back.',
- lore:"Of all the gods, Hermes was always the kind one. He gave Odysseus the herb against Circe, and he carried the message that set him free. They are even family: his mother's father was the best thief in Greece, and had it from the god himself. So when Hermes sits down on the milestone by the road and smiles, it is hard not to smile back. He says it is nothing personal. His father is angry, and a messenger goes where he is sent. Then he asks what you have in the bag, and you find that it is already open."});
+ hcroad:['The Three Roads',0,'E',0,0,'w','🌒',null,'R','Opening trump',"Where three roads meet stands a pillar with three faces. People leave supper at the foot of it, and nobody looks back on the way home."],
+ hchec:['Hecate',4,'C',3,4,'','🌘',2,'R','Goddess of the crossroads',"Zeus took power from every one of the old gods. He left hers alone, in the sky, the earth and the sea, and nobody has ever asked him why."],
+ hcmed:['Medea, Priestess of Hecate',2,'C',2,4,'','🧪',1,'R','Witch',"She swore by the goddess who lives in the corner of her hearth. She was still a girl then, and very good with plants."],
+ hchecu:['Hecuba, the Queen Who Barked',2,'C',3,3,'','👑',1,'R','Queen of Troy',"She was given to Odysseus as his share of Troy. She opened her mouth to curse him, and she barked."],
+ hchnd:['Black Hound',1,'C',2,2,'','🐕‍🦺',1,'C','Hound of Hecate',"First the village dogs go quiet. Then you hear hers."],
+ hcgal:['Galinthias the Polecat',1,'C',1,3,'','🦡',1,'U','Servant of Hecate',"She told one good lie to help a friend, and the gods made her a polecat for it. Hecate took her in."],
+ hcemp:['Empusa',2,'C',3,2,'d','🦵',1,'U','Ghost of the road',"She is a beautiful woman with one leg of bronze. If you shout insults at her, she runs away screaming, but hardly anyone thinks of it in time."],
+ hcstr:['Screech Owl',1,'C',1,2,'f','🦉',1,'C','Night bird',"Old women hang whitethorn in the window against it. The child inside sleeps with his fists closed."],
+ hcmoon:['Drawing Down the Moon',1,'S',0,0,'','🌕',null,'R','Spell',"The witches of Thessaly can do it with a few words. It comes down slowly, like something very heavy on a rope."],
+ hcsup:['Supper at the Crossroads',0,'S',0,0,'','🍞',null,'C','Spell',"Bread, eggs and a little fish, on the last night of the month. By morning it is gone, and so are the poor."],
+ hctab:['Curse on a Lead Sheet',1,'S',0,0,'','📜',null,'U','Spell',"You write the name, roll it up, drive a nail through it and drop it down a well. It works better if you spell the name right."],
+ hctor:['Twin Torches',1,'A',0,0,'','🔥',null,'U','Item',"She was the only one who heard Persephone scream. She came out of her cave with a torch in each hand and went to look."],
+ hcpil:['The Pillar with Three Faces',1,'E',0,0,'','🗿',null,'U','Modifier',"Every house in Athens has one by the door. You ask it before you go out."]});
+AMU.hctor={eq:1,p:2,h:0,k:'a'};
+const HCR=['Torches','Keys','Hounds'];
+/* she takes the next road; n: how many in a row */
+function hcGo(s,o,n){for(let i=0;i<(n||1);i++){const r=(s.hcr||0)%3;s.hcr=(s.hcr||0)+1;
+ if(r==0){const t=strongest(cr(o));if(t)t.dmg+=2;log('The road of Torches: '+(t?fNm(t)+' takes 2 damage.':'there is no one to burn.'))}
+ else if(r==1){draw(s,1);log('The road of Keys: '+(s===G.p?'you draw':s.nm+' draws')+' a card.')}
+ else log('The road of Hounds: '+(fSum(s,'hchnd',1)?'a Black Hound comes running.':'there is no room for another Hound.'));
+ for(const h of fOn(s,'road'))foH(h).road(s,o,h);sweep()}}
+F('hcroad',{t:"At the start of your turn, take the next of the three roads. Torches: your opponent's strongest army member takes 2 damage. Keys: draw a card. Hounds: a Black Hound (2/2) joins your army.",ai:()=>({s:200}),up:(s,o)=>hcGo(s,o,1)});
+TRC.hcroad=s=>'Next road: '+HCR[(s.hcr||0)%3]+'.';TRCN.hcroad='dawn';
+F('hchec',{ev:4,t:'When she enters, take all three roads, one after another.',etb:(s,o)=>hcGo(s,o,3),ai:s=>fRoom(s)?{s:46}:null});
+F('hcmed',{ev:1.5,t:'Whenever you take a road, your opponent loses 1 life.',road:(s,o)=>fHurt(o,1,'Medea says the words. ')});
+F('hchecu',{ev:1,t:'Your Black Hounds get +1/+1.',aura:x=>isId(x,'hchnd')?[1,1]:[0,0]});
+F('hchnd',{});F('hcemp',{});F('hcstr',{});
+F('hcgal',{ev:.5,t:'When she enters, draw a card.',etb:s=>draw(s,1)});
+F('hcmoon',{c:1,t:'Take the next road now.',fx:(s,o)=>hcGo(s,o,1),ai:(s,o)=>{const r=(s.hcr||0)%3,t=strongest(cr(o));return r==0?(t?{s:fHp(t)<=2?16+ev(t):7}:null):r==1?{s:8}:fRoom(s)?{s:13}:null}});
+F('hcsup',{c:0,t:'Gain 1 mana, or 2 if you have a Black Hound.',ai:a2Mana(s=>fCnt(s,'hchnd')?2:1),fx:s=>a2Gain(s,fCnt(s,'hchnd')?2:1,'Supper is laid out')});
+F('hctab',{c:1,t:'Target army member gets -2/-2 permanently.',fx:(s,o,t)=>{t.pa-=Math.min(2,Math.max(0,pw(t)));t.pd-=2;log(fNm(t)+' is cursed: -2/-2.')},ai:a2Dmg(2)});
+F('hctor',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(13)});A2WEAR.hctor=x=>(has(x,'f')?3:0)+a2Body(x);
+F('hcpil',{c:1,t:'Whenever you take a road, gain 1 life.',road:s=>fGain(s,1),ai:s=>s.bf.some(x=>x.id=='hcpil')?null:{s:17}});
+AIDK.hcroad={a2:1,agg:1,d:1.6,k:.5,l:.6,fod:['hcgal','hcstr'],want:e=>['hchec']};
+a2Foe('ody','en',{n:'Hecate of the Three Roads',ic:'🌒',l:14,mt:'hcroad',bg:['#0a0a16','#5a4a7a'],
+ d:'hchec:2,hcmed,hchecu,hchnd:2,hcgal:2,hcemp:2,hcstr:2,hcmoon,hcsup:2,hctab,hctor,hcpil',
+ hint:'Every turn she takes the next of three roads: Torches, Keys, then Hounds. You always know which one is coming, so keep your best army member healthy when the torches are next.',
+ lore:"Hecate is older than Olympus. When Zeus shared out the world he took something from every one of the old gods, but he let her keep a piece of all three parts: the sky, the earth and the sea. She never asked for a palace. She lives where roads meet, and that is where people go at night when they want something they can't ask for in a temple. Medea did. Circe did, and some say she is Hecate's daughter. So when Odysseus comes to a place where three roads meet, there is already a light there, and then there are two, and dogs. She doesn't mind him. She only wants to know which way he is going, and she has the key to every one of them."});
 
 /* ========== 5. Medusa and the Gorgons: fight one and you turn to stone ========== */
 a2D('G',{
@@ -14853,49 +14855,46 @@ a2Foe('ody','en',{n:'Medusa and the Gorgons',ic:'🐍',l:14,mt:'mdgaze',bg:['#0c
  hint:"Whoever fights a Gorgon turns to stone for a while. Send the army member you can spare, keep the strong one's eyes shut, and watch for Shatter.",
  lore:"In the land of the dead, Odysseus turned and ran. He had talked with ghosts all night without fear, but then he thought that Persephone might send up the Gorgon's head, and he would not wait to see it. He was right to run. There are three of them, in a garden at the edge of the world, and nobody there has moved for years. You can walk among the statues and look at the faces. None of them look brave. They look as if someone had called their name."});
 
-/* ========== 6. The Court of Nemesis: whoever is ahead gets struck ========== */
+/* ========== 6. King Midas: everything he touches turns to gold (Ben, 2027-01-02: instead of the Court of Nemesis) ========== */
 a2D('W',{
- nmscal:['The Scales of Nemesis',0,'E',0,0,'w','⚖️',null,'R','Opening trump',"She carries a measuring rod and a bridle. No one is ever too happy near her for very long."],
- nmnem:['Nemesis',3,'C',4,4,'f','🪽',2,'R','Goddess of due measure',"Her name means giving what is due. She isn't cruel. She only counts."],
- nmweigh:['Weigher of Deeds',1,'C',1,3,'','📜',1,'C','Officer of the court',"He writes down everything, and he writes it down twice."],
- nmjur:['Juror of the Court',1,'C',2,2,'','🗳️',1,'C','Officer of the court',"One white pebble, one black pebble, and a jar."],
- nmexec:['Executioner of the Court',2,'C',3,3,'','🪓',1,'U','Officer of the court',"He has never once been angry."],
- nmgrif:['Griffin of Nemesis',2,'C',3,3,'f','🦅',1,'U','Griffin',"Black griffins draw her chariot. One wheel is always turning."],
- nmcroe:['Croesus, the Richest Man Alive',1,'C',1,2,'','👑',2,'U','Fallen king',"He asked a wise man who was the happiest person in the world, and waited to hear his own name."],
- nmpool:['The Pool of Narcissus',1,'S',0,0,'','🪞',null,'R','Spell',"She led him to still water and let him look."],
- nmtall:['Cut Down the Tallest',1,'S',0,0,'','🌾',null,'U','Spell',"The tyrant asked how to rule. His friend walked through the corn and knocked off every ear that stood above the rest."],
- nmhub:['Hubris',0,'S',0,0,'','🦚',null,'C','Spell',"He told the Cyclops his real name. He could have just sailed away."],
- nmeven:['Even the Scales',2,'S',0,0,'','⚖️',null,'R','Spell',"One side goes down and the other comes up. It's the same movement."],
- nmrod:['The Measuring Rod',1,'A',0,0,'','📏',null,'U','Item',"This long, and no longer."],
- nmwheel:['The Turning Wheel',1,'E',0,0,'','☸️',null,'R','Modifier',"Croesus said it to the king who had beaten him: there is a wheel, and it doesn't let the same man stay on top."]});
-AMU.nmrod={eq:1,p:1,h:1};
-const nmL=(s,o)=>o.life>s.life,nmA=(s,o)=>cr(o).length>cr(s).length,nmAny=(s,o)=>nmL(s,o)||nmA(s,o);
-function nmStrike(s,o){let hit=0;const a=nmL(s,o)?o:nmL(o,s)?s:0,b=nmA(s,o)?o:nmA(o,s)?s:0;
- if(a){a.life-=2;log('The Scales tip: '+(a===G.p?'you have':a.nm+' has')+' more life and '+(a===G.p?'lose':'loses')+' 2.');if(a===o)hit++}
- if(b){const t=strongest(cr(b));if(t){t.dmg+=2;log('The Scales tip: '+(b===G.p?'your':'their')+' army is larger, and '+fNm(t)+' takes 2 damage.');if(b===o)hit++}}
- if(hit)for(const x of fOn(s,'tipped'))foH(x).tipped(s,o,x,hit);sweep();return hit}
-F('nmscal',{t:'At the start of your turn, whoever has more life loses 2 life, and the strongest army member of whoever has more army members takes 2 damage.',ai:()=>({s:200}),up:(s,o)=>{nmStrike(s,o)}});
-TRC.nmscal=(s,o)=>{o=o||oppOf(s);const w=(x,y,p,q)=>x>y?'you':y>x?'they':'no one';const me=s===G.p,A=o.life>s.life?(me?'your opponent':'you'):s.life>o.life?(me?'you':'they'):'no one',B=nmA(s,o)?(me?'your opponent':'you'):nmA(o,s)?(me?'you':'they'):'no one';
- return 'More life: '+A+'. More army members: '+B+'.'};TRCN.nmscal='ledger';
-F('nmnem',{ev:3,t:'When she enters, the Scales strike at once.',etb:(s,o)=>{nmStrike(s,o)},ai:(s,o)=>fRoom(s)?{s:cr(o).length>cr(s).length+1||nmL(s,o)?46:20}:null});
-F('nmweigh',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
-F('nmjur',{ev:.5,t:'He gets +1/+1 while your opponent has more life than you.',self:c=>{const s=sideOf(c);return s&&nmL(s,oppOf(s))?[1,1]:[0,0]}});
-F('nmexec',{ev:1,t:'He gets +2/+1 while your opponent has more army members than you.',self:c=>{const s=sideOf(c);return s&&nmA(s,oppOf(s))?[2,1]:[0,0]}});
-F('nmgrif',{});F('nmcroe',{});
-F('nmpool',{c:1,t:'Target opposing army member deals damage equal to its power to itself.',fx:(s,o,t)=>{const n=pwr(t);t.dmg+=n;log(fNm(t)+' can\'t look away: '+n+' damage to itself.')},
- ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>pwr(x)>=fHp(x)));if(t&&ev(t)>=3)return{s:12+ev(t),t};const u=fTg(o).filter(x=>pwr(x)>=3).sort((a,b)=>pwr(b)-pwr(a))[0];return u?{s:4+pwr(u),t:u}:null}});
-F('nmtall',{c:1,t:"Deal 3 damage to your opponent's strongest army member.",fx:(s,o)=>{const t=strongest(cr(o));if(t){t.dmg+=3;log('The tallest is cut down: 3 damage to '+fNm(t)+'.')}},
- ai:(s,o)=>{const t=strongest(cr(o));return t?{s:fHp(t)<=3?14+ev(t):4+ev(t)*.4}:null}});
-F('nmhub',{c:0,t:'Gain 1 mana if your opponent has more life than you, and 1 mana if they have more army members.',ai:a2Mana((s,o)=>(nmL(s,o)?1:0)+(nmA(s,o)?1:0)),fx:(s,o)=>a2Gain(s,(nmL(s,o)?1:0)+(nmA(s,o)?1:0),'Hubris')});
-F('nmeven',{c:2,t:'If your opponent has more life than you, they lose 3 life and you gain 3.',fx:(s,o)=>{if(nmL(s,o)){fHurt(o,3,'The scales even out. ');fGain(s,3)}},ai:(s,o)=>nmL(s,o)?{s:o.life<=3?90:s.life<=6?24:13}:null});
-F('nmrod',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1, or +3/+2 while your opponent is ahead on life or army members.',ai:a2Item(12)});A2WEAR.nmrod=x=>(has(x,'f')?3:0)+a2Body(x);
-{const nmr=(c,i)=>{const s=sideOf(c);return s&&amOf(c).some(a=>a.id=='nmrod')&&nmAny(s,oppOf(s))?[2,1][i]:0};const _p=px;px=function(c){let n=_p(c);try{if(G&&G.e&&c)n+=nmr(c,0)}catch(e){}return n};const _t=tx;tx=function(c){let n=_t(c);try{if(G&&G.e&&c)n+=nmr(c,1)}catch(e){}return n}}
-F('nmwheel',{c:1,t:'Whenever the Scales strike your opponent, your weakest army member gets +2/+2 permanently.',tipped:s=>{const t=weakest(cr(s));if(t){t.pa+=2;t.pd+=2;log('The wheel turns: '+fNm(t)+' rises (+2/+2).')}},ai:s=>s.bf.some(x=>x.id=='nmwheel')?null:{s:18}});
-AIDK.nmscal={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['nmcroe','nmweigh'],want:e=>['nmnem']};
-a2Foe('ody','en',{n:'The Court of Nemesis',ic:'⚖️',l:13,mt:'nmscal',bg:['#100e14','#5a5068'],
- d:'nmnem:2,nmweigh:2,nmjur:2,nmexec:2,nmgrif,nmcroe,nmpool,nmtall,nmhub:2,nmeven,nmrod,nmwheel',
- hint:'Whoever is ahead gets struck. Keep your army no larger than theirs, and win by a little, not by a lot.',
- lore:"There is a court that no one is summoned to. You are simply in it, one day, when things are going well. Its judge is Nemesis. She sends Narcissus to the pool and Croesus to the fire, and she takes note when a man who has just blinded a Cyclops stands up in his boat and shouts his own name. She isn't angry with Odysseus. She has nothing against luck. She measures, and where someone has more than their share, she takes the rest away."});
+ mitouch:['The Golden Touch',0,'E',0,0,'w','✨',null,'R','Opening trump',"He tried it on a twig first, and then on a stone. Then he ran through the garden and touched every apple on the tree."],
+ miking:['King Midas',3,'C',4,4,'','🤴',2,'R','King of Phrygia',"A god told him he could have anything he wanted. He didn't even sit down to think."],
+ midau:["The King's Daughter",1,'C',2,2,'','👧',1,'R','Princess of Phrygia',"She came running across the courtyard to hug him. He saw it a moment before she reached him."],
+ misil:['Silenus, Lost in the Roses',2,'C',3,4,'','🍇',1,'R','Companion of Dionysus',"They found the old satyr asleep in the king's rose garden and tied him up in flowers. Midas kept him for ten days and poured the wine himself. The wish was the thank-you."],
+ mipan:['Pan, Who Lost the Contest',2,'C',3,3,'','🐐',1,'R','God of the wild',"Pan played his pipes against Apollo's lyre, and everyone agreed that Apollo won. Midas said he liked Pan better."],
+ mieag:['The Eagle on the Yoke',2,'C',3,3,'f','🦅',1,'U','Sign of Zeus',"It landed on a farmer's ox-cart and stayed there all day. The farmer was called Gordius, and by evening he was a king."],
+ micart:['The Ox-Cart of Gordius',3,'C',5,5,'b','🐂',2,'U','Royal cart',"The whole kingdom began with this cart. It's tied to its post with a knot that nobody can undo."],
+ misat:['Satyr of the Vineyard',1,'C',3,2,'','🍷',1,'C','Satyr',"He followed the music, then the smell of the wine, and now he works here."],
+ mibar:['The Barber Who Knew',1,'C',1,3,'','✂️',1,'U','Servant of the king',"Only he had seen the ears. He couldn't tell anyone, and he couldn't keep it in, so he dug a hole and told that."],
+ mireed:['The Whispering Reeds',1,'E',0,0,'','🌾',null,'R','Modifier',"They grew out of the hole the barber had dug. When the wind blows, they say: King Midas has donkey's ears."],
+ mieat:['Nothing to Eat',1,'S',0,0,'','🍞',null,'U','Spell',"The bread cracked his tooth. The wine ran down his chin in a thin gold line and set."],
+ mifeast:['A Feast of Gold',2,'S',0,0,'','🍽️',null,'R','Spell',"He sat down with his guests and passed the plates around."],
+ misand:['The Sands of Pactolus',0,'S',0,0,'','🏞️',null,'C','Spell',"Wash in the river, said the god, and it will leave you. It did, and there has been gold in the sand ever since."],
+ micap:["The King's Tall Cap",1,'A',0,0,'','👒',null,'U','Item',"He wears it indoors and out. Everyone has noticed, and nobody has asked."]});
+AMU.micap={eq:1,p:1,h:2};
+/* gold: -2/+1, and worth 1 more mana when offered (see sv) */
+const miG=o=>cr(o).filter(x=>x.gdn).length,miAll=()=>miG(G.p)+miG(G.e);
+function miGild(t){if(!t||t.gdn)return 0;t.gdn=1;t.pa-=Math.min(2,Math.max(0,pw(t)));t.pd+=1;log(fNm(t)+' turns to gold: -2/+1, and it offers for 1 more.');return 1}
+const miNext=o=>strongest(cr(o).filter(x=>!x.gdn));
+F('mitouch',{t:"At the start of your turn, your opponent's strongest army member that isn't gold turns to gold: it gets -2/+1 permanently and offers for 1 more.",ai:()=>({s:200}),up:(s,o)=>{miGild(miNext(o))}});
+TRC.mitouch=(s,o)=>{const n=cr(s).concat(cr(o||oppOf(s))).filter(x=>x.gdn).length;return n?'Golden army members in play: '+n+'.':'Nothing is gold yet.'};TRCN.mitouch='hoard';
+STOK.push(['gold','Gold','#d9a826',c=>c.gdn,'Turned to gold: -2/+1 permanently, and it offers for 1 more.']);
+F('miking',{ev:3,t:"When he enters, your opponent's strongest army member that isn't gold turns to gold. He gets +1/+1 for each golden army member in play (at most +3).",etb:(s,o)=>{miGild(miNext(o))},self:()=>{const n=G&&G.p&&G.e?Math.min(3,miAll()):0;return[n,n]},ai:s=>fRoom(s)?{s:46}:null});
+F('midau',{ev:1,t:'When she enters, she turns to gold: -2/+1, and she offers for 1 more.',etb:(s,o,c)=>{miGild(c)}});
+F('misil',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
+F('mipan',{ev:1.5,t:"When he enters, tap your opponent's strongest untapped army member that isn't gold.",etb:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.tap&&!x.gdn));if(t){t.tap=1;log('Pan shouts, and '+fNm(t)+' freezes in panic.')}}});
+F('mieag',{});F('micart',{});F('misat',{});
+F('mibar',{ev:.5,t:'When he enters, draw a card.',etb:s=>draw(s,1)});
+F('mireed',{c:1,t:'At the start of your turn, your opponent loses 1 life for each of their golden army members (at most 3).',up:(s,o)=>{const n=Math.min(3,miG(o));if(n)fHurt(o,n,'The reeds whisper it. ')},ai:s=>s.bf.some(x=>x.id=='mireed')?null:{s:19}});
+F('mieat',{c:1,t:'Deal 2 damage to target army member, or 5 if it is gold.',fx:(s,o,t)=>{t.dmg+=t.gdn?5:2},ai:(s,o)=>{const t=fTg(o).filter(x=>fHp(x)<=(x.gdn?5:2)).sort((a,b)=>ev(b)-ev(a))[0];return t&&ev(t)>=2.2?{s:3+ev(t)*.9,t}:null}});
+F('mifeast',{c:2,t:'Each opposing army member turns to gold. Your opponent loses 1 life for each of their golden army members.',fx:(s,o)=>{cr(o).forEach(miGild);fHurt(o,miG(o),'The guests stop eating. ')},ai:(s,o)=>{const L=cr(o).filter(x=>!x.gdn),n=cr(o).length;return n&&n>=o.life?{s:80}:n>=2?{s:4+n*2+L.reduce((n,x)=>n+Math.min(2,pw(x)),0)*2}:null}});
+F('misand',{c:0,t:'Gain 1 mana, or 2 if any army member in play is gold.',ai:a2Mana(()=>miAll()?2:1),fx:s=>a2Gain(s,miAll()?2:1,'Gold in the sand')});
+F('micap',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2.',ai:a2Item(12)});A2WEAR.micap=x=>(x.id=='miking'?5:0)+(has(x,'f')?3:0)+a2Body(x);
+AIDK.mitouch={a2:1,agg:1,d:1.6,k:.5,l:.6,fod:['midau','mibar'],want:e=>['miking','micart']};
+a2Foe('ody','en',{n:'King Midas',ic:'👑',l:14,mt:'mitouch',bg:['#1a1206','#b8862a'],
+ d:'miking:2,midau:2,misil,mipan,mieag:2,micart:2,misat,mibar:2,mireed,mieat,mifeast,misand:2,micap',
+ hint:'Each turn your strongest army member turns to gold: weaker, tougher, and worth 1 more mana when you offer it. Spend the gold before he does something with it.',
+ lore:"Midas was not a bad king. He grew roses, and when a drunk old satyr fell asleep in them, he gave him a bed and ten days of dinners. The satyr turned out to be a friend of Dionysus. Name anything, said the god. Midas asked that everything he touched should turn to gold, and for one morning he was the happiest man in the world. Then he got hungry. Then his daughter came to see what he was laughing about. Now the palace is very bright and very quiet, and he keeps his hands in his lap. He would like some company. He'd like it very much if you came closer."});
 /* ---- patch_a2ody2: elites ---- */
 /* a card the opponent plays, any kind: FOE.oppPlay(s,o,c,x) */
 {const _c=cast;cast=function(c,t){const P=G&&G.p,r=_c.apply(this,arguments);try{if(G&&G.e&&G.p===P&&c&&!G.mode){fRun('oppPlay',G.e,G.p,c)}}catch(e){}return r}}
@@ -15631,7 +15630,7 @@ Object.assign(TS,{pzbolt:'x',pzgleip:'x',pzvial:'c'});
 {const _l=launch;launch=function(s,S){const r=_l.apply(this,arguments);try{for(const a of S)if(s.bf.includes(a)&&s.bf.some(x=>isId(x,'pzsword')&&x.on===a.u)){a.dmg+=1;log("Surtr's Sword burns "+fNm(a)+': 1 damage.')}}catch(e){}return r}}
 function a2Prize(){try{const b=G&&G.a2&&G.a2===G.ch&&A2O[G.ch]&&G.boss&&A2O[G.ch].bo.includes(G.bi)&&BOSS[G.bi];return b?A2PZ[b.n.split(',')[0]]||null:null}catch(e){return null}}
 {const _s=startAct3;startAct3=function(){const z=a2Prize();if(z)G.p.recs.push(nrMk(z));const r=_s.apply(this,arguments);if(z){G.hubMsg='<b>'+D[z][0]+'</b> joins your deck. '+(G.hubMsg||'');render()}return r}}
-const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hermes, God of Thieves':'circe','Medusa and the Gorgons':'cicones','The Court of Nemesis':'s_bossp','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
+const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hecate of the Three Roads':'circe','Medusa and the Gorgons':'cicones','King Midas':'hector','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
  'The Drowned of Rán':'jormungandr','The Mountain Trolls':'jotnar','Thjazi, the Eagle-Giant':'hrungnir','The Axe-Age':'wildhunt','The Valkyrie Rebellion':'norns',"Hrym's Longships":'jormungandr',"Angrboda's Children":'fenrir','Níðhöggr, the Corpse-Gnawer':'fafnir','Loki Unbound':'loki','Fenrir, Who Swallows the Sun':'fenrir','Surtr, Who Burns the World':'muspelheim'};
 for(const n in A2SUB)if(SCN[n]&&!SCN[n].id)SCN[n].sub=A2SUB[n];else if(!SCN[n])console.warn('a2: no scene entry',n);
 /* ---- who can be played ---- */

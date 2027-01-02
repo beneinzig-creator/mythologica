@@ -69,6 +69,18 @@ R(`T0('ody','psea');var s=sml(),b=big(),e=P(G.e,'pbull',{q:1});UP();UP();UP()`);
 R(`T0('ody','zwar');var a=P(G.e,'zares'),p0=pwr(a),s=sml();KILL(s)`);ok('Ares grows with every death',R(`pwr(a)-p0`)==1);
 R(`T0('ody','zbolt');var b=big(),s=sml();for(let i=0;i<5;i++)UP()`);ok('Zeus: nothing for five turns',R(`G.p.bf.includes(b)`));R(`UP()`);ok('then the Thunderbolt takes the strongest and 2 life',!R(`G.p.bf.includes(b)`)&&R(`G.p.life`)==18);
 R(`T0('ody','auforge');var h=P(G.e,'auhound');for(let i=0;i<3;i++)ENDT()`);ok('Automatons run down after three turns',R(`h.stn`)=='stop');R(`CAST('auichor')`);ok('Fresh Ichor winds them up again for mana',!R(`h.stn`)&&R(`G.e.mana`)==2);
+// ---- King Midas and Hecate ----
+ok('Midas and Hecate stand in for Nemesis and Hermes',R(`A2O.ody.en.some(f=>f.n=='King Midas')&&A2O.ody.en.some(f=>f.n=='Hecate of the Three Roads')&&!A2O.ody.en.some(f=>/Hermes|Nemesis/.test(f.n))`));
+R(`T0('ody','mitouch');var b=big(),s=sml(),p0=pw(b),h0=th(b),v0=sv(b);UP()`);ok('Midas: the strongest turns to gold: -2/+1, offers for 1 more',R(`b.gdn`)==1&&R(`p0-pw(b)`)==2&&R(`th(b)-h0`)==1&&R(`sv(b)-v0`)==1,R(`[p0,pw(b),h0,th(b),v0,sv(b)]`));
+ok('only one at a time',!R(`s.gdn`));R(`UP()`);ok('the next one a turn later, and never twice',R(`s.gdn`)==1&&R(`p0-pw(b)`)==2);
+R(`var m=P(G.e,'miking')`);ok('the King grows with the gold in play',R(`pwr(m)`)==6);
+R(`var l=G.p.life;P(G.e,'mireed');UP()`);ok('the reeds cost 1 life for each golden one, at most 3',R(`l-G.p.life`)==2);
+R(`G.e.mana=0;CAST('misand')`);ok('Pactolus gives 2 with two golden',R(`G.e.mana`)==2);
+R(`bounce(b);var c=G.p.hand.find(x=>x.id=='mino')`);ok('back in hand it is flesh again',R(`!!c&&!c.gdn`));
+R(`T0('ody','hcroad');var b=big(),s=sml();UP()`);ok('Hecate: first the torches',R(`b.dmg`)==2&&!R(`G.e.hand.length`));
+R(`UP()`);ok('then the keys',R(`G.e.hand.length`)==1);R(`UP()`);ok('then the hounds',R(`cr(G.e).filter(x=>x.id=='hchnd').length`)==1);
+R(`var l=G.p.life;b.dmg=0;P(G.e,'hcmed');P(G.e,'hchec')`);ok('she takes all three at once, and Medea counts them',R(`b.dmg`)==2&&R(`l-G.p.life`)==3&&R(`cr(G.e).filter(x=>x.id=='hchnd').length`)==2);
+R(`var H=cr(G.e).find(x=>x.id=='hchnd');P(G.e,'hchecu')`);ok('Hecuba leads the hounds',R(`pwr(H)`)==3);
 // ---- prizes ----
 for(const[h,b,id]of[['ody','Poseidon','pzwave'],['ody','Ares','pzwar'],['ody','Zeus','pzbolt'],['odin','Fenrir','pzgleip'],['odin','Surtr','pzsword'],['odin','Jörmungandr','pzvial']]){R(`setChar('${h}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.a2='${h}';A2R='${h}';applyRealm('${h}');G.boss=1;G.bi=A2O.${h}.bo.find(i=>BOSS[i].n.startsWith('${b}'));fight();G.phase='victory';var n0=G.p.recs.length;startAct3()`);ok('prize of '+b,R(`G.p.recs.length-n0`)==1&&R(`G.p.recs[G.p.recs.length-1].id`)==id&&R(`G.hubMsg`).includes(R(`D.${id}[0]`))&&R(`EVO.has('${id}')`))}
 R(`T0('ody','twquiv');G.e.bf=[];var a=P(G.e,'spear'),b=P(G.e,'mino',{pd:9});FX.pzwave(G.p,G.e);sweep()`);ok('the wave returns the small and taps the big',!R(`G.e.bf.includes(a)`)&&R(`b.tap`)==1);
