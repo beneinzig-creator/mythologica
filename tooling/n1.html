@@ -15676,7 +15676,7 @@ a1T('cweb',{t:"Ward. At the start of your turn, put 1 silk on your opponent's st
  oend:(s,o)=>{const t=cr(o).filter(x=>x.silk&&x.lastAtk!==G.turn).sort((a,b)=>b.silk-a.silk||swS(a,b))[0];if(t)fSilk(t,-1)},
  up:(s,o)=>{const t=strongest(cr(o).filter(x=>!x.coc));if(t){fSilk(t,1);log('The web closes around '+fNm(t)+'.')}}});
 a1T('cocn',{c:1,t:'Target opposing army member with silk gets 3 silk and is cocooned.',ai:(s,o)=>{const T=fTop(fTg(o).filter(x=>x.silk&&!x.coc));return T?{s:6+ev(T)*.9,t:T}:null}});
-a1Deck('The Spider Cave',{l:14,d:'spd1:3,a1son:2,a1bath:2,spd2:2,spd3,spdq:2,a1taoist,cocn,a1tea:2,a1feast:2,a1rope',
+a1Deck('The Spider Cave',{l:13,d:'spd1:3,a1son:2,a1bath:2,spd2:2,spd3,spdq:2,a1taoist,cocn,a1tea:2,a1feast:2,a1rope',
  hint:'Silk weakens your army, and 3 silk is a cocoon. The Matron eats whoever is cocooned. Each turn the one with the most silk sheds 1 unless it attacks, so give it a rest.',
  ai:{agg:1,fod:['a1son','spd1','a1bath'],want:e=>fCocooned(G.p).length?['spdq','a1taoist']:['a1taoist','spdq']}});
 
@@ -15694,9 +15694,9 @@ F('a1uncle',{});
 a1Mana('a1melt',s=>(s.swal||0)>0,'the gourd has swallowed an army member this fight','Something sloshes in the gourd');
 a1Hit('a1psalm',(s,o,t)=>t.callT>=G.turn?3:2,'Deal 2 damage to target army member, or 3 if it has been called by name.');
 a1Item('a1seven',2,1);
-a1T('hgol',{c:4,a:4,h:5});a1T('hrope',{c:2});a1T('hbot',{c:3});
+a1T('hgol',{c:4,a:4,h:4});a1T('hrope',{c:2});a1T('hbot',{c:3});
 TRC.gourd=(s,o)=>{const L=fCalled(o);return(L.length?'Called: '+a2Names(L)+'.':'Nobody is called.')+(s.swal?' Swallowed: '+s.swal+'.':'')};TRCN.gourd='souls';
-a1Deck('The Gold and Silver Horn Kings',{d:'hsol:3,a1ghost:2,hcap:2,a1fox,a1uncle:2,hsil,hgol,hrope,hbot,a1psalm,a1melt:2,a1seven',
+a1Deck('The Gold and Silver Horn Kings',{d:'hsol:3,a1ghost:3,hcap,a1fox,a1uncle:2,hsil,hgol,hrope,hbot,a1psalm,a1melt:2,a1seven',
  hint:'Whoever the gourd calls must not attack or block until their next turn, or it is swallowed for good. Kill a Cave Captain and the gourd itself is destroyed.',
  ai:{fod:['a1ghost','hsol'],want:e=>['hgol','hsil']}});
 
@@ -15779,7 +15779,7 @@ F('a1sand',{c:1,t:'At the end of your turn, each blinded opposing army member ta
 F('a1carr',{c:1,t:"Return target opposing army member that costs 2 or less to its owner's hand.",fx:(s,o,t)=>{bounce(t);log(fNm(t)+' is carried off in the wind.')},ai:(s,o)=>{const t=fTop(fTg(o).filter(x=>D[x.id][1]<=2));return t&&ev(t)>=3?{s:3+ev(t)*.7,t}:null}});
 a1Item('a1fork',2,1);
 a1T('ygale',{c:1});
-a1T('ygen',{c:3,a:4,h:4});a1T('ytig',{a:3,h:3});a1T('ydef',{a:3,h:3});
+a1T('ygen',{c:3,a:4,h:5});a1T('ytig',{a:3,h:3});a1T('ydef',{a:3,h:4});
 a1Deck('The Yellow Wind Ridge',{d:'ybat:3,a1mart:2,ytig:2,ydef:2,a1cub,ygen:2,ygale,a1brea:2,a1sand,a1carr,a1fork',
  hint:"Everything they have charges, and whoever is blinded can't block until the end of your next turn. Kill the Yellow Wind Monster and everyone can see again.",
  ai:{d:1.8,k:.3,l:.5,fod:['a1mart'],want:e=>['ygen']}});
@@ -15956,7 +15956,7 @@ a1T('walls',{t:'Ward. While you have an untapped Phalanx army member, attacking 
 a1T('hector',{c:4,a:5,h:5,f:'phz',t:'Charge. Attacks each turn if able. When it enters, your other Phalanx army members get +1/+1 permanently.'});
 a1T('priam',{c:1});a1T('hmil',{a:2,h:3});a1T('hspr',{a:3,h:4});
 TRC.walls=s=>{const n=a1Wall(s);return n?'On the walls: '+n+'.':'Nobody is on the walls.'};TRCN.walls='tower';
-a1Deck('Hector, Tamer of Horses',{d:'hmil:3,hspr:2,hgua:2,a1andr:2,hchar,a1paris,a1aen,hector,priam,a1stone,a1fire,a1grain:2,a1arm',
+a1Deck('Hector, Tamer of Horses',{d:'hmil:3,hspr:2,hgua:2,a1andr:2,hchar,a1paris,a1aen,hector:2,priam,a1stone,a1fire,a1grain:2,a1arm',
  hint:'While an untapped Phalanx army member stands on the walls, each of your attackers costs 1 mana. Tap or kill the ones on the wall, then attack with everything.',
  ai:{agg:1,d:1.8,k:.4,l:.6,fod:['a1andr'],want:e=>['hector','a1aen']}});
 

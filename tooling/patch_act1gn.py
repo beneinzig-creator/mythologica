@@ -72,7 +72,7 @@ a1T('walls',{t:'Ward. While you have an untapped Phalanx army member, attacking 
 a1T('hector',{c:4,a:5,h:5,f:'phz',t:'Charge. Attacks each turn if able. When it enters, your other Phalanx army members get +1/+1 permanently.'});
 a1T('priam',{c:1});a1T('hmil',{a:2,h:3});a1T('hspr',{a:3,h:4});
 TRC.walls=s=>{const n=a1Wall(s);return n?'On the walls: '+n+'.':'Nobody is on the walls.'};TRCN.walls='tower';
-a1Deck('Hector, Tamer of Horses',{d:'hmil:3,hspr:2,hgua:2,a1andr:2,hchar,a1paris,a1aen,hector,priam,a1stone,a1fire,a1grain:2,a1arm',
+a1Deck('Hector, Tamer of Horses',{d:'hmil:3,hspr:2,hgua:2,a1andr:2,hchar,a1paris,a1aen,hector:2,priam,a1stone,a1fire,a1grain:2,a1arm',
  hint:'While an untapped Phalanx army member stands on the walls, each of your attackers costs 1 mana. Tap or kill the ones on the wall, then attack with everything.',
  ai:{agg:1,d:1.8,k:.4,l:.6,fod:['a1andr'],want:e=>['hector','a1aen']}});
 
