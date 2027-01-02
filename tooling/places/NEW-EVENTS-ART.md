@@ -1,7 +1,7 @@
-# Four new map events: art brief (Ben approved them for art on 2027-01-02)
+# Five new map events: art brief (Ben approved them for art on 2027-01-02)
 
 Code: branch `events/six-new`, PR #263, worktree `.worktrees/rings`; rules in `tooling/patch_events3.py`, screens are plain for now (`ut104_events3.js` tests them).
-Not in this brief: **Four Winds** (redesigned on Jan 2, Ben has not seen the new version) and **Oath Stone** (put off).
+**Four Winds** was added the same day, after Ben approved its redesign. Not in this brief: **Oath Stone** (put off).
 The rules are approved. The numbers on the star cards will still change, so leave numbers out of the pictures, as always.
 
 ## 1. Card pictures (15). Show Ben these first
@@ -35,12 +35,19 @@ The cards belong to the events, not to a hero: one picture each, no per-hero ver
 | Feast of the Gods (`feast`), very rare, middle | The Table of Olympus | The Benches of Valhalla | The Queen Mother's Peach Banquet |
 | River of Forgetting (`river`), very rare, inner | The River Lethe | The Heron of Forgetfulness over a dark pool | Old Lady Meng's Soup: her stall by the bridge |
 | Loyal Companion (`comp`), rare, inner | The Swineherd's Yard (Eumaeus), three animals waiting | The Beasts of the Hall, outside Valhalla's gate | The Beasts of Flower Fruit Mountain |
+| Four Winds (`winds`), uncommon, outer ring | The Bag of Aeolus: a great leather bag, silver cord, straining | The Four Dwarves who hold up the corners of the sky | The Wind Grandmother, sitting on her sack |
 
 What a screen has to carry:
 - **star**: three wishes (Power, Mastery, Life). Power opens a choice of the 3 Legendaries, with Back. It has to feel like the best thing you can find on the map.
 - **feast**: three gifts to pick from the table: bread, wine, honey (warm, generous; the same three things everywhere, Wukong's can look Chinese).
 - **river**: one action, Drink, then the whole deck to choose from (any number, toggled, confirm); chosen cards could sink or wash away.
 - **comp**: pick one of three animals. When you already have one, only that one is there and it gets +1/+1, so each animal should be able to stand alone.
+- **winds**: two steps. First a direction (East, South, West, North), then one of its two winds, with Back. Each wind could show what it does in the air itself (ice, heat, leaves, souls). It blows for BOTH sides in every fight of this land, so it is a wager, not a gift.
+  - West: The Racing Wind (all army members have Charge), The Battering Wind (Bulldoze)
+  - North: The Wind of Ice (Resilient), The Biting Wind (Venomous)
+  - South: The Warm Wind (Draining), The Harvest Wind (both sides draw 1 extra card each turn)
+  - East: The Morning Wind (Steadfast), The Wind of Souls (when an army member dies, its side draws a card)
+  - No cards. Eight small emblems, one per wind, the same in every land, would be useful: the chosen wind's emblem replaces the emoji sign shown on the map and in fights (`e3Chips`).
 Thoth and Act III have no painted places yet, so skip them, except for Thoth's three animal cards.
 
 ## Order
