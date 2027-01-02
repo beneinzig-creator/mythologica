@@ -10,7 +10,7 @@ vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInConte
 vm.runInContext(`var set=(m,l)=>{G.p.bf=[];G.p.gy=[];G.p.hand=[];G.e.bf=[];G.e.gy=[];G.e.life=40;G.p.mana=m;G.p.life=l||20;G.turn=5;G.phase='main';G.mode=0;G.pend=0;G.tpk=G.tpm=0;G.p.evT=G.p.oathT=0;G.p.deck=['hopl','spear','sent','hopl','spear'].map(k=>mk(k))},
  pt=(k,s)=>{const c=mk(k);c.sick=0;(s||G.p).bf.push(c);return c},hv=k=>{const c=mk(k);G.p.hand.push(c);return c},pl=(c,t)=>{hd('h:'+c.u);if(t)hd('p:'+t.u)},wear=(k,t)=>{const a=pt(k);a.on=t.u;return a}`,ctx);
 const at=(t,h='ody',life=20)=>R(`setChar('${h}');G=null;do{newRun()}while(!G.web.ev.includes('${t}'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};G.act=3;var ND=G.web.nodes.find(n=>n.t=='${t}');G.pos=ND.id;G.phase='loc';render();var L0=G.p.recs.length,M0=G.p.max`);
-const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
+R(`var APPH=()=>app.innerHTML`);const J=e=>JSON.parse(R(`JSON.stringify(${e})`));
 const go=(boss=0,el=0)=>R(`G.elt=${el};G.boss=${boss};G.bi=0;G.phase='map';G.evs=0;G.rt[G.fi]=0;fight()`);
 /* win the fight that is on: at a fight's own spot, so the reward screen has a place */
 const win=()=>R(`G.phase='main';G.e.life=0;G.pos=G.web.nodes.find(n=>n.t=='fight'&&!n.cleared&&!n.el).id;chk()`),done=()=>R(`G.phase='kleos';startReward();if(!e3On()){G.phase='map';G.dr=0;G.evs=0}`);
@@ -42,18 +42,25 @@ ok('three animals for each hero, 12 names',R(`new Set(Object.values(CPH).flatMap
 for(const h of ['ody','odin','wukong','thoth']){at('comp',h);R(`bt('evsnsteady')`);go();ok(h+': '+R('cpNm()')+' stands there from the start, 1/5',R(`G.p.bf.length>=1&&TOKE.includes(G.p.bf.find(c=>/^cp/.test(c.id)).id)&&th(G.p.bf.find(c=>/^cp/.test(c.id)))-(G.p.bf.find(c=>/^cp/.test(c.id)).def?2:0)==5&&G.p.recs.length==L0`))}
 at('comp');R(`bt('evsnclever')`);go();ok('clever: 1 extra card',R('G.p.hand.length')==6);win();ok('the companion earns no prestige',R(`!G.kl.some(x=>/^cp/.test(x.c.id))`));go();ok('and is back in the next fight',R(`G.p.bf.filter(c=>/^cp/.test(c.id)).length`)==1);
 at('comp');R(`G.cmp={n:'fierce',l:0};bt('evsagain')`);go();ok('meeting it again: +1/+1',R(`(c=>pwr(c)==4&&th(c)==3&&has(c,'b'))(G.p.bf.find(c=>/^cp/.test(c.id)))`));
-// the winds, for both sides, in this land only
-const wd=(g,i,k)=>{at('winds');R(`bt('evsg${g}');bt('evp${i}')`);ok(g+' '+i+': '+k+' blows',R(`G.web.wind=='${k}'&&ND.used.t==1`));go();R(`set(9);var a=pt('hopl'),b=pt('hopl',G.e)`)};
-at('winds');R(`bt('evsgwest');bt('evb')`);ok('winds: Back takes the direction back',R(`G.phase=='loc'&&!G.web.wind&&!ND.used.t`));ok('winds: two to each of four directions',R(`Object.keys(WDG).every(g=>wdOf(g).length==2)`));
-for(const [g,i,k,x] of [['west',0,'charge','h'],['west',1,'push','b'],['north',0,'ice','z'],['north',1,'bite','v'],['south',0,'rouse','y'],['south',1,'brace','p'],['east',0,'dawn','s'],['east',1,'veil','w']]){wd(g,i,k);if(k=='brace')R(`a=pt('cpodys');b=pt('cpodys',G.e)`);ok(k+': both sides have it, and nothing else does',R(`kw(a,'${x}')&&kw(b,'${x}')&&!kw(mk('cpodys'),'${x}')`))}
-wd('west',0,'charge');R(`set(9);pl(hv('hopl'))`);ok('Charge: it can attack at once',R(`!G.p.bf[0].sick&&canAtk(G.p.bf[0])`));
-wd('north',0,'ice');R(`b.dmg=99;sweep()`);ok('Resilient: it survives the first time',R(`G.e.bf.includes(b)`));R(`b.dmg=99;sweep()`);ok('Resilient: and not the second',R(`!G.e.bf.includes(b)`));
-R(`G.web=genWeb()`);ok('the wind stays behind in its land',R('!wdNow()'));
-ok('winds: eight different abilities, and no Draining',R(`new Set(Object.values(WDN).map(w=>w.k)).size==8&&Object.values(WDN).every(w=>KWL[w.k]&&w.k!='d')`));
+// the winds: they change the land, never a fight (Ben, Jan 2 2027)
+const use=(t,keep)=>R(`var UE=G.web.nodes.find(n=>EV[n.t]&&n.t!='winds'&&('${t||''}'==''||n.t=='${t||''}'));UE.used={t:1,zz:1};UE.done=1;UE.loot=[1]`);
+const beat=()=>R(`var BF=G.web.nodes.filter(n=>n.t=='fight'&&!n.el)[0];BF.cleared=1;G.fi=1`);
+at('winds');ok('winds: East and South wait until there is something for them',R(`evOpts(ND).map(o=>!!o[4]).join()`)=='true,true,false,false');R(`bt('evsgeast')`);ok('winds: and cannot be taken before',R(`G.phase=='loc'&&!ND.used.t`));
+R(`bt('evsgnorth');bt('evb')`);ok('winds: Back takes the direction back',R(`G.phase=='loc'&&!G.web.wind&&!ND.used.t`));
+use();R(`bt('evsgeast');var NL=wdList('east').length;bt('evp0')`);ok('east: the event is as new',R(`(n=>NL==1&&!n.done&&!n.used.t&&!n.used.zz&&!n.loot&&n.t==UE.t&&n.adj===UE.adj)(G.web.nodes[UE.id])&&ND.used.t==1`));
+{let bad=[];for(const k of J(`Object.keys(EV).filter(k=>k!='host'&&k!='winds'&&k!='sleep')`)){at('winds');R(`var K9=G.web.nodes.find(n=>EV[n.t]&&n.t!='winds');K9.t='${k}';K9.used={t:1};K9.done=1;if('${k}'=='occult')G.web.oc=1;bt('evsgeast');bt('evp0');G.pos=K9.id;G.phase='loc';render()`);if(!R(`G.web.nodes[K9.id].t=='${k}'&&!mkNode().used.t&&G.phase=='loc'`)||/undefined/.test(R('APPH()')))bad.push(k)}ok('east: every event can be brought back, without exceptions '+bad,!bad.length)}
+at('winds');beat();R(`bt('evsgsouth')`);const S1=J('ND.so');R(`bt('evb');bt('evsgsouth')`);ok('south: three events that are not here, the same three when you look again',S1.length==3&&J('ND.so').join()==S1.join()&&S1.every(k=>!J('G.web.ev').includes(k))&&new Set(S1).size==3);
+R(`bt('evp1')`);ok('south: it comes to where you beat someone, and can be used',R(`G.web.nodes[BF.id].t`)==S1[1]&&R(`(n=>!n.done&&!n.used.t&&n.o==null&&!n.cleared)(G.web.nodes[BF.id])&&G.web.ev.includes('${S1[1]}')&&G.fi==1`));
+at('winds');{const c={};R(`var EVS=G.web.nodes.filter(n=>EV[n.t]).map(n=>n.t);G.web.nodes.forEach(n=>{if(EV[n.t]&&n.t!='winds'){n.t='fight';n.o=0}})`);for(let i=0;i<4000;i++){const k=R(`delete ND.so,wdThree(ND)[0]`);c[k]=(c[k]||0)+1}const a=(c.den+c.fates+c.oracle+c.captive)/4,b=(c.star+c.feast+c.river)/3;ok('south: a very rare event comes about 5 times less often than a common one ('+(a/b).toFixed(1)+')',a/b>3.5&&a/b<6.5)}
+at('winds');R(`G.act=0;bt('evsgwest')`);ok('west: 2 free things',R(`G.web.fr==2&&ND.used.t==1`));R(`G.p.life=5;G.pos=G.web.nodes.find(n=>n.t=='camp').id;G.phase='loc';render();bt('hheal');bt('hheal')`);ok('west: healing twice costs nothing, even with no actions',R(`G.p.life==17&&G.act==0&&G.web.fr==0`));
+R(`G.pos=G.web.nodes.find(n=>n.t=='camp'&&n.id!=G.pos).id;bt('hheal')`);ok('west: then it is over',R('G.p.life==17'));
+at('winds');R(`G.act=3;bt('evsgwest');G.pos=G.web.nodes.find(n=>n.t=='altar').id;G.phase='loc';render();bt('hdup');G.rm=G.p.recs.findIndex(r=>RAR[r.id]=='C');bt('rmyes')`);ok('west: copying a card is free',R(`G.p.recs.length==L0+1&&G.act==3&&G.web.fr==1`));
+at('winds');R(`var F0=wdFoes().length,LF=G.p.life;bt('evsgnorth');bt('evp0')`);ok('north: a victory, no actions, no cards',R(`G.fi==1&&G.act==3&&G.p.recs.length==L0&&G.p.life==LF&&wdFoes().length==F0-1&&G.phase=='loc'`));
+at('winds');R(`bt('evsgnorth');var EI=wdFoes().findIndex(n=>n.el),EN9=wdFoes()[EI];bt('evp'+EI)`);ok('north: an elite too, and still no reward',R(`EN9.cleared==1&&G.fi==1&&G.act==3&&G.phase=='loc'`));
+at('winds');R(`G.fi=3;bt('evsgnorth');bt('evp0')`);ok('north: it can be the fourth victory, and the map opens the last altar',R(`G.fi==4&&G.gift==1&&G.act==5`));
+at('winds');R(`bt('evsgwest')`);go();ok('nothing of it in a fight',R(`G.p.hand.length==5&&G.p.mana==2`));
+R(`G.web=genWeb()`);ok('the wind stays behind in its land',R('!G.web.fr&&!G.web.wind'));
 ok('the Heart of the Star costs 1',R(`D.stheart[1]===1&&cost(mk('stheart'))===1`));
-wd('south',0,'rouse');R(`var a2=pt('hopl');a.ta=a2.ta=0;var P0=pwr(a);launch(G.p,[a,a2],{})`);ok('Rally: two attackers, +1 each',R(`pwr(a)==P0+1&&pwr(a2)==P0+1`));
-wd('south',1,'brace');R(`b=pt('cpodys',G.e);var P0=pwr(b);b.def=1`);ok('Phalanx: your opponent has it in defense form too',R(`pwr(b)>=P0+2`));
-wd('east',1,'veil');ok('Ward: nobody can be picked, on either side',R(`has(a,'w')&&has(b,'w')&&!has(mk('hopl'),'w')`));
 // the oaths
 const oa=k=>{at('oath');R(`ND.oa=['${k}'];bt('evso${k}')`)};
 {at('oath');let g=1;const s=new Set();for(let i=0;i<120;i++){const L=J('(delete ND.oa,e3Oaths(ND))');g&=L.length==3&&L.map(k=>R(`OAT.${k}.g`)).join()=='0,1,2';L.forEach(k=>s.add(k))}ok('stone: one of each kind, all 6 turn up',g&&s.size==6)}
@@ -68,5 +75,5 @@ oa('glory');R(`var EL=G.web.nodes.filter(n=>n.el)`);const elw=i=>R(`G.elt=EL[${i
 oa('pilgrim');R(`G.web.nodes.filter(n=>EV[n.t]&&n.t!='oath').slice(0,5).forEach(n=>{n.used={t:1};n.done=1});bt('hdone')`);ok('pilgrim: five events, then a copy',R(`G.web.oath.st=='kept'&&G.phase=='evt'&&G.evs.e3=='cp'`));R(`var L1=G.p.recs.length,q=G.p.recs.findIndex(e3Cp);bt('evc'+q)`);ok('pilgrim: the copy joins',R(`G.p.recs.length==L1+1&&G.phase=='map'&&G.p.recs.at(-1).id==G.p.recs[q].id&&G.p.recs.at(-1)!==G.p.recs[q]`));
 oa('haste');R(`G.web.oath.n=1`);go(1);win();R(`var OA=G.oaA;startAct2()`);ok('actions won from the guardian wait in the next land',R('OA==3&&G.act==5&&!G.oaA'));R(`A2R=''`);
 // saved and loaded, and left alone in duels and lessons
-at('comp');R(`bt('evsnfierce');G.web.wind='bite';G.fst3={wine:1};G=JSON.parse(JSON.stringify(G))`);go();ok('all of it survives a save',R(`G.p.mana==3&&wdNow()=='bite'&&G.p.bf.some(c=>/^cp/.test(c.id))`));R(`G.hs={h:['ody','odin']}`);ok('none of it reaches a duel',R(`!wdNow()&&!e3Wine()&&!e3Chips().length`));
+at('comp');R(`bt('evsnfierce');G.web.fr=2;G.fst3={wine:1};G=JSON.parse(JSON.stringify(G))`);go();ok('all of it survives a save',R(`G.p.mana==3&&G.web.fr==2&&G.p.bf.some(c=>/^cp/.test(c.id))`));R(`G.hs={h:['ody','odin']}`);ok('none of it reaches a duel',R(`!e3Wine()&&!e3Chips().length`));
 console.log(f?'FAILS '+f:'ALL OK '+n);process.exit(f?1:0);

@@ -1,17 +1,24 @@
 # patch_events3 (Ben, 2026-12-31): six more map events: the Fallen Star, the Feast of the Gods, the River of Forgetting, the Loyal Companion, the Oath Stone
 # and the Four Winds. They have no paintings yet: plain screens, and signs instead of pictures.
 # TO BALANCE: every number is in E3N below; the cards are the st* and cp* rows; how often each one comes is p in EV (see patch_events, evMix).
-# What is kept: G.fst3 {bread,wine,honey} and G.cmp {n: nature, l: level} for the journey; G.web.wind and G.web.oath {k,n,st} for this land only.
+# What is kept: G.fst3 {bread,wine,honey} and G.cmp {n: nature, l: level} for the journey; G.web.wind (the last wind), G.web.fr (free things left) and G.web.oath {k,n,st} for this land only.
 # Test: ut104_events3.js. Runs after patch_occult and patch_upcap.
 def _e3(a,b,n=1):
     global out
     assert out.count(a)==n,('patch_events3',out.count(a),a[:90]);out=out.replace(a,b)
 # Ben, 2027-01-02: Star, Feast, River and Companion approved (star cards to be balanced later); wine 2 turns; three animals per hero; the winds redesigned
 # (abilities, no plain power or health, two to each direction); the Oath Stone is put off: built and tested, but OATHON=0 keeps it off the map.
-# the winds (Ben, 2027-01-02, second pass): all eight are plain card abilities, for both sides; no Draining, no extra cards
+# the winds (Ben, 2027-01-02, third pass): they change the map and never a fight. East: an event you used can be used again, any of them. South: 1 of 3 events that are
+# not in this land, drawn by their own chances, comes to where you beat an opponent. West: the next 2 things you would pay actions for are free. North: one opponent,
+# an elite too, is blown away: a victory without rewards.
 
 
-_e3("||(x=='v'&&typeof egVen=='function'&&egVen(c)),isC=","||(x=='v'&&typeof egVen=='function'&&egVen(c))||wdK(c,x),isC=")
+# the West wind: what you would pay actions for is free (acN: what you can afford, acPay: pay)
+for _a,_b,_k in [("if(nd.t!='camp'||G.act<1||","if(nd.t!='camp'||acN()<1||",1),("if(nd.t!='craft'||G.act<1)","if(nd.t!='craft'||acN()<1)",2),("u.d||G.act<1)","u.d||acN()<1)",1),("u.u||G.act<1)","u.u||acN()<1)",1),
+ ("if(G.act<cs)","if(acN()<cs)",1),("u.d=1;G.act-=cs}else{p.recs.splice(G.rm,1);G.act--}}","u.d=1;acPay(cs)}else{p.recs.splice(G.rm,1);acPay(1)}}",1),("u.h=(u.h||0)+1;G.act--;","u.h=(u.h||0)+1;acPay(1);",1),
+ ("r.k++;u.u=1;G.act--;","r.k++;u.u=1;acPay(1);",1),("else{G.act--;G.phase='loc'}G.dr=0;","else{acPay(1);G.phase='loc'}G.dr=0;",1),("return render()}G.act--;G.phase='loc';G.dr=0;","return render()}acPay(1);G.phase='loc';G.dr=0;",1),
+ ("no=n<1?' disabled':''","no=acN()<1?' disabled':''",1),("G.hubMsg||(n<1?'You have no","G.hubMsg||(acN()<1?'You have no",1),("=='R'&&G.act<2)","=='R'&&acN()<2)",1),("G.act-=(d.ap||1);","acPay(d.ap||1);",1),("if(G.act<ap)return","if(acN()<ap)return",1),
+ ("G.hubMsg||(n<1&&!u.t?","G.hubMsg||(acN()<1&&!u.t?",1),("()=>G.act<1?'You need 1 action","()=>acN()<1?'You need 1 action",1),("denMark(g);G.act--;","denMark(g);acPay(1);",1)]:_e3(_a,_b,_k)
 # the Feast's wine: more mana on the first turns
 _e3("p.mana=(dfMp(p)||2)+ftMana()+","p.mana=(dfMp(p)||2)+ftMana()+e3Wine()+")
 # the Heart of the Star strikes at the end of your turn
@@ -25,7 +32,8 @@ const E3N={
  feast:{bread:2,wine:1,wineTurns:2,honeyMax:1,honeyHeal:10,full:{bread:1,honey:1}}, /* full: these heal you to full at once, the wine does not (Ben, 2027-01-02); cards at the start; extra mana, on how many of your first turns; after each victory */
  river:{min:8},                                    /* cards that must stay in the deck */
  comp:{grow:1,draw:1},                             /* +1/+1 on meeting it again; cards the clever one brings */
- oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5}};
+ oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5},
+ wind:{free:2,show:3}};                            /* West: things that are free; South: events to choose from */
 var OATHON=0;                                      /* 1 puts the Oath Stone on the map */
 /* ---- the cards ---- */
 Object.assign(D,{
@@ -49,7 +57,7 @@ function cpCard(n,l){const c=mk(cpId(n));c.pa+=l;c.pd+=l;return c}
 Object.assign(EV,{star:{n:'Fallen Star',ring:3,p:.15},feast:{n:'Feast of the Gods',ring:2,p:.15},river:{n:'River of Forgetting',ring:1,p:.15},comp:{n:'Loyal Companion',ring:1,p:.3},oath:{n:'Oath Stone',ring:1,p:.57,ok:()=>!!OATHON},winds:{n:'Four Winds',ring:3,p:.57}});
 const E3T=['star','feast','river','comp','oath','winds'];
 Object.assign(LOCN,{star:['🌠','Fallen Star'],feast:['🍷','Feast of the Gods'],river:['🌊','River of Forgetting'],comp:['🐾','Loyal Companion'],oath:['🪨','Oath Stone'],winds:['💨','Four Winds']});
-Object.assign(EVTIP,{star:'Free. Make one wish: a Legendary found nowhere else, an upgrade for every Common card in your deck, or a much longer life.',feast:'Free. Take one of three gifts. It lasts the whole journey, and bread and honey also heal you to full.',river:'Free. Remove as many cards from your deck as you like.',comp:'Free. An animal joins you, and starts every fight on your battlefield.',oath:'Free. Swear 1 of 3 oaths. Keep it, and you are rewarded. Break it, and you only lose the reward.',winds:'Free. Choose the wind that blows in this land, for you and for your opponents.'});
+Object.assign(EVTIP,{star:'Free. Make one wish: a Legendary found nowhere else, an upgrade for every Common card in your deck, or a much longer life.',feast:'Free. Take one of three gifts. It lasts the whole journey, and bread and honey also heal you to full.',river:'Free. Remove as many cards from your deck as you like.',comp:'Free. An animal joins you, and starts every fight on your battlefield.',oath:'Free. Swear 1 of 3 oaths. Keep it, and you are rewarded. Break it, and you only lose the reward.',winds:'Free. Let one wind out: use an event again, bring a new one here, pay no actions for a while, or blow an opponent away.'});
 Object.assign(EVR,{
 star:{ody:["Phaethon's Fall",'He drove the chariot of the sun for one morning. Something of it is still burning here.'],odin:['A Spark from Muspelheim','The gods made the stars from sparks of the fire world. This one came loose.'],wukong:['A Star of the Northern Dipper','There are six lights in the Dipper tonight. The seventh is lying in this field.'],thoth:['The Benben Stone','It fell on the first hill of the world, and the priests have kept it warm.'],act3:['The Star Wormwood','It fell burning like a torch, and the rivers turned bitter. It has one kindness left.']},
 feast:{ody:['The Table of Olympus','No mortal has a seat here. Tonight somebody has pulled out a chair.'],odin:['The Benches of Valhalla','The boar is roasted every night and is whole again by morning. There is room on the bench.'],wukong:["The Queen Mother's Peach Banquet",'The last time, you were not invited and ate everything. This time there is a place with your name.'],thoth:['The Table of Ra','The boat of the sun has stopped, and the gods are eating on the shore.'],act3:['The Great Supper','The invitation went out to the highways and the hedges, and so it reached you.']},
@@ -60,20 +68,31 @@ winds:{ody:['The Bag of Aeolus','Four winds in one leather bag. He asks you to o
 EVR.comp.act3=EVR.comp.ody;
 /* the companion is the hero's own animal in every land */
 {const _i=evInfo;evInfo=function(t){return t=='comp'&&G&&EVR.comp[G.ch]?EVR.comp[G.ch]:_i.apply(this,arguments)}}
-/* ---- the winds: each direction holds two, and you choose one of the eight. k: the keyword everyone has ---- */
-const WDN={
- charge:{g:'west',n:'The Racing Wind',k:'h',t:()=>'all army members have Charge'},
- push:{g:'west',n:'The Battering Wind',k:'b',t:()=>'all army members have Bulldoze'},
- ice:{g:'north',n:'The Wind of Ice',k:'z',t:()=>'all army members have Resilient'},
- bite:{g:'north',n:'The Biting Wind',k:'v',t:()=>'all army members have Venomous'},
- rouse:{g:'south',n:'The War Wind',k:'y',t:()=>'all army members have Rally'},
- brace:{g:'south',n:'The Bracing Wind',k:'p',t:()=>'all army members have Phalanx'},
- dawn:{g:'east',n:'The Morning Wind',k:'s',t:()=>'all army members have Steadfast'},
- veil:{g:'east',n:'The Veiling Wind',k:'w',t:()=>'all army members have Ward'}},
- WDG={east:'East wind',south:'South wind',west:'West wind',north:'North wind'},wdOf=g=>Object.keys(WDN).filter(k=>WDN[k].g==g);
-const wdNow=()=>G&&!G.hs&&!G.tut&&!G.sbx&&G.web&&WDN[G.web.wind]&&G.e&&G.p&&G.p.bf?G.web.wind:'';
-function wdK(c,x){if(!G||!G.web||!G.web.wind||!c||!c.u||WDN[wdNow()]?.k!=x)return false;return D[c.id][2]=='C'&&(G.p.bf.includes(c)||!!(G.e.bf&&G.e.bf.includes(c)))}
-{const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);if(c&&isC(c)&&wdNow()=='charge')c.sick=0;if(G&&G.p&&s===G.p)e3Cnt();return r}}
+/* ---- the winds: each does one thing to this land, and nothing in a fight ---- */
+const E3W=E3N.wind,WDG={east:'East wind',south:'South wind',west:'West wind',north:'North wind'},
+ WDT={east:()=>'An event you used in this land can be used again',south:()=>'Choose 1 of '+E3W.show+' new events. It comes to where you beat an opponent',west:()=>'The next '+E3W.free+' things you would pay actions for in this land are free',north:()=>'Blow any opponent away, even an elite. A victory without rewards'};
+function acN(){return G&&G.web&&G.web.fr>0?99:G.act}
+function acPay(n){if(G.web&&G.web.fr>0)G.web.fr--;else G.act-=n}
+const wdUsed=()=>G.web.nodes.filter(n=>EV[n.t]&&n.id!=G.pos&&(n.done||n.used&&n.used.t)),wdFoes=()=>G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared),
+ wdFree=()=>{const me=mkNode(),d=n=>Math.hypot(n.x-me.x,n.y-me.y);return G.web.nodes.filter(n=>n.t=='fight'&&n.cleared&&!n.el).sort((a,b)=>d(a)-d(b))},
+ wdP=k=>k=='occult'?OCP:EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok())&&(k!='occult'||!evMet()));
+/* South: the same chances as on a new map, one after the other; kept, so that looking twice shows the same three */
+function wdThree(nd){if(!nd.so){let L=wdNew();nd.so=[];while(L.length&&nd.so.length<E3W.show){let x=Math.random()*L.reduce((s,k)=>s+wdP(k),0),i=0;while(i<L.length-1&&(x-=wdP(L[i]))>=0)i++;nd.so.push(L[i]);L.splice(i,1)}}return nd.so}
+const wdWhy={east:()=>wdUsed().length?'':'You have not used another event here yet.',south:()=>!wdFree().length?'You have not beaten a regular opponent here yet.':wdNew().length?'':'Every event is here already.',west:()=>'',north:()=>wdFoes().length?'':'Nobody is left here.'};
+/* what there is to choose from: [node or kind, name, what it is, picture] */
+const wdEvL=(k,n)=>[n||k,evInfo(k)[0],EV[k].n+'. '+(EVTIP[k]||''),LOCN[k][0]+(NMD[RLM()]==null||RLM()=='act3'?'':`<img src="art/game/places/${RLM()}_${k}.webp" alt="" draggable="false" onerror="this.remove()">`)];
+function wdList(g){if(g=='east')return wdUsed().map(n=>wdEvL(n.t,n));if(g=='south')return wdThree(mkNode()).map(k=>wdEvL(k));return wdFoes().map(n=>{const f=fo(n.o);return [n,f.n,n.el?'Elite':'Opponent',NMED(n)||f.ic]})}
+const WDQ={east:'Which event do you want to use again?',south:'Which event do you want in this land?',north:'Who gets blown away?'};
+/* a spot made new: only what the map gave it stays. The land is a new object, so the painted map is drawn again */
+function wdFresh(n,t){const q={id:n.id,t,x:n.x,y:n.y,adj:n.adj,used:{}};if(n.on)q.on=n.on;G.web.nodes[n.id]=q;G.web={...G.web}}
+function wdBlow(g,i){const nd=mkNode(),L=g=='west'?[]:wdList(g),x=L[i];if(nd.used.t||wdWhy[g]()||g!='west'&&!x)return render();G.web.wind=g;let m;
+ if(g=='west'){G.web.fr=(G.web.fr||0)+E3W.free;m=WDT.west()+'.'}
+ if(g=='east'){if(x[0].t=='oracle'&&G.web.osw){G.web.osw=0;G.web.orc=null}/* who waits was changed: ask again */wdFresh(x[0],x[0].t);m=x[1]+' can be used again.'}
+ if(g=='south'){const k=x[0],to=wdFree()[0];wdFresh(to,k);G.web.ev=G.web.ev.concat(k);if(k=='occult')G.web.oc=1;m=x[1]+' has come to this land, where you beat '+fo(to.o).n.replace(/^The /,'the ')+'.'}
+ if(g=='north'){const n=x[0],h=G.mkHunt&&!n.el&&n.o==G.mkHunt.o;n.cleared=1;n.blown=1;G.fi++;if(h)G.mkHunt=0;m=x[1]+(/s$/.test(x[1])?' are':' is')+' gone with the wind. You have '+G.fi+' victor'+(G.fi==1?'y':'ies')+' in this land.'+(h?' The hunt is off.':'');
+  if(G.fi>=FLOORS&&!G.gift){G.gift=1;G.act+=2}/* the gift for the fourth victory point: the map says it was given */}
+ evEnd(m)}
+{const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);if(G&&G.p&&s===G.p)e3Cnt();return r}}
 /* ---- the feast ---- */
 const e3F=k=>(G&&!G.hs&&!G.tut&&!G.sbx&&G.fst3&&G.fst3[k])||0;
 const e3Fl=k=>E3N.feast.full[k]?'Heals you to full. ':'';
@@ -110,10 +129,10 @@ function e3Win(){const p=G.p,h=e3F('honey');if(h){p.max+=E3N.feast.honeyMax*h;p.
 {const _f=fight;fight=function(){if(G&&G.p){G.mx3=0;if(G.boss&&oaNow()&&oaNow().k=='hard')oaKeep()}return _f.apply(this,arguments)}}
 for(const n of ['startAct2','startAct3']){const f=n=='startAct2'?startAct2:startAct3,g=function(){const r=f.apply(this,arguments);if(G.oaA){G.act+=G.oaA;G.oaA=0;render()}return r};if(n=='startAct2')startAct2=g;else startAct3=g}
 /* the opening deal: the companion is already there, then the cards */
-{const _d=ftDeal;ftDeal=function(){const r=_d.apply(this,arguments);if(G.hs||G.tut||G.sbx)return r;const p=G.p,b=E3N.feast.bread*e3F('bread'),w=wdNow();
+{const _d=ftDeal;ftDeal=function(){const r=_d.apply(this,arguments);if(G.hs||G.tut||G.sbx)return r;const p=G.p,b=E3N.feast.bread*e3F('bread');
  if(G.cmp){enter(p,cpCard(G.cmp.n,G.cmp.l||0));if(G.cmp.n=='clever')draw(p,E3N.comp.draw);ledNote(p,cpNm()+' is at your side')}
  if(b){draw(p,b);ledNote(p,'Bread from the feast: '+b+' extra cards')}
- if(w)ledNote(p,WDN[w].n+': '+WDN[w].t());return r}}
+ return r}}
 /* ---- what each place offers ---- */
 {const _o=evOpts;evOpts=function(nd){if(!E3T.includes(nd.t))return _o.apply(this,arguments);const p=G.p,F=E3N.feast,N='Nothing';
  if(nd.t=='star')return[['power','Power',N,'Choose 1 of 3 Legendaries found nowhere else',''],['mast','Mastery',N,'Upgrade every Common card in your deck once',e3Com().length?'':'You have no Common card that can be upgraded.'],['life','Life',N,'+'+E3N.star.life+' max life, and heal to full','']];
@@ -121,7 +140,7 @@ for(const n of ['startAct2','startAct3']){const f=n=='startAct2'?startAct2:start
  if(nd.t=='river')return[['drink3','Drink',N,'Remove as many cards as you like, even curses that can\'t be removed anywhere else. You must keep '+E3N.river.min,p.recs.length<=E3N.river.min?'Your deck is too small.':'']];
  if(nd.t=='comp')return G.cmp?[['again','Welcome '+cpNm()+' back',N,cpNm()+' gets +'+E3N.comp.grow+'/+'+E3N.comp.grow+' for the rest of the journey','']]:Object.keys(CPN).map(k=>['n'+k,cpNm(k),N,CPN[k].a+'/'+CPN[k].d+'. '+CPN[k].t+'It starts every fight on your battlefield','']);
  if(nd.t=='oath')return e3Oaths(nd).map(k=>['o'+k,OAT[k].n,OAT[k].t(),OAT[k].r(),OAT[k].ok()?'':'You can no longer swear this.']);
- return Object.keys(WDG).map(g=>['g'+g,WDG[g],N,'In every fight in this land, '+wdOf(g).map(k=>WDN[k].t()).join(', or '),''])}}
+ return Object.keys(WDG).map(g=>['g'+g,WDG[g],N,WDT[g](),wdWhy[g]()])}}
 const e3Com=()=>G.p.recs.filter(r=>RAR[r.id]=='C'&&mkUpgable(r));
 {const _s=evStart;evStart=function(k){const nd=mkNode(),p=G.p;if(!E3T.includes(nd.t))return _s.apply(this,arguments);const u=nd.used||(nd.used={}),o=evOpts(nd).find(x=>x[0]==k);if(u.t||!o||o[4])return render();
  if(k=='power')return evGo({e3:'st'});
@@ -132,19 +151,19 @@ const e3Com=()=>G.p.recs.filter(r=>RAR[r.id]=='C'&&mkUpgable(r));
  if(k=='again'){G.cmp.l=(G.cmp.l||0)+E3N.comp.grow;return evEnd(cpNm()+' is stronger than you remember: +'+G.cmp.l+'/+'+G.cmp.l+' in all.')}
  if(nd.t=='comp'){G.cmp={n:k.slice(1),l:0};return evEnd(cpNm()+' will start every fight at your side.')}
  if(nd.t=='oath'){G.web.oath={k:k.slice(1),n:0,st:'on',c:e3Rest()};return evEnd('You swear it. '+o[2]+'. The reward: '+o[3]+'.')}
- evGo({e3:'wd',g:k.slice(1)})}}
+ if(k=='gwest')return wdBlow('west');evGo({e3:'wd',g:k.slice(1)})}}
 /* ---- choosing cards: st = a card of the star, rm = remove (the river, The Few), cp = copy (The Pilgrim). The last two may open on the map, so they never ask what place this is ---- */
 const e3On=()=>!!(G&&G.phase=='evt'&&G.evs&&G.evs.e3),e3Cp=r=>LORE[r.id]!='Curse'&&RAR[r.id]!='L'&&!evOnly(r);
 function e3Map(m){G.evs=0;G.lib=0;G.phase='map';G.hubMsg=m||'';render()}
 function e3Bt(b){const S=G.evs,p=G.p,i=+b.slice(3);
- if(S.e3=='wd'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}const k=b.startsWith('evp')&&wdOf(S.g)[i];if(!k)return;G.web.wind=k;return evEnd(WDN[k].n+' rises. In every fight in this land, '+WDN[k].t()+'.')}
+ if(S.e3=='wd'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}if(b.startsWith('evp'))wdBlow(S.g,i);return}
  if(S.e3=='st'){if(b=='evb'){G.evs=0;G.phase='loc';return render()}const id=b.startsWith('evp')&&E3ST[i];if(!id)return;p.recs.push(nrMk(id));return evEnd(D[id][0]+' joins your deck.')}
  if(S.e3=='rm'){if(b.startsWith('evc')){const r=p.recs[i];if(!r||!S.river&&evBound(r))return;const j=S.sel.indexOf(i);if(j>=0)S.sel.splice(j,1);else if(S.sel.length<S.max)S.sel.push(i);return render()}
   if(b=='evb'){if(S.river){G.evs=0;G.phase='loc';return render()}return e3Map()}
   if(b!='evk'||!S.sel.length)return;const n=S.sel.length;p.recs=p.recs.filter((r,j)=>!S.sel.includes(j));const m=n+' card'+(n==1?' is':'s are')+' gone for good. '+p.recs.length+' are left.';return S.river?evEnd(m):e3Map(m)}
  if(S.e3=='cp'){if(b=='evb')return e3Map();const r=b.startsWith('evc')&&p.recs[i];if(!r||!e3Cp(r))return;p.recs.push({...r});return e3Map('There are two of '+D[r.id][0]+' now.')}}
 function e3Render(){const S=G.evs,p=G.p,B=(b,t,d)=>`<button class="b" data-b="${b}"${d?' disabled':''}>${t}</button>`,all=()=>p.recs.map((r,i)=>({i,r,c:mk(r.id,r)})).sort((a,b)=>rsort(a.c,b.c));let ttl,sub,h;
- if(S.e3=='wd'){ttl=WDG[S.g];return void(document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(#24343a,#0c1418)"><div class="ovt locttl mkttl">${ttl}</div><div class="dsub mkline">It blows for you and for your opponents.</div><div class="mkdeals">${wdOf(S.g).map((k,j)=>`<div class="mkdeal"><div class="mkk">${WDN[k].n}</div><div class="mkg"><span>You get</span>In every fight in this land, ${WDN[k].t()}${WDN[k].k?'<div class="e3k">'+KWL[WDN[k].k]+'</div>':''}</div>${B('evp'+j,'Choose')}</div>`).join('')}</div><div class="hub">${B('evb','Back')}</div></div>`)}
+ if(S.e3=='wd')return void(document.getElementById('app').innerHTML=`<div class="dft locscr loc-camp loc-market loc-event" style="--locbg:linear-gradient(#24343a,#0c1418)"><div class="ovt locttl mkttl">${WDG[S.g]}</div><div class="dsub mkline">${WDQ[S.g]}</div><div class="wll">${wdList(S.g).map((x,j)=>`<button class="wli" data-b="evp${j}"><span class="wlp">${x[3]}</span><span><b>${x[1]}</b><i>${x[2]}</i></span></button>`).join('')}</div><div class="hub">${B('evb','Back')}</div></div>`)
  else if(S.e3=='st'){ttl='Choose one card';sub='Each is found nowhere else. '+B('evb','Back');h=E3ST.map((id,j)=>`<div class="rmw mkw" data-b="evp${j}">${card(mk(id),'v:'+j)}</div>`).join('')}
  else if(S.e3=='rm'){const n=S.sel.length;ttl=S.river?'What do you want to forget?':'The Few: remove up to '+S.max+' cards';sub=(S.river?n+' chosen. '+(p.recs.length-n)+' stay, and at least '+E3N.river.min+' must. ':'')+B('evk',n?'Remove '+n:'Remove',!n)+' '+B('evb',S.river?'Back':'Keep them all');
   h=all().map(x=>{const on=S.sel.includes(x.i);return `<div class="rmw mkw evw${on?' on':''}"${!S.river&&evBound(x.r)?' style="opacity:.35"':` data-b="evc${x.i}"`}>${card(x.c,'v:'+x.i)}${on?'<div class="evo">Goes</div>':''}</div>`}).join('')}
@@ -166,14 +185,17 @@ function e3Chips(){if(!G||G.hs||G.tut||G.sbx||!G.web)return [];const L=[],F=E3N.
  if(e3F('bread'))L.push(['🍞','Bread'+n('bread')+': draw '+F.bread*e3F('bread')+' extra cards at the start of every fight.']);
  if(e3F('wine'))L.push(['🍷','Wine'+n('wine')+': '+F.wine*e3F('wine')+' extra mana on each of your first '+F.wineTurns+' turns.']);
  if(e3F('honey'))L.push(['🍯','Honey'+n('honey')+': after every victory, +'+F.honeyMax*e3F('honey')+' max life and heal '+F.honeyHeal*e3F('honey')+'.']);
- if(WDN[G.web.wind])L.push(['💨',WDN[G.web.wind].n+': '+WDN[G.web.wind].t()+', in every fight in this land.']);
+ if(G.web.fr>0)L.push(['💨','West wind: the next '+(G.web.fr>1?G.web.fr+' things':'thing')+' you would pay actions for in this land '+(G.web.fr>1?'are':'is')+' free.']);
  if(X&&o.st=='on')L.push(['🪨','Your oath, '+X.n+': '+X.t()+'.'+(['haste','patience'].includes(o.k)?' Won: '+o.n+'.':o.k=='glory'?' Defeated: '+e3El()+'.':o.k=='pilgrim'?' Used: '+e3Ev()+'.':'')+' Reward: '+X.r()+'.']);
  if(G.web.oaf)L.push(['🪨','You kept your oath: you go first against the guardian.']);return L}
 if(typeof document!='undefined'&&document.body){
- const _r=render;render=function(){const r=_r.apply(this,arguments);try{document.querySelectorAll('.e3c').forEach(e=>e.remove());const fi=['main','enemy','blockP','dmgP'].includes(G.phase),L=G.phase=='map'||fi?e3Chips():[];
+ const _r=render;render=function(){const r=_r.apply(this,arguments);try{document.querySelectorAll('.e3c').forEach(e=>e.remove());const fi=['main','enemy','blockP','dmgP'].includes(G.phase),L=G.phase=='map'||fi?e3Chips():G.web&&G.web.fr>0&&['loc','mkt'].includes(G.phase)?e3Chips().filter(x=>/^West wind/.test(x[1])):[];
   if(L.length){const d=document.createElement('div');d.className='e3c'+(fi?' fi':'');d.innerHTML=L.map(([i,t])=>`<span tabindex="0" data-stip="${t.replace(/"/g,'&quot;')}" aria-label="${t.replace(/"/g,'&quot;')}">${i}</span>`).join('');document.body.appendChild(d)}}catch(e){}return r};
  const st=document.createElement('style');st.id='pevt3';st.textContent=`
-.e3k{font-size:.82em;font-style:italic;opacity:.8;margin-top:8px}
+.wll{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1120px;margin:10px auto;max-height:58vh;overflow:auto;padding:6px}
+.wli{display:flex;align-items:center;gap:14px;width:520px;max-width:92vw;text-align:left;padding:10px 16px;border:1px solid #a8813f;border-radius:10px;background:#1a1108e0;color:#f6e7bd;font:17px/1.25 var(--fb);cursor:var(--cup,pointer)}.wli:hover,.wli:focus-visible{background:#33210fe8;border-color:#e6c16a}
+.wli b{display:block;font:700 20px/1.2 var(--fd)}.wli i{opacity:.85}.wlp{flex:0 0 62px;height:62px;display:grid;place-items:center;font-size:36px;position:relative}.wlp img{width:62px;height:62px;object-fit:contain}.wlp img[src*="/places/"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid #a8813f;box-sizing:border-box}
+html.ph .wli{width:44vw;padding:5px 9px;font-size:12px}html.ph .wli b{font-size:14px}html.ph .wlp{flex-basis:38px;height:38px}html.ph .wlp img{width:38px;height:38px}
 .wn .evtag.e3t{display:block!important;visibility:visible!important;opacity:1}.wn.m3dk .evtag.e3t{display:none!important}.wn .evtag.e3t.off{opacity:.45}
 body:has(#fxin) .e3c.fi{display:none}
 .e3c{position:fixed;left:22px;top:22px;z-index:901;display:flex;gap:8px}.e3c span{width:42px;height:42px;display:grid;place-items:center;font-size:23px;line-height:1;border-radius:50%;background:#1a1108e0;border:1px solid #a8813f;box-shadow:0 2px 5px #000a}

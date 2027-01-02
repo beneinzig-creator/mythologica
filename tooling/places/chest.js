@@ -50,5 +50,5 @@ try{(()=>{
 html.rmo .cho.go,html.rmo .cho.go *{animation:none!important}`;document.head.appendChild(st);
 })()}catch(e){try{console.warn('chest off',e)}catch(_){}}
 
-/* the wind that blows in this land wears its painted emblem on the map and in fights (the sign list is e3Chips in patch_events3) */
-try{const _c=e3Chips;e3Chips=function(){const w=G&&G.web&&G.web.wind;return _c.apply(this,arguments).map(x=>x[0]=='💨'&&WDN[w]?[`<img src="art/game/places/wind_${w}.webp" alt="" draggable="false" style="width:100%;height:100%;display:block">`,x[1]]:x)}}catch(e){}
+/* the West wind, while it lasts, wears its painted emblem (the sign list is e3Chips in patch_events3) */
+try{const _c=e3Chips;e3Chips=function(){return _c.apply(this,arguments).map(x=>x[0]=='💨'?[`<img src="art/game/places/wind_charge.webp" alt="" draggable="false" style="width:100%;height:100%;display:block">`,x[1]]:x)}}catch(e){}

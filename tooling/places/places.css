@@ -98,9 +98,11 @@ html.plon .dlibw,html.plon .dfl,html.plnk #kdock{display:none!important}
 #plc .st.bigl.bigs .n1{font-size:clamp(20px,4.4vh,46px)}
 #plc .st.bigl .n1 em,#plc .st.bigl .n2 em{font-family:var(--fnm)}
 #plc .st.bigl.b1 .n1,#plc .st.bigl.b2 .n2{margin:0 .3em}
-/* the two winds of a direction (events3.js) */
-#plc .wnd{position:absolute;top:47%;translate:-50% -50%;width:min(34vw,440px);transition:opacity .5s,scale .3s,top .8s}#plc .wnd img{display:block;width:clamp(90px,24vh,230px);margin:0 auto .5em;filter:drop-shadow(0 8px 12px #000c);transition:filter .25s,transform .25s}#plc .wnd b{display:block;font:700 clamp(18px,3.2vh,33px)/1.15 var(--fd2);color:#f0ddb2}#plc .wnd p{margin:.25em 0 0;font:clamp(16px,2.6vh,27px)/1.22 var(--fb2);color:#f6e7c4}#plc .wnd em{display:block;margin-top:.5em;font:italic clamp(13px,2vh,20px)/1.22 var(--fb2);color:#d9ba7c}
-#plc .wnd:hover img,#plc .wnd:focus-visible img{filter:drop-shadow(0 8px 12px #000c) brightness(1.18);transform:scale(1.07)}#plc .wnd:hover b{color:#fff1c8}#plc .wnd.gone{opacity:0!important;pointer-events:none;animation:none}#plc .wnd.pick{pointer-events:none;animation:none}
+/* what a wind can take or bring (events3.js; the rows themselves are .wli in patch_events3) */
+#plc .wnd{transition:opacity .5s}#plc .wnd.gone{opacity:0!important;pointer-events:none;animation:none}#plc .wnd.pick{pointer-events:none;animation:none}
+#plc .wnl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(92vw,1100px);max-height:62vh;overflow:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:6px}
+#plc .wnl .wli{display:flex;align-items:center;gap:14px;width:520px;max-width:88vw;text-align:left;padding:10px 16px;border:1px solid #a8813f;border-radius:10px;background:#1a1108e0;font:clamp(14px,2vh,18px)/1.25 var(--fb2)}#plc .wnl .wli:hover,#plc .wnl .wli:focus-visible{background:#33210fe8;border-color:#e6c16a}#plc .wnl .wli b{font:700 clamp(16px,2.5vh,22px)/1.2 var(--fd2)}#plc .wnl .wli i{display:block}
+@media (max-height:520px){#plc .wnl{max-height:66vh;gap:7px}#plc .wnl .wli{width:44vw;padding:5px 9px;font-size:12.5px}#plc .wnl .wli b{font-size:14px}}
 #plc[data-p=star][data-v=rest] .pbt,#plc[data-p=feast][data-v=rest] .pbt,#plc[data-p=comp][data-v=rest] .pbt,#plc[data-p=winds][data-v=rest] .pbt,#plc[data-p=river][data-v=rest] .pbt{bottom:auto;top:max(14px,2.2vh)}
 #plc .st.bigl .m3{font-family:var(--fnm)}
 #plc[data-p=star] .psp.wr::before{content:'';position:absolute;inset:-14% 4% -22%;z-index:-1;background:radial-gradient(closest-side,#070618c8,#07061880 55%,#0000)}

@@ -554,7 +554,7 @@ function botLoot(nd){evLoot(nd).forEach((x,i)=>{if(x.tk)return;const v=(RATE[x.r
 /* the six events of patch_events3 */
 function botE3(nd){const p=G.p,worst=n=>p.recs.map((r,i)=>i).sort((a,b)=>botRv(p.recs[a])-botRv(p.recs[b])).slice(0,n);
  if(nd.t=='star'){bt('evspower');bt('evp'+[0,1,2].sort((a,b)=>botMkVal(E3ST[b])-botMkVal(E3ST[a]))[0])}
- else if(nd.t=='feast')bt('evswine');else if(nd.t=='comp')bt(G.cmp?'evsagain':'evsnfierce');else if(nd.t=='winds'){bt('evsgsouth');bt('evp1')}
+ else if(nd.t=='feast')bt('evswine');else if(nd.t=='comp')bt(G.cmp?'evsagain':'evsnfierce');else if(nd.t=='winds'){const g=p.life<9&&wdFoes().length?'north':wdUsed().length?'east':'west';bt('evsg'+g);if(g!='west')bt('evp0')}
  else if(nd.t=='river'){bt('evsdrink3');if(G.phase=='evt'){worst(Math.min(5,G.evs.max)).forEach(i=>bt('evc'+i));bt('evk')}}
  else{const o=evOpts(nd).filter(x=>!x[4]);if(o.length)bt('evs'+(o.find(x=>x[0]=='ofew'||x[0]=='oglory')||o[0])[0])}}
 /* a reward of an oath that asks something on the map */
