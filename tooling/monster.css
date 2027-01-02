@@ -28,3 +28,7 @@ html.ph .cd.flc>.flt{font-size:7px;line-height:11px}html.ph .cd.mdr>.mdn{font-si
 .monlc{zoom:1.55}html.ph .monlc{zoom:1}html.ph .monloot{gap:8px}
 /* the choices are bare lettering on the painting (Ben: no brown box) */
 #app .monrow button.b,#app .monrow button.b:hover{background:none;border:0;border-image:none;box-shadow:none;outline-offset:4px;color:#ffe9b8;font-size:21px;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 22px #000}#app .monrow button.b::before,#app .monrow button.b::after{display:none}#app .monrow button.b:hover{color:#fff6da;text-shadow:0 1px 2px #000,0 0 14px #e09a46cc,0 0 26px #000}html.ph #app .monrow button.b{font-size:14px}
+/* the painting that moves (monster_view.js) lies over the still one; while you creep, the words and choices are gone */
+.monc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}.monui,.monft{transition:opacity .45s}.monloc.bz .monui,.monloc.bz .monft{opacity:0;pointer-events:none;transition:opacity .25s}.monloc.bz .monloot{pointer-events:none}.monloot{perspective:1500px}.monloc.nw .monui,.monloc.nw .monft{transition:none!important}
+/* a phone on its side: smaller cards, and the words keep clear of them */
+@media (max-height:520px){.monlc,html.ph .monlc{zoom:.86}.monui{padding:10px 90px 0}.monui .mkline{display:none}.monft{padding:0 16px 12px}.monft .monmsg{font-size:15px;min-height:0}.monrow{margin-top:4px;gap:30px}.mond{font-size:13px;margin-top:2px}#app .monrow button.b{font-size:17px}}

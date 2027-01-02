@@ -93,3 +93,8 @@ html.plon .dlibw,html.plon .dfl,html.plnk #kdock{display:none!important}
 
 /* no explanation pops up over a card that is still on its way */
 #plc.bz .crd,#plc.bz .crd *{pointer-events:none!important}
+/* only the number that changes grows (the Prisoner shows actions and life side by side); a whole sentence (the Fates) grows less, so it stays clear of the corner buttons; and a big 1 must not look like an I */
+#plc .st.bigl.b1 .n2,#plc .st.bigl.b2 .n1{font:inherit;color:inherit}
+#plc .st.bigl.bigs .n1{font-size:clamp(20px,4.4vh,46px)}
+#plc .st.bigl .n1 em,#plc .st.bigl .n2 em{font-family:var(--fnm)}
+#plc .st.bigl.b1 .n1,#plc .st.bigl.b2 .n2{margin:0 .3em}

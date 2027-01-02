@@ -18,7 +18,10 @@ const T=J('E3T');
 // words and places
 ok('eighteen events in all',R(`Object.keys(EV).filter(k=>k!='host').length`)==18);
 for(const r of ['ody','odin','wukong','thoth','act3'])ok(r+': every new place has a name and a line',T.every(t=>R(`EVR['${t}']['${r}'].length==2&&EVR['${t}']['${r}'].every(x=>x.length>3)`)));
-ok('no "run", no "action point", no undefined in their words',T.every(t=>{at(t);const h=R(`app.innerHTML`);return !/undefined|NaN|action point|\brun\b/i.test(h.replace(/<style[\s\S]*?<\/style>/g,''))}));
+ok('no "run", no "action point", no undefined in their words',R('OATHON=1')&&T.every(t=>{at(t);const h=R(`app.innerHTML`);return !/undefined|NaN|action point|\brun\b/i.test(h.replace(/<style[\s\S]*?<\/style>/g,''))}));
+R('OATHON=0');
+// the Oath Stone is put off (Ben, Jan 2 2027): off the map, its rules still hold
+ok('the Oath Stone is off the map',R(`(()=>{for(let i=0;i<150;i++)if(genWeb().ev.includes('oath'))return false;return true})()`));R('OATHON=1');
 // the star
 at('star','ody',7);R(`bt('evslife')`);ok('star, life: +10 max life and full',R('G.p.max==M0+10&&G.p.life==G.p.max&&ND.used.t==1'));R(`bt('evspower')`);ok('star: one wish only',R(`G.phase=='loc'`));
 at('star');R(`bt('evspower')`);ok('star, power: three cards to choose from',R(`G.evs.e3=='st'`)&&R(`E3ST.every(k=>app.innerHTML.includes(D[k][0]))`));R(`bt('evb')`);ok('star, power: Back takes it back',R(`G.phase=='loc'&&!ND.used.t`));R(`bt('evspower');bt('evp1')`);ok('star, power: the card joins',R(`G.p.recs.length==L0+1&&G.p.recs.at(-1).id=='stchild'&&ND.used.t==1`));
@@ -29,21 +32,24 @@ R(`set(9);pl(hv('stchild'))`);ok('Child of the Star: 4/4, Ward, 2 cards',R(`G.p.
 R(`set(9);pt('stheart');pt('hopl',G.e);var x=G.e.bf[0],D0=x.dmg,E0=G.e.life;e3End(G.p)`);ok('Heart of the Star: 1 to the opponent and each army member',R(`G.e.life==E0-1&&x.dmg==D0+1`));R(`set(9);pt('stheart');G.e.life=1;bt('end')`);ok('Heart of the Star: it can win the fight',R(`G.phase=='kleos'`));
 // the feast
 at('feast','ody',5);R(`bt('evsbread')`);ok('feast: healed to full',R('G.p.life==G.p.max'));go();ok('bread: 2 extra cards',R('G.p.hand.length')==J('4+1+2'));
-at('feast');R(`bt('evswine')`);go();{const m=[];for(let i=0;i<5;i++){m.push(R('G.p.mana'));R(`startP()`)}ok('wine: 1 extra mana on the first 3 turns only '+m,m.join()=='3,3,3,2,2')}
+at('feast');R(`bt('evswine')`);go();{const m=[];for(let i=0;i<5;i++){m.push(R('G.p.mana'));R(`startP()`)}ok('wine: 1 extra mana on the first 2 turns only '+m,m.join()=='3,3,2,2,2')}
 at('feast');R(`bt('evshoney')`);go();R(`G.p.life=8`);win();ok('honey: +1 max life and heal 5, once a win',R('G.p.max==M0+1&&G.p.life==13'));R('chk()');ok('honey: never twice for one win',R('G.p.max==M0+1&&G.p.life==13'));
 at('feast');R(`G.fst3={bread:1};bt('evsbread')`);go();ok('a second feast adds up',R('G.p.hand.length')==9);
 // the river
 at('river');R(`G.p.recs.push(nrMk('gdebt'));bt('evsdrink3');for(let i=0;i<99;i++)bt('evc'+i)`);ok('river: never below 8',R('G.evs.sel.length==G.p.recs.length-8'));R(`bt('evb')`);ok('river: Back forgets nothing',R('G.p.recs.length==L0+1&&!ND.used.t'));R(`bt('evsdrink3');bt('evc'+(G.p.recs.length-1));bt('evc0');bt('evc0');bt('evk')`);ok('river: a bound curse can go, and a card clicked twice stays',R(`G.p.recs.length==L0&&!G.p.recs.some(r=>r.id=='gdebt')&&ND.used.t==1`));
 // the companion
+ok('three animals for each hero, 12 names',R(`new Set(Object.values(CPH).flatMap(h=>Object.values(h).map(x=>x[0]))).size`)==12);
 for(const h of ['ody','odin','wukong','thoth']){at('comp',h);R(`bt('evsnsteady')`);go();ok(h+': '+R('cpNm()')+' stands there from the start, 1/5',R(`G.p.bf.length>=1&&TOKE.includes(G.p.bf.find(c=>/^cp/.test(c.id)).id)&&th(G.p.bf.find(c=>/^cp/.test(c.id)))-(G.p.bf.find(c=>/^cp/.test(c.id)).def?2:0)==5&&G.p.recs.length==L0`))}
 at('comp');R(`bt('evsnclever')`);go();ok('clever: 1 extra card',R('G.p.hand.length')==6);win();ok('the companion earns no prestige',R(`!G.kl.some(x=>/^cp/.test(x.c.id))`));go();ok('and is back in the next fight',R(`G.p.bf.filter(c=>/^cp/.test(c.id)).length`)==1);
 at('comp');R(`G.cmp={n:'fierce',l:0};bt('evsagain')`);go();ok('meeting it again: +1/+1',R(`(c=>pwr(c)==4&&th(c)==3&&has(c,'b'))(G.p.bf.find(c=>/^cp/.test(c.id)))`));
 // the winds, for both sides, in this land only
-const wd=k=>{at('winds');R(`bt('evsw${k}')`);go();R(`set(9);var a=pt('hopl'),b=pt('hopl',G.e)`)};
-at('winds');go();R(`set(9);var a=pt('hopl');var P1=pwr(a),H1=th(a)`);
-wd('east');ok('east: +1 power for both sides',R('pwr(a)==P1+1&&pwr(b)==P1+1&&th(a)==H1'));wd('north');ok('north: +2 health for both sides',R('th(a)==H1+2&&th(b)==H1+2&&pwr(a)==P1'));
-wd('west');ok('west: Charge for both sides',R(`has(a,'h')&&has(b,'h')`));R(`set(9);pl(hv('hopl'))`);ok('west: it can attack at once',R(`!G.p.bf[0].sick&&canAtk(G.p.bf[0])`));
-at('winds');R(`bt('evswsouth')`);go();ok('south: 2 cards on your turn',R('G.p.hand.length')==6);R(`G.p.deck=['hopl','hopl','hopl'].map(k=>mk(k));var n0=G.e.hand.length+G.e.deck.length,d0=G.e.deck.length`);R(`bt('end')`);ok('south: 2 cards for your opponent',R('d0-G.e.deck.length')==2);
+const wd=(g,i,k)=>{at('winds');R(`bt('evsg${g}');bt('evp${i}')`);ok(g+' '+i+': '+k+' blows',R(`G.web.wind=='${k}'&&ND.used.t==1`));go();R(`set(9);var a=pt('hopl'),b=pt('hopl',G.e)`)};
+at('winds');R(`bt('evsgwest');bt('evb')`);ok('winds: Back takes the direction back',R(`G.phase=='loc'&&!G.web.wind&&!ND.used.t`));ok('winds: two to each of four directions',R(`Object.keys(WDG).every(g=>wdOf(g).length==2)`));
+for(const [g,i,k,x] of [['west',0,'charge','h'],['west',1,'push','b'],['north',0,'ice','z'],['north',1,'bite','v'],['south',0,'life','d'],['east',0,'dawn','s']]){wd(g,i,k);ok(k+': both sides have it, and nothing else does',R(`kw(a,'${x}')&&kw(b,'${x}')&&!kw(mk('hopl'),'${x}')`))}
+wd('west',0,'charge');R(`set(9);pl(hv('hopl'))`);ok('Charge: it can attack at once',R(`!G.p.bf[0].sick&&canAtk(G.p.bf[0])`));
+wd('north',0,'ice');R(`b.dmg=99;sweep()`);ok('Resilient: it survives the first time',R(`G.e.bf.includes(b)`));R(`b.dmg=99;sweep()`);ok('Resilient: and not the second',R(`!G.e.bf.includes(b)`));
+wd('east',1,'soul');R(`var h0=G.p.hand.length,e0=G.e.deck.length;a.dmg=99;b.dmg=99;sweep()`);ok('souls: each side draws for its own dead',R(`G.p.hand.length==h0+1&&G.e.deck.length==e0-1`));
+wd('south',1,'rich');go();ok('harvest: 2 cards on your turn',R('G.p.hand.length')==6);R(`G.p.deck=['hopl','hopl','hopl'].map(k=>mk(k));var d0=G.e.deck.length`);R(`bt('end')`);ok('harvest: 2 cards for your opponent',R('d0-G.e.deck.length')==2);
 R(`G.web=genWeb()`);ok('the wind stays behind in its land',R('!wdNow()'));
 // the oaths
 const oa=k=>{at('oath');R(`ND.oa=['${k}'];bt('evso${k}')`)};
@@ -59,5 +65,5 @@ oa('glory');R(`var EL=G.web.nodes.filter(n=>n.el)`);const elw=i=>R(`G.elt=EL[${i
 oa('pilgrim');R(`G.web.nodes.filter(n=>EV[n.t]&&n.t!='oath').slice(0,5).forEach(n=>{n.used={t:1};n.done=1});bt('hdone')`);ok('pilgrim: five events, then a copy',R(`G.web.oath.st=='kept'&&G.phase=='evt'&&G.evs.e3=='cp'`));R(`var L1=G.p.recs.length,q=G.p.recs.findIndex(e3Cp);bt('evc'+q)`);ok('pilgrim: the copy joins',R(`G.p.recs.length==L1+1&&G.phase=='map'&&G.p.recs.at(-1).id==G.p.recs[q].id&&G.p.recs.at(-1)!==G.p.recs[q]`));
 oa('haste');R(`G.web.oath.n=1`);go(1);win();R(`var OA=G.oaA;startAct2()`);ok('actions won from the guardian wait in the next land',R('OA==3&&G.act==5&&!G.oaA'));R(`A2R=''`);
 // saved and loaded, and left alone in duels and lessons
-at('comp');R(`bt('evsnfierce');G.web.wind='east';G.fst3={wine:1};G=JSON.parse(JSON.stringify(G))`);go();ok('all of it survives a save',R(`G.p.mana==3&&wdNow()=='east'&&G.p.bf.some(c=>/^cp/.test(c.id))`));R(`G.hs={h:['ody','odin']}`);ok('none of it reaches a duel',R(`!wdNow()&&!e3Wine()&&!e3Chips().length`));
+at('comp');R(`bt('evsnfierce');G.web.wind='bite';G.fst3={wine:1};G=JSON.parse(JSON.stringify(G))`);go();ok('all of it survives a save',R(`G.p.mana==3&&wdNow()=='bite'&&G.p.bf.some(c=>/^cp/.test(c.id))`));R(`G.hs={h:['ody','odin']}`);ok('none of it reaches a duel',R(`!wdNow()&&!e3Wine()&&!e3Chips().length`));
 console.log(f?'FAILS '+f:'ALL OK '+n);process.exit(f?1:0);

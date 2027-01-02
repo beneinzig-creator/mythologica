@@ -89,4 +89,4 @@
  function fatFrame2(dt){dustPut(dt);if(!fw||!tcv)return;const w=Math.round(V.W),h=Math.round(V.H);if(tcv.width!=w||tcv.height!=h){tcv.width=w;tcv.height=h}const x=tcv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';const hot={sell:0,tight:0,weave:0};for(const s of spots)if(s.seat in hot&&!s.off&&view=='rest')hot[s.seat]=s.v||0;ftx().draw(x,hot);tcv.style.filter=V.cam.dim>.02?`brightness(${(1-V.cam.dim).toFixed(2)}) blur(${(V.cam.b*.8).toFixed(1)}px)`:''}
  async function fatDo2(k){const o=evOpts(nd()).find(x=>x[0]==k);if(!o||o[4])return;const me=busy={},my=seq,ok=()=>my==seq&&busy===me,a=ftOdds();spotsOff(1);btns([]);say(C.ttl,'');used().th=k;await ftx().do(ftSeat(k),ok);if(!ok())return;
   await fatSay(k,a);
-  if(!ok())return;$('.st').classList.remove('bigl');spotsOff(0);busy=0;act('evs'+k)}
+  if(!ok())return;$('.st').classList.remove('bigl','bigs');spotsOff(0);busy=0;act('evs'+k)}
