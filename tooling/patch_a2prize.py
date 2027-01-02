@@ -28,7 +28,7 @@ _a2("Act II is complete.</div><div style=\"opacity:.8\">Act III awaits","Act II 
 _a2("url(art/game/scenes/${SC.id}.jpg)","url(art/game/scenes/${SC.id||SC.sub||'s_otg'}.jpg)")
 _a2("SCN[n].id)L.push('art/game/scenes/'+SCN[n].id+'.jpg')","(SCN[n].id||SCN[n].sub))L.push('art/game/scenes/'+(SCN[n].id||SCN[n].sub)+'.jpg')")
 _a2put(r"""
-const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hecate of the Three Roads':'circe','Medusa and the Gorgons':'cicones','King Midas':'hector','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
+const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hecate':'circe','Medusa and the Gorgons':'cicones','King Midas':'hector','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
  'The Drowned of Rán':'jormungandr','The Mountain Trolls':'jotnar','Thjazi, the Eagle-Giant':'hrungnir','The Axe-Age':'wildhunt','The Valkyrie Rebellion':'norns',"Hrym's Longships":'jormungandr',"Angrboda's Children":'fenrir','Níðhöggr, the Corpse-Gnawer':'fafnir','Loki Unbound':'loki','Fenrir, Who Swallows the Sun':'fenrir','Surtr, Who Burns the World':'muspelheim'};
 for(const n in A2SUB)if(SCN[n]&&!SCN[n].id)SCN[n].sub=A2SUB[n];else if(!SCN[n])console.warn('a2: no scene entry',n);
 """)

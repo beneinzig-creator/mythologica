@@ -5,7 +5,7 @@ Hero win rates with the improved bot (BOT=2), whole journeys through Acts I-II. 
 ody   Regular   The Furies                           55% 192
 ody   Regular   Heracles, Driven Mad                 42% 210
 ody   Regular   The Automatons of Hephaestus         59% 172
-ody   Regular   Hecate of the Three Roads            49% 149
+ody   Regular   Hecate                               49% 149
 ody   Regular   Medusa and the Gorgons               59% 194
 ody   Regular   King Midas                           46% 142
 ody   Elite     Artemis and Apollo                   42% 95

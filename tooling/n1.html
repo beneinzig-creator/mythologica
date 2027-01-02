@@ -14807,7 +14807,7 @@ F('hctab',{c:1,t:'Target army member gets -2/-2 permanently.',fx:(s,o,t)=>{t.pa-
 F('hctor',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(13)});A2WEAR.hctor=x=>(has(x,'f')?3:0)+a2Body(x);
 F('hcpil',{c:1,t:'Whenever you take a road, gain 1 life.',road:s=>fGain(s,1),ai:s=>s.bf.some(x=>x.id=='hcpil')?null:{s:17}});
 AIDK.hcroad={a2:1,agg:1,d:1.6,k:.5,l:.6,fod:['hcgal','hcstr'],want:e=>['hchec']};
-a2Foe('ody','en',{n:'Hecate of the Three Roads',ic:'🌒',l:14,mt:'hcroad',bg:['#0a0a16','#5a4a7a'],
+a2Foe('ody','en',{n:'Hecate',ic:'🌒',l:14,mt:'hcroad',bg:['#0a0a16','#5a4a7a'],
  d:'hchec:2,hcmed,hchecu,hchnd:2,hcgal:2,hcemp:2,hcstr:2,hcmoon,hcsup:2,hctab,hctor,hcpil',
  hint:'Every turn she takes the next of three roads: Torches, Keys, then Hounds. You always know which one is coming, so keep your best army member healthy when the torches are next.',
  lore:"Hecate is older than Olympus. When Zeus shared out the world he took something from every one of the old gods, but he let her keep a piece of all three parts: the sky, the earth and the sea. She never asked for a palace. She lives where roads meet, and that is where people go at night when they want something they can't ask for in a temple. Medea did. Circe did, and some say she is Hecate's daughter. So when Odysseus comes to a place where three roads meet, there is already a light there, and then there are two, and dogs. She doesn't mind him. She only wants to know which way he is going, and she has the key to every one of them."});
@@ -15629,7 +15629,7 @@ Object.assign(TS,{pzbolt:'x',pzgleip:'x',pzvial:'c'});
 {const _l=launch;launch=function(s,S){const r=_l.apply(this,arguments);try{for(const a of S)if(s.bf.includes(a)&&s.bf.some(x=>isId(x,'pzsword')&&x.on===a.u)){a.dmg+=1;log("Surtr's Sword burns "+fNm(a)+': 1 damage.')}}catch(e){}return r}}
 function a2Prize(){try{const b=G&&G.a2&&G.a2===G.ch&&A2O[G.ch]&&G.boss&&A2O[G.ch].bo.includes(G.bi)&&BOSS[G.bi];return b?A2PZ[b.n.split(',')[0]]||null:null}catch(e){return null}}
 {const _s=startAct3;startAct3=function(){const z=a2Prize();if(z)G.p.recs.push(nrMk(z));const r=_s.apply(this,arguments);if(z){G.hubMsg='<b>'+D[z][0]+'</b> joins your deck. '+(G.hubMsg||'');render()}return r}}
-const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hecate of the Three Roads':'circe','Medusa and the Gorgons':'cicones','King Midas':'hector','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
+const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hecate':'circe','Medusa and the Gorgons':'cicones','King Midas':'hector','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
  'The Drowned of Rán':'jormungandr','The Mountain Trolls':'jotnar','Thjazi, the Eagle-Giant':'hrungnir','The Axe-Age':'wildhunt','The Valkyrie Rebellion':'norns',"Hrym's Longships":'jormungandr',"Angrboda's Children":'fenrir','Níðhöggr, the Corpse-Gnawer':'fafnir','Loki Unbound':'loki','Fenrir, Who Swallows the Sun':'fenrir','Surtr, Who Burns the World':'muspelheim'};
 for(const n in A2SUB)if(SCN[n]&&!SCN[n].id)SCN[n].sub=A2SUB[n];else if(!SCN[n])console.warn('a2: no scene entry',n);
 /* ---- who can be played ---- */

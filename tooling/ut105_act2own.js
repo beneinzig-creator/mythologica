@@ -70,7 +70,7 @@ R(`T0('ody','zwar');var a=P(G.e,'zares'),p0=pwr(a),s=sml();KILL(s)`);ok('Ares gr
 R(`T0('ody','zbolt');var b=big(),s=sml();for(let i=0;i<5;i++)UP()`);ok('Zeus: nothing for five turns',R(`G.p.bf.includes(b)`));R(`UP()`);ok('then the Thunderbolt takes the strongest and 2 life',!R(`G.p.bf.includes(b)`)&&R(`G.p.life`)==18);
 R(`T0('ody','auforge');var h=P(G.e,'auhound');for(let i=0;i<3;i++)ENDT()`);ok('Automatons run down after three turns',R(`h.stn`)=='stop');R(`CAST('auichor')`);ok('Fresh Ichor winds them up again for mana',!R(`h.stn`)&&R(`G.e.mana`)==2);
 // ---- King Midas and Hecate ----
-ok('Midas and Hecate stand in for Nemesis and Hermes',R(`A2O.ody.en.some(f=>f.n=='King Midas')&&A2O.ody.en.some(f=>f.n=='Hecate of the Three Roads')&&!A2O.ody.en.some(f=>/Hermes|Nemesis/.test(f.n))`));
+ok('Midas and Hecate stand in for Nemesis and Hermes',R(`A2O.ody.en.some(f=>f.n=='King Midas')&&A2O.ody.en.some(f=>f.n=='Hecate')&&!A2O.ody.en.some(f=>/Hermes|Nemesis/.test(f.n))`));
 R(`T0('ody','mitouch');var b=big(),s=sml(),p0=pw(b),h0=th(b),v0=sv(b);UP()`);ok('Midas: the strongest turns to gold: -2/+1, offers for 1 more',R(`b.gdn`)==1&&R(`p0-pw(b)`)==2&&R(`th(b)-h0`)==1&&R(`sv(b)-v0`)==1,R(`[p0,pw(b),h0,th(b),v0,sv(b)]`));
 ok('only one at a time',!R(`s.gdn`));R(`UP()`);ok('the next one a turn later, and never twice',R(`s.gdn`)==1&&R(`p0-pw(b)`)==2);
 R(`var m=P(G.e,'miking')`);ok('the King grows with the gold in play',R(`pwr(m)`)==6);

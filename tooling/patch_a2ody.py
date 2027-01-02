@@ -181,7 +181,7 @@ F('hctab',{c:1,t:'Target army member gets -2/-2 permanently.',fx:(s,o,t)=>{t.pa-
 F('hctor',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(13)});A2WEAR.hctor=x=>(has(x,'f')?3:0)+a2Body(x);
 F('hcpil',{c:1,t:'Whenever you take a road, gain 1 life.',road:s=>fGain(s,1),ai:s=>s.bf.some(x=>x.id=='hcpil')?null:{s:17}});
 AIDK.hcroad={a2:1,agg:1,d:1.6,k:.5,l:.6,fod:['hcgal','hcstr'],want:e=>['hchec']};
-a2Foe('ody','en',{n:'Hecate of the Three Roads',ic:'🌒',l:14,mt:'hcroad',bg:['#0a0a16','#5a4a7a'],
+a2Foe('ody','en',{n:'Hecate',ic:'🌒',l:14,mt:'hcroad',bg:['#0a0a16','#5a4a7a'],
  d:'hchec:2,hcmed,hchecu,hchnd:2,hcgal:2,hcemp:2,hcstr:2,hcmoon,hcsup:2,hctab,hctor,hcpil',
  hint:'Every turn she takes the next of three roads: Torches, Keys, then Hounds. You always know which one is coming, so keep your best army member healthy when the torches are next.',
  lore:"Hecate is older than Olympus. When Zeus shared out the world he took something from every one of the old gods, but he let her keep a piece of all three parts: the sky, the earth and the sea. She never asked for a palace. She lives where roads meet, and that is where people go at night when they want something they can't ask for in a temple. Medea did. Circe did, and some say she is Hecate's daughter. So when Odysseus comes to a place where three roads meet, there is already a light there, and then there are two, and dogs. She doesn't mind him. She only wants to know which way he is going, and she has the key to every one of them."});
