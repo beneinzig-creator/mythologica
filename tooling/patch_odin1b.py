@@ -55,7 +55,7 @@ F('rhook',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},a
 F('rlamp',{c:1,t:'Whenever an army member drowns, your opponent loses 2 life and you draw a card.',drowned:(s,o)=>{fHurt(o,2,'Another guest for the gold-lit hall. ');draw(s,1)},ai:s=>s.bf.some(x=>x.id=='rlamp')?null:{s:19}});
 F('rharp',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.rharp=x=>a2Body(x);
 AIDK.rnet={a2:1,agg:0,d:1.1,k:.8,l:1.3,fod:['roarm','rkol'],want:e=>['rran']};
-{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol:2,rhro:2,rblo:2,rhim:2,roarm:2,rgull,rgold:2,rdrag,rhook:2,rlamp,rharp'),
+{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol,rhro:2,rblo:2,rhim,roarm:2,rgull,rgold:2,rdrag,rhook,rlamp,rharp'),
  hint:"The net takes your strongest army member, and three turns later it drowns. Kill any one of Rán's army members in time, and it comes up again.",
  lore:"Nobody dies at sea in the north. They are only collected. Rán walks along the bottom with her net, and when she feels a weight in it, she doesn't pull. She waits. Her husband brews the beer, and her nine daughters are the waves, each with her own name and her own way of taking hold of a ship. It is said to be a very good party. Odin has drunk there himself, in a hall lit by gold, and he noticed that all the other guests had wet hair."};
  LB.foes[x.n]=x.lore;D.rnet[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
@@ -66,8 +66,8 @@ a2D('G',{
  tking:['The Old Man of Dovre',3,'C',4,5,'','👑',2,'R','Troll king',"King of every troll under the mountain. He has a long nose, a short temper and eleven daughters."],
  tthree:['Three-Headed Troll',3,'C',3,6,'','👹',2,'R','Troll',"The heads don't like each other. They agree on dinner."],
  twife:['Troll-Wife of the Fells',2,'C',2,4,'','👵',1,'U','Troll',"She can smell a visitor through a mile of rock."],
- tbrid:['Troll Under the Bridge',2,'C',3,4,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
- tboy:['Troll Boy',1,'C',1,3,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
+ tbrid:['Troll Under the Bridge',2,'C',2,4,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
+ tboy:['Troll Boy',1,'C',1,2,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
  tcat:['Troll-Cat',1,'C',1,2,'','🐈',1,'U','Creature of a witch',"A ball of yarn and hair that rolls out at night and comes home full of other people's milk."],
  thuld:['Huldra',1,'C',1,3,'','🧝‍♀️',1,'U','Lady of the forest',"She is very beautiful from the front. Don't walk behind her, and don't mention the tail."],
  towl:['Eagle-Owl of the Fells',1,'C',2,1,'f','🦉',1,'C','Night bird',"When it calls, somebody in the mountain is getting dressed."],
@@ -100,7 +100,7 @@ F('trock',{c:1,t:'Deal 2 damage to target army member, or 3 at night.',fx:(s,o,t
 F('tpine',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1 and has Bulldoze.',ai:a2Item(12)});A2WEAR.tpine=x=>x.stn?0:a2Body(x)+(has(x,'f')?3:0);
 F('tcave',{c:1,t:"When the sun comes up, your strongest Troll isn't turned to stone.",ai:s=>s.bf.some(x=>x.id=='tcave')?null:{s:cr(s).some(isTroll)?17:7}});
 AIDK.tnight={a2:1,agg:1,d:1.8,k:.35,l:.6,fod:['tcat','towl'],want:e=>tDay(e)?[]:['tking','tthree']};
-{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife:2,tbrid:2,tboy:2,tcat,thuld,towl:2,tfog:2,trgld:2,trock:2,tpine,tcave'),
+{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife,tbrid:2,tboy:2,tcat,thuld,towl,tfog:2,trgld:2,trock,tpine,tcave'),
  hint:'At night the trolls are bigger than anything you have. Then the sun comes up and they stand there, tapped and made of stone. Hit them then.',
  lore:"They were here before anyone. Before the churches, before the farms, before the first man who chopped down a tree and heard somebody say ouch. Trolls are not clever, and they are not exactly evil. They are only very large, and they don't like noise. Thor used to come through these valleys once a year and thin them out. The one thing they fear more than him is the morning. Look at the mountains when the sun comes up, and count the noses."};
  LB.foes[x.n]=x.lore;D.tnight[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
@@ -111,7 +111,7 @@ a2D('H',{
  jthja:['Thjazi, the Eagle-Giant',4,'C',5,5,'f','🦅',2,'L','Giant of Thrymheim',"He flew with an eagle's wings and a giant's appetite, and he had Idunn in his claws, turned into a nut."],
  jskad:['Skadi, Daughter of Thjazi',3,'C',3,4,'a','🎿',2,'R','Huntress on skis',"When he didn't come home, she put on his helmet and his mail and walked to Asgard to ask about it."],
  jelli:['Elli, Old Age Herself',2,'C',1,4,'','👵',1,'R','Nurse of the giants',"Thor wrestled her and went down on one knee. No one has ever done better."],
- jgang:['Gang, Brother of Thjazi',2,'C',3,4,'','🧌',1,'U','Giant',"When their father died, the brothers divided his gold by the mouthful. Gang has the biggest mouth."],
+ jgang:['Gang, Brother of Thjazi',2,'C',4,4,'','🧌',1,'U','Giant',"When their father died, the brothers divided his gold by the mouthful. Gang has the biggest mouth."],
  jidi:['Idi, the Gold-Mouthed',1,'C',1,3,'','🪙',1,'U','Giant',"You can hear that he's still keeping some of it in his cheek."],
  jlad:['Stable-Boy of Thrymheim',1,'C',2,3,'','🧒',1,'C','Giant',"He looks after the oxen. They are afraid of him."],
  jegl:['Young Eagle of Thrymheim',1,'C',2,1,'f','🦅',1,'C','Eagle',"It sits on the roof and watches the road from Asgard."],
@@ -122,10 +122,10 @@ a2D('H',{
  jstorm:['Wind from His Wings',1,'S',0,0,'','💨',null,'C','Spell',"The doors of the hall blew open, and there was nobody there."],
  jhelm:["The Giant's Helmet",1,'A',0,0,'','🪖',null,'U','Item',"Skadi found it on its hook."]});
 AMU.jhelm={eq:1,p:1,h:3};
-const JNEED=4,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
+const JNEED=5,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
 function jBack(s,o){const t=s.bf.find(x=>isId(x,'jappl'));if(!t)return;s.bf.splice(s.bf.indexOf(t),1);s.idun=0;for(const S of[s,o])for(const x of cr(S))if(x.aged){x.pa+=x.aged;x.aged=0}
  log('Idunn is home. '+(o===G.p?'Your army is':'Their army is')+' young again.')}
-F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 4 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
+F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 5 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
  up:(s,o)=>{const L=cr(o).filter(x=>pw(x)>0);L.forEach(x=>jAge(x,1));if(L.length)log((o===G.p?'Your':'Their')+' army grows older: -1/-0 each.')}});
 TRC.jappl=s=>'Idunn: '+(s.idun||0)+' of '+JNEED+' attacks.';TRCN.jappl='heralds';
 STOK.push(['aged1','Aged','#b0a890',c=>c.aged==1,'It has aged: -1/-0. It is young again when Idunn is won back.'],['aged2','Aged twice','#9a9078',c=>c.aged==2,'It has aged twice: -2/-0. It is young again when Idunn is won back.'],['aged3','Very old','#7a705a',c=>c.aged>=3,'It has aged three times or more. It is young again when Idunn is won back.']);
@@ -145,8 +145,8 @@ F('jgold',{c:0,t:'Gain 1 mana, or 2 if 2 or more opposing army members have aged
 F('jstorm',{c:1,t:'Deal 1 damage to each opposing army member.',fx:(s,o)=>{cr(o).forEach(x=>{x.dmg++});log('Wind from his wings: 1 damage to each opposing army member.')},ai:(s,o)=>{const L=cr(o),k=L.filter(x=>fHp(x)<=1);return L.length>=2||k.length?{s:2+L.length*1.6+k.reduce((n,x)=>n+ev(x)*1.6,0)}:null}});
 F('jhelm',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+3.',ai:a2Item(11)});A2WEAR.jhelm=x=>(x.id=='jelli'?4:0)+a2Body(x);
 AIDK.jappl={a2:1,agg:0,d:1.3,k:.9,l:.9,fod:['jox','jidi'],want:e=>['jthja','jskad']};
-{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:18,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang:2,jidi:2,jlad:2,jegl:2,jox,jwith:2,jpole,jgold:2,jstorm,jhelm'),
- hint:"Your army grows older every turn. Get through to Thjazi in four attacks, and Idunn comes home with the apples.",
+{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:18,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang,jidi:2,jlad,jegl:2,jox,jwith,jpole,jgold:2,jstorm,jhelm'),
+ hint:"Your army grows older every turn. Get through to Thjazi in five attacks, and Idunn comes home with the apples.",
  lore:"The gods grow old like everyone else. They only know a woman with a box of apples. Then Loki, to save his own skin, talked her out through the gate, and an eagle came down and took her. Within days they had grey hair and could not find their keys. The eagle is Thjazi, the richest giant there is, and he sits on his mountain at Thrymheim with the whole youth of the world in a wooden box. He hasn't eaten one. He likes to open the lid sometimes and look at them, and think about Odin trying to get up a flight of stairs."};
  LB.foes[b.n]=b.lore;D.jappl[1]=0;BOSS.push(b);CHARS.odin.bo.push(BOSS.length-1);SCN[b.n]={bg:b.bg}}
 """

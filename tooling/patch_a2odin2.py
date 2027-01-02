@@ -41,7 +41,7 @@ F('nhhal',{c:1,t:'Whenever Níðhöggr eats an army member, your opponent loses 
 F('nhspl',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.nhspl=x=>(has(x,'f')?3:0)+a2Body(x);AMU.nhspl={eq:1,p:2,h:1};
 AIDK.nhroot={a2:1,agg:1,d:1.5,k:.6,l:.6,fod:['nhrat','nhofn'],nosalv:['nidh'],want:e=>['nhgrf','nhgnw']};
 a2Foe('odin','el',{n:'Níðhöggr, the Corpse-Gnawer',ic:'🐲',l:14,mt:'nhroot',bg:['#0a0c08','#4a4a2a'],
- d:'nhrat:2,nhgoin:2,nhgra:2,nhofn:2,nhsva:2,nhgrf:2,nheag:2,nhstg,nhins:2,nhgnw,nhven:2,nhhal,nhspl',
+ d:'nhrat:2,nhgoin,nhgra:2,nhofn,nhsva,nhgrf:2,nheag:2,nhstg,nhins:2,nhgnw,nhven,nhhal,nhspl',
  hint:'He eats the cards you were about to draw, and grows. Hurt him without killing him, and the last one comes back to your hand.',
  lore:"Everything hangs on a tree, and under the tree there is something chewing. It has been chewing since before there were gods. There are other snakes down there too, but he is the one who never stops. When he's tired of wood, he flies to the Corpse-Shore and eats the dead instead. Nobody has ever fought him. It never seemed urgent. Odin hung on that tree once for nine nights, looking down for runes, and when he had looked long enough, he saw that somebody was looking up."});
 
@@ -63,12 +63,12 @@ a2D('R',{
  lkgru:['He Remembers Everyone',1,'E',0,0,'','📜',null,'R','Modifier',"He has a list. You're not at the top, but you are on it."],
  lkfet:['Broken Fetter',1,'A',0,0,'','⛓️',null,'U','Item',"It turned to iron when they tied it. Now it's good for hitting people."]});
 const LKW='fhrzsbdvax';
-function lkShift(s,o){const c=a2Big(s,'lkloki');if(!c)return;const t=strongest(cr(o));if(!t)return;const nw=c.shU!==t.u,b=D.lkloki;c.pa=pw(t)-b[3]-c.ta;c.pd=Math.max(1,th(t))-b[4]-c.td-(c.def?2:0);c.f=[...LKW].filter(k=>(t.f||'').includes(k)||amK(t,k)).join('');c.shU=t.u;c.shN=D[t.id][0];c.dmg=0;c.svd=0;
+function lkShift(s,o){const c=a2Big(s,'lkloki');if(!c)return;const t=strongest(cr(o));if(!t)return;const nw=c.shU!==t.u,b=D.lkloki;c.pa=pw(t)-b[3]-c.ta;c.pd=Math.max(1,th(t))-b[4]-c.td-(c.def?2:0);c.f=[...LKW].filter(k=>(t.f||'').includes(k)||amK(t,k)).join('');c.shU=t.u;c.shN=D[t.id][0];if(nw){c.dmg=0;c.svd=0}else if(c.dmg>=th(c)){c.dmg=Math.max(0,th(c)-1);c.svd=c.dmg}
  log('Loki takes the shape of '+fNm(t)+'.');if(nw)for(const h of fOn(s,'shift'))foH(h).shift(s,o,h)}
 F('lkloki',{ev:4,t:'When he dies, he returns to your hand.',die:(s,o,c)=>{const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);s.hand.push(mk('lkloki'));log('It was never him. Loki returns to '+(s===G.p?'your':'their')+' hand.')}},etb:(s,o)=>lkShift(s,o),ai:s=>fRoom(s)?{s:42}:null});
-F('lkunb',{t:"Loki sits in your army. At the start of your turn and when he enters, he heals and becomes a copy of your opponent's strongest army member: its power, health and keywords.",ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'lkloki'))fSum(s,'lkloki',1,{sick:0})},up:(s,o)=>lkShift(s,o)});
+F('lkunb',{t:"Loki sits in your army. At the start of your turn and when he enters, he becomes a copy of your opponent's strongest army member: its power, health and keywords. If it is someone new, he also heals.",ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'lkloki'))fSum(s,'lkloki',1,{sick:0})},up:(s,o)=>lkShift(s,o)});
 TRC.lkunb=s=>{const c=a2Big(s,'lkloki');return c?(c.shN?'Loki wears the shape of '+c.shN+'.':'Loki wears his own face.'):'Loki is in hand.'};
-STOK.push(['lkshape','Borrowed shape','#8a5ac0',c=>c.id=='lkloki'&&c.shN,'At the start of his side\'s turn, he heals and copies the strongest opposing army member again.']);
+STOK.push(['lkshape','Borrowed shape','#8a5ac0',c=>c.id=='lkloki'&&c.shN,'At the start of his side\'s turn, he copies the strongest opposing army member again. He only heals when it is someone new.']);
 F('lksig',{ev:1.5,t:'While she is in your army, Loki gets +0/+2.',aura:x=>x.id=='lkloki'?[0,2]:[0,0]});
 F('lkfly',{ev:1,t:"When it enters, tap your opponent's weakest untapped army member.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('The fly stings '+fNm(t)+'.')}}});
 F('lksal',{ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
@@ -83,7 +83,7 @@ F('lkgru',{c:1,t:'Whenever Loki takes the shape of someone new, your opponent lo
 F('lkfet',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2.',ai:a2Item(12)});A2WEAR.lkfet=x=>(has(x,'f')?3:0)+(x.id=='lkloki'?-2:0)+a2Body(x);AMU.lkfet={eq:1,p:1,h:2};
 AIDK.lkunb={a2:1,agg:1,d:1.5,k:.5,l:.6,fod:['lksal','lkfly','lkhol'],nosalv:['lkloki'],want:e=>['lkloki','lkfar']};
 a2Foe('odin','el',{n:'Loki Unbound',ic:'🎭',l:13,mt:'lkunb',bg:['#140a14','#5a2a4a'],
- d:'lksig:2,lkfly:2,lksal:2,lkmar:2,lkthk:2,lkval:2,lkfar:2,lkhol,lkkni:2,lkqua,lklip:2,lkgru,lkfet',
+ d:'lksig,lkfly,lksal:2,lkmar:2,lkthk,lkval,lkfar:2,lkhol,lkkni,lkqua,lklip:2,lkgru,lkfet',
  hint:"Loki wears the shape of your strongest army member. He is only as good as the best thing you put on the table.",
  lore:"There was a cave, and three flat stones, and a snake hung above his face. He lay there until the earth shook hard enough. Now he stands in the doorway and stretches his back. He doesn't look angry. He looks like somebody you trust, and it takes you a moment to work out who. He used to be Odin's blood brother; they had mixed it themselves, when they were young and it was funny. You promised, he says, never to take a drink unless there was one for me too. Then he looks at the table to see who you've brought."});
 
@@ -128,7 +128,7 @@ F('fnlau',{c:0,t:'Gain 1 mana, or 2 if 2 or more chains are broken.',ai:a2Mana(s
 F('fncol',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.fncol=x=>x.stn?0:(has(x,'f')?3:0)+a2Body(x);AMU.fncol={eq:1,p:2,h:1};
 AIDK.fnglp={a2:1,agg:1,d:1.6,k:.45,l:.6,fod:['fnswm','fncub'],nosalv:['fnwolf'],want:e=>['fnwrg','fnhwl']};
 a2Foe('odin','bo',{n:'Fenrir, Who Swallows the Sun',ic:'🐺',l:16,mt:'fnglp',bg:['#0c0a0c','#5a3030'],
- d:'fnpac:3,fnswm:2,fncub:2,fnwrg:2,fnmot:2,fncro:2,fnvan,fnhwl:2,fnswd:2,fnlau:2,fncol',
+ d:'fnpac:2,fnswm:2,fncub:2,fnwrg:2,fnmot,fncro:2,fnvan,fnhwl,fnswd,fnlau:2,fncol',
  hint:'Three chains hold him, and hurting him breaks them faster. Once he is loose he swallows your army; wound him deeply and they come back.',
  lore:"They raised him in Asgard because he was small and funny, and only Tyr dared to feed him. Then he was not so small. They told him it was a game: let us tie you up and see if you can get out. Twice he got out. The third time the rope was as soft as a ribbon, and he looked around at their faces, and asked one of them to put a hand in his mouth. It is the same wolf. He isn't evil, he only remembers the game. And he has been told since he was a cub who he's going to eat. So has Odin."});
 
@@ -164,13 +164,13 @@ F('srnot',{c:1,t:"When the fire burns, your opponent's weakest army member takes
 F('srswo',{c:1,t:'Equip ◆1: the army member wearing it gets +3/+0.',ai:a2Item(12)});A2WEAR.srswo=x=>(has(x,'f')?4:0)+a2Body(x);AMU.srswo={eq:1,p:3,h:0};
 AIDK.srfir={a2:1,agg:1,d:2,k:.3,l:.5,fod:['srash'],want:e=>['surtr','srgia']};
 a2Foe('odin','bo',{n:'Surtr, Who Burns the World',ic:'🔥',l:20,mt:'srfir',bg:['#180602','#a0380a'],
- d:'surtr:2,srmus:2,srspk:2,srash:2,srsin:2,srrid:2,srgia:2,srbif,srhea:2,sremb:2,srnot,srswo',
+ d:'surtr:2,srmus:2,srspk:2,srash:2,srsin,srrid,srgia:2,srbif,srhea,sremb:2,srnot,srswo',
  hint:'The fire burns both of you, more and more. Race him, and strike Surtr down when he comes: while he stands, it burns only you.',
  lore:"Before there was earth or sky, there was a fire in the south, and somebody sat next to it with a sword. He has sat there the whole time. He didn't take part in any of it, not the wars and not the drinking, and when Odin made the world, he used a few sparks that had blown away from him. He never asked for them back. He only said that he'd come and get them. Afterwards, they say, the earth comes up again out of the sea, green, and somebody finds the golden game pieces in the grass. But it's not clear who that is."});
 
 /* ========== Jormungandr: the sea gives him more to work with in Act II ========== */
 a2D('U',{
- jhaf:['Hafgufa, the Sea-Mist',3,'C',3,6,'','🐙',2,'R','Sea monster',"Sailors saw two rocks and sailed between them. They were its nose."],
+ jhaf:['Hafgufa, the Sea-Mist',3,'C',3,5,'','🐙',2,'R','Sea monster',"Sailors saw two rocks and sailed between them. They were its nose."],
  jlyn:['Lyngbakr, the Heather-Back',2,'C',1,6,'','🐋',1,'U','Sea monster',"They went ashore to pick berries and make a fire. It had been such a nice island."],
  jsku:['Skua over the Waves',1,'C',2,1,'f','🐦',1,'C','Sea bird',"It waits for the other birds to catch something."],
  joxh:["Hymir's Ox-Head",0,'S',0,0,'','🐂',null,'C','Spell',"Thor used it for bait. It was the biggest ox there was, and it was one bite."],
@@ -186,7 +186,7 @@ F('jfog',{c:1,t:"Whenever an opposing army member returns to your opponent's han
 F('janc',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2 and has Range.',ai:a2Item(11)});A2WEAR.janc=x=>a2Body(x);AMU.janc={eq:1,p:1,h:2,k:'a'};
 F('ouro',Object.assign({},FOE.ouro||{},{end:s=>{s.tideT=0}}));
 AIDK.ouro={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['jsku','jlyn'],want:e=>['jhaf']};
-{const b=BOSS.find(x=>x.n.startsWith('Jörmungandr'));b.hint='After each of your attacks, the coils carry your most expensive attacker back to your hand. Attack with cheap army members, or hit once and hard.';b.d=ids('jsnk:3,jcrw:3,jorm,jhaf:2,jlyn:2,jsku:2,jbck,jgrp:2,jspt,joxh:2,jfog,janc')}
+{const b=BOSS.find(x=>x.n.startsWith('Jörmungandr'));b.hint='After each of your attacks, the coils carry your most expensive attacker back to your hand. Attack with cheap army members, or hit once and hard.';b.d=ids('jsnk:3,jcrw:2,jorm,jhaf:2,jlyn:2,jsku,jgrp,jspt,joxh:2,jfog,janc')}
 """
 _a2put(_A2N2_JS)
 # a person who plays one of these decks in a duel picks the targets: "target opposing army member" or "target army member"

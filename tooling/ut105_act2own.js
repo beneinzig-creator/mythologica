@@ -38,11 +38,11 @@ bad=R(`[...new Set(${NEW}.flatMap(f=>f.d.concat(f.mt||f.trump)))].filter(i=>/pla
 R(`T0('odin','rnet');var b=big(),s=sml();UP()`);ok('Rán: the net takes the strongest',R(`b.stn`)=='net'&&!R(`canAtk(b)`)&&!R(`s.stn`));
 R(`var d=P(G.e,'roarm');KILL(d)`);ok('killing one of hers opens the net',!R(`b.stn`));
 R(`UP();UP();UP();UP()`);ok('otherwise it drowns three turns later',!R(`G.p.bf.includes(b)`));
-R(`T0('odin','tnight');var t=P(G.e,'tbrid')`);ok('trolls: +2/+1 at night',R(`pwr(t)+'/'+th(t)`)=='5/5',R(`pwr(t)+'/'+th(t)`));
-R(`UP();UP();UP()`);ok('the sun turns them to stone, tapped',R(`t.stn+t.tap`)=='sun1'&&R(`pwr(t)`)==3,R(`[t.stn,t.tap,G.e.night]`));
-R(`UP()`);ok('night sets them free',!R(`t.stn`)&&!R(`t.tap`)&&R(`pwr(t)`)==5);
+R(`T0('odin','tnight');var t=P(G.e,'tbrid')`);ok('trolls: +2/+1 at night',R(`pwr(t)+'/'+th(t)`)=='4/5',R(`pwr(t)+'/'+th(t)`));
+R(`UP();UP();UP()`);ok('the sun turns them to stone, tapped',R(`t.stn+t.tap`)=='sun1'&&R(`pwr(t)`)==2,R(`[t.stn,t.tap,G.e.night]`));
+R(`UP()`);ok('night sets them free',!R(`t.stn`)&&!R(`t.tap`)&&R(`pwr(t)`)==4);
 R(`T0('odin','jappl');var b=big(),p0=pw(b);UP();UP()`);ok('Thjazi: everyone ages each turn',R(`p0-pw(b)`)==2);
-R(`for(let i=0;i<4;i++){b.tap=0;G.e.life=40;FIGHT(G.p,[b],{})}`);ok('four attacks that get through bring Idunn home and the years back',R(`pw(b)==p0`)&&!R(`G.e.bf.some(x=>x.id=='jappl')`),R(`[pw(b),p0,G.e.idun]`));
+R(`for(let i=0;i<5;i++){b.tap=0;G.e.life=40;FIGHT(G.p,[b],{})}`);ok('five attacks that get through bring Idunn home and the years back',R(`pw(b)==p0`)&&!R(`G.e.bf.some(x=>x.id=='jappl')`),R(`[pw(b),p0,G.e.idun]`));
 ok('the Wolves keep their rule under their new name',R(`CHARS.odin.en[0].n`)=='The Wolves of Ironwood'&&R(`D.fenr[0]`).startsWith('Mánagarm'));
 // ---- Ragnarok ----
 R(`T0('odin','axage');var b=big(),s1=sml({pa:0,pd:4}),s2=sml({pa:0,pd:5});UP();UP()`);ok('Axe-Age: the two weakest fight every other turn',R(`s1.dmg>0&&s2.dmg>0&&!b.dmg`),R(`[s1.dmg,s2.dmg,b.dmg]`));
@@ -67,7 +67,12 @@ R(`T0('ody','twquiv');var b=big(),s=sml({pd:9});UP()`);ok('Artemis shoots the st
 R(`T0('ody','hrapple');var b=big(),p0=pwr(b);UP()`);ok('Hera: the strongest holds the Apple, +2/+2, and must be attacked',R(`b.apple&&pwr(b)==p0+2&&a2Bait(b)`));
 R(`T0('ody','psea');var s=sml(),b=big(),e=P(G.e,'pbull',{q:1});UP();UP();UP()`);ok('Poseidon: the third rise drowns the weakest on each side',!R(`G.p.bf.includes(s)`)&&R(`G.p.bf.includes(b)`)&&!R(`G.e.bf.includes(e)`));
 R(`T0('ody','zwar');var a=P(G.e,'zares'),p0=pwr(a),s=sml();KILL(s)`);ok('Ares grows with every death',R(`pwr(a)-p0`)==1);
-R(`T0('ody','zbolt');var b=big(),s=sml();for(let i=0;i<4;i++)UP()`);ok('Zeus: nothing for four turns',R(`G.p.bf.includes(b)`));R(`UP()`);ok('then the Thunderbolt takes the strongest and 2 life',!R(`G.p.bf.includes(b)`)&&R(`G.p.life`)==18);
+R(`T0('ody','zbolt');var b=big(),s=sml();for(let i=0;i<5;i++)UP()`);ok('Zeus: nothing for five turns',R(`G.p.bf.includes(b)`));R(`UP()`);ok('then the Thunderbolt takes the strongest and 2 life',!R(`G.p.bf.includes(b)`)&&R(`G.p.life`)==18);
 R(`T0('ody','auforge');var h=P(G.e,'auhound');for(let i=0;i<3;i++)ENDT()`);ok('Automatons run down after three turns',R(`h.stn`)=='stop');R(`CAST('auichor')`);ok('Fresh Ichor winds them up again for mana',!R(`h.stn`)&&R(`G.e.mana`)==2);
+// ---- prizes ----
+for(const[h,b,id]of[['ody','Poseidon','pzwave'],['ody','Ares','pzwar'],['ody','Zeus','pzbolt'],['odin','Fenrir','pzgleip'],['odin','Surtr','pzsword'],['odin','Jörmungandr','pzvial']]){R(`setChar('${h}');newRun();for(let i=0;i<11;i++)pickDraft(0);G.a2='${h}';A2R='${h}';applyRealm('${h}');G.boss=1;G.bi=A2O.${h}.bo.find(i=>BOSS[i].n.startsWith('${b}'));fight();G.phase='victory';var n0=G.p.recs.length;startAct3()`);ok('prize of '+b,R(`G.p.recs.length-n0`)==1&&R(`G.p.recs[G.p.recs.length-1].id`)==id&&R(`G.hubMsg`).includes(R(`D.${id}[0]`))&&R(`EVO.has('${id}')`))}
+R(`T0('ody','twquiv');G.e.bf=[];var a=P(G.e,'spear'),b=P(G.e,'mino',{pd:9});FX.pzwave(G.p,G.e);sweep()`);ok('the wave returns the small and taps the big',!R(`G.e.bf.includes(a)`)&&R(`b.tap`)==1);
+R(`FX.pzgleip(G.p,G.e,b);FX.pzbolt(G.p,G.e,b);sweep()`);ok('the spark destroys',!R(`G.e.bf.includes(b)`)&&R(`G.e.life`)==18);
+R(`var m=P(G.p,'mino');m.tap=1;G.atkd=1;FX.pzwar(G.p,G.e)`);ok('the joy of war: untapped, and a second attack',R(`m.tap+G.atkd`)==0);
 ok('no rule failed on the way',!W.length,W.slice(0,4));
 console.log(`\n${n-f} of ${n} passed`);process.exit(f?1:0);

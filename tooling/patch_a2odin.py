@@ -5,7 +5,7 @@ _A2N_JS=r"""
 /* the two that moved: their giants wait as guardians and elites now, so a captain and a horse take their places */
 a2D('F',{mlogi:['Logi, the Wildfire',3,'C',4,4,'hu','🔥',4,'R','Fire captain',"Loki once raced him at eating. Loki ate all the meat off the bones. Logi ate the meat, the bones and the trough."]});
 F('mlogi',{c:3,a:4,h:4,f:'hu',tag:'fire',t:"When he attacks, each opposing army member with 1 health or less dies.",atk:(s,o)=>{const L=cr(o).filter(x=>fHp(x)<=1);if(L.length){L.forEach(fDestroy);log('Logi eats what is left: '+a2Names(L)+'.');sweep()}}});
-a2D('H',{helho:['Helhest, the Three-Legged Horse',3,'C',4,5,'',"🐴",2,'R','Horse of Hel',"It limps through the village in plague years. You hear it before you see it: one, two, three, and then nothing."]});
+a2D('H',{helho:['Helhest, the Three-Legged Horse',3,'C',4,5,'d',"🐴",2,'R','Horse of Hel',"It limps through the village in plague years. You hear it before you see it: one, two, three, and then nothing."]});
 F('helho',{c:3,tag:'hel',t:'Whenever a corpse is added to Naglfar, it gets +1/+1 permanently.',allyDie:(s,o,c,x)=>{c.pa++;c.pd++},oppDie:(s,o,c,x)=>{if(G.offd===x)return;c.pa++;c.pd++}});
 AIDK.bland.want=e=>['mlogi','surtr','mgnt'];
 {const _a=nagAI;nagAI=function(s){const r=_a.apply(this,arguments);try{if(s===G.e&&!dfOn()){const big=s.hand.find(x=>x.id=='helho'&&cost(x)>s.mana);if(big){const wt=cr(s).find(x=>x.id=='wight'),dr=cr(s).find(x=>x.id=='draug');if(dr&&s.mana+1>=cost(big))offer(s,dr);else if(wt&&s.mana+3>=cost(big))offer(s,wt)}}}catch(e){}return r}}
@@ -46,7 +46,7 @@ F('axwolf',{c:1,t:'Whenever an opposing army member dies, your opponent loses 1 
 F('axaxe',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.axaxe=x=>(has(x,'f')?3:0)+(x.id=='axbro'?2:0)+a2Body(x);
 AIDK.axage={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['axoath','axegg'],want:e=>['axhod','axking']};
 a2Foe('odin','en',{n:'The Axe-Age',ic:'🪓',l:14,mt:'axage',bg:['#160a08','#6a3020'],
- d:'axbro:2,axoath:3,axegg,axhod:2,axking,axbear:2,axrav:2,axquar:2,axhack:2,axsword,axwolf,axaxe',
+ d:'axbro:2,axoath:2,axegg,axhod:2,axking,axbear,axrav:2,axquar,axhack:2,axsword,axwolf,axaxe',
  hint:'Every other turn your two weakest army members fight each other. Keep one alone, or two that can take it.',
  lore:"The seeress said that it would not begin with the wolf. It would begin at home. Three winters come with no summer between them, and the corn fails, and a man counts his sacks and looks over at his brother's. By the time the Fenrir-wolf shakes itself and stands up, there is hardly anyone left for it to eat. These are not monsters. They are farmers and cousins, and some of them still have bread in their pockets. They want to know which side you're on. Then they want to know which side your friend is on."});
 
@@ -90,7 +90,7 @@ F('vaspr',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},a
 F('vacloak',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1 and Flying.',ai:a2Item(12)});A2WEAR.vacloak=x=>(has(x,'f')?0:3)+(isValk(x)&&x.cho?3:0)+a2Body(x);
 AIDK.vachoo={a2:1,agg:0,d:1.4,k:.6,l:1,fod:['vahors','vameb','vaein'],want:e=>['vasig','vahil'],b:S=>-S.filter(x=>x.cho&&cr(G.p).some(b=>!b.tap&&canBlock(b,x))).length*2};
 a2Foe('odin','en',{n:'The Valkyrie Rebellion',ic:'🪽',l:14,mt:'vachoo',bg:['#0e1018','#5a5a80'],
- d:'vasig,vagon:2,vamis:3,vahil,vaein:3,vahors,vameb:2,vashe:2,valoom,vaspil:2,vaspr:2,vacloak',
+ d:'vasig,vagon:2,vamis:2,vahil,vaein:2,vahors,vameb:2,vashe,valoom,vaspil:2,vaspr,vacloak',
  hint:'Each Valkyrie picks out one of your army members and comes back for it two turns later. Bring her down before she does.',
  lore:"Odin gave the orders. This one wins, that one dies, bring me the best of them. Sigrdrifa once let the wrong king live, and for that he put her to sleep behind a wall of fire. Her sisters said nothing. They went on pouring the mead. But the last battle is coming, and everyone in the hall knows how it ends, because he told them himself. So tonight the cups are empty, and the stable is empty. They still choose the best warriors on the field. They have only stopped asking him which side to bring them to."});
 
@@ -131,7 +131,7 @@ F('hyrail',{c:1,t:'Your Ships get +0/+3.',aura:x=>isShip(x)?[0,3]:[0,0],ai:s=>s.
 F('hyhorn',{c:1,t:'Your Frost-Raiders and Berg-Giants get +1/+1 permanently.',fx:s=>{cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').forEach(x=>{x.pa++;x.pd++});log('The horn from the east: +1/+1 for everyone ashore.')},ai:s=>{const n=cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').length;return n>=2?{s:8+n*5}:null}});
 AIDK.hytide={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['hylook','hygull'],want:e=>['hydrg','hyhrym']};
 a2Foe('odin','en',{n:"Hrym's Longships",ic:'⛵',l:14,mt:'hytide',bg:['#081018','#3a5a70'],
- d:'hykar:3,hysne:3,hydrg:2,hyhrym:2,hymate,hylook:2,hygull:2,hyrow:2,hyice:2,hyrail,hyhorn',
+ d:'hykar:2,hysne:2,hydrg:2,hyhrym:2,hymate,hylook:2,hygull,hyrow:2,hyice,hyrail,hyhorn',
  hint:"Ships do nothing until they land, and they lie there tapped. Sink them before their crews jump ashore.",
  lore:"From the east comes Hrym, with a shield in front of his face. He is old even for a giant, and he has spent his life building ships in a place where there is no wood. Nobody asked him what he was going to use them for. When the sea serpent turns over in its sleep and the water climbs up over the fields, every one of them lifts off the ground at the same time. From the beach you see only a row of small lights. You can count them, and you can count how long you have."});
 

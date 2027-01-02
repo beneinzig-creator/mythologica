@@ -48,7 +48,7 @@ F('fumad',{c:1,t:"Hunted army members can't block.",ai:(s,o)=>s.bf.some(x=>x.id=
 A2NB.push(b=>{const s=sideOf(b);return s&&oppOf(s).bf.some(x=>isId(x,'fumad'))&&huntd(b)});
 AIDK.fublood={a2:1,agg:1,d:1.6,k:.3,l:.35,fod:['fukin','fuclyt'],want:e=>['futisi','fualec']};
 a2Foe('ody','en',{n:'The Furies',ic:'🦇',l:14,mt:'fublood',bg:['#14060a','#5a1620'],
- d:'fuclyt:2,fukin:2,fuasp:2,fumega:2,fualec:2,futisi:2,fusong:2,fupool:2,fuscour,fumad',
+ d:'fuclyt:2,fukin,fuasp:2,fumega:2,fualec:2,futisi:2,fusong:2,fupool,fuscour,fumad',
  hint:'Every kill puts a Fury on the killer. Let a small army member do the killing, or strike down the Fury before she wears it out.',
  lore:"Long before there were judges, there were the Furies. They rise from under the earth when blood is spilled, three sisters and a host behind them, and they ask one question only: who did it? Odysseus came home and filled his own hall with dead men. Their fathers have buried them, and some of them have called out a name. The sisters do not care about reasons. They do not hate him, and they cannot be bribed. They will follow whoever did the killing over land and water, until the one who killed is dead, or they are."});
 
@@ -89,7 +89,7 @@ F('hkshirt',{c:1,t:'Deal 2 damage to target army member, yours or an opposing on
 F('hkdone',{c:0,t:'Gain 1 mana for each of your army members that has survived damage.',ai:a2Mana(hkN),fx:s=>a2Gain(s,hkN(s),'A labour done')});
 AIDK.hkmad={a2:1,agg:1,d:1.3,k:.5,l:.7,fod:['hkiol','hkboar','hkbird'],want:e=>['hkhera','hkgery']};
 a2Foe('ody','en',{n:'Heracles, Driven Mad',ic:'🦁',l:15,mt:'hkmad',bg:['#1a0a06','#8a3a1a'],
- d:'hkhera:2,hklion:2,hkhyd:2,hkboar:2,hkbird:2,hkbull,hkgery,hkiol:2,hkclub,hkshirt:2,hkdone:2',
+ d:'hkhera:2,hklion:2,hkhyd:2,hkboar,hkbird:2,hkbull,hkgery,hkiol:2,hkclub,hkshirt,hkdone:2',
  hint:'Everything he brings must attack, and every wound it survives makes it stronger. Wait, block well, and kill in one blow.',
  lore:"He is the strongest man who ever lived, and Hera has hated him since before he was born. When he had a wife and children and was happy, she sent the madness, and when it lifted he had killed them. The labours were his penance. Now Odysseus has angered Olympus, and the queen of the gods remembers how easily Heracles breaks. He does not know where he is. He sees the lion again, and the hydra, and the birds with the bronze wings, and he fights beside them as if they had always been his. He can't stop. Hurting him only makes it worse."});
 
@@ -98,7 +98,7 @@ a2D('W',{
  auforge:['The Forge of Hephaestus',0,'E',0,0,'w','⚒️',null,'R','Opening trump',"Twenty bellows breathe on their own, and golden girls with minds of their own hold up the lame god as he walks."],
  autalo:['Talos',3,'C',6,6,'','🗿',2,'R','Automaton',"He walked around Crete three times a day and threw rocks at ships. One vein ran from his neck to his ankle, closed with a single nail."],
  auhand:['Golden Handmaiden',1,'C',1,3,'','👩',1,'R','Handmaiden of the forge',"Made of gold, and she can think and speak. She notices first when something has stopped."],
- auhound:['Hounds of Gold and Silver',1,'C',3,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
+ auhound:['Hounds of Gold and Silver',1,'C',4,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
  aubull:['Bronze-Hoofed Bulls',2,'C',3,6,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
  aueagl:['The Liver-Eating Eagle',2,'C',3,4,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
  autrip:['Walking Tripod',1,'C',1,2,'','🍲',1,'C','Automaton',"Twenty tables on golden wheels roll to the gods' feast by themselves, and roll home again after."],
@@ -139,7 +139,7 @@ AIDK.auforge={a2:1,agg:1,d:2.2,k:.2,l:.4,fod:['autrip'],want:e=>['autalo'],
   const safe=fCnt(e,'auhand')?1:0;if(L.length<=safe)return 0;const t=weakest(L),g=sv(t)+1,b=e.hand.filter(x=>cost(x)>e.mana&&cost(x)<=e.mana+g&&(()=>{try{const P=planScore(x);return P&&P.s>0}catch(z){return 0}})()).sort((a,b)=>cost(b)-cost(a))[0];
   if(!b&&cr(e).length<AM())return 0;if(!b&&!e.hand.some(x=>D[x.id][2]=='C'&&cost(x)<=e.mana+g))return 0;e._ro++;offer(e,t);if(b)G.eForce=b;return 1}};
 a2Foe('ody','en',{n:'The Automatons of Hephaestus',ic:'⚒️',l:14,mt:'auforge',bg:['#120c08','#8a5a1e'],
- d:'autalo:2,auhand:2,auhound:3,aubull:2,aueagl:2,autrip:2,auceda,aurock:2,auichor:2,aukey,auanvil',
+ d:'autalo:2,auhand:2,auhound:2,aubull:2,aueagl,autrip:2,auceda,aurock,auichor:2,aukey,auanvil',
  hint:'They hit harder than anything their size, and then they run down. Hold out, strike while they stand still, and get rid of the Golden Handmaiden.',
  lore:"Hephaestus was thrown from Olympus twice and lives down in the fire now, where no one laughs at how he walks. He makes things that don't laugh. Dogs of gold and silver, bulls with fire in their mouths, tables that roll to dinner on their own, and Talos, who is as tall as a harbour wall. Poseidon is his uncle, and has asked a favour. They come down the beach all at once, with a sound like a hundred pans. Every one of them has a key in its back, and every key is turning."});
 
@@ -178,7 +178,7 @@ F('hmstone',{c:1,t:'Deal 2 damage to target army member, plus 1 for each card yo
 F('hmcow',{});
 AIDK.hmlight={a2:1,agg:1,d:1.8,k:.3,l:.7,b:S=>{const s=G.e;return s.hmT===hfTk()?0:S.some(x=>hmThief(x)&&!cr(G.p).some(b=>!b.tap&&canBlock(b,x)))?2.5:0},fod:['hmcow','hmspy'],want:e=>['hmgod']};
 a2Foe('ody','en',{n:'Hermes, God of Thieves',ic:'🪽',l:14,mt:'hmlight',bg:['#0c1018','#3a5a7a'],
- d:'hmwing:3,hmcut:2,hmprom:2,hmsisy,hmgod:2,hmspy:2,hmcad,hmsand,hmcap,hmsell:2,hmstone:2,hmcow',
+ d:'hmwing:3,hmcut,hmprom:2,hmsisy,hmgod:2,hmspy,hmcad,hmsand,hmcap,hmsell:2,hmstone,hmcow',
  hint:'His Thieves take a card each time they get through, and hold on to it. Kill the thief and the card comes straight back.',
  lore:"Of all the gods, Hermes was always the kind one. He gave Odysseus the herb against Circe, and he carried the message that set him free. They are even family: his mother's father was the best thief in Greece, and had it from the god himself. So when Hermes sits down on the milestone by the road and smiles, it is hard not to smile back. He says it is nothing personal. His father is angry, and a messenger goes where he is sent. Then he asks what you have in the bag, and you find that it is already open."});
 
@@ -220,7 +220,7 @@ F('mdmeet',{c:1,t:'Target army member turns to stone for 2 turns.',fx:(s,o,t)=>m
 F('mdvial',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+0 and is Venomous.',ai:a2Item(12)});A2WEAR.mdvial=x=>has(x,'v')?0:(isGorg(x)?3:0)+a2Body(x);
 AIDK.mdgaze={a2:1,agg:0,d:1.3,k:.7,l:.8,fod:['mdgrai','mdvip'],want:e=>['mdmedu','mdchry']};
 a2Foe('ody','en',{n:'Medusa and the Gorgons',ic:'🐍',l:14,mt:'mdgaze',bg:['#0c120a','#4a5a32'],
- d:'mdmedu:2,mdsthe:2,mdeury,mdgirl:3,mdvip,mdgrai:2,mdchry,mdhall,mdshat:2,mdtoll:2,mdmeet:2,mdvial',
+ d:'mdmedu:2,mdsthe:2,mdeury,mdgirl:2,mdvip,mdgrai:2,mdchry,mdhall,mdshat,mdtoll,mdmeet:2,mdvial',
  hint:"Whoever fights a Gorgon turns to stone for a while. Send the army member you can spare, keep the strong one's eyes shut, and watch for Shatter.",
  lore:"In the land of the dead, Odysseus turned and ran. He had talked with ghosts all night without fear, but then he thought that Persephone might send up the Gorgon's head, and he would not wait to see it. He was right to run. There are three of them, in a garden at the edge of the world, and nobody there has moved for years. You can walk among the statues and look at the faces. None of them look brave. They look as if someone had called their name."});
 
@@ -264,7 +264,7 @@ F('nmrod',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1, or +3/+2 wh
 F('nmwheel',{c:1,t:'Whenever the Scales strike your opponent, your weakest army member gets +2/+2 permanently.',tipped:s=>{const t=weakest(cr(s));if(t){t.pa+=2;t.pd+=2;log('The wheel turns: '+fNm(t)+' rises (+2/+2).')}},ai:s=>s.bf.some(x=>x.id=='nmwheel')?null:{s:18}});
 AIDK.nmscal={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['nmcroe','nmweigh'],want:e=>['nmnem']};
 a2Foe('ody','en',{n:'The Court of Nemesis',ic:'⚖️',l:13,mt:'nmscal',bg:['#100e14','#5a5068'],
- d:'nmnem:2,nmweigh:2,nmjur:3,nmexec:2,nmgrif:2,nmcroe,nmpool:2,nmtall,nmhub:2,nmeven,nmrod,nmwheel',
+ d:'nmnem:2,nmweigh:2,nmjur:2,nmexec:2,nmgrif,nmcroe,nmpool,nmtall,nmhub:2,nmeven,nmrod,nmwheel',
  hint:'Whoever is ahead gets struck. Keep your army no larger than theirs, and win by a little, not by a lot.',
  lore:"There is a court that no one is summoned to. You are simply in it, one day, when things are going well. Its judge is Nemesis. She sends Narcissus to the pool and Croesus to the fire, and she takes note when a man who has just blinded a Cyclops stands up in his boat and shouts his own name. She isn't angry with Odysseus. She has nothing against luck. She measures, and where someone has more than their share, she takes the rest away."});
 """

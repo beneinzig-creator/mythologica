@@ -745,7 +745,7 @@ const gv=G.gv?`<div class="ov"><div class="ovb"><div class="ovt">${G.gv=='p'?'Yo
 const hqh=G.hq?(G.hdisc?`<div class="ov" style="z-index:120"><div class="ovb"><div class="ovt">Hades: discard a card</div><div class="lib">${p.hand.map(c=>`<div class="rmw" data-hqd="${c.u}">${card(c,'v:'+c.u)}</div>`).join('')}</div></div></div>`:`<div class="ov" style="z-index:120"><div class="ovb"><div class="ovt">Hades offers a card. Draw a card? If you do, you must discard a card.</div><div class="yn"><button class="b" data-b="hqy">Draw</button><button class="b" data-b="hqn">No thanks</button></div></div></div>`):'';const qkh=(G.qp&&G.qk&&ph=='enemy'&&!(G.mode&&G.mode.tgt))?`<div class="ov"><div class="ovb"><div class="ovt">${e.nm} is paused. Cast a quick spell? You have ◆${p.mana} mana.</div><div class="lib">${p.hand.filter(c=>D[c.id][2]=='I').map(c=>`<div style="opacity:${cost(c)<=p.mana?1:.45}">${card(c,'h:'+c.u)}</div>`).join('')}</div><button class="b" data-b="qx">Let ${e.nm} continue</button></div></div>`:'';
 const lib=G.lib?`<div class="ov"><div class="ovb"><div class="ovt">Your library: ${p.deck.length} card${p.deck.length==1?'':'s'}, sorted by rarity, then cost (not draw order)</div><div class="lib">${p.deck.slice().sort(rsort).map(c=>card(c,'v:'+c.u)).join('')||'<p>Your library is empty.</p>'}</div><button class="b" data-b="okl">OK</button></div></div>`:'';
 const mine=ph=='kleos'?(G.kl.map((x,i)=>`<div class="kc">${card(x.c,'k:'+i)}<div class="ko">${x.d?`<em>${koLabel(x.o[x.d-1],x.c)} ✓</em>`:x.o.map((o,j)=>`<button class="b" data-k="${i}:${j}">${koLabel(o,x.c)}</button>`).join('')||(upFull(x.c.rec)?`<em>${UPHAS}</em>`:'')}</div></div>`).join('')||'<p>No survivors earned glory.</p>'):fld(p,'p');
-try{const SC=SCN[e.nm],FO=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:fo(G.rt[G.fi]),BG=(SC&&SC.bg)||(FO||{}).bg||['#0b1820','#1d4452'],R=document.documentElement.style;R.setProperty('--b1',BG[0]);R.setProperty('--b2',BG[1]);R.setProperty('--scn',SC?`url(art/game/scenes/${SC.id}.jpg)`:'none');R.setProperty('--scno',SC?'1':'0');document.documentElement.classList.toggle('scn',!!SC)}catch(e){}
+try{const SC=SCN[e.nm],FO=G.boss?BOSS[G.bi]:G.elt?ELITES[G.elt-1]:fo(G.rt[G.fi]),BG=(SC&&SC.bg)||(FO||{}).bg||['#0b1820','#1d4452'],R=document.documentElement.style;R.setProperty('--b1',BG[0]);R.setProperty('--b2',BG[1]);R.setProperty('--scn',SC?`url(art/game/scenes/${SC.id||SC.sub||'s_otg'}.jpg)`:'none');R.setProperty('--scno',SC?'1':'0');document.documentElement.classList.toggle('scn',!!SC)}catch(e){}
 document.getElementById('app').innerHTML=`<div class="top"><div class="eh"><b title="${e.nm}">${G.hs?'':(G.fi+1)+'. '}${e.nm}</b><span class="hp" data-z="ef"${G.mode&&G.mode.tgt=='xf'?' style="outline:2px dashed #e0b04a;outline-offset:3px;cursor:var(--cup)"':''}>❤ ${e.life}</span><span class="cn" style="margin-left:10px">Army ${cr(e).length}/${AM()}</span><div class="cn" style="margin-top:3px;opacity:.85">◆ Mana ${e.mana}</div>${typeof hsOppBar=='function'?hsOppBar():''}${clkBadge()}<u style="width:${Math.max(0,e.life/e.max*100)}%"></u></div><div class="eHand"${ENB()}>${e.hand.map(c=>'<div class="cb"'+(c.fly>Date.now()?' style="visibility:hidden"':'')+'></div>').join('')}</div><div style="min-width:210px"></div></div><div class="board"><div class="fld fe">${fld(e,'e')}</div><div class="mgap"></div><div class="fld fp">${mine}</div></div><div class="mid">${G.msg||''}<small>${G.log.map(x=>'<span class="lgl">'+x+'</span>').join('')}</small></div><div class="hand">${p.hand.map(c=>card(c,'h:'+c.u)).join('')}</div><div class="me"><b class="pn">${CHN()}</b><div class="orb mj" title="Mana"><i class="mjl"></i>${p.mana}</div><span class="hp" data-z="pf">❤ ${p.life}</span><span class="cn">Army ${cr(p).length}/${AM()}</span>${wkBar()}</div><div class="decks">${gyPile(e,'gye','Enemy graveyard')}<div class="cb pile${e.deck.length?'':' empty'}"${ENB()}><div class="tip">Enemy library: ${e.deck.length} card${e.deck.length==1?'':'s'}</div></div><div class="cb pile mine${p.deck.length?'':' empty'}" data-z="lib"><div class="tip">Your library: ${p.deck.length} card${p.deck.length==1?'':'s'}. Click to view.</div></div>${gyPile(p,'gyp','Your graveyard')}</div><div class="ctl">${b}</div>${lib}${gv}${qkh}${hqh}${G.rv?`<div class="ov"><div class="ovb"><div class="ovt">${G.rvt||e.nm+' plays'}</div><div class="big">${card(G.rv.c,'v:0')}</div><button class="b" data-b="ok">OK</button></div></div>`:''}`}
 function fitTip(fx,dx){fx.style.transform='';const r=fx.getBoundingClientRect(),z=fx.offsetWidth?r.width/fx.offsetWidth:1,H=innerHeight-10,s=r.height>H?H/r.height:1,h=r.height*s,top=Math.max(5,Math.min(r.top,innerHeight-5-h)),dy=(top-r.top)/z,dx2=r.right>innerWidth-6?(innerWidth-6-r.right)/z:(r.left<6?(6-r.left)/z:0),up=fx.classList.contains('up')?'translateX(-50%) ':'';fx.style.transformOrigin='0 0';fx.style.transform=(dy||dx2?up+'translate('+dx2+'px,'+dy+'px) ':'')+(s<1?'scale('+s+')':'')}
 document.onmouseover=ev=>{try{let T=document.getElementById('tip');if(!T){T=document.createElement('div');T.id='tip';document.body.appendChild(T)}const cd=ev.target.closest&&ev.target.closest('.cd'),fx=cd&&cd.querySelector('.fxp');if(!cd||!fx){T.style.display='none';return}
@@ -2396,7 +2396,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'&&typeof gsap!=='un
   try{if(GSOK()&&r){const m=document.querySelector('.mid'),tc=t&&typeof t=='object'&&fxCard(t.u);fxRune(tc?fxCtr(fxRect(tc)):m?fxCtr(fxRect(m)):fxCtr(r),tc?95:120)}}catch(e){}return out}}
  {const _g=gyFly;gyFly=function(s,c){try{if(GSOK()&&!FXS.offering&&isC(c)){const el=document.querySelector('.fld .cd[data-z$=":'+c.u+'"]');if(el)fxCrack(fxRect(el))}}catch(e){}return _g.apply(this,arguments)}}
  {const _fi=flyIn;flyIn=function(c,s){try{if(s===G.p&&!FXH.on)SFX.play('slide')}catch(e){}return _fi.apply(this,arguments)}}
- {const _f=fight;fight=function(){let hold=false;try{hold=GSOK()}catch(e){}if(FXH.on||FXH.q.length)fxRelease(0);if(hold){FXH.on=1;FXH.q=[]}let out;try{out=_f.apply(this,arguments)}catch(e){fxRelease(0);throw e}if(hold){let shown=false;try{if(G.boss||G.elt||(G.e&&FIG[G.e.nm])){fxIntro();shown=!!document.getElementById('fxin')}}catch(e){}if(shown){FXH.shown=1;document.documentElement.classList.add('fxhold')}else fxRelease(0)}return out}}
+ {const _f=fight;fight=function(){let hold=false;try{hold=GSOK()}catch(e){}if(FXH.on||FXH.q.length)fxRelease(0);if(hold){FXH.on=1;FXH.q=[]}let out;try{out=_f.apply(this,arguments)}catch(e){fxRelease(0);throw e}if(hold){let shown=false;try{if(G.boss||G.elt||(G.e&&(FIG[G.e.nm]||(SCN[G.e.nm]||{}).sub))){fxIntro();shown=!!document.getElementById('fxin')}}catch(e){}if(shown){FXH.shown=1;document.documentElement.classList.add('fxhold')}else fxRelease(0)}return out}}
  {const _rs=resolve;resolve=function(){if(!GSOK()||!G.cmb)return _rs.apply(this,arguments);if(FXS.lunging)return;const a=arguments,self=this;fxLunge(()=>{const lp=G.p.life;_rs.apply(self,a);try{if(G.p.life<lp)SFX.play('hurt')}catch(e){}})}}
 }
 
@@ -3606,7 +3606,7 @@ SAFE.push('a3front');
  if(!o.a3h){o.a3h=1;o.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.dataset.v=='a3')startAct3()})}
  const box=o.querySelector('.box');if(!box)return;o.classList.toggle('final',!!(G.a3&&G.fin));
  if(G.a3&&G.fin)box.innerHTML='<div class="fin-k">The War in Heaven</div><div class="t">The Dragon Is Bound</div><div>The Beast and the False Prophet are thrown alive into the lake of fire. An angel comes down with the key of the Abyss and a great chain, and the dragon is bound for a thousand years.</div><div style="opacity:.8">The War in Heaven is over. Your journey is complete.</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="b" data-v="new">New journey</button><button class="b" data-v="rep">Copy journey report</button></div>';
- else if(G.a2&&!G.a3)box.innerHTML='<div style="font-size:54px">🏆</div><div class="t">VICTORY</div><div>You have passed <b>'+(G.e&&G.e.nm||'the guardian')+'</b>. Act II is complete.</div><div style="opacity:.8">Act III awaits: the War in Heaven, where every hero stands with the host against the rebellion.</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="b" data-v="a3">Continue to Act III</button><button class="b" data-v="new">New journey</button><button class="b" data-v="rep">Copy journey report</button></div>'}}
+ else if(G.a2&&!G.a3)box.innerHTML='<div style="font-size:54px">🏆</div><div class="t">VICTORY</div><div>You have passed <b>'+(G.e&&G.e.nm||'the guardian')+'</b>. Act II is complete.</div>'+(a2Prize()?'<div>You take your prize: <b>'+D[a2Prize()][0]+'</b>. '+D[a2Prize()][6]+'</div>':'')+'<div style="opacity:.8">Act III awaits: the War in Heaven, where every hero stands with the host against the rebellion.</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="b" data-v="a3">Continue to Act III</button><button class="b" data-v="new">New journey</button><button class="b" data-v="rep">Copy journey report</button></div>'}}
 
 const A3BS=[7,1,0];
 
@@ -6167,7 +6167,7 @@ function ldKey(){try{return[G&&G.phase,G&&G.e&&G.e.nm,G&&G.a2,G&&G.a3,G&&G.fi,G&
 function ldPre(urls){for(const u0 of urls){const u=ldAbs(u0);if(u&&!LD.ok.has(u)&&!LD.bad.has(u)&&!LD.q.includes(u))LD.q.push(u)}ldPump()}
 function ldPump(){while(LD.qn<3&&LD.q.length){const u=LD.q.shift();LD.qn++;ldUrl(u,true).then(()=>{LD.qn--;setTimeout(ldPump,30)})}}
 const ldMK=['neutral','angry','happy','hurt','sad'];function ldMoods(n,one){try{const f=typeof FIG!='undefined'&&FIG[n];if(!f||typeof FMOOD=='undefined'||!FMOOD.has(f))return[];return(one?ldMK.slice(0,1):ldMK).map(k=>'art/game/figures/moods/'+f+'_'+k+'.webp')}catch(e){return[]}}
-function ldFoeUrls(o){const L=[];if(!o)return L;try{const n=o.n;if(typeof SCN!='undefined'&&SCN[n]&&SCN[n].id)L.push('art/game/scenes/'+SCN[n].id+'.jpg');
+function ldFoeUrls(o){const L=[];if(!o)return L;try{const n=o.n;if(typeof SCN!='undefined'&&SCN[n]&&(SCN[n].id||SCN[n].sub))L.push('art/game/scenes/'+(SCN[n].id||SCN[n].sub)+'.jpg');
  if(typeof FIG!='undefined'&&FIG[n])L.push('art/game/figures/'+FIG[n]+'.webp');L.push(...ldMoods(n));
  const ids=[...new Set([...(o.mt?[o.mt]:[]),...(o.trump?[o.trump]:[]),...(o.trump2?[o.trump2]:[]),...(o.d||[]).map(x=>x&&x.id?x.id:x)])];
  for(const id of ids){if(!id||typeof ARTF=='undefined'||!ARTF[id])continue;L.push(artu(id));const f=typeof afc=='function'?afc(id):ARTF[id];if(f)L.push('art/game/frames/'+f+'.jpg')}}catch(e){}return L}
@@ -14676,7 +14676,7 @@ F('fumad',{c:1,t:"Hunted army members can't block.",ai:(s,o)=>s.bf.some(x=>x.id=
 A2NB.push(b=>{const s=sideOf(b);return s&&oppOf(s).bf.some(x=>isId(x,'fumad'))&&huntd(b)});
 AIDK.fublood={a2:1,agg:1,d:1.6,k:.3,l:.35,fod:['fukin','fuclyt'],want:e=>['futisi','fualec']};
 a2Foe('ody','en',{n:'The Furies',ic:'🦇',l:14,mt:'fublood',bg:['#14060a','#5a1620'],
- d:'fuclyt:2,fukin:2,fuasp:2,fumega:2,fualec:2,futisi:2,fusong:2,fupool:2,fuscour,fumad',
+ d:'fuclyt:2,fukin,fuasp:2,fumega:2,fualec:2,futisi:2,fusong:2,fupool,fuscour,fumad',
  hint:'Every kill puts a Fury on the killer. Let a small army member do the killing, or strike down the Fury before she wears it out.',
  lore:"Long before there were judges, there were the Furies. They rise from under the earth when blood is spilled, three sisters and a host behind them, and they ask one question only: who did it? Odysseus came home and filled his own hall with dead men. Their fathers have buried them, and some of them have called out a name. The sisters do not care about reasons. They do not hate him, and they cannot be bribed. They will follow whoever did the killing over land and water, until the one who killed is dead, or they are."});
 
@@ -14717,7 +14717,7 @@ F('hkshirt',{c:1,t:'Deal 2 damage to target army member, yours or an opposing on
 F('hkdone',{c:0,t:'Gain 1 mana for each of your army members that has survived damage.',ai:a2Mana(hkN),fx:s=>a2Gain(s,hkN(s),'A labour done')});
 AIDK.hkmad={a2:1,agg:1,d:1.3,k:.5,l:.7,fod:['hkiol','hkboar','hkbird'],want:e=>['hkhera','hkgery']};
 a2Foe('ody','en',{n:'Heracles, Driven Mad',ic:'🦁',l:15,mt:'hkmad',bg:['#1a0a06','#8a3a1a'],
- d:'hkhera:2,hklion:2,hkhyd:2,hkboar:2,hkbird:2,hkbull,hkgery,hkiol:2,hkclub,hkshirt:2,hkdone:2',
+ d:'hkhera:2,hklion:2,hkhyd:2,hkboar,hkbird:2,hkbull,hkgery,hkiol:2,hkclub,hkshirt,hkdone:2',
  hint:'Everything he brings must attack, and every wound it survives makes it stronger. Wait, block well, and kill in one blow.',
  lore:"He is the strongest man who ever lived, and Hera has hated him since before he was born. When he had a wife and children and was happy, she sent the madness, and when it lifted he had killed them. The labours were his penance. Now Odysseus has angered Olympus, and the queen of the gods remembers how easily Heracles breaks. He does not know where he is. He sees the lion again, and the hydra, and the birds with the bronze wings, and he fights beside them as if they had always been his. He can't stop. Hurting him only makes it worse."});
 
@@ -14726,7 +14726,7 @@ a2D('W',{
  auforge:['The Forge of Hephaestus',0,'E',0,0,'w','⚒️',null,'R','Opening trump',"Twenty bellows breathe on their own, and golden girls with minds of their own hold up the lame god as he walks."],
  autalo:['Talos',3,'C',6,6,'','🗿',2,'R','Automaton',"He walked around Crete three times a day and threw rocks at ships. One vein ran from his neck to his ankle, closed with a single nail."],
  auhand:['Golden Handmaiden',1,'C',1,3,'','👩',1,'R','Handmaiden of the forge',"Made of gold, and she can think and speak. She notices first when something has stopped."],
- auhound:['Hounds of Gold and Silver',1,'C',3,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
+ auhound:['Hounds of Gold and Silver',1,'C',4,3,'','🐕',1,'C','Automaton',"Hephaestus made them to guard a king's door. They don't age, and they don't sleep."],
  aubull:['Bronze-Hoofed Bulls',2,'C',3,6,'','🐂',1,'U','Automaton',"They breathe fire, and someone has to plough a field with them."],
  aueagl:['The Liver-Eating Eagle',2,'C',3,4,'f','🦅',1,'U','Automaton',"Some say he forged it himself, wound it up, and sent it to Prometheus every morning."],
  autrip:['Walking Tripod',1,'C',1,2,'','🍲',1,'C','Automaton',"Twenty tables on golden wheels roll to the gods' feast by themselves, and roll home again after."],
@@ -14767,7 +14767,7 @@ AIDK.auforge={a2:1,agg:1,d:2.2,k:.2,l:.4,fod:['autrip'],want:e=>['autalo'],
   const safe=fCnt(e,'auhand')?1:0;if(L.length<=safe)return 0;const t=weakest(L),g=sv(t)+1,b=e.hand.filter(x=>cost(x)>e.mana&&cost(x)<=e.mana+g&&(()=>{try{const P=planScore(x);return P&&P.s>0}catch(z){return 0}})()).sort((a,b)=>cost(b)-cost(a))[0];
   if(!b&&cr(e).length<AM())return 0;if(!b&&!e.hand.some(x=>D[x.id][2]=='C'&&cost(x)<=e.mana+g))return 0;e._ro++;offer(e,t);if(b)G.eForce=b;return 1}};
 a2Foe('ody','en',{n:'The Automatons of Hephaestus',ic:'⚒️',l:14,mt:'auforge',bg:['#120c08','#8a5a1e'],
- d:'autalo:2,auhand:2,auhound:3,aubull:2,aueagl:2,autrip:2,auceda,aurock:2,auichor:2,aukey,auanvil',
+ d:'autalo:2,auhand:2,auhound:2,aubull:2,aueagl,autrip:2,auceda,aurock,auichor:2,aukey,auanvil',
  hint:'They hit harder than anything their size, and then they run down. Hold out, strike while they stand still, and get rid of the Golden Handmaiden.',
  lore:"Hephaestus was thrown from Olympus twice and lives down in the fire now, where no one laughs at how he walks. He makes things that don't laugh. Dogs of gold and silver, bulls with fire in their mouths, tables that roll to dinner on their own, and Talos, who is as tall as a harbour wall. Poseidon is his uncle, and has asked a favour. They come down the beach all at once, with a sound like a hundred pans. Every one of them has a key in its back, and every key is turning."});
 
@@ -14806,7 +14806,7 @@ F('hmstone',{c:1,t:'Deal 2 damage to target army member, plus 1 for each card yo
 F('hmcow',{});
 AIDK.hmlight={a2:1,agg:1,d:1.8,k:.3,l:.7,b:S=>{const s=G.e;return s.hmT===hfTk()?0:S.some(x=>hmThief(x)&&!cr(G.p).some(b=>!b.tap&&canBlock(b,x)))?2.5:0},fod:['hmcow','hmspy'],want:e=>['hmgod']};
 a2Foe('ody','en',{n:'Hermes, God of Thieves',ic:'🪽',l:14,mt:'hmlight',bg:['#0c1018','#3a5a7a'],
- d:'hmwing:3,hmcut:2,hmprom:2,hmsisy,hmgod:2,hmspy:2,hmcad,hmsand,hmcap,hmsell:2,hmstone:2,hmcow',
+ d:'hmwing:3,hmcut,hmprom:2,hmsisy,hmgod:2,hmspy,hmcad,hmsand,hmcap,hmsell:2,hmstone,hmcow',
  hint:'His Thieves take a card each time they get through, and hold on to it. Kill the thief and the card comes straight back.',
  lore:"Of all the gods, Hermes was always the kind one. He gave Odysseus the herb against Circe, and he carried the message that set him free. They are even family: his mother's father was the best thief in Greece, and had it from the god himself. So when Hermes sits down on the milestone by the road and smiles, it is hard not to smile back. He says it is nothing personal. His father is angry, and a messenger goes where he is sent. Then he asks what you have in the bag, and you find that it is already open."});
 
@@ -14848,7 +14848,7 @@ F('mdmeet',{c:1,t:'Target army member turns to stone for 2 turns.',fx:(s,o,t)=>m
 F('mdvial',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+0 and is Venomous.',ai:a2Item(12)});A2WEAR.mdvial=x=>has(x,'v')?0:(isGorg(x)?3:0)+a2Body(x);
 AIDK.mdgaze={a2:1,agg:0,d:1.3,k:.7,l:.8,fod:['mdgrai','mdvip'],want:e=>['mdmedu','mdchry']};
 a2Foe('ody','en',{n:'Medusa and the Gorgons',ic:'🐍',l:14,mt:'mdgaze',bg:['#0c120a','#4a5a32'],
- d:'mdmedu:2,mdsthe:2,mdeury,mdgirl:3,mdvip,mdgrai:2,mdchry,mdhall,mdshat:2,mdtoll:2,mdmeet:2,mdvial',
+ d:'mdmedu:2,mdsthe:2,mdeury,mdgirl:2,mdvip,mdgrai:2,mdchry,mdhall,mdshat,mdtoll,mdmeet:2,mdvial',
  hint:"Whoever fights a Gorgon turns to stone for a while. Send the army member you can spare, keep the strong one's eyes shut, and watch for Shatter.",
  lore:"In the land of the dead, Odysseus turned and ran. He had talked with ghosts all night without fear, but then he thought that Persephone might send up the Gorgon's head, and he would not wait to see it. He was right to run. There are three of them, in a garden at the edge of the world, and nobody there has moved for years. You can walk among the statues and look at the faces. None of them look brave. They look as if someone had called their name."});
 
@@ -14892,7 +14892,7 @@ F('nmrod',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1, or +3/+2 wh
 F('nmwheel',{c:1,t:'Whenever the Scales strike your opponent, your weakest army member gets +2/+2 permanently.',tipped:s=>{const t=weakest(cr(s));if(t){t.pa+=2;t.pd+=2;log('The wheel turns: '+fNm(t)+' rises (+2/+2).')}},ai:s=>s.bf.some(x=>x.id=='nmwheel')?null:{s:18}});
 AIDK.nmscal={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['nmcroe','nmweigh'],want:e=>['nmnem']};
 a2Foe('ody','en',{n:'The Court of Nemesis',ic:'⚖️',l:13,mt:'nmscal',bg:['#100e14','#5a5068'],
- d:'nmnem:2,nmweigh:2,nmjur:3,nmexec:2,nmgrif:2,nmcroe,nmpool:2,nmtall,nmhub:2,nmeven,nmrod,nmwheel',
+ d:'nmnem:2,nmweigh:2,nmjur:2,nmexec:2,nmgrif,nmcroe,nmpool,nmtall,nmhub:2,nmeven,nmrod,nmwheel',
  hint:'Whoever is ahead gets struck. Keep your army no larger than theirs, and win by a little, not by a lot.',
  lore:"There is a court that no one is summoned to. You are simply in it, one day, when things are going well. Its judge is Nemesis. She sends Narcissus to the pool and Croesus to the fire, and she takes note when a man who has just blinded a Cyclops stands up in his boat and shouts his own name. She isn't angry with Odysseus. She has nothing against luck. She measures, and where someone has more than their share, she takes the rest away."});
 /* ---- patch_a2ody2: elites ---- */
@@ -14933,7 +14933,7 @@ F('twpray',{c:0,t:'Gain 1 mana for each damaged opposing army member, up to 3.',
 F('twbow',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.twbow=x=>(has(x,'f')?3:0)+a2Body(x);
 AIDK.twquiv={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['twhind','twpyth','twhound'],want:e=>['twapo','twart']};
 a2Foe('ody','el',{n:'Artemis and Apollo',ic:'🏹',l:13,mt:'twquiv',bg:['#0c1216','#6a7a4a'],
- d:'twart:2,twapo:2,twhind:2,twhound:2,twnymph:2,twbear:2,twcrow,twpyth,twniob:2,twpray:2,twbow,tworio',
+ d:'twart,twapo,twhind:2,twhound:2,twnymph,twbear:2,twcrow,twpyth,twniob,twpray:2,twbow,tworio:2',
  hint:'The twins shoot in turn, and the next shot is always written down. Before Artemis, one big army member is a target. Before Apollo, many small ones are.',
  lore:"Leto had two children, on a small island, with no one there to help her. The girl was born first, and then she helped with the birth of the boy. They have been together ever since. She shoots what is strong and stands alone, and he shoots everyone. You hear a string, and far away something falls. They take turns, and they are never in a hurry, because neither of them has ever missed. Zeus asked them to come. They said they were going hunting anyway."});
 
@@ -14974,7 +14974,7 @@ F('hrdow',{c:0,t:'Gain 1 mana, or 2 if an opposing army member holds the Golden 
 F('hrsash',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+2.',ai:a2Item(14)});A2WEAR.hrsash=x=>(x.apple?3:0)+(x.id=='hrlad'?3:0)+a2Body(x);
 AIDK.hrapple={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['hrheif','hrecho'],want:e=>['hrhera','hrlad']};
 a2Foe('ody','el',{n:'Hera, Queen of the Gods',ic:'🦚',l:15,mt:'hrapple',bg:['#14101c','#7a6a2a'],
- d:'hrhera:2,hrpea:2,hrarg:2,hrsnk,hrecho:2,hrheif:2,hrlad:2,hrhesp,hrgad,hrrage:2,hrdow:2,hrsash',
+ d:'hrhera:2,hrpea:2,hrarg,hrsnk,hrecho,hrheif,hrlad:2,hrhesp,hrgad,hrrage:2,hrdow:2,hrsash',
  hint:'The strongest army member in play holds the Apple. It gets stronger, and every attacker has to go for it. Decide who you want that to be.',
  lore:"The whole war began because of an apple. It was thrown among the guests at a wedding, for the fairest, and three goddesses put out a hand. Odysseus spent ten years at Troy and ten more at sea because one of them did not get it. Hera has the apple now. She rolls it across the table with one finger and lets it stop wherever it likes. She has noticed something, in all these years. You don't have to hurt people. You only have to tell them that one of them is the best."});
 
@@ -15016,7 +15016,7 @@ F('pspri',{c:0,t:'Gain 1 mana for every 3 the sea has risen.',ai:a2Mana(s=>Math.
 F('pspear',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1 and has Bulldoze.',ai:a2Item(12)});A2WEAR.pspear=x=>(has(x,'f')?3:0)+(seaDeep(x)?2:0)+a2Body(x);
 AIDK.psea={a2:1,agg:0,d:1.4,k:.55,l:.75,fod:['pwreck','ppetr'],want:e=>['ppose','pketo']};
 a2Foe('ody','bo',{n:'Poseidon, Shaker of the Earth',ic:'🔱',l:17,mt:'psea',bg:['#04101a','#1a5a7a'],
- d:'ppose:2,pketo:2,phipp:2,ptrit:2,pnere:2,pwreck:2,pbull,ppetr:2,pquak,pgrud,pspri:2,pspear',
+ d:'ppose:2,pketo:2,phipp,ptrit:2,pnere:2,pwreck,pbull,ppetr,pquak,pgrud,pspri:2,pspear',
  hint:"The sea rises every turn, and every third step it drowns the weakest army member on each side. Keep someone you can spare, or someone who flies.",
  lore:"Everything that happened to Odysseus after Troy happened because of one sentence. He had put out the Cyclops's eye, he was already in the boat, and he was safe. Then he stood up and shouted his name. The Cyclops lifted his hands and prayed to his father. Poseidon has chased that name for ten years now. He broke the raft. He turned the ship that brought Odysseus home to stone, in sight of its own harbour. Now he stands in the surf himself, and behind him the whole bay is drawing back."});
 
@@ -15059,7 +15059,7 @@ F('zslau',{c:1,t:'Destroy the weakest army member on each side.',fx:(s,o)=>{for(
 F('zchar',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.zchar=x=>(has(x,'f')?4:0)+(x.id=='zares'?2:0)+(x.id=='zphob'?4:0)+a2Body(x);
 AIDK.zwar={a2:1,agg:1,d:1.7,k:.3,l:.35,fod:['zsown','zhera'],want:e=>['zares','zenyo']};
 a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:16,mt:'zwar',bg:['#1a0606','#7a1a12'],
- d:'zares,zphob:2,zdeim:2,zenyo:2,zteeth:2,zdrag:2,zamaz:2,zvult:2,zhera,zspoil:2,zslau:2,zchar',
+ d:'zares,zphob:2,zdeim:2,zenyo,zteeth,zdrag:2,zamaz:2,zvult,zhera,zspoil:2,zslau,zchar',
  hint:"Every death on either side makes Ares stronger. Don't trade for the sake of trading, and keep a strong army member back for Fear.",
  lore:"The other gods want something from a war: a city, a girl, a debt repaid. Ares just likes it. He changes sides in the middle of a battle. He went into the fighting at Troy, and a man stuck a spear in his belly, and he ran home crying to his father. He has not forgotten whose army that was. His two sons walk on either side of him. Their names are Fear and Terror, and people used to leave gifts for them, before a battle, in the hope that they would stand somewhere else."});
 
@@ -15073,16 +15073,16 @@ a2D('U',{
  zbia:['Bia, the Force',2,'C',3,3,'r','👊',1,'U','Servant of Zeus',"She stands next to her brother and has never been heard to say a word."],
  zthem:['Themis, Keeper of Oaths',2,'C',2,4,'','📜',1,'R','Titaness',"She sits beside him and reminds him what was promised."],
  zbron:['Brontes, the Thunder-Smith',1,'C',1,3,'','🔨',1,'U','Cyclops',"One of three brothers who sat in the dark for an age of the world. They paid for their freedom in lightning."],
- zbria:['Briareus, the Hundred-Handed',3,'C',3,7,'','🖐️',2,'R','Giant',"When the others tried to tie Zeus up, he came and sat down next to the throne, and they thought better of it."],
+ zbria:['Briareus, the Hundred-Handed',3,'C',3,6,'','🖐️',2,'R','Giant',"When the others tried to tie Zeus up, he came and sat down next to the throne, and they thought better of it."],
  zcloud:['Cloud-Gatherer',0,'S',0,0,'','☁️',null,'C','Spell',"The wind drops, and it gets dark in the middle of the day."],
  zhail:['Hail Out of a Clear Sky',1,'S',0,0,'','🧊',null,'U','Spell',"He threw down stones to help his son, and the plain is still covered in them."],
  zoath:['Broken Hospitality',1,'S',0,0,'','🍞',null,'R','Spell',"The guest belongs to Zeus. So does whoever forgets it."],
  zscep:['Sceptre of Kings',1,'A',0,0,'','🪄',null,'U','Item',"Hephaestus made it for Zeus. In the end it belonged to Agamemnon, who was not improved by it."]});
 AMU.zscep={eq:1,p:2,h:2};
-const ZB=5,zbN=s=>s.bolt==null?ZB:s.bolt;
+const ZB=6,zbN=s=>s.bolt==null?ZB:s.bolt;
 function zbTick(s,o,n,why){s.bolt=zbN(s)-n;if(why)log(why);if(s.bolt<=0){s.bolt=ZB;zbStrike(s,o);if(fCnt(s,'zzeus')&&G.e&&o.life>0)zbStrike(s,o)}}
 function zbStrike(s,o){const t=strongest(cr(o));log('The thunderbolt falls.');if(t){log(fNm(t)+' is struck down.');fDestroy(t)}fHurt(o,2);sweep();for(const x of fOn(s,'bolted'))foH(x).bolted(s,o,x)}
-F('zbolt',{t:"The Thunderbolt strikes in 5 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 5 again.",ai:()=>({s:200}),
+F('zbolt',{t:"The Thunderbolt strikes in 6 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 6 again.",ai:()=>({s:200}),
  up:(s,o)=>zbTick(s,o,1),oppPlay:(s,o,c,x)=>{if(D[x.id]&&D[x.id][1]>=3)zbTick(s,o,1,'Zeus noticed that: the Thunderbolt comes closer.')}});
 TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='dawn';
 F('zzeus',{ev:3,t:'While he is in your army, the Thunderbolt strikes twice.',ai:s=>fRoom(s)?{s:48}:null});
@@ -15099,7 +15099,7 @@ F('zoath',{c:1,t:'The Thunderbolt comes 1 turn closer. Draw a card.',fx:(s,o)=>{
 F('zscep',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+2.',ai:a2Item(12)});A2WEAR.zscep=x=>(has(x,'f')?5:0)+a2Body(x);
 AIDK.zbolt={a2:1,agg:0,d:1.4,k:.55,l:.75,fod:['zgany','zbron'],want:e=>['zzeus','zbria']};
 a2Foe('ody','bo',{n:'Zeus, Father of Gods and Men',ic:'⚡',l:17,mt:'zbolt',bg:['#0a0c1c','#4a5aa0'],
- d:'zzeus:2,zeagl:2,zgany:2,zkrat:2,zbia,zthem:2,zbron:2,zbria:2,zcloud:2,zhail,zoath,zscep',
+ d:'zzeus,zeagl,zgany:2,zkrat:2,zbia:2,zthem,zbron,zbria:2,zcloud:2,zhail,zoath,zscep',
  hint:'The Thunderbolt is always in sight. It falls on your strongest army member, and every expensive card you play brings it closer.',
  lore:"It was Zeus who sank the last ship. The crew had eaten the cattle of the Sun, and there had been a promise, so he raised one cloud over an empty sea and threw one bolt. Odysseus floated home on the keel. He has never complained about it, because he knows how it works. A god like this doesn't lose his temper. He gives you time. He puts the thunder where you can see it and lets you count, and then he watches what you do with the days that are left."});
 /* ---- patch_odin1b: Odin's Act I ---- */
@@ -15151,7 +15151,7 @@ F('rhook',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},a
 F('rlamp',{c:1,t:'Whenever an army member drowns, your opponent loses 2 life and you draw a card.',drowned:(s,o)=>{fHurt(o,2,'Another guest for the gold-lit hall. ');draw(s,1)},ai:s=>s.bf.some(x=>x.id=='rlamp')?null:{s:19}});
 F('rharp',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.rharp=x=>a2Body(x);
 AIDK.rnet={a2:1,agg:0,d:1.1,k:.8,l:1.3,fod:['roarm','rkol'],want:e=>['rran']};
-{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol:2,rhro:2,rblo:2,rhim:2,roarm:2,rgull,rgold:2,rdrag,rhook:2,rlamp,rharp'),
+{const x={n:'The Drowned of Rán',ic:'🕸️',l:14,mt:'rnet',bg:['#04121a','#1c5060'],d:ids('rran:2,raeg,rkol,rhro:2,rblo:2,rhim,roarm:2,rgull,rgold:2,rdrag,rhook,rlamp,rharp'),
  hint:"The net takes your strongest army member, and three turns later it drowns. Kill any one of Rán's army members in time, and it comes up again.",
  lore:"Nobody dies at sea in the north. They are only collected. Rán walks along the bottom with her net, and when she feels a weight in it, she doesn't pull. She waits. Her husband brews the beer, and her nine daughters are the waves, each with her own name and her own way of taking hold of a ship. It is said to be a very good party. Odin has drunk there himself, in a hall lit by gold, and he noticed that all the other guests had wet hair."};
  LB.foes[x.n]=x.lore;D.rnet[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
@@ -15162,8 +15162,8 @@ a2D('G',{
  tking:['The Old Man of Dovre',3,'C',4,5,'','👑',2,'R','Troll king',"King of every troll under the mountain. He has a long nose, a short temper and eleven daughters."],
  tthree:['Three-Headed Troll',3,'C',3,6,'','👹',2,'R','Troll',"The heads don't like each other. They agree on dinner."],
  twife:['Troll-Wife of the Fells',2,'C',2,4,'','👵',1,'U','Troll',"She can smell a visitor through a mile of rock."],
- tbrid:['Troll Under the Bridge',2,'C',3,4,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
- tboy:['Troll Boy',1,'C',1,3,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
+ tbrid:['Troll Under the Bridge',2,'C',2,4,'','🌉',1,'U','Troll',"Who is that walking on my bridge?"],
+ tboy:['Troll Boy',1,'C',1,2,'','👦',1,'C','Troll',"He is only three hundred years old, and no one has told him how strong he is."],
  tcat:['Troll-Cat',1,'C',1,2,'','🐈',1,'U','Creature of a witch',"A ball of yarn and hair that rolls out at night and comes home full of other people's milk."],
  thuld:['Huldra',1,'C',1,3,'','🧝‍♀️',1,'U','Lady of the forest',"She is very beautiful from the front. Don't walk behind her, and don't mention the tail."],
  towl:['Eagle-Owl of the Fells',1,'C',2,1,'f','🦉',1,'C','Night bird',"When it calls, somebody in the mountain is getting dressed."],
@@ -15196,7 +15196,7 @@ F('trock',{c:1,t:'Deal 2 damage to target army member, or 3 at night.',fx:(s,o,t
 F('tpine',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1 and has Bulldoze.',ai:a2Item(12)});A2WEAR.tpine=x=>x.stn?0:a2Body(x)+(has(x,'f')?3:0);
 F('tcave',{c:1,t:"When the sun comes up, your strongest Troll isn't turned to stone.",ai:s=>s.bf.some(x=>x.id=='tcave')?null:{s:cr(s).some(isTroll)?17:7}});
 AIDK.tnight={a2:1,agg:1,d:1.8,k:.35,l:.6,fod:['tcat','towl'],want:e=>tDay(e)?[]:['tking','tthree']};
-{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife:2,tbrid:2,tboy:2,tcat,thuld,towl:2,tfog:2,trgld:2,trock:2,tpine,tcave'),
+{const x={n:'The Mountain Trolls',ic:'👹',l:14,mt:'tnight',bg:['#0a0e14','#3a4a5a'],d:ids('tking:2,tthree,twife,tbrid:2,tboy:2,tcat,thuld,towl,tfog:2,trgld:2,trock,tpine,tcave'),
  hint:'At night the trolls are bigger than anything you have. Then the sun comes up and they stand there, tapped and made of stone. Hit them then.',
  lore:"They were here before anyone. Before the churches, before the farms, before the first man who chopped down a tree and heard somebody say ouch. Trolls are not clever, and they are not exactly evil. They are only very large, and they don't like noise. Thor used to come through these valleys once a year and thin them out. The one thing they fear more than him is the morning. Look at the mountains when the sun comes up, and count the noses."};
  LB.foes[x.n]=x.lore;D.tnight[1]=0;CHARS.odin.en.push(x);SCN[x.n]={bg:x.bg}}
@@ -15207,7 +15207,7 @@ a2D('H',{
  jthja:['Thjazi, the Eagle-Giant',4,'C',5,5,'f','🦅',2,'L','Giant of Thrymheim',"He flew with an eagle's wings and a giant's appetite, and he had Idunn in his claws, turned into a nut."],
  jskad:['Skadi, Daughter of Thjazi',3,'C',3,4,'a','🎿',2,'R','Huntress on skis',"When he didn't come home, she put on his helmet and his mail and walked to Asgard to ask about it."],
  jelli:['Elli, Old Age Herself',2,'C',1,4,'','👵',1,'R','Nurse of the giants',"Thor wrestled her and went down on one knee. No one has ever done better."],
- jgang:['Gang, Brother of Thjazi',2,'C',3,4,'','🧌',1,'U','Giant',"When their father died, the brothers divided his gold by the mouthful. Gang has the biggest mouth."],
+ jgang:['Gang, Brother of Thjazi',2,'C',4,4,'','🧌',1,'U','Giant',"When their father died, the brothers divided his gold by the mouthful. Gang has the biggest mouth."],
  jidi:['Idi, the Gold-Mouthed',1,'C',1,3,'','🪙',1,'U','Giant',"You can hear that he's still keeping some of it in his cheek."],
  jlad:['Stable-Boy of Thrymheim',1,'C',2,3,'','🧒',1,'C','Giant',"He looks after the oxen. They are afraid of him."],
  jegl:['Young Eagle of Thrymheim',1,'C',2,1,'f','🦅',1,'C','Eagle',"It sits on the roof and watches the road from Asgard."],
@@ -15218,10 +15218,10 @@ a2D('H',{
  jstorm:['Wind from His Wings',1,'S',0,0,'','💨',null,'C','Spell',"The doors of the hall blew open, and there was nobody there."],
  jhelm:["The Giant's Helmet",1,'A',0,0,'','🪖',null,'U','Item',"Skadi found it on its hook."]});
 AMU.jhelm={eq:1,p:1,h:3};
-const JNEED=4,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
+const JNEED=5,jHome=s=>!s.bf.some(x=>isId(x,'jappl')),jAge=(x,n)=>{x.aged=(x.aged||0)+n;x.pa-=n};
 function jBack(s,o){const t=s.bf.find(x=>isId(x,'jappl'));if(!t)return;s.bf.splice(s.bf.indexOf(t),1);s.idun=0;for(const S of[s,o])for(const x of cr(S))if(x.aged){x.pa+=x.aged;x.aged=0}
  log('Idunn is home. '+(o===G.p?'Your army is':'Their army is')+' young again.')}
-F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 4 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
+F('jappl',{t:"At the start of your turn, each opposing army member ages: -1/-0 permanently. When your opponent has dealt combat damage to you in 5 attacks, Idunn is won back: this card is destroyed and everyone is young again.",ai:()=>({s:200}),
  up:(s,o)=>{const L=cr(o).filter(x=>pw(x)>0);L.forEach(x=>jAge(x,1));if(L.length)log((o===G.p?'Your':'Their')+' army grows older: -1/-0 each.')}});
 TRC.jappl=s=>'Idunn: '+(s.idun||0)+' of '+JNEED+' attacks.';TRCN.jappl='heralds';
 STOK.push(['aged1','Aged','#b0a890',c=>c.aged==1,'It has aged: -1/-0. It is young again when Idunn is won back.'],['aged2','Aged twice','#9a9078',c=>c.aged==2,'It has aged twice: -2/-0. It is young again when Idunn is won back.'],['aged3','Very old','#7a705a',c=>c.aged>=3,'It has aged three times or more. It is young again when Idunn is won back.']);
@@ -15241,15 +15241,15 @@ F('jgold',{c:0,t:'Gain 1 mana, or 2 if 2 or more opposing army members have aged
 F('jstorm',{c:1,t:'Deal 1 damage to each opposing army member.',fx:(s,o)=>{cr(o).forEach(x=>{x.dmg++});log('Wind from his wings: 1 damage to each opposing army member.')},ai:(s,o)=>{const L=cr(o),k=L.filter(x=>fHp(x)<=1);return L.length>=2||k.length?{s:2+L.length*1.6+k.reduce((n,x)=>n+ev(x)*1.6,0)}:null}});
 F('jhelm',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+3.',ai:a2Item(11)});A2WEAR.jhelm=x=>(x.id=='jelli'?4:0)+a2Body(x);
 AIDK.jappl={a2:1,agg:0,d:1.3,k:.9,l:.9,fod:['jox','jidi'],want:e=>['jthja','jskad']};
-{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:18,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang:2,jidi:2,jlad:2,jegl:2,jox,jwith:2,jpole,jgold:2,jstorm,jhelm'),
- hint:"Your army grows older every turn. Get through to Thjazi in four attacks, and Idunn comes home with the apples.",
+{const b={n:'Thjazi, the Eagle-Giant',ic:'🦅',l:18,sc:[0,0,0],trump:'jappl',bg:['#0c1016','#5a5a4a'],d:ids('jthja:2,jskad:2,jelli:2,jgang,jidi:2,jlad,jegl:2,jox,jwith,jpole,jgold:2,jstorm,jhelm'),
+ hint:"Your army grows older every turn. Get through to Thjazi in five attacks, and Idunn comes home with the apples.",
  lore:"The gods grow old like everyone else. They only know a woman with a box of apples. Then Loki, to save his own skin, talked her out through the gate, and an eagle came down and took her. Within days they had grey hair and could not find their keys. The eagle is Thjazi, the richest giant there is, and he sits on his mountain at Thrymheim with the whole youth of the world in a wooden box. He hasn't eaten one. He likes to open the lid sometimes and look at them, and think about Odin trying to get up a flight of stairs."};
  LB.foes[b.n]=b.lore;D.jappl[1]=0;BOSS.push(b);CHARS.odin.bo.push(BOSS.length-1);SCN[b.n]={bg:b.bg}}
 /* ---- patch_a2odin: Ragnarok ---- */
 /* the two that moved: their giants wait as guardians and elites now, so a captain and a horse take their places */
 a2D('F',{mlogi:['Logi, the Wildfire',3,'C',4,4,'hu','🔥',4,'R','Fire captain',"Loki once raced him at eating. Loki ate all the meat off the bones. Logi ate the meat, the bones and the trough."]});
 F('mlogi',{c:3,a:4,h:4,f:'hu',tag:'fire',t:"When he attacks, each opposing army member with 1 health or less dies.",atk:(s,o)=>{const L=cr(o).filter(x=>fHp(x)<=1);if(L.length){L.forEach(fDestroy);log('Logi eats what is left: '+a2Names(L)+'.');sweep()}}});
-a2D('H',{helho:['Helhest, the Three-Legged Horse',3,'C',4,5,'',"🐴",2,'R','Horse of Hel',"It limps through the village in plague years. You hear it before you see it: one, two, three, and then nothing."]});
+a2D('H',{helho:['Helhest, the Three-Legged Horse',3,'C',4,5,'d',"🐴",2,'R','Horse of Hel',"It limps through the village in plague years. You hear it before you see it: one, two, three, and then nothing."]});
 F('helho',{c:3,tag:'hel',t:'Whenever a corpse is added to Naglfar, it gets +1/+1 permanently.',allyDie:(s,o,c,x)=>{c.pa++;c.pd++},oppDie:(s,o,c,x)=>{if(G.offd===x)return;c.pa++;c.pd++}});
 AIDK.bland.want=e=>['mlogi','surtr','mgnt'];
 {const _a=nagAI;nagAI=function(s){const r=_a.apply(this,arguments);try{if(s===G.e&&!dfOn()){const big=s.hand.find(x=>x.id=='helho'&&cost(x)>s.mana);if(big){const wt=cr(s).find(x=>x.id=='wight'),dr=cr(s).find(x=>x.id=='draug');if(dr&&s.mana+1>=cost(big))offer(s,dr);else if(wt&&s.mana+3>=cost(big))offer(s,wt)}}}catch(e){}return r}}
@@ -15290,7 +15290,7 @@ F('axwolf',{c:1,t:'Whenever an opposing army member dies, your opponent loses 1 
 F('axaxe',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.axaxe=x=>(has(x,'f')?3:0)+(x.id=='axbro'?2:0)+a2Body(x);
 AIDK.axage={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['axoath','axegg'],want:e=>['axhod','axking']};
 a2Foe('odin','en',{n:'The Axe-Age',ic:'🪓',l:14,mt:'axage',bg:['#160a08','#6a3020'],
- d:'axbro:2,axoath:3,axegg,axhod:2,axking,axbear:2,axrav:2,axquar:2,axhack:2,axsword,axwolf,axaxe',
+ d:'axbro:2,axoath:2,axegg,axhod:2,axking,axbear,axrav:2,axquar,axhack:2,axsword,axwolf,axaxe',
  hint:'Every other turn your two weakest army members fight each other. Keep one alone, or two that can take it.',
  lore:"The seeress said that it would not begin with the wolf. It would begin at home. Three winters come with no summer between them, and the corn fails, and a man counts his sacks and looks over at his brother's. By the time the Fenrir-wolf shakes itself and stands up, there is hardly anyone left for it to eat. These are not monsters. They are farmers and cousins, and some of them still have bread in their pockets. They want to know which side you're on. Then they want to know which side your friend is on."});
 
@@ -15334,7 +15334,7 @@ F('vaspr',{c:1,t:'Deal 2 damage to target army member.',fx:(s,o,t)=>{t.dmg+=2},a
 F('vacloak',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+1 and Flying.',ai:a2Item(12)});A2WEAR.vacloak=x=>(has(x,'f')?0:3)+(isValk(x)&&x.cho?3:0)+a2Body(x);
 AIDK.vachoo={a2:1,agg:0,d:1.4,k:.6,l:1,fod:['vahors','vameb','vaein'],want:e=>['vasig','vahil'],b:S=>-S.filter(x=>x.cho&&cr(G.p).some(b=>!b.tap&&canBlock(b,x))).length*2};
 a2Foe('odin','en',{n:'The Valkyrie Rebellion',ic:'🪽',l:14,mt:'vachoo',bg:['#0e1018','#5a5a80'],
- d:'vasig,vagon:2,vamis:3,vahil,vaein:3,vahors,vameb:2,vashe:2,valoom,vaspil:2,vaspr:2,vacloak',
+ d:'vasig,vagon:2,vamis:2,vahil,vaein:2,vahors,vameb:2,vashe,valoom,vaspil:2,vaspr,vacloak',
  hint:'Each Valkyrie picks out one of your army members and comes back for it two turns later. Bring her down before she does.',
  lore:"Odin gave the orders. This one wins, that one dies, bring me the best of them. Sigrdrifa once let the wrong king live, and for that he put her to sleep behind a wall of fire. Her sisters said nothing. They went on pouring the mead. But the last battle is coming, and everyone in the hall knows how it ends, because he told them himself. So tonight the cups are empty, and the stable is empty. They still choose the best warriors on the field. They have only stopped asking him which side to bring them to."});
 
@@ -15375,7 +15375,7 @@ F('hyrail',{c:1,t:'Your Ships get +0/+3.',aura:x=>isShip(x)?[0,3]:[0,0],ai:s=>s.
 F('hyhorn',{c:1,t:'Your Frost-Raiders and Berg-Giants get +1/+1 permanently.',fx:s=>{cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').forEach(x=>{x.pa++;x.pd++});log('The horn from the east: +1/+1 for everyone ashore.')},ai:s=>{const n=cr(s).filter(x=>x.id=='hyraid'||x.id=='hyberg').length;return n>=2?{s:8+n*5}:null}});
 AIDK.hytide={a2:1,agg:1,d:1.7,k:.35,l:.5,fod:['hylook','hygull'],want:e=>['hydrg','hyhrym']};
 a2Foe('odin','en',{n:"Hrym's Longships",ic:'⛵',l:14,mt:'hytide',bg:['#081018','#3a5a70'],
- d:'hykar:3,hysne:3,hydrg:2,hyhrym:2,hymate,hylook:2,hygull:2,hyrow:2,hyice:2,hyrail,hyhorn',
+ d:'hykar:2,hysne:2,hydrg:2,hyhrym:2,hymate,hylook:2,hygull,hyrow:2,hyice,hyrail,hyhorn',
  hint:"Ships do nothing until they land, and they lie there tapped. Sink them before their crews jump ashore.",
  lore:"From the east comes Hrym, with a shield in front of his face. He is old even for a giant, and he has spent his life building ships in a place where there is no wood. Nobody asked him what he was going to use them for. When the sea serpent turns over in its sleep and the water climbs up over the fields, every one of them lifts off the ground at the same time. From the beach you see only a row of small lights. You can count them, and you can count how long you have."});
 
@@ -15465,7 +15465,7 @@ F('nhhal',{c:1,t:'Whenever Níðhöggr eats an army member, your opponent loses 
 F('nhspl',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.nhspl=x=>(has(x,'f')?3:0)+a2Body(x);AMU.nhspl={eq:1,p:2,h:1};
 AIDK.nhroot={a2:1,agg:1,d:1.5,k:.6,l:.6,fod:['nhrat','nhofn'],nosalv:['nidh'],want:e=>['nhgrf','nhgnw']};
 a2Foe('odin','el',{n:'Níðhöggr, the Corpse-Gnawer',ic:'🐲',l:14,mt:'nhroot',bg:['#0a0c08','#4a4a2a'],
- d:'nhrat:2,nhgoin:2,nhgra:2,nhofn:2,nhsva:2,nhgrf:2,nheag:2,nhstg,nhins:2,nhgnw,nhven:2,nhhal,nhspl',
+ d:'nhrat:2,nhgoin,nhgra:2,nhofn,nhsva,nhgrf:2,nheag:2,nhstg,nhins:2,nhgnw,nhven,nhhal,nhspl',
  hint:'He eats the cards you were about to draw, and grows. Hurt him without killing him, and the last one comes back to your hand.',
  lore:"Everything hangs on a tree, and under the tree there is something chewing. It has been chewing since before there were gods. There are other snakes down there too, but he is the one who never stops. When he's tired of wood, he flies to the Corpse-Shore and eats the dead instead. Nobody has ever fought him. It never seemed urgent. Odin hung on that tree once for nine nights, looking down for runes, and when he had looked long enough, he saw that somebody was looking up."});
 
@@ -15487,12 +15487,12 @@ a2D('R',{
  lkgru:['He Remembers Everyone',1,'E',0,0,'','📜',null,'R','Modifier',"He has a list. You're not at the top, but you are on it."],
  lkfet:['Broken Fetter',1,'A',0,0,'','⛓️',null,'U','Item',"It turned to iron when they tied it. Now it's good for hitting people."]});
 const LKW='fhrzsbdvax';
-function lkShift(s,o){const c=a2Big(s,'lkloki');if(!c)return;const t=strongest(cr(o));if(!t)return;const nw=c.shU!==t.u,b=D.lkloki;c.pa=pw(t)-b[3]-c.ta;c.pd=Math.max(1,th(t))-b[4]-c.td-(c.def?2:0);c.f=[...LKW].filter(k=>(t.f||'').includes(k)||amK(t,k)).join('');c.shU=t.u;c.shN=D[t.id][0];c.dmg=0;c.svd=0;
+function lkShift(s,o){const c=a2Big(s,'lkloki');if(!c)return;const t=strongest(cr(o));if(!t)return;const nw=c.shU!==t.u,b=D.lkloki;c.pa=pw(t)-b[3]-c.ta;c.pd=Math.max(1,th(t))-b[4]-c.td-(c.def?2:0);c.f=[...LKW].filter(k=>(t.f||'').includes(k)||amK(t,k)).join('');c.shU=t.u;c.shN=D[t.id][0];if(nw){c.dmg=0;c.svd=0}else if(c.dmg>=th(c)){c.dmg=Math.max(0,th(c)-1);c.svd=c.dmg}
  log('Loki takes the shape of '+fNm(t)+'.');if(nw)for(const h of fOn(s,'shift'))foH(h).shift(s,o,h)}
 F('lkloki',{ev:4,t:'When he dies, he returns to your hand.',die:(s,o,c)=>{const i=s.gy.indexOf(c);if(i>=0){s.gy.splice(i,1);s.hand.push(mk('lkloki'));log('It was never him. Loki returns to '+(s===G.p?'your':'their')+' hand.')}},etb:(s,o)=>lkShift(s,o),ai:s=>fRoom(s)?{s:42}:null});
-F('lkunb',{t:"Loki sits in your army. At the start of your turn and when he enters, he heals and becomes a copy of your opponent's strongest army member: its power, health and keywords.",ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'lkloki'))fSum(s,'lkloki',1,{sick:0})},up:(s,o)=>lkShift(s,o)});
+F('lkunb',{t:"Loki sits in your army. At the start of your turn and when he enters, he becomes a copy of your opponent's strongest army member: its power, health and keywords. If it is someone new, he also heals.",ai:()=>({s:200}),etb:s=>{if(!a2Big(s,'lkloki'))fSum(s,'lkloki',1,{sick:0})},up:(s,o)=>lkShift(s,o)});
 TRC.lkunb=s=>{const c=a2Big(s,'lkloki');return c?(c.shN?'Loki wears the shape of '+c.shN+'.':'Loki wears his own face.'):'Loki is in hand.'};
-STOK.push(['lkshape','Borrowed shape','#8a5ac0',c=>c.id=='lkloki'&&c.shN,'At the start of his side\'s turn, he heals and copies the strongest opposing army member again.']);
+STOK.push(['lkshape','Borrowed shape','#8a5ac0',c=>c.id=='lkloki'&&c.shN,'At the start of his side\'s turn, he copies the strongest opposing army member again. He only heals when it is someone new.']);
 F('lksig',{ev:1.5,t:'While she is in your army, Loki gets +0/+2.',aura:x=>x.id=='lkloki'?[0,2]:[0,0]});
 F('lkfly',{ev:1,t:"When it enters, tap your opponent's weakest untapped army member.",etb:(s,o)=>{const t=weakest(cr(o).filter(x=>!x.tap));if(t){t.tap=1;log('The fly stings '+fNm(t)+'.')}}});
 F('lksal',{ev:.5,t:'When it enters, draw a card.',etb:s=>draw(s,1)});
@@ -15507,7 +15507,7 @@ F('lkgru',{c:1,t:'Whenever Loki takes the shape of someone new, your opponent lo
 F('lkfet',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2.',ai:a2Item(12)});A2WEAR.lkfet=x=>(has(x,'f')?3:0)+(x.id=='lkloki'?-2:0)+a2Body(x);AMU.lkfet={eq:1,p:1,h:2};
 AIDK.lkunb={a2:1,agg:1,d:1.5,k:.5,l:.6,fod:['lksal','lkfly','lkhol'],nosalv:['lkloki'],want:e=>['lkloki','lkfar']};
 a2Foe('odin','el',{n:'Loki Unbound',ic:'🎭',l:13,mt:'lkunb',bg:['#140a14','#5a2a4a'],
- d:'lksig:2,lkfly:2,lksal:2,lkmar:2,lkthk:2,lkval:2,lkfar:2,lkhol,lkkni:2,lkqua,lklip:2,lkgru,lkfet',
+ d:'lksig,lkfly,lksal:2,lkmar:2,lkthk,lkval,lkfar:2,lkhol,lkkni,lkqua,lklip:2,lkgru,lkfet',
  hint:"Loki wears the shape of your strongest army member. He is only as good as the best thing you put on the table.",
  lore:"There was a cave, and three flat stones, and a snake hung above his face. He lay there until the earth shook hard enough. Now he stands in the doorway and stretches his back. He doesn't look angry. He looks like somebody you trust, and it takes you a moment to work out who. He used to be Odin's blood brother; they had mixed it themselves, when they were young and it was funny. You promised, he says, never to take a drink unless there was one for me too. Then he looks at the table to see who you've brought."});
 
@@ -15552,7 +15552,7 @@ F('fnlau',{c:0,t:'Gain 1 mana, or 2 if 2 or more chains are broken.',ai:a2Mana(s
 F('fncol',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.fncol=x=>x.stn?0:(has(x,'f')?3:0)+a2Body(x);AMU.fncol={eq:1,p:2,h:1};
 AIDK.fnglp={a2:1,agg:1,d:1.6,k:.45,l:.6,fod:['fnswm','fncub'],nosalv:['fnwolf'],want:e=>['fnwrg','fnhwl']};
 a2Foe('odin','bo',{n:'Fenrir, Who Swallows the Sun',ic:'🐺',l:16,mt:'fnglp',bg:['#0c0a0c','#5a3030'],
- d:'fnpac:3,fnswm:2,fncub:2,fnwrg:2,fnmot:2,fncro:2,fnvan,fnhwl:2,fnswd:2,fnlau:2,fncol',
+ d:'fnpac:2,fnswm:2,fncub:2,fnwrg:2,fnmot,fncro:2,fnvan,fnhwl,fnswd,fnlau:2,fncol',
  hint:'Three chains hold him, and hurting him breaks them faster. Once he is loose he swallows your army; wound him deeply and they come back.',
  lore:"They raised him in Asgard because he was small and funny, and only Tyr dared to feed him. Then he was not so small. They told him it was a game: let us tie you up and see if you can get out. Twice he got out. The third time the rope was as soft as a ribbon, and he looked around at their faces, and asked one of them to put a hand in his mouth. It is the same wolf. He isn't evil, he only remembers the game. And he has been told since he was a cub who he's going to eat. So has Odin."});
 
@@ -15588,13 +15588,13 @@ F('srnot',{c:1,t:"When the fire burns, your opponent's weakest army member takes
 F('srswo',{c:1,t:'Equip ◆1: the army member wearing it gets +3/+0.',ai:a2Item(12)});A2WEAR.srswo=x=>(has(x,'f')?4:0)+a2Body(x);AMU.srswo={eq:1,p:3,h:0};
 AIDK.srfir={a2:1,agg:1,d:2,k:.3,l:.5,fod:['srash'],want:e=>['surtr','srgia']};
 a2Foe('odin','bo',{n:'Surtr, Who Burns the World',ic:'🔥',l:20,mt:'srfir',bg:['#180602','#a0380a'],
- d:'surtr:2,srmus:2,srspk:2,srash:2,srsin:2,srrid:2,srgia:2,srbif,srhea:2,sremb:2,srnot,srswo',
+ d:'surtr:2,srmus:2,srspk:2,srash:2,srsin,srrid,srgia:2,srbif,srhea,sremb:2,srnot,srswo',
  hint:'The fire burns both of you, more and more. Race him, and strike Surtr down when he comes: while he stands, it burns only you.',
  lore:"Before there was earth or sky, there was a fire in the south, and somebody sat next to it with a sword. He has sat there the whole time. He didn't take part in any of it, not the wars and not the drinking, and when Odin made the world, he used a few sparks that had blown away from him. He never asked for them back. He only said that he'd come and get them. Afterwards, they say, the earth comes up again out of the sea, green, and somebody finds the golden game pieces in the grass. But it's not clear who that is."});
 
 /* ========== Jormungandr: the sea gives him more to work with in Act II ========== */
 a2D('U',{
- jhaf:['Hafgufa, the Sea-Mist',3,'C',3,6,'','🐙',2,'R','Sea monster',"Sailors saw two rocks and sailed between them. They were its nose."],
+ jhaf:['Hafgufa, the Sea-Mist',3,'C',3,5,'','🐙',2,'R','Sea monster',"Sailors saw two rocks and sailed between them. They were its nose."],
  jlyn:['Lyngbakr, the Heather-Back',2,'C',1,6,'','🐋',1,'U','Sea monster',"They went ashore to pick berries and make a fire. It had been such a nice island."],
  jsku:['Skua over the Waves',1,'C',2,1,'f','🐦',1,'C','Sea bird',"It waits for the other birds to catch something."],
  joxh:["Hymir's Ox-Head",0,'S',0,0,'','🐂',null,'C','Spell',"Thor used it for bait. It was the biggest ox there was, and it was one bite."],
@@ -15610,7 +15610,29 @@ F('jfog',{c:1,t:"Whenever an opposing army member returns to your opponent's han
 F('janc',{c:1,t:'Equip ◆1: the army member wearing it gets +1/+2 and has Range.',ai:a2Item(11)});A2WEAR.janc=x=>a2Body(x);AMU.janc={eq:1,p:1,h:2,k:'a'};
 F('ouro',Object.assign({},FOE.ouro||{},{end:s=>{s.tideT=0}}));
 AIDK.ouro={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['jsku','jlyn'],want:e=>['jhaf']};
-{const b=BOSS.find(x=>x.n.startsWith('Jörmungandr'));b.hint='After each of your attacks, the coils carry your most expensive attacker back to your hand. Attack with cheap army members, or hit once and hard.';b.d=ids('jsnk:3,jcrw:3,jorm,jhaf:2,jlyn:2,jsku:2,jbck,jgrp:2,jspt,joxh:2,jfog,janc')}
+{const b=BOSS.find(x=>x.n.startsWith('Jörmungandr'));b.hint='After each of your attacks, the coils carry your most expensive attacker back to your hand. Attack with cheap army members, or hit once and hard.';b.d=ids('jsnk:3,jcrw:2,jorm,jhaf:2,jlyn:2,jsku,jgrp,jspt,joxh:2,jfog,janc')}
+/* ---- patch_a2prize ---- */
+a2D('U',{
+ pzwave:["Poseidon's Great Wave",3,'S',0,0,'','🌊',null,'L','Prize of Olympus',"He was so angry when he lost that he threw it at you. You kept it in a jar."],
+ pzwar:['The Joy of War',2,'S',0,0,'','🪖',null,'L','Prize of Olympus',"Ares left his helmet behind when he ran. It's still warm, and it makes people shout."],
+ pzbolt:['A Spark of the Thunderbolt',2,'S',0,0,'','⚡',null,'L','Prize of Olympus',"It broke off when it hit the ground. Don't put it in your pocket."],
+ pzgleip:['A Link of Gleipnir',1,'S',0,0,'','🔗',null,'L','Prize of Ragnarök',"A cat's footfall, a woman's beard, a fish's breath. You can't hear it, and you can't feel it, and you can't get out."],
+ pzsword:["Surtr's Sword",2,'A',0,0,'','🗡️',null,'L','Prize of Ragnarök',"It is brighter than the sun, and there is no safe way to hold it."],
+ pzvial:['A Vial of Serpent Venom',1,'S',0,0,'','🧪',null,'L','Prize of Ragnarök',"Thor got nine steps. That was Thor."]});
+const A2PL=['pzwave','pzwar','pzbolt','pzgleip','pzsword','pzvial'],A2PZ={Poseidon:'pzwave',Ares:'pzwar',Zeus:'pzbolt',Fenrir:'pzgleip',Surtr:'pzsword','Jörmungandr':'pzvial'};
+F('pzwave',{c:3,t:"Return each opposing army member with 3 or less health left to your opponent's hand. Tap the rest.",fx:(s,o)=>{for(const x of cr(o).slice()){if(has(x,'w'))continue;if(fHp(x)<=3)bounce(x);else x.tap=1}log('The great wave washes over them.')}});
+F('pzwar',{c:2,t:'Untap your army members and give them +1/+0 this turn. If you have already attacked this turn, you can attack again.',fx:s=>{cr(s).forEach(x=>{x.tap=0;x.att=0;x.ta+=1});if(s===G.p)G.atkd=0;log('The joy of war: everyone is on their feet again.')}});
+F('pzbolt',{c:2,t:'Destroy target opposing army member. Your opponent loses 2 life.',fx:(s,o,t)=>{fDestroy(t);fHurt(o,2,'A spark of the Thunderbolt. ')}});
+F('pzgleip',{c:1,t:"Tap target opposing army member. It doesn't untap for its next 2 turns. Draw a card.",fx:(s,o,t)=>{t.tap=1;t.frz=Math.max(t.frz||0,2);draw(s,1);log(fNm(t)+' is bound.')}});
+F('pzsword',{c:2,t:'Equip ◆1: the army member wearing it gets +4/+0 and has Ruthless. It takes 1 damage each time it attacks.'});AMU.pzsword={eq:1,p:4,h:0,k:'r'};
+F('pzvial',{c:1,t:'Deal 4 damage to target army member.',fx:(s,o,t)=>{t.dmg+=4}});
+Object.assign(TS,{pzbolt:'x',pzgleip:'x',pzvial:'c'});
+{const _l=launch;launch=function(s,S){const r=_l.apply(this,arguments);try{for(const a of S)if(s.bf.includes(a)&&s.bf.some(x=>isId(x,'pzsword')&&x.on===a.u)){a.dmg+=1;log("Surtr's Sword burns "+fNm(a)+': 1 damage.')}}catch(e){}return r}}
+function a2Prize(){try{const b=G&&G.a2&&G.a2===G.ch&&A2O[G.ch]&&G.boss&&A2O[G.ch].bo.includes(G.bi)&&BOSS[G.bi];return b?A2PZ[b.n.split(',')[0]]||null:null}catch(e){return null}}
+{const _s=startAct3;startAct3=function(){const z=a2Prize();if(z)G.p.recs.push(nrMk(z));const r=_s.apply(this,arguments);if(z){G.hubMsg='<b>'+D[z][0]+'</b> joins your deck. '+(G.hubMsg||'');render()}return r}}
+const A2SUB={'The Furies':'shades','Heracles, Driven Mad':'cattle','The Automatons of Hephaestus':'forge','Hermes, God of Thieves':'circe','Medusa and the Gorgons':'cicones','The Court of Nemesis':'s_bossp','Artemis and Apollo':'lotus','Hera, Queen of the Gods':'suitors','Poseidon, Shaker of the Earth':'charybdis','Ares, Butcher of Men':'hector','Zeus, Father of Gods and Men':'s_bossp',
+ 'The Drowned of Rán':'jormungandr','The Mountain Trolls':'jotnar','Thjazi, the Eagle-Giant':'hrungnir','The Axe-Age':'wildhunt','The Valkyrie Rebellion':'norns',"Hrym's Longships":'jormungandr',"Angrboda's Children":'fenrir','Níðhöggr, the Corpse-Gnawer':'fafnir','Loki Unbound':'loki','Fenrir, Who Swallows the Sun':'fenrir','Surtr, Who Burns the World':'muspelheim'};
+for(const n in A2SUB)if(SCN[n]&&!SCN[n].id)SCN[n].sub=A2SUB[n];else if(!SCN[n])console.warn('a2: no scene entry',n);
 /* ---- who can be played ---- */
 const DFLIST=[],DFGRP=[];
 {const TR=id=>'f_'+id,dirs={ody:'',odin:'odin/',wukong:'wukong/',thoth:'thoth/',a3:'act3/'};
@@ -15728,7 +15750,7 @@ prknots:['The Careful Knots',1,'S',0,0,'',"Tap target opposing army member. It d
 prrock:['The One Under the Rock',1,'C',2,4,'','At the start of your turn, it gets +1/+1 permanently.','⛰️','N',1],
 prseal:['The Peeled Seal',0,'S',0,0,'','Draw 2 cards. Your Momentum rises by 1.','📜','N']});
 const PRC={ody:['prauto','prshare'],odin:['prvarg','prknots'],wukong:['prrock','prseal']},PRALL=Object.values(PRC).flat();
-PRALL.forEach(k=>{EVO.add(k);RAR[k]='R';if(typeof ARTF!='undefined'&&!ARTF[k])ARTF[k]=D[k][2]=='C'?'nc':'ncs'});
+A2PL.forEach(k=>EVO.add(k));PRALL.forEach(k=>{EVO.add(k);RAR[k]='R';if(typeof ARTF!='undefined'&&!ARTF[k])ARTF[k]=D[k][2]=='C'?'nc':'ncs'});
 Object.assign(LORE,{prauto:'Thief',prshare:'Spell',prvarg:'Outlaw',prknots:'Spell',prrock:'Prisoner',prseal:'Spell'});
 try{Object.assign(LB.cards,{
 prauto:"Autolycus lived on Parnassus and outdid all men in thieving and in swearing oaths. It was he who gave his grandson the name Odysseus.",

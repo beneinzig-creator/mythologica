@@ -38,7 +38,7 @@ F('twpray',{c:0,t:'Gain 1 mana for each damaged opposing army member, up to 3.',
 F('twbow',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+0 and has Range.',ai:a2Item(11)});A2WEAR.twbow=x=>(has(x,'f')?3:0)+a2Body(x);
 AIDK.twquiv={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['twhind','twpyth','twhound'],want:e=>['twapo','twart']};
 a2Foe('ody','el',{n:'Artemis and Apollo',ic:'🏹',l:13,mt:'twquiv',bg:['#0c1216','#6a7a4a'],
- d:'twart:2,twapo:2,twhind:2,twhound:2,twnymph:2,twbear:2,twcrow,twpyth,twniob:2,twpray:2,twbow,tworio',
+ d:'twart,twapo,twhind:2,twhound:2,twnymph,twbear:2,twcrow,twpyth,twniob,twpray:2,twbow,tworio:2',
  hint:'The twins shoot in turn, and the next shot is always written down. Before Artemis, one big army member is a target. Before Apollo, many small ones are.',
  lore:"Leto had two children, on a small island, with no one there to help her. The girl was born first, and then she helped with the birth of the boy. They have been together ever since. She shoots what is strong and stands alone, and he shoots everyone. You hear a string, and far away something falls. They take turns, and they are never in a hurry, because neither of them has ever missed. Zeus asked them to come. They said they were going hunting anyway."});
 
@@ -79,7 +79,7 @@ F('hrdow',{c:0,t:'Gain 1 mana, or 2 if an opposing army member holds the Golden 
 F('hrsash',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+2.',ai:a2Item(14)});A2WEAR.hrsash=x=>(x.apple?3:0)+(x.id=='hrlad'?3:0)+a2Body(x);
 AIDK.hrapple={a2:1,agg:0,d:1.3,k:.6,l:.8,fod:['hrheif','hrecho'],want:e=>['hrhera','hrlad']};
 a2Foe('ody','el',{n:'Hera, Queen of the Gods',ic:'🦚',l:15,mt:'hrapple',bg:['#14101c','#7a6a2a'],
- d:'hrhera:2,hrpea:2,hrarg:2,hrsnk,hrecho:2,hrheif:2,hrlad:2,hrhesp,hrgad,hrrage:2,hrdow:2,hrsash',
+ d:'hrhera:2,hrpea:2,hrarg,hrsnk,hrecho,hrheif,hrlad:2,hrhesp,hrgad,hrrage:2,hrdow:2,hrsash',
  hint:'The strongest army member in play holds the Apple. It gets stronger, and every attacker has to go for it. Decide who you want that to be.',
  lore:"The whole war began because of an apple. It was thrown among the guests at a wedding, for the fairest, and three goddesses put out a hand. Odysseus spent ten years at Troy and ten more at sea because one of them did not get it. Hera has the apple now. She rolls it across the table with one finger and lets it stop wherever it likes. She has noticed something, in all these years. You don't have to hurt people. You only have to tell them that one of them is the best."});
 
@@ -121,7 +121,7 @@ F('pspri',{c:0,t:'Gain 1 mana for every 3 the sea has risen.',ai:a2Mana(s=>Math.
 F('pspear',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1 and has Bulldoze.',ai:a2Item(12)});A2WEAR.pspear=x=>(has(x,'f')?3:0)+(seaDeep(x)?2:0)+a2Body(x);
 AIDK.psea={a2:1,agg:0,d:1.4,k:.55,l:.75,fod:['pwreck','ppetr'],want:e=>['ppose','pketo']};
 a2Foe('ody','bo',{n:'Poseidon, Shaker of the Earth',ic:'🔱',l:17,mt:'psea',bg:['#04101a','#1a5a7a'],
- d:'ppose:2,pketo:2,phipp:2,ptrit:2,pnere:2,pwreck:2,pbull,ppetr:2,pquak,pgrud,pspri:2,pspear',
+ d:'ppose:2,pketo:2,phipp,ptrit:2,pnere:2,pwreck,pbull,ppetr,pquak,pgrud,pspri:2,pspear',
  hint:"The sea rises every turn, and every third step it drowns the weakest army member on each side. Keep someone you can spare, or someone who flies.",
  lore:"Everything that happened to Odysseus after Troy happened because of one sentence. He had put out the Cyclops's eye, he was already in the boat, and he was safe. Then he stood up and shouted his name. The Cyclops lifted his hands and prayed to his father. Poseidon has chased that name for ten years now. He broke the raft. He turned the ship that brought Odysseus home to stone, in sight of its own harbour. Now he stands in the surf himself, and behind him the whole bay is drawing back."});
 
@@ -164,7 +164,7 @@ F('zslau',{c:1,t:'Destroy the weakest army member on each side.',fx:(s,o)=>{for(
 F('zchar',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+1.',ai:a2Item(12)});A2WEAR.zchar=x=>(has(x,'f')?4:0)+(x.id=='zares'?2:0)+(x.id=='zphob'?4:0)+a2Body(x);
 AIDK.zwar={a2:1,agg:1,d:1.7,k:.3,l:.35,fod:['zsown','zhera'],want:e=>['zares','zenyo']};
 a2Foe('ody','bo',{n:'Ares, Butcher of Men',ic:'🪖',l:16,mt:'zwar',bg:['#1a0606','#7a1a12'],
- d:'zares,zphob:2,zdeim:2,zenyo:2,zteeth:2,zdrag:2,zamaz:2,zvult:2,zhera,zspoil:2,zslau:2,zchar',
+ d:'zares,zphob:2,zdeim:2,zenyo,zteeth,zdrag:2,zamaz:2,zvult,zhera,zspoil:2,zslau,zchar',
  hint:"Every death on either side makes Ares stronger. Don't trade for the sake of trading, and keep a strong army member back for Fear.",
  lore:"The other gods want something from a war: a city, a girl, a debt repaid. Ares just likes it. He changes sides in the middle of a battle. He went into the fighting at Troy, and a man stuck a spear in his belly, and he ran home crying to his father. He has not forgotten whose army that was. His two sons walk on either side of him. Their names are Fear and Terror, and people used to leave gifts for them, before a battle, in the hope that they would stand somewhere else."});
 
@@ -178,16 +178,16 @@ a2D('U',{
  zbia:['Bia, the Force',2,'C',3,3,'r','👊',1,'U','Servant of Zeus',"She stands next to her brother and has never been heard to say a word."],
  zthem:['Themis, Keeper of Oaths',2,'C',2,4,'','📜',1,'R','Titaness',"She sits beside him and reminds him what was promised."],
  zbron:['Brontes, the Thunder-Smith',1,'C',1,3,'','🔨',1,'U','Cyclops',"One of three brothers who sat in the dark for an age of the world. They paid for their freedom in lightning."],
- zbria:['Briareus, the Hundred-Handed',3,'C',3,7,'','🖐️',2,'R','Giant',"When the others tried to tie Zeus up, he came and sat down next to the throne, and they thought better of it."],
+ zbria:['Briareus, the Hundred-Handed',3,'C',3,6,'','🖐️',2,'R','Giant',"When the others tried to tie Zeus up, he came and sat down next to the throne, and they thought better of it."],
  zcloud:['Cloud-Gatherer',0,'S',0,0,'','☁️',null,'C','Spell',"The wind drops, and it gets dark in the middle of the day."],
  zhail:['Hail Out of a Clear Sky',1,'S',0,0,'','🧊',null,'U','Spell',"He threw down stones to help his son, and the plain is still covered in them."],
  zoath:['Broken Hospitality',1,'S',0,0,'','🍞',null,'R','Spell',"The guest belongs to Zeus. So does whoever forgets it."],
  zscep:['Sceptre of Kings',1,'A',0,0,'','🪄',null,'U','Item',"Hephaestus made it for Zeus. In the end it belonged to Agamemnon, who was not improved by it."]});
 AMU.zscep={eq:1,p:2,h:2};
-const ZB=5,zbN=s=>s.bolt==null?ZB:s.bolt;
+const ZB=6,zbN=s=>s.bolt==null?ZB:s.bolt;
 function zbTick(s,o,n,why){s.bolt=zbN(s)-n;if(why)log(why);if(s.bolt<=0){s.bolt=ZB;zbStrike(s,o);if(fCnt(s,'zzeus')&&G.e&&o.life>0)zbStrike(s,o)}}
 function zbStrike(s,o){const t=strongest(cr(o));log('The thunderbolt falls.');if(t){log(fNm(t)+' is struck down.');fDestroy(t)}fHurt(o,2);sweep();for(const x of fOn(s,'bolted'))foH(x).bolted(s,o,x)}
-F('zbolt',{t:"The Thunderbolt strikes in 5 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 5 again.",ai:()=>({s:200}),
+F('zbolt',{t:"The Thunderbolt strikes in 6 turns. It comes 1 turn closer at the start of your turn and each time your opponent plays a card that costs 3 or more. When it strikes, it destroys your opponent's strongest army member and they lose 2 life. Then it counts down from 6 again.",ai:()=>({s:200}),
  up:(s,o)=>zbTick(s,o,1),oppPlay:(s,o,c,x)=>{if(D[x.id]&&D[x.id][1]>=3)zbTick(s,o,1,'Zeus noticed that: the Thunderbolt comes closer.')}});
 TRC.zbolt=s=>'Strikes in '+zbN(s)+'.';TRCN.zbolt='dawn';
 F('zzeus',{ev:3,t:'While he is in your army, the Thunderbolt strikes twice.',ai:s=>fRoom(s)?{s:48}:null});
@@ -204,7 +204,7 @@ F('zoath',{c:1,t:'The Thunderbolt comes 1 turn closer. Draw a card.',fx:(s,o)=>{
 F('zscep',{c:1,t:'Equip ◆1: the army member wearing it gets +2/+2.',ai:a2Item(12)});A2WEAR.zscep=x=>(has(x,'f')?5:0)+a2Body(x);
 AIDK.zbolt={a2:1,agg:0,d:1.4,k:.55,l:.75,fod:['zgany','zbron'],want:e=>['zzeus','zbria']};
 a2Foe('ody','bo',{n:'Zeus, Father of Gods and Men',ic:'⚡',l:17,mt:'zbolt',bg:['#0a0c1c','#4a5aa0'],
- d:'zzeus:2,zeagl:2,zgany:2,zkrat:2,zbia,zthem:2,zbron:2,zbria:2,zcloud:2,zhail,zoath,zscep',
+ d:'zzeus,zeagl,zgany:2,zkrat:2,zbia:2,zthem,zbron,zbria:2,zcloud:2,zhail,zoath,zscep',
  hint:'The Thunderbolt is always in sight. It falls on your strongest army member, and every expensive card you play brings it closer.',
  lore:"It was Zeus who sank the last ship. The crew had eaten the cattle of the Sun, and there had been a promise, so he raised one cloud over an empty sea and threw one bolt. Odysseus floated home on the keel. He has never complained about it, because he knows how it works. A god like this doesn't lose his temper. He gives you time. He puts the thunder where you can see it and lets you count, and then he watches what you do with the days that are left."});
 """
