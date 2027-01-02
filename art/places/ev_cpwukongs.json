@@ -1,0 +1,14 @@
+{
+ "id": "ev_cpwukongs",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same animal as in the attached painting of it, now whole from head to feet, as it stands waiting in a mountain meadow in the early morning, seen from the front at three quarters, looking straight at us. THE WHITE DRAGON HORSE: a noble white horse, really a dragon prince, long silver mane, a faint shimmer of pearly scales on neck and shoulders, simple worn red and gold bridle, standing quietly and patiently square on all four legs, head high. No horns, no wings, no saddle. Correct horse anatomy, four legs, all four hooves visible. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "../cpwukongs.png",
+  "q_wukong_godsend.png"
+ ]
+}

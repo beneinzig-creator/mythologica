@@ -45,8 +45,8 @@ What a screen has to carry:
 - **winds**: two steps. First a direction (East, South, West, North), then one of its two winds, with Back. Each wind could show what it does in the air itself (ice, heat, leaves, souls). It blows for BOTH sides in every fight of this land, so it is a wager, not a gift.
   - West: The Racing Wind (all army members have Charge), The Battering Wind (Bulldoze)
   - North: The Wind of Ice (Resilient), The Biting Wind (Venomous)
-  - South: The Warm Wind (Draining), The Harvest Wind (both sides draw 1 extra card each turn)
-  - East: The Morning Wind (Steadfast), The Wind of Souls (when an army member dies, its side draws a card)
+  - South: The War Wind (Rally), The Bracing Wind (Phalanx)
+  - East: The Morning Wind (Steadfast), The Veiling Wind (Ward)
   - No cards. Eight small emblems, one per wind, the same in every land, would be useful: the chosen wind's emblem replaces the emoji sign shown on the map and in fights (`e3Chips`).
 Thoth and Act III have no painted places yet, so skip them, except for Thoth's three animal cards.
 

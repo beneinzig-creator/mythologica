@@ -45,12 +45,15 @@ at('comp');R(`G.cmp={n:'fierce',l:0};bt('evsagain')`);go();ok('meeting it again:
 // the winds, for both sides, in this land only
 const wd=(g,i,k)=>{at('winds');R(`bt('evsg${g}');bt('evp${i}')`);ok(g+' '+i+': '+k+' blows',R(`G.web.wind=='${k}'&&ND.used.t==1`));go();R(`set(9);var a=pt('hopl'),b=pt('hopl',G.e)`)};
 at('winds');R(`bt('evsgwest');bt('evb')`);ok('winds: Back takes the direction back',R(`G.phase=='loc'&&!G.web.wind&&!ND.used.t`));ok('winds: two to each of four directions',R(`Object.keys(WDG).every(g=>wdOf(g).length==2)`));
-for(const [g,i,k,x] of [['west',0,'charge','h'],['west',1,'push','b'],['north',0,'ice','z'],['north',1,'bite','v'],['south',0,'life','d'],['east',0,'dawn','s']]){wd(g,i,k);ok(k+': both sides have it, and nothing else does',R(`kw(a,'${x}')&&kw(b,'${x}')&&!kw(mk('hopl'),'${x}')`))}
+for(const [g,i,k,x] of [['west',0,'charge','h'],['west',1,'push','b'],['north',0,'ice','z'],['north',1,'bite','v'],['south',0,'rouse','y'],['south',1,'brace','p'],['east',0,'dawn','s'],['east',1,'veil','w']]){wd(g,i,k);if(k=='brace')R(`a=pt('cpodys');b=pt('cpodys',G.e)`);ok(k+': both sides have it, and nothing else does',R(`kw(a,'${x}')&&kw(b,'${x}')&&!kw(mk('cpodys'),'${x}')`))}
 wd('west',0,'charge');R(`set(9);pl(hv('hopl'))`);ok('Charge: it can attack at once',R(`!G.p.bf[0].sick&&canAtk(G.p.bf[0])`));
 wd('north',0,'ice');R(`b.dmg=99;sweep()`);ok('Resilient: it survives the first time',R(`G.e.bf.includes(b)`));R(`b.dmg=99;sweep()`);ok('Resilient: and not the second',R(`!G.e.bf.includes(b)`));
-wd('east',1,'soul');R(`var h0=G.p.hand.length,e0=G.e.deck.length;a.dmg=99;b.dmg=99;sweep()`);ok('souls: each side draws for its own dead',R(`G.p.hand.length==h0+1&&G.e.deck.length==e0-1`));
-wd('south',1,'rich');go();ok('harvest: 2 cards on your turn',R('G.p.hand.length')==6);R(`G.p.deck=['hopl','hopl','hopl'].map(k=>mk(k));var d0=G.e.deck.length`);R(`bt('end')`);ok('harvest: 2 cards for your opponent',R('d0-G.e.deck.length')==2);
 R(`G.web=genWeb()`);ok('the wind stays behind in its land',R('!wdNow()'));
+ok('winds: eight different abilities, and no Draining',R(`new Set(Object.values(WDN).map(w=>w.k)).size==8&&Object.values(WDN).every(w=>KWL[w.k]&&w.k!='d')`));
+ok('the Heart of the Star costs nothing',R(`D.stheart[1]===0`));
+wd('south',0,'rouse');R(`var a2=pt('hopl');a.ta=a2.ta=0;var P0=pwr(a);launch(G.p,[a,a2],{})`);ok('Rally: two attackers, +1 each',R(`pwr(a)==P0+1&&pwr(a2)==P0+1`));
+wd('south',1,'brace');R(`b=pt('cpodys',G.e);var P0=pwr(b);b.def=1`);ok('Phalanx: your opponent has it in defense form too',R(`pwr(b)>=P0+2`));
+wd('east',1,'veil');ok('Ward: nobody can be picked, on either side',R(`has(a,'w')&&has(b,'w')&&!has(mk('hopl'),'w')`));
 // the oaths
 const oa=k=>{at('oath');R(`ND.oa=['${k}'];bt('evso${k}')`)};
 {at('oath');let g=1;const s=new Set();for(let i=0;i<120;i++){const L=J('(delete ND.oa,e3Oaths(ND))');g&=L.length==3&&L.map(k=>R(`OAT.${k}.g`)).join()=='0,1,2';L.forEach(k=>s.add(k))}ok('stone: one of each kind, all 6 turn up',g&&s.size==6)}

@@ -8,12 +8,12 @@ def _e3(a,b,n=1):
     assert out.count(a)==n,('patch_events3',out.count(a),a[:90]);out=out.replace(a,b)
 # Ben, 2027-01-02: Star, Feast, River and Companion approved (star cards to be balanced later); wine 2 turns; three animals per hero; the winds redesigned
 # (abilities, no plain power or health, two to each direction); the Oath Stone is put off: built and tested, but OATHON=0 keeps it off the map.
-# the winds: an ability, or one more card a turn, for both sides
+# the winds (Ben, 2027-01-02, second pass): all eight are plain card abilities, for both sides; no Draining, no extra cards
 
 
 _e3("||(x=='v'&&typeof egVen=='function'&&egVen(c)),isC=","||(x=='v'&&typeof egVen=='function'&&egVen(c))||wdK(c,x),isC=")
-_e3("dfUpk(p);draw(p,1+wkDraw());","dfUpk(p);draw(p,1+wkDraw()+wdD());")
-_e3("draw(e,1);foreIn();","draw(e,1+wdD());foreIn();")
+# a modifier that costs 0 shows no number; the Heart of the Star does
+_e3("c.id=='pgrelic'?`<i","c.id=='pgrelic'||c.id=='stheart'?`<i")
 # the Feast's wine: more mana on the first turns
 _e3("p.mana=(dfMp(p)||2)+ftMana()+","p.mana=(dfMp(p)||2)+ftMana()+e3Wine()+")
 # the Heart of the Star strikes at the end of your turn
@@ -27,14 +27,13 @@ const E3N={
  feast:{bread:2,wine:1,wineTurns:2,honeyMax:1,honeyHeal:5}, /* cards at the start; extra mana, on how many of your first turns; after each victory */
  river:{min:8},                                    /* cards that must stay in the deck */
  comp:{grow:1,draw:1},                             /* +1/+1 on meeting it again; cards the clever one brings */
- oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5},
- wind:{draw:1,last:1}};                            /* South: cards each turn; East: cards when an army member dies */
+ oath:{haste:2,hasteAct:3,patience:2,hardMax:5,few:2,fewCut:3,gloryAct:4,pilgrim:5}};
 var OATHON=0;                                      /* 1 puts the Oath Stone on the map */
 /* ---- the cards ---- */
 Object.assign(D,{
 stblade:['Starforged Blade',1,'A',0,0,'','Equip ◆1: the army member wearing it gets +4/+3 and Flying.','🌠','N'],
 stchild:['Child of the Star',2,'C',4,4,'w','Ward. When it enters, draw 2 cards.','🌟','N',2],
-stheart:['Heart of the Star',2,'E',0,0,'','At the end of your turn, deal 1 damage to your opponent and each opposing army member.','☄️','N']});
+stheart:['Heart of the Star',0,'E',0,0,'','At the end of your turn, deal 1 damage to your opponent and each opposing army member.','☄️','N']});
 AMU.stblade={eq:1,p:4,h:3,k:'f'};ETB.stchild=s=>draw(s,2);
 const E3ST=['stblade','stchild','stheart'];E3ST.forEach(k=>{RAR[k]='L';EVO.add(k)});Object.assign(LORE,{stblade:'Item',stchild:'Starborn',stheart:'Modifier'});
 try{Object.assign(LB.cards,{stblade:'The smith had one night before the metal cooled for good. He never made anything else worth keeping.',stchild:'It walked out of the crater barefoot and asked what the ground was called.',stheart:'It has been falling for longer than there have been eyes to see it, and it is still hot.'})}catch(e){}
@@ -64,20 +63,18 @@ EVR.comp.act3=EVR.comp.ody;
 /* the companion is the hero's own animal in every land */
 {const _i=evInfo;evInfo=function(t){return t=='comp'&&G&&EVR.comp[G.ch]?EVR.comp[G.ch]:_i.apply(this,arguments)}}
 /* ---- the winds: each direction holds two, and you choose one of the eight. k: the keyword everyone has ---- */
-const nC=n=>n>1?n+' extra cards':'1 extra card',WDN={
+const WDN={
  charge:{g:'west',n:'The Racing Wind',k:'h',t:()=>'all army members have Charge'},
  push:{g:'west',n:'The Battering Wind',k:'b',t:()=>'all army members have Bulldoze'},
  ice:{g:'north',n:'The Wind of Ice',k:'z',t:()=>'all army members have Resilient'},
  bite:{g:'north',n:'The Biting Wind',k:'v',t:()=>'all army members have Venomous'},
- life:{g:'south',n:'The Warm Wind',k:'d',t:()=>'all army members have Draining'},
- rich:{g:'south',n:'The Harvest Wind',t:()=>'both sides draw '+nC(E3N.wind.draw)+' each turn'},
+ rouse:{g:'south',n:'The War Wind',k:'y',t:()=>'all army members have Rally'},
+ brace:{g:'south',n:'The Bracing Wind',k:'p',t:()=>'all army members have Phalanx'},
  dawn:{g:'east',n:'The Morning Wind',k:'s',t:()=>'all army members have Steadfast'},
- soul:{g:'east',n:'The Wind of Souls',t:()=>'when an army member dies, its side draws '+(E3N.wind.last>1?E3N.wind.last+' cards':'a card')}},
+ veil:{g:'east',n:'The Veiling Wind',k:'w',t:()=>'all army members have Ward'}},
  WDG={east:'East wind',south:'South wind',west:'West wind',north:'North wind'},wdOf=g=>Object.keys(WDN).filter(k=>WDN[k].g==g);
 const wdNow=()=>G&&!G.hs&&!G.tut&&!G.sbx&&G.web&&WDN[G.web.wind]&&G.e&&G.p&&G.p.bf?G.web.wind:'';
 function wdK(c,x){if(!G||!G.web||!G.web.wind||!c||!c.u||WDN[wdNow()]?.k!=x)return false;return D[c.id][2]=='C'&&(G.p.bf.includes(c)||!!(G.e.bf&&G.e.bf.includes(c)))}
-function wdD(){return wdNow()=='rich'?E3N.wind.draw:0}
-{const _o=onDie;onDie=function(s,c){const r=_o.apply(this,arguments);if(wdNow()=='soul'&&isC(c)){draw(s,E3N.wind.last);ledNote(s,'The Wind of Souls: a card for '+D[c.id][0])}return r}}
 {const _e=enter;enter=function(s,c){const r=_e.apply(this,arguments);if(c&&isC(c)&&wdNow()=='charge')c.sick=0;if(G&&G.p&&s===G.p)e3Cnt();return r}}
 /* ---- the feast ---- */
 const e3F=k=>(G&&!G.hs&&!G.tut&&!G.sbx&&G.fst3&&G.fst3[k])||0;

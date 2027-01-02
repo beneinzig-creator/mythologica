@@ -1,0 +1,13 @@
+{
+ "id": "ev_bread_odin",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A stack of round flat dark Norse rye BREADS with a hole in the middle, the top one broken open so that the soft crumb shows, dusted with flour, two ears of barley lying against it. Warm evening light from the left. Seen from the front and a little from above, as it stands on a table. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "q_odin_godsend.png"
+ ]
+}
