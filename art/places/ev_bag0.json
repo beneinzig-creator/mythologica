@@ -1,0 +1,13 @@
+{
+ "id": "ev_bag0",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same bag as in the attached picture, now EMPTY: the great patched ox-hide leather bag lies collapsed and slack in wrinkled folds, its neck wide open and fallen to one side towards us, dark inside, the shining silver cord lying loose beside it. Flat, limp, about a third as high as before, the same leather, the same light. Seen from the front. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "ev_bag.png"
+ ]
+}

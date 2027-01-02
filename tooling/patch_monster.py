@@ -10,7 +10,6 @@ _mo("const canBlock=(b,a)=>!b.tap&&","const canBlock=(b,a)=>!(a.swp&&pwr(b)<=2)&
 _mo("const canAtk=c=>{if(G&&G.aft","const canAtk=c=>{if(c.coil)return false;if(G&&G.aft")
 _mo("return msg(has(c,'k')?'Sentinels can only defend.'","return msg(c.coil?'Crushed in the coils: it can\\'t attack this turn.':has(c,'k')?'Sentinels can only defend.'")
 _mo("if(!canBlock(b,a))return msg('Only flyers can block a flyer.');","if(!canBlock(b,a))return msg(a.swp&&pwr(b)<=2?'The tail sweeps it aside: only army members with 3 or more power can block this turn.':'Only flyers can block a flyer.');")
-_mo("K=Object.keys(EV),oc=","K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),oc=")
 # the Pagoda Relic costs 0: say so on the card (other free modifiers are trumps, which show no cost)
 _mo("cc||d[2]!='E'||d[1]>0?`","cc||d[2]!='E'||d[1]>0||c.id=='pgrelic'?`")
 _JSMO=r"""
@@ -99,7 +98,7 @@ var MONON=1;/* 0 takes the spot off every map */
 var MONRDY=['ody','odin','wukong'];/* realms whose sleeper is painted (<im>_a, _s, _w and the prize's card picture) */
 /* who sleeps in which realm: im = its paintings art/game/places/<im>_a, _s, _w, and _e once the prize is gone; id = the last prize; st = how much closer each step comes, o = towards which point; wz, wo = the same once it is awake. Thoth's is tabled until his own pass */
 const MONR={ody:{im:'ody_mon',id:'fleece',nm:'The Dragon',st:.1,o:'75% 60%',wz:1.5,wo:'38% 72%'},odin:{im:'odin_mon',id:'skglove',nm:'The wyrm',st:.07,o:'62% 30%',wz:1.3,wo:'6% 62%'},wukong:{im:'wukong_mon',id:'pgrelic',nm:'The Beast',st:.07,o:'100% 6%',wz:1.35,wo:'18% 62%'}},monR=()=>MONR[mkRlm()]||MONR.ody;
-EV.sleep={n:'Sleeping monster',edge:1,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
+EV.sleep={n:'Sleeping monster',ring:3,p:.3,ok:()=>!!MONON&&MONRDY.includes((typeof A2R!='undefined'&&A2R)||CH)&&!(typeof G!='undefined'&&G&&G.a3)};
 LOCN.sleep=['🐉','Sleeping monster'];EVR.sleep={ody:['The Dragon of Colchis','It never sleeps, they say. Tonight it does, coiled around the oak where the Golden Fleece hangs.'],
  odin:['The Frost Wyrm','Skrýmir hung his glove on this tree and never came back for it. The wyrm beneath it may be why.'],
  wukong:['The Nine-Headed Beast','It stole the light of a temple and took it down into the lake. All nine heads are asleep.']};

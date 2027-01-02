@@ -1,0 +1,13 @@
+{
+ "id": "wind_sheet2",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "A sheet of THREE round painted EMBLEMS of winds side by side in one row, evenly spaced, all exactly the same size, each centred in its own third of the picture with transparent space around it, in exactly the style of the medals in the attached sheet: a round dark bronze medal with the same thin worn rim, and painted inside it one big bold simple sign, readable at the size of a coin. 1 left: a curved WAR HORN being blown, with three short rays of sound, fiery red and gold. 2 middle: a row of three upright overlapping round SHIELDS, strong, bright bronze and amber. 3 right: a closed EYE behind curling veils of mist, soft violet and silver. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "wind_sheet.png"
+ ]
+}

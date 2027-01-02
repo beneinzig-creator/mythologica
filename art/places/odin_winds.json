@@ -1,0 +1,14 @@
+{
+ "id": "odin_winds",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The attached paintings show the hand, the brushwork and the world this belongs to: match their rustic oil painting exactly, but paint a completely NEW place, do not copy what they show. One wide view, seen from the eyes of someone standing there, camera level at chest height. THE FOUR DWARVES WHO HOLD UP THE SKY. We stand on a high open round platform of pale frost-cracked rock on the very top of the world, in the middle of an enormous stormy sky. The rock floor lies broad and empty across the lower part of the picture; in its middle, near us, stands a low round drum of worn stone like an altar table, waist high, about one fifth of the picture wide, its top bare and EMPTY. Around the far edge, in the places of the four standing stones, stand the four colossal DWARVES North, South, East and West, widely spaced: one far left, one left of the middle, one right of the middle, one far right: broad squat bearded giants of living rock, moss and iron, each seen from the front, each holding up the clouds with both raised arms, straining, heads bowed, with torn faded ribbons of cloth and beard braids streaming in the wind; the first rimed with frost and ice, the second of wet storm-dark stone, the third touched by rosy morning light, the fourth of red sun-baked rock. Beyond them only sky and, deep below, the sea with white wave crests. The sky shows four weathers side by side, flowing into each other: at the far left cold blue-white with driving snow, then a violet and silver storm with torn clouds, then a clear pale gold and rose morning, at the far right deep hot amber with dust. Great sweeping wind-blown brush strokes. Wild, high, exciting. No other people, no animals, no birds, no rope, no bag. The LAST attached painting shows only the LAYOUT to keep: the same camera, the same horizon height, the same big empty area in front, the main things at the same places and sizes in the picture. Its world, its objects and its colours must NOT be copied: here everything belongs to Norse myth, a hard northern world: weathered timber, iron, tar, runeless grey rock, fur, frost. No Greek things. Exactly the hand of the attached paintings: a traditional oil painting on canvas by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, soft lost edges, dark underpainting showing through, slight craquelure, matte. Few, large, richly observed things with strong silhouettes and real depth from near to far. Not a digital painting: no hyper-detail, no HDR, no lens flare, no sparkles, no glossy CGI look. The painting fills the whole picture to every edge. No frame, no border, no text, no letters, no numbers, no signature.",
+ "size": "3072x1536",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "references": [
+  "q_odin_fount.png",
+  "q_odin_godsend.png",
+  "ody_winds.png"
+ ]
+}

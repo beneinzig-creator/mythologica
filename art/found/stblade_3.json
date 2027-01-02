@@ -1,0 +1,9 @@
+{
+ "id": "stblade_3",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "Rough oil painting for a trading card by a master 1990s fantasy card illustrator: palette knife and big worn brushes, thick crusted paint, wet strokes laid once and left, large simple shapes, coarse canvas weave showing through thin places, the paint covering the picture to every edge. Matte, a little dusty, hand-made. The subject is large, close and unmistakable at a glance, its focal point near the centre. STRICT COLOUR KEY, rich and saturated: deep midnight blue and ultramarine everywhere in the darks, glowing rose pink and magenta in the heat and the smoke, and pale white starlight at the brightest places. No orange, no yellow, no gold, no brown, no grey mud. Light is made of thick paint, not of digital glow: no lens flare, no sparkles, no smooth airbrush, no glossy digital painting, no CGI. Landscape 3:2. No text, no letters, no numbers, no frame, no signature.\n\nOne family of three pictures, all of the same fallen star: blue-black star metal and crystal, split by cracks that burn rose pink and white inside. Night. No Greek, Norse or Chinese ornament.\n\nA magnificent, dangerous sword hammered from star metal, held by nobody, standing upright with its point driven into the cracked glowing crater floor, seen a little from below so that it towers. Broad, wild, asymmetrical blade of blue-black crystal and hammered metal with jagged broken edges like a shard of the night sky, a river of white-hot and rose-pink light running down its heart and branching out to the edges, small splinters of star metal hanging in the air around the blade. Guard shaped by chance like two curved shards. Deep blue sky, rose-pink smoke.",
+ "size": "1536x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": 1
+}

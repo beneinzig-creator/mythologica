@@ -1,10 +1,13 @@
-# patch_events (Ben, 2026-12-26): special spots. Every map draws EVK of them from the pool EV, a different mix each time, and each one takes the place
-# of a repeated regular fight. None is near the start; treasure, grave and gambler lie on the outer ring. No art yet: they borrow an existing
+# patch_events (Ben, 2026-12-26): special spots. Every map draws EVK of them from the pool EV, a different mix each time.
+# evDeal gives every stop of the map its kind, ring by ring. No art yet: the events borrow an existing
 # stop's model on the 3D map and wear a name tag. Function only. Test: ut85_events.js. Runs after patch_bigmap.
 def _ev(a,b):
     global out
     assert out.count(a)==1,(out.count(a),a[:80]);out=out.replace(a,b)
-_ev("return{nodes:N,edges:E}}\nthrow new Error('web gen failed')","return evAdd({nodes:N,edges:E})}\nthrow new Error('web gen failed')")
+# the whole deal (which kind of stop lies where) is evDeal, below; genWeb itself only lays out the spots and the roads
+_i=out.index("const ids=sh(N.slice(1).map(n=>n.id)),ops=[]");_j=out.index("return{nodes:N,edges:E}}\nthrow new Error('web gen failed')",_i)
+assert _j-_i<900,_j-_i
+out=out[:_i]+"return evDeal({nodes:N,edges:E})}"+out[_j+len("return{nodes:N,edges:E}}"):]
 _ev("<span class=\"tipx${top?' dn':''}\">${nodeTip(n)}</span></button>`});","${evTag(n)}<span class=\"tipx${top?' dn':''}\">${nodeTip(n)}</span></button>`});")
 _ev("G.bs=sh(((G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]).slice()).slice(0,2);G.phase='bossp'","G.bs=evGuards().slice();G.phase='bossp'")
 # Ben, Dec 26: one boss waits at the end of an act, not a choice of two; the Oracle names it and can change it, without saying to whom
@@ -27,10 +30,11 @@ _ev("log('Senet with the Moon: you take an extra turn.')","log((G.p.xtL?'The Las
 _ev("if(isId(x.c,'sigur')){","if(isId(x.c,'dhung')&&x.s.bf.includes(x.c)){const n=x.f.filter(y=>!x.o.bf.includes(y)&&isC(y)).length;if(n)hgFeed(x.s,x.c,n)}\n  if(isId(x.c,'sigur')){")
 _JSEV=r"""
 /* ===== patch_events: special spots drawn from a pool ===== */
-/* edge: 1 = outer ring only, 0 = anywhere past the first ring, 2 = the middle ring if possible */
+/* ring: where it mostly lies, 1 = inner, 2 = middle, 3 = outer (the odds: RGW) */
 var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
-const EV={host:{n:'Friendly hosts',edge:0,ok:()=>!!HOSTON},oracle:{n:'Oracle',edge:2},cache:{n:'Buried treasure',edge:1},grave:{n:"Cursed hero's gravesite",edge:1},den:{n:"Gambler's den",edge:1},fount:{n:'Fountain of youth',edge:1},library:{n:'Forgotten library',edge:0},occult:{n:'Occultist',edge:1},captive:{n:'Prisoner',edge:0}};
-var EVK=6; /* how many a map gets (Ben, Dec 28): one for each of the 6 repeated regular foes, so no foe comes twice (sims: 0 turns them off) */
+/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map now that there are 18 events. Each act rolls anew, see evMix. The Occultist's is OCP */
+const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2,p:.72}};
+var EVK=8; /* how many a map gets (Ben, Dec 30). With 0 (sims) their spots are regular fights */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
  host:{ody:['The Phaeacians','King Alcinous seats every stranger at his table before asking a name.'],odin:["Ægir's Hall",'The sea-giant brews ale for the gods, and tonight there is a place on the bench for you.'],wukong:['Gao Village','Old Squire Gao has not forgotten who rid his house of a demon son-in-law.'],thoth:['House of the Feast','The doors stand open for the festival. No one asks who you are.'],act3:['The Tents of Mamre','Here a stranger is fed first and questioned later, for some have hosted angels unawares.']},
@@ -163,17 +167,27 @@ function evMapHtml(){return `<div class="ov rmv mkov evmap"><div class="ovb"><di
 {const _k=kOpts;kOpts=function(c){return c&&(EVSOFT.includes(c.id)||EVHARD.includes(c.id))?[]:_k.apply(this,arguments)}}
 {const _g=mkOkGive;mkOkGive=function(d,r){return r&&(EVSOFT.includes(r.id)||evBound(r))?false:_g.apply(this,arguments)}}
 function evHops(N){const h=N.map(()=>99),q=[0];h[0]=0;while(q.length){const x=q.shift();for(const y of N[x].adj)if(h[y]>h[x]+1){h[y]=h[x]+1;q.push(y)}}return h}
-/* deal the special spots: unseen ones first (not on the map just left), each swapped in for a second copy of a regular foe */
-function evAdd(W){try{if(!EVK)return W;const N=W.nodes,h=evHops(N),old=(typeof G!='undefined'&&G&&G.web&&G.web.ev)||[],K=Object.keys(EV),oc=K.includes('occult')&&evOcc(),pick=(oc?['occult']:[]).concat(sh(K.filter(k=>k!='occult'&&!old.includes(k))),sh(K.filter(k=>k!='occult'&&old.includes(k)))).slice(0,EVK),got=[];
- const cand=(...f)=>{for(const g of f){const a=N.filter(n=>n.id>5&&h[n.id]>1&&!EV[n.t]&&g(n));if(a.length)return a}return []};
- for(const k of pick){const e=EV[k].edge,C=e==1?cand(n=>n.id>13&&h[n.id]>2,n=>n.id>13):e==2?cand(n=>n.id<14,()=>1):cand(()=>1);if(!C.length)continue;
-  const cnt={};N.forEach(n=>{if(n.t=='fight'&&!n.el)cnt[n.o]=(cnt[n.o]||0)+1});let dup=sh(N.filter(n=>n.t=='fight'&&!n.el&&cnt[n.o]>1));/* Act III has 10 foes: one of them may sit a map out */if(!dup.length&&Object.keys(cnt).length>6)dup=sh(N.filter(n=>n.t=='fight'&&!n.el));if(!dup.length)break;
-  const far=n=>Math.min(1e3,...got.map(g=>Math.hypot(g.x-n.x,g.y-n.y))),T=sh(C.slice()).slice(0,4).sort((a,b)=>far(b)-far(a))[0],F=dup.includes(T)?T:dup[0];
-  if(F!==T)['t','o','el','used','done'].forEach(x=>{if(T[x]===undefined)delete F[x];else F[x]=T[x]});
-  T.t=k;T.used={};delete T.o;delete T.el;delete T.done;got.push(T)}
- W.ev=got.map(n=>n.t);if(evMet()||W.ev.includes('occult'))W.oc=1}catch(e){}return W}
-/* the Occultist: at most once a journey, on OCP of the maps (about 1 journey in 3). evNew: this map opens a new journey, whatever G still holds */
-var OCP=.18,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
+/* ---- what lies where (Ben, Dec 29): 26 spots in rings of 7, 9 and 10. 6 fights, 2 elites, 2 markets, 2 altars, 3 crafting tables, 3 campfires, 8 events ----
+   Every place and event has a ring it mostly lies in and can turn up in the others too. The campfires are even: always one in each ring. */
+const RGW=[0,[50,35,15],[20,60,20],[5,20,75]],/* mostly inner, mostly middle, mostly outer: percent for the inner, middle and outer ring */
+ RGP={craft:1,altar:2,market:2},RGC=[5,8,9];/* RGC: at most this many stops of a ring are not fights, so there is always a fight or two near the start */
+const evRing=n=>n.id<1||n.id>26?0:n.id<8?1:n.id<17?2:3;
+/* this map's events. The rare and very rare ones roll one by one; the others share the places left, each by its own chance p: their odds are bent together (t)
+   until they fill exactly those places, so with no rare event about they all come a little more often */
+const EVVR=.3;
+function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok())),got=evOcc()?['occult']:[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
+ const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;/* too few frequent events: a rare one more, never a very rare one, so that every map has its 8 */if(L.length<need)got.push(...sh(K.filter(k=>EV[k].p<=EVVR&&EV[k].p>.2&&!got.includes(k))).slice(0,need-L.length));if(L.length<=need)return got.concat(L);
+ const q=(k,t)=>1-Math.pow(1-EV[k].p,t);let a=0,b=50;for(let i=0;i<50;i++){const t=(a+b)/2;if(L.reduce((s,k)=>s+q(k,t),0)<need)a=t;else b=t}
+ let c=Math.random(),u=c;L.forEach((k,i)=>{const d=i==L.length-1?u+need:c+q(k,a);if(Math.floor(d)>Math.floor(c))got.push(k);c=d});return got}
+function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)==r))),room=RGC.slice(),ev=evMix(),got=[];
+ const far=n=>Math.min(1e3,...got.map(g=>Math.hypot(g.x-n.x,g.y-n.y))),put=(t,r)=>{const F=free[r],n=EV[t]?F.slice(0,4).sort((a,b)=>far(b)-far(a))[0]:F[0];F.splice(F.indexOf(n),1);room[r]--;n.t=t;n.used={};if(EV[t])got.push(n);if(t=='market'&&!MKTN)n.done=1};
+ for(const r of [0,1,2])put('camp',r);
+ for(const t of sh(['craft','craft','craft','altar','altar','market','market'].concat(ev))){const w=RGW[EV[t]?EV[t].ring:RGP[t]].map((v,r)=>room[r]>0?v:0);let x=Math.random()*w.reduce((a,b)=>a+b),r=0;while(r<2&&(x-=w[r])>=0)r++;put(t,r)}
+ const F=sh(free.flat()),el=(G&&G.a3)?sh(A3.el.slice()).slice(0,2):((CHARS[A2R||CH]||CHARS.ody).el||[]),ops=[];while(ops.length<F.length)ops.push(...sh(EN.map((x,i)=>i)));
+ F.forEach((n,k)=>{n.t='fight';n.used={};if(k<el.length){n.el=el[k]+1;n.o=100+el[k]}else n.o=ops[k-el.length]});
+ W.ev=ev;if(evMet()||ev.includes('occult'))W.oc=1;return W}
+/* the Occultist: at most once a journey, on OCP of the maps until he has been met. evNew: this map opens a new journey, whatever G still holds */
+var OCP=.3,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
 {const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
 /* the act's one guardian is settled the first time anyone asks: the Oracle, or the altar at the end */
 function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}

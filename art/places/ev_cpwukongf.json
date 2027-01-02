@@ -1,0 +1,14 @@
+{
+ "id": "ev_cpwukongf",
+ "model": "gpt-image-2.6-sunburst",
+ "prompt": "The same animal as in the attached painting of it, now whole from head to feet, as it stands waiting in a mountain meadow in the early morning, seen from the front at three quarters, looking straight at us. THE MOUNTAIN LEOPARD of Flower Fruit Mountain: big, powerful, sleek golden spotted coat, one forepaw lifted, head a little lowered as if bowing to its king, burning green-gold eyes, mouth closed. Correct leopard anatomy, four legs, all four paws and the long tail visible. One single thing, a cut-out on a fully transparent background, whole, with wide empty transparent space around it: no ground, no cast shadow, no scenery, no halo, no glow around it, crisp clean outline. Exactly the hand of the attached paintings: a traditional oil painting by a master 1990s fantasy card illustrator, visible confident bristle-brush strokes, thick impasto on the lit edges, matte, a few rich accents. Not a digital painting, no hyper-detail, no glossy CGI look. No text.",
+ "size": "1024x1024",
+ "quality": "high",
+ "output_format": "png",
+ "n": "1",
+ "background": "transparent",
+ "references": [
+  "../cpwukongf.png",
+  "q_wukong_godsend.png"
+ ]
+}
