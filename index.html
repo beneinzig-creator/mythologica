@@ -11054,8 +11054,8 @@ try{document.addEventListener('mouseover',e=>{try{const H=document.documentEleme
 /* ===== patch_events: special spots drawn from a pool ===== */
 /* ring: where it mostly lies, 1 = inner, 2 = middle, 3 = outer (the odds: RGW) */
 var HOSTON=0;/* Ben, Dec 28: off the map until the Phaeacian mini-games exist; 1 brings the placeholder back */
-/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map now that there are 18 events. Each act rolls anew, see evMix. The Occultist's is OCP */
-const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3},captive:{n:'Prisoner',ring:2,p:.72}};
+/* p: the chance to be on a map (Ben, Dec 30): .72 common, .57 uncommon, .3 rare, .15 very rare. Those add up to 8 a map now that there are 18 events. Each act rolls anew, see evMix */
+const EV={host:{n:'Friendly hosts',ring:2,p:.57,ok:()=>!!HOSTON},oracle:{n:'Oracle',ring:1,p:.72},cache:{n:'Buried treasure',ring:3,p:.3},grave:{n:"Cursed hero's gravesite",ring:3,p:.57},den:{n:"Gambler's den",ring:2,p:.72},fount:{n:'Fountain of youth',ring:3,p:.57},library:{n:'Forgotten library',ring:2,p:.3},occult:{n:'Occultist',ring:3,p:.3},captive:{n:'Prisoner',ring:2,p:.72}};
 var EVK=8; /* how many a map gets (Ben, Dec 30). With 0 (sims) their spots are regular fights */
 Object.assign(LOCN,{host:['🍇','Friendly hosts'],oracle:['🕯️','Oracle'],cache:['🗝️','Buried treasure'],grave:['⚰️',"Cursed hero's gravesite"],den:['🎲',"Gambler's den"],fount:['⛲','Fountain of youth'],library:['📚','Forgotten library'],occult:['🕯️','Occultist'],captive:['⛓️','Prisoner']});try{SAFE.push('evt')}catch(e){}
 const EVR={
@@ -11197,7 +11197,7 @@ const evRing=n=>n.id<1||n.id>26?0:n.id<8?1:n.id<17?2:3;
 /* this map's events. The rare and very rare ones roll one by one; the others share the places left, each by its own chance p: their odds are bent together (t)
    until they fill exactly those places, so with no rare event about they all come a little more often */
 const EVVR=.3;
-function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>k!='occult'&&(!EV[k].ok||EV[k].ok())),got=evOcc()?['occult']:[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
+function evMix(){if(!EVK)return [];const K=Object.keys(EV).filter(k=>!EV[k].ok||EV[k].ok()),got=[];K.forEach(k=>{if(EV[k].p<=EVVR&&Math.random()<EV[k].p)got.push(k)});
  const L=sh(K.filter(k=>EV[k].p>EVVR)),need=EVK-got.length;/* too few frequent events: a rare one more, never a very rare one, so that every map has its 8 */if(L.length<need)got.push(...sh(K.filter(k=>EV[k].p<=EVVR&&EV[k].p>.2&&!got.includes(k))).slice(0,need-L.length));if(L.length<=need)return got.concat(L);
  const q=(k,t)=>1-Math.pow(1-EV[k].p,t);let a=0,b=50;for(let i=0;i<50;i++){const t=(a+b)/2;if(L.reduce((s,k)=>s+q(k,t),0)<need)a=t;else b=t}
  let c=Math.random(),u=c;L.forEach((k,i)=>{const d=i==L.length-1?u+need:c+q(k,a);if(Math.floor(d)>Math.floor(c))got.push(k);c=d});return got}
@@ -11207,10 +11207,7 @@ function evDeal(W){const N=W.nodes,free=[1,2,3].map(r=>sh(N.filter(n=>evRing(n)=
  for(const t of sh(['craft','craft','craft','altar','altar','market','market'].concat(ev))){const w=RGW[EV[t]?EV[t].ring:RGP[t]].map((v,r)=>room[r]>0?v:0);let x=Math.random()*w.reduce((a,b)=>a+b),r=0;while(r<2&&(x-=w[r])>=0)r++;put(t,r)}
  const F=sh(free.flat()),el=(G&&G.a3)?sh(A3.el.slice()).slice(0,2):((CHARS[A2R||CH]||CHARS.ody).el||[]),ops=[];while(ops.length<F.length)ops.push(...sh(EN.map((x,i)=>i)));
  F.forEach((n,k)=>{n.t='fight';n.used={};if(k<el.length){n.el=el[k]+1;n.o=100+el[k]}else n.o=ops[k-el.length]});
- W.ev=ev;if(evMet()||ev.includes('occult'))W.oc=1;return W}
-/* the Occultist: at most once a journey, on OCP of the maps until he has been met. evNew: this map opens a new journey, whatever G still holds */
-var OCP=.3,evNew=0;const evMet=()=>!evNew&&typeof G!='undefined'&&!!(G&&G.web&&G.web.oc),evOcc=()=>!evMet()&&Math.random()<OCP;
-{const _n=newRun;newRun=function(){evNew=1;try{return _n.apply(this,arguments)}finally{evNew=0}}}
+ W.ev=ev;return W}
 /* the act's one guardian is settled the first time anyone asks: the Oracle, or the altar at the end */
 function evBosses(){return (G.a3?A3:CHARS[G.a2||G.ch||'ody']).bo||[0,1,2]}
 function evGuards(){const W=G.web;return W.gd||(W.gd=sh(evBosses().slice()).slice(0,1))}
@@ -11232,7 +11229,7 @@ function evLib(nd,k){const u=nd.used,L=evPages(nd),i=u.pg||0;if(u.t)return rende
 function evLibHtml(nd){const L=evPages(nd),i=nd.used.pg||0,last=i==L.length-1,leg=L.findIndex(r=>RAR[r.id]=='L'&&!EVL.includes(r.id));
  return `<div class="evlib"><div class="evpg">Page ${i+1} of ${L.length}</div><div class="evlc">${card(mk(L[i].id,L[i]),'v:0')}</div><div class="hub"><button class="b" data-b="evstake">Take it</button>${last?'':'<button class="b" data-b="evsturn">Turn the page</button>'}</div><div class="dsub">${last?'This is the last page.':leg>i?'Your Legendary is still ahead.':leg==i?'This is the Legendary.':'The Legendary is behind you.'}</div></div>`}
 /* the Occultist (Ben, Dec 29): 3 of 9 rituals, each once, all paid in MAX life (max), because life comes back at a campfire. Each ritual already done here
-   adds 1 to the next price, and nobody goes below RITMIN. Two of the nine give a demon, never both on one table. He is rare: see OCP */
+   adds 1 to the next price, and nobody goes below RITMIN. Two of the nine give a demon, never both on one table. He is rare, like the others with p .3, and can come again in a later act */
 const RITMIN=8,RIT={
  ink:{n:'Blood Ink',max:4,t:'Upgrade one card twice',ok:r=>mkUp2(r),q:'Which card do you write on?'},
  twin:{n:'The Double',max:6,t:'Copy any card in your deck, even a Legendary',ok:r=>LORE[r.id]!='Curse'&&!evOnly(r),q:'Which card do you want twice?'},
@@ -15083,7 +15080,7 @@ function acPay(n){if(G.web&&G.web.fr>0)G.web.fr--;else G.act-=n}
 function wdSeen(n){if(!evFog()||G.web.lit!=null)return true;const v=window.__m3&&window.__m3.sees&&window.__m3.sees(n.id);if(v!=null)return v;const b=new Set([0,G.pos]);for(const k in G.trail||{})k.split('-').forEach(i=>b.add(+i));return b.has(n.id)||n.adj.some(i=>b.has(i))||G.web.mark===n.id}
 const wdUsed=()=>G.web.nodes.filter(n=>EV[n.t]&&n.id!=G.pos&&(n.done||n.used&&n.used.t)),wdFoes=()=>G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared&&wdSeen(n)),
  wdFree=()=>{const me=mkNode(),d=n=>Math.hypot(n.x-me.x,n.y-me.y);return G.web.nodes.filter(n=>n.t=='fight'&&n.cleared&&!n.el).sort((a,b)=>d(a)-d(b))},
- wdP=k=>k=='occult'?OCP:EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok())&&(k!='occult'||!evMet()));
+ wdP=k=>EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok()));
 /* South: the same chances as on a new map, one after the other; kept, so that looking twice shows the same three */
 function wdThree(nd){if(!nd.so){let L=wdNew();nd.so=[];while(L.length&&nd.so.length<E3W.show){let x=Math.random()*L.reduce((s,k)=>s+wdP(k),0),i=0;while(i<L.length-1&&(x-=wdP(L[i]))>=0)i++;nd.so.push(L[i]);L.splice(i,1)}}return nd.so}
 const wdWhy={east:()=>wdUsed().length?'':'You have not used another event here yet.',south:()=>!wdFree().length?'You have not beaten a regular opponent here yet.':wdNew().length?'':'Every event is here already.',west:()=>'',north:()=>wdFoes().length?'':'You have found nobody here who is still standing.'};
@@ -15096,7 +15093,7 @@ function wdFresh(n,t){const q={id:n.id,t,x:n.x,y:n.y,adj:n.adj,used:{}};if(n.on)
 function wdBlow(g,i){const nd=mkNode(),L=g=='west'?[]:wdList(g),x=L[i];if(nd.used.t||wdWhy[g]()||g!='west'&&!x)return render();G.web.wind=g;let m;
  if(g=='west'){G.web.fr=(G.web.fr||0)+E3W.free;m=WDT.west()+'.'}
  if(g=='east'){if(x[0].t=='oracle'&&G.web.osw){G.web.osw=0;G.web.orc=null}/* who waits was changed: ask again */wdFresh(x[0],x[0].t);m=x[1]+' can be used again.'}
- if(g=='south'){const k=x[0],to=wdFree()[0];wdFresh(to,k);G.web.ev=G.web.ev.concat(k);if(k=='occult')G.web.oc=1;m=x[1]+' has come to this land, where you beat '+fo(to.o).n.replace(/^The /,'the ')+'.'}
+ if(g=='south'){const k=x[0],to=wdFree()[0];wdFresh(to,k);G.web.ev=G.web.ev.concat(k);m=x[1]+' has come to this land, where you beat '+fo(to.o).n.replace(/^The /,'the ')+'.'}
  if(g=='north'){const n=x[0],h=G.mkHunt&&!n.el&&n.o==G.mkHunt.o;n.cleared=1;n.blown=1;G.fi++;if(h)G.mkHunt=0;m=x[1]+(/s$/.test(x[1])?' are':' is')+' gone with the wind. You have '+G.fi+' victor'+(G.fi==1?'y':'ies')+' in this land.'+(h?' The hunt is off.':'');
   if(G.fi>=FLOORS&&!G.gift){G.gift=1;G.act+=2}/* the gift for the fourth victory point: the map says it was given */}
  evEnd(m)}

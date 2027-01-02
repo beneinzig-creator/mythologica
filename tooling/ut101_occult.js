@@ -1,4 +1,4 @@
-// ut101_occult: the Occultist's new rituals, his demons in a fight, and how rare he is (patch_events RIT/OCP, patch_occult)
+// ut101_occult: the Occultist's new rituals, his demons in a fight, and how rare he is (patch_events RIT/EV, patch_occult)
 const vm=require('vm'),fs=require('fs');
 let src=fs.readFileSync(process.argv[2]||'n1.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 src=src.replace("const wait=ms=>new Promise(r=>setTimeout(r,ms));","const wait=ms=>Promise.resolve();").replace("const reveal=c=>new Promise(res=>{G.rv={c,res};render()});","const reveal=c=>Promise.resolve(1);");
@@ -7,11 +7,11 @@ const el=()=>({style:{},dataset:{},classList:{add(){},remove(){},contains:()=>fa
 const ctx=vm.createContext({innerWidth:1280,innerHeight:720,sendBeacon:()=>0,fetch:()=>Promise.resolve({}),window:{},console,setTimeout:()=>{},requestAnimationFrame:()=>{},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=v},removeItem:k=>{delete store[k]}},
  document:{getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],createElement:el,head:{appendChild:()=>{}},body:{appendChild:()=>{}},addEventListener:()=>{},documentElement:{classList:{add(){},remove(){},contains:()=>false,toggle(){}},style:{setProperty(){}},dataset:{}}}});
 vm.runInContext(src,ctx);vm.runInContext("FTF='p'",ctx);const R=e=>vm.runInContext(e,ctx);let f=0,n=0;const ok=(m,c)=>{n++;console.log(c?'ok  ':'FAIL',m);if(!c)f++};
-const at=(rit,life=20)=>R(`setChar('ody');G=null;OCP=1;newRun();OCP=.3;for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};var ND=G.web.nodes.find(n=>n.t=='occult');G.pos=ND.id;G.phase='loc';ND.rit=${JSON.stringify(rit)};render();var M0=G.p.max,N0=G.p.recs.length`);
+const at=(rit,life=20)=>R(`setChar('ody');G=null;do{newRun()}while(!G.web.ev.includes('occult'));for(let k=0;k<40&&G.phase=='draft';k++)pickDraft(0);G.p.life=${life};var ND=G.web.nodes.find(n=>n.t=='occult');G.pos=ND.id;G.phase='loc';ND.rit=${JSON.stringify(rit)};render();var M0=G.p.max,N0=G.p.recs.length`);
 // how rare
-{const N=4000;let n=0,late=0;for(let i=0;i<N;i++){R(`G=null;newRun()`);n+=R(`G.web.nodes.filter(n=>n.t=='occult').length`);}ok('he is on about 30 of 100 maps ('+(n/N*100).toFixed(1)+')',n/N>.27&&n/N<.33);
- R(`setChar('ody');G=null;OCP=1;newRun()`);let again=0;for(let i=0;i<60;i++){R(`G.a2='odin';A2R='odin';applyRealm('odin');G.web=genWeb()`);if(R(`G.web.ev.includes('occult')`))again++}ok('and never twice in a journey, even two maps later',!again&&R('G.web.oc')==1);
- R(`newRun()`);ok('a new journey starts afresh, whatever the last one held',R(`G.web.ev.includes('occult')`));R(`OCP=0;G=null;newRun();G.a2='odin';A2R='odin';applyRealm('odin');OCP=1;G.web=genWeb();OCP=.3`);ok('not met in Act I, he can still come in Act II',R(`G.web.ev.includes('occult')`));
+{const N=4000;let n=0,late=0;for(let i=0;i<N;i++){R(`G=null;newRun()`);n+=R(`G.web.nodes.filter(n=>n.t=='occult').length`);}ok('he is on about 30 of 100 maps ('+(n/N*100).toFixed(1)+')',n/N>.27&&n/N<.37);
+ /* Ben, Jan 2 2027: no longer once a journey. Having met him changes nothing for the maps that follow */
+ for(const r of ['odin','wukong']){let again=0;const M=1500;R(`setChar('ody');G=null;do{newRun()}while(!G.web.ev.includes('occult'))`);R(`G.a2='${r}';A2R='${r}';applyRealm('${r}')`);for(let i=0;i<M;i++){R(`G.web.nodes[1].t='occult';G.web=genWeb()`);if(R(`G.web.ev.includes('occult')`))again++}ok('met in Act I, he comes again in Act II ('+r+') just as often ('+(again/M*100).toFixed(1)+')',again/M>.25&&again/M<.39)}
  ok('every map still has its 8 events',R(`(()=>{for(let i=0;i<200;i++){G=null;newRun();if(G.web.ev.length!=8||new Set(G.web.ev).size!=8)return 0}return 1})()`))}
 // the Burning
 at(['burn','vein','poss']);R(`G.p.recs.push(nrMk(mkRandOf('R')));var rr=G.p.recs.at(-1),K0=G.p.recs.reduce((n,r)=>n+r.k,0),cc=G.p.recs.findIndex(r=>RAR[r.id]=='C');bt('evsburn');bt('evc'+cc)`);ok('The Burning: a Common will not do',R('G.phase')=='evt'&&R('G.p.recs.length==N0+1'));

@@ -78,7 +78,7 @@ function acPay(n){if(G.web&&G.web.fr>0)G.web.fr--;else G.act-=n}
 function wdSeen(n){if(!evFog()||G.web.lit!=null)return true;const v=window.__m3&&window.__m3.sees&&window.__m3.sees(n.id);if(v!=null)return v;const b=new Set([0,G.pos]);for(const k in G.trail||{})k.split('-').forEach(i=>b.add(+i));return b.has(n.id)||n.adj.some(i=>b.has(i))||G.web.mark===n.id}
 const wdUsed=()=>G.web.nodes.filter(n=>EV[n.t]&&n.id!=G.pos&&(n.done||n.used&&n.used.t)),wdFoes=()=>G.web.nodes.filter(n=>n.t=='fight'&&!n.cleared&&wdSeen(n)),
  wdFree=()=>{const me=mkNode(),d=n=>Math.hypot(n.x-me.x,n.y-me.y);return G.web.nodes.filter(n=>n.t=='fight'&&n.cleared&&!n.el).sort((a,b)=>d(a)-d(b))},
- wdP=k=>k=='occult'?OCP:EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok())&&(k!='occult'||!evMet()));
+ wdP=k=>EV[k].p,wdNew=()=>Object.keys(EV).filter(k=>!G.web.nodes.some(n=>n.t==k)&&(!EV[k].ok||EV[k].ok()));
 /* South: the same chances as on a new map, one after the other; kept, so that looking twice shows the same three */
 function wdThree(nd){if(!nd.so){let L=wdNew();nd.so=[];while(L.length&&nd.so.length<E3W.show){let x=Math.random()*L.reduce((s,k)=>s+wdP(k),0),i=0;while(i<L.length-1&&(x-=wdP(L[i]))>=0)i++;nd.so.push(L[i]);L.splice(i,1)}}return nd.so}
 const wdWhy={east:()=>wdUsed().length?'':'You have not used another event here yet.',south:()=>!wdFree().length?'You have not beaten a regular opponent here yet.':wdNew().length?'':'Every event is here already.',west:()=>'',north:()=>wdFoes().length?'':'You have found nobody here who is still standing.'};
@@ -91,7 +91,7 @@ function wdFresh(n,t){const q={id:n.id,t,x:n.x,y:n.y,adj:n.adj,used:{}};if(n.on)
 function wdBlow(g,i){const nd=mkNode(),L=g=='west'?[]:wdList(g),x=L[i];if(nd.used.t||wdWhy[g]()||g!='west'&&!x)return render();G.web.wind=g;let m;
  if(g=='west'){G.web.fr=(G.web.fr||0)+E3W.free;m=WDT.west()+'.'}
  if(g=='east'){if(x[0].t=='oracle'&&G.web.osw){G.web.osw=0;G.web.orc=null}/* who waits was changed: ask again */wdFresh(x[0],x[0].t);m=x[1]+' can be used again.'}
- if(g=='south'){const k=x[0],to=wdFree()[0];wdFresh(to,k);G.web.ev=G.web.ev.concat(k);if(k=='occult')G.web.oc=1;m=x[1]+' has come to this land, where you beat '+fo(to.o).n.replace(/^The /,'the ')+'.'}
+ if(g=='south'){const k=x[0],to=wdFree()[0];wdFresh(to,k);G.web.ev=G.web.ev.concat(k);m=x[1]+' has come to this land, where you beat '+fo(to.o).n.replace(/^The /,'the ')+'.'}
  if(g=='north'){const n=x[0],h=G.mkHunt&&!n.el&&n.o==G.mkHunt.o;n.cleared=1;n.blown=1;G.fi++;if(h)G.mkHunt=0;m=x[1]+(/s$/.test(x[1])?' are':' is')+' gone with the wind. You have '+G.fi+' victor'+(G.fi==1?'y':'ies')+' in this land.'+(h?' The hunt is off.':'');
   if(G.fi>=FLOORS&&!G.gift){G.gift=1;G.act+=2}/* the gift for the fourth victory point: the map says it was given */}
  evEnd(m)}
